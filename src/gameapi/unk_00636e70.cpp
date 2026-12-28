@@ -153,9 +153,9 @@ i32 Unk_006370f0(f32 *pos, GameObject_s *o) {
       f32 d = dx * dx + dz * dz;
       if (d < e->r2) {
         if (o != 0 && Unk_00637080(o)) {
-          if (*(i8 *)((char *)o + 0x251) >= 0 &&
-              *(i8 *)((char *)o + 0x251) < 0x20 &&
-              (TerSurface[*(i8 *)((char *)o + 0x251)].flags & 0x80000)) {
+          if (o->surface >= 0 &&
+              o->surface < 0x20 &&
+              (TerSurface[o->surface].flags & 0x80000)) {
             Hint_SetComplete(g_unk00960e34);
           }
         }
@@ -231,7 +231,7 @@ void FUN_00637200(GameObject_s *o) {
       Unk_005f40d0((u8 *)o, 0x80, 0, 0, 1);
       // Written in both arms: c2 counts both stores before merging them.
       o->context_id = -1;
-    } else if (near != 0 && Unk_006370f0((f32 *)((u8 *)o + 0x5c),
+    } else if (near != 0 && Unk_006370f0(&o->pos[0],
                                          (GameObject_s *)o) == 0) {
       ((GameObject_s *)o)->Update();
       return;
@@ -249,7 +249,7 @@ void FUN_00637200(GameObject_s *o) {
       Unk_005f40d0((u8 *)o, 0x80, 0, 0, 1);
       return;
     }
-    if (Unk_006370f0((f32 *)((u8 *)o + 0x5c), (GameObject_s *)o) == 0) {
+    if (Unk_006370f0(&o->pos[0], (GameObject_s *)o) == 0) {
       Player_ClearContext((struct GameObject_s *)o, 0);
       o->context_id = (u8)g_unk00960554;
       ((GameObject_s *)o)->Update();

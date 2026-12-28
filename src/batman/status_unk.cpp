@@ -1425,15 +1425,15 @@ void Status_SceneName(WORLDINFO_s *world, char *out) {
   }
   memset(out, 0, 32);
   name[0] = name[1] = name[2] = name[3] = 0;
-  if (*(u32 *)(*(char **)((char *)world + 0x130) + 0x7c) & 4) {
-    if (*(u32 *)(*(char **)((char *)world + 0x130) + 0x7c) & 0x4000) {
+  if (*(u32 *)(world->area_130 + 0x7c) & 4) {
+    if (*(u32 *)(world->area_130 + 0x7c) & 0x4000) {
       mode = 0;
-    } else if (*(u32 *)(*(char **)((char *)world + 0x130) + 0x7c) & 0x8000) {
+    } else if (*(u32 *)(world->area_130 + 0x7c) & 0x8000) {
       mode = 1;
     }
-  } else if (*(u32 *)(*(char **)((char *)world + 0x130) + 0x7c) & 0x4000) {
+  } else if (*(u32 *)(world->area_130 + 0x7c) & 0x4000) {
     mode = 2;
-  } else if (*(u32 *)(*(char **)((char *)world + 0x130) + 0x7c) & 0x8000) {
+  } else if (*(u32 *)(world->area_130 + 0x7c) & 0x8000) {
     mode = 3;
   }
   switch (mode) {
@@ -1448,12 +1448,12 @@ void Status_SceneName(WORLDINFO_s *world, char *out) {
   case 2:
     NuStrCpy(out, hero);
     NuSPrintf(name, "%d",
-              *(char *)(*(char **)((char *)world + 0x130) + 0x8e) + 1);
+              *(char *)(world->area_130 + 0x8e) + 1);
     break;
   case 3:
     NuStrCpy(out, villain);
     NuSPrintf(name, "%d",
-              *(char *)(*(char **)((char *)world + 0x130) + 0x8e) - 2);
+              *(char *)(world->area_130 + 0x8e) - 2);
     break;
   }
   NuStrCat(out, name);
@@ -2323,7 +2323,7 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
                g_unk00966b50 * title_scale, title_scale, colour, 0);
   NuStrCpy(
       text,
-      (char *)((void **)TTab)[(*(u32 *)(raw + 0xbc) & 0x40) ? g_unk009cd8dc
+      (char *)((void **)TTab)[(((Unk47d2a0Packet *)raw)->fbc & 0x40) ? g_unk009cd8dc
                                                             : g_unk009cd8d8]);
   FUN_0064c5d0(text, mode_angle, mode_scale * g_unk009c6204,
                -g_unk00966b50 * mode_scale, mode_scale,
@@ -2334,11 +2334,11 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
     FUN_0064c5d0("100%%", 0, 0.0f, -0.2f, scale_out,
                  PANEL_COLOUR((u8)((1.0f - full_fade) * 64.0)), 0);
   } else if (stage->state == 7) {
-    sprintf(text, "%i%%", (i32) * (f32 *)(raw + 0x64));
+    sprintf(text, "%i%%", (i32) ((Unk47d2a0Packet *)raw)->f_64);
     FUN_0064c5d0(text, percent_angle, 0.0f, -0.2f, percent_scale,
                  PANEL_COLOUR((u8)(percent_alpha * 255.0)), 0);
   } else if (stage->state < 6) {
-    sprintf(text, "%i%%", (i32) * (f32 *)(raw + 0x64));
+    sprintf(text, "%i%%", (i32) ((Unk47d2a0Packet *)raw)->f_64);
     FUN_0064c5d0(text, percent_angle, 0.0f, -0.2f, percent_scale,
                  PANEL_COLOUR((u8)(title_alpha * 255.0)), 0);
   } else if (stage->state == 9) {
@@ -2362,10 +2362,10 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
     }
     if (stage->duration < 5.0f) {
       f32 t = (f32)(percent_alpha * 0.333f);
-      FUN_00650790(0.0f, 0.0f, kPanelZ, t, t, raw[0xc2] + *(i32 *)(raw + 0xa4),
+      FUN_00650790(0.0f, 0.0f, kPanelZ, t, t, raw[0xc2] + ((Unk47d2a0Packet *)raw)->f_a4,
                    (Unk47d2a0Packet *)raw, extra, g_unk00ad12b4);
       FUN_0064c5d0(
-          ((void **)TTab)[((*(AREADATA_s **)(raw + 0x20))->flags & 0x4000)
+          ((void **)TTab)[((((Unk47d2a0Packet *)raw)->area)->flags & 0x4000)
                               ? (i32)g_unk009cd908
                               : (i32)g_unk009cd90c],
           (u16)(percent_alpha * 196608.0), 0.0f, -g_unk00966b50, percent_alpha,
@@ -2373,7 +2373,7 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
     }
   }
   if (stage->state != 9) {
-    FUN_004dda50(0.0f, percent_scale * -0.0, (i32) * (f32 *)(raw + 0x64), 100,
+    FUN_004dda50(0.0f, percent_scale * -0.0, (i32) ((Unk47d2a0Packet *)raw)->f_64, 100,
                  1.0f, (f32)(percent_scale * 1.5), bar_alpha, percent_angle);
   }
 }

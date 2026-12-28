@@ -594,20 +594,20 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
           f32 dy = NuFabs(height);
           if ((f64)dy < (f64)0.4f &&
               (f64)NuVecXZDistSqr(
-                  (nuvec_s *)(o + 0x80),
+                  &((GameObject_s *)o)->v80,
                   (nuvec_s *)(O66D(char *, 0x9bc) + i * 12 + 0x70),
                   0) < (f64)(0.35f * 0.35f)) {
             *(u16 *)(O66D(char *, 0x9bc) + i * 2 + 0xe8) =
                 i == 0 ? -(u16)rot : (u16)rot;
             if (!(O66D(u16, 0x9c8) & (1 << i))) {
               O66D(u16, 0x9c8) |= (u16)(1 << i);
-              GameAudio_PlaySfx(0x99, (nuvec_s *)(o + 0x80), 0, 0);
+              GameAudio_PlaySfx(0x99, &((GameObject_s *)o)->v80, 0, 0);
               NewBuzzFrames(*O66D(nupad_s **, 0x112c), 2, 0);
             }
           } else if ((O66D(u16, 0x9c8) & (1 << i)) &&
                      !(O66D(u16, 0x9cc) & (1 << i))) {
             O66D(u16, 0x9cc) |= (u16)(1 << i);
-            GameAudio_PlaySfx(0x9a, (nuvec_s *)(o + 0x80), 0, 0);
+            GameAudio_PlaySfx(0x9a, &((GameObject_s *)o)->v80, 0, 0);
             NewBuzzFrames(*O66D(nupad_s **, 0x112c), 1, 0);
           }
         }
@@ -651,7 +651,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
             (*(f32 *)(pb + 4) - *(f32 *)(pa + 4)) * blend + *(f32 *)(pa + 4);
         O66D(f32, 0x64) =
             (*(f32 *)(pb + 8) - *(f32 *)(pa + 8)) * blend + *(f32 *)(pa + 8);
-        *(nuvec_s *)(o + 0x68) = g_unk00ab056c.v000_2;
+        ((GameObject_s *)o)->velocity = g_unk00ab056c.v000_2;
       }
       break;
     }
@@ -662,14 +662,14 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       char *pb;
       nuvec_s tgt;
       if (O66D(i32 ***, 0x50)[3][O66D(i16, 0x9d0)] == 0 ||
-          CurrentAnim((ANIMPACKET_s *)(o + 8)) == O66D(i16, 0x9d0)) {
+          CurrentAnim(&((GameObject_s *)o)->anim_packet) == O66D(i16, 0x9d0)) {
         blend = O66D(f32, 0x98c) - FRAMETIME;
         O66D(f32, 0x98c) = blend;
         if (blend <= 0.0f) {
           O66D(f32, 0x98c) = 0.0f;
           O66D(i8, 0x9db) = (i8)0xff;
           done = 1;
-          AlertSurroundingCreatures((AiAlertObj *)o, (nuvec_s *)(o + 0x80), 0);
+          AlertSurroundingCreatures((AiAlertObj *)o, &((GameObject_s *)o)->v80, 0);
         }
       }
       blend = 1.0f - O66D(f32, 0x98c) / O66D(f32, 0x998);
@@ -678,10 +678,10 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       pa = t + start * 12 + 0x40;
       pb = t + end * 12 + 0x40;
       tgt.x = (*(f32 *)(pb) - *(f32 *)(pa)) * blend + *(f32 *)(pa);
-      tgt.y = (*(f32 *)(pb + 4) - *(f32 *)(pa + 4)) * blend + *(f32 *)(pa + 4);
-      tgt.z = (*(f32 *)(pb + 8) - *(f32 *)(pa + 8)) * blend + *(f32 *)(pa + 8);
-      SeekVec((nuvec_s *)(o + 0x5c), (nuvec_s *)(o + 0x5c), &tgt, 10.0f);
-      *(nuvec_s *)(o + 0x68) = g_unk00ab056c.v000_2;
+      tgt.y = (*(f32 *)(pb + 4) - ((nuvec_s *)pa)->min[1]) * blend + ((nuvec_s *)pa)->min[1];
+      tgt.z = (*(f32 *)(pb + 8) - ((nuvec_s *)pa)->min[2]) * blend + ((nuvec_s *)pa)->min[2];
+      SeekVec(&((GameObject_s *)o)->position, &((GameObject_s *)o)->position, &tgt, 10.0f);
+      ((GameObject_s *)o)->velocity = g_unk00ab056c.v000_2;
       O66D(f32, 0x60) += blend * 0.0025f;
       if (done) {
         t = O66D(char *, 0x9bc);
@@ -693,8 +693,8 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
           O66D(u8, 0x9d9) = 1;
           O66D(f32, 0x98c) = 2.0f;
           pa = t + idx * 12 + 0x40;
-          *(nuvec_s *)(o + 0x8c) = *(nuvec_s *)pa;
-          *(nuvec_s *)(o + 0x5c) = *(nuvec_s *)pa;
+          ((GameObject_s *)o)->v8c = *(nuvec_s *)pa;
+          ((GameObject_s *)o)->position = *(nuvec_s *)pa;
           GameCam_Blend(GameCam, 0.5f, 0.0f, 1);
           m = ~(O66D(u32, 0x9e4) >> 10) & 1;
           if (O66D(u16, 0x9cc) & (1 << m))
@@ -707,7 +707,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
           if (O66D(u16, 0x9cc) == 3)
             return;
         }
-        GameAudio_PlaySfx(0x9a, (nuvec_s *)(o + 0x80), 0, 0);
+        GameAudio_PlaySfx(0x9a, &((GameObject_s *)o)->v80, 0, 0);
         NewBuzzFrames(*O66D(nupad_s **, 0x112c), 1, 0);
       }
       break;
@@ -781,7 +781,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       pb = t + end * 12 + 0x40;
       O66D(u16, 0x5a) = (u16)NuAtan2D(*(f32 *)pb - *(f32 *)pa,
                                       *(f32 *)(pb + 8) - *(f32 *)(pa + 8));
-      *(nuvec_s *)(o + 0x68) = g_unk00ab056c.v000_2;
+      ((GameObject_s *)o)->velocity = g_unk00ab056c.v000_2;
       O66D(u16, 0x9c8) = 0;
       O66D(u16, 0x9cc) = 0;
     }

@@ -621,7 +621,7 @@ static SHARD_s *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
       f32 dy;
       f32 distance;
       if (all || ((dx = NuFabs(shard->screen_position.x -
-                               *(f32 *)((char *)obj + 0x94c))) < range &&
+                               obj->rows[0].min[0])) < range &&
                   (dy = NuFabs(shard->screen_position.y - obj->f950)) < range)) {
         distance = NuVecDistSqr(&shard->position, &obj->v80, &delta);
         if (distance < best) {

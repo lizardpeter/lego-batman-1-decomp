@@ -107,14 +107,14 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
                           i32 character_id, CCEffect006213c0 *effects,
                           i32 *effect_count) {
   CCEffect006213c0 *effect;
-  i16 action_id = *(i16 *)((char *)animation + 8);
+  i16 action_id = animation->f8;
   if (action_id == -1) {
     return;
   }
   effect = &effects[*effect_count];
   effect->character_id = character_id;
   effect->debris_id = -1;
-  effect->action_id = *(i16 *)((char *)animation + 8);
+  effect->action_id = animation->f8;
   effect->rumble = 0;
   effect->buzz = 0;
   effect->judder = 0;
@@ -318,7 +318,7 @@ static __inline CCEntry00621e10 *CCEntries00621e10() {
 
 // FUNCTION: LEGOBATMAN 0x00621e10
 static void FUN_00621e10(CCEntry00621e10 *src, char *name) {
-  ((ACTIONINFO_s *)g_unk00942cb0)[*(i16 *)((char *)src + 8)].flags |= 0x40000;
+  ((ACTIONINFO_s *)g_unk00942cb0)[src->f8].flags |= 0x40000;
   if (charconfig.flags & 0x40) {
     charconfig.f_1c += NuStrLen(name) + 1;
     NuStrCpy(charconfig.names[charconfig.entry_count], name);
@@ -3173,12 +3173,12 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
   }
   CharConfig_CalculateJumpStats(CCS.runtime->jump_speed,
                                 CCS.runtime->air_gravity,
-                                (float *)((char *)CCS.runtime + 0xc4),
-                                (float *)((char *)CCS.runtime + 0xc8));
+                                &CCS.runtime->f_c4,
+                                &CCS.runtime->f_c8);
   CharConfig_CalculateJumpStats(CCS.runtime->jump_2_speed,
                                 CCS.runtime->air_gravity,
-                                (float *)((char *)CCS.runtime + 0xd0),
-                                (float *)((char *)CCS.runtime + 0xd4));
+                                &CCS.runtime->f_d0,
+                                &CCS.runtime->f_d4);
   if ((CCS.flags & 0x40) != 0) {
     CCS.character->animation_count_14 = CCS.animation_count;
     CCS.character->animations[CCS.animation_count].name = NULL;

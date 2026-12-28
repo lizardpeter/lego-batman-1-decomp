@@ -236,7 +236,7 @@ i32 SetObjOnSurface(GameObject_s *o_, i32 mode) {
   i32 r = 0;
   if (o->f21c != 2000000.0) {
     char *w = (char *)WorldInfo_CurrentlyActive();
-    if (!(*(u32 *)(*(char **)(w + 0x12c) + 0x64) & 0x40000)) {
+    if (!(*(u32 *)(((WORLDINFO_s *)w)->p12c_12c + 0x64) & 0x40000)) {
       f64 d = (f64)0.1f;
       if (mode == 2) {
         f32 v = o->collision_min.y - o->bottom1524 * o->scale + d;
@@ -644,49 +644,49 @@ i32 FUN_005f9990(char *obj, i32 flag) {
     return 0;
   }
   if ((VehicleArea != 0 && g_unk00aca588 == 0) ||
-      (*(u32 *)(obj + 0x1414) & 0x2000) != 0 ||
-      (g_unk00960488 != -1 && *(i8 *)(obj + 0x9db) == g_unk00960488) ||
-      (g_unk009604a0 != -1 && *(i8 *)(obj + 0x9db) == g_unk009604a0)) {
+      (((GameObject_s *)obj)->flags1414 & 0x2000) != 0 ||
+      (g_unk00960488 != -1 && ((GameObject_s *)obj)->context_id == g_unk00960488) ||
+      (g_unk009604a0 != -1 && ((GameObject_s *)obj)->context_id == g_unk009604a0)) {
     return 0;
   }
   f32 lim =
-      (*(f32 *)(obj + 0x188) - *(f32 *)(obj + 0x17c)) * 0.3330000042915344;
+      (((GameObject_s *)obj)->collision_max.min[1] - ((GameObject_s *)obj)->collision_min.min[1]) * 0.3330000042915344;
   f32 base =
-      *(f32 *)(obj + 0x1524) * *(f32 *)(obj + 0xa8) + *(f32 *)(obj + 0x60);
+      ((GameObject_s *)obj)->bottom1524 * ((GameObject_s *)obj)->scale + ((GameObject_s *)obj)->position.min[1];
   f32 sum = base + lim;
   i32 ret = 0;
-  if ((flag == 0 || (*(u8 *)(obj + 0x24d) & 2)) &&
-      ClimbTypeAllowed(*(i8 *)(obj + 0x251), obj)) {
-    vx = *(u32 *)(obj + 0x144c);
-    vy = *(u32 *)(obj + 0x1450);
-    vz = *(u32 *)(obj + 0x1454);
+  if ((flag == 0 || (((GameObject_s *)obj)->ground_flags & 2)) &&
+      ClimbTypeAllowed(((GameObject_s *)obj)->surface, obj)) {
+    vx = ((GameObject_s *)obj)->surface_normal.x_0;
+    vy = ((GameObject_s *)obj)->surface_normal.y_4;
+    vz = ((GameObject_s *)obj)->surface_normal.z_8;
     ret = 1;
-  } else if (*(i8 *)(obj + 0x15c0) != 0 && sum > *(f32 *)(obj + 0x8ac) &&
-             ClimbTypeAllowed(*(i8 *)(obj + 0x8c0), obj) &&
-             (!((*(u8 *)(obj + 0x24d) & 2) ||
-                (*(f32 *)(obj + 0x21c) != 2000000.0 &&
-                 base - *(f32 *)(obj + 0x21c) < lim)) ||
-              ClimbTypeAllowed(*(i8 *)(obj + 0x251), obj))) {
-    vx = *(u32 *)(obj + 0x8b4);
-    vy = *(u32 *)(obj + 0x8b8);
-    vz = *(u32 *)(obj + 0x8bc);
+  } else if (*(i8 *)&((GameObject_s *)obj)->contact_count != 0 && sum > ((GameObject_s *)obj)->v8a8.min[1] &&
+             ClimbTypeAllowed(((GameObject_s *)obj)->b8c0_8c0, obj) &&
+             (!((((GameObject_s *)obj)->ground_flags & 2) ||
+                (((GameObject_s *)obj)->f21c != 2000000.0 &&
+                 base - ((GameObject_s *)obj)->f21c < lim)) ||
+              ClimbTypeAllowed(((GameObject_s *)obj)->surface, obj))) {
+    vx = ((GameObject_s *)obj)->v8b4.x_0;
+    vy = ((GameObject_s *)obj)->v8b4.y_4;
+    vz = ((GameObject_s *)obj)->v8b4.z_8;
     ret = 1;
   }
   if (ret) {
     FUN_004b63e0((GameObject_s *)obj);
     Player_ClearContext((GameObject_s *)obj, 0);
-    *(u8 *)(obj + 0x9db) = (u8)g_unk009604f8;
+    ((GameObject_s *)obj)->character_context = (u8)g_unk009604f8;
     i16 s = g_unk00961ad4;
     if (s == -1 ||
-        *(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) + s * 4) == 0) {
+        *(i32 *)(*(char **)(((GameObject_s *)obj)->f50 + 0xc) + s * 4) == 0) {
       s = LEGOACT_FALL;
     }
-    *(u32 *)(obj + 0x94c) = vx;
-    *(f32 *)(obj + 0x998) = 0.25f;
-    *(u32 *)(obj + 0x950) = vy;
-    *(i16 *)(obj + 0x9d0) = s;
-    *(u32 *)(obj + 0x954) = vz;
-    *(u8 *)(obj + 0x131c) = 0;
+    ((GameObject_s *)obj)->v94c[0] = vx;
+    ((GameObject_s *)obj)->f998 = 0.25f;
+    ((GameObject_s *)obj)->v94c[1] = vy;
+    ((GameObject_s *)obj)->s9d0 = s;
+    ((GameObject_s *)obj)->v94c[2] = vz;
+    ((GameObject_s *)obj)->b131c = 0;
   }
   return ret;
 }

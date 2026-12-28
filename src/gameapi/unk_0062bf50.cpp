@@ -545,8 +545,8 @@ i32 Unk_0062c5b0(char *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0062c5e0
 static char *FUN_0062c5e0(char *obj) {
-  if (*(i32 *)(obj + 0xb64) != 0) {
-    switch (g_unk0062c340Table[*(u8 *)(obj + 0xb82)].a) {
+  if (((GameObject_s *)obj)->b64 != 0) {
+    switch (g_unk0062c340Table[((GameObject_s *)obj)->glow.glow_kind].a) {
     case 1: {
       char *t = (char *)FUN_0062bf60((Unk0062bf60Obj *)obj);
       if (t != 0)
@@ -1063,7 +1063,7 @@ void FUN_0062d440(void) {
     if (object->character_data->cfg->blob_shadow_alpha < 255)
       level_alpha = object->character_data->cfg->blob_shadow_alpha;
     else
-      level_alpha = *(u8 *)(*(char **)((char *)WORLD + 0x12c) + 0xa9);
+      level_alpha = *(u8 *)(WORLD->p12c_12c + 0xa9);
     if (level_alpha <= 0)
       continue;
     f32 radius = object->shadow_radius;

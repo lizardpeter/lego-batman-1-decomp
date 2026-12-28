@@ -489,7 +489,7 @@ void FUN_00595a20(void *a1, char *obj, FMVBINK_s *rects_) {
   Unk595a20Obj **sl = (Unk595a20Obj **)(obj + *(i32 *)(obj + 0x54) * 0x20);
   i32 cnt = BinkGetRects((FMVBINK_s *)rects, 0);
   if (cnt > 0) {
-    i32 *r = (i32 *)(rects + 0x3c);
+    i32 *r = &((FMVBINK_s *)rects)->rects[0].w;
     i32 n = cnt;
     do {
       i32 b[4];

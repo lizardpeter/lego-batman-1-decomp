@@ -669,7 +669,7 @@ void PartImpact_Grabber(PART_s *part) {
       0);
   if (hit != 0 && dist < hit->f40 * hit->f40 * g_unk00962c44) {
     Plug_Plug((Unk66ebf0 *)hit, 0, blowup->saa);
-    *(i32 *)((u8 *)hit + 0x28) =
+    hit->f_28 =
         blowup - (GIZMOBLOWUP_s *)world->gizmo_blowups;
     blowup->flags |= 0x10000000;
     if (blowup->flags & 0x800000)
@@ -679,7 +679,7 @@ void PartImpact_Grabber(PART_s *part) {
     KillPart(part, 0);
   }
   NewTerrPlatformsOff();
-  if (GameShadow(0, (nuvec_s *)((u8 *)part + 0xa4), g_unk009ca98c, -1) !=
+  if (GameShadow(0, &part->impact_position, g_unk009ca98c, -1) !=
       2000000.0) {
     i32 surface = ShadowInfo();
     if (surface == 0xe || surface == 1) {
@@ -1136,7 +1136,7 @@ void Grabber_Drop(GRV *grabber, nuvec_s *previous) {
       PlaySfx("imp_C3PO_magnet_drop",
               (grabber->carried != NULL && (grabber->flags & 1) &&
                grabber->carried->f14 != 0)
-                  ? (nuvec_s *)((char *)grabber + 0x70)
+                  ? (nuvec_s *)&grabber->grab_matrix.m30
                   : (nuvec_s *)&grabber->gx);
     }
     Grabber_SetVictimPos((GRV *)grabber);
@@ -1149,13 +1149,13 @@ void Grabber_Drop(GRV *grabber, nuvec_s *previous) {
     grabber->victim_634 = NULL;
   } else if (grabber->blowup_64c != NULL) {
     params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
-    matrix = *(numtx_s *)((char *)grabber + 0x540);
+    matrix = grabber->carried_matrix;
     pos = (grabber->carried != NULL && (grabber->flags & 1) &&
            grabber->carried->f14 != 0)
-              ? (nuvec_s *)((char *)grabber + 0x70)
+              ? (nuvec_s *)&grabber->grab_matrix.m30
               : (nuvec_s *)&grabber->gx;
     *(nuvec_s *)&matrix.m30 = *pos;
-    matrix.m31 += *(f32 *)((char *)grabber + 0x664);
+    matrix.m31 += grabber->carried_height_offset;
     params.matrix = &matrix;
     velocity.x = (grabber->gx - previous->x) / FRAMETIME * 0.5;
     velocity.y = -0.1f;
@@ -1192,7 +1192,7 @@ void Grabber_Drop(GRV *grabber, nuvec_s *previous) {
     if (part != NULL) {
       part->blowup = grabber->blowup_64c;
       if (grabber->flags & 0x40) {
-        *(f32 *)((char *)part + 0xec) = 0.35f;
+        part->f_ec = 0.35f;
       }
     }
     grabber->blowup_64c = NULL;

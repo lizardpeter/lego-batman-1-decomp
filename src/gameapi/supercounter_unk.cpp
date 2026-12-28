@@ -633,8 +633,7 @@ void SuperCounter_CreateAIMessages(i32 area, i32 level, u8 *counter, u16 *save,
                  j < *((u8 *)((AREADATA_s *)ADataList) + area * 0xbc + 0x85) &&
                  found == 0;
                  j++) {
-              if (((i16 *)((u8 *)((AREADATA_s *)ADataList) +
-                           0x60))[area * 0x5e + j] == *(i16 *)(p - 2)) {
+              if ((&((AREADATA_s *)ADataList)->level)[area * 0x5e + j] == *(i16 *)(p - 2)) {
                 found = 1;
               }
             }

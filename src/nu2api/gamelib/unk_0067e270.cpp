@@ -1348,8 +1348,8 @@ void SockParCamLockRatioY(NUFPAR *parser, void *) {
   if (ratio < 0.0f) {
     ratio = 0.0f;
   }
-  *(f32 *)((u8 *)sockpar_sock + 0x84) = ratio;
-  *(f32 *)((u8 *)sockpar_sock + 0x8c) = ratio;
+  sockpar_sock->look_height = ratio;
+  sockpar_sock->look_ratio_y = ratio;
 }
 
 // from saga-pc nu2api/socksysall.c
@@ -1480,7 +1480,7 @@ void SockParMoveAngle(NUFPAR *parser, void *) {
 // FUNCTION: LEGOBATMAN 0x00680670
 void SockParCamBehind(NUFPAR *parser, void *) {
   const f32 ratio = NuFParGetFloat(parser);
-  *(u16 *)((u8 *)sockpar_sock + 0x68) |= 0x80;
+  sockpar_sock->flags |= 0x80;
   sockpar_sock->camera_local_x_ratio = ratio;
   sockpar_sock->camera_vertical_ratio = ratio;
   sockpar_sock->camera_lateral_ratio = ratio;

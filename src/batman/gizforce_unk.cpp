@@ -760,7 +760,7 @@ static f32 ForceUpdateSpeed(GIZFORCE_s *force, GameObject_s *object) {
   if (force != NULL) {
     target = 1.0f;
     if (object != NULL && (Cheats_CheckFlags(0x400000) != 0 ||
-                           *(f32 *)((u8 *)object + 0x1278) > 0.0f))
+                           object->loc[27].m20 > 0.0f))
       target = 3.0f;
   }
   return SeekValF(force->animation_speed, target, g_unk0093e24c);
@@ -1044,11 +1044,11 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
                        f32 gravity, i32) {
   nuhspecial_s *special = &force->anim_set->objects->special;
   numtx_s *matrix = NuSpecialGetMtx(special);
-  if (object == NULL || *(u8 **)((u8 *)object + 0x11b4) == NULL)
+  if (object == NULL || *(u8 **)&object->force_throw_target == NULL)
     return NULL;
   nuvec_s velocity;
-  MakeThrowVector((f32 *)&velocity, (f32 *)((u8 *)matrix + 0x30),
-                  (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80),
+  MakeThrowVector((f32 *)&velocity, &matrix->m30,
+                  (f32 *)(*(u8 **)&object->force_throw_target + 0x80),
                   (f32 *)&g_unk00ab056c.v000_2, speed, gravity);
   AddPartParams params =
       (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
@@ -1064,8 +1064,8 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
   params.collision_fn = PartCollide_3D;
   params.kill_fn = PartKill_ForceThrow;
   PART_s *part = AddPart((AddPartParams *)&params);
-  NewRumble(**(nupad_s ***)((u8 *)object + 0x112c), 0.5f, 0);
-  PlaySfx("JForcePush", (nuvec_s *)((u8 *)object + 0x80));
+  NewRumble(*object->f_112c__, 0.5f, 0);
+  PlaySfx("JForcePush", &object->v80);
   GameAnimSet_SetVisibility(force->anim_set, 0);
   force->flags |= 0x10000;
   return part;
@@ -1439,7 +1439,7 @@ GIZMO_s *GizForces_GetBestBoltTarget(GizForceSetRef *set, f32 *result_distance,
         continue;
       }
       if (distance < nearest_distance) {
-        if (object && gizmo == *(GIZMO_s **)((u8 *)object + 0x1150)) {
+        if (object && gizmo == *(GIZMO_s **)&object->target1150) {
           previous = gizmo;
           previous_position = target;
         } else {
@@ -1495,7 +1495,7 @@ i32 GizForces_BoltHit(WORLDINFO_s *world, GizForceHitSys *sys,
       for (i32 point = point_count - 1; point >= 0; --point) {
         if (SphereSphereOverlap(&force->position, force->f68, &points[point],
                                 radius) != 0) {
-          nuvec_s *origin = object != NULL ? (nuvec_s *)((u8 *)object + 0x80)
+          nuvec_s *origin = object != NULL ? &object->v80
                                            : &points[point];
           f32 distance = NuVecDistSqr(origin, &force->position, NULL);
           if (distance < best_distance) {
@@ -1516,7 +1516,7 @@ i32 GizForces_BoltHit(WORLDINFO_s *world, GizForceHitSys *sys,
     if (GizUnk00487ca0((GIZFORCE_s *)best, world,
                        bolt->owner != NULL ? bolt->owner->player_index : -1)) {
       if (object != NULL) {
-        NewRumble(**(nupad_s ***)((u8 *)object + 0x112c), 0.4f, 0);
+        NewRumble(*object->f_112c__, 0.4f, 0);
         GameCam_HitJudder();
       }
     } else {

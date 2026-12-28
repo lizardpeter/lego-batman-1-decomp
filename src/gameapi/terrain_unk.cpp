@@ -947,7 +947,7 @@ void FUN_005c9860(i32) {
     WorldInfo_Load(LWORLD);
   }
   (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c = -1;
-  if (*(i32 *)((char *)LWORLD + 0x114) != 0) {
+  if (LWORLD->loaded != 0) {
     (*(int *)&g_unk009608a8) = (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_8;
   }
 }

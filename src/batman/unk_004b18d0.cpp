@@ -467,7 +467,7 @@ void FUN_004b2300(MENU *menu) {
   OPTIONSSAVE_s *options = (OPTIONSSAVE_s *)TempOptions.f_0;
 
   SetSfxVolumeFromOptions0059f430(options);
-  if (*(i32 *)(((char *)WORLD) + 0x12c) == ((i32)TITLES_LDATA)) {
+  if (WORLD->f12c_12c == ((i32)TITLES_LDATA)) {
     f64 volume = OptionsMusicVolume(options);
     legoSetMusicVolume(volume);
   } else {
@@ -673,7 +673,7 @@ static i32 FUN_004b2a10(MENU *menu) {
         g_unk009cae68 = 0;
         ResetTimer(&GameTimer, 0.0f);
         CUTINFO_s *cut =
-            CutScene_Find(*(cutsys_s **)(((char *)WORLD) + 0x2af0), "titles");
+            CutScene_Find(WORLD->cutscene_sys_2af0, "titles");
         if (cut != 0 && cut->object != 0 && (cut->object->flags & 2) != 0) {
           cut->object->speed = 1.0f;
           cut->speed = cut->object->speed;
@@ -690,7 +690,7 @@ static i32 FUN_004b2a10(MENU *menu) {
         g_unk009cace4 = 0.5f;
         if (g_unk00a28b4c == 0 && NOMUSIC == 0) {
           music_man.StopAll(0);
-          FUN_005a0960(*(LEVELDATA_s **)(((char *)WORLD) + 0x12c), 0,
+          FUN_005a0960(WORLD->current_level, 0,
                        (Unk5a0960Flag *)(((char *)Game_) + 4), 0);
         }
       }
@@ -1093,7 +1093,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
   }
   menu_active = GetMenuID() != -1;
   if (((char *)WORLD) != 0 &&
-      (*(u32 *)(*(char **)(((char *)WORLD) + 0x12c) + 0x64) & 0x400) != 0) {
+      (*(u32 *)(WORLD->p12c_12c + 0x64) & 0x400) != 0) {
     menu_active = 1;
   }
   if (Unk_00499190() == 0 && menu_active != 0) {
@@ -1115,7 +1115,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
   } else if (((char *)WORLD) == 0) {
     both_pads = 1;
   } else if (menu_id != -1 &&
-             *(i32 *)(((char *)WORLD) + 0x12c) == ((i32)TITLES_LDATA)) {
+             WORLD->f12c_12c == ((i32)TITLES_LDATA)) {
     both_pads = 0;
   } else if ((menu_id == 0x14 && PlayerProgress[0].active != 0 &&
               PlayerProgress[1].active != 0) ||
@@ -1125,7 +1125,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
               (((GameObject_s *)Player[1])->flags1fc & 0x80) != 0)) {
     both_pads = 1;
   } else if (pad == &GamePad[0]) {
-    if (*(i32 *)(((char *)WORLD) + 0x12c) == ((i32)CREDITS_LDATA)) {
+    if (WORLD->f12c_12c == ((i32)CREDITS_LDATA)) {
       first_active = PlayerProgress[0].active;
       second_active = PlayerProgress[1].active;
       if (second_active != 0 && first_active == 0) {
@@ -1601,7 +1601,7 @@ void FUN_004b4480(MENU *menu) {
     if (save_level) {
       if (menu->selected_item == 0) {
         ((LoadLevelFn004b4480)FUN_0060f100)(
-            g_unk009638ac(*(i32 *)((char *)WORLD + 0x12c)), -1, -1, 1);
+            g_unk009638ac(WORLD->f12c_12c), -1, -1, 1);
         MenuSFX = GameAudio_GetSfxId(0x43);
         return;
       }
@@ -1615,10 +1615,10 @@ void FUN_004b4480(MENU *menu) {
       }
     } else if (menu->selected_item == 0) {
       if (GAMEDEMO == 0) {
-        if ((*(u32 *)(*(i32 *)((char *)WORLD + 0x12c) + 0x64) & 0x1000000) ==
+        if ((*(u32 *)(WORLD->f12c_12c + 0x64) & 0x1000000) ==
             0) {
           ((LoadLevelFn004b4480)FUN_0060f100)(
-              g_unk009638ac(*(i32 *)((char *)WORLD + 0x12c)), -1, -1, 1);
+              g_unk009638ac(WORLD->f12c_12c), -1, -1, 1);
           if (Arcade != 0 && pause_i_pad != -1) {
             i32 other = pause_i_pad == 0;
             if (HubArcadePointGoals[((char)HubArcadeEntries[2].index)] > 0 &&
@@ -1802,8 +1802,8 @@ void FUN_004b4a70(MENU *menu) {
   g_unk009cae74 = 1;
   if (g_unk009c96e4 == 0) {
     char *world = (char *)WorldInfo_CurrentlyActive();
-    if (world != 0 && *(char **)(world + 0x53c4) != 0) {
-      char *saved = *(char **)(world + 0x53c4);
+    if (world != 0 && *(char **)&((WORLDINFO_s *)world)->f_53c4 != 0) {
+      char *saved = *(char **)&((WORLDINFO_s *)world)->f_53c4;
       *(f32 *)(saved + 0x7be4) = *(f32 *)(((char *)Game_) + 0x7be4);
       if (memcmp(saved, (char *)Game_, 0x7e18) != 0) {
         ReCalculateCompletionPoints();
@@ -1836,8 +1836,7 @@ void FUN_004b4c50(MENU *menu) {
     FUN_0061f8f0(
         HubFreePlayModel.f_0[0],
         ((GameObject_s *)Player[0]) != 0
-            ? *(IconDrawName **)((u8 *)((GameObject_s *)Player[0]) +
-                                 0x1144)
+            ? ((GameObject_s *)Player[0])->icon_name
             : 0,
         -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, first_alpha,
         first_alpha, 1, 0);
@@ -1846,8 +1845,7 @@ void FUN_004b4c50(MENU *menu) {
     FUN_0061f8f0(
         HubFreePlayModel.f_0[1],
         ((GameObject_s *)Player[1]) != 0
-            ? *(IconDrawName **)((u8 *)((GameObject_s *)Player[1]) +
-                                 0x1144)
+            ? ((GameObject_s *)Player[1])->icon_name
             : 0,
         ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, second_alpha,
         second_alpha, 1, 0);
@@ -1880,16 +1878,14 @@ void MenuDrawMiniKit(MENU *menu) {
   FUN_0061f8f0(
       HubFreePlayModel.f_0[0],
       ((GameObject_s *)Player[0]) != 0
-          ? *(IconDrawName **)((char *)((GameObject_s *)Player[0]) +
-                               0x1144)
+          ? ((GameObject_s *)Player[0])->icon_name
           : 0,
       -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, alpha, alpha, 1, 0);
   alpha = HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
   FUN_0061f8f0(
       HubFreePlayModel.f_0[1],
       ((GameObject_s *)Player[1]) != 0
-          ? *(IconDrawName **)((char *)((GameObject_s *)Player[1]) +
-                               0x1144)
+          ? ((GameObject_s *)Player[1])->icon_name
           : 0,
       ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, alpha, alpha, 1, 0);
   if (g_unk00acb6dc != 0) {
@@ -1977,8 +1973,7 @@ void FUN_004b54b0(MENU *menu) {
     FUN_0061f8f0(
         HubFreePlayModel.f_0[0],
         ((GameObject_s *)Player[0]) != 0
-            ? *(IconDrawName **)((u8 *)((GameObject_s *)Player[0]) +
-                                 0x1144)
+            ? ((GameObject_s *)Player[0])->icon_name
             : 0,
         -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, first_alpha,
         first_alpha, 1, 0);
@@ -1987,8 +1982,7 @@ void FUN_004b54b0(MENU *menu) {
     FUN_0061f8f0(
         HubFreePlayModel.f_0[1],
         ((GameObject_s *)Player[1]) != 0
-            ? *(IconDrawName **)((u8 *)((GameObject_s *)Player[1]) +
-                                 0x1144)
+            ? ((GameObject_s *)Player[1])->icon_name
             : 0,
         ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, second_alpha,
         second_alpha, 1, 0);
@@ -2158,8 +2152,7 @@ void FUN_004b5b60(MENU *menu) {
       CollectAllCharacters(0);
       FreePlay = 1;
       NextArea_FreePlay = 1;
-      FUN_0060f100(Area_FindNextPlayLevel(*(
-                       i16 *)((char *)&LDataList[g_unk009cac90->level] + 0x62)),
+      FUN_0060f100(Area_FindNextPlayLevel((&LDataList[g_unk009cac90->level])->index),
                    -1, -1, 1);
     }
   }

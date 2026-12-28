@@ -343,7 +343,7 @@ f32 g_unk0093af50[4] = {0.0f, 0.0f, -0.05f};
 // FUNCTION: LEGOBATMAN 0x0043da90
 void FUN_0043da90(Unk43d9d0Obj *o, f32 f) {
   f32 v[3];
-  *(i32 *)((char *)o + 0x134) = g_unk0093ae68;
+  o->f_134 = g_unk0093ae68;
   o->f140 = (u16)((f32)g_unk0093ae68 * FRAMETIME);
   NuMtxPreTranslate((numtx_s *)o, (nuvec_s *)g_unk0093af50);
   FUN_0043d9d0(o, f);
@@ -358,7 +358,7 @@ void FUN_0043da90(Unk43d9d0Obj *o, f32 f) {
 // from saga-pc legogame/game_obj.cpp (TiePart_Move)
 // FUNCTION: LEGOBATMAN 0x0043db90
 static void FUN_0043db90(Unk43d9d0Obj *o, f32 f) {
-  *(i32 *)((char *)o + 0x134) = -32768;
+  o->f_134 = -32768;
   o->f140 = (u16)(i32)(-32768.0 * FRAMETIME);
   FUN_0043d9d0(o, f);
 }
@@ -515,7 +515,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
           params.f3c_3c = (void (*)(void *))PartImpact_Brick;
           part = AddPart((AddPartParams *)&params);
           if (part != 0) {
-            *(f32 *)((char *)part + 0x100) =
+            ((PART_s *)part)->f100 =
                 qrand() * (1.0f / 65535.0f) * 2.0f + 7.0f;
           }
         }
@@ -561,7 +561,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
       params.f3c_3c = (void (*)(void *))PartImpact_Brick;
       part = AddPart((AddPartParams *)&params);
       if (part != 0) {
-        *(f32 *)((char *)part + 0x100) =
+        ((PART_s *)part)->f100 =
             qrand() * (1.0f / 65535.0f) * 2.0f + 3.0f;
       }
     }
@@ -660,7 +660,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
   }
   if (g_unk00960578 != -1 &&
       (obj->b9db == g_unk00960578 || (obj->f1418 & 0x4000) != 0)) {
-    AddPartDebris((partdebrissys_s *)*(void **)((char *)WORLD + 0x13c), 3,
+    AddPartDebris((partdebrissys_s *)WORLD->part_debris, 3,
                   &obj->pos80);
   }
 }
@@ -779,52 +779,52 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
   if (a != 0 && !(a[0x1fc] & 1)) {
     a = 0;
   }
-  if (*(f32 *)(t + 0x11cc) == 1.0f && *(f32 *)(t + 0x11d0) > 0.0f) {
-    if (a != 0 && !(a[0x1fc] & 0x80) && *(i8 *)(a + 0x9db) != 0x39) {
+  if (((GameObject_s *)t)->loc[24].m31 == 1.0f && ((GameObject_s *)t)->loc[24].m32 > 0.0f) {
+    if (a != 0 && !(a[0x1fc] & 0x80) && ((GameObject_s *)a)->context_id != 0x39) {
       damage = 0;
     }
   }
   if (a != 0 && (a[0x1fc] & 0x80)) {
-    AlertSurroundingCreatures((AiAlertObj *)a, (nuvec_s *)(a + 0x80), 1);
+    AlertSurroundingCreatures((AiAlertObj *)a, &((GameObject_s *)a)->v80, 1);
   }
-  GameAudio_PlaySfx(0x56, (nuvec_s *)(t + 0x80), GameAudio_GetPlrSfxBits(a), 0);
+  GameAudio_PlaySfx(0x56, &((GameObject_s *)t)->v80, GameAudio_GetPlrSfxBits(a), 0);
   if (t[0x1fc] & 0x80) {
     TakeHitRumble((GameObject_s *)t);
   }
   if (MiniCutCam != 0 && (t[0x1fc] & 0x80)) {
     damage = 0;
   }
-  if (*(u8 *)(t + 0x1321) > 0 && damage > 0) {
+  if (((GameObject_s *)t)->shield_hitpoints > 0 && damage > 0) {
     if ((t[0x1fc] & 0x80) && Player_HasInvincibility((GameObject_s *)t)) {
       damage = 0;
     }
-    health = *(u8 *)(t + 0x1321) - damage;
+    health = ((GameObject_s *)t)->shield_hitpoints - damage;
     if (health <= 0) {
-      PlaySfx("DDekaFlicker", (nuvec_s *)(t + 0x80));
-      *(f32 *)(t + 0x11d0) = 0.5f;
-      *(u8 *)(t + 0x1321) = 0;
-      *(f32 *)(t + 0x11cc) = 0.0f;
+      PlaySfx("DDekaFlicker", &((GameObject_s *)t)->v80);
+      ((GameObject_s *)t)->loc[24].m32 = 0.5f;
+      ((GameObject_s *)t)->shield_hitpoints = 0;
+      ((GameObject_s *)t)->loc[24].m31 = 0.0f;
       first_rumble = 0.8f;
       second_rumble = 0.3f;
     } else {
-      PlaySfx("DDekaHit", (nuvec_s *)(t + 0x80));
+      PlaySfx("DDekaHit", &((GameObject_s *)t)->v80);
       first_rumble = 0.5f;
-      *(u8 *)(t + 0x1321) = (u8)health;
+      ((GameObject_s *)t)->shield_hitpoints = (u8)health;
       second_rumble = 0.0f;
-      *(f32 *)(t + 0x11d0) = g_unk00941744;
+      ((GameObject_s *)t)->loc[24].m32 = g_unk00941744;
     }
     if (a != 0) {
       if (first_rumble > 0.0f) {
-        NewRumble(**(nupad_s ***)(a + 0x112c), first_rumble, 0);
+        NewRumble(*((GameObject_s *)a)->f_112c__, first_rumble, 0);
       }
       if (second_rumble > 0.0f) {
-        NewRumble(**(nupad_s ***)(a + 0x112c), second_rumble, 0);
+        NewRumble(*((GameObject_s *)a)->f_112c__, second_rumble, 0);
       }
     }
     return;
   }
   if (a != 0) {
-    NewBuzz(**(nupad_s ***)(a + 0x112c), 0.1f, 0);
+    NewBuzz(*((GameObject_s *)a)->f_112c__, 0.1f, 0);
   }
 }
 
@@ -2293,7 +2293,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     }
   }
 
-  GameAntinode_Update(*(void **)((u8 *)world + 0x5280));
+  GameAntinode_Update(*(void **)&world->game_antinode_sys);
   FUN_00449ff0();
 
   object = (UgoObj *)Obj;
@@ -2616,7 +2616,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
   show[0] = show[1] = 0;
   if ((g_unk00ab0938 != 0 ||
        (WORLD->area != 0 &&
-        ((*(u32 *)((u8 *)WORLD->area + 0x7c) & 4) | 0x100) == 4)) &&
+        ((WORLD->area->flags & 4) | 0x100) == 4)) &&
       Player[0] != 0 && ((UgoObj *)Player[0])->b1fc_7 && Player[1] != 0 &&
       ((UgoObj *)Player[1])->b1fc_7) {
     show[0] = show[1] = 1;
@@ -4417,7 +4417,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   if (object->b9db == g_unk009604e0 &&
       (((Unk005c2250CharData *)CDataList)[id].model_flags & 0x100000)) {
     saved = 1;
-    block = *(Unk005c2250Block *)((char *)object + 0x94c);
+    block = *(Unk005c2250Block *)&object->rows[0].min[0];
   }
   NewPlayerCharacter((char *)object, id, old_id, 1);
   RememberPlayerIDs(0, Player[0] != NULL ? Player[0]->type15b0 : -1,
@@ -4426,7 +4426,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
     Player_ToggledCharacterFn(object, left);
   }
   if (saved) {
-    *(Unk005c2250Block *)((char *)object + 0x94c) = block;
+    *(Unk005c2250Block *)&object->rows[0].min[0] = block;
   }
   object->f1234 = hold_time;
   if (sound != 0) {
@@ -5311,7 +5311,7 @@ void InteractiveDisplay::RenderOutlineCircle(_vuv_s const &centre, f32 r,
   const f32 *c = &centre.x;
   if (!(r <= 0.0f)) {
     i32 step = 0x10000 / segs;
-    FUN_006f5cc0(0xe, 5, (numtl_s *)mtl, (DLMtx *)((char *)this + 0x160));
+    FUN_006f5cc0(0xe, 5, (numtl_s *)mtl, (DLMtx *)&this->m160[0]);
     i32 a = 0;
     i32 b = step;
     do {
@@ -5546,7 +5546,7 @@ void InteractiveDisplay::RenderCurve(_vuv_s *points, i32 count, i32 p3,
       FUN_005c55a0((i32)cap_b, &d.x, &b.x, &b2.x);
     }
     if (!started) {
-      FUN_006f5cc0(0xc, 5, (numtl_s *)mtl, (DLMtx *)((char *)this + 0x160));
+      FUN_006f5cc0(0xc, 5, (numtl_s *)mtl, (DLMtx *)&this->m160[0]);
       started = 1;
     }
     f32 z = depth;
@@ -5622,7 +5622,7 @@ i32 InteractiveDisplay::RenderText(char *str, VuVec const &pos, f32 lh, i32 p5,
   m[13] = out[1];
   m[14] = out[2];
   m[15] = 1.0f;
-  f32 s = GetTextScaleMultiplier() * *(f32 *)((char *)this + 0xa0) * lh;
+  f32 s = GetTextScaleMultiplier() * this->fa0 * lh;
   if (nodraw == 0) {
     DynamicMaterialManager::IsDynamicMaterial(0);
     MatrixText(InteractiveDisplayQFont3DZ, (u8 *)str, 0.0f, 0.0f, 0.0f, s, s,

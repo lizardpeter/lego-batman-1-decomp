@@ -1492,17 +1492,17 @@ void FUN_00585e20(char page) {
 // FUNCTION: LEGOBATMAN 0x00585ee0
 void FUN_00585ee0(i32 index, f32 scale) {
   char *p = (char *)&part_types[index];
-  *(f32 *)(p + 0xb4) *= scale;
-  *(f32 *)(p + 0xb8) *= scale;
-  *(f32 *)(p + 0xc4) *= scale;
-  *(f32 *)(p + 0xc8) *= scale;
-  *(f32 *)(p + 0xd4) *= scale;
-  *(f32 *)(p + 0xd8) *= scale;
-  *(f32 *)(p + 0xdc) *= scale;
-  *(f32 *)(p + 0xe0) *= scale;
-  *(f32 *)(p + 0xe4) *= scale;
-  *(f32 *)(p + 0xe8) *= scale;
-  *(f32 *)(p + 0x15c) *= scale;
+  ((PARTTYPE_s *)p)->particle_scale *= scale;
+  ((PARTTYPE_s *)p)->effect_scale *= scale;
+  ((PARTTYPE_s *)p)->speed *= scale;
+  ((PARTTYPE_s *)p)->gravity *= scale;
+  ((PARTTYPE_s *)p)->position_random.min[0] *= scale;
+  ((PARTTYPE_s *)p)->position_random.min[1] *= scale;
+  ((PARTTYPE_s *)p)->position_random.min[2] *= scale;
+  ((PARTTYPE_s *)p)->velocity_random.min[0] *= scale;
+  ((PARTTYPE_s *)p)->velocity_random.min[1] *= scale;
+  ((PARTTYPE_s *)p)->velocity_random.min[2] *= scale;
+  ((PARTTYPE_s *)p)->maximum_distance *= scale;
 }
 
 struct AddPartLightData {

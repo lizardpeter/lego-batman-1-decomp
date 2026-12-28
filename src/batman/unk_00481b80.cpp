@@ -50,7 +50,7 @@ void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count) {
   if (id != -1) {
     debris_object_switches[id] = visible;
     Unk_SetWorldFlagBit(
-        *(UnkBitWorld **)((char *)WorldInfo_CurrentlyActive() + 0x134), id,
+        *(UnkBitWorld **)&WorldInfo_CurrentlyActive()->level_progress, id,
         visible);
   }
 }
@@ -75,7 +75,7 @@ void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
   if (id != -1) {
     debris_object_switches[id] = visible;
     Unk_SetWorldFlagBit(
-        *(UnkBitWorld **)((char *)WorldInfo_CurrentlyActive() + 0x134), id,
+        *(UnkBitWorld **)&WorldInfo_CurrentlyActive()->level_progress, id,
         visible);
   }
 }
@@ -341,20 +341,20 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
     }
   } else if (name != 0) {
     if (((char *)Player[0]) != 0 &&
-        (*(u32 *)(((char *)Player[0]) + 0x1fc) & 0x1000) &&
-        *(u8 *)(((char *)Player[0]) + 0x257) == 0 &&
-        *(u8 *)(((char *)Player[0]) + 0x3c8) != 0xff) {
-      char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
-                *(u8 *)(((char *)Player[0]) + 0x3c8) * 0xa8;
+        (Player[0]->flags1fc & 0x1000) &&
+        Player[0]->dead == 0 &&
+        Player[0]->b3c8 != 0xff) {
+      char *c = (char *)(*(char **)(*(char **)&((WORLDINFO_s *)world)->aiSys2bf8 + 0x224)) +
+                Player[0]->b3c8 * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
         ReleaseTakeOver((GameObject_s *)Player[0], 0);
     }
     if (((char *)Player[1]) != 0 &&
-        (*(u32 *)(((char *)Player[1]) + 0x1fc) & 0x1000) &&
-        *(u8 *)(((char *)Player[1]) + 0x257) == 0 &&
-        *(u8 *)(((char *)Player[1]) + 0x3c8) != 0xff) {
-      char *c = (char *)(*(char **)(*(char **)(world + 0x2bf8) + 0x224)) +
-                *(u8 *)(((char *)Player[0]) + 0x3c8) * 0xa8;
+        (Player[1]->flags1fc & 0x1000) &&
+        Player[1]->dead == 0 &&
+        Player[1]->b3c8 != 0xff) {
+      char *c = (char *)(*(char **)(*(char **)&((WORLDINFO_s *)world)->aiSys2bf8 + 0x224)) +
+                Player[0]->b3c8 * 0xa8;
       if (c != 0 && NuStrICmp(c, name) == 0)
         ReleaseTakeOver((GameObject_s *)Player[1], 0);
     }

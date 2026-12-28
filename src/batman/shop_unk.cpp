@@ -1303,8 +1303,8 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     g_unk009ccd14 = 0;
     BuyShopItem(shop, items, idx, 0);
     *(f32 *)(shop + 0x13f0) = 0.0f;
-    if (world != 0 && *(char **)(world + 0x53c4) != 0) {
-      char *saved = *(char **)(world + 0x53c4);
+    if (world != 0 && *(char **)&((WORLDINFO_s *)world)->f_53c4 != 0) {
+      char *saved = *(char **)&((WORLDINFO_s *)world)->f_53c4;
       *(f32 *)(saved + 0x7be4) = *(f32 *)(((char *)Game_) + 0x7be4);
       if (memcmp(saved, (char *)Game_, 0x7e18) != 0) {
         g_unk009c96e4 = 1;
@@ -1465,7 +1465,7 @@ char *FUN_004e8c40(i32 kind, i32 index, char *obj) {
 // FUNCTION: LEGOBATMAN 0x004e8d00
 i32 Unk004e8d00(i32 kind, WORLDINFO_s *obj_) {
   char *obj = (char *)obj_;
-  char *p = *(char **)(obj + 0x53b0);
+  char *p = *(char **)&((WORLDINFO_s *)obj)->shop;
   if (p == 0) {
     return 0;
   }
@@ -2412,12 +2412,12 @@ void FUN_004ec310(void) {
 void FUN_004ec4d0(void) {
   char *w = (char *)WorldInfo_CurrentlyActive();
   char *p = (char *)WORLD->shop;
-  if (p != 0 && *(short **)(p + 0x614) != 0) {
-    i32 n = **(short **)(p + 0x614);
+  if (p != 0 && ((Unk004e8d90Shop *)p)->f_614 != 0) {
+    i32 n = *((Unk004e8d90Shop *)p)->f_614;
     i32 ang;
     i32 k;
-    if (n > *(i32 *)(p + 0x628)) {
-      n = *(i32 *)(p + 0x628);
+    if (n > ((Unk004e8d90Shop *)p)->f_628) {
+      n = ((Unk004e8d90Shop *)p)->f_628;
     }
     ang = (u16)(i32)(NuFmod(GameTimer.time_elapsed, 5.0f) / 5.0 * 65536.0);
     for (k = 0; k < n; k++, ang += 0xaaa) {
@@ -2443,11 +2443,11 @@ void FUN_004ec4d0(void) {
           }
         }
         sp[0] = &((WORLDINFO_s *)w)->lev_objs[0xb4].special;
-        a = (*(u16 **)(p + 0xc78))[k];
+        a = (((Unk004e8d90Shop *)p)->f_c78)[k];
       }
       NuMtxSetRotationY((numtx_s *)&mtx, a);
       NuMtxTranslate((numtx_s *)&mtx,
-                     &(*(nuvec_s **)(*(char **)(p + 0x614) + 8))[k]);
+                     &(*(nuvec_s **)(*(char **)&((Unk004e8d90Shop *)p)->f_614 + 8))[k]);
       for (i32 j = 0; j < 2; j++) {
         if (sp[j] != 0 && NuSpecialExistsFn((nuhspecial_s *)sp[j]) != 0) {
           NuSpecialDrawAt((nuhspecial_s *)sp[j], (numtx_s *)&mtx);
@@ -2614,7 +2614,7 @@ i32 __fastcall FUN_004ecb80(char *s) {
     }
     break;
   case 0:
-    index = *(i32 *)(s + 0x1344);
+    index = ((Unk004e8d90Shop *)s)->f1344;
     e = &((Unk004e8d90Shop *)s)->i80[index];
     if (Unk004e8160Inline(((Unk004e8d90Shop *)s)->i80, index) &&
         e->unlocked != 1) {
@@ -2622,7 +2622,7 @@ i32 __fastcall FUN_004ecb80(char *s) {
     }
     break;
   case 2:
-    index = *(i32 *)(s + 0x137c);
+    index = ((Unk004e8d90Shop *)s)->f_137c;
     e = &((Unk004e8d90Shop *)s)->i74[index];
     if (Unk004e8160Inline(((Unk004e8d90Shop *)s)->i74, index)) {
       char c = *(char *)(*(char **)((CHEATSYSTEM_s *)CheatSystem) +
@@ -2638,13 +2638,13 @@ i32 __fastcall FUN_004ecb80(char *s) {
   default:
     break;
   case 4:
-    index = *(i32 *)(s + 0x13b4);
+    index = ((Unk004e8d90Shop *)s)->f_13b4;
     if (FUN_0061d770(index)) {
       return 1;
     }
     break;
   case 5:
-    index = *(i32 *)(s + 0x13d0);
+    index = ((Unk004e8d90Shop *)s)->f13d0;
     e = &((Unk004e8d90Shop *)s)->i8c[index];
     if (Unk004e8160Inline(((Unk004e8d90Shop *)s)->i8c, index)) {
       char c = *(char *)(*(char **)((CHEATSYSTEM_s *)CheatSystem) +
@@ -3831,12 +3831,12 @@ i32 FUN_004efda0(nuvec_s *pos, nuvec_s *target) {
   if (mode != -1) {
     Unk004efda0Obj *obj;
     if (mode == 1) {
-      obj = *(Unk004efda0Obj **)(p + 0x630);
+      obj = ((ShopSub *)p)->f_630;
     } else if (mode == 4) {
-      obj = *(Unk004efda0Obj **)(p + 0x644);
+      obj = ((ShopSub *)p)->f_644;
     } else if (mode == 2) {
-      obj = *(Unk004efda0Obj **)(p + 0x610);
-      Unk004efda0List *list = *(Unk004efda0List **)(p + 0x614);
+      obj = ((ShopSub *)p)->f_610;
+      Unk004efda0List *list = ((ShopSub *)p)->f_614;
       if (list != 0 && g_unk009ccd30 < list->count) {
         if (target != 0) {
           *target = list->points[g_unk009ccd30];
@@ -3847,7 +3847,7 @@ i32 FUN_004efda0(nuvec_s *pos, nuvec_s *target) {
         return 1;
       }
     } else if (mode == 3) {
-      obj = *(Unk004efda0Obj **)(p + 0x100);
+      obj = ((ShopSub *)p)->f_100;
     } else {
       return 0;
     }

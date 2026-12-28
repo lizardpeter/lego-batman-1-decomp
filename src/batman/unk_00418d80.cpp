@@ -152,7 +152,7 @@ static void Unk418ef0(u8 *obj, nuvec_s *out, i32 arg) {
     nuvec_s d1, d2;
     f32 inv;
     NuVecSub((nuvec_s *)&d1, (nuvec_s *)b, (nuvec_s *)a);
-    NuVecSub((nuvec_s *)&d2, (nuvec_s *)b, (nuvec_s *)(obj + 0x5c));
+    NuVecSub((nuvec_s *)&d2, (nuvec_s *)b, &((GameObject_s *)obj)->position);
     inv = 1.0f / NuVecMagVU0((nuvec_s *)&d1);
     d1.x = NuFabs(a->x - b->x) * inv;
     d1.y = NuFabs(a->y - b->y) * inv;

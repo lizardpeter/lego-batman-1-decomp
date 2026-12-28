@@ -622,7 +622,7 @@ struct List006662d0 {
 GIZFLOCK *GizFlock_FindByName(const char *name) {
   WORLDINFO_s *wi = WorldInfo_CurrentlyActive();
   sGizFlockSys *sys;
-  if (wi == NULL || (sys = *(sGizFlockSys **)((char *)wi + 0x4818)) == NULL) {
+  if (wi == NULL || (sys = wi->gizflock_sys) == NULL) {
     return NULL;
   }
   i32 i;
@@ -645,7 +645,7 @@ Ent006662d0 *GizFlock_FindAntinodeByName(const char *name) {
   List006662d0 *l;
   i32 i;
   if (wi != 0) {
-    l = *(List006662d0 **)((char *)wi + 0x4818);
+    l = *(List006662d0 **)&wi->gizflock_sys;
     if (l != 0) {
       for (i = 0; i < l->a_count; i++) {
         if (NuStrCmp(l->a[i].name, name) == 0) {
@@ -800,7 +800,7 @@ extern i32 LEGO_SPLINETYPE_FLOCK;
 void GizFlock_CalcSplineLengths(WORLDINFO_s *p_) {
   char *p = (char *)p_;
   if (p != 0) {
-    char *s = *(char **)(p + 0x4818);
+    char *s = *(char **)&((WORLDINFO_s *)p)->gizflock_sys;
     if (s != 0) {
       u32 n = edSpline_GetNumSplines((WORLDINFO_s *)p);
       f32 *acc = *(f32 **)(s + 0x30);
@@ -834,7 +834,7 @@ void GizFlock_CalcSplineLengths(WORLDINFO_s *p_) {
 void GizFlockSpline_SetLengthPtr(WORLDINFO_s *p_, i32 *q) {
   char *p = (char *)p_;
   if (p != 0) {
-    char *s = *(char **)(p + 0x4818);
+    char *s = *(char **)&((WORLDINFO_s *)p)->gizflock_sys;
     if (s != 0) {
       u32 n = edSpline_GetNumSplines((WORLDINFO_s *)p);
       i32 acc = *(i32 *)(s + 0x30);
@@ -1780,13 +1780,13 @@ static void GizFlock_UpdateBoids(GIZFLOCK *flocks, u16 count,
 // FUNCTION: LEGOBATMAN 0x0066b740
 void GizFlock_UpdateAllBoids(void *unused, sGizFlockSys *sys, f32) {
   u8 *p = (u8 *)sys;
-  if (*(u16 *)(p + 4) != 0) {
-    GizFlock_UpdateBoids(*(GIZFLOCK **)p, *(u16 *)(p + 4), sys);
+  if (((sGizFlockSys *)p)->count != 0) {
+    GizFlock_UpdateBoids(*(GIZFLOCK **)p, ((sGizFlockSys *)p)->count, sys);
   }
-  if (*(u16 *)(p + 0x10) != 0) {
-    GizFlock_UpdateBoids(*(GIZFLOCK **)(p + 0xc), *(u16 *)(p + 0x10), sys);
+  if (((sGizFlockSys *)p)->dyn_count != 0) {
+    GizFlock_UpdateBoids(((sGizFlockSys *)p)->dyn_flocks, ((sGizFlockSys *)p)->dyn_count, sys);
   }
-  *(u16 *)(p + 0x2c) = 0;
+  ((sGizFlockSys *)p)->w2c = 0;
 }
 
 #include "../batman/unk_0041d1c0_api.h"

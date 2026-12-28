@@ -264,7 +264,7 @@ extern GIZAIMESSAGESYS_s *gizaimessagesys;
 // FUNCTION: LEGOBATMAN 0x00507640
 void EvilHarbourA_Reset(WORLDINFO_s *world) {
   g_unk009cebd8.turret = GizTurret_FindByName(
-      *(GIZTURRETSYS_s **)((u8 *)world + 0x47cc), "turret2");
+      world->giz_turret_sys, "turret2");
   g_unk009cebd8.f_4 =
       GizObstacle_FindByName(WORLD->giz_obstacle_sys, "PENG_SILO_1");
   g_unk009cebd8.message = CheckGizAIMessage(gizaimessagesys, "Onspotlight", 0);
@@ -293,16 +293,16 @@ struct GIZTURRET_s {
 void EvilHarbourA_Update(WORLDINFO_s *world) {
   if (g_unk009cebd8.area != 0 && NuSpecialExistsFn(&g_unk009cebd8.f_c)) {
     nuvec_s *pos = NuSpecialGetDrawPos(&g_unk009cebd8.f_c);
-    *(f32 *)((u8 *)g_unk009cebd8.area + 0x10) = pos->x;
-    *(f32 *)((u8 *)g_unk009cebd8.area + 0x18) = pos->z;
+    g_unk009cebd8.area->position.min[0] = pos->x;
+    g_unk009cebd8.area->position.min[2] = pos->z;
   }
   FUN_00507100();
-  if (*(f32 *)((u8 *)g_unk009cebd8.message + 0x28) == 1.0f) {
-    g_unk009cebd8.target = *(u8 **)((u8 *)world->aiSys2bf8 + 0x1698);
-  } else if (*(f32 *)((u8 *)g_unk009cebd8.message + 0x28) == 2.0f) {
-    g_unk009cebd8.target = *(u8 **)((u8 *)world->aiSys2bf8 + 0x169c);
+  if (g_unk009cebd8.message->value == 1.0f) {
+    g_unk009cebd8.target = *(u8 **)&world->aiSys2bf8->player_1;
+  } else if (g_unk009cebd8.message->value == 2.0f) {
+    g_unk009cebd8.target = *(u8 **)&world->aiSys2bf8->player_2;
   }
-  if (*(f32 *)((u8 *)g_unk009cebd8.message + 0x28) != 0.0f &&
+  if (g_unk009cebd8.message->value != 0.0f &&
       !g_unk009cebd8.turret->f13a_5) {
     SearchLight_UpdateTarget((Obj00507520 *)&g_unk009cebd8.turret,
                              (WORLDINFO_s *)world);
@@ -330,7 +330,7 @@ void EvilHarbourA_End(WORLDINFO_s *world) {
 // FUNCTION: LEGOBATMAN 0x005078b0
 void EvilHarbourB_Reset(WORLDINFO_s *world) {
   g_unk009ceb88.turret = GizTurret_FindByName(
-      *(GIZTURRETSYS_s **)((u8 *)world + 0x47cc), "BEAM_TURR1");
+      world->giz_turret_sys, "BEAM_TURR1");
   g_unk009ceb88.f_4 =
       GizObstacle_FindByName(WORLD->giz_obstacle_sys, "PUSHSWITCH_3");
   g_unk009ceb88.message = CheckGizAIMessage(gizaimessagesys, "Onspotlight1", 0);
@@ -340,7 +340,7 @@ void EvilHarbourB_Reset(WORLDINFO_s *world) {
     g_unk009ceb88.packet = ((TORPEDOPACKET_s *)GetTorpedoPacket());
   }
   g_unk009cebb0.turret = GizTurret_FindByName(
-      *(GIZTURRETSYS_s **)((u8 *)world + 0x47cc), "BEAM_TERR2");
+      world->giz_turret_sys, "BEAM_TERR2");
   g_unk009cebb0.f_4 =
       GizObstacle_FindByName(WORLD->giz_obstacle_sys, "PUSHSWITCH_4");
   g_unk009cebb0.message = CheckGizAIMessage(gizaimessagesys, "Onspotlight2", 0);
@@ -355,31 +355,31 @@ void EvilHarbourB_Reset(WORLDINFO_s *world) {
 void EvilHarbourB_Update(WORLDINFO_s *world) {
   if (g_unk009ceb88.area != 0 && NuSpecialExistsFn(&g_unk009ceb88.f_c)) {
     nuvec_s *pos = NuSpecialGetDrawPos(&g_unk009ceb88.f_c);
-    *(f32 *)((u8 *)g_unk009ceb88.area + 0x10) = pos->x;
-    *(f32 *)((u8 *)g_unk009ceb88.area + 0x18) = pos->z;
+    g_unk009ceb88.area->position.min[0] = pos->x;
+    g_unk009ceb88.area->position.min[2] = pos->z;
   }
   if (g_unk009cebb0.area != 0 && NuSpecialExistsFn(&g_unk009cebb0.f_c)) {
     nuvec_s *pos = NuSpecialGetDrawPos(&g_unk009cebb0.f_c);
-    *(f32 *)((u8 *)g_unk009cebb0.area + 0x10) = pos->x;
-    *(f32 *)((u8 *)g_unk009cebb0.area + 0x18) = pos->z;
+    g_unk009cebb0.area->position.min[0] = pos->x;
+    g_unk009cebb0.area->position.min[2] = pos->z;
   }
   FUN_00507100();
-  if (*(f32 *)((u8 *)g_unk009ceb88.message + 0x28) == 1.0f) {
-    g_unk009ceb88.target = *(u8 **)((u8 *)world->aiSys2bf8 + 0x1698);
-  } else if (*(f32 *)((u8 *)g_unk009ceb88.message + 0x28) == 2.0f) {
-    g_unk009ceb88.target = *(u8 **)((u8 *)world->aiSys2bf8 + 0x169c);
+  if (g_unk009ceb88.message->value == 1.0f) {
+    g_unk009ceb88.target = *(u8 **)&world->aiSys2bf8->player_1;
+  } else if (g_unk009ceb88.message->value == 2.0f) {
+    g_unk009ceb88.target = *(u8 **)&world->aiSys2bf8->player_2;
   }
-  if (*(f32 *)((u8 *)g_unk009cebb0.message + 0x28) == 1.0f) {
-    g_unk009cebb0.target = *(u8 **)((u8 *)world->aiSys2bf8 + 0x1698);
-  } else if (*(f32 *)((u8 *)g_unk009cebb0.message + 0x28) == 2.0f) {
-    g_unk009cebb0.target = *(u8 **)((u8 *)world->aiSys2bf8 + 0x169c);
+  if (g_unk009cebb0.message->value == 1.0f) {
+    g_unk009cebb0.target = *(u8 **)&world->aiSys2bf8->player_1;
+  } else if (g_unk009cebb0.message->value == 2.0f) {
+    g_unk009cebb0.target = *(u8 **)&world->aiSys2bf8->player_2;
   }
 
-  if (*(f32 *)((u8 *)g_unk009ceb88.message + 0x28) != 0.0f &&
+  if (g_unk009ceb88.message->value != 0.0f &&
       !(g_unk009ceb88.turret->flags & 0x20)) {
     SearchLight_UpdateTarget((Obj00507520 *)&g_unk009ceb88.turret,
                              (WORLDINFO_s *)world);
-    *(u32 *)((u8 *)g_unk009ceb88.f_4 + 0xc8) &= ~1;
+    g_unk009ceb88.f_4->flags &= ~1;
   } else if (g_unk009ceb88.target != 0 && g_unk009ceb88.target[0x257] == 0 &&
              (g_unk009ceb88.packet == 0 ||
               !(((TORPEDOPACKET_s *)g_unk009ceb88.packet)->field_08 > 5.5f)) &&
@@ -391,16 +391,16 @@ void EvilHarbourB_Update(WORLDINFO_s *world) {
   } else {
     ((TORPEDOPACKET_s *)g_unk009ceb88.packet)->p84 = 0;
     g_unk009ceb88.turret->flags &= ~2;
-    *(u32 *)((u8 *)g_unk009ceb88.f_4 + 0xc8) |= 1;
+    g_unk009ceb88.f_4->flags |= 1;
     g_unk009ceb88.target = 0;
     g_unk009ceb88.f_24 = 0;
   }
 
-  if (*(f32 *)((u8 *)g_unk009cebb0.message + 0x28) != 0.0f &&
+  if (g_unk009cebb0.message->value != 0.0f &&
       !(g_unk009cebb0.turret->flags & 0x20)) {
     SearchLight_UpdateTarget((Obj00507520 *)&g_unk009cebb0.turret,
                              (WORLDINFO_s *)world);
-    *(u32 *)((u8 *)g_unk009cebb0.f_4 + 0xc8) &= ~1;
+    g_unk009cebb0.f_4->flags &= ~1;
   } else if (g_unk009cebb0.target != 0 && g_unk009cebb0.target[0x257] == 0 &&
              !(((TORPEDOPACKET_s *)g_unk009cebb0.packet)->field_08 > 5.5f) &&
              (g_unk009cebb0.f_24 == 0 ||
@@ -411,7 +411,7 @@ void EvilHarbourB_Update(WORLDINFO_s *world) {
   } else {
     ((TORPEDOPACKET_s *)g_unk009cebb0.packet)->p84 = 0;
     g_unk009cebb0.turret->flags &= ~2;
-    *(u32 *)((u8 *)g_unk009cebb0.f_4 + 0xc8) |= 1;
+    g_unk009cebb0.f_4->flags |= 1;
     g_unk009cebb0.target = 0;
     g_unk009cebb0.f_24 = 0;
   }
@@ -450,7 +450,7 @@ extern GIZAIMESSAGE_s *g_unk507d70_attack_message;
 // FUNCTION: LEGOBATMAN 0x00507d70
 void EvilHarbourC_Reset(WORLDINFO_s *world) {
   g_unk009ceaf0.f_0 = GizTurret_FindByName(
-      *(GIZTURRETSYS_s **)((u8 *)world + 0x47cc), "turret1");
+      world->giz_turret_sys, "turret1");
   g_unk009ceaf0.f_8 = CheckGizAIMessage(gizaimessagesys, "Onspotlight1", 0);
   g_unk009ceaf0.f_18 = AISysFindArea(world->aiSys2bf8, "Spot1");
   NuSpecialFind(world->scn140, &g_unk009ceaf0.f_c, "detect1", 1);
@@ -458,7 +458,7 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
     g_unk009ceaf0.f_1c = (TORPEDOPACKET_s *)GetTorpedoPacket();
   }
   g_unk009ceaf0.f_28 = GizTurret_FindByName(
-      *(GIZTURRETSYS_s **)((u8 *)world + 0x47cc), "turret4");
+      world->giz_turret_sys, "turret4");
   g_unk009ceaf0.f_30 = CheckGizAIMessage(gizaimessagesys, "Onspotlight2", 0);
   g_unk009ceaf0.f_40 = AISysFindArea(world->aiSys2bf8, "Spot2");
   NuSpecialFind(world->scn140, &g_unk009ceaf0.f_34, "detect2", 1);
@@ -466,7 +466,7 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
     g_unk009ceaf0.f_44 = (TORPEDOPACKET_s *)GetTorpedoPacket();
   }
   g_unk009ceaf0.f_50 = GizTurret_FindByName(
-      *(GIZTURRETSYS_s **)((u8 *)world + 0x47cc), "turret3");
+      world->giz_turret_sys, "turret3");
   g_unk009ceaf0.f_58 = CheckGizAIMessage(gizaimessagesys, "Onspotlight3", 0);
   g_unk009ceaf0.f_68 = AISysFindArea(world->aiSys2bf8, "Spot3");
   NuSpecialFind(world->scn140, &g_unk009ceaf0.f_5c, "detect3", 1);
@@ -493,7 +493,7 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
         (nuinstanim_s *)NuSpecialGetInstAnim(&LevHSpecial[5]);
   }
   if (g_unk009c9fd0.f_0_3 != 0) {
-    g_unk507d70_boss_state = *(i8 *)((u8 *)g_unk009c9fd0.f_0_3 + 0x15c7);
+    g_unk507d70_boss_state = g_unk009c9fd0.f_0_3->current_hp;
   } else {
     g_unk507d70_boss_state = 1;
   }
@@ -560,7 +560,7 @@ void EvilHarbourC_Update(WORLDINFO_s *world) {
   FUN_00507100();
   void *message = 0;
   if (g_unk009c9fd0.f_0_3 != 0) {
-    g_unk507d70_boss_state = *(i8 *)((u8 *)g_unk009c9fd0.f_0_3 + 0x15c7);
+    g_unk507d70_boss_state = g_unk009c9fd0.f_0_3->current_hp;
   } else {
     g_unk507d70_boss_state = 1;
   }
@@ -635,15 +635,15 @@ void EvilHarbourC_Update(WORLDINFO_s *world) {
             ((GIZAIMESSAGE_s *)g_unk507d70_attack_message);
         if ((attack->value == 1.0f && (i32)entry->target == world->aiSys2bf8->f1698) ||
             (attack->value == 2.0f && (i32)entry->target == world->aiSys2bf8->f169c)) {
-          *(void **)((char *)entry->packet + 0x84) = g_unk009ca23c.f_c;
+          *(void **)&entry->packet->field_84 = g_unk009ca23c.f_c;
           entry->packet->field_04 = 1;
         } else {
           SearchLight_Reticule((Obj00507460B *)entry, (WORLDINFO_s *)world);
         }
       } else {
-        *(void **)((char *)entry->packet + 0x84) = 0;
+        *(void **)&entry->packet->field_84 = 0;
         entry->turret->flags &= 0xfffd;
-        *(void **)((char *)entry->packet + 0x84) = 0;
+        *(void **)&entry->packet->field_84 = 0;
         entry->target = 0;
         entry->spotlight_light = 0;
       }
@@ -655,7 +655,7 @@ void EvilHarbourC_Update(WORLDINFO_s *world) {
           g_unk009ca23c.f_c->flags &= 0xfffff7ff;
           entry->turret->fe4 = 0;
           entry->turret->flags &= 0xfffd;
-          *(void **)((char *)entry->packet + 0x84) = 0;
+          *(void **)&entry->packet->field_84 = 0;
         }
       }
       n++;

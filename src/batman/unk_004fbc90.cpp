@@ -357,7 +357,7 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
   for (index = 0; index < object->packet_114c->count; ++index) {
     cos_y = NuCosApprox(object->packet_114c->pickup_flags[index]);
     if (object->s15b0 == g_unk009364fc &&
-        *(u32 *)((char *)WORLD + 0x12c) == ((u32)g_unk009ca8c0)) {
+        WORLD->f12c_12c_ == ((u32)g_unk009ca8c0)) {
       i32 locator =
           *(i8 *)(*(char **)(object->character_data_54_ + 0x24) + object->bolt_fire_phase + 0x1ee);
       if (locator >= 0 && *(i32 *)(object->f50 + locator * 4 + 0x14) != 0) {
@@ -1094,7 +1094,7 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
       (obj->player_index == -1 || (obj->flags1fc & 0x80) != 0) &&
       obj->packet_114c->count > 0 && obj->packet_114c->pickup_timer >= (f64)0.4f) {
     if (obj->s15b0 == g_unk009364fc &&
-        *(u32 *)((char *)WORLD + 0x12c) == ((u32)g_unk009ca8c0)) {
+        WORLD->f12c_12c_ == ((u32)g_unk009ca8c0)) {
       obj->bolt_fire_phase ^= 1;
     }
     GameAudio_PlaySfx(0xc8, &obj->v80, 0, 0);
@@ -1199,7 +1199,7 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
   if (type == NULL) {
     return;
   }
-  f32 range = *(f32 *)((char *)type + 0x14) * *(f32 *)((char *)type + 0x10);
+  f32 range = type->duration * type->speed;
   range *= range;
   void *target;
   u8 target_type;
@@ -1208,7 +1208,7 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
     target_type = obj->packet_114c->target_type;
   } else {
     target = Unk_004fcca0((WORLDINFO_s *)WORLD, &obj->position, range,
-                          &target_type, *(u64 *)((char *)type + 0x58),
+                          &target_type, type->flags,
                           (GameObject_s *)obj);
   }
   if (target != NULL) {
@@ -1260,7 +1260,7 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
       break;
     }
     if (position != NULL) {
-      f64 scale = WORLD->area != 0 ? *(f32 *)((char *)WORLD->area + 0xb8)
+      f64 scale = WORLD->area != 0 ? WORLD->area->icon_scale
                                    : AreaPickupScale;
       void *message = AddGameMessage("X", position, scale * g_unk00960ce8, 0,
                                      0.0f, 0xff, 0, 0xff, 0x10c7, 0.0f);

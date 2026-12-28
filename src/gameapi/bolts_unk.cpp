@@ -1730,7 +1730,7 @@ static i32 Bolt_HitPlatformPrivate(BOLT *bolt, u8 *processed) {
       GameAudio_PlaySfx(0x3b, &bolt->position, 0, 0);
   }
   if ((bolt->hit_flags & 0x800) != 0 &&
-      GizmoSys_BoltHitPlat((GIZMOSYS_s *)*(void **)((u8 *)WORLD + 0x2b0c),
+      GizmoSys_BoltHitPlat((GIZMOSYS_s *)WORLD->gizmo_sys,
                            ((WORLDINFO_s *)WORLD), (BOLT_s *)bolt,
                            processed) != 0)
     return 1;
@@ -2995,7 +2995,7 @@ void Bolt_Init(BOLT *bolt, NETMESSAGE &message) {
                                         bolt->owner->use_action == 5))) &&
               ((bolt->hit_platform != -1 &&
                 Bolt_HitPlatformPrivate(bolt, NULL)) ||
-               GizmoSys_BoltHit(*(GIZMOSYS_s **)((u8 *)world + 0x2b0c), world,
+               GizmoSys_BoltHit(world->gizmoSys2b0c, world,
                                 (bolt_s *)bolt, points,
                                 &bolt->bounds_min, &bolt->bounds_max,
                                 bolt->collision_radius, NULL) ||

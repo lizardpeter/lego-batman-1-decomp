@@ -195,7 +195,7 @@ void GizActions_GoToNewLevel(GIZFLOW_s *unused0, FLOWBOX_s *unused1,
     }
   }
   if (FreePlay == 0 && cutscene != 0 &&
-      NewCutScene(0, (cutsys_s *)*(void **)((u8 *)WORLD + 0x2af0), cutscene,
+      NewCutScene(0, (cutsys_s *)WORLD->cutscene_sys, cutscene,
                   0) != 0)
     return;
   if (netclient == 0) {
@@ -635,10 +635,10 @@ void GizActions_GetNextSignalSuit(void *flow, void *box, char **params,
   if (obj != 0) {
     char *pp[2];
     pp[0] = ((GameObject_s *)Player[0])
-                ? *(char **)((char *)((GameObject_s *)Player[0]) + 0x1144)
+                ? ((GameObject_s *)Player[0])->item
                 : 0;
     pp[1] = ((GameObject_s *)Player[1])
-                ? *(char **)((char *)((GameObject_s *)Player[1]) + 0x1144)
+                ? ((GameObject_s *)Player[1])->item
                 : 0;
     *(char **)(obj + 0x8c) = Unk_NextItem(*(char **)(obj + 0x8c));
     i32 n = ((ItemTable *)g_itemTable)->count;
@@ -780,7 +780,7 @@ void GizActions_CanTakeOver(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
       disable = 1;
   }
   if (obj != 0) {
-    if (disable != 0 && *(i32 *)((char *)obj + 0x1158) != 0)
+    if (disable != 0 && obj->f1158 != 0)
       ReleaseTakeOver(obj, 0);
     if (can_take_over == 0) {
       if (WORLD->grabber_sys != 0)
@@ -808,7 +808,7 @@ void GizActions_SetRailSpecial(void *flow, void *box, char **params,
     } else if ((s = NuStrIStr(params[i], "special")) != 0) {
       i32 len = NuStrLen("special");
       name = s + len + 1;
-      void *scene = *(void **)(world + 0x140);
+      void *scene = ((WORLDINFO_s *)world)->scn140_140;
       NuSpecialFind((nugscn_s *)scene, &special, name, 0);
     } else if (NuStrICmp(params[i], "jump") == 0) {
       jump = 1;
@@ -818,14 +818,14 @@ void GizActions_SetRailSpecial(void *flow, void *box, char **params,
     if (name != 0) {
       if (NuSpecialExistsFn(&special)) {
         *(f32 *)((char *)NuSpecialGetInstAnim(&special) + 0x4c) = 1.0f;
-        Rail_SetRailSpecial((EntryList00632630 *)*(void **)(world + 0x528c),
+        Rail_SetRailSpecial((EntryList00632630 *)((WORLDINFO_s *)world)->f528c,
                             player_id, (u32 *)&special);
       } else {
-        Rail_SetRailSpecial((EntryList00632630 *)*(void **)(world + 0x528c),
+        Rail_SetRailSpecial((EntryList00632630 *)((WORLDINFO_s *)world)->f528c,
                             player_id, 0);
       }
     }
-    Rail_SetJump((List006326a0 *)*(void **)(world + 0x528c), player_id, jump);
+    Rail_SetJump((List006326a0 *)((WORLDINFO_s *)world)->f528c, player_id, jump);
   }
 }
 
@@ -843,7 +843,7 @@ void GizActions_PlaySfxInit(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
   if (name != 0) {
     i32 id = GetSfxId(name);
     if (id != -1) {
-      ((u16 *)(world + 0x2b20))[id / 16] |= 1 << (id % 16);
+      (&((WORLDINFO_s *)world)->f_2b20)[id / 16] |= 1 << (id % 16);
     }
   }
 }
@@ -1110,7 +1110,7 @@ void GizActions_ActivateBelt(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
       active = 1;
     }
   }
-  *(i32 *)((u8 *)WorldInfo_CurrentlyActive() + 0x5304) = active;
+  WorldInfo_CurrentlyActive()->enabled = active;
 }
 
 struct SOCK_s {

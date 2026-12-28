@@ -290,9 +290,9 @@ void FUN_0065ed40(char *obj) {
   char *e = *(char **)(obj + 0x481c);
   if (e != 0) {
     for (int i = 0; i < *(int *)(obj + 0x4820); i++) {
-      if (NuSpecialExistsFn((nuhspecial_s *)(e + 8))) {
-        char *anim = (char *)NuSpecialGetInstAnim((nuhspecial_s *)(e + 8));
-        if ((*(u8 *)(e + 0x16) & 1) ||
+      if (NuSpecialExistsFn((nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0])) {
+        char *anim = (char *)NuSpecialGetInstAnim((nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0]);
+        if ((((SpecialObj0065e720 *)e)->f_16 & 1) ||
             (anim != 0 && (*(u8 *)(anim + 0x50) & 1))) {
           edSpline_UpdateFromOffset((SpecialObj0065e720 *)e);
         }

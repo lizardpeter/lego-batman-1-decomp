@@ -821,7 +821,7 @@ void FUN_0063f0f0(void) {
       target = MiniCutCam != 0 ? 23.0f : dof_fstop;
       g_unk00ad0bd4 = (target - g_unk00ad0bd4) * 0.00390625 + g_unk00ad0bd4;
       if (g_unk00ad0bd4 > 0.0f && g_unk00ad0bd4 < g_unk0086e14c) {
-        blk.f3 = NuVecDist((nuvec_s *)((char *)GameCam + 0x11c), &pos, 0);
+        blk.f3 = NuVecDist(&GameCam->position, &pos, 0);
         blk.f2 = NuCameraFOVToFocalLen(global_camera.fov);
         blk.f1 = NuCameraCalcAperture(blk.f2, g_unk00ad0bd4);
         blk.f2 = g_unk00965924 * blk.f2;
@@ -1018,7 +1018,7 @@ void SetShadowLight(void) {
     eye.y -= g_unk00965948 * direction.y;
     eye.z -= g_unk00965948 * direction.z;
   } else {
-    eye = *(nuvec_s *)((char *)GameCam + 0x11c);
+    eye = GameCam->position;
     eye.x = (f64)eye.x - 1.2000000476837158;
     eye.y = g_unk00965944;
     eye.z = (f64)eye.z - 1.5;
@@ -1028,18 +1028,18 @@ void SetShadowLight(void) {
   }
   if (((i32)g_unk00acb71c) != 0) {
     char *game_cam = (char *)GameCam;
-    f32 forward_y = *(f32 *)(game_cam + 0xdc);
-    f32 forward_z = *(f32 *)(game_cam + 0xe0);
-    view_direction.x = *(f32 *)(game_cam + 0xd8);
+    f32 forward_y = ((GAMECAMERA_s *)game_cam)->render_mtx.m21;
+    f32 forward_z = ((GAMECAMERA_s *)game_cam)->render_mtx.m22;
+    view_direction.x = ((GAMECAMERA_s *)game_cam)->render_mtx.m20;
     view_direction.y = forward_y;
     view_direction.z = forward_z;
     view_direction.w = 1.0f;
-    camera_position = *(nuvec_s *)(game_cam + 0xe8);
+    camera_position = ((GAMECAMERA_s *)game_cam)->fe8;
     camera = ((void *)((nucamera_s *)pNuCam));
   } else {
-    NuVecSub((nuvec_s *)&view_direction, (nuvec_s *)((char *)GameCam + 0x128),
-             (nuvec_s *)((char *)GameCam + 0x11c));
-    camera_position = *(nuvec_s *)((char *)GameCam + 0x11c);
+    NuVecSub((nuvec_s *)&view_direction, &GameCam->target,
+             &GameCam->position);
+    camera_position = GameCam->position;
     camera = ((void *)((nucamera_s *)pNuCam));
   }
   NuVecNorm((nuvec_s *)&view_direction, (nuvec_s *)&view_direction);
@@ -1051,7 +1051,7 @@ void SetShadowLight(void) {
   NuPowCached(weight32, g_unk00965940);
   f32 splits[3];
   if (((i32)g_unk00acb71c) != 0) {
-    splits[0] = *(f32 *)((char *)((void *)((nucamera_s *)pNuCam)) + 0x4c);
+    splits[0] = ((nucamera_s *)pNuCam)->near_clip;
     splits[1] = SHADOW_WORLD->shadow_editor_5284_->distance20;
   } else {
     splits[0] = g_unk0096593c;
@@ -1829,7 +1829,7 @@ void FUN_006425e0(WORLDINFO_s *o, i32 i) {
 void SuperCarry_PickUpBlowUp(GameObject_s *obj) {
   SUPERCARRY_OBJ(obj)->flags122 |= 1;
   SUPERCARRY_OBJ(obj)->flags |= 0x20000000;
-  *(u32 *)((u8 *)obj + 0x9e4) &= ~0x20000000;
+  obj->flags9e4 &= ~0x20000000;
   SUPERCARRY_OBJ(obj)->flags &= ~0x800000;
   SUPERCARRY_OBJ(obj)->flags &= ~0x4000;
   PlatOnOff(SUPERCARRY_OBJ(obj)->platform, 0);
@@ -1937,9 +1937,9 @@ void SuperCarry_Start(GameObject_s *obj, GIZMOBLOWUP_s *blowup, i32 immediate) {
 have_angle:
   if (g_unk00966720) {
     u16 r = FUN_00642c00((char *)obj, (char *)OF(blowup, void *, 0xb0) + 0x30,
-                         angle, (f32 *)((char *)obj + 0x94c),
-                         (f32 *)((char *)obj + 0x958),
-                         (i16 *)((char *)obj + 0x9ca), &f);
+                         angle, &obj->rows[0].min[0],
+                         &obj->rows[1].min[0],
+                         (i16 *)&obj->start_angle, &f);
     if (idx == -1) {
       OF(obj, u16, 0x5a) = r - OF(obj, u16, 0x9ca);
     } else {
@@ -2026,8 +2026,8 @@ i32 FUN_00644dc0(GameObject_s *obj, f32 speed, u16 target) {
       f32 dist;
       nuvec_s d;
       if (OF(obj, u8, 0x1fc) & 0x80) {
-        dist = NuFabs(NuVecDist((nuvec_s *)((char *)s->carriers[k] + 0x80),
-                                (nuvec_s *)((char *)s->carriers[k == 0] + 0x80),
+        dist = NuFabs(NuVecDist(&s->carriers[k]->v80,
+                                &s->carriers[k == 0]->v80,
                                 &d));
         NuAtan2D(-d.x, -d.z);
         half = OF(OF(OF(obj, void *, 0x54), void *, 0x24), f32, 0xb0) * 0.5f;
@@ -2052,8 +2052,8 @@ i32 FUN_00644dc0(GameObject_s *obj, f32 speed, u16 target) {
         }
       } else {
         GameObject_s *other = (GameObject_s *)s->carriers[k == 0];
-        dist = NuFabs(NuVecDist((nuvec_s *)((char *)obj + 0x80),
-                                (nuvec_s *)((char *)other + 0x80), &d));
+        dist = NuFabs(NuVecDist(&obj->v80,
+                                &other->v80, &d));
         half = OF(OF(OF(obj, void *, 0x54), void *, 0x24), f32, 0xb0) * 0.5f;
         if (dist > s->f_4 + 0.12f) {
           return SuperCarry_Walk(obj, NuAtan2D(-d.x, -d.z), half);
@@ -2133,8 +2133,8 @@ i32 FUN_006451c0(GameObject_s *obj, u16 target) {
         return 1;
       u32 k = (obj != s->carriers[0]);
       nuvec_s d;
-      NuVecDist((nuvec_s *)((char *)s->carriers[k] + 0x80),
-                (nuvec_s *)((char *)s->carriers[k == 0] + 0x80), &d);
+      NuVecDist(&s->carriers[k]->v80,
+                &s->carriers[k == 0]->v80, &d);
       i32 a = NuAtan2D(-d.x, -d.z);
       OF(obj, u16, 0x58) = (u16)a;
       if (OF(OF(obj, void *, 0x112c), f32, 0x28) > 0.0f)
@@ -2217,7 +2217,7 @@ static char *FUN_00644ab0(GameObject_s *obj, char *w, char *p2) {
                  0) &&
             !(OF(e, f32, 0x68) > OF(obj, f32, 0x194))) {
           f32 d = NuVecDistSqr((nuvec_s *)(e + 0x58),
-                               (nuvec_s *)((char *)obj + 0x80), &dv);
+                               &obj->v80, &dv);
           if (d < res.best) {
             f32 r = OF(obj, f32, 0x1dc) + OF(e, f32, 0xb4) + 0.25;
             if (d < r * r) {
@@ -2247,7 +2247,7 @@ static char *FUN_00644ab0(GameObject_s *obj, char *w, char *p2) {
       e = OF(o, char *, 0x9bc);
       if ((OF(e, u8, 0xa8) & 2) != 0) {
         f32 d = NuVecDistSqr((nuvec_s *)(e + 0x58),
-                             (nuvec_s *)((char *)obj + 0x80), &dv);
+                             &obj->v80, &dv);
         if (d < res.best) {
           f32 r = OF(obj, f32, 0x1dc) + OF(e, f32, 0xb4) + 0.25;
           if (d < r * r && rot.z * dv.z + rot.x * dv.x > 0.0) {

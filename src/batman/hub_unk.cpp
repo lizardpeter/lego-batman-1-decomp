@@ -489,9 +489,9 @@ void Hub_StartLevelEntry(char *level) {
   g_unk009c9f68 = 0;
   if (flag == 0 && g_unk009c971c != 0) {
     *(i16 *)((char *)g_unk009c971c + 0xf4) =
-        *(i16 *)(((char *)NewLData) + 0x62);
+        NewLData->index;
     (*(char **)&NewLData) = 0;
-    NewCutScene(g_unk009c971c, (cutsys_s *)*(void **)((char *)WORLD + 0x2af0),
+    NewCutScene(g_unk009c971c, (cutsys_s *)WORLD->cutscene_sys,
                 0, 0);
     if (GameMenuLevel != 0) {
       do {
@@ -556,7 +556,7 @@ i32 Hub_GetRandomCharType() {
       if (n > 0) {
         char *o = (char *)Obj;
         do {
-          if (o && *(i16 *)(o + 0x15b0) == i)
+          if (o && ((GameObject_s *)o)->type15b0 == i)
             goto next;
           j++;
           o += 0x1648;
@@ -1241,7 +1241,7 @@ void Unk_00494f30(void) {
       FreePlay = 1;
       if (g_unk009c96ac == 0) {
         if (g_unk009c90b8 == 2) {
-          InitChallenge(*(i8 *)(((char *)NewLData) + 0xab));
+          InitChallenge(NewLData->area_index);
         }
       } else if (g_unk009c96ac == 1 && g_unk009c90a4 != 0) {
         Arcade = 1;
@@ -1573,7 +1573,7 @@ static i32 Unk_004961e0(i32 idx, WORLDINFO_s *w) {
       (1.0 - (NuSinApprox(0x4000 - (i32)(scale * -32768.0)) + 1.0) * 0.5) *
       g_unk0096685c;
   kit->center.y += NuSinApprox(kit->phase_rotation) * 0.025f * scale;
-  kit->center.y += info ? *(f32 *)((char *)info + 0x14) : 0.0f;
+  kit->center.y += info ? info->f_14 : 0.0f;
   kit->min.x = kit->center.x - radius;
   kit->max.x = kit->center.x + radius;
   kit->min.y = kit->center.y - height * radius;
@@ -1591,7 +1591,7 @@ i32 Unk_004963e0(void) {
   HUBAREAINFO_s *info =
       (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(HubMiniKitArea);
   if (info) {
-    return *(i32 *)((char *)info + 0x3c);
+    return *(i32 *)&info->holder;
   }
   return 0;
 }
@@ -1906,11 +1906,11 @@ static void Hub_DrawSuperBonusStats(i32 index, f32 phase) {
 // FUNCTION: LEGOBATMAN 0x00497e30
 void Unk_00497e30(WORLDINFO_s *wi) {
   if (wi != NULL && wi->current_level != NULL &&
-      (*(u32 *)((u8 *)wi->current_level + 0x64) & 0x8000000) != 0) {
-    void *data = *(void **)((u8 *)wi + 0x53c4);
+      (wi->current_level->flags & 0x8000000) != 0) {
+    void *data = wi->f_53c4;
     if (data != NULL) {
       memset(data, 0, 0x7e18);
-      *(void **)((u8 *)wi + 0x53c4) = 0;
+      wi->f_53c4 = 0;
     }
   }
 }
@@ -2634,12 +2634,12 @@ void Unk_00499250(void) {
   f32 a = (f32)d0;
   FUN_0061f8f0(
       PlayerID[0],
-      Player[0] != 0 ? *(IconDrawName **)((u8 *)Player[0] + 0x1144) : 0, -ICONX,
+      Player[0] != 0 ? Player[0]->icon_name : 0, -ICONX,
       STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, a, a, 1, 0);
   f64 d1 = HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha;
   a = (f32)d1;
   FUN_0061f8f0(PlayerID[1],
-               Player[1] != 0 ? *(IconDrawName **)((u8 *)Player[1] + 0x1144)
+               Player[1] != 0 ? Player[1]->icon_name
                               : 0,
                ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, a, a, 1, 0);
   DrawPlayerIconPrompts(HubFreePlayModel.active[0], g_unk009cd8bc, 1.0f, -1,
@@ -2737,7 +2737,7 @@ void Hub_MakeModelList(AREADATA_s *area) {
   }
   if (area != 0) {
     APICHARACTERMODELLIST_s *entry =
-        *(APICHARACTERMODELLIST_s **)((u8 *)area + 0xac);
+        area->hub_ids;
     if (entry != 0 && count < 16) {
       do {
         if (entry->model_id == -1) {
@@ -2882,7 +2882,7 @@ i32 Hub_GetAreaValue(i32 area) {
   }
   info = (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(area);
   if (info != NULL) {
-    flags = *(i32 *)(*(char **)((char *)info + 0x20) + 0x7c);
+    flags = *(i32 *)(*(char **)&info->areadata + 0x7c);
     bit = flags & 4;
     if (bit != 0 && (flags & 0x4000) != 0) {
       return *(u8 *)(((char *)Game_) + 0x7bdc);
@@ -3620,14 +3620,14 @@ void HubDrawSelectMode(void) {
   const f32 first_alpha =
       (HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
   FUN_0061f8f0(HubFreePlayModel.f_0[0],
-               Player[0] != 0 ? *(IconDrawName **)((u8 *)Player[0] + 0x1144)
+               Player[0] != 0 ? Player[0]->icon_name
                               : 0,
                -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85,
                first_alpha, first_alpha, 1, 0);
   const f32 second_alpha =
       (HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
   FUN_0061f8f0(HubFreePlayModel.f_0[1],
-               Player[1] != 0 ? *(IconDrawName **)((u8 *)Player[1] + 0x1144)
+               Player[1] != 0 ? Player[1]->icon_name
                               : 0,
                ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84,
                second_alpha, second_alpha, 1, 0);
@@ -3692,14 +3692,14 @@ void HubDrawBonusMode(void) {
   f32 icon_alpha =
       (HubFreePlayModel.active[0] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
   FUN_0061f8f0(HubFreePlayModel.f_0[0],
-               Player[0] != 0 ? *(IconDrawName **)((u8 *)Player[0] + 0x1144)
+               Player[0] != 0 ? Player[0]->icon_name
                               : 0,
                -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, icon_alpha,
                icon_alpha, 1, 0);
   icon_alpha =
       (HubFreePlayModel.active[1] != 0 ? 1.0f : MissionDropInAlpha) * alpha;
   FUN_0061f8f0(HubFreePlayModel.f_0[1],
-               Player[1] != 0 ? *(IconDrawName **)((u8 *)Player[1] + 0x1144)
+               Player[1] != 0 ? Player[1]->icon_name
                               : 0,
                ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, icon_alpha,
                icon_alpha, 1, 0);
@@ -3949,7 +3949,7 @@ void HubDrawFreePlaySelect(void) {
       if (opacity > 0.0f) {
         FUN_0061f8f0(
             model,
-            Player[0] != 0 ? *(IconDrawName **)((u8 *)Player[0] + 0x1144) : 0,
+            Player[0] != 0 ? Player[0]->icon_name : 0,
             -ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x85, opacity,
             opacity, 1, NULL);
       }
@@ -3970,7 +3970,7 @@ void HubDrawFreePlaySelect(void) {
       if (opacity > 0.0f) {
         FUN_0061f8f0(
             model,
-            Player[1] != 0 ? *(IconDrawName **)((u8 *)Player[1] + 0x1144) : 0,
+            Player[1] != 0 ? Player[1]->icon_name : 0,
             ICONX, STATSPOSY, 0.0f, MissionPlayerIconSize, 0x84, opacity,
             opacity, 1, NULL);
       }
@@ -4326,7 +4326,7 @@ void Hub_UpdateMiniKits(WORLDINFO_s *wi) {
     }
     HUBAREAINFO_s *info = (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(i);
     const i32 visible = count[i];
-    if (visible == 0xf && info != 0 && *(i32 *)((char *)info + 0x38) != 0) {
+    if (visible == 0xf && info != 0 && *(i32 *)&info->camera_gizmo != 0) {
       ((u8 *)Game_AreaSave)[i * 12 + 2] = 1;
       if (g_unk009c96b4 != 0) {
         g_unk009c96b4->value = 1.0f;
@@ -4634,7 +4634,7 @@ void Hub_DrawMiniKits(WORLDINFO_s *wi) {
     const u16 rotation = (i32)(RotDiff(0, phase_y) * scale) + kit->rotation;
     const f32 bob = NuSinApprox(kit->phase_rotation) * g_unk00966860 * scale;
     const f32 tilt_scale =
-        (info ? *(f32 *)((char *)info + 0x18) : 1.0f) * scale;
+        (info ? info->f_18 : 1.0f) * scale;
     numtx_s matrix;
     numtx_s matrix_b;
     numtx_s matrix_c;
@@ -4662,7 +4662,7 @@ void Hub_DrawMiniKits(WORLDINFO_s *wi) {
     *(NUVEC *)&matrix.m30 = position;
     matrix.m30 += kit->offset_x;
     matrix_c.m30 = matrix_b.m30 = matrix.m30;
-    matrix.m31 += lift + bob + (info ? *(f32 *)((char *)info + 0x14) : 0.0f);
+    matrix.m31 += lift + bob + (info ? info->f_14 : 0.0f);
     matrix_c.m31 = matrix_b.m31 = matrix.m31;
     matrix.m32 += kit->offset_z;
     matrix_c.m32 = matrix_b.m32 = matrix.m32;
@@ -4985,7 +4985,7 @@ void Hub_Init(WORLDINFO_s *wi) {
   HubMiniKitPanelTime = 0.0f;
   HubMiniKitArea = -1;
   if (wi->current_level != 0 &&
-      (*(u32 *)((u8 *)wi->current_level + 0x64) & 0x8000000) != 0) {
+      (wi->current_level->flags & 0x8000000) != 0) {
     FUN_004e70a0((char *)wi);
   }
   Unk_00495f40((WORLDINFO_s *)wi);
@@ -5762,8 +5762,8 @@ void Hub_Update(WORLDINFO_s *world) {
              (FUN_004ef7a0(-1) || (start_mask & 0x1000000))) {
     char *active_world = (char *)WorldInfo_CurrentlyActive();
     g_unk009ccd14 = 1;
-    if (active_world != 0 && *(void **)(active_world + 0x53c4) != 0) {
-      memcpy(*(void **)(active_world + 0x53c4), (char *)Game_, 0x7e18);
+    if (active_world != 0 && ((WORLDINFO_s *)active_world)->f_53c4 != 0) {
+      memcpy(((WORLDINFO_s *)active_world)->f_53c4, (char *)Game_, 0x7e18);
     }
     MakeMenuPacket();
     Hint_CancelCurrent();
@@ -5853,7 +5853,7 @@ void Hub_Update(WORLDINFO_s *world) {
         for (i = 0; i < 8; i++) {
           if (Player[i] != 0 &&
               (Player[i]->b9db == 0x3c || Player[i]->b9db == 0x3b ||
-               *(i32 *)((char *)Player[i] + 0x1158) != 0)) {
+               Player[i]->f1158 != 0)) {
             active = -1;
             break;
           }
@@ -6238,7 +6238,7 @@ void HubUpdateSelectMode(void) {
   const i32 area = *(i8 *)(((char *)LDataList) + hub_new_level * 0x150 + 0xab);
   char *area_data = ((char *)ADataList) + area * 0xbc;
   COLLECTION_s *collection =
-      (*(u8 *)(area_data + 0x7c) & 1)
+      (((AREADATA_s *)area_data)->f7c & 1)
           ? (COLLECTION_s *)VehicleArea_GetCollection((AREADATA_s *)area_data)
           : (COLLECTION_s *)&g_unk009c58b8;
   switch (g_unk009c90ac) {
@@ -6372,7 +6372,7 @@ void HubUpdateSelectMode(void) {
   case 4:
     g_unk009c9184 += FRAMETIME;
     if (g_unk009c9184 >= g_unk009c909c) {
-      (*(char **)&NewLData) = *(char **)((char *)WORLD + 0x12c);
+      (*(char **)&NewLData) = WORLD->p12c_12c;
       g_unk009686d4 = g_unk009c90b8;
       if (g_unk009c90b8 == 3) {
         ((char *)Game_)[0x7bd9] = 1;

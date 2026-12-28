@@ -1366,7 +1366,7 @@ static i32 CutFindLocatorFunction(char *name) {
 
 // FUNCTION: LEGOBATMAN 0x006ca3f0
 void instGetLookAtLocatorInfo(instnugcutscene_s *instance, LkState *state) {
-  LkLocator *locator = *(LkLocator **)((char *)state + 0x14);
+  LkLocator *locator = state->locator_slot_dummy;
   LkScene *scene;
   LkAnim *animations;
   LkHier *hierarchy;
@@ -1377,7 +1377,7 @@ void instGetLookAtLocatorInfo(instnugcutscene_s *instance, LkState *state) {
     return;
   }
   character_id = locator->character_id;
-  *(LkLocator **)((char *)state + 0x14) = 0;
+  state->locator_slot_dummy = 0;
   scene = instance->scene_58_____;
   animations = scene->character_animations;
   for (i = 0; i < scene->character_system->count; ++i) {
@@ -2963,7 +2963,7 @@ static void CutSceneTriggerSysReset(TfInstance *instance) {
     u8 value;
     u8 *state = &states->states[i * 4];
     *state = 0;
-    if (StateAnimEvaluate((Unk719950Table *)*(TfAnim **)((char *)event + 8),
+    if (StateAnimEvaluate((Unk719950Table *)event->f_8,
                           state, &value, 1.0f) != 0) {
       if (value != 0) {
         states->owner->trigger_states[event->index * 4 + 2] |= 1;
@@ -6294,7 +6294,7 @@ void CutSceneLocatorSysUpdate(instnugcutscene_s *instance, f32 frame,
   u32 i;
   for (i = 0; i < system->count; ++i) {
     char *locator = system->locators + i * 0x64;
-    if ((*(u8 *)(locator + 0x58) & 3) == 0) {
+    if ((((cut_load_locator_s *)locator)->flags & 3) == 0) {
       if ((instance->flags_88 & 0x80) != 0) {
         FUN_006d0ba0((instnugcutscene_s *)instance,
                      (cut_load_locator_system_s *)system,

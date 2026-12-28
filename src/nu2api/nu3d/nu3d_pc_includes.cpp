@@ -5796,19 +5796,19 @@ void *FUN_006eb5c0(RndrGlobal *o_) {
   DLVertexGroupCursor *cursor =
       ((DLVertexGroupCursor *)NuDisplayListStreamCursor);
   void *packet = cursor->void_ptr;
-  *cursor->u32_ptr = *(u8 *)(o + 0x1d9);
+  *cursor->u32_ptr = ((RndrGlobal *)o)->f_1d9;
   cursor->addr += sizeof(u32);
   f32 *&p = cursor->f32_ptr;
   f32 **c = &p;
-  if (*(u8 *)(o + 0x1d9) != 0) {
-    *(*c)++ = *(f32 *)(o + 0x1dc);
+  if (((RndrGlobal *)o)->f_1d9 != 0) {
+    *(*c)++ = ((RndrGlobal *)o)->f_1dc;
   } else {
     *(*c)++ = 1.0f;
   }
-  if (*(u8 *)(o + 0x1da) != 0) {
-    *(*c)++ = *(f32 *)(o + 0x1e4);
-    *(*c)++ = *(f32 *)(o + 0x1e8);
-    *(*c)++ = *(f32 *)(o + 0x1ec);
+  if (((RndrGlobal *)o)->f_1da != 0) {
+    *(*c)++ = ((RndrGlobal *)o)->f_1e4;
+    *(*c)++ = ((RndrGlobal *)o)->f_1e8;
+    *(*c)++ = ((RndrGlobal *)o)->f_1ec;
   } else {
     *(*c)++ = 1.0f;
     *(*c)++ = 1.0f;
@@ -5825,7 +5825,7 @@ void *FUN_006eb650(RndrGlobal *o_) {
   DLVertexGroupCursor *cursor =
       ((DLVertexGroupCursor *)NuDisplayListStreamCursor);
   void *packet = cursor->void_ptr;
-  *cursor->u32_ptr = *(u32 *)(o + 0x280);
+  *cursor->u32_ptr = ((RndrGlobal *)o)->f_280;
   cursor->addr += sizeof(u32);
   return packet;
 }
@@ -10629,13 +10629,13 @@ DLMtx *FUN_006f17b0(DLVari *buffer, DLMtx *matrix, DLVec *vec, i32 *flag) {
   buffer->p = (DLMtx *)(((u32)buffer->p + 3) & ~3u);
   result = buffer->p;
   *result = *matrix;
-  sum = NuVecMagSqr((nuvec_s *)((u8 *)buffer->p + 0x10));
+  sum = NuVecMagSqr((nuvec_s *)&buffer->p->m[4]);
   sum = NuVecMagSqr((nuvec_s *)buffer->p) + sum;
-  sum = NuVecMagSqr((nuvec_s *)((u8 *)buffer->p + 0x20)) + sum;
+  sum = NuVecMagSqr((nuvec_s *)&buffer->p->m[8]) + sum;
   f32 radius = NuFsqrt((f32)(sum * 0.3333333432674408));
   buffer->p = (DLMtx *)((u8 *)buffer->p + 0x40);
   *(f32 *)buffer->p = radius;
-  buffer->p = (DLMtx *)((u8 *)buffer->p + 4);
+  buffer->p = (DLMtx *)&buffer->p->m[1];
   if (*flag == 0) {
     dir.x = dir.y = dir.z = 0.0f;
     NuMtxTranspose((numtx_s *)buffer->p,
@@ -11510,7 +11510,7 @@ void FUN_006f2af0(i32 handle) {
     global_camera = state->camera;
     (*(NUMTX *)&g_unk009a6ed0) = state->view;
     g_unk009a6f10 = state->projection;
-    *(NUMTX *)((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40))) =
+    *(NUMTX *)((u8 *)&(*(numtx_s *)&(&g_unk009a6f50)->f_0[64])) =
         state->screen;
     g_unk009a6fd0 = state->view_projection;
     vpc_sci_mtx = state->view_projection_scissor;
@@ -11529,7 +11529,7 @@ void FUN_006f2af0(i32 handle) {
 
 // FUNCTION: LEGOBATMAN 0x006f2c20
 u8 *Unk_006f2c20(void) {
-  return ((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40)));
+  return ((u8 *)&(*(numtx_s *)&(&g_unk009a6f50)->f_0[64]));
 }
 
 // FUNCTION: LEGOBATMAN 0x006f2c30

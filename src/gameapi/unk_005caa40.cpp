@@ -473,7 +473,7 @@ void GizDrawBuildItPiece(GameObject_s *object, i32 draw_reflection) {
   }
   NuSpecialDrawAt((nuhspecial_s *)&piece->special, &matrix);
   if (draw_reflection != 0) {
-    if (MatrixReflection(&matrix, *(u8 *)((char *)object + 0x15c3),
+    if (MatrixReflection(&matrix, object->reflection_enabled,
                          object->f1548, WORLD->current_level->reflect_y,
                          &reflected) != 0) {
       NuRndrStartReflectionRender(0);
@@ -1694,9 +1694,9 @@ void GizBuildIts_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
               NewBuzzFrames(builder->p112c->pad0, buzz_frames, 0);
             }
             if (buildit->build_state == 0 &&
-                ((*(u32 *)((u8 *)builder->p112c + 4) &
+                ((builder->p112c->buttons_held &
                   ((u32)GAMEPAD_SPECIAL)) ||
-                 (*(u32 *)((u8 *)builder + 0x1f8) & 0x40000))) {
+                 (builder->flags1f8 & 0x40000))) {
               builder->flags130c =
                   ((~builder->flags130c ^ builder->flags130c) & 0x8000) ^
                   builder->flags130c;
@@ -1892,7 +1892,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
     }
     FUN_005caf40((GIZBUILDIT_s *)player->techno, player);
     if (((void **)player->p50->p0c)[player->s9d0] != NULL &&
-        AnimPlaying((ANIMPACKET_s *)((u8 *)player + 8), player->s9d0, 1, 0) ==
+        AnimPlaying(&player->anim_packet, player->s9d0, 1, 0) ==
             NULL) {
       return;
     }
@@ -1925,7 +1925,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
       ((void **)player->p50->p0c)[g_unk00961944] == NULL) {
     return;
   }
-  if (AnimPlaying((ANIMPACKET_s *)((u8 *)player + 8), g_unk00961944, 1, 1) !=
+  if (AnimPlaying(&player->anim_packet, g_unk00961944, 1, 1) !=
       NULL) {
     return;
   }

@@ -569,18 +569,18 @@ void FUN_005e3410(WORLDINFO_s *w) {
   }
   for (i32 j = 0; j < 8; j++) {
     if (((char *)Player[j]) != 0 &&
-        (*(u8 *)(((char *)Player[j]) + 0x1fc) & 0x80) != 0 &&
-        *(i8 *)(((char *)Player[j]) + 0x9db) != g_unk00960494 &&
+        (Player[j]->b1fc & 0x80) != 0 &&
+        Player[j]->context_id != g_unk00960494 &&
         ClimbCheckFn != 0 && ClimbCheckFn((char *)Player[j]) != 0) {
       f32 best = 1000000000.0f;
       for (i32 i = 0; i < w->tblcount; i++) {
         f32 d = NuVecDist(w->tbl_53a4[i].pts,
-                          (nuvec_s *)(((char *)Player[j]) + 0x80), &tmp);
+                          &Player[j]->v80, &tmp);
         if (d < best)
           best = d;
         if (w->tbl_53a4[i].n != 1) {
           d = NuVecDist(&w->tbl_53a4[i].pts[w->tbl_53a4[i].n - 1],
-                        (nuvec_s *)(((char *)Player[j]) + 0x80), &tmp);
+                        &Player[j]->v80, &tmp);
           if (d < best)
             best = d;
         }

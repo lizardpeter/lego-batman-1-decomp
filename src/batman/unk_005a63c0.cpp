@@ -424,7 +424,7 @@ Unk5a7140Ent *FindNearestTechno(Unk5a7140World *world, f32 *pos,
   for (i32 i = 0; i < world->count; i++, e++) {
     if (tw != 0) {
       if ((e->flags8b & 2) && (e->flags8b & 1) &&
-          *(f32 *)((char *)e + 0x60) != 2000000.0 &&
+          e->stand_pos.min[1] != 2000000.0 &&
           GizTechno_CanUseTechno(tw, (TechnoViewTech *)e))
         d = NuVecDistSqr((nuvec_s *)pos, (nuvec_s *)e->p5c, 0);
       else
@@ -1002,7 +1002,7 @@ void FUN_005a8400(Unk5a7140World *world, GameObject_s *player) {
                         &delta) > player->techno_9bc->range) {
             techno = player->techno_9bc;
             nuvec_s *pos = FUN_00447740(
-                *(char **)((char *)WorldInfo_CurrentlyActive() + 0x2bf8),
+                *(char **)&WorldInfo_CurrentlyActive()->aiSys2bf8,
                 techno->partner->name);
             techno->partner->flags140c |= 0x1000000;
             AddVariableShotDebrisEffect(world->effects->list[g_unk00966624].id,

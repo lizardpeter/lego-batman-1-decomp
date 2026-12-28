@@ -484,9 +484,9 @@ static void Signal_ResetAnim(SIGNAL_s *signal) {
     if (model->ext->f550 == 0)
       anim = 1;
   }
-  ResetMiniAnimPacket((MINIANIMPACKET_s *)((char *)signal + 0x3ac), anim);
+  ResetMiniAnimPacket((MINIANIMPACKET_s *)&signal->blowups[191], anim);
   SetMiniAnimTimeRandom((CHARACTERMODEL_s *)model,
-                        (MINIANIMPACKET_s *)((char *)signal + 0x3ac));
+                        (MINIANIMPACKET_s *)&signal->blowups[191]);
 }
 
 extern f32 FRAMETIME;
@@ -517,19 +517,19 @@ void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
           i32 j = 0;
           do {
             char *p = (char *)Player[j];
-            if (p != 0 && (*(u32 *)(p + 0x1fc) & 1) != 0 &&
-                (*(u32 *)(p + 0x1fc) & 0x1000) != 0) {
+            if (p != 0 && (((GameObject_s *)p)->flags1fc & 1) != 0 &&
+                (((GameObject_s *)p)->flags1fc & 0x1000) != 0) {
               char *q = s->item8c;
-              if (*(u16 *)(p + 0x15b0) == *(u16 *)(q + 0x48) ||
-                  *(u16 *)(p + 0x15b0) == *(u16 *)(q + 0x4a)) {
-                if (NuVecDistSqr((nuvec_s *)(p + 0x80), &s->v90, 0) <=
+              if (((GameObject_s *)p)->s15b0 == *(u16 *)(q + 0x48) ||
+                  ((GameObject_s *)p)->s15b0 == *(u16 *)(q + 0x4a)) {
+                if (NuVecDistSqr(&((GameObject_s *)p)->v80, &s->v90, 0) <=
                     0.49000006914138794) {
                   nuvec_s off;
                   f32 along, dist, r, lat;
-                  NuVecSub(&off, (nuvec_s *)(p + 0x80), &s->position);
+                  NuVecSub(&off, &((GameObject_s *)p)->v80, &s->position);
                   along = NuVecDot(&off, &s->v80);
                   dist = NuVecMag(&off);
-                  r = *(f32 *)(p + 0x1dc) + 0.30000001192092896;
+                  r = ((GameObject_s *)p)->radius + 0.30000001192092896;
                   lat = dist * dist - along * along;
                   if (lat < r * r) {
                     break;
@@ -559,7 +559,7 @@ void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
               UpdateMiniAnimPacket(
                   (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)
                       ->chars[m],
-                  (MINIANIMPACKET_s *)((char *)s + 0x3ac), FRAMETIME * 30.0,
+                  (MINIANIMPACKET_s *)&s->blowups[191], FRAMETIME * 30.0,
                   1.0f, FRAMETIME);
             }
           } else if (s->b74 == 'r') {
@@ -568,7 +568,7 @@ void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
               UpdateMiniAnimPacket(
                   (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)
                       ->chars[m],
-                  (MINIANIMPACKET_s *)((char *)s + 0x3ac), FRAMETIME * 30.0,
+                  (MINIANIMPACKET_s *)&s->blowups[191], FRAMETIME * 30.0,
                   1.0f, FRAMETIME);
             }
           }
@@ -658,7 +658,7 @@ static void FUN_004f1330(nuvec_s *pos, f32 scale, f32 alpha) {
     NuMtxRotateZInline(
         &mtx.m00,
         -(u16)(i32)(NuFmod(GameTimer.time_elapsed, 15.0f) / 15.0 * 65536.0));
-    NuMtxMulR(m, m, (numtx_s *)((char *)((GAMECAMERA_s *)GameCam) + 0xb8));
+    NuMtxMulR(m, m, &((GAMECAMERA_s *)GameCam)->render_mtx);
     NuMtxTranslate(m, pos);
     NuSpecialDrawAtAlpha(&WORLD->lev_objs[200].special, m, alpha);
   }
@@ -667,7 +667,7 @@ static void FUN_004f1330(nuvec_s *pos, f32 scale, f32 alpha) {
     NuMtxRotateZInline(
         &mtx.m00,
         (u16)(i32)(NuFmod(GameTimer.time_elapsed, 15.0f) / 15.0 * 65536.0));
-    NuMtxMulR(m, m, (numtx_s *)((char *)((GAMECAMERA_s *)GameCam) + 0xb8));
+    NuMtxMulR(m, m, &((GAMECAMERA_s *)GameCam)->render_mtx);
     NuMtxTranslate(m, pos);
     NuSpecialDrawAtAlpha(&WORLD->lev_objs[201].special, m, alpha);
   }
@@ -772,9 +772,9 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
   NuMtxTranslate((numtx_s *)&m, &pos);
   sv.x = sv.y = sv.z = scale;
   NuMtxPreScale((numtx_s *)&m, &sv);
-  AnimPacket_MiniToFull((MINIANIMPACKET_s *)((char *)s + 0x3ac),
+  AnimPacket_MiniToFull((MINIANIMPACKET_s *)&s->blowups[191],
                         (ANIMPACKET_s *)&anim);
-  switch (*(i8 *)((char *)s + 0x76)) {
+  switch (*(i8 *)&s->b76) {
   case 1:
   case 4:
     flags = *(u32 *)(s->item8c + 0x34);
@@ -858,7 +858,7 @@ static void Signals_Draw(void *world, void *unused, f32 dt) {
           f32 alpha = 1.0f;
           nuvec_s diff;
           NuVecSub(&diff,
-                   (nuvec_s *)((char *)((GAMECAMERA_s *)GameCam) + 0x11c),
+                   &((GAMECAMERA_s *)GameCam)->position,
                    &s->position);
           f32 dot = NuVecDot(&diff, &s->v80);
           f32 mag = NuVecMag(&diff);

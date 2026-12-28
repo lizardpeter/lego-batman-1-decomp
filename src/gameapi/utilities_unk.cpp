@@ -2260,7 +2260,7 @@ void LoadThingsScene() {
   if (things_scene != NULL) {
     edbitsRegisterThingsScene(things_scene);
     if (things_scene->display_list != NULL)
-      *(u32 *)((u8 *)things_scene->display_list + 0x74) |= 0x10;
+      things_scene->display_list->render_flags |= 0x10;
   }
   permbuffer_ptr.addr = (permbuffer_ptr.addr + 3) & ~3;
   things_terrain = TerrainInitEx(-1, &permbuffer_ptr, permbuffer_end.void_ptr,

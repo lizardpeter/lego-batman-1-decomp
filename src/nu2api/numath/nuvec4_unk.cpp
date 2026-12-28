@@ -958,12 +958,12 @@ void FUN_00693020(void) {
 
 // FUNCTION: LEGOBATMAN 0x00693080
 void FUN_00693080(i32 value) {
-  *(i32 *)((char *)PCShaderSlots + 0x163788) = value;
+  *(i32 *)&PCShaderSlots->data[1456008] = value;
 }
 
 // FUNCTION: LEGOBATMAN 0x006930a0
 char *FUN_006930a0(void) {
-  return *(char **)(((char *)PCShaderSlots) + 0x163788);
+  return *(char **)&PCShaderSlots->data[1456008];
 }
 
 struct Unk695430Mgr {

@@ -821,7 +821,7 @@ void SetObjAsHeadTarget(GameObject_s *object, GameObject_s *target,
       SetHeadTarget(a, (nuvec_s *)((char *)b + idx * 64 + 0xbc8), 3, 1.0f, 0.0f,
                     0.0f);
     else
-      SetHeadTarget(a, (nuvec_s *)((char *)b + 0x80), 3, 1.0f, 0.0f, 0.0f);
+      SetHeadTarget(a, &b->v80, 3, 1.0f, 0.0f, 0.0f);
   }
 }
 

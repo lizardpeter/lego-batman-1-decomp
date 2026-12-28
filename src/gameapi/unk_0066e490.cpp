@@ -375,14 +375,14 @@ void Plugs_Update(Unk66e9c0World *world, void *, f32) {
                   (plug->s22 & ((Unk66e9c0Techno *)p->techno)->mask) != 0 &&
                   (p->b9d9 == 2 || p->b9d9 == 3 || p->b9d9 == 6 ||
                    p->b9d9 == 7)) {
-                if (*(void **)((u8 *)p + 0xb64) == plug &&
+                if (p->glow.glow_object == plug &&
                     *((u8 *)p + 0xb82) == 0xf) {
                   target = 0.0f;
                 } else {
                   target = 1.0f;
                 }
               } else if ((plug->s22 & GetUnk5f1810((GameObject_s *)p)) != 0) {
-                if (*(void **)((u8 *)*pp + 0xb64) != plug ||
+                if ((*pp)->glow.glow_object != plug ||
                     (*((u8 *)*pp + 0xb82) != 0xe &&
                      *((u8 *)*pp + 0xb82) != 0xa)) {
                   target = 1.0f;

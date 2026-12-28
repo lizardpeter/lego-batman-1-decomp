@@ -628,10 +628,10 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
         debris[0] = 0x26;
         debris[1] = 0x27;
         debris[2] = 0x28;
-      } else if (*(void **)((u8 *)object->p54 + 0x18) == (void *)Move_CANNON) {
+      } else if (*(void **)&object->p54->move_fn == (void *)Move_CANNON) {
         debris[0] = 0x28;
         debris[1] = 0x3d;
-      } else if (*(u8 *)((u8 *)object->p54->p24 + 0x144) & 8) {
+      } else if (*(u8 *)&object->p54->p24->flags144 & 8) {
         GameCam_NewShake(GameCam, 1.0f, 1.0f, 1.0f);
         NewRumbleAllPlayers(1.0f, 0.1f, 0, 0);
         AddExplosion(&object->v80, (f32)((f64)AreaPickupScale * 0.6f), 0.5f,
@@ -683,7 +683,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
         }
       }
       if (part_debris != -1) {
-        AddPartDebris(*(PARTDEBRISSYS **)((u8 *)WORLD + 0x13c), part_debris,
+        AddPartDebris(WORLD->part_debris_sys, part_debris,
                       &object->v80);
       }
       BlowUpSnakeBody((SnakeObject_s *)obj);
@@ -1060,7 +1060,7 @@ void PlayerTakeHit(GameObject_s *obj, GameObject_s *att) {
     Player_ResetContexts(obj);
     object->context_id = 0x15;
     object->s9d0 = (i16)animation;
-    ResetAnimPacket((ANIMPACKET_s *)((char *)object + 8), animation);
+    ResetAnimPacket(&object->anim_packet, animation);
     duration = AnimDuration(object->type15b0, object->s9d0, 0.0f, 0.0f, 1);
     object->f98c = duration;
     if (duration <= 0.0f) {

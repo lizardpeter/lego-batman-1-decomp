@@ -6411,10 +6411,10 @@ void FUN_00706c10(f32 *m, f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11,
 
 // FUNCTION: LEGOBATMAN 0x00706c90
 void FUN_00706c90(char *p, nushaderprogram_s *) {
-  PCDeviceSetPixelShaderConstantsF(0x85, (f32 *)(p + 0x12c), 1);
-  PCDeviceSetPixelShaderConstantsF(0x86, (f32 *)(p + 0x13c), 1);
-  PCDeviceSetPixelShaderConstantsF(0x88, (f32 *)(p + 0x14c), 1);
-  for (i32 i = 0; i < *(i32 *)(p + 0x124); i++) {
+  PCDeviceSetPixelShaderConstantsF(0x85, &((Unk706c90 *)p)->f_12c, 1);
+  PCDeviceSetPixelShaderConstantsF(0x86, &((Unk706c90 *)p)->f_13c, 1);
+  PCDeviceSetPixelShaderConstantsF(0x88, &((Unk706c90 *)p)->f_14c, 1);
+  for (i32 i = 0; i < ((Unk706c90 *)p)->f_124; i++) {
     PCDeviceSetPixelShaderConstantsF(0x89 + i * 7,
                                      &((Unk706c90 *)p)->lights[i].m[0][0], 4);
     PCDeviceSetPixelShaderConstantsF(0x8d + i * 7,
@@ -9956,7 +9956,7 @@ int NuAnimNumNodes(void *animation) {
   ANI3_ANIMHEADER *header = (ANI3_ANIMHEADER *)animation;
   if ((header->magic & 0xffffff00) == 0x414e4900)
     return header->node_count;
-  return *(short *)((unsigned char *)animation + 4);
+  return *(short *)&((ani3_animheader_s *)animation)->node_count;
 }
 
 // FUNCTION: LEGOBATMAN 0x0070b950
@@ -16700,7 +16700,7 @@ extern "C" u8 *NuCameraGetClippingMtx(void) { return g_unk009a6f50.f_0; }
 
 // FUNCTION: LEGOBATMAN 0x007163e0
 u8 *Unk_007163e0(void) {
-  return ((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40)));
+  return ((u8 *)&(*(numtx_s *)&(&g_unk009a6f50)->f_0[64]));
 }
 
 // GLOBAL: LEGOBATMAN 0x009a70d0
@@ -16813,7 +16813,7 @@ i32 FUN_007164c0(void) {
     state->view = (*(NUMTX *)&g_unk009a6ed0);
     state->projection = g_unk009a6f10;
     state->screen =
-        *(NUMTX *)((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40)));
+        *(NUMTX *)((u8 *)&(*(numtx_s *)&(&g_unk009a6f50)->f_0[64]));
     state->view_projection = g_unk009a6fd0;
     state->view_projection_scissor = vpc_sci_mtx;
     state->view_projection_viewport = *(NUMTX *)((u8 *)&vpc_vport_mtx);
@@ -18923,7 +18923,7 @@ extern "C" i32 NuGScnNumSpecials(RiaScene *scene) {
     if (scene->display_list != NULL) {
       return scene->display_list->special_count;
     }
-    return *(i32 *)((char *)scene + 0x24);
+    return scene->f_24;
   }
   return 0;
 }
@@ -18938,14 +18938,14 @@ struct PortalRefOut {
 extern "C" void NuGScnGetSpecial(PortalRefOut *out, RiaScene *scene, i32 idx) {
   if (scene != NULL && out != NULL) {
     char *dl = (char *)scene->display_list;
-    if (dl != NULL && idx < *(i32 *)(dl + 0x6c)) {
+    if (dl != NULL && idx < ((RiaDlist *)dl)->special_count) {
       out->scene = scene;
       out->a = NULL;
       out->b = (char *)(idx * 0xd0 +
-                        *(i32 *)(*(char **)((char *)scene + 0x110) + 0x70));
-    } else if (idx < *(i32 *)((char *)scene + 0x24)) {
+                        *(i32 *)(*(char **)&scene->display_list + 0x70));
+    } else if (idx < scene->f_24) {
       out->scene = scene;
-      out->a = (char *)(idx * 0x50 + *(i32 *)((char *)scene + 0x28));
+      out->a = (char *)(idx * 0x50 + scene->f_28);
       out->b = NULL;
     }
   }
@@ -23016,7 +23016,7 @@ static void DisplayListProcessSpecialItemPC(
     numtx_s *skin, void *weights, f32 alpha, i32 shadow) {
   if (geometry->type != 0x8f) {
     if (skin == NULL) {
-      if ((*(u32 *)((u8 *)material + 0xb4) & 0x80000000u) != 0 && index > 1 &&
+      if ((*(u32 *)&material->shader.flags & 0x80000000u) != 0 && index > 1 &&
           (geometry[-2].type == 0xb0 || geometry[-2].type == 0xae ||
            geometry[-2].type == 0xaf)) {
         DisplayListProcessLightmappedPC(list, geometry, output, matrix, packet,
@@ -23419,9 +23419,9 @@ void FUN_007228d0(i32 paused) {
   tex_v[3] = g_unk029ee7f0.f_10;
   saved_seed = NuLgtSeed;
   vertices = (NUVEC4 *)NuScratchAlloc128(0x80);
-  (*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)).m22 = 1.0f;
+  (*(NUMTX *)&(&g_unk009a6f50)->f_0[64]).m22 = 1.0f;
   NuMtxMulH(&vpc_vport_mtx, &vpc_vport_mtx,
-            &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
+            &(*(NUMTX *)&(&g_unk009a6f50)->f_0[64]));
   aspect = (f32)PS2_REZ_W / PS2_REZ_H;
 
   for (i = 0; i < NuLgtLaserCnt; ++i) {
@@ -28976,7 +28976,7 @@ void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z) {
   if (NuQFntMode & 2) {
     stream = NULL;
   } else {
-    stream = (char *)*(void **)((char *)font + 0x40) + 4;
+    stream = (char *)*(void **)&font->material + 4;
   }
   NuQFntMoveRS(stream, font, x, y, z);
 }
@@ -30218,12 +30218,12 @@ void FUN_0072ffc0(NUCAMERA *camera, i32 fast) {
   } else {
     FUN_0072feb0(&vpc_sci_mtx, &(*(NUMTX *)&g_unk009a6ed0), current, fast);
   }
-  (*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)) = NuCameraScalingTemplate;
+  (*(NUMTX *)&(&g_unk009a6f50)->f_0[64]) = NuCameraScalingTemplate;
   NuMtxMulH(&g_unk009a6fd0, &(*(NUMTX *)&g_unk009a6ed0), &g_unk009a6f10);
   NuMtxMulH(&g_unk009a70d0, &g_unk009a6fd0,
-            &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
+            &(*(NUMTX *)&(&g_unk009a6f50)->f_0[64]));
   NuMtxMulH(&g_unk009a7110, &g_unk009a6f10,
-            &(*(NUMTX *)((u8 *)&g_unk009a6f50 + 0x40)));
+            &(*(NUMTX *)&(&g_unk009a6f50)->f_0[64]));
   if (fast == 0) {
     f32 half_fov = (f32)((f64)current->fov * 0.5);
     i32 angle = (i32)((f64)half_fov * 10430.3779296875);
@@ -31515,7 +31515,7 @@ extern "C" Unk00732530Obj *NuGHGRead(char *path, variptr_u *buf_,
       *(unsigned *)(m + 0x270) |= 0x400000;
       char *m2 = (char *)obj->items[i];
       NuMtlUpdatePS((numtl_s *)m2);
-      *(short *)(m2 + 0x2c0) += 1;
+      *(short *)&((numtl_s *)m2)->version += 1;
       i++;
     } while (i != obj->count);
     nuapi.unk88[1] = 0;
@@ -33446,7 +33446,7 @@ void *FUN_007376e0(void **data, VARIPTR *cursor) {
   NuMemCpy(cursor->void_ptr, source, *(i16 *)((char *)source + 0xa));
   u32 delta = cursor->addr - (u32)source;
   void *result = FUN_0072c390((AnimFixHdr0072c390 *)source, delta, 0, 0);
-  cursor->addr += *(i16 *)((char *)result + 0xa);
+  cursor->addr += ((AnimFixHdr0072c390 *)result)->f_a;
   return result;
 }
 
@@ -34041,7 +34041,7 @@ int ClipLight738e60::FUN_00736250(ClipV4 *a, ClipV4 *b) {
       c.x = sum.x * 0.5;
       c.y = sum.y * 0.5;
       c.z = sum.z * 0.5;
-      f32 *dir = (f32 *)((char *)this + 0x20);
+      f32 *dir = &this->f_20;
       ClipV4 back;
       back.x = dir[0] * 100.0;
       back.y = dir[1] * 100.0;
@@ -34343,9 +34343,9 @@ void FUN_00739020(Unk739020Light *l, char **cursor, i32 arg, void **arr,
       d->b4 = 0;
       d->b5 = 1;
       d->pos = l->pos;
-      d->dir.x = *(f32 *)((u8 *)item + 0x00);
-      d->dir.y = *(f32 *)((u8 *)item + 0x10);
-      d->dir.z = *(f32 *)((u8 *)item + 0x20);
+      d->dir.x = item->m0.m00;
+      d->dir.y = item->m0.m10;
+      d->dir.z = item->m0.m20;
       NuVecMtxTransform((nuvec_s *)&d->tpos, &l->pos, &l->m60);
       NuVecMtxRotate(&d->tdir, &d->dir, &l->m60);
       d->f40 = l->f30;
@@ -34526,7 +34526,7 @@ void *FUN_007398c0(Hdr00737650 *block, int tag) {
   if (tag == 0) {
     return 0;
   }
-  if ((*(u32 *)((char *)block + 4) & 0xffffff00) == 0x414e4900) {
+  if ((block->off & 0xffffff00) == 0x414e4900) {
     fixed = 1;
     r = NuPtrBlockFix(block);
   }
@@ -35028,7 +35028,7 @@ extern "C" int NuDisplayListRndrSpecial(nuhspecial_s *sp, numtx_s *matrix,
       if (shadow_clip != 0 && g_nuRndrUnk029f3f20 == 0) {
         for (i32 n = 0; n != nuspecial_nshadowlights; ++n) {
           u8 *light = (u8 *)nuspecial_shadowlights[n];
-          const i32 count = *(i32 *)(light + 0x1260);
+          const i32 count = ((nulight_s *)light)->f_1260;
           i32 visible = nuspecial_shadowLightHaveClipOverrides == 0
                             ? -1
                             : ((u32 *)&nuspecial_shadowLightClipOverrides)[n];
@@ -36181,7 +36181,7 @@ void NuQFntPrintEx(VUFNT *font, i32 x, i32 y, i32 alignment, const char *format,
       if ((*(i32 *)&NuQFntMode) & 2) {
         stream = NULL;
       } else {
-        stream = (char *)*(void **)((char *)f + 0x40) + 4;
+        stream = (char *)*(void **)&f->material + 4;
       }
       NuQFntMoveRS(stream, f, (f32)left, (f32)y, 0.0f);
     }

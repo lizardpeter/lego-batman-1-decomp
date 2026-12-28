@@ -218,18 +218,18 @@ struct CHEAT_s;
 void PartKill_ThermalDetonator(PART_s *obj_, i32 arg) {
   u8 *obj = (u8 *)obj_;
   if (obj != NULL) {
-    if (*(u8 **)(obj + 0xd4) != NULL) {
-      AlertSurroundingCreatures((AiAlertObj *)*(u8 **)(obj + 0xd4),
-                                (nuvec_s *)(obj + 0x30), 1);
+    if (*(u8 **)&((PART_s *)obj)->objd4 != NULL) {
+      AlertSurroundingCreatures((AiAlertObj *)*(u8 **)&((PART_s *)obj)->objd4,
+                                &((PART_s *)obj)->pos, 1);
     }
-    u8 *p = *(u8 **)(obj + 0xd4);
+    u8 *p = *(u8 **)&((PART_s *)obj)->objd4;
     i32 id = 0x227;
     if (p != NULL && (p[0x1fc] & 0x80) && Cheat_IsOn(&Cheat[25])) {
       id = 0x1227;
     }
-    u8 *r = (u8 *)Detonate((nuvec_s *)(obj + 0x30), id, 0.75f);
+    u8 *r = (u8 *)Detonate(&((PART_s *)obj)->pos, id, 0.75f);
     if (r != NULL) {
-      u8 *q = *(u8 **)(obj + 0xd4);
+      u8 *q = *(u8 **)&((PART_s *)obj)->objd4;
       if (q != NULL) {
         u8 c = q[0x24c];
         if (c == 0 || c == 1) {
@@ -290,7 +290,7 @@ void FUN_004fa390(GameObject_s *object) {
       blocked = 1;
     }
   } else {
-    NuMtxSetTranslation(&matrix, (nuvec_s *)((char *)object + 0x80));
+    NuMtxSetTranslation(&matrix, &object->v80);
   }
   if (TAT(object, 0x9db, u8) == 0x2e) {
     charge = TAT(object, 0x9e1, i8) & 1;
@@ -413,7 +413,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
       blocked = 1;
     }
   } else {
-    NuMtxSetTranslation(&matrix, (nuvec_s *)((char *)object + 0x80));
+    NuMtxSetTranslation(&matrix, &object->v80);
   }
   for (f32 t = cur; t < hi; t += spread) {
     if (!(TAT(object, 0x1fc, u32) & 0x80) && TAT(object, 0x9db, u8) == 0x2e) {
@@ -518,7 +518,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
     NewRayCastScaleYMask(&origin, &movement, 0.0f, 1.0f, 0,
                          g_unk009623b4 | 0x1f);
   } else {
-    NuMtxSetTranslation(&matrix, (nuvec_s *)((char *)object + 0x80));
+    NuMtxSetTranslation(&matrix, &object->v80);
   }
   params.matrix = &matrix;
   params.velocity = velocity;
@@ -546,7 +546,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
     TAT(part, 0x22c, f32) = 2000000.0f;
     TAT(part, 0x148, u32) &= ~0x38000;
   }
-  PlaySfx("ThrowDet", (nuvec_s *)((char *)object + 0x80));
+  PlaySfx("ThrowDet", &object->v80);
   NewBuzzFrames(*TAT(object, 0x112c, nupad_s **), 2, 0);
 }
 
@@ -571,9 +571,9 @@ static __forceinline void ThermalDetonator_StartThrow(GameObject_s *object) {
       0) {
     TAT(object, 0x9d0, i16) = 0x65;
   }
-  if (AnimPlaying((ANIMPACKET_s *)((char *)object + 8), TAT(object, 0x9d0, i16),
+  if (AnimPlaying(&object->anim_packet, TAT(object, 0x9d0, i16),
                   1, 1) != 0) {
-    ResetAnimPacket((ANIMPACKET_s *)((char *)object + 8), -1);
+    ResetAnimPacket(&object->anim_packet, -1);
   }
   TAT(object, 0x9e4, u32) &= ~0x40;
   if (TAT(TAT(object, 0x50, char *), 0xc, void **)[TAT(object, 0x9d0, i16)] !=
@@ -592,7 +592,7 @@ i32 FUN_004fb2d0(GameObject_s *object) {
     f32 *frame = 0;
     if (TAT(TAT(object, 0x50, char *), 0xc, void **)[TAT(object, 0x9d0, i16)] ==
             0 ||
-        (frame = AnimPlaying((ANIMPACKET_s *)((char *)object + 8),
+        (frame = AnimPlaying(&object->anim_packet,
                              TAT(object, 0x9d0, i16), 1, 0)) != 0) {
       TAT(object, 0x98c, f32) -= FRAMETIME;
       if (TAT(object, 0x98c, f32) <= 0.0f) {
@@ -647,7 +647,7 @@ i32 FUN_004fb660(GameObject_s *object, i32 alt) {
     f32 *frame = 0;
     if (TAT(TAT(object, 0x50, char *), 0xc, void **)[TAT(object, 0x9d0, i16)] ==
             0 ||
-        (frame = AnimPlaying((ANIMPACKET_s *)((char *)object + 8),
+        (frame = AnimPlaying(&object->anim_packet,
                              TAT(object, 0x9d0, i16), 1, 0)) != 0) {
       TAT(object, 0x98c, f32) -= FRAMETIME;
       if (TAT(object, 0x98c, f32) <= 0.0f) {
@@ -732,8 +732,8 @@ GameObject_s *FindNearestTarget(GameObject_s *object, f32 range, i32 arc) {
     if (DAT_00965618 == 0 && !(TAT(object, 0x1414, u32) & 0x4000) &&
         (TAT(other, 0x1414, u32) & 0x4000))
       continue;
-    f32 dist = NuVecDistSqr((nuvec_s *)((char *)other + 0x5c),
-                            (nuvec_s *)((char *)object + 0x5c), &delta);
+    f32 dist = NuVecDistSqr(&other->position,
+                            &object->position, &delta);
     if (!(dist < range_sq))
       continue;
     if (TAT(object, 0x112c, TdPad *)->f28 > 0.0f) {

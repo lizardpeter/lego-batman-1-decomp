@@ -409,7 +409,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
     switch (obj->b9d9) {
     case 0: {
       f32 t;
-      ResetAnimPacket((ANIMPACKET_s *)((char *)obj + 8), e->anim1c);
+      ResetAnimPacket(&obj->anim_packet, e->anim1c);
       obj->s9d0 = (i16)e->anim1c;
       t = AnimDuration(obj->type15b0, e->anim1c, 0.0f, 0.0f, 1);
       obj->f98c = t;
@@ -441,7 +441,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
       i32 inArea;
       obj->flags1418 |= 0x1000000;
       if (obj->s9d0 != e->anim18) {
-        ResetAnimPacket((ANIMPACKET_s *)((char *)obj + 8), e->anim18);
+        ResetAnimPacket(&obj->anim_packet, e->anim18);
         obj->s9d0 = (i16)e->anim18;
       }
       if ((obj->flags1fc & 0x80) == 0) {
@@ -529,7 +529,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
       f32 t;
       obj->flags1418 &= ~0x1000000;
       if (obj->s9d0 != e->anim20) {
-        ResetAnimPacket((ANIMPACKET_s *)((char *)obj + 8), e->anim20);
+        ResetAnimPacket(&obj->anim_packet, e->anim20);
         t = AnimDuration(obj->type15b0, e->anim20, 0.0f, 0.0f, 1);
         obj->f98c = t;
         if (t <= 0.0f) {

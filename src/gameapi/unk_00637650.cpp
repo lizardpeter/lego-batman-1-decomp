@@ -230,14 +230,14 @@ char *Tag_FindGameObject_TRANSFER(char *me) {
     } else {
       o = (char *)Player[i];
     }
-    if (o != 0 && (*(u32 *)(o + 0x1fc) & 1) && (*(u32 *)(o + 0x1fc) & 0x1000) &&
-        o != me && *(u8 *)(o + 0x257) == 0 && !(*(u8 *)(o + 0x9ed) & 2) &&
-        (g_unk0096058c == -1 || *(i8 *)(o + 0x9db) != g_unk0096058c) &&
-        (g_unk00960590 == -1 || *(i8 *)(o + 0x9db) != g_unk00960590) &&
-        !(((CHARCONTEXTINFO_s *)CInfo)[*(i8 *)(o + 0x9db)].flags & 0x8800ULL) &&
-        !(*(u8 *)(o + 0x1414) & 0x10)) {
+    if (o != 0 && (((GameObject_s *)o)->flags1fc & 1) && (((GameObject_s *)o)->flags1fc & 0x1000) &&
+        o != me && ((GameObject_s *)o)->dead == 0 && !(((GameObject_s *)o)->b9ed & 2) &&
+        (g_unk0096058c == -1 || ((GameObject_s *)o)->context_id != g_unk0096058c) &&
+        (g_unk00960590 == -1 || ((GameObject_s *)o)->context_id != g_unk00960590) &&
+        !(((CHARCONTEXTINFO_s *)CInfo)[((GameObject_s *)o)->context_id].flags & 0x8800ULL) &&
+        !(*(u8 *)&((GameObject_s *)o)->flags1414 & 0x10)) {
       NUVEC d;
-      f32 dist = NuVecDistSqr((NUVEC *)(me + 0x5c), (NUVEC *)(o + 0x5c), &d);
+      f32 dist = NuVecDistSqr((NUVEC *)(me + 0x5c), &((GameObject_s *)o)->position, &d);
       if (dist < dist1) {
         NuVecRotateY(&d, &d, -*(u16 *)(me + 0x246));
         if (d.z < 0.0f) {
@@ -294,11 +294,11 @@ void ClearTakeOverObjectSys(void) {
 // FUNCTION: LEGOBATMAN 0x00637c00
 void RegisterTakeOverObject(GameObject_s *obj_) {
   char *obj = (char *)obj_;
-  if (!(*(u8 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) & 0x80) &&
-      (*(u32 *)(obj + 0x1f8) & 0x4000) &&
+  if (!(*(u8 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x13c) & 0x80) &&
+      (((GameObject_s *)obj)->flags1f8 & 0x4000) &&
       !(((WORLDINFO_s *)WORLD)->current_level->flags & 0x100000)) {
     i32 v = ((WORLDINFO_s *)WORLD)->current_level->area_level_index;
-    if (g_unk00ace068 < 8 && (*(u32 *)(obj + 0x1f8) & 0x400)) {
+    if (g_unk00ace068 < 8 && (((GameObject_s *)obj)->flags1f8 & 0x400)) {
       i32 i;
       for (i = 0; i < g_unk00ace068; i++) {
         if (g_unk00acde98[i].obj == obj) {
@@ -306,12 +306,12 @@ void RegisterTakeOverObject(GameObject_s *obj_) {
         }
       }
       g_unk00acde98[i].obj = obj;
-      char *p = *(char **)(obj + 0x294);
+      char *p = *(char **)&((GameObject_s *)obj)->name[4];
       if (p != 0 && *(char **)(p + 8) != 0) {
         NuStrNCpy(g_unk00acde98[i].script_name, *(char **)(p + 8), 16);
       }
-      g_unk00acde98[i].w24 = *(u16 *)(obj + 0x15b0);
-      g_unk00acde98[i].source_creature = *(u8 *)(obj + 0x3c8);
+      g_unk00acde98[i].w24 = ((GameObject_s *)obj)->s15b0;
+      g_unk00acde98[i].source_creature = ((GameObject_s *)obj)->b3c8;
       g_unk00acde98[i].b27 = v;
       g_unk00acde98[i].b28 = v;
       g_unk00ace068++;
@@ -432,7 +432,7 @@ void FUN_00637e50(i32 restore_progress) {
         takeover[i].object->b3ce = 2;
         SnapCreaturePos(takeover[i].object, &controller->position,
                         controller->u246,
-                        (AIPATHINFO_s *)((char *)controller + 0x3e8), 1);
+                        (AIPATHINFO_s *)&controller->name[344], 1);
         InitPlayerAI((GameObject_s *)controller);
         TakeOverGameObject(controller, takeover[i].object, 0, 1);
       }
@@ -579,10 +579,10 @@ void FUN_00638420(char *obj, char *target) {
   *(char **)(obj + 0x11b8) = target;
   *(i32 *)(*(char **)(obj + 0x112c) + 4) = 0;
   *(i32 *)(*(char **)(obj + 0x112c) + 8) = 0;
-  f32 h = *(f32 *)(target + 0x194);
-  if ((*(u32 *)(*(char **)(*(char **)(target + 0x54) + 0x24) + 0x144) &
+  f32 h = ((GameObject_s *)target)->upper_position.min[1];
+  if ((*(u32 *)(*(char **)(((GameObject_s *)target)->character_data_54_ + 0x24) + 0x144) &
        0x20000000) &&
-      g_unk00960530 != -1 && *(i8 *)(target + 0x9db) == g_unk00960530) {
+      g_unk00960530 != -1 && ((GameObject_s *)target)->context_id == g_unk00960530) {
     h += g_unk0096549c;
     PlayGruntSfx((GameObject_s *)target);
   }
@@ -648,42 +648,42 @@ void Hint_SetComplete(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x006386f0
 void FUN_006386f0(char *obj, i32 flag) {
-  if (g_unk00960530 != -1 && *(i8 *)(obj + 0x9db) == g_unk00960530) {
+  if (g_unk00960530 != -1 && ((GameObject_s *)obj)->context_id == g_unk00960530) {
     i32 playing = 0;
     f32 *p =
-        AnimPlaying((ANIMPACKET_s *)(obj + 8), *(i16 *)(obj + 0x9d0), 1, 0);
+        AnimPlaying(&((GameObject_s *)obj)->anim_packet, ((GameObject_s *)obj)->s9d0, 1, 0);
     if (p != 0) {
       f64 d = *p;
-      if (AnimListFrame(*(CHARACTERMODEL_s **)(obj + 0x50),
-                        *(i16 *)(obj + 0x9d0), 0) <= d) {
+      if (AnimListFrame(((GameObject_s *)obj)->model,
+                        ((GameObject_s *)obj)->s9d0, 0) <= d) {
         playing = 1;
       }
     }
-    f32 t = FRAMETIME + *(f32 *)(obj + 0x98c);
-    *(f32 *)(obj + 0x98c) = t;
-    if ((t >= *(f32 *)(obj + 0x998) &&
-         (*(i8 *)(obj + 0x9db) = -1, !(*(u32 *)(obj + 0x9e4) & 0x40))) ||
+    f32 t = FRAMETIME + ((GameObject_s *)obj)->f98c;
+    ((GameObject_s *)obj)->f98c = t;
+    if ((t >= ((GameObject_s *)obj)->f998 &&
+         (((GameObject_s *)obj)->context_id = -1, !(((GameObject_s *)obj)->flags9e4 & 0x40))) ||
         playing) {
-      i32 idx = *(i8 *)(obj + 0x24c);
-      *(u32 *)(obj + 0x9e4) |= 0x40;
+      i32 idx = ((GameObject_s *)obj)->player_index;
+      ((GameObject_s *)obj)->flags9e4 |= 0x40;
       ReleaseTakeOver((GameObject_s *)obj, 1);
       if (idx != -1) {
         char *pl = (char *)Player[idx];
         if (pl != 0 && g_unk0096049c != -1 &&
-            *(i8 *)(pl + 0x9db) == g_unk0096049c) {
-          i32 a = *(u16 *)(pl + 0x5a);
-          char *q = *(char **)(pl + 0x54);
-          *(f32 *)(pl + 0x68) =
+            ((GameObject_s *)pl)->context_id == g_unk0096049c) {
+          i32 a = ((GameObject_s *)pl)->move_angle;
+          char *q = ((GameObject_s *)pl)->character_data_54_;
+          ((GameObject_s *)pl)->vel[0] =
               NuSinApprox(a) * *(f32 *)(*(char **)(q + 0x24) + 0xb0);
-          *(f32 *)(pl + 0x70) =
+          ((GameObject_s *)pl)->vel[2] =
               NuSinApprox(a + 0x4000) * *(f32 *)(*(char **)(q + 0x24) + 0xb0);
-          *(f32 *)(pl + 0x133c) = 0.0f;
+          ((GameObject_s *)pl)->loc[30].m21 = 0.0f;
           Hint_SetComplete(g_unk00960e4c);
         }
       }
     }
-  } else if (*(u8 *)(obj + 0x9db) == 0xff && flag != 0) {
-    FUN_00638620(obj, *(char **)(obj + 0x1158));
+  } else if (((GameObject_s *)obj)->character_context == 0xff && flag != 0) {
+    FUN_00638620(obj, *(char **)&((GameObject_s *)obj)->takeover);
   }
 }
 
@@ -695,9 +695,9 @@ extern i32 g_unk00960e48;
 i32 FUN_00638860(i16 *sfx) {
   for (i32 i = 0; i < 8; i++) {
     char *obj = (char *)Player[i];
-    if (obj != 0 && (*(u8 *)(obj + 0x1fc) & 0x80) &&
-        *(i32 *)(obj + 0x1158) != 0) {
-      char *info = *(char **)(obj + 0x54);
+    if (obj != 0 && (((GameObject_s *)obj)->b1fc & 0x80) &&
+        ((GameObject_s *)obj)->f1158 != 0) {
+      char *info = ((GameObject_s *)obj)->character_data_54_;
       if (*(u32 *)(info + 4) & 0x40000000) {
         char *data = *(char **)(info + 0x24);
         if ((*(u32 *)(data + 0x144) & 0x20000000) && *sfx == g_unk00960e4c) {
@@ -756,8 +756,8 @@ void FUN_00638900(char *o, i32 alpha) {
   u32 id;
   i32 n;
   msg = AddGameMsg_Default;
-  factor = (*(char **)((char *)world + 0x130) != 0
-                ? *(f32 *)(*(char **)((char *)world + 0x130) + 0xb8)
+  factor = (world->area_130 != 0
+                ? *(f32 *)(world->area_130 + 0xb8)
                 : 1.0f) *
            2.0f;
   f32 sc;
@@ -839,7 +839,7 @@ void FUN_00638900(char *o, i32 alpha) {
         *(i16 *)(((char *)CDataList) + *(i16 *)(o + 0x15b0) * 0x48 + 0x16);
     if (msg.icon != -1) {
       msg.special =
-          (nuhspecial_s *)(*(char **)((char *)world + 0x2b04) + msg.icon * 16);
+          (nuhspecial_s *)(world->items + msg.icon * 16);
       AddGameMsg((ADDGAMEMSG_s *)&msg);
     }
   }
@@ -847,7 +847,7 @@ void FUN_00638900(char *o, i32 alpha) {
     msg.icon = (i16)id;
     if (msg.icon != -1) {
       msg.special =
-          (nuhspecial_s *)(*(char **)((char *)world + 0x2b04) + msg.icon * 16);
+          (nuhspecial_s *)(world->items + msg.icon * 16);
       AddGameMsg((ADDGAMEMSG_s *)&msg);
     }
   }

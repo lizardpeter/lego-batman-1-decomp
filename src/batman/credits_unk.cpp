@@ -281,7 +281,7 @@ void MakeFreePlayModelList(i32 model1, i32 model2, i32 area, i32 level,
         char *p = (char *)Player[i];
         if (p == 0)
           continue;
-        m = *(i16 *)(p + 0x15b0);
+        m = ((GameObject_s *)p)->type15b0;
       }
       Unk_AddCreditEntry(m, 4);
     }
@@ -3819,24 +3819,24 @@ void FUN_004abc30(CreditsObj_s *edi_, char *esi, i32 flag) {
   if (edi == 0)
     return;
   if (flag) {
-    char *w = *(char **)(edi + 0x130);
+    char *w = ((WORLDINFO_s *)edi)->area_130;
     if (w == 0)
       return;
     idx = *(u8 *)(w + 0x85);
   } else {
-    idx = *(signed char *)(*(char **)(edi + 0x12c) + 0xd8);
+    idx = *(signed char *)(((WORLDINFO_s *)edi)->p12c_12c + 0xd8);
   }
   FUN_0041e450(esi);
   Unk00601f70(edi, esi);
-  GizmoSysStoreProgress(*(GIZMOSYS_s **)(edi + 0x2b0c), edi, idx);
+  GizmoSysStoreProgress(((WORLDINFO_s *)edi)->gizmoSys2b0c, edi, idx);
   if (esi) {
-    FUN_00655110(*(char **)(edi + 0x2b10), (unsigned int *)(esi + 0x2c28));
-    StoreSceneProgress(*(nugscn_s **)(edi + 0x140), (SPROG *)esi, 0);
+    FUN_00655110(*(char **)&((WORLDINFO_s *)edi)->giz_flow, (unsigned int *)(esi + 0x2c28));
+    StoreSceneProgress(((WORLDINFO_s *)edi)->scn140, (SPROG *)esi, 0);
   }
-  GameAnimSys_StoreProgress(*(GAMEANIMSYS_s **)(edi + 0x2968), idx);
+  GameAnimSys_StoreProgress(((WORLDINFO_s *)edi)->game_anim_sys, idx);
   FUN_004a7a80((WORLDINFO_s *)edi, (LEVEL_PROGRESS *)esi);
   if (esi) {
-    char *p = *(char **)(edi + 0x134);
+    char *p = *(char **)&((WORLDINFO_s *)edi)->level_progress;
     if (esi != p) {
       NuMemCpy(esi + 0x2dbc, p + 0x2dbc, 0xc0);
     }
@@ -3846,7 +3846,7 @@ void FUN_004abc30(CreditsObj_s *edi_, char *esi, i32 flag) {
       u32 b2 : 1;
     };
     F4abc30 *fl = (F4abc30 *)(esi + 0x2800);
-    fl->b2 = *(u32 *)(edi + 0x5304);
+    fl->b2 = *(u32 *)&((WORLDINFO_s *)edi)->enabled;
     fl->b1 = 1;
   }
 }
@@ -5107,7 +5107,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
         (AITRIGGERSETSYS_s *)FUN_0040a820(&world->buf104, &world->bufEnd108);
     GameAIScriptAddLevelSfx((i32)world, &global_aiscripts);
     GameAIScriptAddLevelSfx((i32)world,
-                            (NULISTHDR *)((char *)world->aiSys2bf8 + 0x228));
+                            &world->aiSys2bf8->scripts);
     WF(0x478c, void *) =
         CreateClimbObjectSys(&world->buf104, &world->bufEnd108,
                              world->current_level->max_climb_objects);

@@ -429,7 +429,7 @@ i32 Action_JokerCopter_CathC(void *sys, Unk00501c60State *s,
   if (*(u8 *)(cb + 0x1310) & 0x20) {
     if (flagD != 0 || *(f32 *)(cb + 0x154c) > 0.0f ||
         (*(u8 *)(cb + 0x140c) & 1) != 0) {
-      u8 *an = *(u8 **)(cb + 0x50);
+      u8 *an = *(u8 **)&((Unk00501c60Chr *)cb)->anim50;
       i32 i1 = g_unk009454d4;
       if (*(i32 *)(an + i1 * 4 + 0x14) != 0 &&
           *(i32 *)(an + g_unk009454d8 * 4 + 0x14) != 0) {

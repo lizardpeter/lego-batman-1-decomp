@@ -286,7 +286,7 @@ Unk_00ad18a8_s g_unk00ad18a8;
 
 // FUNCTION: LEGOBATMAN 0x0064ce30
 void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 buzz, i32 priority) {
-  RUMBLE_PACKET_RESOURCE *r = ((RUMBLE_PACKET_RESOURCE *)((u8 *)&g_unk00ad18a8 + 0x30));
+  RUMBLE_PACKET_RESOURCE *r = ((RUMBLE_PACKET_RESOURCE *)&(&g_unk00ad18a8)->rumble0[0]);
   for (i32 i = 0; i < 2; i++, r++) {
     if (g_unk00ad18a8.f_b0[i] != 0 && (pad == -1 || pad == i)) {
       if (duration > 0.0f) {
@@ -398,7 +398,7 @@ i32 FUN_0073c990(f32 v);
 // FUNCTION: LEGOBATMAN 0x0064cf80
 void Unk_UpdateAllRumble() {
   RUMBLE_PACKET_RESOURCE *packet =
-      ((RUMBLE_PACKET_RESOURCE *)((u8 *)&g_unk00ad18a8 + 0x30));
+      ((RUMBLE_PACKET_RESOURCE *)&(&g_unk00ad18a8)->rumble0[0]);
   i32 player;
   for (player = 0; player < 2; ++player, ++packet) {
     i32 motor1;
@@ -1378,7 +1378,7 @@ void FUN_0064eea0(void *message);
 // FUNCTION: LEGOBATMAN 0x0064eea0
 void FUN_0064eea0(void *message) {
   NewStatusRumbleBuzz(-1, 0.0f, 0.0f, 1);
-  AddGameDebris((APIDEBRISSYS_s *)*(void **)((char *)WORLD + 0x138),
+  AddGameDebris((APIDEBRISSYS_s *)WORLD->p138,
                 g_unk00966618, (NUVEC *)((char *)message + 0x7c));
 }
 
@@ -1577,7 +1577,7 @@ struct Unk0064f480Obj {
 // FUNCTION: LEGOBATMAN 0x0064f480
 i32 FUN_0064f480(Unk0064f480Obj *o) {
   Unk0064f480Info *info =
-      *(Unk0064f480Info **)((u8 *)WorldInfo_CurrentlyActive() + 0x130);
+      *(Unk0064f480Info **)&WorldInfo_CurrentlyActive()->area;
   if ((info == 0 || (info->flags & 0x4000)) && g_unk00ad0c10 != 0 &&
       *g_unk00ad0c10 != ((u32)g_itemMask)) {
     o->fa8 = *g_unk00ad0c10;

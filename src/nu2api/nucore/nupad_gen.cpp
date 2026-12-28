@@ -7175,9 +7175,9 @@ static void DecryptData(NUFILEPAKHDR *hdr, u32 data_len, unsigned char *key,
 static NUFILEPAKITEM *GetItems(NUFILEPAKHDR *hdr) {
   switch (hdr->type) {
   case 0x12345678:
-    return (NUFILEPAKITEM *)((char *)hdr + 0xc);
+    return (NUFILEPAKITEM *)&hdr->checksum;
   default:
-    return (NUFILEPAKITEM *)((char *)hdr + 0x14);
+    return (NUFILEPAKITEM *)&hdr->decrypted_checksum;
   case 0x1234567a:
     return (NUFILEPAKITEM *)(hdr + 1);
   }

@@ -171,7 +171,7 @@ void InitPredefinedBlowupTypes(WORLDINFO_s *world) {
         item = PlayerItemType_FindFromIx(n);
       } while (item != 0);
     }
-    *(GIZMOBLOWUPTYPE_s **)((char *)world + 0x5254) = types;
+    world->f_5254 = types;
   }
 }
 
@@ -525,7 +525,7 @@ GIZMOBLOWUPTYPE_s *GizmoBlowupTypeAdd(WORLDINFO_s *world, nuhspecial_s *special,
   anim = (nuinstanim_s *)NuSpecialGetInstAnim(&type->animated_special);
   if (anim != NULL)
     type->animation_end_frame = NuAnimEndFrameOld((
-        *(void ***)((u8 *)type->animated_special.scene + 0x54))[anim->anim_ix]);
+        type->animated_special.scene->instance_animation_data)[anim->anim_ix]);
   else
     type->animation_end_frame = 1.0f;
   type->animation_base_frame = 1.0f;
@@ -783,7 +783,7 @@ void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
                                ((i16)(g_unk00961108 * 0.5) << 16) / 360));
         NuVecScale(&velocity, &velocity, type->f98);
         if (object != NULL) {
-          nuvec_s *speed = (nuvec_s *)((char *)object + 0x68);
+          nuvec_s *speed = &object->velocity;
           velocity.x += 0.75 * speed->x;
           velocity.y += 0.75 * speed->y;
           velocity.z += 0.75 * speed->z;
@@ -1182,8 +1182,7 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
       }
       if (anim != NULL) {
         f32 end_frame = NuAnimEndFrameOld(
-            (*(void ***)((u8 *)blowup->type->animated_special.scene +
-                         0x54))[anim->anim_ix]);
+            (blowup->type->animated_special.scene->instance_animation_data)[anim->anim_ix]);
         f32 base_frame = blowup->type->animation_base_frame;
         if (blowup->b19) {
           if (!(blowup->type->b100 & 1) &&
@@ -1940,7 +1939,7 @@ void *FUN_005ddcd0(GameObject_s *object, nuvec_s *position, nuvec_s *direction,
     aim.y = 0.0f;
     NuVecNorm(&aim, &aim);
   }
-  i32 target_count = *(i32 *)((char *)world + 0x5234);
+  i32 target_count = world->list_count;
   if (target_count > 0)
     count = target_count;
   else
@@ -1951,8 +1950,8 @@ void *FUN_005ddcd0(GameObject_s *object, nuvec_s *position, nuvec_s *direction,
     f32 distance;
     f32 dot;
     u16 angle;
-    if (*(i32 *)((char *)world + 0x5234) != 0)
-      blowup = (*(GIZMOBLOWUP_s ***)((char *)world + 0x5238))[i];
+    if (world->list_count != 0)
+      blowup = (world->list_5238)[i];
     if (require != 0 && !(blowup->draw_flags & require))
       continue;
     if (blowup->sa8 != 0 || blowup->type->b106 != -1)
@@ -1963,7 +1962,7 @@ void *FUN_005ddcd0(GameObject_s *object, nuvec_s *position, nuvec_s *direction,
     if ((status & 1) || !(status & 0x8800000) || !(status & 0x4000))
       continue;
     if (blowup->draw_flags & 0x20) {
-      u8 *ride = *(u8 **)((char *)object + 0x1144);
+      u8 *ride = *(u8 **)&object->item;
       if (ride == NULL || !(ride[0x14] & 1))
         continue;
     }
@@ -1992,7 +1991,7 @@ void *FUN_005ddcd0(GameObject_s *object, nuvec_s *position, nuvec_s *direction,
     if (!(dot > NuCosApprox(angle)) || !(distance < nearest_distance))
       continue;
     if (object != NULL &&
-        blowup == *(GIZMOBLOWUP_s **)((char *)object + 0x1150)) {
+        blowup == *(GIZMOBLOWUP_s **)&object->target1150) {
       fallback = blowup;
     } else {
       nearest_distance = distance;
@@ -2368,8 +2367,7 @@ i32 gizmoblowup_Load(void *world_ptr, void *unused) {
               (nuinstanim_s *)NuSpecialGetInstAnim(&type.animated_special);
           if (anim != NULL)
             type.animation_end_frame = NuAnimEndFrameOld(
-                (*(void ***)((u8 *)type.animated_special.scene +
-                             0x54))[anim->anim_ix]);
+                (type.animated_special.scene->instance_animation_data)[anim->anim_ix]);
           else
             type.animation_end_frame = 1.0f;
         }
@@ -3266,8 +3264,7 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
       if (anim != NULL) {
         if (blowup->b19) {
           f64 end_frame = NuAnimEndFrameOld(
-              (*(void ***)((u8 *)blowup->type->animated_special.scene +
-                           0x54))[anim->anim_ix]);
+              (blowup->type->animated_special.scene->instance_animation_data)[anim->anim_ix]);
           EvaluateBlowupAnimToMtx(blowup, type,
                                   blowup->type->animation_base_frame, &m, anim,
                                   end_frame);

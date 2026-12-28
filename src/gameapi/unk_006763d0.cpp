@@ -280,7 +280,7 @@ static PuzzleItemView0094 *FUN_00676650(char *obj) {
   if (it == 0) {
     return 0;
   }
-  f32 best = *(f32 *)(obj + 0xac) * 2.5;
+  f32 best = ((PuzzleObjView *)obj)->f_ac * 2.5;
   i32 i;
   i32 found = -1;
   best = best * best;
@@ -739,7 +739,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
       slot = SF_AT(obj, 0x9d0, i16);
       if (SF_AT(SF_AT(SF_AT(obj, 0x50, char *), 0xc, char *), slot * 4, i32) !=
               0 &&
-          AnimPlaying((ANIMPACKET_s *)(obj + 8), slot, 1, 0) == NULL) {
+          AnimPlaying(&((GameObject_s *)obj)->anim_packet, slot, 1, 0) == NULL) {
         return;
       }
       SF_AT(obj, 0x98c, f32) += FRAMETIME;
@@ -835,7 +835,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
         SF_AT(obj, 0x9d0, i16) = g_unk00961ac8;
         SF_AT(obj, 0x98c, f32) = 0.0f;
         NuVecSub((NUVEC *)&vec, (NUVEC *)(target + 0x10),
-                 (NUVEC *)(obj + 0x80));
+                 &((GameObject_s *)obj)->v80);
         SF_AT(obj, 0x5a, u16) = (u16)NuAtan2D(vec.x, vec.z);
         Hint_SetComplete(g_unk00960e20);
         Hint_SetComplete(g_unk00960e24);
@@ -1247,19 +1247,19 @@ void Puzzle_InitShadow(PUZZLE *puzzle) {
     v->v34.y = h + (f64)0.005f;
     FindAnglesZX(&ShadNorm, &v->s5e, &v->s60);
   }
-  *(u16 *)((u8 *)puzzle + 0x54) &= 0x3fdb;
-  switch ((*(u16 *)((u8 *)puzzle + 0x54) >> 6) & 0xf) {
+  puzzle->f54 &= 0x3fdb;
+  switch ((puzzle->f54 >> 6) & 0xf) {
   case 1:
     v->f50 = g_unk00968a78;
-    *(u16 *)((u8 *)puzzle + 0x54) =
-        (*(u16 *)((u8 *)puzzle + 0x54) & 0xd3ff) | 0x1000;
+    puzzle->f54 =
+        (puzzle->f54 & 0xd3ff) | 0x1000;
     v->b8c = 1;
     v->b8d = 1;
     v->b8b = 0xff;
     g_unk00ad2a70 = 0;
     for (i32 i = 0; i < 9; i++)
       v->b62[i] = i;
-    *(u16 *)((u8 *)puzzle + 0x54) |= 0x20;
+    puzzle->f54 |= 0x20;
     v->b8c = 1;
     v->b8d = 1;
     v->b90 = 0;

@@ -247,10 +247,10 @@ extern GameObject_s *Player[8];
 struct WORLDINFO_s;
 
 static __forceinline GameObject_s *PlayerOfType_004ffa50(u16 type) {
-  if (Player[0] != 0 && *(u16 *)((char *)Player[0] + 0x15b0) == type) {
+  if (Player[0] != 0 && Player[0]->s15b0 == type) {
     return Player[0];
   }
-  if (Player[1] != 0 && *(u16 *)((char *)Player[1] + 0x15b0) == type) {
+  if (Player[1] != 0 && Player[1]->s15b0 == type) {
     return Player[1];
   }
   return 0;

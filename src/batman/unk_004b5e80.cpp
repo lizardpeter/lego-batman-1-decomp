@@ -137,25 +137,25 @@ struct Unk4b62e0P50 {
 // FUNCTION: LEGOBATMAN 0x004b62e0
 void FUN_004b62e0(GameObject_s *obj) {
   char *o = (char *)obj;
-  u32 flags = *(u32 *)(o + 0x1418);
-  u32 t = (*(u32 *)(o + 0x1fc) ^ (flags >> 11)) & 2;
-  *(u32 *)(o + 0x1fc) ^= t;
-  *(i32 *)(o + 0x115c) = 0;
+  u32 flags = ((GameObject_s *)o)->flags1418;
+  u32 t = (((GameObject_s *)o)->flags1fc ^ (flags >> 11)) & 2;
+  ((GameObject_s *)o)->flags1fc ^= t;
+  *(i32 *)&((GameObject_s *)o)->last_takeover = 0;
   if ((flags >> 11) & 1) {
-    *(u32 *)(o + 0x1418) = flags & ~0x800;
+    ((GameObject_s *)o)->flags1418 = flags & ~0x800;
     Lever_Release(obj);
-    if ((*(Unk4b62e0Mid **)(*(char **)(o + 0x50) + 0xc))->f564 != 0) {
-      *(char *)(o + 0x9db) = 0x77;
-      *(u16 *)(o + 0x9d0) = 0x159;
-      *(f32 *)(o + 0x98c) =
-          AnimDuration(*(i16 *)(o + 0x15b0), 0x159, 0.0f, 0.0f, 1);
+    if ((*(Unk4b62e0Mid **)(((GameObject_s *)o)->f50 + 0xc))->f564 != 0) {
+      ((GameObject_s *)o)->b9db = 0x77;
+      ((GameObject_s *)o)->h9d0 = 0x159;
+      ((GameObject_s *)o)->f98c =
+          AnimDuration(((GameObject_s *)o)->type15b0, 0x159, 0.0f, 0.0f, 1);
     }
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x004b63a0
 void ReleaseTakeOverIfFlagged(GameObject_s *obj) {
-  u32 flags = *(u32 *)((char *)obj + 0x1418);
+  u32 flags = obj->flags1418;
   if ((flags & 0x800) || ((GameObject_s *)obj)->b9db == 'j' ||
       ((GameObject_s *)obj)->b9db == 'w') {
     ReleaseTakeOver(obj, 1);
@@ -178,26 +178,26 @@ i32 FUN_004b6410(GameObject_s *a, GameObject_s *b, i32, i32) {
   char *pb = (char *)b;
   char c;
   TakeOverGameObject(a, b, 1, 1);
-  u32 f = *(u32 *)(pa + 0x1fc);
-  u32 t = (f << 11) ^ *(u32 *)(pa + 0x1418);
-  *(u8 *)(pa + 0x9db) = 0x6a;
-  *(u16 *)(pa + 0x9d0) = 0x118;
-  *(u32 *)(pa + 0x1418) ^= t & 0x1000;
-  *(u32 *)(pa + 0x1fc) = f | 2;
-  *(u32 *)(pb + 0x1418) |= 0x800;
-  if (*(i32 *)(*(char **)(*(char **)(pb + 0x50) + 0xc) + 0x568) != 0) {
-    *(char *)(pb + 0x9db) = 0x77;
-    *(u16 *)(pb + 0x9d0) = 0x15a;
-    *(f32 *)(pb + 0x98c) =
-        AnimDuration(*(i16 *)(pb + 0x15b0), 0x15a, 0.0f, 0.0f, 1);
+  u32 f = ((GameObject_s *)pa)->flags1fc;
+  u32 t = (f << 11) ^ ((GameObject_s *)pa)->flags1418;
+  ((GameObject_s *)pa)->character_context = 0x6a;
+  ((GameObject_s *)pa)->h9d0 = 0x118;
+  ((GameObject_s *)pa)->flags1418 ^= t & 0x1000;
+  ((GameObject_s *)pa)->flags1fc = f | 2;
+  ((GameObject_s *)pb)->flags1418 |= 0x800;
+  if (*(i32 *)(*(char **)(((GameObject_s *)pb)->f50 + 0xc) + 0x568) != 0) {
+    ((GameObject_s *)pb)->b9db = 0x77;
+    ((GameObject_s *)pb)->h9d0 = 0x15a;
+    ((GameObject_s *)pb)->f98c =
+        AnimDuration(((GameObject_s *)pb)->type15b0, 0x15a, 0.0f, 0.0f, 1);
   }
-  c = *(char *)(pa + 0x1f8) & 5;
-  *(char *)(pa + 0x15ae) = c;
-  *(u32 *)(pa + 0x1f8) = (~(i32)c & *(u32 *)(pa + 0x1f8)) | 4;
-  c = *(char *)(pb + 0x1f8) & 5;
-  *(char *)(pb + 0x15ae) = c;
-  *(u32 *)(pb + 0x1f8) = (~(i32)c & *(u32 *)(pb + 0x1f8)) | 4;
-  *(char *)(pb + 0x15c7) = 3;
+  c = ((GameObject_s *)pa)->base[376] & 5;
+  ((GameObject_s *)pa)->f_15ae = c;
+  ((GameObject_s *)pa)->flags1f8 = (~(i32)c & ((GameObject_s *)pa)->flags1f8) | 4;
+  c = ((GameObject_s *)pb)->base[376] & 5;
+  ((GameObject_s *)pb)->f_15ae = c;
+  ((GameObject_s *)pb)->flags1f8 = (~(i32)c & ((GameObject_s *)pb)->flags1f8) | 4;
+  ((GameObject_s *)pb)->c15c7 = 3;
   return 1;
 }
 

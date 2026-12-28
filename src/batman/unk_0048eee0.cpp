@@ -328,7 +328,7 @@ GIZPANEL_s *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, void *obj,
           continue;
         }
       } else {
-        d = NuVecDistSqr(pos, (nuvec_s *)((char *)p + 0x50), 0);
+        d = NuVecDistSqr(pos, &p->position, 0);
       }
       if (d < best) {
         best = d;

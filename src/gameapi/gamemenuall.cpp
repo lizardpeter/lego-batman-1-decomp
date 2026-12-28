@@ -4830,9 +4830,9 @@ void _DrawMenuEntryEx(MENU *menu, char *text, u8 alpha) {
               view->draw_z, (f32)((f64)scale * dme_sx), scale, scale, dme_align,
               0, 0, 0, alpha >> 2);
   }
-  if (view->draw_item >= *(i16 *)((u8 *)view + 0xe) &&
-      view->draw_item <= *(i16 *)((u8 *)view + 0x12)) {
-    if (view->draw_item == *(i16 *)((u8 *)menu + 0xa)) {
+  if (view->draw_item >= view->first_row &&
+      view->draw_item <= view->last_row) {
+    if (view->draw_item == menu->selected_row) {
       if (menu_flash != 0) {
         red.byte = MENUFLASH0R;
         green.byte = MENUFLASH0G;

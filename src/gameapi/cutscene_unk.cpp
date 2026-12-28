@@ -1625,7 +1625,7 @@ void *NewCutScene(void *info, CUTSYS *system, char *name, i32) {
       return NULL;
     }
   }
-  if (g_unk00acb7b4 < 8 && !(*(u8 *)(*(i32 *)((char *)info + 4) + 0x88) & 2)) {
+  if (g_unk00acb7b4 < 8 && !(*(u8 *)(*(i32 *)&((CUTINFO_s *)info)->instance + 0x88) & 2)) {
     g_unk00acb73c[g_unk00acb7b4] = info;
     g_unk00acb7b4++;
     return info;
@@ -1904,7 +1904,7 @@ static char *FUN_0061b7a0(char *obj) {
   i32 total;
   if (p != g_unkaca56c && (*(u32 *)(p + 0x7c) & 0x4000) &&
       g_unkaca56c != NULL && FUN_00648e40(1, &total) == total) {
-    return ((char *)LDataList) + *(i16 *)(g_unkaca56c + 0x60) * 0x150;
+    return ((char *)LDataList) + ((AREADATA_s *)g_unkaca56c)->level * 0x150;
   }
   return ((char *)CREDITS_LDATA);
 }
@@ -2642,7 +2642,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
       NUMTX reflection_matrix;
       reflection_height = ground_height;
       if (MatrixReflection(&world_matrix, 2, ground_height,
-                           *(f32 *)(*(char **)(((char *)WORLD) + 0x12c) + 0xd0),
+                           *(f32 *)(WORLD->p12c_12c + 0xd0),
                            &reflection_matrix) != 0) {
         NuRndrStartReflectionRender(0);
         NuHGobjRndrMtxDwa((Unk73ab20Hier *)hierarchy, &reflection_matrix,
@@ -2652,7 +2652,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
           NUMTX attachment_reflection;
           if (MatrixReflection(
                   attachment_matrix, 2, ground_height,
-                  *(f32 *)(*(char **)(((char *)WORLD) + 0x12c) + 0xd0),
+                  *(f32 *)(WORLD->p12c_12c + 0xd0),
                   &attachment_reflection) != 0) {
             CharScene_Draw((CSWORLD_s *)world, character_id, NULL,
                            &attachment_reflection);
@@ -3066,7 +3066,7 @@ void *CutScenePlayer_Active_0061d730(void) { return ((void *)CutScenePlayer); }
 i32 CutScenePlayer_GetId_0061d740(void) {
   char *p = (char *)((void *)CutScenePlayer);
   if (p) {
-    return *(u16 *)(p + 8);
+    return ((CUT_PLAYER_ACTIVE *)p)->clip_count;
   }
   return 0;
 }
@@ -3161,7 +3161,7 @@ i32 FUN_0061d8d0(i32 index) {
   CUT_PLAYER_ACTIVE *t = ((CUT_PLAYER_ACTIVE *)CutScenePlayer);
   if (t != NULL && index >= 0 && index < t->clip_count) {
     if (((Unk61d8d0Ent *)t->entries)[index].b46 != -1) {
-      NewLData = *(LEVELDATA **)(((char *)WORLD) + 0x12c);
+      NewLData = WORLD->current_level;
       t = ((CUT_PLAYER_ACTIVE *)CutScenePlayer);
       g_unk009686d4 = ((Unk61d8d0Ent *)t->entries)[index].b46;
     } else {
@@ -3840,7 +3840,7 @@ found:
     return;
   }
   if (NewLData == NULL ||
-      *(LEVELDATA **)(((char *)WORLD) + 0x12c) == NewLData ||
+      WORLD->current_level == NewLData ||
       (NewLData->flags & 0x1000000) == 0) {
     FADETYPE type;
     type.type = g_unk009441a0();

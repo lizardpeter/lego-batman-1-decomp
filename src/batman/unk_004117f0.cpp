@@ -806,7 +806,7 @@ i32 FUN_00413470(Packet00411d90 *packet, void *p2, void *p3) {
         }
         UnkAISet((GameObject_s *)go, (u32)destination, 0, 9);
         f32 d = g_unk0093598c != 0 ? NuVecDist(&source->position, &pos, 0)
-                                   : NuVecDist((nuvec_s *)(go + 0x80), &pos, 0);
+                                   : NuVecDist(&((GameObject_s *)go)->v80, &pos, 0);
         if (g_unk00935984 > 0.0f) {
           d = NuFdiv(
               d, g_unk00935984 *

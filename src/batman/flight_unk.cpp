@@ -91,7 +91,7 @@ void Flight_Reset(WORLDINFO_s *world) {
   if (world == 0 || *(i32 *)((char *)world + 0x2b0c) == 0)
     return;
   memset(&FlightData, 0, sizeof(FlightData));
-  if (*(i32 *)((char *)world + 0x12c) == g_unk009ca8b8) {
+  if (*(i32 *)&world->area == g_unk009ca8b8) {
     nuvec_s *v = FlightData.vecs;
     i32 i = 0;
     i32 n = 10;

@@ -416,13 +416,13 @@ void FUN_0065cc60(char *o) {
   i32 who;
   if (g_unk00ad1db4 != 0 || g_unk00960574 == -1)
     return;
-  hi = (*(f32 *)(o + 0x1524) * *(f32 *)(o + 0xa8)) + *(f32 *)(o + 0x60);
+  hi = (((GameObject_s *)o)->bottom1524 * ((GameObject_s *)o)->scale) + ((GameObject_s *)o)->position.min[1];
   {
-    f32 lo = *(f32 *)(o + 0x1528) * *(f32 *)(o + 0xa8) + *(f32 *)(o + 0x60);
+    f32 lo = ((GameObject_s *)o)->top1528 * ((GameObject_s *)o)->scale + ((GameObject_s *)o)->position.min[1];
     span = lo - hi;
   }
-  if ((*(u32 *)(*(char **)(o + 0x54) + 4) & 0x2000) == 0 &&
-      (*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x148) &
+  if ((*(u32 *)(((GameObject_s *)o)->character_data_54_ + 4) & 0x2000) == 0 &&
+      (*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x148) &
        0x10000000) == 0) {
     k8 = 0.25f;
     k18 = 0.875f;
@@ -432,246 +432,246 @@ void FUN_0065cc60(char *o) {
     k18 = 0.9f;
     kc = 0.5f;
   }
-  step = ((*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) &
+  step = ((*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) &
            0x4000000) != 0 ||
-          (*(u32 *)(*(char **)(o + 0x54) + 4) & 0x2000) != 0)
+          (*(u32 *)(((GameObject_s *)o)->character_data_54_ + 4) & 0x2000) != 0)
              ? 1
              : 0;
-  hang = (*(i8 *)(o + 0x24f) >= 0 && *(i8 *)(o + 0x24f) < 0x11 &&
-          (TerLayer[*(i8 *)(o + 0x24f)].flags & 8) != 0)
+  hang = (((GameObject_s *)o)->b24f >= 0 && ((GameObject_s *)o)->b24f < 0x11 &&
+          (TerLayer[((GameObject_s *)o)->b24f].flags & 8) != 0)
              ? 1
              : 0;
-  if ((hang || *(i8 *)(o + 0x24f) == 6) && *(f32 *)(o + 0x220) > hi &&
-      hi - (*(f32 *)(o + 0x60) - *(f32 *)(o + 0x90)) >= *(f32 *)(o + 0x220)) {
-    if (*(f32 *)(o + 0x6c) < -1.0f) {
+  if ((hang || ((GameObject_s *)o)->b24f == 6) && ((GameObject_s *)o)->f220 > hi &&
+      hi - (((GameObject_s *)o)->position.min[1] - ((GameObject_s *)o)->v8c.min[1]) >= ((GameObject_s *)o)->f220) {
+    if (((GameObject_s *)o)->vel[1] < -1.0f) {
       O65_DEBRIS(hang ? g_unk009665f0 : g_unk009665f8);
     }
     FUN_0065c900((Obj0065c900 *)o);
   }
-  who = *(i8 *)(o + 0x9db);
+  who = ((GameObject_s *)o)->context_id;
   if (who == g_unk00960574) {
     f32 t;
-    *(f32 *)(o + 0x127c) = 0.0f;
-    t = *(f32 *)(o + 0x98c) + FRAMETIME;
-    *(f32 *)(o + 0x98c) = t;
-    if (*(i8 *)(o + 0x24f) == 6 && !step) {
-      *(u8 *)(o + 0x9db) = 0xff;
-    } else if (!hang && *(i8 *)(o + 0x24f) != 6) {
-      *(u8 *)(o + 0x9db) = 0xff;
+    ((GameObject_s *)o)->loc[27].m21 = 0.0f;
+    t = ((GameObject_s *)o)->f98c + FRAMETIME;
+    ((GameObject_s *)o)->f98c = t;
+    if (((GameObject_s *)o)->b24f == 6 && !step) {
+      ((GameObject_s *)o)->character_context = 0xff;
+    } else if (!hang && ((GameObject_s *)o)->b24f != 6) {
+      ((GameObject_s *)o)->character_context = 0xff;
     } else {
-      char *def = *(char **)(o + 0x54);
+      char *def = ((GameObject_s *)o)->character_data_54_;
       if ((*(u32 *)(def + 4) & 0x2000) == 0 && t >= 0.6f &&
           (*(u32 *)(*(char **)(def + 0x24) + 0x144) & 0x2000) == 0 &&
-          (*(u32 *)(*(char **)(o + 0x112c) + 8) & ((u32)GAMEPAD_JUMP)) != 0 &&
-          hi + k18 * span > *(f32 *)(o + 0x220)) {
+          (*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 8) & ((u32)GAMEPAD_JUMP)) != 0 &&
+          hi + k18 * span > ((GameObject_s *)o)->f220) {
         FUN_005cf760(o, 0, 0x62);
         if (g_unk00ad1dbc > 0.0f)
-          *(f32 *)(o + 0x6c) = g_unk00ad1dbc;
-        *(u32 *)(o + 0x1310) |= 0x8000;
+          ((GameObject_s *)o)->vel[1] = g_unk00ad1dbc;
+        ((GameObject_s *)o)->flags1310 |= 0x8000;
         O65_DEBRIS(hang ? g_unk009665f0 : g_unk009665f8);
-        FUN_00439bf0((GameObject_s *)o, (nuvec_s *)(o + 0x80), 1);
+        FUN_00439bf0((GameObject_s *)o, &((GameObject_s *)o)->v80, 1);
         if (g_unk00ad1dc0 != 0 && g_unk00ad1dc0(o) != 0)
-          *(u32 *)(o + 0x9e4) |= 0x40000;
+          ((GameObject_s *)o)->flags9e4 |= 0x40000;
       } else {
-        if (*(u8 *)(o + 0x24d) != 0 && hi + kc * span > *(f32 *)(o + 0x220)) {
+        if (((GameObject_s *)o)->ground_flags != 0 && hi + kc * span > ((GameObject_s *)o)->f220) {
           if (((Obj0065c5e0 *)o)->Check() == 0) {
             char *c2 = *(char **)(def + 0x24);
             if ((*(u32 *)(c2 + 0x148) & 0x2000000) == 0 &&
                 (*(u32 *)(c2 + 0x14c) & 0x2000) == 0) {
-              *(u8 *)(o + 0x9db) = 0xff;
+              ((GameObject_s *)o)->character_context = 0xff;
             } else {
-              *(u8 *)(o + 0x24d) = 0;
-              *(f32 *)(o + 0x6c) = -1.0f;
+              ((GameObject_s *)o)->ground_flags = 0;
+              ((GameObject_s *)o)->vel[1] = -1.0f;
             }
           }
-        } else if (hi + k8 * span > *(f32 *)(o + 0x220)) {
+        } else if (hi + k8 * span > ((GameObject_s *)o)->f220) {
           char *c2 = *(char **)(def + 0x24);
           if ((*(u32 *)(c2 + 0x148) & 0x2000000) == 0 &&
               (*(u32 *)(c2 + 0x14c) & 0x2000) == 0) {
-            *(u8 *)(o + 0x9db) = 0xff;
+            ((GameObject_s *)o)->character_context = 0xff;
             O65_DEBRIS(hang ? g_unk009665f0 : g_unk009665f8);
           }
         }
       }
     }
-    if (*(u8 *)(o + 0x9db) == 0xff) {
+    if (((GameObject_s *)o)->character_context == 0xff) {
       FUN_0065c900((Obj0065c900 *)o);
       return;
     }
-    if (*(i8 *)(o + 0x9db) != g_unk00960574)
+    if (((GameObject_s *)o)->context_id != g_unk00960574)
       return;
     {
       f32 w;
-      u8 st = *(u8 *)(o + 0x9d9);
+      u8 st = ((GameObject_s *)o)->b9d9;
       if (st == 2) {
         ((Obj0065c570 *)o)->Tick();
       } else if (st == 1) {
         f32 *p;
-        *(f32 *)(o + 0x964) = 0.0f;
-        p = AnimPlaying((ANIMPACKET_s *)(o + 8), *(i16 *)(o + 0x9d0), 1, 0);
+        ((GameObject_s *)o)->rows[2].min[0] = 0.0f;
+        p = AnimPlaying(&((GameObject_s *)o)->anim_packet, ((GameObject_s *)o)->s9d0, 1, 0);
         if (p != 0) {
           i32 done = 0;
-          w = AnimListFrame(*(CHARACTERMODEL_s **)(o + 0x50),
-                            *(i16 *)(o + 0x9d0), 0);
-          u32 flags = *(u32 *)(o + 0x9e4);
+          w = AnimListFrame(((GameObject_s *)o)->model,
+                            ((GameObject_s *)o)->s9d0, 0);
+          u32 flags = ((GameObject_s *)o)->flags9e4;
           u32 bit6 = (flags >> 6) & 1;
           f32 t2;
           if (bit6 == 0 && w >= 1.0f && *p >= w)
             done = 1;
-          t2 = *(f32 *)(o + 0x978) - FRAMETIME;
-          *(f32 *)(o + 0x978) = t2;
+          t2 = ((GameObject_s *)o)->rows[3].min[2] - FRAMETIME;
+          ((GameObject_s *)o)->rows[3].min[2] = t2;
           if (t2 <= 0.0f) {
-            *(u8 *)(o + 0x9d9) = 0;
+            ((GameObject_s *)o)->b9d9 = 0;
             if (bit6 == 0)
               done = 1;
           }
           if (done) {
-            *(u32 *)(o + 0x9e4) = flags | 0x40;
+            ((GameObject_s *)o)->flags9e4 = flags | 0x40;
             FUN_0063a750((GameObject_s *)o,
-                         (GameObject_s *)*(void **)(o + 0x9a8), 0.5f, 0.5f);
+                         (GameObject_s *)((GameObject_s *)o)->p9a8, 0.5f, 0.5f);
           }
         }
       } else {
-        if ((*(u32 *)(*(char **)(o + 0x112c) + 8) & ((u32)GAMEPAD_ACTION)) !=
+        if ((*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 8) & ((u32)GAMEPAD_ACTION)) !=
                 0 &&
-            *(f32 *)(o + 0x968) == 0.0f && st == 0 && g_unk00961a9c != -1 &&
-            (*(i32 **)(*(char **)(o + 0x50) + 0xc))[g_unk00961a9c] != 0 &&
-            AnimPlaying((ANIMPACKET_s *)(o + 8), g_unk00961a9c, 1, 1) == 0) {
+            ((GameObject_s *)o)->rows[2].min[1] == 0.0f && st == 0 && g_unk00961a9c != -1 &&
+            (*(i32 **)(((GameObject_s *)o)->f50 + 0xc))[g_unk00961a9c] != 0 &&
+            AnimPlaying(&((GameObject_s *)o)->anim_packet, g_unk00961a9c, 1, 1) == 0) {
           CONTEXTOPPONENT_s opp;
-          *(f32 *)(o + 0x964) = 0.0f;
-          *(u8 *)(o + 0x9d9) = 1;
-          *(i16 *)(o + 0x9d0) = g_unk00961a9c;
-          *(u32 *)(o + 0x9e4) &= 0xffffffbf;
-          *(f32 *)(o + 0x978) = AnimDuration(
-              *(i16 *)(o + 0x15b0), *(i16 *)(o + 0x9d0), 0.0f, 0.0f, 1);
+          ((GameObject_s *)o)->rows[2].min[0] = 0.0f;
+          ((GameObject_s *)o)->b9d9 = 1;
+          ((GameObject_s *)o)->s9d0 = g_unk00961a9c;
+          ((GameObject_s *)o)->flags9e4 &= 0xffffffbf;
+          ((GameObject_s *)o)->rows[3].min[2] = AnimDuration(
+              ((GameObject_s *)o)->type15b0, ((GameObject_s *)o)->s9d0, 0.0f, 0.0f, 1);
           SelectOpponent((GameObject_s *)o, 2.0f, 0.75f, 1, 0,
                          (CONTEXTOPPONENT_s *)&opp, 3);
-          *(u32 *)(o + 0x9a8) = opp.a;
-          *(u32 *)(o + 0x9ac) = opp.b;
-          *(u32 *)(o + 0x9b0) = opp.c;
-        } else if (*(f32 *)(o + 0x964) > 0.0f) {
+          *(u32 *)&((GameObject_s *)o)->force_target = opp.a;
+          ((GameObject_s *)o)->blowup_target_9ac = opp.b;
+          ((GameObject_s *)o)->b9b0 = opp.c;
+        } else if (((GameObject_s *)o)->rows[2].min[0] > 0.0f) {
           f32 v;
           u32 b26;
-          if ((*(u32 *)(*(char **)(o + 0x112c) + 8) & ((u32)GAMEPAD_JUMP)) != 0)
-            *(u32 *)(o + 0x1418) |= 0x4000000;
+          if ((*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 8) & ((u32)GAMEPAD_JUMP)) != 0)
+            ((GameObject_s *)o)->flags1418 |= 0x4000000;
           v = Unk_0065c6a0(o);
-          if (v < *(f32 *)(o + 0x1e0) * 0.75) {
-            *(f32 *)(o + 0x964) = 0.0f;
+          if (v < ((GameObject_s *)o)->height * 0.75) {
+            ((GameObject_s *)o)->rows[2].min[0] = 0.0f;
           } else {
-            if (*(f32 *)(o + 0x964) > 2.5f)
-              w = 1.0f - (*(f32 *)(o + 0x964) - 2.5) * 2.0;
-            else if (*(f32 *)(o + 0x964) > 0.5f)
+            if (((GameObject_s *)o)->rows[2].min[0] > 2.5f)
+              w = 1.0f - (((GameObject_s *)o)->rows[2].min[0] - 2.5) * 2.0;
+            else if (((GameObject_s *)o)->rows[2].min[0] > 0.5f)
               w = 1.0f;
             else
-              w = *(f32 *)(o + 0x964) * 2.0;
-            b26 = (*(u32 *)(o + 0x1418) >> 26) & 1;
-            *(f32 *)(o + 0x968) = v * w;
-            if (b26 && *(f32 *)(o + 0x964) * 2.0 > w)
-              *(f32 *)(o + 0x964) = 0.5f;
-            if ((*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x144) &
+              w = ((GameObject_s *)o)->rows[2].min[0] * 2.0;
+            b26 = (((GameObject_s *)o)->flags1418 >> 26) & 1;
+            ((GameObject_s *)o)->rows[2].min[1] = v * w;
+            if (b26 && ((GameObject_s *)o)->rows[2].min[0] * 2.0 > w)
+              ((GameObject_s *)o)->rows[2].min[0] = 0.5f;
+            if ((*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) &
                  0x10) == 0 ||
-                *(f32 *)(o + 0x964) * 2.0 > w || b26)
-              *(f32 *)(o + 0x964) = *(f32 *)(o + 0x964) - FRAMETIME;
+                ((GameObject_s *)o)->rows[2].min[0] * 2.0 > w || b26)
+              ((GameObject_s *)o)->rows[2].min[0] = ((GameObject_s *)o)->rows[2].min[0] - FRAMETIME;
           }
         } else {
-          if ((*(u8 *)(o + 0x9d9) == 0 &&
-               (*(u32 *)(*(char **)(o + 0x112c) + 8) &
+          if ((((GameObject_s *)o)->b9d9 == 0 &&
+               (*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 8) &
                 ((u32)GAMEPAD_SPECIAL)) != 0 &&
-               (*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x148) &
+               (*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x148) &
                 0x40000000) != 0 &&
                Unk_0065c4c0(o) == 0 && g_unk00ad1db8 != 0) ||
-              ((*(u32 *)(*(char **)(o + 0x112c) + 8) & ((u32)GAMEPAD_JUMP)) !=
+              ((*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 8) & ((u32)GAMEPAD_JUMP)) !=
                    0 &&
-               (*(u8 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x144) &
+               (*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) &
                 0x10) != 0)) {
-            if (((*(u32 *)(*(char **)(o + 0x54) + 4) & 0x40002010) == 0 &&
-                 (*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) &
+            if (((*(u32 *)(((GameObject_s *)o)->character_data_54_ + 4) & 0x40002010) == 0 &&
+                 (*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) &
                   0x800) == 0) ||
-                (*(u8 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x144) &
+                (*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) &
                  0x10) != 0) {
               f32 v = Unk_0065c6a0(o);
-              *(f32 *)(o + 0x968) = v;
-              if ((*(u32 *)(*(char **)(o + 0x112c) + 8) &
+              ((GameObject_s *)o)->rows[2].min[1] = v;
+              if ((*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 8) &
                    ((u32)GAMEPAD_JUMP)) != 0)
-                *(u32 *)(o + 0x1418) &= 0xfbffffff;
-              if (v > *(f32 *)(o + 0x1e0)) {
-                *(f32 *)(o + 0x964) = 3.0f;
-                if ((*(u8 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x144) &
+                ((GameObject_s *)o)->flags1418 &= 0xfbffffff;
+              if (v > ((GameObject_s *)o)->height) {
+                ((GameObject_s *)o)->rows[2].min[0] = 3.0f;
+                if ((*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) &
                      0x10) != 0)
-                  GameAudio_PlaySfx(0xbd, (nuvec_s *)(o + 0x80), 0, 0);
+                  GameAudio_PlaySfx(0xbd, &((GameObject_s *)o)->v80, 0, 0);
               }
             }
           }
         }
       }
     }
-    if (*(u8 *)(o + 0x9d9) != 1)
+    if (((GameObject_s *)o)->b9d9 != 1)
       FUN_0065c720((Obj65c720 *)o);
-    if (*(f32 *)(o + 0x964) <= 0.0f)
-      *(f32 *)(o + 0x968) = 0.0f;
+    if (((GameObject_s *)o)->rows[2].min[0] <= 0.0f)
+      ((GameObject_s *)o)->rows[2].min[1] = 0.0f;
     return;
   }
-  if (*(u8 *)(o + 0x257) == 0 &&
+  if (((GameObject_s *)o)->dead == 0 &&
       (g_unk00960488 == -1 || who != g_unk00960488) &&
-      (hang || (*(i8 *)(o + 0x24f) == 6 && step)) &&
-      hi + k8 * span < *(f32 *)(o + 0x220) &&
+      (hang || (((GameObject_s *)o)->b24f == 6 && step)) &&
+      hi + k8 * span < ((GameObject_s *)o)->f220 &&
       ((Obj0065c5e0 *)o)->Check() != 0 &&
-      !(*(u8 *)(o + 0x24d) != 0 && hi + kc * span > *(f32 *)(o + 0x220)) &&
+      !(((GameObject_s *)o)->ground_flags != 0 && hi + kc * span > ((GameObject_s *)o)->f220) &&
       !(g_unk0096049c != -1 && who == g_unk0096049c &&
-        *(f32 *)(o + 0x6c) > 0.0f) &&
+        ((GameObject_s *)o)->vel[1] > 0.0f) &&
       !(g_unk0096048c != -1 && who == g_unk0096048c) &&
       !(g_unk009604a0 != -1 && who == g_unk009604a0) &&
       !(g_unk00960494 != -1 && who == g_unk00960494 &&
-        *(f32 *)(o + 0x188) - 0.025 >= *(f32 *)(o + 0x220)) &&
+        ((GameObject_s *)o)->collision_max.min[1] - 0.025 >= ((GameObject_s *)o)->f220) &&
       !(g_unk009604c4 != -1 && who == g_unk009604c4)) {
-    *(f32 *)(o + 0x127c) += FRAMETIME;
+    ((GameObject_s *)o)->loc[27].m21 += FRAMETIME;
     if (Unk_0065c4c0(o) != 0 &&
         (g_unk00960578 == -1 ||
-         (who != g_unk00960578 && (*(u32 *)(o + 0x1418) & 0x4000) == 0)) &&
-        (*(u8 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x144) & 0x10) ==
+         (who != g_unk00960578 && (((GameObject_s *)o)->flags1418 & 0x4000) == 0)) &&
+        (*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) & 0x10) ==
             0) {
-      if ((*(u32 *)(o + 0x1310) & 0x2000000) == 0)
+      if ((((GameObject_s *)o)->flags1310 & 0x2000000) == 0)
         FUN_0065c900((Obj0065c900 *)o);
-      if (g_unk0096049c != -1 && *(i8 *)(o + 0x9db) == g_unk0096049c)
-        *(u8 *)(o + 0x9db) = 0xff;
-      if (*(u8 *)(o + 0x9db) == 0xff && *(f32 *)(o + 0x127c) >= 0.3f &&
-          (*(u32 *)(*(char **)(o + 0x112c) + 4) & ((u32)GAMEPAD_JUMP)) != 0 &&
-          (*(u8 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x144) & 0x10) ==
+      if (g_unk0096049c != -1 && ((GameObject_s *)o)->context_id == g_unk0096049c)
+        ((GameObject_s *)o)->character_context = 0xff;
+      if (((GameObject_s *)o)->character_context == 0xff && ((GameObject_s *)o)->loc[27].m21 >= 0.3f &&
+          (*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 4) & ((u32)GAMEPAD_JUMP)) != 0 &&
+          (*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) & 0x10) ==
               0) {
-        *(f32 *)(o + 0x6c) =
-            SeekLinearF(*(f32 *)(o + 0x6c), 0.6f, (f32)(FRAMETIME * 3.0));
+        ((GameObject_s *)o)->vel[1] =
+            SeekLinearF(((GameObject_s *)o)->vel[1], 0.6f, (f32)(FRAMETIME * 3.0));
       }
-      GameAudio_PlaySfx(0xb2, (nuvec_s *)(o + 0x80), 0, 0);
+      GameAudio_PlaySfx(0xb2, &((GameObject_s *)o)->v80, 0, 0);
       return;
     }
     Player_ClearContext((GameObject_s *)o, 0);
-    *(u8 *)(o + 0x9dc) = *(u8 *)(o + 0x9db);
-    *(u8 *)(o + 0x9db) = (u8)g_unk00960574;
-    *(f32 *)(o + 0x98c) = 0.0f;
-    *(f32 *)(o + 0x998) = 0.0f;
-    *(f32 *)(o + 0x964) = 0.0f;
-    *(f32 *)(o + 0x968) = 0.0f;
-    *(u8 *)(o + 0x9d9) = 0;
+    ((GameObject_s *)o)->f_9dc = ((GameObject_s *)o)->character_context;
+    ((GameObject_s *)o)->character_context = (u8)g_unk00960574;
+    ((GameObject_s *)o)->f98c = 0.0f;
+    ((GameObject_s *)o)->f998 = 0.0f;
+    ((GameObject_s *)o)->rows[2].min[0] = 0.0f;
+    ((GameObject_s *)o)->rows[2].min[1] = 0.0f;
+    ((GameObject_s *)o)->b9d9 = 0;
     FUN_0065c720((Obj65c720 *)o);
     FastWeaponIn((GameObject_s *)o, 0);
     FUN_004c6fa0((Unk4c6980Obj *)o, 0);
     if (GameTimer.time_elapsed >= 0.1f) {
       FUN_0065c900((Obj0065c900 *)o);
       if (g_unk00aca588 != 0) {
-        GameAudio_PlaySfx(0x61, (nuvec_s *)(o + 0x80), 0, 0);
+        GameAudio_PlaySfx(0x61, &((GameObject_s *)o)->v80, 0, 0);
         O65_DEBRIS(g_unk009665f4);
       }
     }
     return;
   }
-  *(f32 *)(o + 0x127c) = 0.0f;
-  if ((*(u32 *)(o + 0x1310) & 0x2000000) != 0 && Unk_0065c4c0(o) != 0 &&
+  ((GameObject_s *)o)->loc[27].m21 = 0.0f;
+  if ((((GameObject_s *)o)->flags1310 & 0x2000000) != 0 && Unk_0065c4c0(o) != 0 &&
       (g_unk009604c4 == -1 || who != g_unk009604c4)) {
     FUN_005cf760(o, 0, 0x62);
     if (g_unk00ad1dbc > 0.0f)
-      *(f32 *)(o + 0x6c) = g_unk00ad1dbc;
-    *(u32 *)(o + 0x1310) |= 0x8000;
-    if (hang || (*(i8 *)(o + 0x24f) == 6 && step)) {
+      ((GameObject_s *)o)->vel[1] = g_unk00ad1dbc;
+    ((GameObject_s *)o)->flags1310 |= 0x8000;
+    if (hang || (((GameObject_s *)o)->b24f == 6 && step)) {
       O65_DEBRIS(hang ? g_unk009665f0 : g_unk009665f8);
     }
   }

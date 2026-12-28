@@ -116,12 +116,12 @@ void *ActivateCharacter(char *name, void *pos, i32 has_angle, i32 angle) {
     if (object->b3c8 == 0xff) {
       object->flags1fc |= 0x1000;
       AIScriptSetBaseScriptStateByName(
-          (AISCRIPTPROCESS_s *)((char *)object + 0x290), "Base");
+          (AISCRIPTPROCESS_s *)&object->name[0], "Base");
     } else {
       ResetAICreature((GameObject_s *)object, WORLD->ai_sys);
       if (WORLD->level == g_unk009ca890 && object->s15b0 == g_unk009364f8) {
         object->context_id = -1;
-        ResetAnimPacket((ANIMPACKET_s *)((char *)object + 8), 1);
+        ResetAnimPacket(&object->anim_packet, 1);
       }
     }
     if (has_angle != 0) {
@@ -130,7 +130,7 @@ void *ActivateCharacter(char *name, void *pos, i32 has_angle, i32 angle) {
     if (pos != 0) {
       object->position = *(nuvec_s *)pos;
       AISysGetCharacterPathPos((AISYS_s *)WORLD->ai_sys, (APIOBJECT_s *)object,
-                               (AIPACKET_s *)((char *)object + 0x290), 0xff, 1);
+                               (AIPACKET_s *)&object->name[0], 0xff, 1);
       object->v80 = object->position;
       object->v98 = object->position;
       plr_lastpos = object->v80;

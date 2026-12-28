@@ -1009,7 +1009,7 @@ void CustomiserInternal::MenuDrawItem(nuvec_s *pos, f32 scale, i32 type,
   } else {
     NuSPrintf(name, g_unk00968568[type]);
   }
-  if (NuSpecialFind(*(nugscn_s **)(((char *)WORLD) + 0x52ec), &h, name, 1) !=
+  if (NuSpecialFind(*(nugscn_s **)&WORLD->pack, &h, name, 1) !=
       0) {
     MtxCopy_00671d10(m1, ((f32 *)&vumtx_identity));
     m1[0] = scale;
@@ -1125,7 +1125,7 @@ void CustomiserInternal::MenuDrawNames() {
         px, sy2, 1.0f, MissionPlayerIconSize, MissionPlayerIconSize,
         MissionPlayerIconSize, 0, 0, 0,
         (nuhspecial_s *)(g_unk009631a8 * 0x10 +
-                         *(i32 *)(((char *)((char *)WORLD)) + 0x2b04)),
+                         *(i32 *)&WORLD->lev_objs),
         0, alpha);
     i32 sel = GetCharacterIcon(pl);
     if (sel != -1) {
@@ -1136,7 +1136,7 @@ void CustomiserInternal::MenuDrawNames() {
           px, sy2, 1.0f, MissionPlayerIconSize, MissionPlayerIconSize,
           MissionPlayerIconSize, 0, 0, 0,
           (nuhspecial_s *)(sel * 0x10 +
-                           *(i32 *)(((char *)((char *)WORLD)) + 0x2b04)),
+                           *(i32 *)&WORLD->lev_objs),
           0, alpha);
     }
     pl++;
@@ -1453,8 +1453,8 @@ void CustomiserInternal::TestDriveModeEnter(i32 a) {
   s->f1b4 = 0;
   FUN_00612090();
   i16 cur = ((GameObject_s *)Player[idx])->type15b0;
-  if (((i16 *)(((char *)data) + 0x84))[a] != cur) {
-    i16 *temp17 = (i16 *)(((char *)data) + 0x84);
+  if ((&data->ids[0])[a] != cur) {
+    i16 *temp17 = &data->ids[0];
 
     if (NewPlayerCharacter((char *)Player[idx], (temp17)[a],
                            ((GameObject_s *)Player[idx])->type15b0, 0) == 0) {

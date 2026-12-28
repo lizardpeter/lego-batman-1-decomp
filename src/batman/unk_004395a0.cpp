@@ -247,7 +247,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   f32 choice;
   i32 i;
   i32 count;
-  if (*(i32 *)((char *)WORLD + 0x130) == ((i32)g_unk009ca8e4)) {
+  if (WORLD->level2 == ((i32)g_unk009ca8e4)) {
     NuStrCpy(script, "PenguinBox");
     model = g_unk00936408;
   }
@@ -345,17 +345,17 @@ extern i16 g_unk0093646c;
 
 // FUNCTION: LEGOBATMAN 0x004372c0
 void GameBlowUpBlownUpFn_Batman(GIZMOBLOWUP_s *blowup) {
-  if (blowup != 0 && *(char **)((char *)blowup + 0xb0) != 0) {
-    i32 area = *(i32 *)((char *)WORLD + 0x130);
+  if (blowup != 0 && blowup->pb0 != 0) {
+    i32 area = WORLD->level2;
     if (area != 0 && netclient == 0 &&
         ((((i32)g_unk009ca8e4) != 0 && area == ((i32)g_unk009ca8e4)) ||
          (g_unk009ca904 != 0 && area == g_unk009ca904)) &&
         aicreature_sets_alive[15] < 5 &&
         (f64)qrand() * (f64)(1.0f / 65535.0f) < 16384.0) {
       char *name = NuSpecialGetName(
-          (nuhspecial_s *)(*(char **)((char *)blowup + 0xb0) + 0x30));
+          (nuhspecial_s *)(blowup->pb0 + 0x30));
       if (name != 0 && NuStrIStr(name, "bin") != 0) {
-        AddDynamicCreature(g_unk0093646c, (nuvec_s *)((char *)blowup + 0x30), 0,
+        AddDynamicCreature(g_unk0093646c, &blowup->position, 0,
                            "rat", 0, 0, 1, 0, 0, 0, 0x10, 0);
       }
     }
@@ -3108,7 +3108,7 @@ void FUN_00439850(char *obj) {
     speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb0) * 0.5;
   }
   f32 top = *(f32 *)(obj + 0x220);
-  if (*(i32 *)(*(char **)(*(char **)(world + 0x138) + 8) + 0x71c) == -1) {
+  if (*(i32 *)(*(char **)(((WORLDINFO_s *)world)->p138_138_ + 8) + 0x71c) == -1) {
     return;
   }
   if (!(speed <= zero)) {
@@ -3123,7 +3123,7 @@ void FUN_00439850(char *obj) {
       pos.y = *(f32 *)(obj + 0x220);
       pos.z = *(f32 *)(obj + 0x64);
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)(*(char **)((char *)WORLD + 0x138) + 8) + 0x71c),
+          *(i32 *)(*(char **)(WORLD->p138_138_ + 8) + 0x71c),
           (nuvec_s *)&pos, (i32)rate, FRAMETIME, 0, 0, 0);
       return;
     }
@@ -3153,7 +3153,7 @@ void FUN_00439850(char *obj) {
         }
         pos.z = dz * r + b.z;
         AddVariableShotDebrisEffect(
-            *(i32 *)(*(char **)(*(char **)(world + 0x138) + 8) + 0x71c),
+            *(i32 *)(*(char **)(((WORLDINFO_s *)world)->p138_138_ + 8) + 0x71c),
             (nuvec_s *)&pos, 1, 0, 0);
         n--;
       } while (n > 0);

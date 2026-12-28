@@ -78,7 +78,7 @@ i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker) {
     obj->flags1418 |= 0x4000;
     obj->f988 = 10.0f;
     obj->b9db = 0x1e;
-    *(f32 *)((u8 *)obj + 0x99c) = 0.0f;
+    obj->f_99c = 0.0f;
     PlaySfxById(GetSfxId("FreezeGun_Hit"), &obj->v80);
   } else if (obj->f988 < 9.25f) {
     if (obj->f1534 > 0.0f || (obj->flags1410 & 0x4000000) != 0) {
@@ -349,31 +349,30 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
     return;
   if (g_unk00960578 == -1)
     return;
-  if (obj[0x9db] != g_unk00960578 && (*(u32 *)(obj + 0x1418) & 0x4000) == 0)
+  if (obj[0x9db] != g_unk00960578 && (((GameObject_s *)obj)->flags1418 & 0x4000) == 0)
     return;
-  char *pad = *(char **)(obj + 0x112c);
+  char *pad = *(char **)&((GameObject_s *)obj)->aux;
   if (pad[0x5a] & 8) {
-    *(f32 *)(obj + 0x988) = *(f32 *)(obj + 0x988) - dt * 20.0;
+    ((GameObject_s *)obj)->f988 = ((GameObject_s *)obj)->f988 - dt * 20.0;
     Hint_SetComplete(0x1bd);
   } else {
-    *(f32 *)(obj + 0x988) = *(f32 *)(obj + 0x988) - dt;
+    ((GameObject_s *)obj)->f988 = ((GameObject_s *)obj)->f988 - dt;
   }
-  f32 *pos = (f32 *)(obj + 0x80);
+  f32 *pos = &((GameObject_s *)obj)->pos_80[0];
   AddVariableShotDebrisEffectTimed1(
-      *(i32 *)(*(char **)(*(char **)((char *)((WORLDINFO_s *)WORLD) + 0x138) +
+      *(i32 *)(*(char **)(((WORLDINFO_s *)WORLD)->p138_138_ +
                           8) +
                0x640),
       (nuvec_s *)pos, 0x39, FRAMETIME, 0, 0, 0);
-  if (*(f32 *)(obj + 0x988) < 0.0f) {
+  if (((GameObject_s *)obj)->f988 < 0.0f) {
     if (obj[0x9db] == 0x1e)
       obj[0x9db] = (char)0xff;
-    *(u32 *)(obj + 0x1418) &= 0xffffbfff;
+    ((GameObject_s *)obj)->flags1418 &= 0xffffbfff;
     List00430f60Add(
-        (Sys004316f0 *)*(i32 *)((char *)((WORLDINFO_s *)WORLD) + 0x5300),
-        (Src00430f60 *)(obj + 0xb8));
+        (Sys004316f0 *)*(i32 *)&((WORLDINFO_s *)WORLD)->f5300,
+        (Src00430f60 *)&((GameObject_s *)obj)->base[56]);
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(*(char **)((char *)((WORLDINFO_s *)WORLD) +
-                                       0x138) +
+        *(i32 *)(*(char **)(((WORLDINFO_s *)WORLD)->p138_138_ +
                             8) +
                  0x62c),
         (nuvec_s *)pos, 0x43, FRAMETIME, 0, 0, 0);

@@ -290,7 +290,7 @@ void *GizTurrets_ReserveBufferSpace(WORLDINFO_s *world) {
         &world->buf104, &world->bufEnd108, (GAMEANIMOBJPOOL_s *)system->pool,
         world->game_anim_sys);
   }
-  *(GIZTURRETSYS_s **)((char *)world + 0x47cc) = system;
+  world->giz_turret_sys = system;
   return system;
 }
 
@@ -464,11 +464,11 @@ char *GizTurret_FindTargetObject(void *unused, char *turret) {
   NuVecMtxRotate(&v, &v, (numtx_s *)turret);
   o = (char *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; i++, o += 0x1648) {
-    u32 flags = *(u32 *)(o + 0x1fc);
-    if ((flags & 1) && (flags & 0x1000) && *(u8 *)(o + 0x257) == 0 &&
-        (*(u8 *)(o + 0x1f8) & 1) && *(u8 *)(o + 0x254) != 0) {
+    u32 flags = ((GameObject_s *)o)->flags1fc;
+    if ((flags & 1) && (flags & 0x1000) && ((GameObject_s *)o)->dead == 0 &&
+        (((GameObject_s *)o)->flags_1f8 & 1) && ((GameObject_s *)o)->b254 != 0) {
       f32 dist2 =
-          NuVecDistSqr((nuvec_s *)(o + 0x80), (nuvec_s *)(turret + 0x30), &d);
+          NuVecDistSqr(&((GameObject_s *)o)->v80, (nuvec_s *)&((numtx_s *)turret)->m30, &d);
       if (dist2 < best) {
         f32 inv = NuFsqrt(dist2);
         if (inv > 0.0f) {
@@ -989,7 +989,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
 // FUNCTION: LEGOBATMAN 0x00661600
 i32 GizTurrets_UpdateHint(void *hint) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  GIZTURRETSYS_s *system = *(GIZTURRETSYS_s **)((char *)world + 0x47cc);
+  GIZTURRETSYS_s *system = world->giz_turret_sys;
   if (world->area != NULL && (*((u8 *)world->area + 0x7c) & 0x40) != 0) {
     return 0;
   }
@@ -1424,7 +1424,7 @@ i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
   nuvec_s position;
   nuvec_s direction;
   char *t = (char *)turret;
-  if ((*(u16 *)(t + 0x13a) & 2) == 0) {
+  if ((((GIZTURRET_s *)t)->flags & 2) == 0) {
     return 1;
   }
   if (damage != 0 && (i8)t[0x12e] > 0) {
@@ -1441,12 +1441,12 @@ i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
     judder = qrand() < 0x8000 ? 0.4f : -0.4f;
     GameCam_Judder((GAMECAMERA_s *)((void *)GameCam), judder, 2, NULL);
     NewRumbleAllPlayers(1.0f, 0.0f, 0, 0);
-    if (*(u32 *)(t + 0x108) & 0x2000) {
-      *(u16 *)(t + 0x13a) |= 0x10;
+    if (((GIZTURRET_s *)t)->flags108 & 0x2000) {
+      ((GIZTURRET_s *)t)->flags |= 0x10;
     } else {
-      *(u16 *)(t + 0x13a) |= 0x20;
-      GameAnimSet_SetVisibility((GAMEANIMSET_s *)*(void **)(t + 0x18), 0);
-      Unk661d60Set *set = *(Unk661d60Set **)(t + 0x18);
+      ((GIZTURRET_s *)t)->flags |= 0x20;
+      GameAnimSet_SetVisibility((GAMEANIMSET_s *)((GIZTURRET_s *)t)->parts, 0);
+      Unk661d60Set *set = *(Unk661d60Set **)&((GIZTURRET_s *)t)->set;
       if (set != NULL) {
         for (object = set->objects; object != NULL; object = object->next) {
           if (object->data[1] == 3) {
@@ -1455,27 +1455,27 @@ i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
         }
       }
     }
-    if (*(i16 *)(t + 0x124) != -1) {
+    if (((GIZTURRET_s *)t)->s124 != -1) {
       GizmoBlowUpTypeBlowUp(
-          (WORLDINFO_s *)world, *(i16 *)(t + 0x124),
-          NuSpecialGetDrawPos((nuhspecial_s *)(*(char **)(t + 0x1c) + 4)));
+          (WORLDINFO_s *)world, ((GIZTURRET_s *)t)->s124,
+          NuSpecialGetDrawPos((nuhspecial_s *)(((GIZTURRET_s *)t)->anim1c + 4)));
     }
-    centre = *(nuvec_s *)(t + 0x24);
-    GameAnimSet_GetCentreAndRadius((GAMEANIMSET_s *)(*(void **)(t + 0x18)),
+    centre = ((GIZTURRET_s *)t)->position;
+    GameAnimSet_GetCentreAndRadius((GAMEANIMSET_s *)(((GIZTURRET_s *)t)->parts),
                                    &centre, NULL, 0, 2, 1, 1);
-    if (*(u16 *)(t + 0x138) != 0xffff) {
-      GameAudio_PlaySfxById(*(i16 *)(t + 0x138), &centre, 0, 0);
+    if (*(u16 *)&((GIZTURRET_s *)t)->sfx138 != 0xffff) {
+      GameAudio_PlaySfxById(((GIZTURRET_s *)t)->sfx138, &centre, 0, 0);
     }
-    if (*(u16 *)(t + 0x10c) != 0 && ((*(u16 *)(t + 0x13a) & 0x400) == 0 ||
-                                     (*(u32 *)(t + 0x108) & 0x40000) != 0)) {
-      NuVecAdd(&position, &centre, (nuvec_s *)(t + 0x114));
-      NuVecRotateX(&direction, &v010, *(u16 *)(t + 0x110));
-      NuVecRotateY(&direction, &direction, *(u16 *)(t + 0x112));
-      AddPickups(*(u16 *)(t + 0x10c), 0, 0, 0, &position, &direction, 2.0f, -1,
-                 *(f32 *)(t + 0x120), 2000000.0f, NULL, 1, 0);
-      *(u16 *)(t + 0x13a) |= 0x400;
+    if (*(u16 *)&((GIZTURRET_s *)t)->s10c != 0 && ((((GIZTURRET_s *)t)->flags & 0x400) == 0 ||
+                                     (((GIZTURRET_s *)t)->flags108 & 0x40000) != 0)) {
+      NuVecAdd(&position, &centre, &((GIZTURRET_s *)t)->v114);
+      NuVecRotateX(&direction, &v010, *(u16 *)&((GIZTURRET_s *)t)->s110);
+      NuVecRotateY(&direction, &direction, *(u16 *)&((GIZTURRET_s *)t)->s112);
+      AddPickups(*(u16 *)&((GIZTURRET_s *)t)->s10c, 0, 0, 0, &position, &direction, 2.0f, -1,
+                 ((GIZTURRET_s *)t)->f120, 2000000.0f, NULL, 1, 0);
+      ((GIZTURRET_s *)t)->flags |= 0x400;
     }
-    if ((*(u32 *)(t + 0x108) & 0x4000) && !(*(u32 *)(t + 0x108) & 0x10) &&
+    if ((((GIZTURRET_s *)t)->flags108 & 0x4000) && !(((GIZTURRET_s *)t)->flags108 & 0x10) &&
         g_unk00960d98 != -1) {
       Hint_SetComplete(g_unk00960d98);
     }

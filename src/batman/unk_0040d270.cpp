@@ -127,7 +127,7 @@ static i32 FUN_0040d5f0(Unk_009be678_s *g, i32 id) {
     g = ((Unk_009be678_s *)&g_unk009be678);
     n = 8;
   }
-  for (i32 i = 0; i < n; i++, g = (Unk_009be678_s *)((char *)g + 0x190)) {
+  for (i32 i = 0; i < n; i++, g = (Unk_009be678_s *)&g->f_0[1]) {
     for (i32 j = 0; j < g->count; j++) {
       if (g->slots[j].id == id) {
         return 1;
@@ -242,7 +242,7 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
   WORLDINFO_s *world = (WORLDINFO_s *)w;
   GameObject_s *object = (GameObject_s *)obj;
   nuvec_s delta;
-  Unk_009be678_s *batarang = *(Unk_009be678_s **)(obj + 0x1148);
+  Unk_009be678_s *batarang = *(Unk_009be678_s **)&((GameObject_s *)obj)->sock_pos;
   i32 selected_type = -1;
   i32 platform = -1;
   nuvec_s forward;
@@ -304,9 +304,9 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
         nearest_object = candidate;
       }
     } else {
-      if (Unk_Fabs_0040d7a0(*(f32 *)((char *)candidate + 0x10f0) -
-                            *(f32 *)((char *)batarang + 0xe0)) < (f64)0.1f &&
-          Unk_Fabs_0040d7a0(*(f32 *)((char *)candidate + 0x10f4) -
+      if (Unk_Fabs_0040d7a0(candidate->screen_x -
+                            *(f32 *)&batarang->slots_0[11].type) < (f64)0.1f &&
+          Unk_Fabs_0040d7a0(candidate->screen_y -
                             *(f32 *)((char *)batarang + 0xe4)) < (f64)0.2f &&
           NuVecDistSqr((nuvec_s *)&candidate->v80, (nuvec_s *)&object->v80,
                        (nuvec_s *)&delta) < 64.0f) {
@@ -338,7 +338,7 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
         if (FUN_0040d5f0((Unk_009be678_s *)batarang, (i32)detonator))
           continue;
         if (Unk_Fabs_0040d7a0(detonator->screen_x -
-                              *(f32 *)((char *)batarang + 0xe0)) < (f64)0.1f &&
+                              *(f32 *)&batarang->slots_0[11].type) < (f64)0.1f &&
             Unk_Fabs_0040d7a0(detonator->screen_y -
                               *(f32 *)((char *)batarang + 0xe4)) < (f64)0.1f) {
           distance = NuVecDistSqr((nuvec_s *)&detonator->v0c,
@@ -360,8 +360,8 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
   nearest_distance = 16.0f;
   for (i = 0; i < world->gizmo_blowup_count; ++i, ++candidate_blowup) {
     // the original tests the object-loop pointer here, not `object`
-    if (*(u32 **)((char *)candidate + 0xb94)) {
-      if (!((*(u32 **)((char *)candidate + 0xb94))[i >> 5] & (1 << (i & 0x1f))))
+    if (*(u32 **)&candidate->fb94) {
+      if (!((*(u32 **)&candidate->fb94)[i >> 5] & (1 << (i & 0x1f))))
         continue;
     } else {
       if ((candidate_blowup->flags & 1) ||
@@ -383,7 +383,7 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
       }
     } else {
       if (Unk_Fabs_0040d7a0(candidate_blowup->screen_pos.x -
-                            *(f32 *)((char *)batarang + 0xe0)) < (f64)0.1f &&
+                            *(f32 *)&batarang->slots_0[11].type) < (f64)0.1f &&
           Unk_Fabs_0040d7a0(candidate_blowup->screen_pos.y -
                             *(f32 *)((char *)batarang + 0xe4)) < (f64)0.1f &&
           NuVecDistSqr((nuvec_s *)&candidate_blowup->mid_position,
@@ -464,51 +464,51 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 a);
 
 // FUNCTION: LEGOBATMAN 0x0040e1e0
 void FUN_0040e1e0(char *object, i32 mode) {
-  (*(BatarangView40e1e0 **)(object + 0x1148))->owner = object;
-  (*(BatarangView40e1e0 **)(object + 0x1148))->inFlight = 1;
-  (*(BatarangView40e1e0 **)(object + 0x1148))->currentTarget = 0;
-  (*(BatarangView40e1e0 **)(object + 0x1148))->flightTime = 0.0f;
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->owner = object;
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->inFlight = 1;
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->currentTarget = 0;
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->flightTime = 0.0f;
   f32 scale = Cheat_IsOn(&Cheat[65]) ? 2.0f : 1.0f;
-  (*(BatarangView40e1e0 **)(object + 0x1148))->state.velocity.x =
-      (f32)(NuSinApprox(*(u16 *)(object + 0x5a)) * 4.0 * scale);
-  (*(BatarangView40e1e0 **)(object + 0x1148))->state.velocity.y =
-      (f32)(*(f32 *)(object + 0x6c) * 0.5);
-  (*(BatarangView40e1e0 **)(object + 0x1148))->state.velocity.z =
-      (f32)(NuSinApprox(*(u16 *)(object + 0x5a) + 0x4000) * 4.0 * scale);
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.velocity.x =
+      (f32)(NuSinApprox(((GameObject_s *)object)->move_angle) * 4.0 * scale);
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.velocity.y =
+      (f32)(((GameObject_s *)object)->vel[1] * 0.5);
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.velocity.z =
+      (f32)(NuSinApprox(((GameObject_s *)object)->move_angle + 0x4000) * 4.0 * scale);
   HitRumble((GameObject_s *)object);
   Hint_SetComplete(0x19b);
-  (*(BatarangView40e1e0 **)(object + 0x1148))->state.position =
-      *(nuvec_s *)(object + 0x80);
-  if (*(u8 *)(object + 0x1310) & 0x20) {
+  (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.position =
+      ((GameObject_s *)object)->v80;
+  if (((GameObject_s *)object)->flags1310_1310 & 0x20) {
     i32 i = Unk_SelectIndex_0040e190((Unk40e510Inner *)object);
     if (i != -1 &&
-        ((Unk0040e190Slots *)*(char **)(object + 0x50))->slots[i] != 0) {
-      (*(BatarangView40e1e0 **)(object + 0x1148))->state.position =
+        ((Unk0040e190Slots *)((GameObject_s *)object)->f50)->slots[i] != 0) {
+      (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->state.position =
           *(nuvec_s *)(object + 0xbc8 + i * 0x40);
     }
   }
-  if ((*(BatarangView40e1e0 **)(object + 0x1148))->count == 0 && mode == 2) {
+  if ((*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count == 0 && mode == 2) {
     FUN_0040d7a0(WORLD, object, 1);
-    if ((*(BatarangView40e1e0 **)(object + 0x1148))->count == 0) {
-      (*(BatarangView40e1e0 **)(object + 0x1148))
-          ->slots[(*(BatarangView40e1e0 **)(object + 0x1148))->count]
-          .fallback.x = (f32)(NuSinApprox(*(u16 *)(object + 0x5a)) * 2.0 +
-                              *(f32 *)(object + 0x80));
-      (*(BatarangView40e1e0 **)(object + 0x1148))
-          ->slots[(*(BatarangView40e1e0 **)(object + 0x1148))->count]
-          .fallback.y = *(f32 *)(object + 0x84);
-      (*(BatarangView40e1e0 **)(object + 0x1148))
-          ->slots[(*(BatarangView40e1e0 **)(object + 0x1148))->count]
+    if ((*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count == 0) {
+      (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+          ->slots[(*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count]
+          .fallback.x = (f32)(NuSinApprox(((GameObject_s *)object)->move_angle) * 2.0 +
+                              ((GameObject_s *)object)->pos_80[0]);
+      (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+          ->slots[(*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count]
+          .fallback.y = ((GameObject_s *)object)->pos_80[1];
+      (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)
+          ->slots[(*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count]
           .fallback.z =
-          (f32)(NuSinApprox(*(u16 *)(object + 0x5a) + 0x4000) * 2.0 +
-                *(f32 *)(object + 0x88));
-      BatarangView40e1e0 *b = *(BatarangView40e1e0 **)(object + 0x1148);
+          (f32)(NuSinApprox(((GameObject_s *)object)->move_angle + 0x4000) * 2.0 +
+                ((GameObject_s *)object)->pos_80[2]);
+      BatarangView40e1e0 *b = *(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos;
       b->slots[b->count].object = &b->slots[b->count].fallback;
-      b = *(BatarangView40e1e0 **)(object + 0x1148);
+      b = *(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos;
       b->slots[b->count].type = 3;
-      b = *(BatarangView40e1e0 **)(object + 0x1148);
+      b = *(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos;
       b->slots[b->count].lost = 0;
-      (*(BatarangView40e1e0 **)(object + 0x1148))->count++;
+      (*(BatarangView40e1e0 **)&((GameObject_s *)object)->sock_pos)->count++;
     }
   }
 }
@@ -1286,7 +1286,7 @@ void FUN_0040fc20(GameObject_s *o_) {
     OB(u32, 0x130c) |= 0x1000000;
     if (OB(f32, 0x1270) >= 0.25f) {
       Unk_0040f840((Unk40f840Obj *)o);
-    } else if (AnimPlaying((ANIMPACKET_s *)(o + 8), OB(i16, 0x9d0), 0, 0)) {
+    } else if (AnimPlaying(&((GameObject_s *)o)->anim_packet, OB(i16, 0x9d0), 0, 0)) {
       if (*(f32 *)(OB(char *, 0x112c) + 0x28) > 0.0f && OB(u8, 0x9db) == 0x50) {
         OB(u8, 0x9db) = 0xff;
       } else {
@@ -1333,7 +1333,7 @@ void FUN_0040fc20(GameObject_s *o_) {
                  OB(f32, 0x98c) < 0.3f;
       if (hold) {
         if ((*(i32 **)(OB(char *, 0x50) + 0xc))[OB(i16, 0x9d0)] == 0 ||
-            AnimPlaying((ANIMPACKET_s *)(o + 8), OB(i16, 0x9d0), 1, 0)) {
+            AnimPlaying(&((GameObject_s *)o)->anim_packet, OB(i16, 0x9d0), 1, 0)) {
           OB(f32, 0x98c) = OB(f32, 0x98c) + FRAMETIME;
           f32 fx = *(f32 *)(OB(char *, 0x112c) + 0x2c) * 1.25;
           f32 fy = *(f32 *)(OB(char *, 0x112c) + 0x30) * 1.25;
@@ -1385,7 +1385,7 @@ void FUN_0040fc20(GameObject_s *o_) {
           if (FUN_0040d7a0(WORLD, o, 0) && (OB(u32, 0x1fc) & 0x80)) {
             NewBuzzFrames(*(nupad_s **)OB(char *, 0x112c), 1, 0);
             GameAudio_PlaySfx(OB(u8, 0x24c) == 1 ? 0x7b : 0x7a,
-                              (nuvec_s *)(o + 0x80), 0, 0);
+                              &((GameObject_s *)o)->v80, 0, 0);
           }
         }
         f64 ramp = OB(f32, 0x98c) < 0.25f ? OB(f32, 0x98c) * 4.0 : 1.0f;
@@ -1436,7 +1436,7 @@ void FUN_0040fc20(GameObject_s *o_) {
                  OB(f32, 0x98c) >= 0.3f && st == 0x4d) {
         OB(u8, 0x9db) = 0xff;
       } else if ((*(i32 **)(OB(char *, 0x50) + 0xc))[OB(i16, 0x9d0)] == 0 ||
-                 (anim = AnimPlaying((ANIMPACKET_s *)(o + 8), OB(i16, 0x9d0), 1,
+                 (anim = AnimPlaying(&((GameObject_s *)o)->anim_packet, OB(i16, 0x9d0), 1,
                                      0)) != 0) {
         OB(f32, 0x98c) = OB(f32, 0x98c) + FRAMETIME;
         if (OB(f32, 0x98c) >= OB(f32, 0x998)) {
@@ -1727,7 +1727,7 @@ void FUN_00410fe0(char *pl) {
   for (n = 0, e = ((Unk410fe0Ent *)&g_unk009be678); n < 8; n++, e++) {
     if (e->active) {
       f32 t;
-      GameAudio_PlaySfx(0x7e, (nuvec_s *)((char *)e + 0xc8), 0, 0);
+      GameAudio_PlaySfx(0x7e, (nuvec_s *)&e->slots[10].target, 0, 0);
       t = e->timer + FRAMETIME;
       e->timer = e->timer + FRAMETIME;
       if (t >= 2.0f && t > 4.0f) {

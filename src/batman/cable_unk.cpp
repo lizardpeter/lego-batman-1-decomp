@@ -188,7 +188,7 @@ static void GetCableObjPos(TubeObj *o, nuvec_s *out) {
     if (o->p54) {
       i32 idx = *(char *)(*(u8 **)(o->p54 + 0x24) + 0x223);
       if (idx != -1 && *(i32 *)(o->p50 + idx * 4 + 0x14) != 0 &&
-          (*(u8 *)((u8 *)o + 0x1310) & 0x20)) {
+          (o->f_1310 & 0x20)) {
         *out = *(nuvec_s *)((u8 *)o + 0xbc8 + idx * 0x40);
         return;
       }
@@ -956,7 +956,7 @@ extern WORLDINFO_s *WORLD;
 void CableInitScale(void) {
   memset(g_unk009c44c0, 0, 0xfe0);
   WORLDINFO_s *w = (WORLDINFO_s *)WORLD;
-  if (w && *(i32 *)((u8 *)w + 0x130) != 0 &&
+  if (w && w->level2 != 0 &&
       (((WORLDINFO_s *)WORLD)->area->flags & 4)) {
     g_unk009c54ac = 0.15f;
   } else if (w->area == g_unk009ca900) {
@@ -1009,12 +1009,12 @@ extern i32 VehicleArea;
 
 static __forceinline i32 CableUnkUsing(GameObject_s *go) {
   char *object = (char *)go;
-  return object != 0 && (*(u8 *)(object + 0x1fc) & 0x80) != 0 &&
-         *(u8 *)(object + 0x257) == 0 && (*(u8 *)(object + 0x1310) & 0x40) != 0;
+  return object != 0 && (((GameObject_s *)object)->b1fc & 0x80) != 0 &&
+         ((GameObject_s *)object)->dead == 0 && (((GameObject_s *)object)->flags1310_1310 & 0x40) != 0;
 }
 
 static __forceinline i32 CableUnkIsType(GameObject_s *go, u16 type) {
-  return CableUnkUsing(go) && *(u16 *)((char *)go + 0x15b0) == type;
+  return CableUnkUsing(go) && go->s15b0 == type;
 }
 
 static __forceinline i32 CableUnkFlaggedIsType(i32 bit, GameObject_s *go,
@@ -1024,7 +1024,7 @@ static __forceinline i32 CableUnkFlaggedIsType(i32 bit, GameObject_s *go,
 
 static __forceinline i32 CableUnkIsEitherType(GameObject_s *go, u16 a, u16 b) {
   if (CableUnkUsing(go)) {
-    u16 type = *(u16 *)((char *)go + 0x15b0);
+    u16 type = go->s15b0;
     if (type == a || type == b) {
       return 1;
     }

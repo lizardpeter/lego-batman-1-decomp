@@ -1437,7 +1437,7 @@ void FUN_005ffe80() {
     } else if (g_unk00960560 != -1 && obj->b9db == g_unk00960560) {
       vtx[0].col = 0xffffffff;
       vtx[1].col = 0xff808080;
-      *(nuvec_s *)vtx[1].pos = *(nuvec_s *)((char *)obj + 0x94c);
+      *(nuvec_s *)vtx[1].pos = obj->rows[0];
       FUN_005fead0((GameObject_s *)obj, (nuvec_s *)vtx[0].pos);
       FUN_005ffa50((nuvec_s *)vtx[0].pos, (nuvec_s *)vtx[1].pos, 1.0f,
                    g_unk00aca5b0, obj->f98c, 0.2f, 3.5f, 1.0f);

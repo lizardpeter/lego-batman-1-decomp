@@ -263,7 +263,7 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
     Arcade_NeedTwoPlayers_Scale = 1.5f;
     return;
   }
-  character_id = *(i16 *)((char *)((GameObject_s *)Player[player_index]) + 0x15b0);
+  character_id = ((GameObject_s *)Player[player_index])->type15b0;
   icon = ((CHARACTERDATA_s *)CDataList)[character_id].icon_model;
   if (icon == -1) {
     return;

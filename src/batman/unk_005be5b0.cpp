@@ -436,7 +436,7 @@ void GameObjectOrigin(GameObject_s *object) {
       object->v80.y = -object->bottom1524;
       object->v80.z = 0.0f;
       NuVecMtxRotate(&object->v80, &object->v80,
-                     (numtx_s *)((u8 *)object + 0xb8));
+                     (numtx_s *)&object->base[56]);
       NuVecAdd(&object->v80, &object->v80, &object->position);
     }
     object->v80.x += object->previous_velocity.x * ObjectFrameTime();
@@ -923,7 +923,7 @@ void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle,
   if (set_on_surface != 0)
     SetObjOnSurface((GameObject_s *)object, 0);
   if (path_info != NULL)
-    *(AIPATHINFO *)((u8 *)object + 0x3e8) = *path_info;
+    *(AIPATHINFO *)&object->name[344] = *path_info;
   else
     AISysGetCharacterPathPos(WORLD->aiSys2bf8, (APIOBJECT_s *)object,
                              (AIPACKET_s *)object->process290, 0xff, 1);
@@ -1024,9 +1024,9 @@ void UpdateLastSafePosition(GameObject_s *object) {
       object->flags1414 |= 0x1000000;
       object->last_safe_position = object->position;
       object->fall_recovery_timer = 0.0f;
-      if ((((AIPATHINFO *)((u8 *)object + 0x3e8))->flags & 1) &&
-          (((u32 *)((AIPATHINFO *)((u8 *)object + 0x3e8))->connection)[1] |
-           ((u32 *)((AIPATHINFO *)((u8 *)object + 0x3e8))->connection)[0]) ==
+      if ((((AIPATHINFO *)&object->name[344])->flags & 1) &&
+          (((u32 *)((AIPATHINFO *)&object->name[344])->connection)[1] |
+           ((u32 *)((AIPATHINFO *)&object->name[344])->connection)[0]) ==
               0) {
         ClearLastSafeTakeoverSource(object);
         object->respawn_position = object->position;
@@ -1058,7 +1058,7 @@ done:
   if (!(object->flags1414 & 0x4000000) && !(object->flags1fc & 0x80) &&
       (g_unk00960524 == -1 || object->b9db != g_unk00960524) &&
       (object->flags1fc & 0x2000)) {
-    if (((AIPATHINFO *)((u8 *)object + 0x3e8))->flags & 1)
+    if (((AIPATHINFO *)&object->name[344])->flags & 1)
       ClearLastSafeTakeoverSource(object);
     object->last_safe_position = object->respawn_position;
   }

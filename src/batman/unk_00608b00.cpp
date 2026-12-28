@@ -488,7 +488,7 @@ i32 FUN_00609660(AiAlertObj *src) {
       o->flags = f | 1;
       o->pushing_object = src;
       AlertSurroundingCreatures((AiAlertObj *)src,
-                                (nuvec_s *)((char *)src + 0x80), 0);
+                                &src->collision_position, 0);
       return 1;
     }
   } else {
@@ -1771,7 +1771,7 @@ i32 PushBlock_BoltHitPlat(void *world_ptr, void *blocks_ptr,
   char *blk = (char *)blocks_ptr;
   if (blk != NULL) {
     for (i32 i = 0; i < *(i32 *)(world + 0x47d4); i++, blk += 0xf4) {
-      u32 fl = *(u32 *)(blk + 0xe4);
+      u32 fl = ((PushBlockDirView *)blk)->flags;
       if ((fl & 0x40000) && (fl & 0x1000000) && !(fl & 0x2000000)) {
         i32 pi =
             FindPlatInst(NuSpecialGetInstanceix((nuhspecial_s *)(blk + 0x24)));
@@ -1779,7 +1779,7 @@ i32 PushBlock_BoltHitPlat(void *world_ptr, void *blocks_ptr,
           if (ctx->p4 != NULL) {
             nuvec_s v;
             NuVecSub(&v, (nuvec_s *)(ctx->p4 + 0x80),
-                     *(nuvec_s **)(blk + 0x58));
+                     ((PushBlockDirView *)blk)->f_58);
             if (v.x == v.z) {
               if (v.x < 0.0f) {
                 v.x = -(qrand() * (f64)1.52590219e-05f);

@@ -204,7 +204,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
     if (player_id == -1) {
       if (player2) {
         player_id = qrand() / 32768;
-      } else if (Player[0] && (*(u32 *)((char *)Player[0] + 0x1fc) & 0x80)) {
+      } else if (Player[0] && (Player[0]->flags1fc & 0x80)) {
         player_id = 0;
       } else {
         player_id = 1;
@@ -263,8 +263,8 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
   }
   i32 both_players;
   if (hearts > 0 && VehicleArea && Player[0] &&
-      (*(u32 *)((char *)Player[0] + 0x1fc) & 0x80) && Player[1] &&
-      (*(u32 *)((char *)Player[1] + 0x1fc) & 0x80)) {
+      (Player[0]->flags1fc & 0x80) && Player[1] &&
+      (Player[1]->flags1fc & 0x80)) {
     hearts = 2;
     both_players = 1;
   } else {
@@ -284,10 +284,10 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
     } else {
       GameObject_s *eligible[2];
       i32 count = 0;
-      if (Player[0] && (*(u32 *)((char *)Player[0] + 0x1fc) & 0x80)) {
+      if (Player[0] && (Player[0]->flags1fc & 0x80)) {
         eligible[count++] = Player[0];
       }
-      if (Player[1] && (*(u32 *)((char *)Player[1] + 0x1fc) & 0x80)) {
+      if (Player[1] && (Player[1]->flags1fc & 0x80)) {
         eligible[count++] = Player[1];
       }
       if (count > 0) {
@@ -488,11 +488,11 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
 void GizmoPickups_Draw(char *obj, void *, f32) {
   if (obj != 0) {
     if (CUTSTOPGAME == 0 ||
-        (*(unsigned char *)(*(char **)(obj + 0x12c) + 0x64) & 0xe0) == 0) {
+        (*(unsigned char *)(((WORLDINFO_s *)obj)->p12c_12c + 0x64) & 0xe0) == 0) {
       EnableShadowMapRendering(0);
-      int *p = *(int **)(obj + 0x5220);
+      int *p = *(int **)&((WORLDINFO_s *)obj)->p5220;
       FUN_00633ef0((Unk_WorldInfo5220Entry *)p[0], (WORLDINFO_s *)obj, p[2]);
-      FUN_00633ef0((Unk_WorldInfo5220Entry *)(*(int **)(obj + 0x5220))[1],
+      FUN_00633ef0((Unk_WorldInfo5220Entry *)(*(int **)&((WORLDINFO_s *)obj)->p5220)[1],
                    (WORLDINFO_s *)obj, 0x40);
       ResetShadowMapRendering();
     }

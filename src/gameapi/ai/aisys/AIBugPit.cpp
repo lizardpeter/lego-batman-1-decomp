@@ -1333,7 +1333,7 @@ static void AIScriptLoadBody(VARIPTR *buff, NUFPAR *parser, VARIPTR *endbuff,
 // FUNCTION: LEGOBATMAN 0x006a25c0
 void xDeriveFromScript(NUFPAR *parser) {
   i32 is_done;
-  if (load_aiscript == NULL || *(char **)((u8 *)load_aiscript + 0x10) != NULL)
+  if (load_aiscript == NULL || load_aiscript->derived_from_10 != NULL)
     return;
   load_aiscript->is_derived_from_level_script = 0;
   is_done = 0;
@@ -1343,7 +1343,7 @@ void xDeriveFromScript(NUFPAR *parser) {
       if (NuStrICmp(parser->word_buf, "}") != 0) {
         if ((cursor = NuStrIStr(parser->word_buf, "Script")) != NULL) {
           cursor += 7;
-          *(char **)((u8 *)load_aiscript + 0x10) =
+          load_aiscript->derived_from_10 =
               AIScriptCopyString(cursor, load_buff, load_endbuff);
         } else if (NuStrIStr(parser->word_buf, "Source") != NULL) {
           if (NuStrIStr(parser->word_buf, "Global") != NULL)
@@ -1356,7 +1356,7 @@ void xDeriveFromScript(NUFPAR *parser) {
       }
     }
   }
-  if (*(char **)((u8 *)load_aiscript + 0x10) != NULL)
+  if (load_aiscript->derived_from_10 != NULL)
     load_aiscript->is_derived = 1;
 }
 
@@ -2368,7 +2368,7 @@ f32 Condition_LocatorRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     // 0x10: the locator position.
     if (locator != NULL) {
       nuvec_s d;
-      return NuVecDist(&packet->terrain_origin, (nuvec_s *)(locator + 0x10),
+      return NuVecDist(&packet->terrain_origin, &((AILOCATOR_s *)locator)->position,
                        &d);
     }
   }
@@ -2384,7 +2384,7 @@ f32 Condition_LocatorRangeXZ(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       locator = (u8 *)process->locator;
     if (locator != NULL) {
       nuvec_s d;
-      return NuVecXZDist(&packet->terrain_origin, (nuvec_s *)(locator + 0x10),
+      return NuVecXZDist(&packet->terrain_origin, &((AILOCATOR_s *)locator)->position,
                          &d);
     }
   }
@@ -2400,7 +2400,7 @@ f32 Condition_LocatorRangeY(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       locator = (u8 *)process->locator;
     // 0x14: the locator position's y.
     if (locator != NULL)
-      return packet->owner->position.y - *(f32 *)(locator + 0x14);
+      return packet->owner->position.y - ((AILOCATOR_s *)locator)->position.min[1];
   }
   return 0.0f;
 }
@@ -2436,7 +2436,7 @@ f32 Condition_OnPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_PlayerOnPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char *str, void *argument) {
   // 0x1698: player 1; its +4 is its AI packet.
-  u8 *player_1 = *(u8 **)((u8 *)sys + 0x1698);
+  u8 *player_1 = *(u8 **)&sys->player_1;
   if (player_1 != NULL && ((*(u8 **)(player_1 + 4))[0x166] & 1))
     return 1.0f;
   return 0.0f;
@@ -2457,7 +2457,7 @@ f32 Condition_OpponentOnPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_TimeOffPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL)
-    return *(f32 *)((u8 *)packet + 0x210);
+    return packet->time_off_path;
   return 0.0f;
 }
 
@@ -2494,7 +2494,7 @@ f32 Condition_PlayerRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->owner != NULL && sys != NULL) {
     // 0x1698: player 1.
-    APIOBJECT_s *player = *(APIOBJECT_s **)((u8 *)sys + 0x1698);
+    APIOBJECT_s *player = sys->player_1;
     if (player != NULL) {
       nuvec_s d;
       return NuVecDist(&player->position, &packet->owner->position, &d);
@@ -2508,7 +2508,7 @@ f32 Condition_Player2Range(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                            AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->owner != NULL && sys != NULL) {
     // 0x169c: player 2.
-    APIOBJECT_s *player = *(APIOBJECT_s **)((u8 *)sys + 0x169c);
+    APIOBJECT_s *player = sys->player_2;
     if (player != NULL) {
       nuvec_s d;
       return NuVecDist(&player->position, &packet->owner->position, &d);
@@ -2544,7 +2544,7 @@ f32 Condition_Player1InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    void *argument) {
   // 0x1698: player 1; 0x244: the trigger areas.
   if (sys != NULL && ((AISYS_s *)sys)->player_1_1698 != NULL &&
-      *(void **)((u8 *)sys + 0x244) != NULL) {
+      *(void **)&sys->areas != NULL) {
     GameObject_s *object = ((AISYS_s *)sys)->player_1_1698;
     AIAREA_s *area = (AIAREA_s *)argument;
     if (area == NULL)
@@ -2660,7 +2660,7 @@ f32 Condition_OpponentOnSamePath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_OpponentRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->opponent != NULL)
-    return *(f32 *)((char *)packet + 0xe8);
+    return packet->f_e8;
   return FLT_MAX;
 }
 
@@ -2669,7 +2669,7 @@ f32 Condition_NearestOpponentRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    AIPACKET_s *packet, char *str,
                                    void *argument) {
   if (packet != NULL && packet->nearest_opponent != NULL)
-    return *(f32 *)((char *)packet + 0xd8);
+    return packet->f_d8;
   return FLT_MAX;
 }
 
@@ -2682,7 +2682,7 @@ f32 Condition_YawToOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     difference.z = packet->opponent->position.z - packet->owner->position.z;
     // difference.y is left unwritten before this in-place rotation.
     NuVecRotateY(&difference, &difference,
-                 -*(u16 *)((char *)packet->owner + 0x246));
+                 -packet->owner->f_246);
     return (f64)NuAtan2D(difference.x, difference.z) * (360.0 / 65536.0);
   }
   return -180.0f;
@@ -2776,7 +2776,7 @@ f32 Condition_OpponentToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     // 0x10: the locator position.
     if (locator != NULL) {
       nuvec_s d;
-      return NuVecDist(&packet->opponent->position, (nuvec_s *)(locator + 0x10),
+      return NuVecDist(&packet->opponent->position, &((AILOCATOR_s *)locator)->position,
                        &d);
     }
   }
@@ -2794,7 +2794,7 @@ f32 Condition_OpponentToLocatorXZ(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (locator != NULL) {
       nuvec_s d;
       return NuVecXZDist(&packet->opponent->position,
-                         (nuvec_s *)(locator + 0x10), &d);
+                         &((AILOCATOR_s *)locator)->position, &d);
     }
   }
   return FLT_MAX;
@@ -2809,7 +2809,7 @@ f32 Condition_OpponentToLocatorY(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     if (locator == NULL)
       locator = (u8 *)process->locator;
     if (locator != NULL)
-      return packet->opponent->position.y - *(f32 *)(locator + 0x14);
+      return packet->opponent->position.y - ((AILOCATOR_s *)locator)->position.min[1];
   }
   return FLT_MAX;
 }
@@ -2818,7 +2818,7 @@ f32 Condition_OpponentToLocatorY(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 f32 Condition_PathBlocked(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char *str, void *argument) {
   // 0x1f0 bit 22: path blocked.
-  if (packet != NULL && (*(u32 *)((u8 *)packet + 0x1f0) & 0x400000))
+  if (packet != NULL && (packet->flags & 0x400000))
     return 1.0f;
   return 0.0f;
 }
@@ -2859,7 +2859,7 @@ f32 Condition_IAm(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
 f32 Condition_StuckTime(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         AIPACKET_s *packet, char *str, void *argument) {
   if (packet != NULL && packet->owner != NULL)
-    return *(f32 *)((u8 *)packet->owner + 0x1d8);
+    return packet->owner->respawn_timer;
   return 0.0f;
 }
 
@@ -3001,7 +3001,7 @@ i32 Action_FacePlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       processor->action_timer =
           NuRandFloat() * (max_time - min_time) + min_time;
   }
-  APIOBJECT_s *player = *(APIOBJECT_s **)((u8 *)sys + 0x1698);
+  APIOBJECT_s *player = sys->player_1;
   if (player != NULL)
     packet->movement_look_target = &player->position;
   if (processor->action_timer > 0.0f) {
@@ -3086,10 +3086,10 @@ i32 Action_IgnoreWallSplines(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              int flags, f32 time) {
   if (packet == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet + 0x1f0) |= 0x80;
+  packet->flags |= 0x80;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet + 0x1f0) &= ~0x80;
+      packet->flags &= ~0x80;
   }
   return 1;
 }
@@ -3100,10 +3100,10 @@ i32 Action_NoTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                      f32 time) {
   if (packet == NULL || packet->owner == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet->owner + 0x1fc) |= 0x20;
+  packet->owner->flags |= 0x20;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet->owner + 0x1fc) &= ~0x20;
+      packet->owner->flags &= ~0x20;
   }
   return 1;
 }
@@ -3114,10 +3114,10 @@ i32 Action_NoLosCheck(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                       f32 time) {
   if (packet == NULL || packet->owner == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet->owner + 0x1fc) |= 0x400;
+  packet->owner->flags |= 0x400;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet->owner + 0x1fc) &= ~0x400;
+      packet->owner->flags &= ~0x400;
   }
   return 1;
 }
@@ -3128,10 +3128,10 @@ i32 Action_FlatTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        f32 time) {
   if (packet == NULL || packet->owner == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet->owner + 0x1fc) |= 0x10;
+  packet->owner->flags |= 0x10;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet->owner + 0x1fc) &= ~0x10;
+      packet->owner->flags &= ~0x10;
   }
   return 1;
 }
@@ -3142,10 +3142,10 @@ i32 Action_ShadowTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          f32 time) {
   if (packet == NULL || packet->owner == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet->owner + 0x1fc) |= 0x8;
+  packet->owner->flags |= 0x8;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet->owner + 0x1fc) &= ~0x8;
+      packet->owner->flags &= ~0x8;
   }
   return 1;
 }
@@ -3156,10 +3156,10 @@ i32 Action_DontUseShadowTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                 int flags, f32 time) {
   if (packet == NULL || packet->owner == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet->owner + 0x1fc) |= 0x40;
+  packet->owner->flags |= 0x40;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet->owner + 0x1fc) &= ~0x40;
+      packet->owner->flags &= ~0x40;
   }
   return 1;
 }
@@ -3170,10 +3170,10 @@ i32 Action_DontPush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                     f32 time) {
   if (packet == NULL || packet->owner == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet->owner + 0x1fc) |= 0x2;
+  packet->owner->flags |= 0x2;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet->owner + 0x1fc) &= ~0x2;
+      packet->owner->flags &= ~0x2;
   }
   return 1;
 }
@@ -3184,10 +3184,10 @@ i32 Action_CanSeeBehind(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                         f32 time) {
   if (packet == NULL || packet->owner == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet->owner + 0x1fc) |= 0x800;
+  packet->owner->flags |= 0x800;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet->owner + 0x1fc) &= ~0x800;
+      packet->owner->flags &= ~0x800;
   }
   return 1;
 }
@@ -3198,10 +3198,10 @@ i32 Action_RequiresLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                        f32 time) {
   if (packet == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet + 0x1f0) |= 0x20000;
+  packet->flags |= 0x20000;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet + 0x1f0) &= ~0x20000;
+      packet->flags &= ~0x20000;
   }
   return 1;
 }
@@ -3212,13 +3212,13 @@ i32 Action_CheckWallSplines(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             int flags, f32 time) {
   if (packet == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet + 0x1f0) |= 0x100;
+  packet->flags |= 0x100;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet + 0x1f0) &= ~0x100;
+      packet->flags &= ~0x100;
   }
-  if (*(u32 *)((u8 *)packet + 0x1f0) & 0x100)
-    *(u32 *)((u8 *)packet + 0x1f0) |= 0x80;
+  if (packet->flags & 0x100)
+    packet->flags |= 0x80;
   return 1;
 }
 
@@ -3228,10 +3228,10 @@ i32 Action_SetFullPathSearch(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              int flags, f32 time) {
   if (packet == NULL || packet->owner == NULL || flags == 0)
     return 1;
-  *(u32 *)((u8 *)packet->owner + 0x1fc) &= ~0x80000;
+  packet->owner->flags &= ~0x80000;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet->owner + 0x1fc) |= 0x80000;
+      packet->owner->flags |= 0x80000;
   }
   return 1;
 }
@@ -3268,7 +3268,7 @@ i32 Action_SetIgnoreAntinodes(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       }
     }
     if (object != NULL) {
-      ((AIObjFlags1fc_s *)((u8 *)object + 0x1fc))->ignore_antinodes = ignore;
+      ((AIObjFlags1fc_s *)&object->flags)->ignore_antinodes = ignore;
     }
   }
   return 1;
@@ -3280,10 +3280,10 @@ i32 Action_NoShadows(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                      f32 time) {
   if (packet == NULL || flags == 0 || packet->owner == NULL)
     return 1;
-  *(u32 *)((u8 *)packet->owner + 0x1f8) |= 0x2000;
+  packet->owner->motion_flags |= 0x2000;
   for (i32 i = 0; i < argc; i++) {
     if (NuStrICmp(args[i], "false") == 0)
-      *(u32 *)((u8 *)packet->owner + 0x1f8) &= ~0x2000;
+      packet->owner->motion_flags &= ~0x2000;
   }
   return 1;
 }
@@ -3308,8 +3308,8 @@ i32 Action_SetParam(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       if (NuStrICmp(params[i], processor->script->params[index].name) == 0) {
         if (NuStrICmp(params[i + 1], "default") == 0) {
           if (creature != NULL &&
-              (*(i32 *)(creature + 0x4c) & (2LL << index)) != 0)
-            processor->params[index] = ((f32 *)(creature + 0x64))[index];
+              (((AICREATURE_s *)creature)->flags & (2LL << index)) != 0)
+            processor->params[index] = (&((AICREATURE_s *)creature)->script_params[0])[index];
           else
             processor->params[index] =
                 processor->script->params[index].default_val;
@@ -3355,7 +3355,7 @@ struct AIIfState_s {
 // FUNCTION: LEGOBATMAN 0x006a5be0
 i32 Action_Else(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                 char **args, int argc, int flags, f32 time) {
-  AIIfState_s *if_state = (AIIfState_s *)((u8 *)process + 0xb5);
+  AIIfState_s *if_state = (AIIfState_s *)&process->flags_b5;
   if (if_state->state != 0 && if_state->state != 2) {
     if_state->state = 0;
     return 1;
@@ -3367,7 +3367,7 @@ i32 Action_Else(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
 // FUNCTION: LEGOBATMAN 0x006a5c20
 i32 Action_EndIf(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
                  char **args, int argc, int flags, f32 time) {
-  ((AIIfState_s *)((u8 *)process + 0xb5))->state = 0;
+  ((AIIfState_s *)&process->flags_b5)->state = 0;
   return 1;
 }
 
@@ -3378,9 +3378,9 @@ i32 Action_SetMoveRadius(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   // 0x120: mover height; owner +0xac: collision radius.
   if (packet == NULL || packet->owner == NULL || flags == 0)
     return 1;
-  *(f32 *)((u8 *)packet + 0x120) = *(f32 *)((u8 *)packet->owner + 0xac) * 2.0f;
+  packet->mover_height = packet->owner->collision_radius * 2.0f;
   if (argc != 0 && NuStrICmp(args[0], "default") != 0)
-    *(f32 *)((u8 *)packet + 0x120) = AIParamToFloatEx(packet, process, args[0]);
+    packet->mover_height = AIParamToFloatEx(packet, process, args[0]);
   return 1;
 }
 
@@ -3413,7 +3413,7 @@ i32 FUN_006a5c40(AISYS_s *sys, char *name) {
     script = (AISCRIPT *)NuListGetHead(&global_aiscripts);
     while (script != NULL) {
       if (NuStrICmp(buf, script->name) == 0) {
-        *(u16 *)((u8 *)script + 0xc) = 1;
+        *(u16 *)&script->derived_from = 1;
         NuListRemove(&global_aiscripts, &script->list_node);
         other = (AISCRIPT *)NuListGetHead(&global_aiscripts2);
         while (other != NULL) {
@@ -3439,7 +3439,7 @@ void FUN_006a5d90(void) {
     AISCRIPT *script = (AISCRIPT *)NuListGetHead(&global_aiscripts);
     while (script != NULL) {
       if (NuStrICmp(script->name, other->name) == 0) {
-        *(u16 *)((u8 *)other + 0xc) = 0;
+        *(u16 *)&other->derived_from = 0;
         NuListRemove(&global_aiscripts2, &other->list_node);
         NuListAppend(&global_aiscripts, &other->list_node);
         NuListRemove(&global_aiscripts, &script->list_node);
@@ -8173,7 +8173,7 @@ static void Unk6aed60(AIPACKET_s *self, APIOBJECT_s *target) {
   nuvec_s tmp;
   self->movement_destination = target->position;
   self->movement_stopping_distance = 0.0f;
-  switch (*(u32 *)((u8 *)self + 0x1f0) & 7) {
+  switch (self->flags & 7) {
   case 1:
   case 6:
   case 7:
@@ -8188,7 +8188,7 @@ static void Unk6aed60(AIPACKET_s *self, APIOBJECT_s *target) {
     self->movement_stopping_distance = self->fallback_stopping_distance;
     break;
   }
-  *(u32 *)((u8 *)self + 0x1f0) &= 0xfffffff8;
+  self->flags &= 0xfffffff8;
 }
 
 struct AIReturnRoute {
@@ -8541,7 +8541,7 @@ extern "C" void AILocatorSet_AssignRandomLocator(AISYS_s *obj_,
   int pick;
   if (arg && ent && ent->p4) {
     if (!pos) {
-      pos = (nuvec_s *)((char *)ent + 0x5c);
+      pos = &ent->position;
     }
     if (r > 0.0f) {
       best = r * r;
@@ -10299,7 +10299,7 @@ void xActions(struct nufpar_s *parser) {
         XMacro *macro;
         NuFParGetWord(parser);
         macro = (XMacro *)NuListGetHead(
-            (NULISTHDR *)((char *)load_aiscript + 0x54));
+            &load_aiscript->action_macros);
         while (macro != 0) {
           if (NuStrICmp(macro->name, parser->word_buf) == 0) {
             FUN_006a28d0(&macro->nodes, load_actionshdr, load_buff,
@@ -10307,7 +10307,7 @@ void xActions(struct nufpar_s *parser) {
             break;
           }
           macro = (XMacro *)NuListGetNext(
-              (NULISTHDR *)((char *)load_aiscript + 0x54), &macro->list_node);
+              &load_aiscript->action_macros, &macro->list_node);
         }
         if (macro == 0) {
           if (g_scriptErrorLevel == 1) {
@@ -10418,7 +10418,7 @@ void xConditionMacro(struct nufpar_s *parser) {
     return;
   memset(macro, 0, sizeof(XMacro));
   macro->name = AIScriptCopyString(parser->word_buf, buf, buf_end);
-  NuListAppend((NULISTHDR *)((char *)load_aiscript + 0x4c), &macro->list_node);
+  NuListAppend(&load_aiscript->condition_macros, &macro->list_node);
   load_conditionshdr = &macro->nodes;
   condition_has_no_goto = 1;
   xConditions(parser);
@@ -10440,7 +10440,7 @@ void xActionMacro(struct nufpar_s *parser) {
     return;
   memset(macro, 0, sizeof(XMacro));
   macro->name = AIScriptCopyString(parser->word_buf, buf, buf_end);
-  NuListAppend((NULISTHDR *)((char *)load_aiscript + 0x54), &macro->list_node);
+  NuListAppend(&load_aiscript->action_macros, &macro->list_node);
   load_actionshdr = &macro->nodes;
   xActions(parser);
   load_actionshdr = 0;
@@ -10548,7 +10548,7 @@ static char *AIScriptLoadPakFile(void *pak, char *path, void *a1, void *a2,
   load_path = 0;
   load_pakfile = 0;
   if (script != 0) {
-    NULISTLNK *outer = NuListGetHead((NULISTHDR *)(script + 0x14));
+    NULISTLNK *outer = NuListGetHead(&((AISCRIPT_s *)script)->states);
     while (outer != 0) {
       char *o = (char *)outer;
       BPInner *in = (BPInner *)NuListGetHead((NULISTHDR *)(o + 8));
@@ -10556,28 +10556,28 @@ static char *AIScriptLoadPakFile(void *pak, char *path, void *a1, void *a2,
         in->state = AIStateFind(in->name, (AISCRIPT_s *)script);
         if (in->name != 0 && in->state == 0) {
           if (g_scriptErrorLevel == 1) {
-            AIDebugUnk006a10b0(in->name, *(void **)(script + 8),
+            AIDebugUnk006a10b0(in->name, *(void **)&((AISCRIPT_s *)script)->name,
                                *(void **)(o + 0x18));
           } else {
-            AIDebugUnk006a10a0(in->name, *(void **)(script + 8),
+            AIDebugUnk006a10a0(in->name, *(void **)&((AISCRIPT_s *)script)->name,
                                *(void **)(o + 0x18));
           }
         }
         in = (BPInner *)NuListGetNext((NULISTHDR *)(o + 8), (NULISTLNK *)in);
       }
-      NULISTLNK *other = NuListGetNext((NULISTHDR *)(script + 0x14), outer);
+      NULISTLNK *other = NuListGetNext(&((AISCRIPT_s *)script)->states, outer);
       while (other != 0) {
         if (NuStrICmp(*(char **)(o + 0x18), *(char **)((char *)other + 0x18)) ==
             0) {
           if (g_scriptErrorLevel == 1) {
-            AIDebugUnk006a10b0(*(void **)(o + 0x18), *(void **)(script + 8));
+            AIDebugUnk006a10b0(*(void **)(o + 0x18), *(void **)&((AISCRIPT_s *)script)->name);
           } else {
-            AIDebugUnk006a10a0(*(void **)(o + 0x18), *(void **)(script + 8));
+            AIDebugUnk006a10a0(*(void **)(o + 0x18), *(void **)&((AISCRIPT_s *)script)->name);
           }
         }
-        other = NuListGetNext((NULISTHDR *)(script + 0x14), other);
+        other = NuListGetNext(&((AISCRIPT_s *)script)->states, other);
       }
-      outer = NuListGetNext((NULISTHDR *)(script + 0x14), outer);
+      outer = NuListGetNext(&((AISCRIPT_s *)script)->states, outer);
     }
   }
   return script;
@@ -11629,19 +11629,19 @@ static u32 CharacterTestPathCnx(AIPACKET_s *packet, AISYS_s *system,
     return 0;
   }
   connection->last_search_checksum = path->search_checksum;
-  if (*(void **)((u8 *)object + 0x54) != NULL) {
+  if (object->character_data_54 != NULL) {
     if ((connection->traversal_flags[0] | connection->traversal_flags[1]) !=
         0) {
       flags = connection->traversal_flags[0] | connection->traversal_flags[1];
       if (direction == -1) {
-        if ((*(u32 *)((u8 *)packet + 0x1fc) & flags) == 0 ||
+        if ((packet->capabilities & flags) == 0 ||
             (flags & (0x08000000 | 0x10000000 | 0x80000000)) != 0) {
           return 0;
         }
       } else {
         flags = connection->traversal_flags[direction];
         if (flags != 0 &&
-            ((*(u32 *)((u8 *)packet + 0x1fc) & flags) == 0 ||
+            ((packet->capabilities & flags) == 0 ||
              (flags & (0x08000000 | 0x10000000 | 0x80000000)) != 0)) {
           return 0;
         }
@@ -12133,15 +12133,15 @@ void AISysGetCharacterPathPos(AISYS_s *system, APIOBJECT_s *object,
 
 // FUNCTION: LEGOBATMAN 0x006b8920
 void FUN_006b8920(void *a, char *self, int c, int d) {
-  int f1b8 = *(int *)(self + 0x1b8);
-  int f1bc = *(int *)(self + 0x1bc);
-  int f1c0 = *(int *)(self + 0x1c0);
+  int f1b8 = ((AIPACKET_s *)self)->i1b8;
+  int f1bc = ((AIPACKET_s *)self)->fallback_destination.y_4_;
+  int f1c0 = ((AIPACKET_s *)self)->fallback_destination.z_8_;
   int *temp3;
   AIMoveToDestination((AISYS_s *)a, (AIPACKET_s *)self, (APIOBJECT_s *)c, d);
-  *(int *)(self + 0x1b8) = f1b8;
-  temp3 = (int *)(self + 0x1bc);
+  ((AIPACKET_s *)self)->i1b8 = f1b8;
+  temp3 = &((AIPACKET_s *)self)->fallback_destination.y_4_;
   *temp3 = f1bc;
-  *(int *)(self + 0x1c0) = f1c0;
+  ((AIPACKET_s *)self)->fallback_destination.z_8_ = f1c0;
 }
 
 struct Unk6b8c30Self {
@@ -12930,7 +12930,7 @@ void AIScriptProcess(AISYS_s *system_, APIOBJECT_s *object, AIPACKET_s *packet_,
   if (processor == NULL || processor->script == NULL) {
     return;
   }
-  if (*(u16 *)((u8 *)processor->script + 0xc) == 1) {
+  if (*(u16 *)&processor->script->derived_from == 1) {
     AIScriptRelinkGlobal(&processor->script);
     AIScriptSetState(processor,
                      (AISTATE *)NuListGetHead(&processor->script->states));
@@ -13146,7 +13146,7 @@ i32 Action_FollowPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     }
   }
   // 0x1698: sys->player_1
-  APIOBJECT_s *player = *(APIOBJECT_s **)((u8 *)sys + 0x1698);
+  APIOBJECT_s *player = sys->player_1;
   if (player != NULL && player->ai != NULL)
     FollowAPIObject(packet->owner, player, processor->hold_special_button,
                     packet->movement_instruction_parameter);
@@ -13159,12 +13159,12 @@ AIMoveInstructionInline(AIPACKET_s *packet, nuvec_s *destination,
                         f32 stopping_distance, AIPATHINFO *path_info, i32 mode,
                         f32 movement_parameter) {
   if (destination != NULL)
-    *(nuvec_s *)((u8 *)packet + 0x1b8) = *destination;
+    packet->fallback_destination = *destination;
   if (path_info != NULL)
-    *(AIPATHINFO *)((u8 *)packet + 0x1d0) = *path_info;
-  *(f32 *)((u8 *)packet + 0x1c4) = stopping_distance;
+    packet->fallback_path_info = *path_info;
+  packet->fallback_stopping_distance = stopping_distance;
   packet->flags = (packet->flags & ~7) | (mode & 7);
-  *(f32 *)((u8 *)packet + 0x1c8) = movement_parameter;
+  packet->movement_parameter = movement_parameter;
 }
 
 // FUNCTION: LEGOBATMAN 0x006bad30
@@ -13184,9 +13184,9 @@ i32 Action_RetreatFromOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   }
   if (packet->opponent != NULL && packet->opponent->ai != NULL) {
     AIMoveInstructionInline(packet,
-                            (nuvec_s *)((u8 *)packet->opponent->ai + 0x174),
-                            *(f32 *)((u8 *)packet->opponent->ai + 0x120),
-                            (AIPATHINFO *)((u8 *)packet->opponent->ai + 0x158),
+                            &packet->opponent->ai->last_path_position,
+                            packet->opponent->ai->mover_height,
+                            &packet->opponent->ai->path_info,
                             2, packet->movement_instruction_parameter);
   }
   return 0;
@@ -13229,7 +13229,7 @@ i32 Action_Circle(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
           processor->hold_special_button |= 0x10;
       } else if (NuStrIStr(params[i], "current_position") != NULL) {
         processor->hold_special_button |= 8;
-        processor->action_pos = *(nuvec_s *)((u8 *)packet + 0x14c);
+        processor->action_pos = packet->terrain_origin;
       } else if (NuStrICmp(params[i], "origin") == 0) {
         if (packet->creature_index != 0xff)
           processor->hold_special_button |= 0x20;
@@ -13239,20 +13239,20 @@ i32 Action_Circle(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     }
     if ((processor->hold_special_button & 0x38) == 0) {
       processor->hold_special_button |= 8;
-      processor->action_pos = *(nuvec_s *)((u8 *)packet + 0x14c);
+      processor->action_pos = packet->terrain_origin;
     }
   }
   nuvec_s *position = NULL;
   AIPATHINFO *path = NULL;
   if ((processor->hold_special_button & 8) != 0) {
-    path = (AIPATHINFO *)((u8 *)packet + 0x158);
+    path = &packet->path_info;
     position = &processor->action_pos;
   } else if ((processor->hold_special_button & 0x10) != 0) {
     u8 *locator = (u8 *)processor->action_data_3;
     path = (AIPATHINFO *)(locator + 0x20);
     position = (nuvec_s *)(locator + 0x10);
   } else if ((processor->hold_special_button & 0x20) != 0) {
-    u8 *creature = *(u8 **)((u8 *)sys + 0x224) + packet->creature_index * 0xa8;
+    u8 *creature = sys->creatures_224__ + packet->creature_index * 0xa8;
     path = (AIPATHINFO *)(creature + 0x30);
     position = GetAICreatureOriginFn != NULL
                    ? GetAICreatureOriginFn(sys, packet)
@@ -13263,7 +13263,7 @@ i32 Action_Circle(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   if (path != NULL && position != NULL) {
     if ((processor->hold_special_button & 4) != 0)
       packet->movement_instruction_parameter =
-          NuVecXZDist((nuvec_s *)((u8 *)packet + 0x14c), position, &difference);
+          NuVecXZDist(&packet->terrain_origin, position, &difference);
     AIMoveInstructionInline(packet, position, 0.0f, path, 3,
                             packet->movement_instruction_parameter);
     if ((processor->hold_special_button & 1) != 0)
@@ -13304,14 +13304,14 @@ i32 Action_CirclePlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   if (PLAYER(sys, 0) != NULL) {
     if ((processor->hold_special_button & 4) != 0)
       packet->movement_instruction_parameter = NuVecXZDist(
-          (nuvec_s *)((u8 *)packet + 0x14c),
-          (nuvec_s *)((u8 *)PLAYER(sys, 0)->ai + 0x174), &difference);
+          &packet->terrain_origin,
+          &PLAYER(sys, 0)->ai->last_path_position, &difference);
     nuvec_s *position = (processor->hold_special_button & 2) != 0
-                            ? (nuvec_s *)((u8 *)PLAYER(sys, 0)->ai + 0x14c)
-                            : (nuvec_s *)((u8 *)PLAYER(sys, 0)->ai + 0x174);
+                            ? &PLAYER(sys, 0)->ai->terrain_origin
+                            : &PLAYER(sys, 0)->ai->last_path_position;
     AIMoveInstructionInline(packet, position,
-                            *(f32 *)((u8 *)PLAYER(sys, 0)->ai + 0x120),
-                            (AIPATHINFO *)((u8 *)PLAYER(sys, 0)->ai + 0x158), 3,
+                            PLAYER(sys, 0)->ai->mover_height,
+                            &PLAYER(sys, 0)->ai->path_info, 3,
                             packet->movement_instruction_parameter);
     if ((processor->hold_special_button & 1) != 0)
       packet->movement_look_target = position;
@@ -13356,14 +13356,14 @@ i32 Action_CircleOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   if (packet->opponent != NULL && packet->opponent->ai != NULL) {
     if ((processor->hold_special_button & 4) != 0)
       packet->movement_instruction_parameter = NuVecXZDist(
-          (nuvec_s *)((u8 *)packet + 0x14c),
-          (nuvec_s *)((u8 *)packet->opponent->ai + 0x174), &difference);
+          &packet->terrain_origin,
+          &packet->opponent->ai->last_path_position, &difference);
     nuvec_s *position = (processor->hold_special_button & 2) != 0
-                            ? (nuvec_s *)((u8 *)packet->opponent->ai + 0x14c)
-                            : (nuvec_s *)((u8 *)packet->opponent->ai + 0x174);
+                            ? &packet->opponent->ai->terrain_origin
+                            : &packet->opponent->ai->last_path_position;
     AIMoveInstructionInline(packet, position,
-                            *(f32 *)((u8 *)packet->opponent->ai + 0x120),
-                            (AIPATHINFO *)((u8 *)packet->opponent->ai + 0x158),
+                            packet->opponent->ai->mover_height,
+                            &packet->opponent->ai->path_info,
                             3, packet->movement_instruction_parameter);
     if ((processor->hold_special_button & 1) != 0)
       packet->movement_look_target = position;
@@ -13391,9 +13391,9 @@ i32 Action_MoveAwayFromOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   }
   APIOBJECT_s *target = packet->opponent;
   if (target != NULL && target->ai != NULL) {
-    AIMoveInstructionInline(packet, (nuvec_s *)((u8 *)target->ai + 0x174),
-                            *(f32 *)((u8 *)target->ai + 0x120),
-                            (AIPATHINFO *)((u8 *)target->ai + 0x158), 2,
+    AIMoveInstructionInline(packet, &target->ai->last_path_position,
+                            target->ai->mover_height,
+                            &target->ai->path_info, 2,
                             packet->movement_instruction_parameter);
     if (processor->hold_special_button != 0)
       packet->movement_look_target = &target->position;
@@ -13544,7 +13544,7 @@ i32 Action_GoToNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   if (node_2 == NULL) {
     return 1;
   }
-  distance_squared = NuVecXZDistSqr((nuvec_s *)((u8 *)packet + 0x14c),
+  distance_squared = NuVecXZDistSqr(&packet->terrain_origin,
                                     &node_2->position, &difference);
   AIMoveInstruction(packet, &node_2->position, 0.0f,
                     (AIPATHINFO *)GTN_PATHINFO(processor), 1,
@@ -13574,9 +13574,9 @@ i32 Action_RetreatFromNearestOpponent(AISYS_s *sys,
   }
   if (packet->nearest_opponent != NULL) {
     u8 *target = (u8 *)packet->nearest_opponent->ai;
-    AIMoveInstructionInline(packet, (nuvec_s *)(target + 0x174),
-                            *(f32 *)(target + 0x120),
-                            (AIPATHINFO *)(target + 0x158), 2,
+    AIMoveInstructionInline(packet, &((AIPACKET_s *)target)->last_path_position,
+                            ((AIPACKET_s *)target)->mover_height,
+                            &((AIPACKET_s *)target)->path_info, 2,
                             packet->movement_instruction_parameter);
   }
   return 0;
@@ -13633,7 +13633,7 @@ i32 Action_GoToNodeRandom(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   if (node_2 == NULL) {
     return 1;
   }
-  distance_squared = NuVecXZDistSqr((nuvec_s *)((u8 *)packet + 0x14c),
+  distance_squared = NuVecXZDistSqr(&packet->terrain_origin,
                                     &node_2->position, &difference);
   AIMoveInstruction(packet, &node_2->position, 0.0f,
                     (AIPATHINFO *)GTN_PATHINFO(processor), 1,
@@ -13678,7 +13678,7 @@ i32 Action_GoToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       packet->creature_index == 0xff) {
     return 1;
   }
-  creature = &(*(GTOCREATURE_s **)((u8 *)sys + 0x224))[packet->creature_index];
+  creature = &(*(GTOCREATURE_s **)&sys->creatures)[packet->creature_index];
   origin =
       GetAICreatureOriginFn != NULL ? GetAICreatureOriginFn(sys, packet) : NULL;
   if (origin == NULL)
@@ -13736,12 +13736,12 @@ i32 Action_GoToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   AIMoveInstruction(packet, origin, 0.0f, &creature->path_info, 1,
                     packet->movement_instruction_parameter);
   distance_squared = processor->action_data_2 != 0
-                         ? NuVecXZDistSqr((nuvec_s *)((u8 *)packet + 0x14c),
+                         ? NuVecXZDistSqr(&packet->terrain_origin,
                                           origin, &difference)
-                         : NuVecDistSqr((nuvec_s *)((u8 *)packet + 0x14c),
+                         : NuVecDistSqr(&packet->terrain_origin,
                                         origin, &difference);
   range = packet->movement_instruction_parameter + ai_moveradius;
-  range = elapsed * *(f32 *)((u8 *)packet->owner + 0x22c) + range;
+  range = elapsed * packet->owner->horizontal_velocity_magnitude + range;
   if (distance_squared < range * range) {
     packet->movement_look_target = &processor->action_pos;
     if (GTO_TIMER(processor) > 0.0f) {
@@ -13823,12 +13823,12 @@ static __forceinline void AIMoveInstructionFull(AIPACKET_s *packet,
     }
   }
   if (destination != NULL)
-    *(nuvec_s *)((u8 *)packet + 0x1b8) = *destination;
+    packet->fallback_destination = *destination;
   if (path_info != NULL)
-    *(AIPATHINFO *)((u8 *)packet + 0x1d0) = *path_info;
-  *(f32 *)((u8 *)packet + 0x1c4) = stopping_distance;
+    packet->fallback_path_info = *path_info;
+  packet->fallback_stopping_distance = stopping_distance;
   packet->movement_mode = mode;
-  *(f32 *)((u8 *)packet + 0x1c8) = movement_parameter;
+  packet->movement_parameter = movement_parameter;
 }
 
 void AISysGetPathPosEx(AISYS_s *system, NUVEC *position, AIPATHINFO *info,
@@ -13864,12 +13864,12 @@ extern "C" void AIMoveInstruction(AIPACKET_s *packet, nuvec_s *destination,
     }
   }
   if (destination != NULL)
-    *(nuvec_s *)((u8 *)packet + 0x1b8) = *destination;
+    packet->fallback_destination = *destination;
   if (path_info != NULL)
-    *(AIPATHINFO *)((u8 *)packet + 0x1d0) = *path_info;
-  *(f32 *)((u8 *)packet + 0x1c4) = stopping_distance;
+    packet->fallback_path_info = *path_info;
+  packet->fallback_stopping_distance = stopping_distance;
   packet->movement_mode = mode;
-  *(f32 *)((u8 *)packet + 0x1c8) = movement_parameter;
+  packet->movement_parameter = movement_parameter;
 }
 // FUNCTION: LEGOBATMAN 0x006b71e0
 void AIFormationFollow(AIPACKET_s *packet) {
@@ -13898,10 +13898,10 @@ void AIFormationFollow(AIPACKET_s *packet) {
     NuVecAdd(&destination, &offset, &row->position);
     packet->flags |= 8;
     AIMoveInstructionFull(packet, &destination, 0.0f, &row->path_info, 5, 0.0f);
-    ((nuvec_s *)((u8 *)packet + 0x78))->x = 0.0f;
-    ((nuvec_s *)((u8 *)packet + 0x78))->y = 0.0f;
-    ((nuvec_s *)((u8 *)packet + 0x78))->z = 100.0f;
-    nuvec_s *look = (nuvec_s *)((u8 *)packet + 0x78);
+    (&packet->process.action_pos)->x = 0.0f;
+    (&packet->process.action_pos)->y = 0.0f;
+    (&packet->process.action_pos)->z = 100.0f;
+    nuvec_s *look = &packet->process.action_pos;
     NuVecRotateY(look, look, row->rotation);
     NuVecAdd(look, look, &row->position);
     packet->movement_look_target = look;
@@ -14729,9 +14729,9 @@ i32 Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         GTL_OWNER(packet)->grounded != 0) {
       distance_squared =
           (processor->hold_special_button & 2) != 0
-              ? NuVecXZDistSqr((nuvec_s *)((u8 *)packet + 0x14c),
+              ? NuVecXZDistSqr(&packet->terrain_origin,
                                &locator->position, &distance_vector)
-              : NuVecDistSqr((nuvec_s *)((u8 *)packet + 0x14c),
+              : NuVecDistSqr(&packet->terrain_origin,
                              &locator->position, &distance_vector);
       reach_distance = packet->movement_instruction_parameter + ai_moveradius;
       reach_distance =
@@ -14749,7 +14749,7 @@ i32 Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         } else {
           return 1;
         }
-      } else if ((*(u32 *)((u8 *)packet + 0x1f0) & 0x400000) != 0 &&
+      } else if ((packet->flags & 0x400000) != 0 &&
                  (processor->hold_special_button & 0x10) != 0 &&
                  AIBigJumpToDestinationFn != NULL &&
                  AIBigJumpToDestinationFn((APIOBJECT_s *)GTL_OWNER(packet),
@@ -14780,7 +14780,7 @@ i32 Action_FollowPath(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     return 0;
   }
   if (first_time != 0) {
-    *(void **)((u8 *)packet + 0x18c) = NULL;
+    *(void **)&packet->movement_target = NULL;
     for (index = 0; index < param_count; ++index) {
       if (AIActionParseSpeedFn != NULL &&
           AIActionParseSpeedFn(params[index], &packet->goal_speed_mode) != 0) {
@@ -14852,7 +14852,7 @@ i32 Action_MoveAwayFromNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
   }
   AIPATHNODE_s *node = (AIPATHNODE_s *)processor->action_data_3;
   if (node != NULL) {
-    f32 distance = NuVecXZDistSqr((nuvec_s *)((u8 *)packet + 0x14c),
+    f32 distance = NuVecXZDistSqr(&packet->terrain_origin,
                                   &node->position, &difference);
     if (!(distance < node->radius_squared)) {
       AIMoveInstructionInline(packet, &node->position, 0.0f,
@@ -15788,7 +15788,7 @@ void *Condition_InLevelNodeInit(AISYS_s *sys, char *arg, AISCRIPT_s *script) {
   // 0x21c: the path system.
   AIPathSysInit_s *path_sys;
   if (sys != NULL &&
-      (path_sys = *(AIPathSysInit_s **)((u8 *)sys + 0x21c)) != NULL &&
+      (path_sys = *(AIPathSysInit_s **)&sys->path_sys) != NULL &&
       path_sys->path_count != 0)
     return ((AIPATHNODE_s *)AIPathFindNode(
         sys, (AIPATH_s *)path_sys->active_path, arg));
@@ -15801,7 +15801,7 @@ void *Condition_PlayerInLevelNodeInit(AISYS_s *sys, char *arg,
   // 0x21c: the path system.
   AIPathSysInit_s *path_sys;
   if (sys != NULL &&
-      (path_sys = *(AIPathSysInit_s **)((u8 *)sys + 0x21c)) != NULL &&
+      (path_sys = *(AIPathSysInit_s **)&sys->path_sys) != NULL &&
       path_sys->path_count != 0)
     return ((AIPATHNODE_s *)AIPathFindNode(
         sys, (AIPATH_s *)path_sys->active_path, arg));
@@ -15814,7 +15814,7 @@ void *Condition_LevelNodeRangeInit(AISYS_s *sys, char *arg,
   // 0x21c: the path system.
   AIPathSysInit_s *path_sys;
   if (sys != NULL &&
-      (path_sys = *(AIPathSysInit_s **)((u8 *)sys + 0x21c)) != NULL &&
+      (path_sys = *(AIPathSysInit_s **)&sys->path_sys) != NULL &&
       path_sys->path_count != 0)
     return ((AIPATHNODE_s *)AIPathFindNode(
         sys, (AIPATH_s *)path_sys->active_path, arg));

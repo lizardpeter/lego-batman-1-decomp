@@ -841,12 +841,12 @@ i32 GizSpinner_FillRingPoints(SPINNER_s *obj_, nuvec_s *out_, nuvec_s *out2_) {
   f32 *out2 = (f32 *)out2_;
   if (obj == NULL)
     return 0;
-  i32 mode = *(u32 *)(obj + 0x84) & 6;
-  if (*(u8 *)(obj + 0x8b) == 0)
+  i32 mode = ((SPINNER_s *)obj)->flags84 & 6;
+  if (((SPINNER_s *)obj)->type == 0)
     return 0;
-  f32 h = *(f32 *)(obj + 0x98) + *(f32 *)(obj + 0x60);
-  i32 step = 0x10000 / *(u8 *)(obj + 0x8b);
-  u16 a = *(u16 *)(obj + 0x8c) + *(u16 *)(obj + 0x82) + *(u16 *)(obj + 0x7c) +
+  f32 h = ((SPINNER_s *)obj)->f98 + ((SPINNER_s *)obj)->position.min[1];
+  i32 step = 0x10000 / ((SPINNER_s *)obj)->type;
+  u16 a = ((SPINNER_s *)obj)->s8c + ((SPINNER_s *)obj)->s82 + ((SPINNER_s *)obj)->s7c +
           0x8000;
   i32 ang = a;
   i32 ang2;
@@ -855,7 +855,7 @@ i32 GizSpinner_FillRingPoints(SPINNER_s *obj_, nuvec_s *out_, nuvec_s *out2_) {
   else
     ang2 = (u16)(ang + 0x4000);
   i32 i;
-  for (i = 0; i < *(u8 *)(obj + 0x8b); i++, ang += step) {
+  for (i = 0; i < ((SPINNER_s *)obj)->type; i++, ang += step) {
     if (out2 != NULL) {
       out2[i * 3] = NuSinApprox((u16)ang2);
       out2[i * 3 + 1] = 0.0f;
@@ -863,10 +863,10 @@ i32 GizSpinner_FillRingPoints(SPINNER_s *obj_, nuvec_s *out_, nuvec_s *out2_) {
     }
     if (out != NULL) {
       out[i * 3] =
-          NuSinApprox((u16)ang) * *(f32 *)(obj + 0x94) + *(f32 *)(obj + 0x5c);
+          NuSinApprox((u16)ang) * ((SPINNER_s *)obj)->f94 + ((SPINNER_s *)obj)->position.min[0];
       out[i * 3 + 1] = h;
-      out[i * 3 + 2] = NuSinApprox((u16)ang + 0x4000) * *(f32 *)(obj + 0x94) +
-                       *(f32 *)(obj + 0x64);
+      out[i * 3 + 2] = NuSinApprox((u16)ang + 0x4000) * ((SPINNER_s *)obj)->f94 +
+                       ((SPINNER_s *)obj)->position.min[2];
     }
     ang2 += step;
   }

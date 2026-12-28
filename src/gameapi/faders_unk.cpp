@@ -123,7 +123,7 @@ void DrawFaders(WORLDINFO_s *world) {
       }
     } else {
       f32 distance =
-          NuVecDist((nuvec_s *)((u8 *)&matrix + 0x30),
+          NuVecDist((nuvec_s *)&(&matrix)->m30,
                     &((nucamera_s *)((nucamera_s *)pNuCam))->pos, NULL);
       if (distance < 0.5f) {
         continue;

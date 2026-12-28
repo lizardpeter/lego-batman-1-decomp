@@ -388,14 +388,14 @@ extern LEVELDATA *LDataList;
 // FUNCTION: LEGOBATMAN 0x00615490
 u8 *FindDoorEntry_00615490(WORLDINFO_s *ctx_, i32 level, i32 id, nuvec_s *pos) {
   u8 *ctx = (u8 *)ctx_;
-  u8 *e = *(u8 **)(ctx + 0x47a8);
+  u8 *e = *(u8 **)&((WORLDINFO_s *)ctx)->doors;
   u8 *best;
   if (e == 0) {
     return 0;
   }
   f32 bestDist = 1000000.0f;
   best = 0;
-  for (i32 i = 0; i < *(i32 *)(ctx + 0x47ac); i++, e += 0x128) {
+  for (i32 i = 0; i < ((WORLDINFO_s *)ctx)->door_count; i++, e += 0x128) {
     if (e[0xf9] & 4) {
       continue;
     }
@@ -1008,10 +1008,10 @@ MiniCam_vars MiniCam;
 // FUNCTION: LEGOBATMAN 0x006163b0
 void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add) {
   if (add != 0 && add->id != -1 &&
-      (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).subtitle_count < 8) {
+      (*(MINICAM_s *)&(&MiniCam)->f_0[904]).subtitle_count < 8) {
     MINICAM_SUBTITLE_s *sub =
-        &(*(MINICAM_s *)((u8 *)&MiniCam + 0x388))
-             .subtitles[(*(MINICAM_s *)((u8 *)&MiniCam + 0x388))
+        &(*(MINICAM_s *)&(&MiniCam)->f_0[904])
+             .subtitles[(*(MINICAM_s *)&(&MiniCam)->f_0[904])
                             .subtitle_count];
     sub->id = add->id;
     sub->b2 = add->r;
@@ -1021,11 +1021,11 @@ void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add) {
     sub->b6 = add->align;
     sub->id = add->id;
     if (add->flags & 1)
-      sub->start = add->start + (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time;
+      sub->start = add->start + (*(MINICAM_s *)&(&MiniCam)->f_0[904]).time;
     else
       sub->start = add->start;
     if (add->flags & 2)
-      sub->end = add->end + (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time;
+      sub->end = add->end + (*(MINICAM_s *)&(&MiniCam)->f_0[904]).time;
     else
       sub->end = add->end;
     sub->f10[0] = add->x;
@@ -1034,7 +1034,7 @@ void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add) {
     sub->f10[3] = add->scale_y;
     sub->f10[4] = add->fit_width;
     sub->f10[5] = add->fade_time;
-    (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).subtitle_count++;
+    (*(MINICAM_s *)&(&MiniCam)->f_0[904]).subtitle_count++;
   }
 }
 
@@ -1531,24 +1531,24 @@ extern char **TTab;
 // Draws the active minicam subtitles (saga-pc CutScene_DrawSubtitles shape).
 // FUNCTION: LEGOBATMAN 0x00616870
 void FUN_00616870(void) {
-  for (i32 i = 0; i < (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).subtitle_count;
+  for (i32 i = 0; i < (*(MINICAM_s *)&(&MiniCam)->f_0[904]).subtitle_count;
        ++i) {
     MINICAM_SUBTITLE_s *sub =
-        &(*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).subtitles[i];
+        &(*(MINICAM_s *)&(&MiniCam)->f_0[904]).subtitles[i];
     if (sub->id != -1 &&
-        (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time >= sub->start &&
-        (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time <= sub->end) {
+        (*(MINICAM_s *)&(&MiniCam)->f_0[904]).time >= sub->start &&
+        (*(MINICAM_s *)&(&MiniCam)->f_0[904]).time <= sub->end) {
       f32 alpha = 1.0f;
       if (sub->f10[5] > 0.0f) {
         f32 fade = sub->start + sub->f10[5];
-        if ((*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time < fade) {
-          alpha = ((*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time - sub->start) /
+        if ((*(MINICAM_s *)&(&MiniCam)->f_0[904]).time < fade) {
+          alpha = ((*(MINICAM_s *)&(&MiniCam)->f_0[904]).time - sub->start) /
                   (fade - sub->start);
         } else {
           fade = sub->end - sub->f10[5];
-          if ((*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time > fade) {
+          if ((*(MINICAM_s *)&(&MiniCam)->f_0[904]).time > fade) {
             alpha =
-                1.0f - ((*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time - fade) /
+                1.0f - ((*(MINICAM_s *)&(&MiniCam)->f_0[904]).time - fade) /
                            (sub->end - fade);
           }
         }

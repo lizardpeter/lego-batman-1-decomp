@@ -186,10 +186,10 @@ static void Whipper_Place(WHIPPER *w) {
   w->whipped = 0;
   w->in_use = 0;
   if (w->b6e == 0) {
-    NuVecRotateY(&w->v1c, (nuvec_s *)((char *)Whipper_State + 0xc), w->angle);
+    NuVecRotateY(&w->v1c, (nuvec_s *)&Whipper_State->fc, w->angle);
     NuVecAdd(&w->v1c, &w->v1c, &w->position);
   } else {
-    NuVecRotateY(&w->v1c, (nuvec_s *)((char *)Whipper_State + 0x18), w->angle);
+    NuVecRotateY(&w->v1c, (nuvec_s *)&Whipper_State->f18, w->angle);
     NuVecAdd(&w->v1c, &w->v1c, &w->position);
     w->v1c.y -= w->f68;
   }
@@ -295,20 +295,20 @@ extern WORLDINFO_s *WORLD;
 static void Whipper_Smash(char *w) {
   w[0x6f] &= 0xfc;
   if (w[0x6f] & 2) {
-    u16 t = *(u16 *)((char *)Whipper_State + 0x28);
+    u16 t = *(u16 *)&Whipper_State->sfx;
     if (t != (u16)-1 && *(i16 *)(w + 0x70) == -1 && w[0x72] != 3)
       *(i16 *)(w + 0x70) = NewPlatPickupInst(w + 0x28, (i16)t);
   } else if (*(u16 *)(w + 0x70) != (u16)-1) {
     DeletePlatinst(*(i16 *)(w + 0x70));
     *(u16 *)(w + 0x70) = 0xffff;
   }
-  u16 d = *(u16 *)((char *)Whipper_State + 0x2a);
+  u16 d = *(u16 *)&Whipper_State->f2a;
   if (d != (u16)-1)
-    AddGameDebris((APIDEBRISSYS_s *)*(void **)((char *)WORLD + 0x138), (i16)d,
+    AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, (i16)d,
                   (nuvec_s *)(w + 0x58));
-  u16 p = *(u16 *)((char *)Whipper_State + 0x2c);
+  u16 p = *(u16 *)&Whipper_State->f2c;
   if (p != (u16)-1)
-    AddPartDebris((partdebrissys_s *)*(void **)((char *)WORLD + 0x13c), (i16)p,
+    AddPartDebris((partdebrissys_s *)WORLD->part_debris, (i16)p,
                   (nuvec_s *)(w + 0x58));
   GameAudio_PlaySfx(0x72, (nuvec_s *)(w + 0x58), 0, 0);
 }
@@ -407,12 +407,12 @@ void Whippers_Draw(WORLDINFO_s *world, void *, f32) {
           NuSpecialDrawAt(
               (nuhspecial_s *)&world->lev_objs[(i16) * (u16 *)Whipper_State],
               &m);
-          if (w->b72 == 0 && *(i16 *)((char *)Whipper_State + 2) != -1 &&
-              world->lev_objs[(i16) * (u16 *)((char *)Whipper_State + 2)]
+          if (w->b72 == 0 && Whipper_State->f2 != -1 &&
+              world->lev_objs[(i16) *(u16 *)&Whipper_State->f2]
                       .active != 0) {
             NuSpecialDrawAt(
                 (nuhspecial_s *)&world
-                    ->lev_objs[(i16) * (u16 *)((char *)Whipper_State + 2)],
+                    ->lev_objs[(i16) *(u16 *)&Whipper_State->f2],
                 &m);
           }
         }
@@ -637,11 +637,11 @@ void Unk_InlineUser_006073a0(char *obj, i32 mode) {
   } else if (mode == 2) {
     Whipper_CheckSmash(obj);
   } else if (mode == 3) {
-    GameObject_s *t = *(GameObject_s **)(obj + 0x9a8);
+    GameObject_s *t = ((GameObject_s *)obj)->force_target;
     if (t != 0)
       FUN_006063f0((GameObject_s *)obj, t);
   } else if (mode == 4) {
-    GameObject_s *t = *(GameObject_s **)(obj + 0x9a8);
+    GameObject_s *t = ((GameObject_s *)obj)->force_target;
     if (t != 0)
       FUN_006063f0((GameObject_s *)obj, t);
   } else if (mode == 5) {
@@ -882,7 +882,7 @@ static void FUN_00606640(GameObject_s *o, GameObject_s *a,
     o->b9d9 = m;
     o->f998 = AnimDuration(o->type15b0, o->s9d0, 0.0f, 0.0f, 1);
     o->flags9e4 = (o->flags9e4 & ~0x40) | 0x100000;
-    ResetAnimPacket((ANIMPACKET_s *)((char *)o + 8), -1);
+    ResetAnimPacket(&o->anim_packet, -1);
     if (a) {
       o->force_target = a;
     } else if (b) {

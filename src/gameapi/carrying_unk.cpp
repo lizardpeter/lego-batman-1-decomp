@@ -362,10 +362,10 @@ void FUN_006458d0(GameObject_s *obj) {
       nuvec_s pos;
       GameObject_s *other =
           slot->carriers[0] != obj ? slot->carriers[0] : slot->carriers[1];
-      NuVecSub(&v, (nuvec_s *)((char *)obj + 0xc08),
-               (nuvec_s *)((char *)obj + 0xbc8));
+      NuVecSub(&v, &obj->locator_matrices[1].translation,
+               &obj->slots[0].pos);
       NuVecScale(&v, &v, 0.5f);
-      NuVecAdd(&v, (nuvec_s *)((char *)obj + 0xbc8), &v);
+      NuVecAdd(&v, &obj->slots[0].pos, &v);
       if (slot->f_1 == 0) {
         pos.y = v.y;
         f32 len = slot->f_4 + (f64)0.1f;
@@ -376,10 +376,10 @@ void FUN_006458d0(GameObject_s *obj) {
         pos.y = GameShadow(0, &pos, g_unk009ca98c, 0);
         slot->position = pos;
       } else {
-        NuVecSub(&pos, (nuvec_s *)((char *)other + 0xc08),
-                 (nuvec_s *)((char *)other + 0xbc8));
+        NuVecSub(&pos, &other->locator_matrices[1].translation,
+                 &other->slots[0].pos);
         NuVecScale(&pos, &pos, 0.5f);
-        NuVecAdd(&pos, (nuvec_s *)((char *)other + 0xbc8), &pos);
+        NuVecAdd(&pos, &other->slots[0].pos, &pos);
       }
       f32 ratio = (v.y - pos.y) / slot->f_4;
       g_unk00966750 = (i16)NuASin(ratio);
@@ -391,7 +391,7 @@ void FUN_006458d0(GameObject_s *obj) {
     }
   } else {
     mtx = numtx_identity;
-    nuvec_s *r = (nuvec_s *)((char *)obj + 0x94c);
+    nuvec_s *r = &obj->rows[0];
     *(nuvec_s *)&mtx.m00 = r[0];
     *(nuvec_s *)&mtx.m10 = r[1];
     *(nuvec_s *)&mtx.m20 = r[2];
@@ -418,14 +418,14 @@ void FUN_006458d0(GameObject_s *obj) {
     to = mtx;
     to.m30 = to.m31 = to.m32 = 0.0f;
     f32 t;
-    if (*(f32 *)((char *)obj + 0x970) <= 0.0f) {
+    if (obj->rows[3].min[0] <= 0.0f) {
       t = 1.0f;
     } else {
-      if (*(f32 *)((char *)obj + 0x970) > 0.25f) {
-        f32 lo = *(f32 *)((char *)obj + 0x970) - 0.25;
-        t = 1.0f - (obj->f98c - lo) / (*(f32 *)((char *)obj + 0x970) - lo);
+      if (obj->rows[3].min[0] > 0.25f) {
+        f32 lo = obj->rows[3].min[0] - 0.25;
+        t = 1.0f - (obj->f98c - lo) / (obj->rows[3].min[0] - lo);
       } else {
-        t = 1.0f - obj->f98c / *(f32 *)((char *)obj + 0x970);
+        t = 1.0f - obj->f98c / obj->rows[3].min[0];
       }
       if (t > 1.0f)
         t = 1.0f;
@@ -440,21 +440,21 @@ void FUN_006458d0(GameObject_s *obj) {
         &mtx);
   } else if (slot != 0) {
     if ((slot->f_1 != 0 && slot->carriers[0] == obj) || slot->f_1 == 0) {
-      char *data = *(char **)((char *)obj->p54 + 0x24);
+      char *data = *(char **)&obj->p54->p24;
       DrawObjectOnCharacter(
           WORLD, obj, -1,
           (nuhspecial_s *)(((Unk006458d0Techno *)obj->techno)->type + 0x30),
           *(signed char *)(data + 0x208), *(signed char *)(data + 0x209),
-          (numtx_s *)obj->locator_mtx, *(u8 *)((char *)obj + 0x15c4),
+          (numtx_s *)obj->locator_mtx, obj->reflection_active,
           obj->u1584, &mtx, &off, 1.0f, 1.0f, 0, 0);
     }
   } else {
-    char *data = *(char **)((char *)obj->p54 + 0x24);
+    char *data = *(char **)&obj->p54->p24;
     DrawObjectOnCharacter(
         WORLD, obj, -1,
         (nuhspecial_s *)(((Unk006458d0Techno *)obj->techno)->type + 0x30),
         *(signed char *)(data + 0x208), *(signed char *)(data + 0x209),
-        (numtx_s *)obj->locator_mtx, *(u8 *)((char *)obj + 0x15c4), obj->u1584,
+        (numtx_s *)obj->locator_mtx, obj->reflection_active, obj->u1584,
         &mtx, &off, 1.0f, 1.0f, 0, 0);
   }
   dco_locatorposonly = 0;
@@ -653,7 +653,7 @@ static char *FUN_00644ab0(GameObject_s *obj, char *w, char *p2) {
                  0) &&
             !(OF(e, f32, 0x68) > OF(obj, f32, 0x194))) {
           f32 d = NuVecDistSqr((nuvec_s *)(e + 0x58),
-                               (nuvec_s *)((char *)obj + 0x80), &dv);
+                               &obj->v80, &dv);
           if (d < res.best) {
             f32 r = OF(obj, f32, 0x1dc) + OF(e, f32, 0xb4) + 0.25;
             if (d < r * r) {
@@ -683,7 +683,7 @@ static char *FUN_00644ab0(GameObject_s *obj, char *w, char *p2) {
       e = OF(o, char *, 0x9bc);
       if ((OF(e, u8, 0xa8) & 2) != 0) {
         f32 d = NuVecDistSqr((nuvec_s *)(e + 0x58),
-                             (nuvec_s *)((char *)obj + 0x80), &dv);
+                             &obj->v80, &dv);
         if (d < res.best) {
           f32 r = OF(obj, f32, 0x1dc) + OF(e, f32, 0xb4) + 0.25;
           if (d < r * r && rot.z * dv.z + rot.x * dv.x > 0.0) {

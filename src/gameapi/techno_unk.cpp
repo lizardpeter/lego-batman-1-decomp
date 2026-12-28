@@ -86,7 +86,7 @@ struct TechnoSteerView {
 // FUNCTION: LEGOBATMAN 0x005a7cc0
 i32 FUN_005a7cc0(TechnoSteerView *obj) {
   TechnoSteerView *t = obj->target;
-  if (t != 0 && (*(u8 *)(*(char **)((char *)t + 0x78) + 0x12) & 0x80)) {
+  if (t != 0 && (*(u8 *)(t->f_78 + 0x12) & 0x80)) {
     obj->x70 = 0.0f;
     obj->x6c = 0.0f;
     obj->x68 = 0.0f;
@@ -104,7 +104,7 @@ i32 FUN_005a7cc0(TechnoSteerView *obj) {
 void FUN_005a7d20(ViewA_005a7d20 *a, GameObject_s *b) {
   a->f8b |= 0x10;
   NewBuzzFrames(*b->f_112c__, 2, 0);
-  PlaySfxById(*(short *)(a->p78 + 0x9c), (nuvec_s *)((char *)b + 0x80));
+  PlaySfxById(*(short *)(a->p78 + 0x9c), &b->v80);
   if (b->flags1fc & 0x80) {
     Hint_SetComplete(g_unk00960df8);
   }
@@ -130,11 +130,11 @@ i32 FUN_005a7d80(Unk5a7d80Obj *object) {
     return 0;
   }
   char *world = (char *)WorldInfo_CurrentlyActive();
-  Unk5a7d80Techno *techno = *(Unk5a7d80Techno **)(world + 0x51ec);
+  Unk5a7d80Techno *techno = *(Unk5a7d80Techno **)&((WORLDINFO_s *)world)->technos;
   if (techno == 0) {
     return 0;
   }
-  i32 count = *(i32 *)(world + 0x51f0);
+  i32 count = ((WORLDINFO_s *)world)->techno_count;
   for (i32 i = 0; i < count; ++i, ++techno) {
     if ((techno->f8b & 1) && techno->fb8 != 0) {
       return 1;
@@ -306,7 +306,7 @@ void Technos_LateUpdate(TechnoArrayWorld_005a7e40 *world, void *, f32) {
       GameObject_s *o = (GameObject_s *)Unk_005a7c80((char *)techno);
       f32 *time;
       if (o && ((Unk_GameObject50 *)o->p50)->anims[o->s9d0] &&
-          (time = AnimPlaying((ANIMPACKET_s *)((char *)o + 8), o->s9d0, 0,
+          (time = AnimPlaying(&o->anim_packet, o->s9d0, 0,
                               0)) != 0) {
         f32 ratio =
             (f32)((*time - 1.0) /
@@ -499,14 +499,14 @@ char *FindGameObjectByOwner(i32 a, char *skip, i32 c) {
     return 0;
   char *obj = (char *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, obj += 0x1648) {
-    u32 fl = *(u32 *)(obj + 0x1fc);
+    u32 fl = ((GameObject_s *)obj)->flags1fc;
     if ((fl & 1) && (fl & 0x1000) && skip != obj) {
-      i8 id = *(i8 *)(obj + 0x9db);
+      i8 id = ((GameObject_s *)obj)->context_id;
       if (id != -1 &&
           (id == g_unk009604e0 || id == g_unk009604e4 || id == g_unk009604e8) &&
-          *(i32 *)(obj + 0x9bc) == a)
+          ((GameObject_s *)obj)->f9bc_9bc == a)
         return obj;
-      if (c != 0 && *(i32 *)(obj + 0x3ec) == c && g_unk0096049c != -1 &&
+      if (c != 0 && ((GameObject_s *)obj)->f3ec == c && g_unk0096049c != -1 &&
           id == g_unk0096049c)
         return obj;
     }
@@ -525,19 +525,19 @@ static i32 FindTwoGameObjects(char **out, i32 a, char *skip, i32 c) {
   i32 n = 0;
   char *obj = (char *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, obj += 0x1648) {
-    u32 fl = *(u32 *)(obj + 0x1fc);
+    u32 fl = ((GameObject_s *)obj)->flags1fc;
     if ((fl & 1) && (fl & 0x1000) && skip != obj) {
-      i8 id = *(i8 *)(obj + 0x9db);
+      i8 id = ((GameObject_s *)obj)->context_id;
       if (id != -1 &&
           (id == g_unk009604e0 || id == g_unk009604e4 || id == g_unk009604e8) &&
-          *(i32 *)(obj + 0x9bc) == a) {
+          ((GameObject_s *)obj)->f9bc_9bc == a) {
         if (out != 0)
           out[n] = obj;
         n++;
       }
       if (n < 2) {
-        if (c != 0 && *(i32 *)(obj + 0x3ec) == c && g_unk0096049c != -1 &&
-            *(i8 *)(obj + 0x9db) == g_unk0096049c) {
+        if (c != 0 && ((GameObject_s *)obj)->f3ec == c && g_unk0096049c != -1 &&
+            ((GameObject_s *)obj)->context_id == g_unk0096049c) {
           if (out != 0)
             out[n] = obj;
           n++;
@@ -1092,12 +1092,12 @@ static void Grapples_DrawList(char *world, GRAPPLE *g, i32 count) {
     for (i32 i = 0; i < count; i++) {
       if (g->visible) {
         if (g->no_special && g_unk009631ec != -1 &&
-            *(u8 *)(*(char **)(world + 0x2b04) + g_unk009631ec * 0x10 + 0xe) !=
+            *(u8 *)(((WORLDINFO_s *)world)->items + g_unk009631ec * 0x10 + 0xe) !=
                 0) {
           NuMtxSetRotationX(&m, g->x_rotation);
           NuMtxRotateY(&m, g->y_rotation);
           NuMtxTranslate(&m, &g->position);
-          NuSpecialDrawAt((nuhspecial_s *)(*(char **)(world + 0x2b04) +
+          NuSpecialDrawAt((nuhspecial_s *)(((WORLDINFO_s *)world)->items +
                                            g_unk009631ec * 0x10),
                           &m);
         }
@@ -1352,7 +1352,7 @@ void FUN_005aa370(void *a, i32 b) {
       FloorTarget_Draw(WORLD, &shadow, xr, zr, 1.0f, 0.333f, -1, -1);
     }
     if (g_unk00a984d0 != 0 && g_unk009631c0 != -1 &&
-        *(u8 *)(*(char **)((char *)WORLD + 0x2b04) + g_unk009631c0 * 0x10 +
+        *(u8 *)(WORLD->items + g_unk009631c0 * 0x10 +
                 0xe) != 0) {
       nuvec_s p, d;
       p = vtx[0].pos;
@@ -1367,7 +1367,7 @@ void FUN_005aa370(void *a, i32 b) {
         NuMtxRotateX(&m, xr);
         NuMtxRotateY(&m, UNK5AA370_GRAPPLE(obj)->y_rotation);
         NuMtxTranslate(&m, &p);
-        NuSpecialDrawAt((nuhspecial_s *)(*(char **)((char *)WORLD + 0x2b04) +
+        NuSpecialDrawAt((nuhspecial_s *)(WORLD->items +
                                          g_unk009631c0 * 0x10),
                         &m);
         r = 0.25f;
@@ -1717,16 +1717,16 @@ void Grapples_Update(char *world, void *, f32) {
     }
     dg->b4 = 1;
     if (Player[0]) {
-      i32 id = *(i8 *)((char *)Player[0] + 0x9db);
+      i32 id = Player[0]->context_id;
       if ((id == g_unk009604e0 || id == g_unk009604e4 || id == g_unk009604e8) &&
-          *(GRAPPLE **)((char *)Player[0] + 0x9bc) == dg) {
+          *(GRAPPLE **)&Player[0]->det == dg) {
         dg->b4 = 0;
       }
     }
     if (Player[1]) {
-      i32 id = *(i8 *)((char *)Player[1] + 0x9db);
+      i32 id = Player[1]->context_id;
       if ((id == g_unk009604e0 || id == g_unk009604e4 || id == g_unk009604e8) &&
-          *(GRAPPLE **)((char *)Player[1] + 0x9bc) == dg) {
+          *(GRAPPLE **)&Player[1]->det == dg) {
         dg->b4 = 0;
       }
     }
@@ -1959,7 +1959,7 @@ static void Unk5abbd0(GameObject_s *o) {
   FUN_005cf760((char *)o, 0, -1);
   o->flags1310 |= 0x8000;
   GameAudio_PlaySfx(0x60, &o->v80, 0, 0);
-  if (*(u8 *)((char *)o + 0x1fc) & 0x80) {
+  if (o->b1fc & 0x80) {
     Hint_SetComplete(g_unk00960da8);
   }
   a = o->p9bc_9bc__;
@@ -1971,7 +1971,7 @@ static void Unk5abbd0(GameObject_s *o) {
         o->velocity.y = s;
       }
     }
-  } else if ((a->c1e & 4) && (*(u8 *)((char *)o + 0x1fc) & 0x80) &&
+  } else if ((a->c1e & 4) && (o->b1fc & 0x80) &&
              a->f4c > 0.0f) {
     nuvec_s v;
     v.x = (o->position.x - o->v8c.x) / FRAMETIME;

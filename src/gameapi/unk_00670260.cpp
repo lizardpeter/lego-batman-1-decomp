@@ -312,7 +312,7 @@ void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world) {
         part->resolved_position = NuSpecialGetDrawPos((nuhspecial_s *)&special);
       }
     } else {
-      part->resolved_position = (nuvec_s *)(object + 0x80);
+      part->resolved_position = &((GameObject_s *)object)->v80;
     }
     if (part->resolved_position == NULL)
       part->resolved_position = (nuvec_s *)&part->f24;

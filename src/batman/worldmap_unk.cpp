@@ -946,12 +946,12 @@ void WorldMap::Update(f32 dt) {
     char *obj = obj9bc;
     if (obj == 0) {
       obj = (char *)GetNamedGameObject(
-          (AISYS_s *)*(AISYS_s **)(((char *)WORLD) + 0x2bf8),
+          (AISYS_s *)WORLD->aiSys2bf8,
           g_unk00945f64[episode_id]);
     }
     obj9bc = obj;
-    if (obj != 0 && *(char **)(obj + 0x54) != 0 &&
-        *(i32 *)(*(char **)(obj + 0x54) + 0x24) != 0) {
+    if (obj != 0 && ((GameObject_s *)obj)->character_data_54_ != 0 &&
+        *(i32 *)(((GameObject_s *)obj)->character_data_54_ + 0x24) != 0) {
       if (Episode_CountOpenAreas(episode_id, -1) != 0) {
         obj9bc[0x9ed] &= 0xfd;
       } else {

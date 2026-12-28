@@ -246,7 +246,7 @@ void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
   params.special_24__ = *(char **)(o->f1574 + 0x24) + 0x14;
   params.time_step = FRAMETIME;
   params.f48 = (void (*)(void *))FUN_0065bb40;
-  params.hostility_group = *(u8 *)((char *)o + 0x259);
+  params.hostility_group = o->b259;
   params.flicker_flags = 0x22;
   params.f50 = (void (*)(void *))PartStop_Flickerer;
   params.f58 = (void (*)(void *))FUN_0065bed0;
@@ -254,7 +254,7 @@ void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
   params.f40_40 = (void (*)(void *))PartCollide_3D;
   char *r = (char *)AddPart((AddPartParams *)&params);
   if (r != 0)
-    *(u32 *)(r + 0x240) = o->f1574;
+    ((PART_s *)r)->f240 = o->f1574;
 }
 
 // FUNCTION: LEGOBATMAN 0x0065c1e0

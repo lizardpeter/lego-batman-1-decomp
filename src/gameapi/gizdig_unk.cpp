@@ -237,8 +237,8 @@ static char *CopyUntilUnderscore(char *dst, const char *src, i32 max) {
 // FUNCTION: LEGOBATMAN 0x0063b1e0
 void GizDigUnk0063b1e0(DigUserView_s *dig) {
   char buf[0x40];
-  if (dig != NULL && (*(u8 *)((char *)dig + 0x58) & 0x40)) {
-    void **node = *(void ***)(*(char **)((char *)dig + 0x34) + 0x24);
+  if (dig != NULL && (*(u8 *)&dig->flags58 & 0x40)) {
+    void **node = *(void ***)(*(char **)&dig->anim_set + 0x24);
     for (; node != NULL; node = (void **)*node) {
       char *name = NuSpecialGetName((nuhspecial_s *)(node + 1));
       if (name != NULL) {
@@ -657,7 +657,7 @@ void GizDigs_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
     nuvec_s position = dig->v28;
     if (player == NULL)
       continue;
-    nuvec_s player_position = *(nuvec_s *)((u8 *)player + 0x80);
+    nuvec_s player_position = player->v80;
     nuvec_s difference;
     NuVecSub(&difference, &position, &player_position);
     f32 distance = NuVecMag(&difference);

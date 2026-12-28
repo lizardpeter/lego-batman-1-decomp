@@ -244,7 +244,7 @@ void FUN_005a0200(char *obj) {
       (AnimFlags((CHARACTERMODEL_s *)(*(void **)(obj + 0x50)),
                  *(i16 *)(obj + 0x9d0)) &
        0x1000000)) {
-    GameAudio_PlaySfxById(*(i16 *)((char *)GameAudio + 0xe6),
+    GameAudio_PlaySfxById(GameAudio->sfx_ids[111],
                           (nuvec_s *)(obj + 0x80), mask, 0);
     return;
   }
@@ -252,7 +252,7 @@ void FUN_005a0200(char *obj) {
   if (id != 0xffff) {
     GameAudio_PlaySfxById((i16)id, (nuvec_s *)(obj + 0x80), mask, 0);
   } else {
-    GameAudio_PlaySfxById(*(i16 *)((char *)GameAudio + 0xe0),
+    GameAudio_PlaySfxById(GameAudio->sfx_ids[108],
                           (nuvec_s *)(obj + 0x80), mask, 0);
   }
 }
@@ -281,7 +281,7 @@ void FUN_005a0300(i32 sfx_id, char *obj, nuvec_s *position, i32 unused) {
     GameAudio_PlaySfxById(s, (nuvec_s *)(obj + 0x80), mask, 1);
     return;
   }
-  PlaySfxById(*(i16 *)((char *)GameAudio + 0xb2), (nuvec_s *)(obj + 0x80));
+  PlaySfxById(GameAudio->sfx_ids[85], (nuvec_s *)(obj + 0x80));
 }
 
 // FUNCTION: LEGOBATMAN 0x005a1650
@@ -615,7 +615,7 @@ void PlaySfxByIdAndSetVolumeAndPitch(i32 sfx_id, nuvec_s *position, f32 volume,
 
 // FUNCTION: LEGOBATMAN 0x0059f6d0
 void EngineNoiseCode(Unk59f6d0Obj *obj, i32 flag, i32 amount) {
-  if ((*(u32 *)((u8 *)WORLD->current_level + 0x64) & 0x4e0) == 0) {
+  if ((WORLD->current_level->flags & 0x4e0) == 0) {
     Unk59f6d0Char *chr = obj->f54->chr;
     i32 sfx = chr->f1a8;
     if (sfx != -1) {
@@ -692,7 +692,7 @@ void PlayJumpSfx(GameObject_s *object_, i32 type) {
   }
   if (sfx != -1) {
     if ((((u8 *)object)[0x1fc] & 0x80) == 0 &&
-        (*(u32 *)((u8 *)object + 0x140c) & 0x80000000) == 0) {
+        (object->flags140c & 0x80000000) == 0) {
       PlaySfxByIdAndSetVolume(sfx, &object->lower_position, 0.5f);
     } else {
       PlaySfxById(sfx, &object->lower_position);
@@ -1235,7 +1235,7 @@ void PlayFootStepSfx(GameObject_s *object_) {
       sound = result;
     } else if (object->b252 == 0 && object->b253 == 0) {
       alternate =
-          *(u32 *)(*(u8 **)((u8 *)WorldInfo_CurrentlyActive() + 0x12c) + 0x64) &
+          *(u32 *)(*(u8 **)&WorldInfo_CurrentlyActive()->current_level + 0x64) &
           0x1000;
       if (object->p1144 != 0 && (object->p1144->flags14 & 0x40) != 0) {
         if (alternate) {
@@ -2046,14 +2046,14 @@ extern f32 g_unk00a97dbc[];
 // Per-frame update of a techno's analogue control value (t+0x74) from the
 // controlling object's pad.
 void FUN_005a6750(char *t, char *o) {
-  *(f32 *)(t + 0x74) = 0.0f;
+  ((TechnoTarget_s *)t)->f_74 = 0.0f;
   i32 linked = 0;
   i32 hold = 0;
   if (o != 0) {
     if ((o[0x1fc] & 0x80) == 0 && o[0x1420] == 2) {
-      *(f32 *)(t + 0x74) = 1.0f;
+      ((TechnoTarget_s *)t)->f_74 = 1.0f;
     } else {
-      i32 **gizmo = *(i32 ***)(t + 0xb8);
+      i32 **gizmo = *(i32 ***)&((TechnoTarget_s *)t)->controlled;
       if (gizmo != 0 && t[0x83] == 3 &&
           ((u8 *)gizmo)[6] == obstacle_gizmotype_id) {
         char *g = *(char **)gizmo;
@@ -2062,73 +2062,73 @@ void FUN_005a6750(char *t, char *o) {
           hold = 1;
         }
       }
-      switch (*(u8 *)(t + 0x82)) {
+      switch (((TechnoTarget_s *)t)->f_82) {
       case 0: {
         u32 b = ((u32)GAMEPAD_SPECIAL);
         u32 m =
             *(u32 *)(*(char **)(o + 0x112c) + 4) & (((u32)GAMEPAD_ACTION) | b);
         if (m == b) {
-          *(f32 *)(t + 0x74) = 1.0f;
+          ((TechnoTarget_s *)t)->f_74 = 1.0f;
         } else if (m == ((u32)GAMEPAD_ACTION)) {
-          *(f32 *)(t + 0x74) = -1.0f;
+          ((TechnoTarget_s *)t)->f_74 = -1.0f;
           if ((t[0x84] & 1) == 0) {
             Hint_SetComplete(g_unk00960e00);
           }
         } else if (hold && linked != 0) {
-          *(f32 *)(t + 0x74) = -1.0f;
+          ((TechnoTarget_s *)t)->f_74 = -1.0f;
           t[0x8b] |= 0x20;
         }
         break;
       }
       case 1:
-        *(f32 *)(t + 0x74) = (*(char **)(o + 0x112c))[0x5a] & 8 ? 1.0f : 0.0f;
+        ((TechnoTarget_s *)t)->f_74 = (*(char **)(o + 0x112c))[0x5a] & 8 ? 1.0f : 0.0f;
         break;
       case 2:
-        if ((*(u8 *)(*(char **)(t + 0x78) + 0x12) & 0x10) != 0) {
+        if ((*(u8 *)(((TechnoTarget_s *)t)->f_78 + 0x12) & 0x10) != 0) {
           u32 m = *(u32 *)(*(char **)(o + 0x112c) + 4) &
                   (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL));
           if (m == ((u32)GAMEPAD_SPECIAL)) {
-            *(f32 *)(t + 0x74) = 1.0f;
+            ((TechnoTarget_s *)t)->f_74 = 1.0f;
           } else if (m == ((u32)GAMEPAD_ACTION)) {
-            *(f32 *)(t + 0x74) = -1.0f;
+            ((TechnoTarget_s *)t)->f_74 = -1.0f;
             if ((t[0x84] & 1) == 0) {
               Hint_SetComplete(g_unk00960e00);
             }
           }
         }
-        if (*(f32 *)(t + 0x74) == 0.0f) {
+        if (((TechnoTarget_s *)t)->f_74 == 0.0f) {
           f32 a = *(f32 *)(*(char **)(o + 0x112c) + 0x3c);
-          *(f32 *)(t + 0x74) = a;
+          ((TechnoTarget_s *)t)->f_74 = a;
           if (a == 0.0f && hold && linked != 0) {
             t[0x8b] |= 0x20;
-            *(f32 *)(t + 0x74) = -1.0f;
+            ((TechnoTarget_s *)t)->f_74 = -1.0f;
           }
           if ((*(u32 *)(o + 0x9e4) & 0x200000) != 0) {
-            *(f32 *)(t + 0x74) = -*(f32 *)(t + 0x74);
+            ((TechnoTarget_s *)t)->f_74 = -((TechnoTarget_s *)t)->f_74;
           }
         }
         break;
       case 3:
-        *(f32 *)(t + 0x74) = *(f32 *)(*(char **)(o + 0x112c) + 0x30);
+        ((TechnoTarget_s *)t)->f_74 = *(f32 *)(*(char **)(o + 0x112c) + 0x30);
         break;
       case 4:
-        *(f32 *)(t + 0x74) = *(f32 *)(*(char **)(o + 0x112c) + 0x2c);
+        ((TechnoTarget_s *)t)->f_74 = *(f32 *)(*(char **)(o + 0x112c) + 0x2c);
         break;
       }
     }
   }
-  if ((t[0x84] & 1) != 0 && *(f32 *)(t + 0x74) < 0.0f) {
-    *(f32 *)(t + 0x74) = 0.0f;
+  if ((t[0x84] & 1) != 0 && ((TechnoTarget_s *)t)->f_74 < 0.0f) {
+    ((TechnoTarget_s *)t)->f_74 = 0.0f;
   }
-  if (*(char **)(t + 0xb8) == 0) {
+  if (*(char **)&((TechnoTarget_s *)t)->controlled == 0) {
     Technos_FindTgt((TechnoTarget_s *)t);
   }
   if (t[0x83] == 3 &&
-      (*(u8 *)(*(char **)(t + 0xb8) + 6)) == obstacle_gizmotype_id) {
-    char *g = **(char ***)(t + 0xb8);
+      (*(u8 *)(*(char **)&((TechnoTarget_s *)t)->controlled + 6)) == obstacle_gizmotype_id) {
+    char *g = **(char ***)&((TechnoTarget_s *)t)->controlled;
     if (t[0x82] == 2 && o != 0 && (o[0x24c] == 0 || o[0x24c] == 1)) {
       f32 step;
-      if (((*(u8 *)(*(char **)(t + 0x78) + 0x12) & 0x10) != 0 &&
+      if (((*(u8 *)(((TechnoTarget_s *)t)->f_78 + 0x12) & 0x10) != 0 &&
            (*(u32 *)(*(char **)(o + 0x112c) + 4) &
             (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL))) != 0) ||
           *(f32 *)(*(char **)(o + 0x112c) + 0x3c) != 0.0f) {
@@ -2137,15 +2137,15 @@ void FUN_005a6750(char *t, char *o) {
         step = FRAMETIME + FRAMETIME;
       }
       g_unk00a97dbc[o[0x24c]] =
-          SeekLinearF(g_unk00a97dbc[o[0x24c]], *(f32 *)(t + 0x74), step);
+          SeekLinearF(g_unk00a97dbc[o[0x24c]], ((TechnoTarget_s *)t)->f_74, step);
       GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)g,
                                       g_unk00a97dbc[o[0x24c]]);
     } else {
-      GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)g, *(f32 *)(t + 0x74));
+      GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)g, ((TechnoTarget_s *)t)->f_74);
     }
     if (g[0xc4] != 4 && o != 0 && *(i32 *)(*(char **)(g + 0x34) + 0x18) == 2) {
       o[0x9db] = -1;
-      if (*(f32 *)(t + 0x6c) > 0.0f) {
+      if (((TechnoTarget_s *)t)->f_6c > 0.0f) {
         GameCam_Blend(GameCam, 0.75f, 0.0f, 1);
       }
       if ((t[0x84] & 8) != 0) {

@@ -494,7 +494,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       obj->flags9e4 |= 0x40;
     } else {
       if (target != 0 &&
-          *(u8 *)(*(i32 *)((char *)WORLD + 0x2b04) + 0xf3e) != 0) {
+          *(u8 *)(*(i32 *)&WORLD->lev_objs + 0xf3e) != 0) {
         temp = obj->f988 - FRAMETIME;
         obj->f988 = temp;
         if (temp < 0.0f) {

@@ -691,7 +691,7 @@ void ShaderManagerHLSL::AdaptDescriptor(AdaptDesc *desc,
   }
   desc->flags &= 0xffbfffff;
   desc->layer_flags &= 0xfffdffff;
-  switch (*(i32 *)((char *)gen + 0xc70)) {
+  switch (gen->interpretor.version) {
   case 3:
     desc->flags &= 0xff77dffb;
     desc->layer_flags &= 0xe7fadffb;
@@ -826,7 +826,7 @@ bool ShaderManagerHLSL::CreateShader(ShaderMtlDescFilter *filter, bool c,
   i32 pixel_length = b1.len;
   PCShaderObjectInitHLSLPc((NUSHADEROBJECT *)slot, &key2, key, b0.data, b0.len,
                            b1.data != NULL ? b1.data : NULL, pixel_length,
-                           *(i32 *)((char *)gen + 0xc70));
+                           gen->interpretor.version);
   struct Bits {
     u32 b0 : 1;
     u32 b1 : 1;

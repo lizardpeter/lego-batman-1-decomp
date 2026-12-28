@@ -5559,14 +5559,14 @@ void DebrisOrientation(i32 index, i16 rot_z, i16 rot_y) {
 // FUNCTION: LEGOBATMAN 0x0057c0b0
 void DebrisEmitterOrientation(i32 index, i16 rot_z, i16 rot_y, i16 rot_x) {
   if (index != -1) {
-    NuMtxCopyInline((f32 *)((u8 *)&((debris_key_s *)debkeydata)[index] + 0x80),
+    NuMtxCopyInline(&(&((debris_key_s *)debkeydata)[index])->emitter_orientation.m00,
                     (f32 *)&vumtx_identity);
     NuMtxRotateZInline(
-        (f32 *)((u8 *)&((debris_key_s *)debkeydata)[index] + 0x80), rot_z);
+        &(&((debris_key_s *)debkeydata)[index])->emitter_orientation.m00, rot_z);
     NuMtxRotateYInline(
-        (f32 *)((u8 *)&((debris_key_s *)debkeydata)[index] + 0x80), rot_y);
+        &(&((debris_key_s *)debkeydata)[index])->emitter_orientation.m00, rot_y);
     NuMtxRotateXInline(
-        (f32 *)((u8 *)&((debris_key_s *)debkeydata)[index] + 0x80), rot_x);
+        &(&((debris_key_s *)debkeydata)[index])->emitter_orientation.m00, rot_x);
     ((debris_key_s *)debkeydata)[index].orientation_dirty = 0.0f;
   }
 }
@@ -6610,20 +6610,20 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
   NUVEC points[8];
   f32 t;
 
-  if (*(u8 *)(obj + 0x258) == 0 || *(u8 *)(obj + 0x254) == 0)
+  if (((GameObject_s *)obj)->b258 == 0 || ((GameObject_s *)obj)->b254 == 0)
     return;
   n = 0;
-  signed char hold = *(signed char *)(obj + 0x9db);
+  signed char hold = ((GameObject_s *)obj)->context_id;
   if (hold != -1 && (hold == g_unk009605a8 || hold == g_unk009605ac))
     return;
   if (a3 != 0) {
-    if (!(*(u8 *)(obj + 0x1fc) & 0x80))
+    if (!(((GameObject_s *)obj)->b1fc & 0x80))
       return;
     if (g_unk00960574 == -1 || hold != g_unk00960574)
       return;
     signed char s =
-        *(signed char *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x214);
-    if (s == -1 || (*(i32 **)(obj + 0x50))[s + 5] == 0)
+        *(signed char *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x214);
+    if (s == -1 || (((GameObject_s *)obj)->slots_50)[s + 5] == 0)
       return;
     vals[0] = 0.075f;
     ptrs[0] = obj + s * 64 + 0xbc8;
@@ -6637,9 +6637,9 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
     n = 1;
   } else {
     if (a4 != 0 ||
-        ((*(u8 *)(obj + 0x1fc) & 0x80) && LEGOCONTEXT_SPECIALMOVE != -1 &&
-         hold == LEGOCONTEXT_SPECIALMOVE && *(u8 *)(obj + 0x9d9) != -1)) {
-      char *held = *(char **)(obj + 0x9a8);
+        ((((GameObject_s *)obj)->b1fc & 0x80) && LEGOCONTEXT_SPECIALMOVE != -1 &&
+         hold == LEGOCONTEXT_SPECIALMOVE && ((GameObject_s *)obj)->b9d9 != -1)) {
+      char *held = *(char **)&((GameObject_s *)obj)->force_target;
       if (held != 0 && (*(u8 *)(held + 0x1310) & 0x20)) {
         i32 s = *(signed char *)(*(char **)(*(char **)(held + 0x54) + 0x24) +
                                  0x214);
@@ -6654,13 +6654,13 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
       count2 = 2;
     }
   }
-  if ((*(u8 *)(obj + 0x1fc) & 0x80) &&
-      *(u16 *)(obj + 0x15b0) == g_unk0093648c && g_unk00aca588 != 0) {
-    if (*(u8 **)(obj + 0x114c) != 0 && (*(u8 **)(obj + 0x114c))[0] != 0 &&
-        *(f32 *)(*(u8 **)(obj + 0x114c) + 8) >= 0.4f) {
-      for (i32 k = 0; k < (*(u8 **)(obj + 0x114c))[0]; k++) {
+  if ((((GameObject_s *)obj)->b1fc & 0x80) &&
+      ((GameObject_s *)obj)->s15b0 == g_unk0093648c && g_unk00aca588 != 0) {
+    if (*(u8 **)&((GameObject_s *)obj)->torpedo != 0 && (*(u8 **)&((GameObject_s *)obj)->torpedo)[0] != 0 &&
+        *(f32 *)(*(u8 **)&((GameObject_s *)obj)->torpedo + 8) >= 0.4f) {
+      for (i32 k = 0; k < (*(u8 **)&((GameObject_s *)obj)->torpedo)[0]; k++) {
         if (n < 8) {
-          ptrs[n] = *(u8 **)(obj + 0x114c) + (n * 3 + 15) * 4;
+          ptrs[n] = *(u8 **)&((GameObject_s *)obj)->torpedo + (n * 3 + 15) * 4;
           vals[n] = 0.0f;
           flags[n] = 2;
           kind[n] = 1;
@@ -6669,8 +6669,8 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
       }
     }
   }
-  if (*(i32 *)(obj + 0x1164) != 0 && *(void **)(obj + 0x1160) != 0)
-    list2[count2++] = *(void **)(obj + 0x1160);
+  if (((GameObject_s *)obj)->i1164 != 0 && ((GameObject_s *)obj)->f1160 != 0)
+    list2[count2++] = ((GameObject_s *)obj)->f1160;
   n += FUN_00675ab0((GameObject_s *)obj, ptrs + n, flags + n, vals + n, 8 - n);
   for (i32 i = 0; i < n; i++) {
     char *p = (char *)ptrs[i];
@@ -6679,35 +6679,35 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
     if (p == 0)
       continue;
     i32 mode = 1;
-    if (*(i16 *)(obj + 0x15bc) != -1) {
+    if (((GameObject_s *)obj)->platform_id != -1) {
       signed char s =
-          *(signed char *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x222);
-      if (s != -1 && (*(i32 **)(obj + 0x50))[s + 5] != 0)
+          *(signed char *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x222);
+      if (s != -1 && (((GameObject_s *)obj)->slots_50)[s + 5] != 0)
         mode = 0x21;
     }
     PushAway((NUVEC *)p, vals[i], 0, 0, 0, (i32)list2, count2, 2.0f, mode);
     if (flags[i] == 0)
       continue;
-    if (!(*(u8 *)(obj + 0x1fc) & 0x80) && !(*(u32 *)(obj + 0x1414) & 0x400) &&
-        !(*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x14c) &
+    if (!(((GameObject_s *)obj)->b1fc & 0x80) && !(((GameObject_s *)obj)->flags1414 & 0x400) &&
+        !(*(u32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x14c) &
           0x1000)) {
-      if (*(i32 *)(obj + 0x1164) != 2 || *(i32 *)(obj + 0x1160) == 0)
+      if (((GameObject_s *)obj)->i1164 != 2 || *(i32 *)&((GameObject_s *)obj)->coupled_trailer == 0)
         continue;
     }
     i32 flat;
     if (flags[i] == 1) {
-      v = *(NUVEC *)(obj + 0x80);
-      if (*(f32 *)(obj + 0x21c) != 2000000.0) {
+      v = ((GameObject_s *)obj)->v80;
+      if (((GameObject_s *)obj)->f21c != 2000000.0) {
         f32 half = vals[i] * 0.5;
-        if (((NUVEC *)p)->y - half < *(f32 *)(obj + 0x21c))
+        if (((NUVEC *)p)->y - half < ((GameObject_s *)obj)->f21c)
           continue;
       }
       flat = 0;
     } else {
-      v.x = *(f32 *)(obj + 0x80);
-      v.y = flags[i] == 4 ? ((NUVEC *)p)->y : *(f32 *)(obj + 0x84);
+      v.x = ((GameObject_s *)obj)->pos_80[0];
+      v.y = flags[i] == 4 ? ((NUVEC *)p)->y : ((GameObject_s *)obj)->pos_80[1];
       flat = 1;
-      v.z = *(f32 *)(obj + 0x88);
+      v.z = ((GameObject_s *)obj)->pos_80[2];
     }
     NuVecSub(&d, (NUVEC *)p, &v);
     if (flat)
@@ -6715,7 +6715,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
     NuVecNorm(&nrm, &d);
     NuVecScale(&nrm, &nrm, vals[i]);
     NuVecAdd(&d, &d, &nrm);
-    u16 plat = *(u16 *)(obj + 0x15bc);
+    u16 plat = *(u16 *)&((GameObject_s *)obj)->platform_id;
     if (plat != 0xffff)
       PlatOnOff((i16)plat, 0);
     if (NewRayCastScaleYMask(&v, &d, 0.0f, 1.0f, 0, g_unk009623b4 | 0x1f)) {
@@ -6725,14 +6725,14 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
         if (ClimbType_Allowed(obj, NewRayCastGetImpactTerrainType()) != 0)
           continue;
         t = Obj_GetAnimSpeed((Obj0065cc10 *)obj) /
-            *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb0) * 1.25;
+            *(f32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0xb0) * 1.25;
       }
       char *who = obj;
-      if (*(i32 *)(obj + 0x1164) == 2 && *(char **)(obj + 0x1160) != 0)
-        who = *(char **)(obj + 0x1160);
+      if (((GameObject_s *)obj)->i1164 == 2 && *(char **)&((GameObject_s *)obj)->coupled_trailer != 0)
+        who = *(char **)&((GameObject_s *)obj)->coupled_trailer;
       PushAway(&hit, 10.0f, 0, 0, (i32)who, 0, 0, t, 0x41);
     }
-    plat = *(u16 *)(obj + 0x15bc);
+    plat = *(u16 *)&((GameObject_s *)obj)->platform_id;
     if (plat != 0xffff)
       PlatOnOff((i16)plat, 1);
   }
@@ -7226,8 +7226,8 @@ void DebrisShift(NUMTX *transform) {
                 transform,
                 &((debris_render_chunk_s *)ParticleChunkToRender)[i].effect_orientation);
       NuVecMtxTransform(
-          (NUVEC *)((char *)&((debris_render_chunk_s *)ParticleChunkToRender)[i] + 0x4c),
-          (NUVEC *)((char *)&((debris_render_chunk_s *)ParticleChunkToRender)[i] + 0x4c),
+          &(&((debris_render_chunk_s *)ParticleChunkToRender)[i])->position,
+          &(&((debris_render_chunk_s *)ParticleChunkToRender)[i])->position,
           transform);
     }
   }
