@@ -514,16 +514,6 @@ void GizDigs_Reset(void *unused, FUN_0063b840_hdr *hdr, u32 *bits) {
   }
 }
 
-struct Unk0063b970Obj {
-  char pad0[0x80];
-  nuvec_s pos;
-  char pad8c[0x194 - 0x8c];
-  f32 f194;
-  char pad198[0x1a0 - 0x198];
-  f32 f1a0;
-  char pad1a4[0x1dc - 0x1a4];
-  f32 f1dc;
-};
 struct Unk0063b970Elem {
   char pad0[0x10];
   nuvec_s pos;
@@ -542,13 +532,13 @@ extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0063b970
 static GIZDIG_s *
-GizDig_FindNearest(Unk0063b970Obj *obj, WORLDINFO_s *ctx, i32 mode, i32 id) {
+GizDig_FindNearest(GameObject_s *obj, WORLDINFO_s *ctx, i32 mode, i32 id) {
   if (ctx->sys_47c0 == NULL || obj == NULL) {
     return NULL;
   }
-  nuvec_s position = obj->pos;
-  f32 lower_y = obj->f1a0;
-  f32 upper_y = obj->f194;
+  nuvec_s position = obj->v80;
+  f32 lower_y = obj->lower_position.y;
+  f32 upper_y = obj->upper_position.y;
   f32 nearest_distance = 1000000.0f;
   GIZDIG_s *nearest = NULL;
   GIZDIG_s *e = ctx->sys_47c0->elems;
@@ -579,7 +569,7 @@ GizDig_FindNearest(Unk0063b970Obj *obj, WORLDINFO_s *ctx, i32 mode, i32 id) {
     if (upper_y < e->position.y - height || lower_y > e->position.y + height) {
       continue;
     }
-    f32 radius = obj->f1dc + e->f6c;
+    f32 radius = obj->radius + e->f6c;
     f32 distance = NuVecXZDistSqr(&e->position, &position, NULL);
     radius = radius * radius;
     if (distance < radius && distance < nearest_distance) {
@@ -803,7 +793,7 @@ i32 GizDig_UpdateHint(HINT_s *hint) {
     if (p != NULL && (p->b1fc & 0x80) &&
         (g_unk009604cc == -1 || p->context_id != g_unk009604cc)) {
       GIZDIG_s *dig = (GIZDIG_s *)GizDig_FindNearest(
-          (Unk0063b970Obj *)p, (WORLDINFO_s *)world, 3, 2);
+          (GameObject_s *)p, (WORLDINFO_s *)world, 3, 2);
       if (dig != NULL && dig->anim_set != NULL &&
           dig->anim_set->object_count > 0) {
         if (g_unk00960df0 != -1 && hint->id == g_unk00960df0) {
@@ -1198,51 +1188,6 @@ struct Unk63ca10Info {
   char pad0[4];
   u32 flags; // 0x04
 };
-struct Unk63ca10Obj {
-  char pad0[8];
-  u8 packet[0x40 - 8]; // 0x08
-  char pad1[0x48 - 0x40];
-  u8 f48; // 0x48
-  char pad2[0x50 - 0x49];
-  CHARACTERMODEL_s *model; // 0x50
-  Unk63ca10Info *info;   // 0x54
-  char pad3[0x80 - 0x58];
-  nuvec_s pos80; // 0x80
-  char pad4[0x19c - 0x8c];
-  nuvec_s pos19c; // 0x19c
-  char pad5[0x1fc - 0x1a8];
-  u8 f1fc; // 0x1fc
-  char pad6[0x246 - 0x1fd];
-  u16 angle; // 0x246
-  char pad7[0x24d - 0x248];
-  u8 b24d; // 0x24d
-  char pad8[0x98c - 0x24e];
-  f32 f98c; // 0x98c
-  char pad9[0x9bc - 0x990];
-  Unk63ca10Target *target; // 0x9bc
-  char pad10[0x9c4 - 0x9c0];
-  i32 d9c4; // 0x9c4
-  char pad11[0x9d0 - 0x9c8];
-  i16 s9d0; // 0x9d0
-  char pad12[0x9d9 - 0x9d2];
-  u8 b9d9; // 0x9d9
-  u8 b9da;
-  i8 b9db; // 0x9db
-  char pad13[0x9e4 - 0x9dc];
-  u32 d9e4; // 0x9e4
-  char pad14[0xb64 - 0x9e8];
-  i32 db64; // 0xb64
-  char pad15[0xb82 - 0xb68];
-  u8 bb82; // 0xb82
-  char pad16[0x112c - 0xb83];
-  Unk63ca10Pad *pad; // 0x112c
-  char pad17[0x130c - 0x1130];
-  u32 d130c; // 0x130c
-  char pad18[0x1418 - 0x1310];
-  u32 d1418; // 0x1418
-  char pad19[0x15b0 - 0x141c];
-  i16 s15b0; // 0x15b0
-};
 
 // GLOBAL: LEGOBATMAN 0x00965710
 nuvec_s g_unk00965710 = {0.1f, 0.0f, 0.2f};
@@ -1274,10 +1219,10 @@ struct DigUserView_s;
 DigUserView_s *FUN_0062c3c0(Unk0062c3c0Obj *o);
 
 // FUNCTION: LEGOBATMAN 0x0063c990
-static void FUN_0063c990(Unk63ca10Obj *o, i32 debris, i32 part) {
+static void FUN_0063c990(GameObject_s *o, i32 debris, i32 part) {
   nuvec_s v;
-  NuVecRotateY(&v, &g_unk00965710, o->angle);
-  NuVecAdd(&v, &v, &o->pos19c);
+  NuVecRotateY(&v, &g_unk00965710, o->u246);
+  NuVecAdd(&v, &v, &o->lower_position);
   if (debris != -1) {
     AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, debris,
                   &v);
@@ -1290,67 +1235,67 @@ static void FUN_0063c990(Unk63ca10Obj *o, i32 debris, i32 part) {
 
 // FUNCTION: LEGOBATMAN 0x0063ca10
 void FUN_0063ca10(GameObject_s *o_) {
-  Unk63ca10Obj *o = (Unk63ca10Obj *)o_;
+  GameObject_s *o = (GameObject_s *)o_;
   i32 anim_hit = 0;
-  u32 held = o->pad->held & ((u32)GAMEPAD_SPECIAL);
-  u32 pressed = o->pad->pressed & ((u32)GAMEPAD_SPECIAL);
+  u32 held = o->f_112c________->held & ((u32)GAMEPAD_SPECIAL);
+  u32 pressed = o->f_112c________->pressed & ((u32)GAMEPAD_SPECIAL);
   u32 b;
-  if (g_unk009604cc == -1 || (o->info->flags & 0x2010)) {
+  if (g_unk009604cc == -1 || (o->info_54->flags & 0x2010)) {
     return;
   }
-  b = (o->d1418 >> 0x13) & 1;
-  o->d1418 &= ~0x80000;
-  if (o->b9db == g_unk009604cc) {
+  b = (o->flags1418 >> 0x13) & 1;
+  o->flags1418 &= ~0x80000;
+  if (o->context_id == g_unk009604cc) {
     Unk63ca10Target *p;
     i32 mask;
-    if (o->target->mode == 1) {
-      GameAudio_PlaySfx(0xa0, &o->pos80, 0, 0);
+    if (o->target_9bc->mode == 1) {
+      GameAudio_PlaySfx(0xa0, &o->v80, 0, 0);
       if (ParticlesPerSecond(5.0f, FRAMETIME) > 0) {
-        NewBuzzFrames(o->pad->pad, 1, 0);
+        NewBuzzFrames(o->f_112c________->pad, 1, 0);
       }
-    } else if (o->target->mode == 0) {
+    } else if (o->target_9bc->mode == 0) {
       if (o->model->tab[o->s9d0] != 0 &&
           AnimListFrame((CHARACTERMODEL_s *)o->model, o->s9d0, 1) > 0.0f &&
-          AnimPlaying((ANIMPACKET_s *)o->packet, o->s9d0, 1, 0) != NULL) {
+          AnimPlaying((ANIMPACKET_s *)o->packet_8_, o->s9d0, 1, 0) != NULL) {
         anim_hit = 1;
-        if (o->f48 & 1) {
-          GameAudio_PlaySfx(0x9b, &o->pos19c, 0, 0);
-          NewBuzzFrames(o->pad->pad, 2, 0);
+        if (o->anim_packet.event_mask & 1) {
+          GameAudio_PlaySfx(0x9b, &o->lower_position, 0, 0);
+          NewBuzzFrames(o->f_112c________->pad, 2, 0);
           FUN_0063c990(o, g_unk00966638, -1);
         }
-        if (o->f48 & 2) {
-          GameAudio_PlaySfx(0x9c, &o->pos19c, 0, 0);
+        if (o->anim_packet.event_mask & 2) {
+          GameAudio_PlaySfx(0x9c, &o->lower_position, 0, 0);
           PlayGruntSfx((GameObject_s *)o);
-          NewBuzzFrames(o->pad->pad, 1, 0);
+          NewBuzzFrames(o->f_112c________->pad, 1, 0);
           FUN_0063c990(o, -1, g_unk009622f4);
         }
       }
     }
     f32 dur = GizDig_GetSpeed((GameObject_s *)o);
-    dur = AnimDuration(o->s15b0, o->s9d0, 0.0f, 0.0f, 1) / dur;
+    dur = AnimDuration(o->type15b0, o->s9d0, 0.0f, 0.0f, 1) / dur;
     mask = 0;
-    if (o->target->mode == 1) {
+    if (o->target_9bc->mode == 1) {
       mask = 0x20;
-    } else if (o->target->mode == 0) {
+    } else if (o->target_9bc->mode == 0) {
       mask = 0x10;
     }
     if (mask != 0) {
       if (PlayerItems_GetAllCarriedItemFlags((GameObject_s *)o) & mask) {
         if (Unk_005f40d0((u8 *)o, mask, 0, 1, 0) == NULL) {
-          o->b9db = -1;
+          o->context_id = -1;
           GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
           return;
         }
-        p = o->target;
+        p = o->target_9bc;
         if (p->w76 >= p->w74) {
           GameCam_HitJudder();
           GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
-          GameAudio_PlaySfx(0x4d, &o->target->pos, 0, 0);
-          NewBuzzFrames(o->pad->pad, 2, 0);
-          o->b9db = -1;
-          o->target->w70 = 1;
-          if (o->f1fc & 0x80) {
-            if (o->target->mode == 1) {
+          GameAudio_PlaySfx(0x4d, &o->target_9bc->pos, 0, 0);
+          NewBuzzFrames(o->f_112c________->pad, 2, 0);
+          o->context_id = -1;
+          o->target_9bc->w70 = 1;
+          if (o->b1fc & 0x80) {
+            if (o->target_9bc->mode == 1) {
               Hint_SetComplete(g_unk00960df4);
             } else {
               Hint_SetComplete(g_unk00960df0);
@@ -1358,25 +1303,25 @@ void FUN_0063ca10(GameObject_s *o_) {
           }
           return;
         }
-        if (o->target != NULL) {
+        if (o->target_9bc != NULL) {
           if (!(o->b9d9 & 1)) {
             o->f98c = dur;
           }
           o->b9d9 |= 1;
           f32 t = o->f98c - FRAMETIME;
           o->f98c = t;
-          if ((anim_hit && (o->f48 & 2)) || (!anim_hit && t < 0.0f)) {
+          if ((anim_hit && (o->anim_packet.event_mask & 2)) || (!anim_hit && t < 0.0f)) {
             p->w76 += 1;
           }
           if (o->f98c < 0.0f) {
             o->b9d9 &= ~1;
             if (!(o->b9d9 & 2) && !held) {
-              o->b9db = -1;
+              o->context_id = -1;
               GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
             } else {
               o->b9d9 &= ~2;
               o->f98c = dur;
-              if (o->target->mode == 1) {
+              if (o->target_9bc->mode == 1) {
                 FUN_0063c870((Unk63c870Obj *)o);
               }
             }
@@ -1397,22 +1342,22 @@ void FUN_0063ca10(GameObject_s *o_) {
               g_unk00aced18 = 0.0f;
             }
           }
-          if ((o->pad->pressed & ((u32)GAMEPAD_SPECIAL)) &&
+          if ((o->f_112c________->pressed & ((u32)GAMEPAD_SPECIAL)) &&
               o->f98c < g_unk0096570c) {
             o->b9d9 |= 2;
           }
         }
       } else {
-        o->b9db = -1;
+        o->context_id = -1;
         GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
       }
     } else {
-      o->b9db = -1;
+      o->context_id = -1;
       GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
     }
     return;
   }
-  if (o->b24d == 0) {
+  if (o->ground_flags == 0) {
     return;
   }
   {
@@ -1433,21 +1378,21 @@ void FUN_0063ca10(GameObject_s *o_) {
       return;
     }
     if (IsUnk0062bf50Clear((Unk0062bf50 *)o, 0x1e)) {
-      void *r = GizDig_FindNearest((Unk0063b970Obj *)o, (WORLDINFO_s *)WORLD,
+      void *r = GizDig_FindNearest((GameObject_s *)o, (WORLDINFO_s *)WORLD,
                                    1, sel);
       if (r != NULL) {
         FUN_0062c880((char *)o, (i32)r, 0x1e);
       }
     }
     Unk63ca10Target *tg = NULL;
-    if (o->db64 != 0 && o->bb82 == 0x1e) {
+    if (o->b64 != 0 && o->glow.glow_kind == 0x1e) {
       tg = (Unk63ca10Target *)FUN_0062c3c0((Unk0062c3c0Obj *)o);
     }
     if (NetCharMatches((NetCharView *)o, g_unk009604cc)) {
       f32 t = o->f98c - FRAMETIME;
       o->f98c = t;
       if (t <= 0.0f) {
-        o->b9db = -1;
+        o->context_id = -1;
         o->d9c4 = 0;
       }
     }
@@ -1457,7 +1402,7 @@ void FUN_0063ca10(GameObject_s *o_) {
     if (tg->w76 >= tg->w74) {
       tg->w70 = 1;
     }
-    o->d1418 |= 0x80000;
+    o->flags1418 |= 0x80000;
     if (!b) {
       if (tg->mode == 0) {
         Unk_005f40d0((u8 *)o, 0x10, 0, 1, 0);
@@ -1465,7 +1410,7 @@ void FUN_0063ca10(GameObject_s *o_) {
         Unk_005f40d0((u8 *)o, 0x20, 0, 1, 0);
       }
     }
-    if (o->f1fc & 0x80) {
+    if (o->b1fc & 0x80) {
       if (ObjLandReady((GameObject_s *)o) == 0 &&
           !NetCharMatches((NetCharView *)o, g_unk009604cc)) {
         return;
@@ -1489,18 +1434,18 @@ void FUN_0063ca10(GameObject_s *o_) {
         }
       }
       if (tg->mode == 0) {
-        o->b9db = (i8)g_unk009604cc;
+        o->context_id = (i8)g_unk009604cc;
         o->s9d0 = g_unk00961948;
       } else if (tg->mode == 1) {
-        o->b9db = (i8)g_unk009604cc;
+        o->context_id = (i8)g_unk009604cc;
         FUN_0063c870((Unk63c870Obj *)o);
       } else {
-        o->target->d9c &= ~0x200000;
+        o->target_9bc->d9c &= ~0x200000;
       }
-      if (o->b9db == g_unk009604cc) {
-        o->d130c &= ~0x10000;
-        o->d9e4 &= ~0x40;
-        o->target = tg;
+      if (o->context_id == g_unk009604cc) {
+        o->flags130c &= ~0x10000;
+        o->flags9e4 &= ~0x40;
+        o->target_9bc = tg;
         o->b9da = 0;
         o->b9d9 = 0;
         GameCam_Blend(GameCam, 1.0f, 0.0f, 1);

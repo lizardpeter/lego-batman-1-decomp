@@ -91,6 +91,9 @@ extern NUGSCN *vehicle_scene;
 
 #include "../batman/leveldata_unk.h"
 #include "addpart_unk.h"
+#include "levelload_unk.h"
+#include "../batman/gamecharacterdata_s.h"
+#include "bolttypekw_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA *LDataList;
@@ -827,16 +830,6 @@ void MakePartVector(nuvec_s *out, nuvec_s *normal, f32 scale) {
 
 extern nuvec_s v001;
 
-struct BoltTypeTargetView {
-  u8 pad0[0x58];
-  u64 flags58; // 0x58
-  u8 pad60[4];
-  f32 near_dist;  // 0x64
-  f32 mid_dist;   // 0x68
-  u16 near_angle; // 0x6c
-  u16 mid_angle;  // 0x6e
-  u16 far_angle;  // 0x70
-};
 
 struct TargeterView {
   u8 pad0[0x1150];
@@ -852,8 +845,8 @@ Part8380 *FUN_005f80c0(TargeterView *object, nuvec_s *position,
   nuvec_s delta;
   nuvec_s minimum;
   nuvec_s maximum;
-  BoltTypeTargetView *bolt =
-      (BoltTypeTargetView *)BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
+  BoltTypeKw_s *bolt =
+      (BoltTypeKw_s *)BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
   Part8380 *part = (Part8380 *)Part;
   Part8380 *best = 0;
   f32 nearest_distance = range_squared;
@@ -867,7 +860,7 @@ Part8380 *FUN_005f80c0(TargeterView *object, nuvec_s *position,
   maximum.z = position->z + radius;
   if (directional != 0) {
     aim = *direction;
-    if ((bolt->flags58 & 0x20000) != 0) {
+    if ((bolt->flags & 0x20000) != 0) {
       aim.y = 0.0f;
       NuVecNorm(&aim, &aim);
     }
@@ -890,17 +883,17 @@ Part8380 *FUN_005f80c0(TargeterView *object, nuvec_s *position,
                    NuAtan2D(part->position.x - position->x,
                             part->position.z - position->z));
     }
-    if ((bolt->flags58 & 0x20000) != 0) {
+    if ((bolt->flags & 0x20000) != 0) {
       delta.y = 0.0f;
     }
     NuVecNorm(&delta, &delta);
     dot = NuVecDot(&delta, &aim);
-    if (distance < bolt->near_dist && directional != 0) {
-      angle = bolt->near_angle;
-    } else if (bolt->mid_dist > distance) {
-      angle = bolt->mid_angle;
+    if (distance < bolt->target_dist_near && directional != 0) {
+      angle = bolt->target_deg_near;
+    } else if (bolt->target_dist_mid > distance) {
+      angle = bolt->target_deg_mid;
     } else {
-      angle = bolt->far_angle;
+      angle = bolt->target_deg_far;
     }
     if (!(dot > NuCosApprox(angle)) || !(distance < nearest_distance)) {
       continue;
@@ -1245,11 +1238,6 @@ struct AreaExtraModel {
   i16 *extra_id;   // 0x8
 };
 
-struct AreaGCDataView {
-  char pad0[0x22b];
-  i8 movement_type; // 0x22b
-  char pad22c[0x240 - 0x22c];
-};
 
 // GLOBAL: LEGOBATMAN 0x00aca45c
 APICHARACTERMODELLIST_s Area_PlayerModelList[9];
@@ -1283,7 +1271,7 @@ static void AddToModelList(APICHARACTERMODELLIST_s *list, i32 *count, i32 max,
           if (*m != -1 && id == *m) {
             sel = v;
           }
-        } else if (((AreaGCDataView *)GCDataList)[id].movement_type ==
+        } else if (((GAMECHARACTERDATA_s *)GCDataList)[id].weapon22b ==
                    extra->type) {
           sel = v;
         }
@@ -1301,19 +1289,14 @@ static void AddToModelList(APICHARACTERMODELLIST_s *list, i32 *count, i32 max,
   }
 }
 
-typedef struct AreaModelEntry {
-  i16 id;
-  u8 flag;
-  u8 attr;
-} AreaModelEntry;
 
 // Stand-in for 0x005facd0 (lives in unk_005fa140.cpp): gives Area_Configure
 // its register convention.
-static void Area_ShuffleModelList(AreaModelEntry *list, i32 count) {
-  AreaModelEntry tmp[48];
+static void Area_ShuffleModelList(APICHARACTERMODELLIST_s *list, i32 count) {
+  APICHARACTERMODELLIST_s tmp[48];
   i32 i;
   i32 n;
-  AreaModelEntry *out;
+  APICHARACTERMODELLIST_s *out;
 
   NuMemCpy(tmp, list, count * 4);
   n = 0;
@@ -1346,13 +1329,6 @@ i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser);
 
 #define AreaList ((AREADATA_s *)ADataList)
 
-struct AreaLevelLoad {
-  i16 level;  // 0x0
-  i16 first;  // 0x2
-  i16 second; // 0x4
-  u8 story : 1;
-  u8 freeplay : 1;
-};
 
 struct AreaAlternative {
   i16 character;
@@ -1451,7 +1427,7 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
   Area_FreePlayModelList[0].model_id = -1;
   Area_MissionModelCount = 0;
   Area_MissionModelList[0].model_id = -1;
-  ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[0].level = -1;
+  ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[0].level = -1;
   LevelLoadCount = 0;
 
   if (area != -1) {
@@ -1634,9 +1610,9 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
         continue;
       }
       if (NuStrICmp(fp->word_buf, "story_only") == 0) {
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+        ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
             .story = 1;
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+        ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
             .freeplay = 0;
         if (NuFParGetWord(fp) == 0) {
           continue;
@@ -1644,17 +1620,17 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
         goto found_word;
       }
       if (NuStrICmp(fp->word_buf, "freeplay_only") == 0) {
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+        ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
             .story = 0;
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+        ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
             .freeplay = 1;
         if (NuFParGetWord(fp) == 0) {
           continue;
         }
       } else {
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+        ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
             .story = 1;
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+        ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
             .freeplay = 1;
       }
     found_word:
@@ -1663,15 +1639,15 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
         continue;
       }
       for (index = 0; index < LevelLoadCount; ++index) {
-        if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].level ==
+        if (((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[index].level ==
                 level_index &&
-            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].story ==
-                ((AreaLevelLoad *)((
+            ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[index].story ==
+                ((LevelLoad_unk *)((
                     LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
                     .story &&
-            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index]
+            ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[index]
                     .freeplay ==
-                ((AreaLevelLoad *)((
+                ((LevelLoad_unk *)((
                     LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
                     .freeplay) {
           break;
@@ -1680,7 +1656,7 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
       if (index != LevelLoadCount) {
         continue;
       }
-      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+      ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
           .level = (i16)level_index;
       if (NuFParGetWord(fp) == 0) {
         continue;
@@ -1689,23 +1665,23 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
       if (level_index == -1 || LDataList[level_index].area_index != area) {
         continue;
       }
-      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
-          .first = (i16)level_index;
-      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
-          .second = -1;
+      ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+          .first_level = (i16)level_index;
+      ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+          .second_level = -1;
       if (NuFParGetWord(fp) != 0) {
         Level_FindByName(fp->word_buf, &level_index);
         if (level_index != -1 && LDataList[level_index].area_index == area) {
-          ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
-              .second = (i16)level_index;
+          ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+              .second_level = (i16)level_index;
         }
       }
-      if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
-              .second == -1) {
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
-            .second =
-            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
-                .first;
+      if (((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+              .second_level == -1) {
+        ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .second_level =
+            ((LevelLoad_unk *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+                .first_level;
       }
       ++LevelLoadCount;
     } else if (area != -1 && NuStrICmp(fp->word_buf, "music") == 0) {
@@ -1789,11 +1765,11 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
   Area_StoryModelList[Area_StoryModelCount].model_id = -1;
   Area_FreePlayModelList[Area_FreePlayModelCount].model_id = -1;
   Area_MissionModelList[Area_MissionModelCount].model_id = -1;
-  Area_ShuffleModelList((AreaModelEntry *)Area_StoryModelList,
+  Area_ShuffleModelList((APICHARACTERMODELLIST_s *)Area_StoryModelList,
                         Area_StoryModelCount);
-  Area_ShuffleModelList((AreaModelEntry *)Area_FreePlayModelList,
+  Area_ShuffleModelList((APICHARACTERMODELLIST_s *)Area_FreePlayModelList,
                         Area_FreePlayModelCount);
-  Area_ShuffleModelList((AreaModelEntry *)Area_MissionModelList,
+  Area_ShuffleModelList((APICHARACTERMODELLIST_s *)Area_MissionModelList,
                         Area_MissionModelCount);
   for (index = 0; index < Area_PlayerModelCount; ++index) {
     Area_PlayerIDList[index] = Area_PlayerModelList[index].model_id;

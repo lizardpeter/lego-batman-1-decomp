@@ -56,6 +56,9 @@ static void NuVec4NormInline(f32 *out, f32 *v);
 
 #include "../nu2api/numath/nuvec4.h"
 #include "gizmoblowup_unk.h"
+#include "../batman/gamecamera_s.h"
+#include "addpart_unk.h"
+#include "lgoworld140.h"
 
 
 static i32 LightingSetAmbientLight(NUVEC *ambient) {
@@ -476,51 +479,31 @@ struct PcShadowLightView {
 extern "C" PcShadowLightView *FUN_00735140(void);
 extern "C" void NuDynamicLightSetParameterf(void *light, i32 idx, f32 v);
 
-struct LgoWorld140 {
-  char pad0[0x20c];
-  void *f20c;
-};
 struct ShadowArea_s;
 struct ShadowEditor_s;
 struct ShadowLevel_s;
-struct WorldView140 {
-  union {
-    char pad0[0x140]; // 0x0
-    struct {
-      u8 pad_0[0x12c - 0x0];
-      ShadowLevel_s *current_level; // 0x12c
-      ShadowArea_s *area; // 0x130
-    };
-  };
-  LgoWorld140 *p140; // 0x140
-  u8 pad_144[0x5284 - 0x144];
-  ShadowEditor_s *shadow_editor; // 0x5284
-  u8 pad_5288[0x5380 - 0x5288];
-  f32 amb[3]; // 0x5380
-  f32 scale; // 0x538c
-};
 f32 SeekValF(f32 current, f32 target, f32 rate);
 
 // FUNCTION: LEGOBATMAN 0x0063e5d0
 void LightGameObject(GameObject_s *object, void *set) {
   i32 index;
   rtlResetEx(object->packet_530, 1);
-  if (((WorldView140 *)WORLD)->p140 != NULL &&
-      ((WorldView140 *)WORLD)->p140->f20c != NULL) {
-    if (NuIrradianceApply(((WorldView140 *)WORLD)->p140->f20c, &object->v80,
+  if (((WORLDINFO_s *)WORLD)->p140 != NULL &&
+      ((WORLDINFO_s *)WORLD)->p140->f20c != NULL) {
+    if (NuIrradianceApply(((WORLDINFO_s *)WORLD)->p140->f20c, &object->v80,
                           object->pk_intensity, object->pk_direction) != 0) {
-      object->pk_intensity[0].x *= ((WorldView140 *)WORLD)->scale;
-      object->pk_intensity[0].y *= ((WorldView140 *)WORLD)->scale;
-      object->pk_intensity[0].z *= ((WorldView140 *)WORLD)->scale;
-      object->pk_intensity[1].x *= ((WorldView140 *)WORLD)->scale;
-      object->pk_intensity[1].y *= ((WorldView140 *)WORLD)->scale;
-      object->pk_intensity[1].z *= ((WorldView140 *)WORLD)->scale;
-      object->pk_intensity[2].x *= ((WorldView140 *)WORLD)->scale;
-      object->pk_intensity[2].y *= ((WorldView140 *)WORLD)->scale;
-      object->pk_intensity[2].z *= ((WorldView140 *)WORLD)->scale;
-      object->pk_ambient.x = ((WorldView140 *)WORLD)->amb[0];
-      object->pk_ambient.y = ((WorldView140 *)WORLD)->amb[1];
-      object->pk_ambient.z = ((WorldView140 *)WORLD)->amb[2];
+      object->pk_intensity[0].x *= ((WORLDINFO_s *)WORLD)->scale;
+      object->pk_intensity[0].y *= ((WORLDINFO_s *)WORLD)->scale;
+      object->pk_intensity[0].z *= ((WORLDINFO_s *)WORLD)->scale;
+      object->pk_intensity[1].x *= ((WORLDINFO_s *)WORLD)->scale;
+      object->pk_intensity[1].y *= ((WORLDINFO_s *)WORLD)->scale;
+      object->pk_intensity[1].z *= ((WORLDINFO_s *)WORLD)->scale;
+      object->pk_intensity[2].x *= ((WORLDINFO_s *)WORLD)->scale;
+      object->pk_intensity[2].y *= ((WORLDINFO_s *)WORLD)->scale;
+      object->pk_intensity[2].z *= ((WORLDINFO_s *)WORLD)->scale;
+      object->pk_ambient.x = ((WORLDINFO_s *)WORLD)->amb[0];
+      object->pk_ambient.y = ((WORLDINFO_s *)WORLD)->amb[1];
+      object->pk_ambient.z = ((WORLDINFO_s *)WORLD)->amb[2];
     } else {
       rtlApplySetScale(set, (RtlSrchView *)object->packet_530, &object->v80, 0,
                        (void *)-1, 1.0f, 0);
@@ -943,7 +926,7 @@ struct ShadowArea_s {
 };
 
 
-#define SHADOW_WORLD ((WorldView140 *)((WorldView140 *)WORLD))
+#define SHADOW_WORLD ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
 #define SHADOW_LIGHT ((Unk63dc90Obj *)PCShadowCurrentLight)
 
 struct Frustum00736e20 {
@@ -1013,14 +996,14 @@ void SetShadowLight(void) {
       }
       return;
     }
-    g_unk0096594c = SHADOW_WORLD->shadow_editor->height_offset;
+    g_unk0096594c = SHADOW_WORLD->shadow_editor_5284_->height_offset;
   }
   ((ShadowLightView *)PCShadowCurrentLight)->flag = 1;
-  if (SHADOW_WORLD->shadow_editor == NULL) {
+  if (SHADOW_WORLD->shadow_editor_5284_ == NULL) {
     ((ShadowLightView *)PCShadowCurrentLight)->flag = 0;
     return;
   }
-  switch (SHADOW_WORLD->current_level->mode) {
+  switch (SHADOW_WORLD->current_level_12c__->mode) {
   case 0:
     ((ShadowLightView *)PCShadowCurrentLight)->flag = 1;
     break;
@@ -1031,19 +1014,19 @@ void SetShadowLight(void) {
   target.x = center.x;
   target.y = g_unk0096594c + center.y;
   target.z = center.z;
-  i32 alternate = SHADOW_WORLD != NULL && SHADOW_WORLD->area != NULL &&
-                  (SHADOW_WORLD->area->flags & 0x100) != 0 &&
-                  (SHADOW_WORLD->current_level->flags & 0x400) == 0;
+  i32 alternate = SHADOW_WORLD != NULL && SHADOW_WORLD->area_130__ != NULL &&
+                  (SHADOW_WORLD->area_130__->flags & 0x100) != 0 &&
+                  (SHADOW_WORLD->current_level_12c__->flags & 0x400) == 0;
   if (((i32)g_unk00acb71c) != 0) {
-    direction = SHADOW_WORLD->shadow_editor->direction;
-    secondary_strength = SHADOW_WORLD->shadow_editor->secondary_strength;
+    direction = SHADOW_WORLD->shadow_editor_5284_->direction;
+    secondary_strength = SHADOW_WORLD->shadow_editor_5284_->secondary_strength;
     eye = center;
     eye.x -= g_unk00965948 * direction.x;
     eye.y -= g_unk00965948 * direction.y;
     eye.z -= g_unk00965948 * direction.z;
   } else if (FUN_0063f480(&direction, &secondary_strength) != 0 &&
              secondary_strength >= 0.0f) {
-    NuVecAdd(&direction, &direction, &SHADOW_WORLD->shadow_editor->direction);
+    NuVecAdd(&direction, &direction, &SHADOW_WORLD->shadow_editor_5284_->direction);
     NuVecNorm(&direction, &direction);
     eye = center;
     eye.x -= g_unk00965948 * direction.x;
@@ -1084,30 +1067,30 @@ void SetShadowLight(void) {
   f32 splits[3];
   if (((i32)g_unk00acb71c) != 0) {
     splits[0] = *(f32 *)((char *)((void *)((nucamera_s *)pNuCam)) + 0x4c);
-    splits[1] = SHADOW_WORLD->shadow_editor->distance20;
+    splits[1] = SHADOW_WORLD->shadow_editor_5284_->distance20;
   } else {
     splits[0] = g_unk0096593c;
-    splits[1] = SHADOW_WORLD->shadow_editor->distance20;
+    splits[1] = SHADOW_WORLD->shadow_editor_5284_->distance20;
   }
   g_unk00ad0bd0 = 1;
-  f32 parameter = SHADOW_WORLD->shadow_editor->secondary_strength;
+  f32 parameter = SHADOW_WORLD->shadow_editor_5284_->secondary_strength;
   if (alternate) {
     parameter = secondary_strength;
   }
   SHADOW_LIGHT->SetParam(0, parameter);
-  SHADOW_LIGHT->SetParam(1, SHADOW_WORLD->shadow_editor->spread);
-  SHADOW_LIGHT->SetParam(2, SHADOW_WORLD->shadow_editor->falloff);
-  SHADOW_LIGHT->SetParam(12, SHADOW_WORLD->shadow_editor->softness);
-  SHADOW_LIGHT->SetParam(9, SHADOW_WORLD->shadow_editor->bias);
+  SHADOW_LIGHT->SetParam(1, SHADOW_WORLD->shadow_editor_5284_->spread);
+  SHADOW_LIGHT->SetParam(2, SHADOW_WORLD->shadow_editor_5284_->falloff);
+  SHADOW_LIGHT->SetParam(12, SHADOW_WORLD->shadow_editor_5284_->softness);
+  SHADOW_LIGHT->SetParam(9, SHADOW_WORLD->shadow_editor_5284_->bias);
   SHADOW_LIGHT->SetParam(6, g_unk00965938);
-  SHADOW_LIGHT->SetParam(17, SHADOW_WORLD->shadow_editor->softness);
-  SHADOW_LIGHT->SetParam(15, SHADOW_WORLD->shadow_editor->bias);
+  SHADOW_LIGHT->SetParam(17, SHADOW_WORLD->shadow_editor_5284_->softness);
+  SHADOW_LIGHT->SetParam(15, SHADOW_WORLD->shadow_editor_5284_->bias);
   SHADOW_LIGHT->SetParam(8, g_unk00965938);
-  SHADOW_LIGHT->SetParam(19, SHADOW_WORLD->shadow_editor->distance24 <
-                                     SHADOW_WORLD->shadow_editor->distance20
-                                 ? SHADOW_WORLD->shadow_editor->distance24
-                                 : SHADOW_WORLD->shadow_editor->distance20);
-  SHADOW_LIGHT->SetParam(20, SHADOW_WORLD->shadow_editor->distance20);
+  SHADOW_LIGHT->SetParam(19, SHADOW_WORLD->shadow_editor_5284_->distance24 <
+                                     SHADOW_WORLD->shadow_editor_5284_->distance20
+                                 ? SHADOW_WORLD->shadow_editor_5284_->distance24
+                                 : SHADOW_WORLD->shadow_editor_5284_->distance20);
+  SHADOW_LIGHT->SetParam(20, SHADOW_WORLD->shadow_editor_5284_->distance20);
   ((Light63dba0 *)PCShadowCurrentLight)
       ->SetLookAt((NUVEC *)&eye, (NUVEC *)&center, (NUVEC *)&g_unk0096592c);
   ((Frustum00736e20 *)PCShadowCurrentLight)->FUN_00736ba0(camera, splits, 2);
@@ -1155,9 +1138,9 @@ void FUN_0063faa0(i32) {
     NuSpecialClearShadowClipTestResults();
     NuRndrBeginScene(1);
     ((Unk_0063dda0Obj *)PCShadowCurrentLight)->Activate(0);
-    if (((WorldView140 *)WORLD)->p140 != NULL) {
+    if (((WORLDINFO_s *)WORLD)->p140 != NULL) {
       ((Unk73b470Shadows *)PCShadowCurrentLight)
-          ->FUN_0073b470((Unk73b470Scene *)((WorldView140 *)WORLD)->p140);
+          ->FUN_0073b470((Unk73b470Scene *)((WORLDINFO_s *)WORLD)->p140);
     }
     NuSpecialSetClipping(0, old);
     NuRndrEndScene();
@@ -1620,30 +1603,6 @@ void FUN_00641da0(SnakeObject_s *object) {
 
 struct PART_s;
 
-struct SnakeAddPart_s {
-  NUMTX *matrix; // 0x00
-  i32 pad04;
-  NUVEC *velocity; // 0x08
-  i32 pad0c[2];
-  f32 start_radius; // 0x14
-  f32 end_radius;   // 0x18
-  f32 gravity;      // 0x1c
-  i32 pad20;
-  nuhspecial_s *special; // 0x24
-  i32 pad28;
-  u32 flags; // 0x2c
-  i32 pad30[3];
-  void (*impact_fn)(PART_s *); // 0x3c
-  i32 pad40[4];
-  void (*stop_fn)(PART_s *); // 0x50
-  i32 pad54;
-  void (*draw_fn)(PART_s *); // 0x58
-  i32 pad5c[16];
-  f32 time_step; // 0x9c
-  i32 padA0;
-  void *lighting_data; // 0xa4
-  i32 padA8[12];
-};
 
 struct ADDPART_s;
 // GLOBAL: LEGOBATMAN 0x00966534
@@ -1656,7 +1615,7 @@ void BlowUpSnakeBody(SnakeObject_s *object) {
   NUMTX matrix;
   NUVEC scale;
   NUVEC momentum;
-  SnakeAddPart_s params;
+  AddPartParams params;
   if (object == NULL || object->snake_body == NULL) {
     return;
   }
@@ -1678,7 +1637,7 @@ void BlowUpSnakeBody(SnakeObject_s *object) {
     if (NuSpecialExistsFn(special)) {
       SetKillPartMom(&momentum);
       momentum.y += g_unk00966534;
-      params = (*(SnakeAddPart_s *)&(*(ADDPART_s *)&g_unk0095e070));
+      params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
       params.matrix = &matrix;
       params.velocity = &momentum;
       params.start_radius = 0.1f;
@@ -1686,10 +1645,10 @@ void BlowUpSnakeBody(SnakeObject_s *object) {
       params.gravity = -5.0f;
       params.special = special;
       params.time_step = FRAMETIME;
-      params.lighting_data = &object->lighting_packet;
+      params.lighting = &object->lighting_packet;
       params.flags = 0x90;
       params.stop_fn = PartStop_Flickerer;
-      params.draw_fn = (void (*)(PART_s *))PartDraw_Flickerer;
+      params.draw_fn_58 = (void (*)(PART_s *))PartDraw_Flickerer;
       params.impact_fn = PartImpact_Brick;
       AddPart((AddPartParams *)&params);
     }
@@ -1707,7 +1666,7 @@ void SnakeBeenHit(SnakeObject_s *object) {
   NUMTX matrix;
   NUVEC scale;
   NUVEC momentum;
-  SnakeAddPart_s params;
+  AddPartParams params;
   if (object == NULL || object->snake_body == NULL ||
       object->snake_body->segment_count <= 2) {
     return;
@@ -1731,7 +1690,7 @@ void SnakeBeenHit(SnakeObject_s *object) {
     if (NuSpecialExistsFn(special)) {
       SetKillPartMom(&momentum);
       momentum.y += g_unk00966534;
-      params = (*(SnakeAddPart_s *)&(*(ADDPART_s *)&g_unk0095e070));
+      params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
       params.matrix = &matrix;
       params.velocity = &momentum;
       params.start_radius = 0.1f;
@@ -1739,10 +1698,10 @@ void SnakeBeenHit(SnakeObject_s *object) {
       params.gravity = -5.0f;
       params.special = special;
       params.time_step = FRAMETIME;
-      params.lighting_data = &object->lighting_packet;
+      params.lighting = &object->lighting_packet;
       params.flags = 0x90;
       params.stop_fn = PartStop_Flickerer;
-      params.draw_fn = (void (*)(PART_s *))PartDraw_Flickerer;
+      params.draw_fn_58 = (void (*)(PART_s *))PartDraw_Flickerer;
       params.impact_fn = PartImpact_Brick;
       AddPart((AddPartParams *)&params);
     }
@@ -1867,11 +1826,6 @@ void Particles_SetDebrisAlwaysOn(char *name, i32 on) {
   }
 }
 
-struct Unk6425e0Cam {
-  char pad0[0x110];
-  f32 f110, f114, f118;
-  u32 v[3];
-};
 struct Unk6425e0Fx {
   char pad0[8];
   i32 (*effects)[5];
@@ -1894,12 +1848,12 @@ struct Unk6425e0Obj {
 void FUN_006425e0(Unk6425e0Obj *o, i32 i) {
   if (o->p12c->flags & 0x4000) {
     f32 t[3];
-    ((u32 *)t)[0] = ((Unk6425e0Cam *)GameCam)->v[0];
-    ((u32 *)t)[1] = ((Unk6425e0Cam *)GameCam)->v[1];
-    ((u32 *)t)[2] = ((Unk6425e0Cam *)GameCam)->v[2];
-    t[0] = ((Unk6425e0Cam *)GameCam)->f110 * 2.0 + t[0];
-    t[1] = ((Unk6425e0Cam *)GameCam)->f114 * 2.0 + t[1];
-    t[2] = ((Unk6425e0Cam *)GameCam)->f118 * 2.0 + t[2];
+    ((u32 *)t)[0] = ((GAMECAMERA_s *)GameCam)->v[0];
+    ((u32 *)t)[1] = ((GAMECAMERA_s *)GameCam)->v[1];
+    ((u32 *)t)[2] = ((GAMECAMERA_s *)GameCam)->v[2];
+    t[0] = ((GAMECAMERA_s *)GameCam)->dir.x * 2.0 + t[0];
+    t[1] = ((GAMECAMERA_s *)GameCam)->dir.y * 2.0 + t[1];
+    t[2] = ((GAMECAMERA_s *)GameCam)->dir.z * 2.0 + t[2];
     AddVariableShotDebrisEffectTimed1(o->p138->effects[i * 5], (nuvec_s *)t,
                                       0x3c, FRAMETIME, 0, 0, 0);
   }
@@ -2081,6 +2035,7 @@ u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 i16 LEGOACT_SUPERCARRY_WALK = -1;
 
 #include "gamepads_unk.h"
+#include "cutstopinfo_unk.h"
 
 static __forceinline i32 SuperCarry_Walk(GameObject_s *obj, u16 angle,
                                          f32 speed) {
@@ -2348,16 +2303,6 @@ char *Unk_InlineUser_00644ab0(GameObject_s *obj, char *w, char *p) {
   return a ? a : b;
 }
 
-struct BurnParams00439fd0 {
-  i32 enabled;
-  i32 w1, w2, w3, w4;
-  f32 intensity;
-  i32 w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20;
-};
-struct CutStop00439fd0 {
-  char pad0[0x50];
-  u32 flags;
-};
 struct ShadowEd00439fd0 {
   char pad0[0x28];
   f32 c0, c1, c2;
@@ -2370,12 +2315,12 @@ void UpdateShadowFlag(void);
 
 // FUNCTION: LEGOBATMAN 0x00439fd0
 void FUN_00439fd0(void *view) {
-  BurnParams00439fd0 parameters;
+  BURN_PARAMETERS parameters;
   nuvec_s average;
   parameters.enabled = 0;
   memset(&parameters.w1, 0, 0x50);
-  if ((((CutStop00439fd0 *)g_unk00acb71c) == NULL ||
-       (((CutStop00439fd0 *)g_unk00acb71c)->flags & 0x80) == 0) &&
+  if ((((CutStopInfo_unk *)g_unk00acb71c) == NULL ||
+       (((CutStopInfo_unk *)g_unk00acb71c)->flags & 0x80) == 0) &&
       ((WORLDINFO_s *)WORLD)->burnset != NULL) {
     edrtlCalculateBurnoutEx(
         (BURN_SET *)(((WORLDINFO_s *)WORLD)->burnset),

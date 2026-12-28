@@ -1313,18 +1313,13 @@ struct UnkNuSoundRequest {
   float unk20;
 };
 
-struct Unk009e6db0Record {
-  unsigned char pad[8];
-  int unk8;
-  unsigned char pad2[0x1c - 0xc];
-};
 
 // GLOBAL: LEGOBATMAN 0x0094eab8
 int g_unk0094eab8 = 1;
 // GLOBAL: LEGOBATMAN 0x0094eac0
 extern i32 PCStereoChannel1B;
 // GLOBAL: LEGOBATMAN 0x009e6db0
-static Unk009e6db0Record *g_nuSoundUnk009e6db0;
+static sfx_file_info_s *g_nuSoundUnk009e6db0;
 
 // FUNCTION: LEGOBATMAN 0x00535780
 void NuSoundUnk00535780(UnkNuSoundRequest *req) {
@@ -1342,7 +1337,7 @@ void NuSoundUnk00535780(UnkNuSoundRequest *req) {
     unsigned int flags = 0;
     if (req->unk1c == 0)
       flags = 2;
-    if (g_nuSoundUnk009e6db0 && g_nuSoundUnk009e6db0[req->chan].unk8 == 0)
+    if (g_nuSoundUnk009e6db0 && g_nuSoundUnk009e6db0[req->chan].static_sample == 0)
       flags |= 1;
     ((UnkNuSoundObj *)g_nuSoundObjs[req->which])->FUN_005398d0();
     ((UnkNuSoundObj *)g_nuSoundObjs[req->which])
@@ -1699,7 +1694,7 @@ void FUN_00534c90(sfx_file_info_s *a, int b, int c) {
     ((Unk533eb0Mgr *)&g_nuSoundMgr)->FUN_00533eb0(0, 0, 1);
   else
     ((Unk534600Obj *)&g_nuSoundMgr)->FUN_00534600();
-  g_nuSoundUnk009e6db0 = (Unk009e6db0Record *)a;
+  g_nuSoundUnk009e6db0 = (sfx_file_info_s *)a;
   for (g_nuSoundUnk009e6dcc = 0;
        ((sfx_file_info_s *)a)[g_nuSoundUnk009e6dcc].index != -1;
        g_nuSoundUnk009e6dcc++) {

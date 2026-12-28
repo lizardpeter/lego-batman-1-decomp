@@ -222,6 +222,7 @@ void PowerupTimerTick(char *obj) {
 
 #include "../nu2api/numath/numtx.h"
 #include "../gameapi/addpart_unk.h"
+#include "../gameapi/sc_mini.h"
 struct Unk0048d210Obj {
   char pad0[0x100];
   f32 f100;
@@ -342,10 +343,6 @@ struct Unk48bf70Packet {
   f32 scale;
   i16 last_coin;
 };
-struct Unk48bf70Obj {
-  char pad0[0xb88];
-  Unk48bf70Packet *packet;
-};
 struct MENU;
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
 void SetBonusWinner(i32 player);
@@ -422,24 +419,24 @@ void EndScoreMessage(Unk48bf70Msg *message) {
       }
     }
   } else if (message->player_index == 0 || message->player_index == 1) {
-    Unk48bf70Obj *player = (Unk48bf70Obj *)Player[message->player_index];
-    if (player != NULL && player->packet != NULL) {
-      u32 old_coins = player->packet->coins;
+    GameObject_s *player = (GameObject_s *)Player[message->player_index];
+    if (player != NULL && player->packet_b88_ != NULL) {
+      u32 old_coins = player->packet_b88_->coins;
       if ((i16)message->icon != -1) {
-        player->packet->last_coin = (i16)message->icon;
+        player->packet_b88_->last_coin = (i16)message->icon;
       }
       if (BonusWinner == -1) {
-        IncreaseScore(&player->packet->coins, message->score, 1);
-        player->packet->scale = 1.5f;
+        IncreaseScore(&player->packet_b88_->coins, message->score, 1);
+        player->packet_b88_->scale = 1.5f;
       }
       if (g_unk00ab0854 == 0) {
         BuildUpScale = 1.5f;
       }
       if (Arcade != 0) {
-        FUN_00648850(message->player_index, &player->packet->coins, old_coins);
+        FUN_00648850(message->player_index, &player->packet_b88_->coins, old_coins);
       } else if (BonusArea != 0 && BonusWinner == -1 &&
-                 player->packet->coins >= 1000000u) {
-        player->packet->coins = 1000000;
+                 player->packet_b88_->coins >= 1000000u) {
+        player->packet_b88_->coins = 1000000;
         SetBonusWinner(message->player_index);
         BonusWinFlag = 0;
         NewMenuBatte(0x15, -1, -1);
@@ -714,11 +711,6 @@ void FUN_0048c970(nuvec_s *pos) {
   }
 }
 
-struct Unk48cae0Piece {
-  char name[8];
-  i16 level;
-  i16 pad;
-};
 struct SC_MINI;
 extern i32 g_unk00aca428;
 extern i32 g_unk00aca424;
@@ -769,13 +761,13 @@ void FUN_0048cae0(nuvec_s *position, char *name, u16 rotation) {
   if (area_id != -1 && ((u8 *)Game_)[area_id * 12 + 0x77dd] < 10) {
     if (NuStrLen(name) <= 8) {
       NuStrCpy(
-          ((Unk48cae0Piece *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].name,
+          ((SC_MINI *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].name,
           name);
     } else {
-      ((Unk48cae0Piece *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].name[0] =
+      ((SC_MINI *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].name[0] =
           0;
     }
-    ((Unk48cae0Piece *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].level =
+    ((SC_MINI *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].level =
         *(i16 *)((char *)WORLD + 0x120);
     ++g_unk00aca428;
     ++g_unk00aca424;
@@ -1029,11 +1021,20 @@ void Unk_InlineUser_powerup_unk(f32 *v, f32 a, i32 i) {
 
 u8 CoinTab[4] = {0, 1, 2, 3};
 
-struct Unk0048dd90Obj {
-  char pad0[0x16];
-  u8 v16;
-  char pad17[0x25 - 0x17];
-  u8 v25;
+struct CoinRuntimeView {
+  char pad0[8];
+  nuvec_s position; // 0x8
+  char pad14[2];
+  u8 model_variant; // 0x16
+  char pad17;
+  u16 flags; // 0x18
+  char pad1a[2];
+  f32 floor;              // 0x1c
+  u16 shadow_x, shadow_z; // 0x20
+  u8 room;                // 0x24
+  u8 type_index;          // 0x25
+  u16 rotation;           // 0x26
+  f32 timer;              // 0x28
 };
 
 u8 g_unk0048dd90Tab[3] = {4, 64};
@@ -1247,25 +1248,25 @@ i32 ReleaseHearts(void) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0048dd90
-void FUN_0048dd90(i32 id, Unk0048dd90Obj *o) {
+void FUN_0048dd90(i32 id, CoinRuntimeView *o) {
   if ((u32)(id - 0x96) <= 3) {
-    o->v25 = 0;
-    o->v16 = (u8)(id - 0x96);
+    o->type_index = 0;
+    o->model_variant = (u8)(id - 0x96);
   } else if ((u32)(id - 0x9e) <= 3) {
-    o->v25 = 1;
-    o->v16 = (u8)(id - 0x9e);
+    o->type_index = 1;
+    o->model_variant = (u8)(id - 0x9e);
   } else if ((u32)(id - 0xa6) <= 3) {
-    o->v25 = 2;
-    o->v16 = (u8)(id - 0xa6);
+    o->type_index = 2;
+    o->model_variant = (u8)(id - 0xa6);
   } else {
-    o->v25 = 3;
-    o->v16 = (u8)(id - 0xb8);
+    o->type_index = 3;
+    o->model_variant = (u8)(id - 0xb8);
   }
-  u8 n = g_unk0048dd90Tab[o->v25 * 0x3c];
+  u8 n = g_unk0048dd90Tab[o->type_index * 0x3c];
   if (n > 0) {
-    o->v16 = (u8)(o->v16 % n);
+    o->model_variant = (u8)(o->model_variant % n);
   } else {
-    o->v16 = 0;
+    o->model_variant = 0;
   }
 }
 
@@ -1305,25 +1306,13 @@ struct CHEAT_s;
 extern f32 DoubleScoreTime;
 extern i8 (*g_unk00936e68)[4];
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
-struct Unk0048df00Obj {
-  char pad0[0x54];
-  struct {
-    char pad0[0x24];
-    struct {
-      char pad0[0x13c];
-      u32 flags;
-    } *p24;
-  } *p54;
-  char pad58[0xb88 - 0x58];
-  u32 *pb88;
-};
 
 // FUNCTION: LEGOBATMAN 0x0048df00
-u32 FUN_0048df00(Unk0048df00Obj *obj, i32 type) {
+u32 FUN_0048df00(GameObject_s *obj, i32 type) {
   if (Player_HasInvincibility((GameObject_s *)obj) != 0) {
     return 0;
   }
-  if (obj->p54->p24->flags & 0x8000) {
+  if (obj->p54_54_____->p24->flags & 0x8000) {
     return 0;
   }
   if (obj->pb88 == 0) {
@@ -1462,7 +1451,7 @@ void FUN_0048e510(char *obj) {
       return;
     }
     if (p) {
-      FUN_0048dd90(*(i16 *)(obj + 0x142), (Unk0048dd90Obj *)buf);
+      FUN_0048dd90(*(i16 *)(obj + 0x142), (CoinRuntimeView *)buf);
       GizmoPickup_CollectCoin(WORLD, (nuvec_s *)(obj + 0x30),
                               *(u8 *)(buf + 0x25), *(u8 *)(buf + 0x16),
                               (GameObject_s *)p, 1);
@@ -1470,21 +1459,6 @@ void FUN_0048e510(char *obj) {
   }
 }
 
-struct CoinRuntimeView {
-  char pad0[8];
-  nuvec_s position; // 0x8
-  char pad14[2];
-  u8 model_variant; // 0x16
-  char pad17;
-  u16 flags; // 0x18
-  char pad1a[2];
-  f32 floor;              // 0x1c
-  u16 shadow_x, shadow_z; // 0x20
-  u8 room;                // 0x24
-  u8 type_index;          // 0x25
-  u16 rotation;           // 0x26
-  f32 timer;              // 0x28
-};
 struct CoinRuntimeSysView {
   i32 pad0;
   CoinRuntimeView *temporary; // 0x4
@@ -1518,7 +1492,7 @@ void FUN_0048e620(CoinPartView *part) {
     GizmoPickup_CollectCoin(WORLD, &pickup->position, pickup->type_index,
                             pickup->model_variant, 0, 1);
   }
-  FUN_0048dd90(part->part_id, (Unk0048dd90Obj *)pickup);
+  FUN_0048dd90(part->part_id, (CoinRuntimeView *)pickup);
   pickup->flags = (pickup->flags & 0xfff7) | 0x17;
   pickup->position = part->position;
   pickup->rotation = 0;

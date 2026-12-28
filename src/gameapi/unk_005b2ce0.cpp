@@ -140,12 +140,6 @@ static void FUN_005b2ff0(SPINNER_s *o) {
   o->f98 = 0.0f;
 }
 
-typedef struct SPINNERANIM_s {
-  u8 pad0[0x4c];
-  f32 frame; // 0x4c
-  u8 pad50[4];
-  f32 rate; // 0x54
-} SPINNERANIM;
 
 extern "C" void EdFileRead(void *buf, i32 len);
 extern "C" f32 EdFileReadFloat(void);
@@ -590,10 +584,10 @@ static inline GAMEANIMOBJ_s *SpinnerAnimObj(SPINNER *spinner) {
 // FUNCTION: LEGOBATMAN 0x005b4150
 static i32 GizSpinner_WithinOutput(SPINNER *spinner) {
   GAMEANIMOBJ *obj;
-  SPINNERANIM *anim;
+  nuinstanim_s *anim;
   if (spinner == NULL || spinner->parts == NULL ||
       (obj = spinner->anim_obj) == NULL ||
-      (anim = (SPINNERANIM *)obj->instance_anim) == NULL)
+      (anim = (nuinstanim_s *)obj->instance_anim) == NULL)
     return -1;
   f32 hi = spinner->anim_obj->start_frame > spinner->anim_obj->end_frame
                ? obj->start_frame
@@ -606,10 +600,10 @@ static i32 GizSpinner_WithinOutput(SPINNER *spinner) {
   i32 i;
   for (i = 0; i < spinner->num_outputs - 1; i++) {
     f32 frame = spinner->output_frames[i];
-    if (anim->frame < frame + tolerance && anim->frame > frame - tolerance)
+    if (anim->ltime < frame + tolerance && anim->ltime > frame - tolerance)
       return i;
   }
-  if (anim->frame < range + tolerance && anim->frame > range - tolerance)
+  if (anim->ltime < range + tolerance && anim->ltime > range - tolerance)
     return spinner->num_outputs - 1;
   return -1;
 }
@@ -617,13 +611,13 @@ static i32 GizSpinner_WithinOutput(SPINNER *spinner) {
 // FUNCTION: LEGOBATMAN 0x005b4270
 static void SpinnerSeekOutput(SPINNER *spinner, i32 output) {
   GAMEANIMOBJ *obj;
-  SPINNERANIM *anim;
+  nuinstanim_s *anim;
   if (spinner == NULL || spinner->parts == NULL ||
       (obj = spinner->anim_obj) == NULL ||
-      (anim = (SPINNERANIM *)obj->instance_anim) == NULL || output == -1 ||
+      (anim = (nuinstanim_s *)obj->instance_anim) == NULL || output == -1 ||
       (spinner->flags84 & 0x40))
     return;
-  f32 rate = anim->rate;
+  f32 rate = anim->saved_tfactor;
   u32 flags = spinner->flags84;
   i32 direction = ((flags & 2) != 0 && (flags & 4) == 0) ||
                           ((flags & 2) == 0 && (flags & 4) != 0)
@@ -1414,10 +1408,10 @@ void GizSpinner_Update(SPINNER *spinner) {
     if (obj != NULL && ((GAMEANIMSET_s *)spinner->parts)->state != 2 &&
         spinner->i2dc != 0) {
       if (obj->start_frame < obj->end_frame) {
-        if (((SPINNERANIM *)obj->instance_anim)->frame >= spinner->i2dc)
+        if (((nuinstanim_s *)obj->instance_anim)->ltime >= spinner->i2dc)
           direction = 1;
       } else if (obj->start_frame > obj->end_frame) {
-        if (((SPINNERANIM *)obj->instance_anim)->frame <= spinner->i2dc)
+        if (((nuinstanim_s *)obj->instance_anim)->ltime <= spinner->i2dc)
           direction = -1;
       } else {
         direction = 0;

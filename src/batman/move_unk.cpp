@@ -6875,7 +6875,7 @@ struct GIZMOBLOWUP_s;
 struct bolt_s;
 struct BoltObj_s;
 struct APIDEBRISSYS_s;
-struct Deflector00435ea0;
+struct GameObject_s;
 struct GAMECHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00962144
 extern i32 g_unk00962144;
@@ -6897,7 +6897,7 @@ i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
 i32 Player_HasDoubleWeaponDamage(GameObject_s *object);
 PART_s *HitParts(GameObject_s *excluded_owner, nuvec_s *points, i32 point_count,
                  f32 radius, nuvec_s *minimum, nuvec_s *maximum, u32 flags);
-void DeflectPart(PART_s *part, Deflector00435ea0 *object, f32 speed,
+void DeflectPart(PART_s *part, GameObject_s *object, f32 speed,
                  f32 gravity, i32 deflect, i32 debris);
 u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 
@@ -7229,7 +7229,7 @@ static void FUN_004c3ab0(StreakObj *object, i32 blade, i32 effect) {
       if ((*(u32 *)((u8 *)part + 0x10c) & 8) == 0) {
         KillPart(part, 0);
       } else {
-        DeflectPart(part, (Deflector00435ea0 *)object, ForceThrowSpeed,
+        DeflectPart(part, (GameObject_s *)object, ForceThrowSpeed,
                     ForceThrowGravity, 0, effect);
       }
       AlertSurroundingCreatures((AiAlertObj *)object, &points[0], 0);
@@ -8065,17 +8065,17 @@ static void FUN_004c69f0(JObj *object, JForce *force, u8 *animation) {
       object->glow_radius = 1.0f;
     }
     nuvec_s *pos = NuSpecialGetDrawPos((nuhspecial_s *)(animation + 4));
-    SetHeadTarget((HeadObj *)object, pos, 2, 2.0f, 5.0f, 10.0f);
+    SetHeadTarget((GameObject_s *)object, pos, 2, 2.0f, 5.0f, 10.0f);
   } else {
     object->glow_pending = (u32)force;
     object->glow_pending_kind = 0;
     if (force != NULL) {
-      SetHeadTarget((HeadObj *)object, &force->file_position, 2, 2.0f, 5.0f,
+      SetHeadTarget((GameObject_s *)object, &force->file_position, 2, 2.0f, 5.0f,
                     10.0f);
     }
   }
   if (force != NULL) {
-    SetHeadTarget((HeadObj *)object, &force->file_position, 2, 2.0f, 5.0f,
+    SetHeadTarget((GameObject_s *)object, &force->file_position, 2, 2.0f, 5.0f,
                   10.0f);
   }
 }
@@ -8946,7 +8946,7 @@ static void ForceThrowCode(GameObject_s *object, i32 pressed) {
         object->force_heading =
             (u16)NuAtan2D(part->pos.x - object->position.x,
                           part->pos.z - object->position.z);
-        SetHeadTarget((HeadObj *)object, &object->force_throw_part->pos, 3,
+        SetHeadTarget((GameObject_s *)object, &object->force_throw_part->pos, 3,
                       1.0f, 0.0f, 0.0f);
       } else {
         object->character_context = 0xff;
@@ -8962,7 +8962,7 @@ static void ForceThrowCode(GameObject_s *object, i32 pressed) {
             if (part != NULL) {
               object->glow.glow_pending = part;
               object->glow.glow_pending_kind = 3;
-              SetHeadTarget((HeadObj *)object, &part->pos, 3, 1.0f, 0.0f,
+              SetHeadTarget((GameObject_s *)object, &part->pos, 3, 1.0f, 0.0f,
                             0.0f);
               object->force_heading =
                   (u16)NuAtan2D(part->pos.x - object->position.x,
@@ -11678,7 +11678,7 @@ void TractorBeamCode(GameObject_s *object) {
 f32 InverseLerpFactor(f32 a, f32 b, f32 c);
 i32 RotDiff(u16 current, u16 target);
 extern "C" f32 NuFsqrt(f32 f);
-void FUN_0050db90(struct Unk0050d450Boss *obj, struct Unk0050db90Out *out);
+void FUN_0050db90(struct GameObject_s *obj, struct Unk0050db90Out *out);
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca588
 extern i32 g_unk00aca588;
@@ -11834,7 +11834,7 @@ void Animate_VEHICLE(GameObject_s *object) {
   }
   if (*(u16 *)((char *)object + 0x15b0) == ((u16)g_unk00936544) &&
       *(void **)((char *)WORLD + 0x12c) == g_unk009ca854) {
-    FUN_0050db90((struct Unk0050d450Boss *)object,
+    FUN_0050db90((struct GameObject_s *)object,
                  (struct Unk0050db90Out *)((char *)object + 8));
   }
 
@@ -14219,7 +14219,7 @@ void MovePlayer_NETWORK(GameObject_s *o) {
   ForcePushCode((GameObject_s *)o, 0, 0);
   OF(f32, 0xb78) = 1.0f;
   ForceGlowCode((GameObject_s *)o, glow_model);
-  TorpedoCode((Unk004fcca0Obj *)o, 0, 0.0f);
+  TorpedoCode((GameObject_s *)o, 0, 0.0f);
   WorldInfo_CurrentlyActive();
   OF(f32, 0x218) = OF(f32, 0x21c);
   OF(u32, 0x1410) &= ~0x40000;
@@ -14383,7 +14383,7 @@ static void DodgeCode(char *object, i32 action_pressed, i32 jump_pressed) {
 
 struct NetCharView;
 struct Unk4c6980Obj;
-struct HeadObj;
+struct GameObject_s;
 struct MovePart;
 struct GAMECAMERA_s;
 struct nupad_s;
@@ -14438,7 +14438,7 @@ static void ForceDeflectCode(char *object, i32 pressed, i32 held) {
               (nuvec_s *)(OF(char *, 0x1140) + 0x80), &velocity, g_unk00942e64);
       OF(char *, 0xb68) = OF(char *, 0x1140);
       OF(u8, 0xb83) = 3;
-      SetHeadTarget((HeadObj *)object, (nuvec_s *)(OF(char *, 0x1140) + 0x30),
+      SetHeadTarget((GameObject_s *)object, (nuvec_s *)(OF(char *, 0x1140) + 0x30),
                     3, 1.0f, 0.0f, 0.0f);
       if (*(void **)(OF(char *, 0x1140) + 0x1b4) == (void *)&BobaRocket_Move) {
         *(void **)(OF(char *, 0x1140) + 0x1b4) = NULL;
@@ -14496,7 +14496,7 @@ static void ForceDeflectCode(char *object, i32 pressed, i32 held) {
   OF(u32, 0x130c) |= 0x100000;
   OF(char *, 0xb68) = part;
   OF(u8, 0xb83) = 3;
-  SetHeadTarget((HeadObj *)object, (nuvec_s *)(part + 0x30), 3, 1.0f, 0.0f,
+  SetHeadTarget((GameObject_s *)object, (nuvec_s *)(part + 0x30), 3, 1.0f, 0.0f,
                 0.0f);
   if (pressed == 0 && assist == NULL && !waiting) {
     return;
@@ -15204,7 +15204,7 @@ void Move_VEHICLE(GameObject_s *go) {
   FUN_004be680(go);
   FUN_0065cc60((char *)go);
   FUN_005e5850(go, (WORLDINFO_s *)((WORLDINFO_s *)WORLD));
-  TorpedoCode((Unk004fcca0Obj *)go, pad->lo & ((u32)GAMEPAD_SPECIAL), 0.5f);
+  TorpedoCode((GameObject_s *)go, pad->lo & ((u32)GAMEPAD_SPECIAL), 0.5f);
   SmartBombCode((SmartBombObj *)go);
   FUN_005d0400((char *)go);
   FUN_00631120((Unk631120Obj *)go);
@@ -15586,7 +15586,7 @@ void Move_JEDI(GameObject_s *object) {
   FUN_004fb2d0(object);
   if (*(char **)(o + 0x1144) != NULL &&
       (*(u8 *)(*(char **)(o + 0x1144) + 0x14) & 4) != 0) {
-    FUN_005d6d10((DETWORLD_s *)((WORLDINFO_s *)WORLD), (Unk5d6d10Obj *)object);
+    FUN_005d6d10((DETWORLD_s *)((WORLDINFO_s *)WORLD), (GameObject_s *)object);
   }
   ComboRotateCode(object, action_held);
   WeaponOutCode(object);
@@ -15608,9 +15608,9 @@ void Move_JEDI(GameObject_s *object) {
     }
   }
   BeastStartFallCode((GameObject_s *)object);
-  HeadMovement((HeadObj *)object);
-  CloakMovement((HeadObj *)object);
-  HairMovement((HeadObj *)object);
+  HeadMovement((GameObject_s *)object);
+  CloakMovement((GameObject_s *)object);
+  HairMovement((GameObject_s *)object);
   force_volume = (*(u8 *)(o + 0x9db) == 0x1b && *(u8 *)(o + 0x9d9) == 1) ||
                          *(u8 *)(o + 0x9db) == 0x1d || *(u8 *)(o + 0x9db) == 8
                      ? 1.0f
@@ -16400,7 +16400,7 @@ after_move:
     char *e = *(char **)(c + 0x1144);
     if ((e && (e[0x14] & 4)) || *(u16 *)(c + 0x15b0) == ((u16)g_unk00936438) ||
         (e && (e[0x14] & 0x20) && Cheat_IsOn(&Cheat[61]))) {
-      FUN_005d6d10((DETWORLD_s *)((WORLDINFO_s *)WORLD), (Unk5d6d10Obj *)object);
+      FUN_005d6d10((DETWORLD_s *)((WORLDINFO_s *)WORLD), (GameObject_s *)object);
     }
     e = *(char **)(c + 0x1144);
     if (e && (e[0x14] & 8)) {
@@ -16509,9 +16509,9 @@ after_move:
       FUN_00675b60(object, 0, 0, 0);
     }
   }
-  HeadMovement((HeadObj *)object);
-  CloakMovement((HeadObj *)object);
-  HairMovement((HeadObj *)object);
+  HeadMovement((GameObject_s *)object);
+  CloakMovement((GameObject_s *)object);
+  HairMovement((GameObject_s *)object);
   if (*(i8 *)(c + 0x9db) == 0x5d && *(u8 *)(c + 0x9d9) == 2) {
     f32 v = *(f32 *)(c + 0x998) - FRAMETIME * 2.0f;
     *(f32 *)(c + 0x998) = v;

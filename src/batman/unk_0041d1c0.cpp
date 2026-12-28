@@ -2044,7 +2044,7 @@ cont:
     goto fail;
   FUN_0043eab0((Unk43eab0Obj *)obj, 1, 0.0f);
   if ((*(u8 *)(obj + 0x1fc) & 0x80) && BonusWinner == -1) {
-    u32 t = FUN_0048df00((Unk0048df00Obj *)obj, 1);
+    u32 t = FUN_0048df00((GameObject_s *)obj, 1);
     AddPickups(t, 0, 0, 0, (nuvec_s *)(obj + 0x80), 0, 2.0f, -1, 1.0f,
                2000000.0f, (GameObject_s *)obj, 1, 0);
   }
@@ -2999,7 +2999,7 @@ void TerrainPlayer(GameObject_s *obj) {
                   object->ground_layer == 9 &&
                   object->collision_max_y < object->water_height) {
                 if (BonusWinner == -1) {
-                  i32 coins = FUN_0048df00((Unk0048df00Obj *)object, 2);
+                  i32 coins = FUN_0048df00((GameObject_s *)object, 2);
                   if (coins > 0) {
                     AddPickups(coins, 0, 0, 0, &object->upper_position, NULL,
                                2.0f, object->player_index, 1.0f, 2000000.0f,
@@ -3072,7 +3072,7 @@ void TerrainPlayer(GameObject_s *obj) {
                     Unk41f150Coins *packet = object->coin_packet;
                     if (packet != NULL && packet->coins > 0 &&
                         BonusWinner == -1) {
-                      i32 coins = FUN_0048df00((Unk0048df00Obj *)object, 2);
+                      i32 coins = FUN_0048df00((GameObject_s *)object, 2);
                       if (coins > 0) {
                         AddPickups(
                             coins, 0, 0, 0, &object->collision_position, NULL,
@@ -3166,7 +3166,7 @@ void TerrainPlayer(GameObject_s *obj) {
         if (object->model_draw_result != 0 &&
             object->character_context != 0x2c &&
             object->character_context != 0x40) {
-          GameObjectRotation((RotationObject *)object, 2);
+          GameObjectRotation((GameObject_s *)object, 2);
         }
 
         held_buttons = object->pad->buttons_held;
@@ -3584,7 +3584,7 @@ void FUN_00424090(char *obj) {
   }
   FUN_005f4e00((GameObject_s *)obj);
   FUN_0063a020((GameObject_s *)obj);
-  AddFootSteps((HeadObj *)obj);
+  AddFootSteps((GameObject_s *)obj);
 }
 
 static __forceinline void Set_00424630(i32 *out, char *obj, i32 x, i32 y) {
@@ -6296,7 +6296,7 @@ i32 DrawGameObjectsProcess(void) {
                OF(u8, object, 0x9db) == 0x6c) {
       FUN_005adeb0(object, &position);
     } else if (OF(u8, object, 0x9db) == 0x62) {
-      FUN_00606d60((CamPosView *)object, (f32 *)&position);
+      FUN_00606d60((Unk00608980Obj *)object, (f32 *)&position);
     } else {
       position = OF(nuvec_s, object, 0x5c);
     }
@@ -7201,7 +7201,7 @@ void FUN_0042ad10(void *object) {
   }
 drawn:
   if ((OF(u8, obj, 0x130f) & 1) != 0) {
-    i32 locator = Unk_SelectIndex_0040e190((Unk0040e190Obj *)obj);
+    i32 locator = Unk_SelectIndex_0040e190((Unk40e510Inner *)obj);
     fraction = 1.0f;
     i16 first;
     i16 second;

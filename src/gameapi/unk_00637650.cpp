@@ -58,6 +58,7 @@ void Unk_InlineUser_unk_00637650(f32 *v, f32 a, i32 i) {
 #include "../nu2api/numath/nuvec_api.h"
 #include "../batman/worldinfo_unk.h"
 #include "door_s.h"
+#include "tagobj.h"
 
 // TCS layout, from saga-pc legoapi/actions/character/tagging.h
 typedef struct tag_transfer_s { // size 0x38
@@ -475,11 +476,6 @@ struct TagObjInner {
 struct TagObjList {
   char pad0[0xc];
   i32 *entries;
-};
-struct TagObj {
-  char pad0[0x50];
-  TagObjList *list;
-  TagObjInner *inner;
 };
 
 extern i32 g_unk00960530;

@@ -234,6 +234,7 @@ void WorldInfo_LoadObjectAnimFile(WORLDINFO *world) {
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "cutstopinfo_unk.h"
+#include "levelload_unk.h"
 struct Line005c8350 {
   f32 x0, y0, z0, x1, y1, z1;
 };
@@ -298,13 +299,6 @@ struct DOOR_s {
 };
 
 
-struct LevelLoad_unk {
-  i16 level;
-  i16 first_level;
-  i16 second_level;
-  u8 flags; // 0x6
-  u8 pad7;
-};
 
 i32 Door_DestinationLevel(DOOR_s *door);
 i32 InStory(void);
@@ -512,7 +506,7 @@ void Unk_InlineUser_terrain_unk(f32 *v, f32 a, i32 i) {
 
 #define LOG_INFO(...)
 
-struct CustomiserOwnerView;
+struct WORLDINFO_s;
 struct CustOwner00612c20;
 struct Unk665f10;
 struct Unk647660Obj;
@@ -525,7 +519,7 @@ struct BTWorld_s;
 struct Unk5e30f0World;
 struct TIMER_s;
 
-i32 CustomiserEntryLoaded(CustomiserOwnerView *o);
+i32 CustomiserEntryLoaded(WORLDINFO_s *o);
 void NuQFntDestroy(struct vufnt_s *fontp);
 void FUN_00665f10(Unk665f10 *o);
 void ClearLinkedCutSceneMusic(void *context);
@@ -769,7 +763,7 @@ void WorldInfo_Dump(WORLDINFO *world) {
   if (world->unk110 == 0) {
     return;
   }
-  if (CustomiserEntryLoaded((CustomiserOwnerView *)world)) {
+  if (CustomiserEntryLoaded((WORLDINFO_s *)world)) {
     FUN_00612c20((CustOwner00612c20 *)world);
   }
   InteractiveDisplayManager::DumpLevel(world);

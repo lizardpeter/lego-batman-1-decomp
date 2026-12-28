@@ -229,6 +229,8 @@ void FadeLoop_DrawObj(float alpha) {
 
 #include "../nu2api/nu3d/nugscn_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "../batman/gamecamera_s.h"
+#include "fogworld_unk.h"
 
 NUGSCN_s *backdrop_scene;
 
@@ -605,13 +607,22 @@ struct FogSet_unk {
   f32 f40;
   f32 f44;
 };
-struct FogWorld_unk {
-  u8 pad0[0x2af4];
-  char *rtl_set; // 0x2af4
-};
-struct FogCutStop_unk {
-  u8 pad0[0x50];
-  u8 flags; // 0x50
+struct CutStopInfo_unk {
+  union {
+    u8 pad0[0x70]; // 0x0
+    struct {
+      u8 pad_0[0x50 - 0x0];
+      int flags; // 0x50
+    };
+    struct {
+      u8 pad_0_[0x50 - 0x0];
+      u8 flags_50; // 0x50
+    };
+  };
+  f32 camera_near_clip; // 0x70
+  u8 pad_74[0xec - 0x74];
+  u16 camera_far_clip; // 0xec
+  u8 pad_ee[0xf0 - 0xee];
 };
 struct RtlLightView;
 RtlLightView *rtlFindNearestLight(char *base, NUVEC *pos);
@@ -640,7 +651,7 @@ void GameFog_Update(FogWorld_unk *world) {
   f32 blend;
   if (world->rtl_set != NULL &&
       !(CUTSTOPGAME != 0 && ((CutStopInfo_unk *)g_unk00acb71c) != NULL &&
-        (((FogCutStop_unk *)((CutStopInfo_unk *)g_unk00acb71c))->flags & 4) !=
+        (((CutStopInfo_unk *)((CutStopInfo_unk *)g_unk00acb71c))->flags_50 & 4) !=
             0)) {
     fog = (FogSet_unk *)rtlFindNearestLight(
         world->rtl_set, (NUVEC *)((char *)((nucamera_s *)pNuCam) + 0x30));
@@ -782,19 +793,6 @@ void GameFog_Update(FogWorld_unk *world) {
       (u32)(*(GameFog_vars *)&GameFog).low_quality_colour_channels[3];
 }
 
-struct CutStopInfo_unk {
-  union {
-    u8 pad0[0x70]; // 0x0
-    struct {
-      u8 pad_0[0x50 - 0x0];
-      int flags; // 0x50
-    };
-  };
-  f32 camera_near_clip; // 0x70
-  u8 pad_74[0xec - 0x74];
-  u16 camera_far_clip; // 0xec
-  u8 pad_ee[0xf0 - 0xee];
-};
 struct LEVEL_DISPLAY_unk {
   u8 pad0[4];
   f32 near_clip; // 0x04
@@ -810,13 +808,6 @@ struct WorldArea_unk {
   u8 pad0[0x7c];
   u8 flags; // 0x7c
   u8 pad7d[0xbc - 0x7d];
-};
-struct WorldLevel_unk {
-  u8 pad0[0x124];
-  i32 area_index; // 0x124
-  u8 pad128[4];
-  LEVELDATA_s *current_level; // 0x12c
-  WorldArea_unk *area;        // 0x130
 };
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -844,10 +835,10 @@ void GameDisplaySettings(LEVEL_DISPLAY_unk *display, i32 *colours) {
     ((f32 *)((nucamera_s *)pNuCam))[0x50 / 4] = (f32)cut->camera_far_clip;
   else
     ((f32 *)((nucamera_s *)pNuCam))[0x50 / 4] = (f32)display->far_clip;
-  if ((i32)((WorldLevel_unk *)WORLD)->current_level != ((i32)TITLES_LDATA) &&
-      (((WorldLevel_unk *)WORLD)->current_level->flags & 0x400) == 0 &&
-      ((WorldLevel_unk *)WORLD)->current_level != STATUS_LDATA &&
-      ((WorldLevel_unk *)WORLD)->current_level != CREDITS_LDATA &&
+  if ((i32)((WORLDINFO_s *)WORLD)->current_level != ((i32)TITLES_LDATA) &&
+      (((WORLDINFO_s *)WORLD)->current_level->flags & 0x400) == 0 &&
+      ((WORLDINFO_s *)WORLD)->current_level != STATUS_LDATA &&
+      ((WORLDINFO_s *)WORLD)->current_level != CREDITS_LDATA &&
       !(MainRenderTime < 1.0f)) {
     colours[0] =
         (((0xffff8000 | display->bg_blue_top) << 8 | display->bg_green_top)
@@ -986,10 +977,6 @@ void KeepPointOnScreen(NUVEC *position, NUVEC *velocity) {
   }
 }
 
-struct Unk5a5280Cam {
-  char pad0[0x214];
-  char id;
-};
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern i32 g_unk00acb7e8;
@@ -1005,8 +992,8 @@ void FUN_005a5280(void) {
     return;
   }
   if (CUTSTOPGAME != 0 ||
-      (g_unk0095f628 != -1 && ((Unk5a5280Cam *)GameCam)->id == g_unk0095f628) ||
-      (g_unk0095f62c != -1 && ((Unk5a5280Cam *)GameCam)->id == g_unk0095f62c &&
+      (g_unk0095f628 != -1 && ((GAMECAMERA_s *)GameCam)->id == g_unk0095f628) ||
+      (g_unk0095f62c != -1 && ((GAMECAMERA_s *)GameCam)->id == g_unk0095f62c &&
        g_unk00acb110 != 0)) {
     target = 1.0f;
   } else {
@@ -1384,9 +1371,9 @@ extern "C" void HandleStillRender(void) {
              LastLData == STATUS_LDATA) {
     g_unk00a97d34 = 1;
   } else if (NewLData != NULL && NewLData == STATUS_LDATA &&
-             ((WorldLevel_unk *)WORLD)->area_index != -1 &&
-             (((WorldLevel_unk *)WORLD)
-                  ->area[((WorldLevel_unk *)WORLD)->area_index]
+             ((WORLDINFO_s *)WORLD)->i124 != -1 &&
+             (((WORLDINFO_s *)WORLD)
+                  ->area_130_[((WORLDINFO_s *)WORLD)->i124]
                   .flags &
               2) != 0) {
     g_unk00a97d34 = 1;
@@ -1394,9 +1381,9 @@ extern "C" void HandleStillRender(void) {
                                   NewLData == CREDITS_LDATA)) {
     g_unk00a97d34 = 1;
   } else if (NewLData != NULL && (NewLData->flags & 0x1000000) != 0 &&
-             ((WorldLevel_unk *)WORLD)->area_index != -1 &&
-             (((WorldLevel_unk *)WORLD)
-                  ->area[((WorldLevel_unk *)WORLD)->area_index]
+             ((WORLDINFO_s *)WORLD)->i124 != -1 &&
+             (((WORLDINFO_s *)WORLD)
+                  ->area_130_[((WORLDINFO_s *)WORLD)->i124]
                   .flags &
               2) != 0) {
     g_unk00a97d34 = 1;

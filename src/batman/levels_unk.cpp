@@ -153,7 +153,7 @@ extern u16 g_unk009364fc;
 void Unk_00502e70(void) {}
 
 struct GameObject_s;
-struct Unk0050d450Boss;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x009ca23c
 Unk_009ca23c_s g_unk009ca23c;
 // GLOBAL: LEGOBATMAN 0x009ce7b8
@@ -2901,7 +2901,7 @@ nuvec_s g_unk009ce96c;
 #include "../nu2api/numath/nurand.h"
 f32 NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 
-struct Unk0050d450Boss;
+struct GameObject_s;
 
 // FUNCTION: LEGOBATMAN 0x00505020
 void FortBloxVillain_A_Reset(WORLDINFO_s *world) {

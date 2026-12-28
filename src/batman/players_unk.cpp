@@ -939,7 +939,7 @@ struct CHEAT_s;
 struct GAMECAMERA_s;
 struct TORPEDOPACKET;
 struct adaptivedifficulty_vars;
-struct Unk0048df00Obj;
+struct GameObject_s;
 struct Unk4c6980Obj;
 struct Unk63a200Obj;
 struct Unk5ccee0Obj;
@@ -1491,7 +1491,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
           coins = 0;
           if ((target->flags1fc & 0x80) && target->score_multiplier &&
               *(u32 *)target->score_multiplier > 0 && BonusWinner == -1) {
-            coins = FUN_0048df00((Unk0048df00Obj *)target, 1);
+            coins = FUN_0048df00((GameObject_s *)target, 1);
           }
           AddPickups(coins, 0, 0, 0, &target->v80, NULL, 2.0f,
                      attacker ? attacker->b24c : -1, 1.0f, 2000000.0f, attacker,
@@ -1505,7 +1505,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
           coins = 0;
           if ((target->flags1fc & 0x80) && target->score_multiplier &&
               *(u32 *)target->score_multiplier > 0 && BonusWinner == -1) {
-            coins = FUN_0048df00((Unk0048df00Obj *)target, 1);
+            coins = FUN_0048df00((GameObject_s *)target, 1);
           }
           AddPickups(coins, 0, 0, 0, &target->v80, NULL, 2.0f,
                      attacker ? attacker->b24c : -1, 1.0f, 2000000.0f, attacker,
@@ -1577,7 +1577,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
               if (target->flags1fc & 0x80) {
                 if (target->score_multiplier &&
                     *(u32 *)target->score_multiplier > 0 && BonusWinner == -1) {
-                  coins = FUN_0048df00((Unk0048df00Obj *)target, 1);
+                  coins = FUN_0048df00((GameObject_s *)target, 1);
                 }
                 if (!g_unk00ab0854) {
                   BuildUpScale = 1.5f;
@@ -5109,6 +5109,7 @@ struct GAMEMESSAGE_s {
 };
 
 #include "../gameapi/gamepads_unk.h"
+#include "heartpos_s.h"
 
 // FUNCTION: LEGOBATMAN 0x005c32c0
 void LoseHP_EndDelay(GAMEMESSAGE_s *message) {
@@ -5119,13 +5120,6 @@ void LoseHP_EndDelay(GAMEMESSAGE_s *message) {
     NewBuzzFrames(GamePad[player].bound_pad, 1, 0);
 }
 
-// Mac: struct HEARTPOS (0x18 bytes: the heart LoseHitPoints sends flying).
-typedef struct HEARTPOS_s {
-  NUVEC position; // 0x00
-  f32 scale;      // 0x0c
-  f32 alpha;      // 0x10
-  i32 index;      // 0x14, into WORLD->lev_objs
-} HEARTPOS;
 
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
@@ -5223,7 +5217,7 @@ void LoseHitPoints(GameObject_s *obj, i32 count) {
     if (obj->current_hp <= 0)
       return;
     if (pos != NULL) {
-      if (DrawHitPoints((PanelObjView_004dfc30 *)obj, x, y, size, 1.0f, type,
+      if (DrawHitPoints((GameObject_s *)obj, x, y, size, 1.0f, type,
                         scale, 1, pos) == 2) {
         void *gm;
         msg.special = (nuhspecial_s *)&WORLD->lev_objs[pos->index];

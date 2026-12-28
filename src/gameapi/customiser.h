@@ -6,6 +6,7 @@
 
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nuvuvectype.h"
+#include "anim_unk.h"
 
 struct nuvec_s;
 struct Unk672870Al;
@@ -38,11 +39,23 @@ struct Piece006111a0;
 struct Piece00612090;
 struct Unk610260Item;
 struct CustCategory611070;
+struct Piece00610df0;
+struct Unk006117b0Piece;
+struct Piece006130b0;
+struct Cat006137e0;
+struct Unk611640Slot;
+struct Unk00611730Piece;
+struct Special006118e0;
+struct CustomPiece00610360;
+struct CustomSet00963510;
 // What Configure reads; only what the methods of CustomiserInternal use.
 struct CustomiserData {
   union {
     Cat006111a0 *cats[11]; // 0x0
     CustCategory611070 *categories[11]; // 0x0
+    Cat006137e0 *cats_0[11]; // 0x0
+    Unk611640Slot *slots[11]; // 0x0
+    CustomSet00963510 *categories_0[11]; // 0x0
   };
   union {
     void *pieces[11]; // 0x2c, by set
@@ -57,19 +70,44 @@ struct CustomiserData {
     Piece006111a0 *sets[11]; // 0x2c
     Piece00612090 *sets_2c[11]; // 0x2c
     char *tbl[11]; // 0x2c
+    Piece00610df0 *sets_2c_[11]; // 0x2c
+    Unk006117b0Piece *sets_2c__[11]; // 0x2c
+    Piece006130b0 *piece_sets[11]; // 0x2c
+    Unk00611730Piece *sets_2c___[11]; // 0x2c
+    struct {
+      u8 pad_2c[0x38 - 0x2c];
+      Special006118e0 *specials; // 0x38
+    };
+    CustomPiece00610360 *piece_sets_2c[11]; // 0x2c
   };
   i32 counts[11]; // 0x58
   union {
     i16 ids[2]; // 0x84, the two characters
     i16 a; // 0x84
     struct {
-      u8 pad_84[0x86 - 0x84];
+      u16 f84; // 0x84
       i16 b; // 0x86
     };
   };
-  u8 pad_88[0x17c - 0x88];
-  u8 ids_17c[11]; // 0x17c
-  u8 pad_187[0x188 - 0x187];
+  union {
+    ANIMPACKET_s animation_packets[2]; // 0x88
+    char anim[2][0x48]; // 0x88
+  };
+  i32 texture_ids[2][11]; // 0x118
+  i8 locator_indices[12]; // 0x170
+  union {
+    u8 ids_17c[11]; // 0x17c
+    i8 layer_indices[12]; // 0x17c
+  };
+  f32 mtx[40][16]; // 0x188
+  u8 animation_state[2]; // 0xb88
+  u8 pad_b8a[0xb8c - 0xb8a];
+  f32 f_b8c[2]; // 0xb8c
+  u8 pad_b94[0xda4 - 0xb94];
+  i16 default_pieces[2][12]; // 0xda4
+  f32 vx[11]; // 0xdd4
+  f32 vy[11]; // 0xe00
+  f32 vz[11]; // 0xe2c
 };
 
 struct CustomPieceAnim;

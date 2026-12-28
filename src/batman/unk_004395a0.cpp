@@ -394,7 +394,7 @@ void SpeedBlur_Update(void) {
   cameraMtxs[lastCameraMtx] = ((gamecamera_s *)GameCam)->render_mtx;
 }
 // FUNCTION: LEGOBATMAN 0x004374c0
-void Unk004374c0(World004afd60 *) {}
+void Unk004374c0(WORLDINFO_s *) {}
 
 struct CustomiserData;
 
@@ -1644,9 +1644,9 @@ extern void (*g_unk00a95da8)(void *);
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00a96094
 extern i32 (*g_unk00a96094)(GameObject_s *);
-struct World004afd60;
+struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00a97bb4
-extern i32 (*g_unk00a97bb4)(World004afd60 *world);
+extern i32 (*g_unk00a97bb4)(WORLDINFO_s *world);
 // GLOBAL: LEGOBATMAN 0x00a97d28
 extern i32 g_unk00a97d28;
 // GLOBAL: LEGOBATMAN 0x00a97d48

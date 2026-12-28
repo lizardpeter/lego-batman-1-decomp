@@ -339,7 +339,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
   if (best_target == 0)
     return;
   FUN_0062c880((char *)obj, (i32)best_target, 2);
-  SetHeadTarget((HeadObj *)obj, &best_target->v80, 2, 2.0f, 5.0f, 10.0f);
+  SetHeadTarget((GameObject_s *)obj, &best_target->v80, 2, 2.0f, 5.0f, 10.0f);
   if (flag == 0)
     return;
   if (obj->b68 != obj->b64)

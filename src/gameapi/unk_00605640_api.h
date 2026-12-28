@@ -5,7 +5,7 @@
 
 struct GameObject_s;
 struct Byte9e1View;
-struct CamPosView;
+struct Unk00608980Obj;
 struct Unk00606ea0Inner;
 struct Unk00606ea0Obj;
 struct GameObject_s;
@@ -17,7 +17,7 @@ struct GameObject_s;
 
 void Whippers_Draw(WORLDINFO_s *world, void *, f32);
 void FUN_00606d20(GameObject_s *o);
-void FUN_00606d60(CamPosView *p, f32 *out);
+void FUN_00606d60(Unk00608980Obj *p, f32 *out);
 i32 IsByte9e1NotEight(Byte9e1View *p);
 i32 WhipObjCheck(WhipObjView *o);
 Unk00606ea0Inner *Unk_00606ea0(Unk00606ea0Obj *obj, i32 *out);

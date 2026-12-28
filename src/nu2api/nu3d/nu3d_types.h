@@ -35,27 +35,78 @@ typedef struct ANI3_SCALEMIN { // size 0x8
 } ANI3_SCALEMIN;
 
 typedef struct BURN_PARAMETERS { // size 0x54
-  i32 enabled;                   // 0x00
-  f32 start_angle;               // 0x04
-  f32 min_intensity;             // 0x08
-  f32 end_angle;                 // 0x0c
-  f32 max_intensity;             // 0x10
-  f32 intensity;                 // 0x14
-  i32 intensity_mode;            // 0x18
-  f32 dispersion;                // 0x1c
-  f32 fragment_glow;             // 0x20
-  f32 threshold;                 // 0x24
-  i32 source_available;          // 0x28
-  f32 source_direction_x;        // 0x2c
-  f32 source_direction_y;        // 0x30
-  f32 source_direction_z;        // 0x34
-  f32 source_inner_radius;       // 0x38
-  f32 source_inner_intensity;    // 0x3c
-  f32 source_outer_radius;       // 0x40
-  f32 source_outer_intensity;    // 0x44
-  f32 source_falloff_power;      // 0x48
-  f32 source_fade_start;         // 0x4c
-  f32 source_fade_end;           // 0x50
+  i32 enabled; // 0x0
+  union {
+    f32 start_angle; // 0x4
+    i32 w1; // 0x4
+  };
+  union {
+    f32 min_intensity; // 0x8
+    i32 w2; // 0x8
+  };
+  union {
+    f32 end_angle; // 0xc
+    i32 w3; // 0xc
+  };
+  union {
+    f32 max_intensity; // 0x10
+    i32 w4; // 0x10
+  };
+  f32 intensity; // 0x14
+  i32 intensity_mode; // 0x18
+  union {
+    f32 dispersion; // 0x1c
+    i32 w7; // 0x1c
+  };
+  union {
+    f32 fragment_glow; // 0x20
+    i32 w8; // 0x20
+  };
+  union {
+    f32 threshold; // 0x24
+    i32 w9; // 0x24
+  };
+  i32 source_available; // 0x28
+  union {
+    f32 source_direction_x; // 0x2c
+    i32 w11; // 0x2c
+  };
+  union {
+    f32 source_direction_y; // 0x30
+    i32 w12; // 0x30
+  };
+  union {
+    f32 source_direction_z; // 0x34
+    i32 w13; // 0x34
+  };
+  union {
+    f32 source_inner_radius; // 0x38
+    i32 w14; // 0x38
+  };
+  union {
+    f32 source_inner_intensity; // 0x3c
+    i32 w15; // 0x3c
+  };
+  union {
+    f32 source_outer_radius; // 0x40
+    i32 w16; // 0x40
+  };
+  union {
+    f32 source_outer_intensity; // 0x44
+    i32 w17; // 0x44
+  };
+  union {
+    f32 source_falloff_power; // 0x48
+    i32 w18; // 0x48
+  };
+  union {
+    f32 source_fade_start; // 0x4c
+    i32 w19; // 0x4c
+  };
+  union {
+    f32 source_fade_end; // 0x50
+    i32 w20; // 0x50
+  };
 } BURN_PARAMETERS;
 
 struct InstSurfSlots {

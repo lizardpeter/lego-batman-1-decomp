@@ -545,13 +545,6 @@ struct GameObject_s {
   f32 top;    // 0x1528
 };
 
-// Same layout as LEVELDATA_s, but the name Hub_ActivateDoorMenu mangles.
-struct HIDOORLEVEL_s {
-  u8 pad00[0x64];
-  u32 flags; // 0x64
-  u8 pad68[0xab - 0x68];
-  i8 area_index; // 0xab
-};
 
 struct AREADATA_s {
   u8 pad0[0x7c];
@@ -585,7 +578,7 @@ extern void *g_unk00acb7a8;
 
 #include "../nu2api/numath/nurand.h"
 void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
-                          HIDOORLEVEL_s **level);
+                          LEVELDATA_s **level);
 void NewGameMode(void);
 
 // GLOBAL: LEGOBATMAN 0x009630d0
@@ -618,7 +611,7 @@ void MenuDrawGotoDoor(MENU_s *menu) {
 // FUNCTION: LEGOBATMAN 0x006158f0
 void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
                   i32 mode) {
-  HIDOORLEVEL_s *level;
+  LEVELDATA_s *level;
   void *cutscene;
   i32 dest;
   i32 i;
@@ -629,7 +622,7 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
       return;
     }
   }
-  if (((HIDOORLEVEL_s *)NewLData) != NULL) {
+  if (((LEVELDATA_s *)NewLData) != NULL) {
     return;
   }
   if ((u16)door->level != 0xffff) {
@@ -676,16 +669,16 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
     }
     dest = Door_DestinationLevel(door);
     if (dest != world->level_idx) {
-      (*(HIDOORLEVEL_s **)&NewLData) = (HIDOORLEVEL_s *)&LDataList[dest];
-      if (FreePlay != 0 && (((HIDOORLEVEL_s *)NewLData)->flags & 0x80)) {
-        (*(HIDOORLEVEL_s **)&NewLData) =
-            (HIDOORLEVEL_s *)Area_FindStatusLevel(WORLD->area, NULL);
-        if (((HIDOORLEVEL_s *)NewLData) != NULL) {
+      (*(LEVELDATA_s **)&NewLData) = (LEVELDATA_s *)&LDataList[dest];
+      if (FreePlay != 0 && (((LEVELDATA_s *)NewLData)->flags & 0x80)) {
+        (*(LEVELDATA_s **)&NewLData) =
+            (LEVELDATA_s *)Area_FindStatusLevel(WORLD->area, NULL);
+        if (((LEVELDATA_s *)NewLData) != NULL) {
           if (ChallengeMode != 0) {
             ChallengeMode = 4;
           }
         } else {
-          (*(HIDOORLEVEL_s **)&NewLData) = (HIDOORLEVEL_s *)&LDataList[dest];
+          (*(LEVELDATA_s **)&NewLData) = (LEVELDATA_s *)&LDataList[dest];
         }
       }
     } else {
@@ -704,11 +697,11 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
     Door_SetCutCam(door);
   }
   (*(u32 *)&ResetBits) |= 8;
-  level = ((HIDOORLEVEL_s *)NewLData);
+  level = ((LEVELDATA_s *)NewLData);
   if (level != NULL && (void *)level != (void *)world->current_level) {
     if (world->area != NULL && (world->area->flags7c & 0x40) &&
         !(level->flags & 0x1000000)) {
-      Hub_ActivateDoorMenu(world, door, (HIDOORLEVEL_s **)&NewLData);
+      Hub_ActivateDoorMenu(world, door, (LEVELDATA_s **)&NewLData);
     } else if (level->area_index == world->area_idx) {
       g_unk00acafd0 = 1;
     }
@@ -768,7 +761,7 @@ void Doors_Check(WORLDINFO_s *world, GameObject_s *object) {
   i32 allow = 1;
   if (object->b257 != 0 ||
       (g_unk00960488 != -1 && object->context == g_unk00960488) ||
-      ((HIDOORLEVEL_s *)NewLData) != NULL ||
+      ((LEVELDATA_s *)NewLData) != NULL ||
       (g_unk00960544 != -1 && object->context == g_unk00960544) ||
       (g_unk00960548 != -1 && object->context == g_unk00960548)) {
     return;
@@ -987,6 +980,7 @@ void D_next_sock(NUFPAR *parser) {
 void D_use_as_start(NUFPAR *parser) { D_door->flags |= 8; }
 
 #include "minicam_subtitle.h"
+#include "../batman/gamecamera_s.h"
 struct MINICAM_SUBTITLE_s {
   i16 id; // 0x00
   u8 b2;  // 0x02
@@ -1743,21 +1737,6 @@ void Minicam_CalcCamPos(void) {
   }
 }
 
-struct ObsCamGameCamView {
-  char pad0[0xe8];
-  NUVEC fe8;
-  char padf4[0x11c - 0xf4];
-  NUVEC f11c;
-  char pad128[0x1bc - 0x128];
-  f32 f1bc;
-  f32 f1c0;
-  char pad1c4[0x1f8 - 0x1c4];
-  u16 f1f8;
-  char pad1fa[0x1fc - 0x1fa];
-  u16 f1fc;
-  char pad1fe[0x214 - 0x1fe];
-  u8 b214;
-};
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern i32 VehicleArea;
@@ -1796,9 +1775,9 @@ void FUN_006170b0(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6) {
       g_unk00a97d4c = 1.0f;
     }
     if (a1 <= 0.0f && a3 <= 0.0f) {
-      ((ObsCamGameCamView *)GameCam)->b214 = 0xff;
-      ((ObsCamGameCamView *)GameCam)->f1bc =
-          ((ObsCamGameCamView *)GameCam)->f1c0;
+      ((GAMECAMERA_s *)GameCam)->b214 = 0xff;
+      ((GAMECAMERA_s *)GameCam)->blend_time =
+          ((GAMECAMERA_s *)GameCam)->blend_duration;
     }
     Hint_CancelCurrent();
     g_unk00acb10e = 0;
@@ -1995,7 +1974,7 @@ void Minicam_Update(void) {
     Minicam_CalcCamPos();
     ObstacleCamEnd = 0.0f;
     if (ObstacleCamBlendOutTime == 0.0f) {
-      ((ObsCamGameCamView *)GameCam)->b214 = 0xff;
+      ((GAMECAMERA_s *)GameCam)->b214 = 0xff;
       Minicam_ResetForNextCommand();
     }
     if (MiniCutCam == 0) {
@@ -2018,15 +1997,15 @@ void Minicam_Update(void) {
     } else {
       NUVEC delta;
       (*(MINICAM *)&MiniCam).distance =
-          NuVecDist(&((ObsCamGameCamView *)GameCam)->fe8,
+          NuVecDist(&((GAMECAMERA_s *)GameCam)->fe8,
                     (*(MINICAM *)&MiniCam).focus, &delta);
       (*(MINICAM *)&MiniCam).start_distance = (*(MINICAM *)&MiniCam).distance;
       (*(MINICAM *)&MiniCam).pitch =
-          ((ObsCamGameCamView *)GameCam)->f1f8 + 0x8000;
+          ((GAMECAMERA_s *)GameCam)->f1f8 + 0x8000;
       (*(MINICAM *)&MiniCam).start_pitch = (*(MINICAM *)&MiniCam).pitch;
-      (*(MINICAM *)&MiniCam).yaw = ((ObsCamGameCamView *)GameCam)->f1fc;
+      (*(MINICAM *)&MiniCam).yaw = ((GAMECAMERA_s *)GameCam)->f1fc;
       (*(MINICAM *)&MiniCam).start_yaw = (*(MINICAM *)&MiniCam).yaw;
-      (*(MINICAM *)&MiniCam).position = ((ObsCamGameCamView *)GameCam)->f11c;
+      (*(MINICAM *)&MiniCam).position = ((GAMECAMERA_s *)GameCam)->position;
       Minicam_ResetForNextCommand();
     }
     return;
@@ -2042,7 +2021,7 @@ void Minicam_Update(void) {
     Minicam_CalcCamPos();
     ObstacleCamEnd = ObstacleCamTime;
     if (ObstacleCamBlendOutTime == 0.0f) {
-      ((ObsCamGameCamView *)GameCam)->b214 = 0xff;
+      ((GAMECAMERA_s *)GameCam)->b214 = 0xff;
       Minicam_ResetForNextCommand();
     }
     Minicam_ResetForNextCommand();
@@ -2058,7 +2037,7 @@ void Minicam_Update(void) {
       (*(MINICAM *)&MiniCam).yaw = yaw;
       (*(MINICAM *)&MiniCam).roll = roll;
       Minicam_ClearDeltas();
-      ((ObsCamGameCamView *)GameCam)->b214 = 0xff;
+      ((GAMECAMERA_s *)GameCam)->b214 = 0xff;
     } else {
       if (pitch_rate == 0) {
         (*(MINICAM *)&MiniCam).target_pitch = pitch;
@@ -2116,7 +2095,7 @@ void GameCameraMakeMiniCut3(i32 flags, f32 distance, i32 pitch, i32 yaw,
                             f32 blend_time, f32 hold_time, f32 max_time,
                             i32 borders, i32 spline, i8 mode, i8 easing) {
   f32 remaining;
-  ((ObsCamGameCamView *)GameCam)->f1bc = ((ObsCamGameCamView *)GameCam)->f1c0;
+  ((GAMECAMERA_s *)GameCam)->blend_time = ((GAMECAMERA_s *)GameCam)->blend_duration;
   (*(MINICAM *)&MiniCam).borders = borders;
   if (flags & 0x200) {
     if ((flags & 0x80) && focus != NULL) {

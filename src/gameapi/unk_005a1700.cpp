@@ -229,13 +229,7 @@ struct PlayCorner {
   NUVEC far_point;
 };
 #include "../nu2api/numath/numtx.h"
-struct PlayCam {
-  u8 pad0[0x78];
-  numtx_s target_mtx;
-  numtx_s render_mtx;
-  u8 pad_f8[0x24];
-  NUVEC position;
-};
+#include "playcam.h"
 extern f32 PANEL3DMULX;
 extern f32 PANEL3DMULY;
 NUVEC PlayPlaneCorners[4] = {{-0.85f, 0.85f, 1.0f},

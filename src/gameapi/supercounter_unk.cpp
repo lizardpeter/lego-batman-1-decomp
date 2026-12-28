@@ -23,6 +23,7 @@
 #include "gizturret_unk_api.h"
 #include "area_unk.h"
 #include "pickuplevellist_s.h"
+#include "sc_mini.h"
 
 struct LEVELDATA;
 struct AREADATA_s;
@@ -145,11 +146,6 @@ struct SC_PICKUP {
   char name[0x18];
   i16 level_index;
   u8 pad1a[0x34 - 0x2e];
-};
-struct SC_MINI {
-  char name[8];
-  i16 level;
-  i16 pad;
 };
 struct PICKUPLEVELLIST_s;
 extern PICKUPLEVELLIST_s *g_unk00aca8fc;

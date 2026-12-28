@@ -72,16 +72,26 @@ typedef struct PUZZLE_s {
   f32 f50; // 0x50
   union {
     struct {
-      u16 active : 1; // 0x54:0, 0
-      u16 visible : 1; // 0x54:1, 1, bit 1
-      u16 solved : 1; // 0x54:2, 2, bit 2
-      u16 b3 : 3; // 0x54:3, 3, bits 3-5
-      u16 b6 : 4; // 0x54:6, 6, bits 6-9
+      u16 active : 1; // 0x54:0, 0, 0, 0
+      u16 visible : 1; // 0x54:1, 1, 1, 1, bit 1
+      u16 solved : 1; // 0x54:2, 2, 2, 2, bit 2
+      u16 b3 : 3; // 0x54:3, 3, 3, 3, bits 3-5
+      u16 b6 : 4; // 0x54:6, 6, 6, 6, bits 6-9
     };
     u16 f54; // 0x54
+    struct {
+      u16 : 3;
+      u16 b3_54_3 : 1; // 0x54:3
+      u16 b4 : 1; // 0x54:4
+      u16 b5 : 1; // 0x54:5
+      u16 : 4;
+      u16 count : 4; // 0x54:10
+      u16 b14 : 1; // 0x54:14
+      u16 b15 : 1; // 0x54:15
+    };
   };
   u16 s56; // 0x56
-  u8 pad_58[0x5a - 0x58];
+  u16 f58; // 0x58
   u16 s5a; // 0x5a
   u16 s5c; // 0x5c, angle
   u16 s5e; // 0x5e
@@ -102,18 +112,27 @@ typedef struct PUZZLE_s {
     };
     u8 src[4][9]; // 0x6b
     struct {
-      u8 pad_6b_[0x8b - 0x6b];
+      u8 pad_6b_[0x86 - 0x6b];
+      i8 cells[4]; // 0x86
+      u8 b8a; // 0x8a
       signed char f8b; // 0x8b
       signed char f8c; // 0x8c
       signed char f8d; // 0x8d
+      u8 b8e; // 0x8e
     };
   };
-  signed char f8f; // 0x8f
+  union {
+    signed char f8f; // 0x8f
+    u8 b8f; // 0x8f
+  };
   union {
     u8 b90; // 0x90
     signed char f90; // 0x90
   };
-  signed char f91; // 0x91
+  union {
+    signed char f91; // 0x91
+    u8 b91; // 0x91
+  };
   u8 pad_92[0x94 - 0x92];
 } PUZZLE;
 
@@ -151,16 +170,9 @@ void Puzzle_PreLoad(void *world_ptr, void *unused) {
 
 static f32 g_unk00968a6c = 0.2f;
 
-struct Unk6764f0Obj {
-  char pad0[0x50];
-  f32 f50;
-  u16 f54;
-  char pad56[0xc];
-  u8 b62[9];
-};
 
 // FUNCTION: LEGOBATMAN 0x006764d0
-void Unk_006764d0(void *unused, Unk6764f0Obj *o) {
+void Unk_006764d0(void *unused, PUZZLE_s *o) {
   if (o != NULL) {
     for (i32 i = 0; i < 9; i++)
       o->b62[i] = (u8)i;
@@ -168,7 +180,7 @@ void Unk_006764d0(void *unused, Unk6764f0Obj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006764f0
-void Unk_006764f0(void *unused, Unk6764f0Obj *o) {
+void Unk_006764f0(void *unused, PUZZLE_s *o) {
   if (o != NULL) {
     for (i32 i = 0; i < 9; i++) {
       o->b62[i] = (u8)i;
@@ -186,27 +198,14 @@ struct Unk676750Obj {
   i32 Check();
 };
 
-struct Unk676520Obj {
-  u8 pad0[0x62];
-  u8 grid[9]; // 0x62
-  u8 pad6b[0x8a - 0x6b];
-  u8 b8a;
-  u8 pad8b;
-  u8 b8c;
-  u8 b8d;
-  u8 b8e;
-  u8 b8f;
-  u8 pad90;
-  u8 b91;
-};
 
 // FUNCTION: LEGOBATMAN 0x00676520
-static void Unk_FindGridEight(Unk676520Obj *o) {
+static void Unk_FindGridEight(PUZZLE_s *o) {
   if (o != NULL) {
     int row, col, idx = 0;
     for (row = 0; row < 3; row++) {
       for (col = 0; col < 3; col++) {
-        if (o->grid[idx] == 8) {
+        if (o->b62[idx] == 8) {
           o->b8a = idx;
           o->b8d = row;
           o->b8f = row;
@@ -498,38 +497,6 @@ extern i32 GAMEPAD_DRIGHT;
 // GLOBAL: LEGOBATMAN 0x00968a78
 static f32 g_unk00968a78 = 0.9f;
 
-struct Unk676fc0Part {
-  char pad0[0x10];
-  nuvec_s pos; // 0x10
-  char pad1c[0x18];
-  nuvec_s target; // 0x34
-  char pad40[0x10];
-  f32 f50;       // 0x50
-  u16 b0 : 1;    // 0x54
-  u16 b1 : 1;    // 0x54 bit 1
-  u16 b2 : 1;    // 0x54 bit 2
-  u16 b3 : 1;    // 0x54 bit 3
-  u16 b4 : 1;    // 0x54 bit 4
-  u16 b5 : 1;    // 0x54 bit 5
-  u16 state : 4; // 0x54 bits 6-9
-  u16 count : 4; // 0x54 bits 10-13
-  u16 b14 : 1;   // 0x54 bit 14
-  u16 b15 : 1;   // 0x54 bit 15
-  u16 f56;       // 0x56
-  u16 f58;       // 0x58
-  char pad5a[0x8];
-  i8 board[9]; // 0x62
-  char pad6b[0x1b];
-  i8 cells[4]; // 0x86
-  i8 blank;    // 0x8a
-  i8 step;     // 0x8b
-  i8 x;        // 0x8c
-  i8 y;        // 0x8d
-  i8 prev_x;   // 0x8e
-  i8 prev_y;   // 0x8f
-  i8 from;     // 0x90
-  u8 piece;    // 0x91
-};
 
 #define PAD_AT(o) SF_AT(o, 0x112c, char *)
 // A direction counts when it is held or was just pressed.
@@ -543,12 +510,12 @@ struct Unk676fc0Part {
 // Steps the puzzle `obj` is using (its part at +0x9bc): moves the cursor with
 // the pad, then slides the picked piece / plays the solve animation.
 // FUNCTION: LEGOBATMAN 0x00676a00
-static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
+static void FUN_00676a00(char *obj, PUZZLE_s *part) {
   nuvec_s delta = g_unk00ab056c.v000_2;
   i32 left, right, up, down;
   if (obj != NULL && part != NULL) {
-    if (part->b0) {
-      NuVecSub((NUVEC *)&delta, (NUVEC *)&part->target, (NUVEC *)&part->pos);
+    if (part->active) {
+      NuVecSub((NUVEC *)&delta, (NUVEC *)&part->v34, (NUVEC *)&part->pos);
       f32 radius = NuVecMagXZ(&delta);
       AIAntinodeCreateSingleFrame((NUVEC *)&part->pos, radius);
     }
@@ -570,69 +537,69 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
     if (up && down) {
       up = down = 0;
     }
-    switch (part->state) {
+    switch (part->b6) {
     case 0:
       if (part->f50 <= 0.0f) {
-        i8 ox = part->x;
-        i8 oy = part->y;
+        i8 ox = part->f8c;
+        i8 oy = part->f8d;
         if (g_unk00968a7c != 0) {
           if (left) {
-            part->x = PUZZLE_DEC(part->x);
+            part->f8c = PUZZLE_DEC(part->f8c);
             goto stepped;
           }
           if (right) {
-            part->x = PUZZLE_INC(part->x);
+            part->f8c = PUZZLE_INC(part->f8c);
             goto stepped;
           }
           if (up) {
-            part->y = PUZZLE_DEC(part->y);
+            part->f8d = PUZZLE_DEC(part->f8d);
             goto stepped;
           }
           if (down) {
-            part->y = PUZZLE_INC(part->y);
+            part->f8d = PUZZLE_INC(part->f8d);
             goto stepped;
           }
           return;
         } else {
           if (left) {
-            part->x = PUZZLE_INC(part->x);
+            part->f8c = PUZZLE_INC(part->f8c);
           } else if (right) {
-            part->x = PUZZLE_DEC(part->x);
+            part->f8c = PUZZLE_DEC(part->f8c);
           } else if (up) {
-            part->y = PUZZLE_INC(part->y);
+            part->f8d = PUZZLE_INC(part->f8d);
           } else if (down) {
-            part->y = PUZZLE_DEC(part->y);
+            part->f8d = PUZZLE_DEC(part->f8d);
           } else {
             return;
           }
         }
       stepped:
-        if (part->x != ox || part->y != oy) {
-          part->prev_x = ox;
-          i32 slot = part->y * 3 + part->x;
-          part->prev_y = oy;
-          part->piece = part->board[slot];
-          part->from = part->blank;
-          part->step = slot;
+        if (part->f8c != ox || part->f8d != oy) {
+          part->f8e = ox;
+          i32 slot = part->f8d * 3 + part->f8c;
+          part->f8f = oy;
+          part->b91 = part->grid[slot];
+          part->f90 = part->f8a;
+          part->f8b = slot;
           part->f50 = g_unk00968a6c;
         }
       } else {
         part->f50 -= FRAMETIME;
-        if (!part->b2) {
+        if (!part->solved) {
           if (part->f50 <= 0.0f) {
-            part->board[part->from] = part->piece;
-            part->blank = part->step;
-            part->board[part->blank] = -1;
+            part->grid[part->f90] = part->b91;
+            part->f8a = part->f8b;
+            part->grid[part->f8a] = -1;
             part->f50 = 0.0f;
-            part->piece = 0xff;
+            part->b91 = 0xff;
             if (((Unk676750Obj *)part)->Check()) {
-              part->b2 = 1;
+              part->solved = 1;
               part->f50 = g_unk00968a6c;
             }
           }
         } else if (part->f50 <= 0.0f) {
           part->f50 = 0.0f;
-          part->b0 = 0;
+          part->active = 0;
         }
       }
       break;
@@ -642,8 +609,8 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
         if (part->f50 > 0.0f) {
           part->f50 -= FRAMETIME;
           if (part->f50 <= g_unk00968a78 * 0.5) {
-            if (part->step != -1) {
-              u8 bit = 1 << part->step;
+            if (part->f8b != -1) {
+              u8 bit = 1 << part->f8b;
               if (!(g_unk00ad2a70 & bit)) {
                 g_unk00ad2a70 |= bit;
                 GameAudio_PlaySfx(0xa2, &part->pos, 0, 0);
@@ -651,19 +618,19 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
             }
           }
           if (part->f50 <= 0.0f) {
-            if (part->step == -1) {
+            if (part->f8b == -1) {
               part->f50 = g_unk00968a78;
-              part->step = 0;
+              part->f8b = 0;
             } else {
-              part->step++;
-              if (part->step == (i8)part->count) {
-                part->step = 0;
+              part->f8b++;
+              if (part->f8b == (i8)part->count) {
+                part->f8b = 0;
                 part->f50 = g_unk00968a70 * 0.5;
                 part->b5 = 0;
                 part->b14 = 1;
                 part->b15 = 0;
-                part->x = 1;
-                part->y = 1;
+                part->f8c = 1;
+                part->f8d = 1;
               } else {
                 part->f50 = g_unk00968a78;
               }
@@ -672,33 +639,33 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
         } else {
           part->b5 = 0;
           part->f50 = 0.0f;
-          part->step = 0;
+          part->f8b = 0;
         }
         break;
       case 0:
         if (!part->b14) {
           if (left) {
-            i32 ox = part->x;
-            part->x = PUZZLE_DEC(part->x);
-            if (ox != part->x) {
+            i32 ox = part->f8c;
+            part->f8c = PUZZLE_DEC(part->f8c);
+            if (ox != part->f8c) {
               goto moved;
             }
           } else if (right) {
-            i32 ox = part->x;
-            part->x = PUZZLE_INC(part->x);
-            if (ox != part->x) {
+            i32 ox = part->f8c;
+            part->f8c = PUZZLE_INC(part->f8c);
+            if (ox != part->f8c) {
               goto moved;
             }
           } else if (up) {
-            i32 oy = part->y;
-            part->y = PUZZLE_DEC(part->y);
-            if (oy != part->y) {
+            i32 oy = part->f8d;
+            part->f8d = PUZZLE_DEC(part->f8d);
+            if (oy != part->f8d) {
               goto moved;
             }
           } else if (down) {
-            i32 oy = part->y;
-            part->y = PUZZLE_INC(part->y);
-            if (oy != part->y) {
+            i32 oy = part->f8d;
+            part->f8d = PUZZLE_INC(part->f8d);
+            if (oy != part->f8d) {
             moved:
               GameAudio_PlaySfx(0xa6, &part->pos, 0, 0);
             }
@@ -716,21 +683,21 @@ static void FUN_00676a00(char *obj, Unk676fc0Part *part) {
             part->b4 = 0;
             part->b5 = 1;
             part->f58 = 0;
-            part->f56 = 0;
-            part->step = -1;
+            part->s56 = 0;
+            part->f8b = -1;
             g_unk00ad2a70 = 0;
-          } else if (part->b3) {
-            part->b3 = 0;
+          } else if (part->b3_54_3) {
+            part->b3_54_3 = 0;
             part->b15 = 1;
-            part->f58 |= 1 << part->cells[part->step];
+            part->f58 |= 1 << part->cells[part->f8b];
             part->f50 = g_unk00968a70;
           } else {
             part->f50 = 0.0f;
           }
         }
         if (part->f50 == 0.0f && part->b15) {
-          part->b0 = 0;
-          part->b2 = 1;
+          part->active = 0;
+          part->solved = 1;
         }
         break;
       }
@@ -759,7 +726,7 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
   had = (SF_AT(obj, 0x1418, u32) >> 0x14) & 1;
   SF_AT(obj, 0x1418, u32) &= 0xffefffff;
   if (SF_AT(obj, 0x9db, i8) == g_unk00960564) {
-    Unk676fc0Part *part;
+    PUZZLE_s *part;
     if ((PlayerItems_GetAllCarriedItemFlags((GameObject_s *)obj) & 0x100000) !=
         0) {
       i32 slot;
@@ -775,35 +742,35 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
         return;
       }
       SF_AT(obj, 0x98c, f32) += FRAMETIME;
-      part = SF_AT(obj, 0x9bc, Unk676fc0Part *);
-      if (part != NULL && (!part->b2 || part->b0) &&
+      part = SF_AT(obj, 0x9bc, PUZZLE_s *);
+      if (part != NULL && (!part->solved || part->active) &&
           (SF_AT(SF_AT(obj, 0x112c, char *), 8, u32) & ((u32)GAMEPAD_TAG)) ==
               0) {
         if (hold == 0 && b == 0 && a == 0) {
           FUN_00676a00(obj, part);
         } else {
-          switch (part->state) {
+          switch (part->b6) {
           case 0:
             if (part->b5 < 3) {
               Unk_CopySlot((PUZZLE_s *)part, 2 - part->b5);
-              SF_AT(obj, 0x9bc, Unk676fc0Part *)->b5 -= 1;
+              SF_AT(obj, 0x9bc, PUZZLE_s *)->b5 -= 1;
             } else {
-              Unk_006764f0(world, (Unk6764f0Obj *)part);
+              Unk_006764f0(world, (PUZZLE_s *)part);
             }
             break;
           case 1: {
-            Unk676fc0Part *p = SF_AT(obj, 0x9bc, Unk676fc0Part *);
+            PUZZLE_s *p = SF_AT(obj, 0x9bc, PUZZLE_s *);
             if ((hold != 0 || a != 0 || b != 0) && p->f50 == 0.0f) {
-              i32 cell = p->y * 3 + p->x;
-              if (cell == p->cells[p->step]) {
+              i32 cell = p->f8d * 3 + p->f8c;
+              if (cell == p->cells[p->f8b]) {
                 p->f50 = g_unk00968a74;
-                p->f56 |= 1 << cell;
-                if (p->step == (i8)(p->count - 1)) {
-                  p->b3 = 1;
+                p->s56 |= 1 << cell;
+                if (p->f8b == (i8)(p->count - 1)) {
+                  p->b3_54_3 = 1;
                   GameAudio_PlaySfx(0xa5, &p->pos, 0, 0);
                 } else {
                   GameAudio_PlaySfx(0xa3, &p->pos, 1, 0);
-                  p->step += 1;
+                  p->f8b += 1;
                 }
               } else {
                 p->b4 = 1;
@@ -821,15 +788,15 @@ void FUN_00676fc0(GameObject_s *obj_, i32 hold) {
         if (part != NULL) {
           part->f50 = g_unk00968a74;
           part->f58 = 0;
-          part->f56 = 0;
-          part->step = -1;
+          part->s56 = 0;
+          part->f8b = -1;
           g_unk00ad2a70 = 0;
           part->b4 = 0;
           part->b5 = 1;
         }
       }
-      part = SF_AT(obj, 0x9bc, Unk676fc0Part *);
-      if (part != NULL && part->b2) {
+      part = SF_AT(obj, 0x9bc, PUZZLE_s *);
+      if (part != NULL && part->solved) {
         Hint_SetComplete(g_unk00960e28);
       }
       if (SF_AT(obj, 0x9db, i8) == -1) {
@@ -1527,7 +1494,7 @@ void Puzzles_PostLoadUnk006789c0(void *world_ptr, void *unused) {
       o->f91 = -1;
       o->f54 &= 0xbfff;
       Unk_00678950(world, o);
-      Unk_FindGridEight((Unk676520Obj *)o);
+      Unk_FindGridEight((PUZZLE_s *)o);
     }
     }
   }

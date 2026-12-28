@@ -12,13 +12,13 @@ struct BOLT_s;
 struct GIZMOSYS_s;
 struct nuvec_s;
 
-struct Unk0050df70Obstacle;
+struct GIZOBSTACLE_s;
 struct GIZMOBLOWUP_s;
 struct GRVObstacle;
 typedef struct GIZMO_s {
   union {
     void *object; // 0x0, the type's own record (TECHNO_s, GIZOBSTACLE_s, ...)
-    Unk0050df70Obstacle *object_0; // 0x0
+    GIZOBSTACLE_s *object_0; // 0x0
     GIZMOBLOWUP_s *blowup; // 0x0
     GRVObstacle *obstacle; // 0x0
   };

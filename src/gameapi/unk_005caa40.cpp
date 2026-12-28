@@ -72,6 +72,7 @@ void Unk_InlineUser_005caa40(f32 *v, f32 a, i32 i) {
 #include "../batman/worldinfo_unk.h"
 #include "utilities_unk_vars.h"
 #include "addpart_unk.h"
+#include "bolts_unk_types.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -337,7 +338,7 @@ void FUN_005caf40(GIZBUILDIT_s *self, void *o) {
     i32 i = self->built_object_count;
     if (i >= (i32)self->anim_object_count)
       i = self->anim_object_count - 1;
-    SetHeadTarget((HeadObj *)o, (nuvec_s *)(self->entries[i]->p24 + 0x30), 0,
+    SetHeadTarget((GameObject_s *)o, (nuvec_s *)(self->entries[i]->p24 + 0x30), 0,
                   2.0f, 1.0f, 2.0f);
   }
 }
@@ -1858,11 +1859,6 @@ ADDGIZMOTYPE *GizBuildIts_RegisterGizmo(i32 type_id) {
   return &addtype;
 }
 
-struct BuildItMoveBoltSys {
-  char pad0[0xc];
-  void (*stop_targeting)(GameObject_s *player, nuvec_s *position,
-                         i32 flag); // 0x0c
-};
 struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
 extern BTSys_s *BoltSys;
@@ -1888,8 +1884,8 @@ void BuildIt_MoveCode(GameObject_s *player) {
     return;
   }
   if (player->b9db == g_unk009604c8) {
-    if (((BuildItMoveBoltSys *)BoltSys)->stop_targeting != NULL) {
-      ((BuildItMoveBoltSys *)BoltSys)->stop_targeting(player, &player->v80, 1);
+    if (((BTSys_s *)BoltSys)->stop_targeting_c != NULL) {
+      ((BTSys_s *)BoltSys)->stop_targeting_c(player, &player->v80, 1);
     }
     if (player->techno == NULL) {
       return;

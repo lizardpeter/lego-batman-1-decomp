@@ -54,6 +54,7 @@ struct LEVELSFXENTRY_s {
   u8 pad0f;
 };
 #include "../batman/leveldata_unk.h"
+#include "../batman/apicharsys_s.h"
 
 struct AISYS_s;
 struct GIZMOSYS_s;
@@ -194,15 +195,6 @@ void PlaySfxById(i32 sfx_id, nuvec_s *position);
 extern u16 g_unk009364b8;
 extern i32 g_unk009604ac;
 
-struct UnkCharSysView {
-  char pad0[0xc];
-  i32 f0c;
-  i32 f10;
-  char pad14[0x14];
-  i32 f28;
-  i32 f2c;
-  i32 f30;
-};
 extern "C" void *memset(void *p, int v, u32 n);
 extern i32 g_unk009629c4;
 extern i32 g_unk00aca34c;
@@ -229,9 +221,9 @@ i32 FUN_0059f0a0(i32 force) {
   WorldInfo[1].buf100.addr = mid;
   WorldInfo[1].buf104.addr = mid;
   memset((void *)base, 0, end - base);
-  ((UnkCharSysView *)apicharsys)->f10 = ((UnkCharSysView *)apicharsys)->f0c;
-  ((UnkCharSysView *)apicharsys)->f30 = ((UnkCharSysView *)apicharsys)->f28;
-  ((UnkCharSysView *)apicharsys)->f2c = ((UnkCharSysView *)apicharsys)->f30;
+  ((APICHARSYS_s *)apicharsys)->count = ((APICHARSYS_s *)apicharsys)->f0c;
+  ((APICHARSYS_s *)apicharsys)->f30 = ((APICHARSYS_s *)apicharsys)->f28;
+  ((APICHARSYS_s *)apicharsys)->f2c = ((APICHARSYS_s *)apicharsys)->f30;
   return 1;
 }
 
@@ -1550,8 +1542,8 @@ extern i32 g_unk00963088;
 extern i32 g_unk00963094;
 struct LEVELDATA_s;
 extern LEVELDATA_s *NewLData;
-struct World004afd60;
-i32 (*g_unk00a97bb4)(World004afd60 *world);
+struct WORLDINFO_s;
+i32 (*g_unk00a97bb4)(WORLDINFO_s *world);
 extern i32 MiniCutCam;
 
 struct PlrA {

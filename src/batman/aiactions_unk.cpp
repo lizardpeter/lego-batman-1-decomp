@@ -10994,7 +10994,7 @@ i32 Action_FaceCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (cam != 0) {
     packet->movement_look_target = (nuvec_s *)&cam->m30;
     if (process->hold_special_button != 0)
-      SetHeadTarget((HeadObj *)obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
+      SetHeadTarget((GameObject_s *)obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
   }
   if (process->action_timer > 0.0f) {
     process->action_timer -= time;
@@ -12514,7 +12514,7 @@ i32 Batman_Action_FaceLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   AILOCATOR_s *locator = (AILOCATOR_s *)process->action_data_3;
   if (locator != 0) {
     packet->movement_look_target = (nuvec_s *)((u8 *)locator + 0x10);
-    SetHeadTarget((HeadObj *)obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
+    SetHeadTarget((GameObject_s *)obj, obj->look_target, 7, 1.0f, 0.0f, 0.0f);
   }
   if (process->action_timer > 0.0f) {
     process->action_timer -= time;

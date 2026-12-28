@@ -8,24 +8,31 @@
 struct nuinstanim_s;
 struct GAMEANIMSET_s;
 
+struct OBSTACLEANIM_s;
 typedef struct GAMEANIMOBJ_s {
-  struct GAMEANIMOBJ_s *next;  // 0x00
-  nuhspecial_s special;        // 0x04
-  nuinstanim_s *instance_anim; // 0x10
-  void *animation;             // 0x14
-  f32 start_frame;             // 0x18
-  f32 end_frame;               // 0x1c
+  struct GAMEANIMOBJ_s *next; // 0x0
+  nuhspecial_s special; // 0x4
+  union {
+    nuinstanim_s *instance_anim; // 0x10
+    struct OBSTACLEANIM_s *anim; // 0x10
+  };
+  void *animation; // 0x14
+  f32 start_frame; // 0x18
+  f32 end_frame; // 0x1c
   union {
     u16 serialized_flags; // 0x20, as the .giz file has them
-    u8 flags20;           // 0x20
+    u8 flags20; // 0x20
     struct {
-      u16 f0 : 3;
-      u16 check_visibility : 1; // bit 3
-      u16 f4 : 12;
+      u16 f0 : 3; // 0x20:0
+      u16 check_visibility : 1; // 0x20:3, bit 3
+      u16 f4 : 12; // 0x20:4
     };
   };
-  u16 no_visi_test : 1; // 0x22 bit 0
-  void *object_data;    // 0x24
+  u16 no_visi_test : 1; // 0x22:0, bit 0
+  union {
+    void *object_data; // 0x24
+    i16 *object_data_24; // 0x24
+  };
 } GAMEANIMOBJ;
 
 typedef struct GAMEANIMOBJPOOL_s {

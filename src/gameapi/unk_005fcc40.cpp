@@ -99,18 +99,27 @@ void Unk_InlineUser_005fcc40(f32 *v, f32 a, i32 i) {
 #include "gameobject_unk.h"
 #include <stddef.h>
 
-typedef struct ZIPUP_s {
-  numtx_s lower_mtx; // 0x0
-  numtx_s upper_mtx; // 0x40
-  char name[0x10]; // 0x80
+struct GameObject_s;
+struct Unk5fd7a0Ent {
   union {
+    char pad0[0x24 * 4]; // 0x0
+    numtx_s lower_mtx; // 0x0
     struct {
-      nuvec_s lower_position; // 0x90
-      nuvec_s hook_origin; // 0x9c
+      u8 pad_0[0x40 - 0x0];
+      numtx_s upper_mtx; // 0x40
+      char name[0x10]; // 0x80
     };
-    nuvec_s pos[2]; // 0x90
   };
-  nuvec_s upper_position; // 0xa8
+  union {
+    f32 pos[9]; // 0x90
+    nuvec_s pos_90[2]; // 0x90
+    nuvec_s lower_position; // 0x90
+    struct {
+      u8 pad_90[0x9c - 0x90];
+      nuvec_s hook_origin; // 0x9c
+      nuvec_s upper_position; // 0xa8
+    };
+  };
   u16 hook_x_rotation; // 0xb4
   u16 hook_y_rotation; // 0xb6
   nuvec_s hook_position; // 0xb8
@@ -121,45 +130,53 @@ typedef struct ZIPUP_s {
   u16 direction; // 0xe2
   u16 facing_angle; // 0xe4
   u8 pad_e6[0xe8 - 0xe6];
-  u16 config0 : 1; // 0xe8:0
-  u16 config1 : 1; // 0xe8:1
-  u16 config2 : 1; // 0xe8:2
-  u16 has_upper : 1; // 0xe8:3, bit 3
-  u16 config4 : 1; // 0xe8:4
-  u16 config5 : 1; // 0xe8:5
-  u16 active : 1; // 0xe8:6, bit 6
-  u16 visible : 1; // 0xe8:7, bit 7
-  u16 in_use : 1; // 0xe8:8, bit 8
-  u16 b9 : 1; // 0xe8:9
-  u16 b10 : 1; // 0xe8:10, bit 10
+  union {
+    u16 flags; // 0xe8
+    struct {
+      u16 config0 : 1; // 0xe8:0
+      u16 config1 : 1; // 0xe8:1
+      u16 config2 : 1; // 0xe8:2
+      u16 has_upper : 1; // 0xe8:3
+      u16 config4 : 1; // 0xe8:4
+      u16 config5 : 1; // 0xe8:5
+      u16 active : 1; // 0xe8:6
+      u16 visible : 1; // 0xe8:7
+      u16 in_use : 1; // 0xe8:8
+      u16 b9 : 1; // 0xe8:9
+      u16 b10 : 1; // 0xe8:10
+    };
+  };
   u8 pad_ea[0xec - 0xea];
   union {
+    f32 lim[2]; // 0xec
+    f32 lower_ground_height; // 0xec
     struct {
-      f32 lower_ground_height; // 0xec
+      u8 pad_ec[0xf0 - 0xec];
       f32 upper_ground_height; // 0xf0
     };
-    f32 y[2]; // 0xec
   };
   union {
+    u16 rotx[2]; // 0xf4
+    u16 lower_x_rotation; // 0xf4
     struct {
-      u16 lower_x_rotation; // 0xf4
+      u8 pad_f4[0xf6 - 0xf4];
       u16 upper_x_rotation; // 0xf6
     };
-    u16 rotx[2]; // 0xf4
   };
   union {
+    u16 rotz[2]; // 0xf8
+    u16 lower_z_rotation; // 0xf8
     struct {
-      u16 lower_z_rotation; // 0xf8
+      u8 pad_f8[0xfa - 0xf8];
       u16 upper_z_rotation; // 0xfa
     };
-    u16 rotz[2]; // 0xf8
   };
   i16 lower_sfx; // 0xfc
   i16 upper_sfx; // 0xfe
   u8 lower_b100; // 0x100
   u8 upper_b101; // 0x101
   u8 pad_102[0x104 - 0x102];
-} ZIPUP;
+};
 
 typedef struct ZIPUPPROGRESS_s {
   u32 active[1];  // 0x00
@@ -200,7 +217,7 @@ ZIPUPSTATE *ZipUp_State = (ZIPUPSTATE *)&ZipUp_State_Default;
 static char *ZipUp_OutputNames[2] = {"Active", "InUse"};
 
 // FUNCTION: LEGOBATMAN 0x005fd040
-static void ZipUp_RestartSfx(ZIPUP *zipup) {
+static void ZipUp_RestartSfx(Unk5fd7a0Ent *zipup) {
   if (zipup->lower_sfx != -1) {
     DeletePlatinst(zipup->lower_sfx);
     zipup->lower_sfx = -1;
@@ -221,7 +238,7 @@ static void ZipUp_RestartSfx(ZIPUP *zipup) {
 i32 ZipUp_ActivateRev(GIZMO *gizmo, i32 value, i32 query) {
   if (gizmo == NULL)
     return 0;
-  ZIPUP *zipup = (ZIPUP *)gizmo->object;
+  Unk5fd7a0Ent *zipup = (Unk5fd7a0Ent *)gizmo->object;
   if (zipup == NULL)
     return 0;
   if (query & 1)
@@ -302,14 +319,14 @@ void *ZipUps_ReserveBufferSpace(void *world_ptr) {
   world->zipup_count = 0;
   if (world->current_level->max_zipups > 0) {
     world->buf104.addr = (world->buf104.addr + 3) & ~3;
-    world->zipups = (ZIPUP *)world->buf104.void_ptr;
-    world->buf104.addr += world->current_level->max_zipups * sizeof(ZIPUP);
+    world->zipups = (Unk5fd7a0Ent *)world->buf104.void_ptr;
+    world->buf104.addr += world->current_level->max_zipups * sizeof(Unk5fd7a0Ent);
   }
   return world->zipups;
 }
 
 // FUNCTION: LEGOBATMAN 0x005fd4e0
-static void ZipUp_ResetUnk005fd4e0(ZIPUP *zipup) {
+static void ZipUp_ResetUnk005fd4e0(Unk5fd7a0Ent *zipup) {
   NuVecRotateX(&zipup->hook_position, &ZipUp_State->hook_offset,
                zipup->hook_x_rotation);
   NuVecRotateY(&zipup->hook_position, &zipup->hook_position,
@@ -359,7 +376,7 @@ void ZipUps_Reset(void *world_ptr, void *unused, void *progress_ptr) {
   ZIPUPPROGRESS *progress = (ZIPUPPROGRESS *)progress_ptr;
   if (world == NULL)
     return;
-  ZIPUP *zipup = world->zipups;
+  Unk5fd7a0Ent *zipup = world->zipups;
   if (zipup == NULL)
     return;
   for (i32 i = 0; i < WORLD->zipup_count; i++, zipup++) {
@@ -390,33 +407,7 @@ struct Unk5fead0Tbl {
   i32 flag[1];
 };
 #include "../nu2api/numath/nuvec.h"
-struct Unk5fead0Locator {
-  char pad0[0x30];
-  nuvec_s translation;
-  f32 pad3c;
-};
-struct Unk5fead0Obj {
-  char pad0[0x50];
-  Unk5fead0Tbl *tbl;
-  Unk5fead0Mid *mid;
-  char pad58[0x80 - 0x58];
-  f32 x80, y84, z88;
-  char pad8c[0xb0 - 0x8c];
-  f32 yb0;
-  char padb4[0x258 - 0xb4];
-  u8 flag258;
-  char pad259[0xb98 - 0x259];
-  Unk5fead0Locator locators[1];
-};
 
-struct Unk5fd7a0Ent {
-  char pad0[0x24 * 4];
-  f32 pos[9];
-  char pad_b4[0xe8 - 0xb4];
-  u16 flags;
-  f32 lim[2];
-  char pad_f4[0x104 - 0xf4];
-};
 struct Unk5fd7a0Mid {
   char pad0[0x24];
   struct {
@@ -566,7 +557,7 @@ struct ZipUpMoveObj {
   u8 pad99c[0x9a0 - 0x99c];
   f32 airborne_action_timer; // 0x9a0
   u8 pad9a4[0x9bc - 0x9a4];
-  ZIPUP *zipup; // 0x9bc
+  Unk5fd7a0Ent *zipup; // 0x9bc
   u8 pad9c0[0x9c8 - 0x9c0];
   i16 saved_pitch; // 0x9c8
   u8 pad9ca[0x9d0 - 0x9ca];
@@ -650,7 +641,7 @@ static f32 ZipUpSwingDuration = 1.5f;
 
 static inline i16 NuACos(f32 cosine) { return 0x4000 - NuASin(cosine); }
 
-static inline i32 ZipUpFree(ZIPUP *zipup) {
+static inline i32 ZipUpFree(Unk5fd7a0Ent *zipup) {
   if (zipup == NULL) {
     return 0;
   }
@@ -669,7 +660,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
   nuvec_s offset;
   nuvec_s end_offset;
   nuvec_s direction;
-  ZIPUP *zipup;
+  Unk5fd7a0Ent *zipup;
   nuvec_s *hook;
   nuvec_s *destination;
   i32 endpoint;
@@ -821,7 +812,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
     if (zipup->config0) {
       if (object->context_timer >= ZipUpSwingDuration) {
         // Through its address: a plain object->zipup reuses the loaded zipup.
-        ZIPUP **slot = &object->zipup;
+        Unk5fd7a0Ent **slot = &object->zipup;
         object->context_timer = 0.0f;
         object->character_context = -1;
         (*slot)->occupant = NULL;
@@ -909,7 +900,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
       }
     }
   }
-  zipup = (ZIPUP *)FUN_005fd7a0(
+  zipup = (Unk5fd7a0Ent *)FUN_005fd7a0(
       (WORLDINFO_s *)WORLD, &object->lower_position,
       object->collision_radius, NULL, &endpoint, (u8 *)object);
   if (NetCharMatches((NetCharView *)object, g_unk0096055c)) {
@@ -1045,28 +1036,28 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
                &object->zipup->rider_target_position);
     }
   } else {
-    SetHeadTarget((HeadObj *)object_, &zipup->hook_origin, 5, 2.0f, 1.0f, 2.0f);
+    SetHeadTarget((GameObject_s *)object_, &zipup->hook_origin, 5, 2.0f, 1.0f, 2.0f);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x005fead0
-static void FUN_005fead0(Unk5fead0Obj *obj, nuvec_s *out) {
+static void FUN_005fead0(GameObject_s *obj, nuvec_s *out) {
   i32 joint;
 
-  Unk5fead0Inner *in = obj->mid->inner;
+  Unk5fead0Inner *in = obj->mid_54____->inner;
   if ((joint = in->idx20a) != -1 && obj->tbl->flag[joint] != 0 &&
-      obj->flag258 != 0) {
-    *out = obj->locators[joint].translation;
+      obj->b258 != 0) {
+    *out = obj->locators_b98[joint].translation;
   } else if ((joint = in->idx1f0) != -1 && obj->tbl->flag[joint] != 0 &&
-             obj->flag258 != 0) {
-    *out = obj->locators[joint].translation;
+             obj->b258 != 0) {
+    *out = obj->locators_b98[joint].translation;
   } else if ((joint = in->idx1ec) != -1 && obj->tbl->flag[joint] != 0 &&
-             obj->flag258 != 0) {
-    *out = obj->locators[joint].translation;
+             obj->b258 != 0) {
+    *out = obj->locators_b98[joint].translation;
   } else {
-    out->x = obj->x80;
-    out->y = obj->y84 + obj->yb0;
-    out->z = obj->z88;
+    out->x = obj->v80.x;
+    out->y = obj->v80.y + obj->collision_height;
+    out->z = obj->v80.z;
   }
 }
 
@@ -1076,7 +1067,7 @@ void ZipUps_Update(void *world_ptr, void *unused, f32 dt) {
   if (world == NULL)
     return;
   ZipUp_State->flags &= ~2;
-  ZIPUP *zipup = world->zipups;
+  Unk5fd7a0Ent *zipup = world->zipups;
   if (zipup == NULL)
     return;
   if (AvailableToPlayer(0x100000, 0, 0, -1, 0, 0))
@@ -1110,7 +1101,7 @@ i32 ZipUps_UpdateHint(HINT_s *hint) {
     return 0;
   if (world->area != NULL && (world->area->flags & 0x40))
     return 0;
-  ZIPUP *zipup = world->zipups;
+  Unk5fd7a0Ent *zipup = world->zipups;
   for (i32 i = 0; i < world->zipup_count; i++, zipup++) {
     if (zipup->config5) {
       for (i32 j = 0; j < 8; j++) {
@@ -1137,7 +1128,7 @@ i32 ZipUps_UpdateHint(HINT_s *hint) {
 // FUNCTION: LEGOBATMAN 0x005fed80
 void ZipUp_Release(GameObject_s *obj) {
   if (obj->b9db == g_unk0096055c && obj->techno != NULL) {
-    ((ZIPUP *)obj->techno)->in_use = 0;
+    ((Unk5fd7a0Ent *)obj->techno)->in_use = 0;
     obj->techno = NULL;
   }
 }
@@ -1146,7 +1137,7 @@ void ZipUps_Draw(void *world, void *unused, f32 dt);
 
 
 // FUNCTION: LEGOBATMAN 0x005fedc0
-static void ZipUp_DrawFloorTarget(ZIPUP_s *z, i32 idx, WORLDINFO_s *world,
+static void ZipUp_DrawFloorTarget(Unk5fd7a0Ent *z, i32 idx, WORLDINFO_s *world,
                                   u16 angle, f32 alpha, i32 slot) {
   numtx_s mtx;
   nuvec_s v;
@@ -1158,9 +1149,9 @@ static void ZipUp_DrawFloorTarget(ZIPUP_s *z, i32 idx, WORLDINFO_s *world,
   NuMtxSetRotationY(&mtx, angle);
   NuMtxRotateZ(&mtx, z->rotz[b]);
   NuMtxRotateX(&mtx, z->rotx[b]);
-  v.x = z->pos[idx].x;
-  v.y = z->y[b];
-  v.z = z->pos[idx].z;
+  v.x = z->pos_90[idx].x;
+  v.y = z->lim[b];
+  v.z = z->pos_90[idx].z;
   NuMtxTranslate(&mtx, &v);
   NuSpecialDrawAtAlpha(&world->lev_objs[slot].special, &mtx, alpha);
 }
@@ -1172,7 +1163,7 @@ void ResetShadowMapRendering(void);
 // FUNCTION: LEGOBATMAN 0x005fee90
 void ZipUps_Draw(void *world_ptr, void *unused, f32 dt) {
   WORLDINFO_s *world = (WORLDINFO_s *)world_ptr;
-  ZIPUP *zipup;
+  Unk5fd7a0Ent *zipup;
   u16 spin;
   f32 alpha;
   i32 i;
@@ -1223,10 +1214,10 @@ void ZipUps_Draw(void *world_ptr, void *unused, f32 dt) {
       }
       st = ZipUp_State;
       if (st->sfx == -1) {
-        ZipUp_DrawFloorTarget((ZIPUP_s *)zipup, 0, world, spin, alpha,
+        ZipUp_DrawFloorTarget((Unk5fd7a0Ent *)zipup, 0, world, spin, alpha,
                               (i16)st->swirl_b);
         if (zipup->has_upper) {
-          ZipUp_DrawFloorTarget((ZIPUP_s *)zipup, 2, world, spin, alpha,
+          ZipUp_DrawFloorTarget((Unk5fd7a0Ent *)zipup, 2, world, spin, alpha,
                                 (i16)(ZipUp_State)->swirl_b);
         }
       }
@@ -1296,10 +1287,10 @@ void ZipUps_Draw(void *world_ptr, void *unused, f32 dt) {
       }
       if (zipup->config2) {
         st = ZipUp_State;
-        ZipUp_DrawFloorTarget((ZIPUP_s *)zipup, 0, world, spin, alpha,
+        ZipUp_DrawFloorTarget((Unk5fd7a0Ent *)zipup, 0, world, spin, alpha,
                               (i16)st->swirl_a);
         if (zipup->has_upper) {
-          ZipUp_DrawFloorTarget((ZIPUP_s *)zipup, 2, world, spin, alpha,
+          ZipUp_DrawFloorTarget((Unk5fd7a0Ent *)zipup, 2, world, spin, alpha,
                                 (i16)(ZipUp_State)->swirl_a);
         }
       }
@@ -1309,7 +1300,7 @@ void ZipUps_Draw(void *world_ptr, void *unused, f32 dt) {
 
 // FUNCTION: LEGOBATMAN 0x005ff4c0
 void ZipUp_Activate(GIZMO *gizmo, i32 active) {
-  ZIPUP *zipup = (ZIPUP *)gizmo->object;
+  Unk5fd7a0Ent *zipup = (Unk5fd7a0Ent *)gizmo->object;
   if (active) {
     zipup->direction = 0;
     zipup->active = 1;
@@ -1319,7 +1310,7 @@ void ZipUp_Activate(GIZMO *gizmo, i32 active) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005ff4f0
-static void ZipUp_SetVisible(ZIPUP *zipup, i32 visible) {
+static void ZipUp_SetVisible(Unk5fd7a0Ent *zipup, i32 visible) {
   zipup->visible = visible != 0;
   if (zipup->visible) {
     if (ZipUp_State->sfx == -1)
@@ -1343,7 +1334,7 @@ static void ZipUp_SetVisible(ZIPUP *zipup, i32 visible) {
 // FUNCTION: LEGOBATMAN 0x005ff5e0
 void ZipUp_SetVisibility(GIZMO *gizmo, i32 visible) {
   if (gizmo != NULL) {
-    ZIPUP *zipup = (ZIPUP *)gizmo->object;
+    Unk5fd7a0Ent *zipup = (Unk5fd7a0Ent *)gizmo->object;
     if (zipup != NULL)
       ZipUp_SetVisible(zipup, visible);
   }
@@ -1369,7 +1360,7 @@ void ZipUps_AddGizmos(GIZMOSYS_s *gizmo_sys, i32 type_id, void *world_ptr,
 
 // FUNCTION: LEGOBATMAN 0x005ff690
 char *ZipUp_GetGizmoName(GIZMO *gizmo) {
-  return gizmo != NULL ? ((ZIPUP *)gizmo->object)->name : NULL;
+  return gizmo != NULL ? ((Unk5fd7a0Ent *)gizmo->object)->name : NULL;
 }
 
 // FUNCTION: LEGOBATMAN 0x005ff6b0
@@ -1394,7 +1385,7 @@ void ZipUps_StoreProgress(void *world_ptr, void *unused, void *progress_ptr) {
     return;
   ZipUps_ClearProgress(NULL, progress);
   if (world != NULL && world->zipups != NULL) {
-    ZIPUP *zipup = world->zipups;
+    Unk5fd7a0Ent *zipup = world->zipups;
     for (i32 i = 0; i < world->zipup_count; i++, zipup++) {
       if (i >= 32)
         break;
@@ -1421,7 +1412,7 @@ i32 ZipUp_GetNumOutputs(GIZMO *gizmo) { return 2; }
 // FUNCTION: LEGOBATMAN 0x005ff7b0
 i32 ZipUp_GetOutput(GIZMO *gizmo, i32 output, i32 b) {
   if (gizmo != NULL) {
-    ZIPUP *zipup = (ZIPUP *)gizmo->object;
+    Unk5fd7a0Ent *zipup = (Unk5fd7a0Ent *)gizmo->object;
     switch (output) {
     case 0:
       if (zipup->active)
@@ -1606,9 +1597,9 @@ void FUN_005ffe80() {
   for (i32 i = 0; i < HIGHGAMEOBJECT; ++i, ++obj) {
     if (g_unk0096055c != -1 && obj->b9db == g_unk0096055c) {
       if (obj->b9df == 0) {
-        FUN_005fead0((Unk5fead0Obj *)obj, (nuvec_s *)vtx[0].pos);
+        FUN_005fead0((GameObject_s *)obj, (nuvec_s *)vtx[0].pos);
         vtx[0].col = 0xffffffff;
-        *(nuvec_s *)vtx[1].pos = ((ZIPUP *)obj->techno)->hook_position;
+        *(nuvec_s *)vtx[1].pos = ((Unk5fd7a0Ent *)obj->techno)->hook_position;
         if (obj->f98c < (f64)0.2f) {
           f32 fraction = (f32)(obj->f98c / (f64)0.2f);
           vtx[1].pos[0] =
@@ -1626,7 +1617,7 @@ void FUN_005ffe80() {
       vtx[0].col = 0xffffffff;
       vtx[1].col = 0xff808080;
       *(nuvec_s *)vtx[1].pos = *(nuvec_s *)((char *)obj + 0x94c);
-      FUN_005fead0((Unk5fead0Obj *)obj, (nuvec_s *)vtx[0].pos);
+      FUN_005fead0((GameObject_s *)obj, (nuvec_s *)vtx[0].pos);
       FUN_005ffa50((nuvec_s *)vtx[0].pos, (nuvec_s *)vtx[1].pos, 1.0f,
                    g_unk00aca5b0, obj->f98c, 0.2f, 3.5f, 1.0f);
     }

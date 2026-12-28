@@ -6,6 +6,7 @@
 #include "../nu2api/numath/nuvec.h"
 
 struct Unk5e9370Inner;
+struct GameObject_s;
 typedef struct bolt_s {        // size 0x138
   union {
     struct BoltTypeKw_s *type; // 0x0
@@ -15,6 +16,7 @@ typedef struct bolt_s {        // size 0x138
     struct BoltObj_s *owner; // 0x4
     char *owner_4; // 0x4
     Unk5e9370Inner *inner; // 0x4
+    GameObject_s *owner_4_; // 0x4
   };
   NUMTX orientation; // 0x8
   NUMTX effect_orientation; // 0x48
@@ -22,8 +24,13 @@ typedef struct bolt_s {        // size 0x138
   NUVEC previous_position; // 0x94
   NUVEC velocity; // 0xa0
   NUVEC direction; // 0xac
-  NUVEC ray_end; // 0xb8
-  f32 scale; // 0xc4
+  union {
+    struct {
+      NUVEC ray_end; // 0xb8
+      f32 scale; // 0xc4
+    };
+    char f_b8[0xc8 - 0xb8]; // 0xb8
+  };
   f32 time; // 0xc8
   f32 speed; // 0xcc
   f32 lifetime; // 0xd0
@@ -34,7 +41,14 @@ typedef struct bolt_s {        // size 0x138
   f32 floor_height; // 0xe4
   f32 reflection_height; // 0xe8
   f32 acceleration_y; // 0xec
-  unsigned __int64 flags; // 0xf0
+  union {
+    unsigned __int64 flags; // 0xf0
+    i32 target_arg; // 0xf0
+    struct {
+      u8 pad_f0[0xf4 - 0xf0];
+      u32 target_mask; // 0xf4
+    };
+  };
   u32 hit_flags; // 0xf8
   u16 surface_x_rotation; // 0xfc
   u16 surface_z_rotation; // 0xfe

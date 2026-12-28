@@ -895,9 +895,9 @@ i32 g_unk009ca160[8];
 i32 g_unk009ca1bc[8];
 // GLOBAL: LEGOBATMAN 0x009ca1e0
 i32 g_unk009ca1e0[16];
-struct Unk601a40Obj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x009ca220
-Unk601a40Obj *g_unk009ca220;
+GameObject_s *g_unk009ca220;
 // GLOBAL: LEGOBATMAN 0x009ca22c
 i32 g_unk009ca22c[4];
 // GLOBAL: LEGOBATMAN 0x009ca284
@@ -3879,7 +3879,7 @@ void Whippers_RestartSfxUnk006058c0(WORLDINFO_s *world);
 void Techno_InitPickups(struct PickupWorld *world);
 void FUN_005dcfe0(WORLDINFO_s *world);
 void FUN_005e4b30(struct Unk5e4b30World *w);
-void FUN_0060c770(struct Unk60c770World *opaque, void *progress);
+void FUN_0060c770(struct WORLDINFO_s *opaque, void *progress);
 
 // FUNCTION: LEGOBATMAN 0x004aba20
 void FUN_004aba20(WORLDINFO_s *world) {
@@ -3894,7 +3894,7 @@ void FUN_004aba20(WORLDINFO_s *world) {
   Techno_InitPickups((struct PickupWorld *)world);
   FUN_005dcfe0(world);
   FUN_005e4b30((struct Unk5e4b30World *)world);
-  FUN_0060c770((struct Unk60c770World *)world, 0);
+  FUN_0060c770((struct WORLDINFO_s *)world, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x004aba90

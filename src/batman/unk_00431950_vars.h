@@ -18,16 +18,22 @@ extern adaptivedifficulty_vars adaptivedifficulty;
 
 typedef struct TempOptions_vars { // size 0x10
   union {
-    char f_0[16];   // 0x0
+    char f_0[16]; // 0x0
     char f_0_2[16]; // 0x0
     struct {
-      u8 pad1_0[0x4];
-      u8 f_4;                       // 0x4
-      u8 f_5;                       // 0x5
+      i32 a; // 0x0
+      u8 f_4; // 0x4
+      u8 f_5; // 0x5
       u8 TempOptions_master_volume; // 0x6
       u8 TempOptions_music_enabled; // 0x7
-      u8 pad1_8[0x4];
+      i32 c; // 0x8
       u8 f_c; // 0xc
+    };
+    struct {
+      u8 pad_0[0x4 - 0x0];
+      i32 b; // 0x4
+      u8 pad_8[0xc - 0x8];
+      i32 d; // 0xc
     };
   };
 } TempOptions_vars;

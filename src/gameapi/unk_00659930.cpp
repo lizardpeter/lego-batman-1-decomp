@@ -515,7 +515,7 @@ struct GAMECAMERA_s;
 struct GIZOBSTACLE_s;
 struct SPINNER_s;
 struct AiAlertObj;
-struct Unk608fc0Obj;
+struct AiAlertObj;
 
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
@@ -561,7 +561,7 @@ u16 SeekRot(u16 current, u16 target, f32 rate);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
 void Hint_SetComplete(i32 id);
-i32 FUN_00609660(Unk608fc0Obj *src);
+i32 FUN_00609660(AiAlertObj *src);
 
 // from saga-pc legoapi/pushing.cpp PushCode; Batman adds the wall shuffle
 // context, slopes that force a push and the obstacle animation while pushing
@@ -989,7 +989,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
     }
   } else if (g_unk009604b0 != -1 &&
              object->context_id == g_unk009604b0) {
-    if (FUN_00609660((Unk608fc0Obj *)object) == 0 && pushing) {
+    if (FUN_00609660((AiAlertObj *)object) == 0 && pushing) {
       if (g_unk009604a4 != -1 && (terrain_flags & 0x800000) == 0 &&
           surface != 0x1e && surface != 0x1f && g_unk00961924 != -1 &&
           object->model->model_data_b[g_unk00961924] != NULL &&

@@ -37,6 +37,8 @@
 #include "unk_005bd720_api.h"
 #include "unk_005bd720_vars.h"
 #include "../gameapi/gameobject_unk.h"
+#include "heartpos_s.h"
+#include "optionssave_s.h"
 
 // FUNCTION: LEGOBATMAN 0x004dbbc0
 static f32 NuSinApprox(i32 angle);
@@ -742,43 +744,6 @@ extern i32 Arcade;
 extern i32 HubArcadePointGoals[];
 extern i32 g_unk00ad1168[];
 
-struct PanelObjView_004dfc30 {
-  u8 pad0[0x1fc];
-  u8 b1fc;
-  u8 pad1fd[0x24c - 0x1fd];
-  u8 player_slot; // 0x24c
-  u8 pad24d[0x257 - 0x24d];
-  char b257;
-  u8 pad258[0xb88 - 0x258];
-  struct PlayerCoinPacket_004de8f0 *coin_packet; // 0xb88
-  u8 padb8c[0x1144 - 0xb8c];
-  struct IconDrawName *name; // 0x1144
-  u8 pad1148[0x1158 - 0x1148];
-  void *takeover_source; // 0x1158
-  u8 pad115c[0x120c - 0x115c];
-  f32 hud_icon_timer; // 0x120c
-  u8 pad1210[0x140c - 0x1210];
-  u32 flags140c; // 0x140c
-  u8 pad1410[0x1418 - 0x1410];
-  u32 flags1418; // 0x1418
-  u8 pad141c[0x1544 - 0x141c];
-  f32 invulnerable_timer; // 0x1544
-  u8 pad1548[0x15b0 - 0x1548];
-  i16 type15b0; // 0x15b0
-  u8 pad15b2[0x15c6 - 0x15b2];
-  u8 max_hitpoints;       // 0x15c6
-  signed char current_hp; // 0x15c7
-};
-struct HeartSlot_004ddc80 {
-  f32 x, y, z;
-  f32 scale;
-  f32 alpha;
-  i32 object;
-};
-struct PanelOptions_004ddc80 {
-  u8 pad0[0xc];
-  u8 widescreen;
-};
 struct nuhspecial_s;
 i32 GetMenuID();
 i32 DrawPanel3DObjectMtx(nuhspecial_s *special, numtx_s *matrix, float alpha);
@@ -807,17 +772,17 @@ f32 PANEL3DMULX;
 // GLOBAL: LEGOBATMAN 0x009ccac4
 f32 PANEL3DMULY;
 // GLOBAL: LEGOBATMAN 0x009606c8
-HeartSlot_004ddc80 g_unk009606c8[2] = {{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1},
+HEARTPOS_s g_unk009606c8[2] = {{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1},
                                        {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1}};
 // GLOBAL: LEGOBATMAN 0x009606f8
 extern HEARTPOS_s g_unk009606f8;
 
 // from saga-pc legogame/panel.cpp DrawHitPoints
 // FUNCTION: LEGOBATMAN 0x004ddc80
-i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
+i32 DrawHitPoints(GameObject_s *obj, f32 x, f32 y, f32 scale,
                   f32 scale_factor, i32 alignment, f32 alpha, i32 pulse_enabled,
                   HEARTPOS_s *slot_pointer) {
-  HeartSlot_004ddc80 *slot = (HeartSlot_004ddc80 *)slot_pointer;
+  HEARTPOS_s *slot = (HEARTPOS_s *)slot_pointer;
   i32 two_rows;
   if ((obj->flags140c & 0x80000000) != 0) {
     two_rows = g_unk009ccadc != 0;
@@ -826,7 +791,7 @@ i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
     two_rows = 0;
   }
   i32 heart;
-  if (obj->takeover_source != 0) {
+  if (obj->takeover != 0) {
     if (((WorldView04de700 *)WORLD) != 0 &&
         ((WorldView04de700 *)WORLD)->f130 != 0 &&
         (((WorldView04de700 *)WORLD)->f130->flags & 0x40) != 0) {
@@ -842,15 +807,15 @@ i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
   }
   i32 result = 1;
   if (slot != 0) {
-    slot->object = -1;
+    slot->index = -1;
   }
   i32 hitpoints;
   i32 current;
-  if (obj->max_hitpoints > 0) {
-    hitpoints = obj->max_hitpoints;
+  if (obj->hitpoints > 0) {
+    hitpoints = obj->hitpoints;
     current = obj->current_hp;
     if (g_unk00ab3990 != 0 && (obj->b1fc & 0x80) != 0 &&
-        obj->takeover_source == 0) {
+        obj->takeover == 0) {
       i32 odd = (hitpoints & 1) != 0 && hitpoints == current ? 0 : current & 1;
       current = current / 2 + odd;
       hitpoints = (hitpoints & 1) != 0 ? hitpoints / 2 + 1 : hitpoints / 2;
@@ -869,11 +834,11 @@ i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
     two_rows = 0;
   }
   i32 transitioning;
-  if ((obj->player_slot == 0 || obj->player_slot == 1) && hitpoints > 1 &&
-      obj->b257 != 0 && obj->invulnerable_timer > 0.0f &&
-      obj->invulnerable_timer < 1.0f) {
+  if ((obj->b24c_24c == 0 || obj->b24c_24c == 1) && hitpoints > 1 &&
+      obj->b257 != 0 && obj->f1544 > 0.0f &&
+      obj->f1544 < 1.0f) {
     transitioning = 1;
-    current = (i32)((1.0f - obj->invulnerable_timer) * (f32)obj->max_hitpoints);
+    current = (i32)((1.0f - obj->f1544) * (f32)obj->hitpoints);
   } else {
     transitioning = 0;
   }
@@ -882,8 +847,8 @@ i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
     if (TempOptions.f_c != 0) {
       spacing *= g_unk00943874;
     }
-  } else if (((PanelOptions_004ddc80 *)Game_OptionsSave) != 0 &&
-             ((PanelOptions_004ddc80 *)Game_OptionsSave)->widescreen != 0) {
+  } else if (((OPTIONSSAVE_s *)Game_OptionsSave) != 0 &&
+             ((OPTIONSSAVE_s *)Game_OptionsSave)->flag != 0) {
     spacing *= g_unk00943874;
   }
   if (alignment == 0) {
@@ -935,17 +900,17 @@ i32 DrawHitPoints(PanelObjView_004dfc30 *obj, f32 x, f32 y, f32 scale,
     f32 final_alpha = 0.99f < draw_alpha * alpha ? 0.99f : draw_alpha * alpha;
     if (slot != 0) {
       if (i < current) {
-        slot->x = x;
-        slot->y = row_y;
-        slot->object = heart;
+        slot->position.x = x;
+        slot->position.y = row_y;
+        slot->index = heart;
         result = 2;
-        slot->z = translation.z;
+        slot->position.z = translation.z;
         slot->scale = object_scale.x;
         slot->alpha = final_alpha;
       }
     }
     if (slot == 0 || slot == &g_unk009606c8[0] || slot == &g_unk009606c8[1] ||
-        slot == (HeartSlot_004ddc80 *)&g_unk009606f8) {
+        slot == (HEARTPOS_s *)&g_unk009606f8) {
       if (scale_factor != 1.0f) {
         scaled.x = object_scale.x * scale_factor;
         scaled.y = object_scale.y * scale_factor;
@@ -1200,7 +1165,7 @@ void FUN_004de8f0(i32 paused) {
   }
   old_input_device = PcInput_GetCtrlStringPlayer();
   for (player = 0; player < 2; ++player) {
-    PanelObjView_004dfc30 *object;
+    GameObject_s *object;
     f32 base_alpha;
     f32 alpha;
     i32 alignment;
@@ -1208,7 +1173,7 @@ void FUN_004de8f0(i32 paused) {
     i32 visible;
     i32 icon_alpha;
     PcInput_SetCtrlStringPlayer(player);
-    object = (PanelObjView_004dfc30 *)Player[player];
+    object = (GameObject_s *)Player[player];
     if (object != NULL) {
       base_alpha =
           paused != 0 && player != pause_i_pad && (object->b1fc & 0x80) != 0
@@ -1228,18 +1193,18 @@ void FUN_004de8f0(i32 paused) {
       icon_alpha = (i32)(alpha * 128.0);
       drawcharicon_i_panel = player;
       i32 id;
-      if (object->takeover_source != NULL && (object->flags1418 & 0x800) == 0) {
-        id = ((PanelObjView_004dfc30 *)object->takeover_source)->type15b0;
+      if (object->takeover != NULL && (object->flags1418 & 0x800) == 0) {
+        id = ((GameObject_s *)object->takeover)->type15b0;
       } else {
         id = object->type15b0;
       }
       if (id == g_unk00936488) {
         id = ((i16)g_unk0093648c);
       }
-      visible = object->hud_icon_timer <= 0.0f ||
-                (object->hud_icon_timer < 2.0f &&
-                 NuFmod(object->hud_icon_timer, 0.4f) < (f64)0.2f);
-      FUN_0061f8f0(id, object->name, x, status_y, 0.0f, MissionPlayerIconSize,
+      visible = object->f120c <= 0.0f ||
+                (object->f120c < 2.0f &&
+                 NuFmod(object->f120c, 0.4f) < (f64)0.2f);
+      FUN_0061f8f0(id, object->icon_name, x, status_y, 0.0f, MissionPlayerIconSize,
                    frame_model, alpha, alpha, visible, NULL);
       if (player == 0) {
         x = -(ICONX + HudNameOffsetX);
@@ -1248,8 +1213,8 @@ void FUN_004de8f0(i32 paused) {
       }
       if ((object->b1fc & 0x80) != 0 &&
           (paused != 0 ||
-           (object->hud_icon_timer > 0.0f && object->hud_icon_timer < 2.0f &&
-            NuFmod(object->hud_icon_timer, 0.4f) < (f64)0.2f))) {
+           (object->f120c > 0.0f && object->f120c < 2.0f &&
+            NuFmod(object->f120c, 0.4f) < (f64)0.2f))) {
         y = status_y + HudNameOffsetY;
         i32 name_alpha = (i32)(base_alpha * 128.0);
         width = ((char *)Game_)[0x10] != 0 ? HudNameWideWidth : HudNameWidth;
@@ -1314,14 +1279,14 @@ void FUN_004de8f0(i32 paused) {
                     ArcadeModes[HubArcadeEntries[1].index].target);
           base_alpha = player == 0 ? -HudScoreX : HudScoreX;
           x = player == 0 ? -PANEL_COINX : PANEL_COINX;
-          scale = object->coin_packet->scale * HudScoreScale;
+          scale = object->coin_packet_b88_->scale * HudScoreScale;
           y = status_y + PANEL_COINY;
           Text3DEx(text, base_alpha, y + HudCoinAdjustY, 1.0f, scale, scale,
                    scale, alignment, 255, 191, 0, (u8)icon_alpha);
           model = 35;
           if (*(u8 *)(((WorldView04de700 *)WORLD)->level_objects + model * 16 +
                       0xe) != 0) {
-            packet = object->coin_packet;
+            packet = object->coin_packet_b88_;
             scale = packet->scale * PANEL_COINSCALE_END;
             DrawPanel3DObject(
                 x, y, 1.0f, scale, scale, scale, 0, 0, 0,
@@ -1330,17 +1295,17 @@ void FUN_004de8f0(i32 paused) {
                 0, alpha);
           }
         } else {
-          if (object->coin_packet == NULL) {
+          if (object->coin_packet_b88_ == NULL) {
             continue;
           }
-          Text_MakeScore(object->coin_packet->coins, text);
+          Text_MakeScore(object->coin_packet_b88_->coins, text);
           base_alpha = player == 0 ? -HudScoreX : HudScoreX;
           x = player == 0 ? -PANEL_COINX : PANEL_COINX;
-          scale = object->coin_packet->scale * HudScoreScale;
+          scale = object->coin_packet_b88_->scale * HudScoreScale;
           y = status_y + PANEL_COINY;
           Text3DEx(text, base_alpha, y + HudCoinAdjustY, 1.0f, scale, scale,
                    scale, alignment, 255, 191, 0, (u8)icon_alpha);
-          packet = object->coin_packet;
+          packet = object->coin_packet_b88_;
           model = packet->last_coin;
           if (model >= 150 && model <= 153) {
             model -= 4;
@@ -1420,9 +1385,9 @@ void FUN_004de8f0(i32 paused) {
       (((WorldView04de700 *)WORLD)->f130->flags & 0x104) == 4) {
     FUN_004de370(status_y,
                  ((GameObject_s *)Player[0]) != NULL &&
-                     (((PanelObjView_004dfc30 *)Player[0])->b1fc & 0x80) != 0,
+                     (((GameObject_s *)Player[0])->b1fc & 0x80) != 0,
                  ((GameObject_s *)Player[1]) != NULL &&
-                     (((PanelObjView_004dfc30 *)Player[1])->b1fc & 0x80) != 0,
+                     (((GameObject_s *)Player[1])->b1fc & 0x80) != 0,
                  1.0f, Arcade != 0 ? g_unk00ad1168 : g_unk00ab0878);
   }
   if (((WorldView04de700 *)WORLD)->f130 != NULL &&
@@ -1477,8 +1442,8 @@ extern f32 g_unk009606c4;
 extern HEARTPOS_s g_unk009606f8;
 
 // FUNCTION: LEGOBATMAN 0x004dfc30
-static i32 FUN_004dfc30(PanelObjView_004dfc30 *obj,
-                        PanelObjView_004dfc30 *other) {
+static i32 FUN_004dfc30(GameObject_s *obj,
+                        GameObject_s *other) {
   f32 alpha;
   if (obj != 0 && obj->b257 == 0 && (obj->b1fc & 0x80) == 0) {
     if (g_unk00a97d6c.FadeSysFade == 0.0f) {
@@ -1859,12 +1824,9 @@ struct WORLDINFO_s;
 struct GAMECAMERA_s;
 #include "../gameapi/gamepads_unk.h"
 #include "../gameapi/area_unk.h"
-struct Unk004e0d90Level {
-  char pad0[0x64];
-  u32 flags; // 0x64
-  char pad68[0x84 - 0x68];
-  void (*draw_panel)(WorldView04de700 *world); // 0x84
-};
+#include "leveldata_unk.h"
+#include "apicharsys_s.h"
+#include "../gameapi/characterdata_s.h"
 struct Unk004e0d90Mission { // size 0x18
   i16 find_character;
   char pad2[0xe];
@@ -1885,18 +1847,6 @@ struct Unk004e0d90CharModel { // size 0x6c
   char pad2[0x62];
   u32 model_size; // 0x64
   u32 anim_size;  // 0x68
-};
-struct Unk004e0d90CharSys {
-  char pad0[0x10];
-  i32 count; // 0x10
-  char pad14[4];
-  Unk004e0d90CharModel *models; // 0x18
-};
-struct Unk004e0d90CharData { // size 0x48
-  char pad0[8];
-  char *directory; // 0x08
-  char *file;      // 0x0c
-  char pad10[0x38];
 };
 
 // GLOBAL: LEGOBATMAN 0x0095f624
@@ -1992,7 +1942,7 @@ void DrawMenu(i32 paused);
 
 #define PLAYER(object) ((GameObject_s *)(object))
 #define LEVEL                                                                  \
-  (*(Unk004e0d90Level **)((char *)((WorldView04de700 *)WORLD) + 0x12c))
+  (*(LEVELDATA_s **)((char *)((WorldView04de700 *)WORLD) + 0x12c))
 #define ACTIVE_MISSION                                                         \
   (((Unk004e0d90MissionSys *)MissionSys)                                       \
        ->missions[((Unk004e0d90MissionSys *)MissionSys)                        \
@@ -2060,7 +2010,7 @@ void DrawPanel(void) {
                 1.5f, 4, NULL, 0, (u8)((0.75 - alpha) * 128.0));
   }
   if (removed_controller == -1) {
-    if (LEVEL == ((Unk004e0d90Level *)STATUS_LDATA) ||
+    if (LEVEL == ((LEVELDATA_s *)STATUS_LDATA) ||
         (LEVEL->flags & 0x400) != 0) {
       if (LEVEL->draw_panel != NULL) {
         LEVEL->draw_panel((WorldView04de700 *)WORLD);
@@ -2098,8 +2048,8 @@ void DrawPanel(void) {
       }
       hide_target =
           ((i32)drawbosshitpoints) != 0
-              ? FUN_004dfc30((PanelObjView_004dfc30 *)((i32)drawbosshitpoints),
-                             (PanelObjView_004dfc30 *)g_unk_00ab39c8)
+              ? FUN_004dfc30((GameObject_s *)((i32)drawbosshitpoints),
+                             (GameObject_s *)g_unk_00ab39c8)
               : 0;
       if (((WorldView04de700 *)WORLD)->f130 != NULL &&
           (((WorldView04de700 *)WORLD)->f130->flags & 0x40) != 0) {
@@ -2229,13 +2179,13 @@ void DrawPanel(void) {
                 1, NULL, 0, opacity);
     y -= 0.1f;
     if (g_unk00acb83c > Unk_004dbdc0()) {
-      Unk004e0d90CharData *character =
-          &((Unk004e0d90CharData *)CDataList)
-              [((Unk004e0d90CharSys *)apicharsys)
-                   ->models[((Unk004e0d90CharSys *)apicharsys)->count - 1]
+      CHARACTERDATA_s *character =
+          &((CHARACTERDATA_s *)CDataList)
+              [((APICHARSYS_s *)apicharsys)
+                   ->models_18_[((APICHARSYS_s *)apicharsys)->count - 1]
                    .character_id];
-      NuSPrintf(text, "Last Character Loaded: ''%s\\%s''", character->directory,
-                character->file);
+      NuSPrintf(text, "Last Character Loaded: ''%s\\%s''", character->dir,
+                character->name);
     } else {
       NuStrCpy(text, "All Characters Loaded");
     }
@@ -2244,11 +2194,11 @@ void DrawPanel(void) {
     y -= 0.1f;
     model_size = 0;
     anim_size = 0;
-    for (index = 0; index < ((Unk004e0d90CharSys *)apicharsys)->count;
+    for (index = 0; index < ((APICHARSYS_s *)apicharsys)->count;
          ++index) {
       model_size +=
-          ((Unk004e0d90CharSys *)apicharsys)->models[index].model_size;
-      anim_size += ((Unk004e0d90CharSys *)apicharsys)->models[index].anim_size;
+          ((APICHARSYS_s *)apicharsys)->models_18_[index].model_size;
+      anim_size += ((APICHARSYS_s *)apicharsys)->models_18_[index].anim_size;
     }
     NuSPrintf(text, "Model Data Size: %.2fMB", (f32)model_size / 1048576.0);
     SmartTextEx(text, 0.0f, y, 1.0f, 0.5f, 0.5f, 0.5f, 0, red, green, 0, 1.7f,

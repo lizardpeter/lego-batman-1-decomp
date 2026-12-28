@@ -182,6 +182,7 @@ typedef struct AIPATHINFO_s {
 } AIPATHINFO;
 
 struct Unk508840Table;
+struct Unk0050d450Owner;
 struct AIAREA_s {        // size 0x40
   char name[0x10]; // 0x0
   nuvec_s position; // 0x10
@@ -195,10 +196,14 @@ struct AIAREA_s {        // size 0x40
   union {
     AISYS_s *system; // 0x38
     Unk508840Table *f38; // 0x38
+    Unk0050d450Owner *f38_38; // 0x38
   };
   u8 pad_3c[0x40 - 0x3c];
 };
 
+struct Unk0050ec00Rot {
+  i32 v[7];
+};
 struct AILOCATOR_s {    // size 0x44
   char name[0x10]; // 0x0
   nuvec_s position; // 0x10
@@ -206,6 +211,7 @@ struct AILOCATOR_s {    // size 0x44
   union {
     AIPATHINFO path_info; // 0x20
     u8 path_info_20[1]; // 0x20
+    Unk0050ec00Rot f_20; // 0x20
   };
   i32 rotation_offset; // 0x3c
   u8 pad_40[0x44 - 0x40];

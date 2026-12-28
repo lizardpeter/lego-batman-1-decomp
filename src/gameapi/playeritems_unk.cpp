@@ -6043,6 +6043,7 @@ void CoinTotal_Draw(i32 total, f32 y, f32 scale, i32 remember_positions,
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "minikitworld.h"
 #include <stddef.h>
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -6196,14 +6197,6 @@ struct MiniKit {
 struct MiniKitSys {
   MiniKit *items;
   i32 count;
-};
-struct MiniKitWorld {
-  char pad0[0x104];
-  u32 buf;
-  char pad108[0x140 - 0x108];
-  void *scn140;
-  char pad144[0x51c8 - 0x144];
-  MiniKitSys *minikits;
 };
 
 // FUNCTION: LEGOBATMAN 0x00636200

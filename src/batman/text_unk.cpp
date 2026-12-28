@@ -1128,6 +1128,7 @@ void Text_InsertCommasIntoNumber(char *number, char *text, i32 length);
 i32 Text_Language = 2;
 
 #include "text_unk_types.h"
+#include "gametimingworld.h"
 
 // FUNCTION: LEGOBATMAN 0x0059db20
 void Text_InitTable(TEXTENTRY *entry, i32 first, i32 last) {
@@ -1288,13 +1289,6 @@ struct GameTimingLevel {
 struct GameTimingArea {
   char pad0[0x7c];
   u8 flags;
-};
-struct GameTimingWorld {
-  char pad0[0x124];
-  i32 area_index;
-  char pad128[4];
-  GameTimingLevel *current_level;
-  GameTimingArea *area;
 };
 struct GameTimingMission {
   char pad0[0x10];

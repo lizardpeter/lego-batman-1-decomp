@@ -96,12 +96,21 @@ struct Unk0040e190Slots {
   char pad0[0x14];
   i32 slots[1];
 };
-struct Unk0040e190Obj {
-  char pad0[0x50];
-  Unk0040e190Slots *slots;
-  Unk0040e190Ref *ref;
-  char pad1[0x9db - 0x58];
-  u8 type;
+struct Unk40e510Inner {
+  char pad0[0x50]; // 0x0
+  union {
+    char **f50; // 0x50
+    Unk0040e190Slots *slots; // 0x50
+  };
+  union {
+    char pad54[0x2c]; // 0x54
+    Unk0040e190Ref *ref; // 0x54
+  };
+  nuvec_s pos80; // 0x80
+  u8 pad_8c[0x9db - 0x8c];
+  u8 type; // 0x9db
+  u8 pad_9dc[0xbc8 - 0x9dc];
+  nuvec_s vecs[1]; // 0xbc8
 };
 
 
@@ -130,23 +139,10 @@ static i32 FUN_0040d5f0(Unk_009be678_s *g, i32 id) {
 
 struct CHEAT_s;
 
-struct Slot40d670 {
-  void *object;
-  u8 type;
-  u8 lost;
-  u8 pad6[0x14 - 6];
-};
 
-struct Batarang40d670 {
-  Slot40d670 slots[18];
-  u8 pad168[0x170 - 0x168];
-  f32 f170;
-  u8 pad174[0x188 - 0x174];
-  u8 count;
-};
 
 // FUNCTION: LEGOBATMAN 0x0040d670
-static i32 FUN_0040d670(Batarang40d670 *b, void *selected, i32 type) {
+static i32 FUN_0040d670(Unk_009be678_s *b, void *selected, i32 type) {
   i32 limit = 5;
   if (selected == 0)
     return 0;
@@ -157,12 +153,12 @@ static i32 FUN_0040d670(Batarang40d670 *b, void *selected, i32 type) {
         (i32)(GameTimer.last_time_elapsed / (f64)0.2f))
       return 1;
     for (i32 i = 0; i < b->count - 1; i++)
-      b->slots[i] = b->slots[i + 1];
+      b->slots_0[i] = b->slots_0[i + 1];
     b->count--;
   }
-  b->slots[b->count].object = selected;
-  b->slots[b->count].type = (u8)type;
-  b->slots[b->count].lost = 0;
+  b->slots_0[b->count].object = selected;
+  b->slots_0[b->count].type = (u8)type;
+  b->slots_0[b->count].lost = 0;
   b->count++;
   b->f170 = GameTimer.time_elapsed;
   return 2;
@@ -263,7 +259,7 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
   WORLDINFO_s *world = (WORLDINFO_s *)w;
   GameObject_s *object = (GameObject_s *)obj;
   nuvec_s delta;
-  Batarang40d670 *batarang = *(Batarang40d670 **)(obj + 0x1148);
+  Unk_009be678_s *batarang = *(Unk_009be678_s **)(obj + 0x1148);
   i32 selected_type = -1;
   i32 platform = -1;
   nuvec_s forward;
@@ -443,7 +439,7 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0040e190
-i32 Unk_SelectIndex_0040e190(Unk0040e190Obj *obj) {
+i32 Unk_SelectIndex_0040e190(Unk40e510Inner *obj) {
   Unk0040e190Inner *inner = obj->ref->inner;
   i32 i = inner->v208;
   if ((obj->type == 0x6b || obj->type == 0x6c || obj->type == 0x46) &&
@@ -501,7 +497,7 @@ void FUN_0040e1e0(char *object, i32 mode) {
   (*(BatarangView40e1e0 **)(object + 0x1148))->state.position =
       *(nuvec_s *)(object + 0x80);
   if (*(u8 *)(object + 0x1310) & 0x20) {
-    i32 i = Unk_SelectIndex_0040e190((Unk0040e190Obj *)object);
+    i32 i = Unk_SelectIndex_0040e190((Unk40e510Inner *)object);
     if (i != -1 &&
         ((Unk0040e190Slots *)*(char **)(object + 0x50))->slots[i] != 0) {
       (*(BatarangView40e1e0 **)(object + 0x1148))->state.position =
@@ -550,14 +546,6 @@ struct Unk40e510Slot {
   u8 f5;
   char pad6[14];
 };
-struct Unk40e510Inner {
-  char pad0[0x50];
-  char **f50;
-  char pad54[0x2c];
-  nuvec_s pos80;
-  char pad8c[0xbc8 - 0x8c];
-  nuvec_s vecs[1];
-};
 struct Unk40e510 {
   Unk40e510Slot slots[1];
   char pad14[0x164 - 0x14];
@@ -573,7 +561,7 @@ static i32 FUN_0040e510(Unk40e510 *o, i32 idx, nuvec_s *out) {
     *out = o->f164->pos80;
     if (*(u8 *)((char *)o->f164 + 0x1310) & 0x20) {
       Unk40e510Inner *p = o->f164;
-      i32 joint = Unk_SelectIndex_0040e190((Unk0040e190Obj *)p);
+      i32 joint = Unk_SelectIndex_0040e190((Unk40e510Inner *)p);
       if (joint != -1 && *(i32 *)(p->f50 + joint + 5) != 0) {
         *out = *(nuvec_s *)((char *)p + 0xbc8 + joint * 64);
       }

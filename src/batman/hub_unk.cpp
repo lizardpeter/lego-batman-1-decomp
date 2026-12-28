@@ -2152,8 +2152,8 @@ struct HubResetLight {
   u8 pad4;
   u8 b5; // 0x05
 };
-struct CustomiserOwnerView;
-void FUN_00614650(CustomiserOwnerView *o);
+struct WORLDINFO_s;
+void FUN_00614650(WORLDINFO_s *o);
 
 // GLOBAL: LEGOBATMAN 0x009c9710
 void (*g_unk009c9710)(WORLDINFO_s *wi);
@@ -2177,7 +2177,7 @@ void Hub_Reset(WORLDINFO_s *wi) {
   i32 i;
   InitializeDummyChars(wi);
   g_unk009c971c = 0;
-  FUN_00614650((CustomiserOwnerView *)wi);
+  FUN_00614650((WORLDINFO_s *)wi);
   if (g_unk009c9710)
     g_unk009c9710(wi);
   for (i = 0; info[i].area; i++) {
@@ -5095,7 +5095,7 @@ void HubAreaInfo_Init(WORLDINFO_s *world);
 void HubEpisodeInfo_Init(WORLDINFO_s *world);
 void CutScenePlayer_Reset(void);
 void FUN_004e70a0(char *world);
-void FUN_006118e0(struct World006118e0 *world);
+void FUN_006118e0(struct WORLDINFO_s *world);
 
 // FUNCTION: LEGOBATMAN 0x0049e630
 void Hub_Init(WORLDINFO_s *wi) {
@@ -5135,7 +5135,7 @@ void Hub_Init(WORLDINFO_s *wi) {
   Unk_00495f40((HubMkWorld *)wi);
   LevTime[0] = LevTime[1] = 3.0f;
   g_unk009c96e0 = g_unk009c96dc = 0.0f;
-  FUN_006118e0((struct World006118e0 *)wi);
+  FUN_006118e0((struct WORLDINFO_s *)wi);
   if (g_unk009c5a00 != 0 && g_unk009c970c != 0) {
     g_unk009c970c(wi);
   }
@@ -5203,7 +5203,7 @@ void FUN_0049e860(i32 mode) {
   }
 }
 
-i32 CustomiserEntryLoaded(CustomiserOwnerView *o);
+i32 CustomiserEntryLoaded(WORLDINFO_s *o);
 void FUN_004efba0(char *w);
 i32 NuQFntSetCoordinateSystem(i32 mode);
 void NuQFntSetMtx(struct vufnt_s *font, numtx_s *mtx);
@@ -5226,7 +5226,7 @@ nuvec_s g_unk0093ea00 = {-26.713f, 0.7f, -48.777f};
 // from saga-pc legogame/hub.cpp
 // FUNCTION: LEGOBATMAN 0x004a0ab0
 void Hub_Draw3D(WORLDINFO_s *world) {
-  if (CustomiserEntryLoaded((CustomiserOwnerView *)world)) {
+  if (CustomiserEntryLoaded((WORLDINFO_s *)world)) {
     Customiser::Draw3D();
   }
   FUN_004efba0((char *)world);
@@ -5686,10 +5686,10 @@ void FUN_00426510(void);
 u32 Hub_CanStartMenu(u32 mask, u32 *out);
 i32 FUN_004ef7a0(i32 a);
 void FUN_004ec9e0(ShopArg *a);
-i32 CustomiserEntryLoaded(CustomiserOwnerView *o);
+i32 CustomiserEntryLoaded(WORLDINFO_s *o);
 i32 CustomiserCharactersLoaded();
 i32 FUN_00612dd0(void);
-void FUN_006130b0(CustomiserOwnerView *o);
+void FUN_006130b0(WORLDINFO_s *o);
 
 #define HUB_SAVE_AREA(area, field)                                             \
   (*(u8 *)(((char *)Game_) + (area) * 12 + 0x77d8 + (field)))
@@ -5958,7 +5958,7 @@ void Hub_Update(WORLDINFO_s *world) {
   }
   FUN_004ec9e0((ShopArg *)world);
 
-  if (CustomiserEntryLoaded((CustomiserOwnerView *)world) &&
+  if (CustomiserEntryLoaded((WORLDINFO_s *)world) &&
       CustomiserCharactersLoaded()) {
     can = Hub_CanStartMenu(0x10, 0);
   } else {
@@ -5988,7 +5988,7 @@ void Hub_Update(WORLDINFO_s *world) {
     Hint_CancelCurrent();
     g_customiserInternal.f34 = 0;
   }
-  FUN_006130b0((CustomiserOwnerView *)world);
+  FUN_006130b0((WORLDINFO_s *)world);
 
   if (Missions_PartyAvailable(0)) {
     can = Hub_CanStartMenu(0x4000000, 0);

@@ -129,6 +129,7 @@ GIZMOBLOWUP_s *SuperCarry_CarryingType(GameObject_s *object,
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "characterdata_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00646f60
@@ -154,11 +155,6 @@ struct MINIKIT {
   nuhspecial_s shadow;       // 0x0c
 };
 
-struct MiniKitCharData_s {
-  u8 pad0[0xc];
-  char *file; // 0x0c
-  u8 pad10[0x48 - 0x10];
-};
 
 struct CHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00966804
@@ -192,9 +188,9 @@ void MiniKit_Load(MINIKIT *minikit, i32 id, variptr_u *buf, variptr_u *buf_end,
   if (id != -1) {
     i32 plane;
     NuStrCpy(path, g_unk0096683c);
-    NuStrCat(path, ((MiniKitCharData_s *)CDataList)[id].file);
+    NuStrCat(path, ((CHARACTERDATA_s *)CDataList)[id].name);
     NuStrCat(path, "\\");
-    NuStrCat(path, ((MiniKitCharData_s *)CDataList)[id].file);
+    NuStrCat(path, ((CHARACTERDATA_s *)CDataList)[id].name);
     NuStrCat(path, ".gsc");
     buf->addr = (buf->addr + 3) & ~3;
     plane = NuMtlSetCurrentRenderPlane(1);
@@ -1221,7 +1217,7 @@ void MiniKit_InitPieces(MINIKIT *minikit, i32 count, variptr_u *buf,
     for (index = 0; index < count; ++index) {
       for (direction = 0; direction < 6; ++direction) {
         sprintf(name, "%s_%s_%i",
-                ((MiniKitCharData_s *)CDataList)[minikit->id].file,
+                ((CHARACTERDATA_s *)CDataList)[minikit->id].name,
                 minikit_direction_names[direction], index);
         if (NuSpecialFind(minikit->gscn,
                           &minikit->pieces[minikit->piece_count].special, name,
@@ -1237,7 +1233,7 @@ void MiniKit_InitPieces(MINIKIT *minikit, i32 count, variptr_u *buf,
       }
     }
     sprintf(name, "%s_shadow",
-            ((MiniKitCharData_s *)CDataList)[minikit->id].file);
+            ((CHARACTERDATA_s *)CDataList)[minikit->id].name);
     NuSpecialFind(minikit->gscn, &minikit->shadow, name, 1);
     if (minikit->piece_count > 0) {
       buf->addr += minikit->piece_count * sizeof(HUBMINIKITPIECE_s);
@@ -1259,6 +1255,9 @@ void Unk_InlineUser_carrying_unk(f32 *v, f32 a, i32 i) {
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "area_unk.h"
+#include "pickuplevellist_s.h"
+#include "sc_mini.h"
+#include "../batman/gamecharacterdata_s.h"
 #include <stddef.h>
 
 extern "C" void NuRndrEndReflectionRender(void);
@@ -1297,11 +1296,6 @@ void CharMiniKit_Draw(i32 id, NUMTX *matrix, i32 reflection_axis,
   }
 }
 
-struct GameCharData00647430 {
-  u8 pad0[0x144];
-  u32 flags; // 0x144
-  u8 pad148[0x240 - 0x148];
-};
 struct MiniKitList00647430 {
   i16 id; // 0x00
   u8 pad2[0x1c - 2];
@@ -1345,16 +1339,16 @@ void CharacterMiniKits_Load(MiniKitCollection00647430 *collection, char *world,
   buf->addr += table_size;
   for (i = 0; i < collection->count; ++i) {
     id = collection->list[i].id;
-    if ((((GameCharData00647430 *)GCDataList)[id].flags & 0x400000) != 0 ||
+    if ((((GAMECHARACTERDATA_s *)GCDataList)[id].flags & 0x400000) != 0 ||
         APICharacterLoaded(id) == NULL) {
       continue;
     }
     (*(MINIKIT ***)(world + 0x29c8))[id] = (MINIKIT *)buf->addr;
     buf->addr += 0x18;
     NuStrCpy(path, "chars\\minikits\\");
-    NuStrCat(path, ((MiniKitCharData_s *)CDataList)[id].file);
+    NuStrCat(path, ((CHARACTERDATA_s *)CDataList)[id].name);
     NuStrCat(path, "\\");
-    NuStrCat(path, ((MiniKitCharData_s *)CDataList)[id].file);
+    NuStrCat(path, ((CHARACTERDATA_s *)CDataList)[id].name);
     NuStrCat(path, ".gsc");
     buf->addr = (buf->addr + 3) & ~3;
     if (i >= 18) {
@@ -1662,16 +1656,6 @@ void FUN_00647eb0(void) {
 // FUNCTION: LEGOBATMAN 0x00647f60
 i32 FUN_00647f60(void) { return (WORLD->current_level->flags >> 25) & 1; }
 
-struct Unk00647f80Rec {
-  char name[8];
-  i16 idx;
-  char pada[2];
-};
-struct Unk00647f80Entry {
-  char names[0x50];
-  u8 n;
-  char pad51[3];
-};
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 struct PICKUPLEVELLIST_s;
@@ -1683,16 +1667,16 @@ Unk_00ad10e0_s g_unk00ad10e0;
 // FUNCTION: LEGOBATMAN 0x00647f80
 void FUN_00647f80(i32 idx) {
   if (idx != -1 && ((AREASAVE_s *)Game_AreaSave) != 0 &&
-      ((Unk00647f80Entry *)g_unk00aca8fc) != 0) {
+      ((PICKUPLEVELLIST_s *)g_unk00aca8fc) != 0) {
     for (i32 i = 0; i < g_unk00aca428; i++) {
       if (((AREASAVE_s *)Game_AreaSave)[idx].minikit_count < 10)
         ((AREASAVE_s *)Game_AreaSave)[idx].minikit_count++;
-      i32 k = ((Unk00647f80Rec *)((SC_MINI *)&g_unk00ad10e0))[i].idx;
-      if (((Unk00647f80Entry *)g_unk00aca8fc)[k].n < 10) {
-        NuStrCpy(((Unk00647f80Entry *)g_unk00aca8fc)[k].names +
-                     ((Unk00647f80Entry *)g_unk00aca8fc)[k].n * 8,
-                 ((Unk00647f80Rec *)((SC_MINI *)&g_unk00ad10e0))[i].name);
-        ((Unk00647f80Entry *)g_unk00aca8fc)[k].n++;
+      i32 k = ((SC_MINI *)((SC_MINI *)&g_unk00ad10e0))[i].level;
+      if (((PICKUPLEVELLIST_s *)g_unk00aca8fc)[k].count < 10) {
+        NuStrCpy(((PICKUPLEVELLIST_s *)g_unk00aca8fc)[k].names_0 +
+                     ((PICKUPLEVELLIST_s *)g_unk00aca8fc)[k].count * 8,
+                 ((SC_MINI *)((SC_MINI *)&g_unk00ad10e0))[i].name);
+        ((PICKUPLEVELLIST_s *)g_unk00aca8fc)[k].count++;
       }
     }
   }

@@ -2453,7 +2453,7 @@ struct GrappleMoveObj {
 
 struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
-struct HeadObj;
+struct GameObject_s;
 
 struct GrappleCameraView {
   char pad0[0x11c];
@@ -3097,7 +3097,7 @@ void Grapple_MoveObject(GrappleMoveObj *obj) {
         obj->turn_delay = 0.0f;
         obj->unk131c = 0;
       } else {
-        SetHeadTarget((HeadObj *)obj, &found->look_at, 5, 2.0f, 1.0f, 2.0f);
+        SetHeadTarget((GameObject_s *)obj, &found->look_at, 5, 2.0f, 1.0f, 2.0f);
       }
     } else {
       obj->flags1310 &= ~0x800000;

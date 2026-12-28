@@ -19,6 +19,7 @@
 #include "gamepads_unk_api.h"
 #include "gamemenuall_api.h"
 #include "utilities_unk_api.h"
+#include "cheatsystem_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005ce6f0
@@ -26,13 +27,6 @@ static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x005ce710
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-typedef struct CHEATSYSTEM_s {
-  CHEATENTRY_s *cheats; // 0x00
-  i32 cheats_count;     // 0x04
-  i32 i08;              // 0x08
-  u32 pad0c;
-  unsigned __int64 flags; // 0x10
-} CHEATSYSTEM_s;
 
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00abe2a0

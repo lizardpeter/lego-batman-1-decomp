@@ -8,12 +8,12 @@ struct GIZMOBLOWUP_s;
 struct GIZOBSTACLE_s;
 struct GameObject_s;
 struct SplashObjView;
-struct World004afd60;
+struct WORLDINFO_s;
 struct numtl_s;
 struct nuvec_s;
 
 void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup);
-void Unk004374c0(World004afd60 *);
+void Unk004374c0(WORLDINFO_s *);
 void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag);
 void InitRippleMtl(char *name, numtl_s **out, i32 *cursor, void **tex);
 void GizObstacle_SetDefaultSFXFn_BATMAN(void *world, GIZOBSTACLE_s *obstacle);

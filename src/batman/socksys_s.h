@@ -4,7 +4,11 @@
 
 struct SOCK_s;
 
+struct Unk41a080Socket;
 struct SOCKSYS_s {
-  SOCK_s *socks; // 0x00
-  i32 count;     // 0x04
+  union {
+    SOCK_s *socks; // 0x0
+    Unk41a080Socket *sockets; // 0x0
+  };
+  i32 count; // 0x4
 };

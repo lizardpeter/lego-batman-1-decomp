@@ -16,9 +16,12 @@ struct PLAYERITEMTYPE_s;
 struct nuvec_s;
 
 struct APICHARACTERMODELLIST_s {
-  i16 model_id;
-  u8 load;
-  u8 pad03;
+  i16 model_id; // 0x0
+  u8 load; // 0x2
+  union {
+    u8 pad03; // 0x3
+    u8 attr; // 0x3
+  };
 };
 
 struct APIDEBRISENTRY_s {
@@ -246,10 +249,12 @@ struct GIZMOPICKUPTYPE_s {
   f32 f38;
 };
 struct Pk635180Type;
+struct GRVPickupType;
 struct GIZMOPICKUPSYS_s {
   union {
     GIZMOPICKUPTYPE_s *types; // 0x0
     Pk635180Type *types_0; // 0x0
+    GRVPickupType *types_0_; // 0x0
   };
   u8 *coin_types; // 0x4
   u16 count; // 0x8

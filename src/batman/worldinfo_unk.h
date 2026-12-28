@@ -139,6 +139,28 @@ struct SpecialList00656990;
 struct List00481fa0;
 struct DrawBeamP138;
 struct Unk5081e0Ai;
+struct Unk62adf0Special;
+struct Unk004fcca0AnimList;
+struct Unk004fcca0Ent;
+struct WorldArea_unk;
+struct Unk41a080Splines;
+struct DetDrawSpecial;
+struct DebrisSys004aee90;
+struct GAMEANIMSYS;
+struct GIZFLOW;
+struct LevelData004afd60;
+struct List00430f60;
+struct Obj00656ce0;
+struct Parallax004afd60;
+struct TRAFFICANIMSYS_s;
+struct cutsys_s;
+struct Unk60c770Level;
+struct nuvec_s;
+struct LgoWorld140;
+struct ShadowArea_s;
+struct ShadowEditor_s;
+struct ShadowLevel_s;
+struct CamObj00611d20;
 struct WORLDINFO_s {
   union {
     u8 pad0[0x80]; // 0x0
@@ -176,6 +198,15 @@ struct WORLDINFO_s {
     GRVObj *obj; // 0x12c
     char *p12c_12c; // 0x12c
     MkdLevel *current_level_12c; // 0x12c
+    u32 f12c_12c_; // 0x12c
+    LevelData004afd60 *current_level_12c_; // 0x12c
+    Unk60c770Level *level_12c_; // 0x12c
+    ShadowLevel_s *current_level_12c__; // 0x12c
+    struct {
+    char pad0[0xd0];
+    f32 f_d0;
+  } *level_12c__; // 0x12c
+    void *level_12c___; // 0x12c
   };
   union {
     struct AREADATA_s *area; // 0x130
@@ -186,6 +217,9 @@ struct WORLDINFO_s {
     i32 level2; // 0x130
     Level40d7a0 *p130; // 0x130
     DynW130 *p130_130; // 0x130
+    WorldArea_unk *area_130_; // 0x130
+    ShadowArea_s *area_130__; // 0x130
+    void *area_130___; // 0x130
   };
   union {
     Unk0061b460Inner *inner_134; // 0x134
@@ -199,6 +233,7 @@ struct WORLDINFO_s {
     Fx00431190 *fx; // 0x138
     char *p138_138_; // 0x138
     DrawBeamP138 *p138_138__; // 0x138
+    DebrisSys004aee90 *game_debris_sys; // 0x138
   };
   union {
     void *part_debris; // 0x13c
@@ -207,12 +242,16 @@ struct WORLDINFO_s {
     nugscn_s *scn140; // 0x140
     void *scn140_140; // 0x140
     TrafficGScene *current_gscn; // 0x140
+    LgoWorld140 *p140; // 0x140
   };
   u8 pad3[0x148 - 0x144]; // 0x144
   nugscn_s *scn148; // 0x148
   u8 pad4[0x2964 - 0x14c]; // 0x14c
   void *terrain; // 0x2964
-  struct GAMEANIMSYS_s *game_anim_sys; // 0x2968
+  union {
+    struct GAMEANIMSYS_s *game_anim_sys; // 0x2968
+    struct GAMEANIMSYS *game_anim_sys_2968; // 0x2968
+  };
   u8 pad_296c[0x2974 - 0x296c];
   i32 i2974; // 0x2974
   u8 pad_2978[0x297c - 0x2978];
@@ -246,13 +285,15 @@ struct WORLDINFO_s {
     u8 page; // 0x2adc
   };
   i32 page_part; // 0x2ae0
-  u8 pad_2ae4[0x2aec - 0x2ae4];
+  u8 pad_2ae4[0x2ae8 - 0x2ae4];
+  i32 page_grass; // 0x2ae8
   void *burnset; // 0x2aec
   union {
     void *cutscene_sys; // 0x2af0
     World00656ce0List *list; // 0x2af0
     Unk5a5330Ref *ref; // 0x2af0
     Unk0061b460List *list_2af0; // 0x2af0
+    struct cutsys_s *cutscene_sys_2af0; // 0x2af0
   };
   union {
     void *rtl_set; // 0x2af4
@@ -267,20 +308,32 @@ struct WORLDINFO_s {
     StatusObject64 *objects; // 0x2b04
     Unk47c860Panel *panels; // 0x2b04
     CutLevelObject *level_objects; // 0x2b04
+    Unk62adf0Special *specials_2b04_; // 0x2b04
+    struct DetDrawSpecial *specials_2b04__; // 0x2b04
+    Parallax004afd60 *parallax; // 0x2b04
   };
   union {
     u8 pad6[0x2b0c - 0x2b08]; // 0x2b08
     i32 **table_2b08; // 0x2b08
     TurnAreaSplines *splines; // 0x2b08
+    Unk41a080Splines *splines_2b08; // 0x2b08
+    i32 *table_2b08_; // 0x2b08
+    CamObj00611d20 **table_2b08__; // 0x2b08
   };
   union {
     GIZMOSYS_s *gizmoSys2b0c; // 0x2b0c
     void *gizmo_sys; // 0x2b0c
     Unk00659cc0Sys *gizmoSys; // 0x2b0c
   };
-  void *p2b10; // 0x2b10
+  union {
+    void *p2b10; // 0x2b10
+    struct GIZFLOW *giz_flow; // 0x2b10
+  };
   u8 pad_2b14[0x2bec - 0x2b14];
-  struct CHARPLATFORMSYS_s *char_platform_sys; // 0x2bec
+  union {
+    struct CHARPLATFORMSYS_s *char_platform_sys; // 0x2bec
+    void *f2bec; // 0x2bec
+  };
   u8 pad_2bf0[0x2bf8 - 0x2bf0];
   union {
     AISYS_s *aiSys2bf8; // 0x2bf8
@@ -300,7 +353,7 @@ struct WORLDINFO_s {
   struct TELEPORT_s *teleports; // 0x4790
   i32 teleport_count; // 0x4794
   union {
-    struct ZIPUP_s *zipups; // 0x4798
+    struct Unk5fd7a0Ent *zipups; // 0x4798
     Unk5fd7a0Ent *ents_4798; // 0x4798
     Unk0045c150Item *items_4798; // 0x4798
   };
@@ -327,13 +380,14 @@ struct WORLDINFO_s {
   };
   struct EQUIVALENTOBJECTGROUP_s *equivalent_groups; // 0x47c4
   i32 equivalent_group_count; // 0x47c8
-  u8 pad_47cc[0x47d0 - 0x47cc];
+  Unk004fcca0AnimList *anims; // 0x47cc
   union {
     struct PUSHBLOCK_s *pushblocks; // 0x47d0
     NearBoxEnt *ents_47d0; // 0x47d0
   };
   i32 pushblock_count; // 0x47d4
-  u8 pad_47d8[0x47e0 - 0x47d8];
+  nuvec_s *positions; // 0x47d8
+  i32 position_count; // 0x47dc
   i32 count; // 0x47e0
   SpecialSfxEntry *entries; // 0x47e4
   i32 event_count; // 0x47e8
@@ -364,7 +418,8 @@ struct WORLDINFO_s {
   u8 pad_51b0[0x51bc - 0x51b0];
   struct PORTALDOOR_s *portal_doors; // 0x51bc
   i32 portal_door_count; // 0x51c0
-  u8 pad_51c4[0x51cc - 0x51c4];
+  void *pulses_sys; // 0x51c4
+  u8 pad_51c8[0x51cc - 0x51c8];
   struct TIGHTROPE_s *tightropes; // 0x51cc
   i32 tightrope_count; // 0x51d0
   union {
@@ -416,6 +471,7 @@ struct WORLDINFO_s {
     GIZMOBLOWUP_s *gizmo_blowups; // 0x5230
     Blowup40d7a0 *blowups; // 0x5230
     char *ents_5230; // 0x5230
+    Unk004fcca0Ent *list_5230; // 0x5230
   };
   i32 list_count; // 0x5234
   GIZMOBLOWUP_s **list_5238; // 0x5238
@@ -436,32 +492,45 @@ struct WORLDINFO_s {
   union {
     struct EDGIZSHADOW_s *shadow_editor; // 0x5284
     ShadowEd00439fd0 *shadow_editor_5284; // 0x5284
+    ShadowEditor_s *shadow_editor_5284_; // 0x5284
   };
   struct GIZBOMBGENSYS_s *giz_bombgen_sys; // 0x5288
-  PunchRails *rails; // 0x528c
+  union {
+    PunchRails *rails; // 0x528c
+    void *f528c; // 0x528c
+  };
   Unk636f40Aux *aux; // 0x5290
   union {
     char *arr5294[1]; // 0x5294
     Ent00610ce0 *tbl[1]; // 0x5294
     Res006111a0 *res[11]; // 0x5294
     Res006137e0 *specials_5294[11]; // 0x5294
+    char *res_5294[11]; // 0x5294
   };
   void *shared[11]; // 0x52c0
   void *pack; // 0x52ec
-  u8 pad_52f0[0x52f8 - 0x52f0];
+  struct TRAFFICANIMSYS_s *trafficanim_sys; // 0x52f0
+  u8 *f52f4; // 0x52f4
   struct PLUGSYS_s *plug_sys; // 0x52f8
   union {
     struct PUZZLESYS_s *puzzle_sys; // 0x52fc
     PuzzleSysView0094 *puzzle; // 0x52fc
   };
-  u8 pad_5300[0x5304 - 0x5300];
+  struct List00430f60 *f5300; // 0x5300
   i32 enabled; // 0x5304
-  u8 pad_5308[0x5398 - 0x5308];
+  u8 pad_5308[0x5380 - 0x5308];
+  f32 amb[3]; // 0x5380
+  f32 scale; // 0x538c
+  u8 pad_5390[0x5398 - 0x5390];
   void *entries_5398; // 0x5398
   i32 entry_count; // 0x539c
-  u8 pad_53a0[0x53b0 - 0x53a0];
+  void *f53a0; // 0x53a0
+  u8 pad_53a4[0x53b0 - 0x53a4];
   void *shop; // 0x53b0, shop_unk.cpp
-  SpecialList00656990 *hidden; // 0x53b4
+  union {
+    SpecialList00656990 *hidden; // 0x53b4
+    Obj00656ce0 *f53b4; // 0x53b4
+  };
   u8 pad_53b8[0x53c8 - 0x53b8];
 };
 

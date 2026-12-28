@@ -98,6 +98,7 @@ i32 g_unk009cadf0[15];
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/area_unk.h"
 #include "worldinfo_unk.h"
+#include "optionssave_s.h"
 
 // GLOBAL: LEGOBATMAN 0x0094105a
 u8 g_unk0094105a = 191;
@@ -382,18 +383,6 @@ extern i32 g_pcStringsInit;
 extern const char *g_pcStringTable[40];
 extern const char *g_pcStringTable[40];
 
-struct OPTIONSSAVE_s {
-  i32 field_0; // 0x0
-  u8 sfx_volume; // 0x4
-  u8 music_volume; // 0x5
-  u8 master_volume; // 0x6
-  u8 music_enabled; // 0x7
-  i32 field_8; // 0x8
-  union {
-    i32 field_c; // 0xc
-    u8 flag; // 0xc
-  };
-};
 i32 GetParentMenuID(void);
 void legoSetMusicVolume(float v);
 f32 GameGetMusicVolume(OPTIONSSAVE_s *options);

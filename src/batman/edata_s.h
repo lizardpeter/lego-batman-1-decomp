@@ -8,7 +8,9 @@ struct EDATA_s {
   union {
     u8 pad0[0x1b]; // 0x0
     struct {
-      u8 pad_0[0x1a - 0x0];
+      u8 pad_0[0x4 - 0x0];
+      u16 id; // 0x4
+      u8 pad_6[0x1a - 0x6];
       u8 episode; // 0x1a
     };
   };

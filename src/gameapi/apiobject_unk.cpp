@@ -30,6 +30,8 @@
 #include "gameliball_api.h"
 #include "gameliball_vars.h"
 #include "characterdata_s.h"
+#include "apiobjectsys_s.h"
+#include "apicharactermodel.h"
 
 struct CHARACTERANIM_s {
   char *name;       // 0x00
@@ -44,21 +46,6 @@ struct CHARACTERANIM_s {
 };
 
 
-struct APICHARACTERMODEL {
-  u16 model_id; // 0x00
-  union {
-    u8 flags;
-    u8 area : 1;
-  }; // 0x02
-  u8 field_0x3;                // 0x03
-  void *hierarchy;             // 0x04
-  void **model_data_a;         // 0x08
-  void **model_data_b;         // 0x0c
-  void **model_data_c;         // 0x10
-  u8 points_of_interest[0x50]; // 0x14
-  i32 geometry_size;           // 0x64
-  i32 animation_size;          // 0x68
-};
 
 struct APICHARDATA {
   u32 pad00;
@@ -117,15 +104,6 @@ void SetAnimBlendMode(i32 mode) { AnimBlendMode = mode; }
 // FUNCTION: LEGOBATMAN 0x00596030
 i32 GetAnimBlendMode(void) { return AnimBlendMode; }
 
-struct APIOBJECTSYS_s {
-  u32 object_size;                    // 0x00
-  APIOBJECT_s *objects;               // 0x04
-  unsigned __int64 line_of_sight[64]; // 0x08
-  i32 los_cursor_source;              // 0x208
-  i32 los_cursor_target;              // 0x20c
-  u32 los_flags;                      // 0x210
-  u32 pad214;
-};
 
 // FUNCTION: LEGOBATMAN 0x00596040
 APIOBJECTSYS_s *APIObjectSysInit(i32 size, variptr_u *buf, variptr_u *buf_end) {

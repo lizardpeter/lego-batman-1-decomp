@@ -54,6 +54,7 @@ void Unk_InlineUser_005b6c50(f32 *v, f32 a, i32 i) {
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nu3d/nuspecial.h"
 #include "gameobject_unk.h"
+#include "bolts_unk_types.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -317,13 +318,6 @@ nuvec_s *GizmoObstacle_GetPos(GIZMO *gizmo) {
   return NULL;
 }
 
-typedef struct OBSTACLEANIMOBJ_s {
-  struct OBSTACLEANIMOBJ_s *next; // 0x00
-  nuhspecial_s special;           // 0x04
-  struct OBSTACLEANIM_s *anim;    // 0x10
-  u8 pad14[0x24 - 0x14];
-  i16 *object_data; // 0x24
-} OBSTACLEANIMOBJ;
 
 // FUNCTION: LEGOBATMAN 0x005b7350
 static void GizObstacle_Unk005b7350(GIZOBSTACLE *obstacle, i32 mode) {
@@ -341,9 +335,9 @@ static void GizObstacle_ResetUnk005b7390(GIZOBSTACLE *obstacle,
   obstacle->f80 = 0.0f;
   if (obstacle->parts == NULL)
     return;
-  for (OBSTACLEANIMOBJ *obj = (OBSTACLEANIMOBJ *)obstacle->parts->objects;
+  for (GAMEANIMOBJ_s *obj = (GAMEANIMOBJ_s *)obstacle->parts->objects;
        obj != NULL; obj = obj->next) {
-    i16 *data = obj->object_data;
+    i16 *data = obj->object_data_24;
     data[1] = -1;
     if (world->terrain != NULL && !(data[0] & 1) &&
         NuSpecialExistsFn(&obj->special)) {
@@ -894,9 +888,9 @@ void GizObstacles_Update(void *world_ptr, void *sys_ptr, f32 dt) {
         (obstacle->parts->flags & 4)) {
       GizObstacle_Unk005b7350(obstacle, 2);
       if (obstacle->b16) {
-        for (OBSTACLEANIMOBJ *obj = (OBSTACLEANIMOBJ *)obstacle->parts->objects;
+        for (GAMEANIMOBJ_s *obj = (GAMEANIMOBJ_s *)obstacle->parts->objects;
              obj != NULL; obj = obj->next) {
-          i16 *data = obj->object_data;
+          i16 *data = obj->object_data_24;
           if (data[0] & 2)
             AddShoveObject(&obj->special, data[1]);
         }
@@ -942,9 +936,9 @@ void GizObstacles_Update(void *world_ptr, void *sys_ptr, f32 dt) {
         if (obstacle->sbc != -1 || obstacle->sbe != 0) {
           if (obstacle->sbc != -1) {
             if (obstacle->flags90 & 0x200) {
-              for (OBSTACLEANIMOBJ *obj =
+              for (GAMEANIMOBJ_s *obj =
                        obstacle->parts != NULL
-                           ? (OBSTACLEANIMOBJ *)obstacle->parts->objects
+                           ? (GAMEANIMOBJ_s *)obstacle->parts->objects
                            : NULL;
                    obj != NULL; obj = obj->next) {
                 nuvec_s *pos = NuSpecialGetDrawPos(&obj->special);
@@ -1154,7 +1148,7 @@ i32 GizmoObstacle_GetOutput(GIZMO *gizmo, i32 output, i32 force) {
       if (obstacle->b18)
         return 1;
     case 6: {
-      OBSTACLEANIMOBJ *obj = (OBSTACLEANIMOBJ *)obstacle->parts->objects;
+      GAMEANIMOBJ_s *obj = (GAMEANIMOBJ_s *)obstacle->parts->objects;
       if (obj != NULL && obj->anim != NULL &&
           obj->anim->frame >= (f32)obstacle->i9c &&
           obj->anim->frame <= (f32)obstacle->ia0)
@@ -1291,8 +1285,8 @@ i32 GizObstacles_Hit(void *world, GIZOBSTACLE *obstacle, nuvec_s *position,
     if (obstacle->sbc != -1) {
       if (obstacle->flags90 & 0x200) {
         if (obstacle->parts != NULL) {
-          for (OBSTACLEANIMOBJ *obj =
-                   (OBSTACLEANIMOBJ *)obstacle->parts->objects;
+          for (GAMEANIMOBJ_s *obj =
+                   (GAMEANIMOBJ_s *)obstacle->parts->objects;
                obj != NULL; obj = obj->next) {
             nuvec_s *pos = NuSpecialGetDrawPos(&obj->special);
             if (pos != NULL)
@@ -1362,10 +1356,10 @@ i32 GizObstacles_BoltHitPlat(void *world, void *set_ptr, BOLT_s *bolt,
       obstacle = (GIZOBSTACLE *)set->gizmos[i]->object;
       if (obstacle->visible && obstacle->active && obstacle->b15 &&
           !obstacle->b18) {
-        OBSTACLEANIMOBJ *obj = (OBSTACLEANIMOBJ *)obstacle->parts->objects;
+        GAMEANIMOBJ_s *obj = (GAMEANIMOBJ_s *)obstacle->parts->objects;
         if (obj != NULL) {
           for (; obj != NULL; obj = obj->next) {
-            if (obj->object_data[1] == bolt->plat_id)
+            if (obj->object_data_24[1] == bolt->plat_id)
               goto found;
           }
         }
@@ -1385,11 +1379,6 @@ void GameCam_HitJudder(void);
 i32 SphereSphereOverlap(nuvec_s *a, f32 radius_a, nuvec_s *b, f32 radius_b);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 
-struct GizForceBoltSys {
-  u8 pad0[0xc];
-  void (*stop_targeting)(GameObject_s *object, nuvec_s *points,
-                         i32 a); // 0x0c
-};
 
 struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
@@ -1561,8 +1550,8 @@ i32 GizObstacles_BoltHit(void *world, void *set_ptr, GameObject_s *attacker,
         Bolt_AddDeflectedBolt((bolt_s *)bolt, &bolt->direction, &normal,
                               hit_flags);
       }
-      if (((GizForceBoltSys *)BoltSys)->stop_targeting != NULL) {
-        ((GizForceBoltSys *)BoltSys)->stop_targeting(attacker, points, 1);
+      if (((BTSys_s *)BoltSys)->stop_targeting_c != NULL) {
+        ((BTSys_s *)BoltSys)->stop_targeting_c(attacker, points, 1);
       }
       return 1;
     }

@@ -7,14 +7,14 @@ struct WORLDINFO_s;
 struct GameObject_s;
 struct BatarangRicochet40eb80;
 struct GameObject_s;
-struct Unk0040e190Obj;
+struct Unk40e510Inner;
 struct Unk0040eee0Obj;
 struct Unk40f480Obj;
 struct WORLDINFO_s;
 struct Unk40f840Obj;
 struct nuvec_s;
 
-i32 Unk_SelectIndex_0040e190(Unk0040e190Obj *obj);
+i32 Unk_SelectIndex_0040e190(Unk40e510Inner *obj);
 void FUN_0040e830(char *o);
 i32 FUN_0040eb80(BatarangRicochet40eb80 *batarang, nuvec_s *normal);
 void Unk_0040eee0(Unk0040eee0Obj *o);

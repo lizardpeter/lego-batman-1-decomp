@@ -2,13 +2,20 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct WorldView04de700;
 typedef struct LEVELDATA_s {
   char dir[0x40]; // 0x0
   char name[0x20]; // 0x40
   i16 name_id; // 0x60
   i16 index; // 0x62
   u32 flags; // 0x64
-  void (*fns[10])(void); // 0x68, per-level callbacks set by Levels_FixUp
+  union {
+    void (*fns[10])(void); // 0x68, per-level callbacks set by Levels_FixUp
+    struct {
+      u8 pad_68[0x84 - 0x68];
+      void (*draw_panel)(WorldView04de700 *world); // 0x84
+    };
+  };
   f32 farclip_hack; // 0x90
   f32 nearclip; // 0x94
   i16 farclip; // 0x98

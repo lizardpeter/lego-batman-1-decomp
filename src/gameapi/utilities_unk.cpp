@@ -1773,14 +1773,6 @@ struct DcoModel {
   u8 pad0[0x14];
   void *points_of_interest[1]; // 0x14
 };
-struct DcoObject {
-  u8 pad0[0x50];
-  DcoModel *model; // 0x50
-  u8 pad54[0x1548 - 0x54];
-  f32 reflection_height; // 0x1548
-  u8 pad154c[0x15c3 - 0x154c];
-  u8 reflection_enabled; // 0x15c3
-};
 // GLOBAL: LEGOBATMAN 0x00ab056c
 Unk_00ab056c_s g_unk00ab056c;
 // GLOBAL: LEGOBATMAN 0x0095fd60
@@ -1815,7 +1807,7 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
                            i32 second_locator, numtx_s *joints, i32 reflect,
                            u32 layers, numtx_s *rotation, nuvec_s *translation,
                            f32 alpha, f32 scale, i32 extra, numtx_s *out) {
-  DcoObject *object = (DcoObject *)gobj;
+  GameObject_s *object = (GameObject_s *)gobj;
   i32 axis;
   i32 use_alpha;
   f32 plane;
@@ -1835,9 +1827,9 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   u32 rotate_z = dco_prerotatez;
   dco_prerotatez = 0;
   if (object != NULL) {
-    model = object->model;
+    model = object->model_50______;
     axis = object->reflection_enabled;
-    plane = object->reflection_height;
+    plane = object->f1548;
   } else {
     if (dco_id == -1 || dco_gcdata == NULL || (model = dco_cmodel) == NULL) {
       return;

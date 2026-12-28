@@ -42,6 +42,7 @@ void Unk_InlineUser_005e23d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "gamepads_unk.h"
 #include "anim_unk.h"
 #include "gameobject_unk.h"
+#include "climbobj_s.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -74,12 +75,6 @@ struct ClimbInfo_s {
   f32 f28; // 0x28
 };
 
-struct ClimbObj_s {
-  u8 pad0[0x9d0];
-  i16 s9d0;
-  u8 pad9d2[0x112c - 0x9d2];
-  ClimbInfo_s *info; // 0x112c
-};
 
 // GLOBAL: LEGOBATMAN 0x009618a4
 i16 ClimbDefault = -1;

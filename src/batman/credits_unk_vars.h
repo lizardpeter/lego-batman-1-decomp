@@ -40,17 +40,17 @@ typedef struct Arcade_PlayerKills_vars { // size 0x8
 extern Arcade_PlayerKills_vars Arcade_PlayerKills;
 
 struct GameObject_s;
-struct Unk0050d450Boss;
+struct GameObject_s;
 typedef struct Unk_009c9fd0_s { // size 0x20
   union {
     i32 f_0[8];             // 0x0
     GameObject_s *f_0_2[8]; // 0x0
     struct {
       GameObject_s *f_0_3; // 0x0
-      Unk0050d450Boss *f_4; // 0x4
+      GameObject_s *f_4; // 0x4
       GameObject_s *f_8;   // 0x8
     };
-    Unk0050d450Boss *f_0_4; // 0x0
+    GameObject_s *f_0_4; // 0x0
     char *f_0_5;           // 0x0
   };
 } Unk_009c9fd0_s;
