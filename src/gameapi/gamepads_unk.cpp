@@ -185,10 +185,10 @@ struct Unk5a0300Obj {
   char pad0[0x54];
   Unk5a0300Info *info;
 };
-struct GAMEAUDIO;
+struct Unk_00a95908_s;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
-extern GAMEAUDIO *GameAudio;
+extern Unk_00a95908_s *GameAudio;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
 extern u16 g_unk009364b8;
@@ -300,6 +300,7 @@ static f32 NuSinApprox(i32 angle);
 static f32 NuCosApprox(i32 angle);
 
 #include "gamepads_unk.h"
+#include "gameaudio.h"
 
 struct GruntCharacterData_s;
 
@@ -347,13 +348,8 @@ extern GameObject_s *Player[8];
 
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
-struct GAMEAUDIO {
-  i32 (*override_footstep_fn)(GameObject_s *, i32);
-  i32 (*check_reverb_fn)(void);
-  i16 sfx_ids[201];
-};
 
-extern GAMEAUDIO *GameAudio;
+extern Unk_00a95908_s *GameAudio;
 
 typedef struct APIOBJECT_s {
   u8 pad0[0x1fc];
@@ -373,11 +369,11 @@ i32 GameAudio_GetPlrSfxBits(void *object_ptr) {
 
 // FUNCTION: LEGOBATMAN 0x0059f190
 void GameAudio_Reset() {
-  GameAudio = &(*(GAMEAUDIO *)&g_unk00a95908);
-  memset(&(*(GAMEAUDIO *)&g_unk00a95908), 0,
-         sizeof((*(GAMEAUDIO *)&g_unk00a95908)));
+  GameAudio = &(*(Unk_00a95908_s *)&g_unk00a95908);
+  memset(&(*(Unk_00a95908_s *)&g_unk00a95908), 0,
+         sizeof((*(Unk_00a95908_s *)&g_unk00a95908)));
   for (i32 i = 0; i < 201; ++i) {
-    (*(GAMEAUDIO *)&g_unk00a95908).sfx_ids[i] = -1;
+    (*(Unk_00a95908_s *)&g_unk00a95908).sfx_ids[i] = -1;
   }
 }
 
@@ -1297,6 +1293,7 @@ void PlayFootStepSfx(GameObject_s *object_) {
 }
 
 #include "../nu2api/numath/nuvec4.h"
+#include "technotarget_s.h"
 
 // GLOBAL: LEGOBATMAN 0x029f1bdc
 extern NUVEC g_unk029f1bdc;
@@ -1967,15 +1964,6 @@ struct GIZMOSYS_s;
 struct GIZMO_s;
 struct nugscn_s;
 struct nuhspecial_s;
-// Views of TECHNO_s and the world as used by Technos_FindTgt.
-struct TechnoTarget_s {
-  u8 pad0[0x83];
-  u8 target_mode; // 0x83
-  u8 pad84[0x8c - 0x84];
-  char target_name[0x20]; // 0x8c
-  u8 special[0xc];        // 0xac
-  void *controlled;       // 0xb8
-};
 
 // FUNCTION: LEGOBATMAN 0x005a65a0
 void *Technos_FindTgt(TechnoTarget_s *techno) {
@@ -2185,4 +2173,4 @@ void Unk_InlineUser_gamepads_unk(f32 *v, f32 a, i32 i) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095ed94
-GAMEAUDIO *GameAudio = (GAMEAUDIO *)&(*(GAMEAUDIO *)&g_unk00a95908);
+Unk_00a95908_s *GameAudio = (Unk_00a95908_s *)&(*(Unk_00a95908_s *)&g_unk00a95908);

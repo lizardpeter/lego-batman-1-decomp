@@ -29,6 +29,7 @@
 #include "playeritems_unk_api.h"
 #include "unk_0063feb0_api.h"
 #include "utilities_unk_api.h"
+#include "diguserview_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0062be60
@@ -173,18 +174,6 @@ struct Unk0062bff0Target {
   char pad0[0xa0];
   u32 flags;
 };
-struct Unk0062bff0Obj {
-  char pad0[0xb64];
-  Unk0062bff0Target *target;
-  i32 fb68;
-  f32 fb6c;
-  f32 fb70;
-  f32 fb74;
-  char padb78[4];
-  f32 fb7c;
-  char padb80[2];
-  u8 index;
-};
 
 struct Unk0062bf60Target {
   char pad0[0x1fc];
@@ -199,6 +188,7 @@ struct Unk0062bf60Obj {
   union {
     Unk0062bf60Target *target; // 0xb64
     Unk0062c0f0Target *target_b64; // 0xb64
+    Unk0062bff0Target *target_b64_; // 0xb64
   };
   i32 fb68; // 0xb68
   f32 fb6c; // 0xb6c
@@ -230,13 +220,13 @@ Unk0062bf60Target *FUN_0062bf60(Unk0062bf60Obj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062bff0
-Unk0062bff0Target *FUN_0062bff0(Unk0062bff0Obj *o) {
-  Unk0062bff0Target *t = o->target;
+Unk0062bff0Target *FUN_0062bff0(Unk0062bf60Obj *o) {
+  Unk0062bff0Target *t = o->target_b64_;
   if (t != 0 && g_unk0062c340Table[o->index].a == 2) {
     u32 f = t->flags;
     if ((f & 1) != 0 || (f & 0x4000) == 0 || (f & 0x800000) == 0 ||
         (f & 0x20000000) != 0) {
-      o->target = 0;
+      o->target_b64_ = 0;
       o->fb6c = 0.0f;
       o->fb68 = 0;
       o->fb70 = 0.0f;
@@ -461,19 +451,10 @@ Unk0062c340Target *Unk0062c340_Func(Unk0062c340 *p) {
   return 0;
 }
 
-struct Unk0062c3c0Target {
-  char pad0[0x3c];
-  i32 f3c;
-  i32 f40;
-  char pad44[0x2c];
-  u16 f70;
-  char pad72[0x2a];
-  u32 flags;
-};
 
 struct Unk0062c3c0Obj {
   char pad0[0xb64];
-  Unk0062c3c0Target *target;
+  DigUserView_s *target;
   i32 fb68;
   f32 fb6c;
   f32 fb70;
@@ -485,10 +466,10 @@ struct Unk0062c3c0Obj {
 };
 
 // FUNCTION: LEGOBATMAN 0x0062c3c0
-Unk0062c3c0Target *FUN_0062c3c0(Unk0062c3c0Obj *o) {
-  Unk0062c3c0Target *t = o->target;
+DigUserView_s *FUN_0062c3c0(Unk0062c3c0Obj *o) {
+  DigUserView_s *t = o->target;
   if (t != 0 && g_unk0062c340Table[o->index].a == 0xa) {
-    u32 f = t->flags;
+    u32 f = t->flags9c;
     if ((f & 1) && (f & 2) && t->f70 == 0 && t->f3c == 0 && t->f40 == 0 &&
         GizDig_ObjAnimComplete((DigUserView_s *)t) == 0) {
       return t;
@@ -582,7 +563,7 @@ Unk0062c4c0Target *FUN_0062c4c0(Unk0062c4c0Obj *o) {
   Unk0062c4c0Target *t = o->target;
   if (t != 0 && g_unk0062c340Table[o->index].a == 0xc) {
     u8 f = t->flags;
-    if ((f & 1) == 0 || (f & 2) == 0 || Unk5a7b30((Unk5a7b30Obj *)t) == 0) {
+    if ((f & 1) == 0 || (f & 2) == 0 || Unk5a7b30((Unk5a7140Ent *)t) == 0) {
       o->target = 0;
       o->fb6c = 0.0f;
       o->fb68 = 0;
@@ -635,7 +616,7 @@ static char *FUN_0062c5e0(char *obj) {
       break;
     }
     case 2: {
-      char *t = (char *)FUN_0062bff0((Unk0062bff0Obj *)obj);
+      char *t = (char *)FUN_0062bff0((Unk0062bf60Obj *)obj);
       if (t != 0) {
         if (*(u8 *)(t + 0xa8) & 8)
           return t + 0x40;
@@ -741,7 +722,7 @@ int FUN_0062c810(Unk0062bf60Obj *o) {
         return 1;
       break;
     case 2:
-      if (FUN_0062bff0((Unk0062bff0Obj *)o))
+      if (FUN_0062bff0((Unk0062bf60Obj *)o))
         return 1;
       break;
     case 3:
@@ -1017,18 +998,7 @@ void CharShadows_InitMaterial(variptr_u *buffer, variptr_u buffer_end) {
 
 #include "../nu2api/numath/nuvec.h"
 
-// TCS layout, from saga-pc legoapi/render/core/gameliball.h
-typedef struct CHARACTER_SHADOW_RESET_SLOT { // size 0x14
-  NUVEC position;                            // 0x00
-  u16 x_rotation;                            // 0x0c
-  u16 z_rotation;                            // 0x0e
-  f32 opacity;                               // 0x10
-} CHARACTER_SHADOW_RESET_SLOT;
 
-// TCS layout, from saga-pc legoapi/characters/motion/charshadows.h
-typedef struct CHARACTER_SHADOW_PACKET {  // size 0x64
-  CHARACTER_SHADOW_RESET_SLOT shadows[5]; // 0x00
-} CHARACTER_SHADOW_PACKET;
 
 // from saga-pc legoapi/charshadows.cpp
 // FUNCTION: LEGOBATMAN 0x0062d140
@@ -1062,54 +1032,6 @@ struct Unk0062d160Model {
   u8 pad0[0x14];
   void *points_of_interest[20]; // 0x14
 };
-struct Unk0062d160Matrix {
-  u8 pad0[0x30];
-  nuvec_s translation; // 0x30
-  u8 pad3c[4];
-};
-// view of GameObject_s (0x1648 bytes)
-struct Unk0062d160Obj {
-  u8 pad0[0x50];
-  Unk0062d160Model *character_model; // 0x50
-  Unk0062d160Char *character_data;   // 0x54
-  u8 pad58[0x80 - 0x58];
-  nuvec_s position; // 0x80
-  u8 pad8c[0xa8 - 0x8c];
-  f32 origin_scale; // 0xa8
-  u8 padac[0x1e0 - 0xac];
-  f32 height; // 0x1e0
-  u8 pad1e4[0x1fc - 0x1e4];
-  u32 flags; // 0x1fc
-  u8 pad200[0x21c - 0x200];
-  f32 floor_height; // 0x21c
-  u8 pad220[0x254 - 0x220];
-  u8 use_model_origin; // 0x254
-  u8 pad255[2];
-  u8 dead; // 0x257
-  u8 pad258[0x8c8 - 0x258];
-  CHARACTER_SHADOW_PACKET shadows; // 0x8c8
-  u8 pad92c[0x9db - 0x92c];
-  i8 context; // 0x9db
-  u8 pad9dc[0xb98 - 0x9dc];
-  Unk0062d160Matrix locator_matrices[20]; // 0xb98
-  u8 pad1098[0x130c - 0x1098];
-  u8 flags_130c; // 0x130c
-  u8 pad130d[0x1410 - 0x130d];
-  u32 flags_1410; // 0x1410
-  u8 pad1414[0x1450 - 0x1414];
-  f32 floor_shadow_opacity; // 0x1450
-  u8 pad1454[0x1554 - 0x1454];
-  f32 shadow_opacity; // 0x1554
-  f32 shadow_radius;  // 0x1558
-  u8 pad155c[0x1594 - 0x155c];
-  i32 shadow_joint_mask; // 0x1594
-  u8 pad1598[0x15a2 - 0x1598];
-  u16 floor_x_rotation; // 0x15a2
-  u16 floor_z_rotation; // 0x15a4
-  u8 pad15a6[0x15c1 - 0x15a6];
-  u8 model_draw_result; // 0x15c1
-  u8 pad15c2[0x1648 - 0x15c2];
-};
 
 // GLOBAL: LEGOBATMAN 0x00ab3648
 extern i32 HIGHGAMEOBJECT;
@@ -1129,25 +1051,25 @@ extern "C" i32 EShadowInfo(void);
 
 // FUNCTION: LEGOBATMAN 0x0062d160
 void FUN_0062d160(void) {
-  Unk0062d160Obj *object = (Unk0062d160Obj *)Obj;
+  GameObject_s *object = (GameObject_s *)Obj;
   nuvec_s position;
   for (i32 index = 0; index < HIGHGAMEOBJECT; index++, object++) {
-    if ((object->flags & 1) == 0 || (object->flags & 0x1000) == 0 ||
+    if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0 ||
         object->dead != 0 ||
-        (object->character_data->model_flags & 0x10000) != 0 ||
-        object->model_draw_result == 0 ||
-        object->character_data->game_character->shadow_locators == 0 ||
-        object->use_model_origin == 0 ||
-        (CInfo[object->context].flags & 0x20000) != 0 ||
+        (object->character_data_54__->model_flags & 0x10000) != 0 ||
+        object->b15c1 == 0 ||
+        object->character_data_54__->game_character->shadow_locators == 0 ||
+        object->b254 == 0 ||
+        (CInfo[object->context_id].flags & 0x20000) != 0 ||
         object->shadow_opacity <= 0.0f)
       continue;
     object->shadow_joint_mask =
-        object->character_data->game_character->shadow_locators;
-    if (object->character_data->game_character->shadow_radius < 99.0f)
+        object->character_data_54__->game_character->shadow_locators;
+    if (object->character_data_54__->game_character->shadow_radius < 99.0f)
       object->shadow_radius =
-          object->character_data->game_character->shadow_radius;
+          object->character_data_54__->game_character->shadow_radius;
     else
-      object->shadow_radius = object->character_data->collision_radius;
+      object->shadow_radius = object->character_data_54__->collision_radius;
     CHARACTER_SHADOW_PACKET *packet = &object->shadows;
     i32 count = 0;
     for (i32 locator = 0; locator < 20; locator++) {
@@ -1161,8 +1083,8 @@ void FUN_0062d160(void) {
           &object->locator_matrices[locator].translation;
       slot->position.x = locator_position->x;
       slot->position.z = locator_position->z;
-      if ((object->flags & 0x10) != 0) {
-        slot->position.y = object->floor_height;
+      if ((object->flags1fc & 0x10) != 0) {
+        slot->position.y = object->f21c;
         slot->x_rotation = 0;
         slot->z_rotation = 0;
         slot->opacity = 1.0f;
@@ -1207,24 +1129,24 @@ struct Unk42e480;
 void FUN_0062d440(void) {
   if (g_unk00964e54 == 0 || g_PCSettings.shadow_method == 2)
     return;
-  Unk0062d160Obj *object = (Unk0062d160Obj *)Obj;
+  GameObject_s *object = (GameObject_s *)Obj;
   nuvec_s position;
   for (i32 index = 0; index < HIGHGAMEOBJECT; index++, object++) {
-    if ((object->flags & 1) == 0 || (object->flags & 0x1000) == 0 ||
+    if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0 ||
         object->dead != 0)
       continue;
     if ((object->flags_130c & 0x20) != 0 &&
-        (CInfo[object->context].flags & 0x40000) == 0)
+        (CInfo[object->context_id].flags & 0x40000) == 0)
       continue;
-    if ((object->character_data->model_flags & 0x10000) != 0 ||
-        !(object->shadow_opacity > 0.0f) || object->use_model_origin == 0 ||
+    if ((object->character_data_54__->model_flags & 0x10000) != 0 ||
+        !(object->shadow_opacity > 0.0f) || object->b254 == 0 ||
         object->shadow_joint_mask == 0 ||
-        (object->flags_1410 & 0x40000000) != 0 ||
-        (CInfo[object->context].flags & 0x20000) != 0)
+        (object->flags1410 & 0x40000000) != 0 ||
+        (CInfo[object->context_id].flags & 0x20000) != 0)
       continue;
     i32 level_alpha;
-    if (object->character_data->game_character->blob_shadow_alpha < 255)
-      level_alpha = object->character_data->game_character->blob_shadow_alpha;
+    if (object->character_data_54__->game_character->blob_shadow_alpha < 255)
+      level_alpha = object->character_data_54__->game_character->blob_shadow_alpha;
     else
       level_alpha = *(u8 *)(*(char **)((char *)WORLD + 0x12c) + 0xa9);
     if (level_alpha <= 0)
@@ -1233,19 +1155,19 @@ void FUN_0062d440(void) {
     if (!(radius > 0.0f))
       continue;
     f32 alpha = (f32)level_alpha * object->shadow_opacity;
-    radius *= object->origin_scale;
+    radius *= object->scale;
     radius *= FUN_0042e480((Unk42e480 *)object);
-    if (object->context != -1 &&
-        (object->context == g_unk009604ec || object->context == g_unk009604f0 ||
-         object->context == g_unk009604f4) &&
-        (object->character_data->game_character->flags & 0x80000) == 0 &&
-        object->floor_height != 2000000.0 &&
-        object->floor_shadow_opacity > 0.0f) {
-      position.x = object->position.x;
-      position.y = object->floor_height + 0.005f;
-      position.z = object->position.z;
+    if (object->context_id != -1 &&
+        (object->context_id == g_unk009604ec || object->context_id == g_unk009604f0 ||
+         object->context_id == g_unk009604f4) &&
+        (object->character_data_54__->game_character->flags & 0x80000) == 0 &&
+        object->f21c != 2000000.0 &&
+        object->surface_normal.y > 0.0f) {
+      position.x = object->v80.x;
+      position.y = object->f21c + 0.005f;
+      position.z = object->v80.z;
       FUN_007328a0((nuvec_s *)&position.x, (f32)(radius * 1.5),
-                   (i32)(object->floor_shadow_opacity * alpha),
+                   (i32)(object->surface_normal.y * alpha),
                    object->floor_x_rotation, 0, object->floor_z_rotation);
     } else {
       CHARACTER_SHADOW_RESET_SLOT *slot = object->shadows.shadows;

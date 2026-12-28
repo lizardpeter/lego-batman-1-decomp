@@ -23,12 +23,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_00409200(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-struct Obj004099f0 {
-  u8 pad0[0x9bc];
-  i32 f9bc;
-  u8 pad9c0[0x9db - 0x9c0];
-  u8 f9db;
-};
 
 struct AITriggerSetView00409230 { // size 0x254
   i32 owner;                      // 0x00
@@ -313,7 +307,7 @@ static i32 FUN_004098e0(Gizmo004092e0 *gizmo) {
       return 1;
     }
   } else if (gizmo->type_id == techno_gizmotype_id) {
-    if (Unk5a7b30((Unk5a7b30Obj *)gizmo->object)) {
+    if (Unk5a7b30((Unk5a7140Ent *)gizmo->object)) {
       return 1;
     }
   }
@@ -321,8 +315,8 @@ static i32 FUN_004098e0(Gizmo004092e0 *gizmo) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004099f0
-i32 Obj004099f0Check(Obj004099f0 *o, i32 v) {
-  if (o->f9db == 0x4a && o->f9bc == v) {
+i32 Obj004099f0Check(GameObject_s *o, i32 v) {
+  if (o->character_context == 0x4a && o->f9bc_9bc == v) {
     return 1;
   }
   return 0;
@@ -491,7 +485,7 @@ void FUN_00409a20(char *sys) {
             object = &((GameObject_s *)Obj)[set->trigger_indices[index]];
             if ((object->flags1fc & 1) == 0 ||
                 (object->flags1fc & 0x1000) == 0 ||
-                !Obj004099f0Check((Obj004099f0 *)object, (i32)lever)) {
+                !Obj004099f0Check((GameObject_s *)object, (i32)lever)) {
               if (set->trigger_indices[index] != -1) {
                 system->assigned_set[set->trigger_indices[index]] = -1;
                 system->assigned_trigger[set->trigger_indices[index]] = -1;

@@ -27,6 +27,8 @@
 #include "utilities_unk_api.h"
 #include "timer_unk.h"
 #include "gameobject_unk.h"
+#include "../batman/apicharsys_s.h"
+#include "../batman/worldinfo_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x006320d0
 static f32 NuFabs(f32 f);
@@ -209,11 +211,6 @@ struct Entry00632480 {
   char pad[0xa80 - 0xa6c];
   u32 flags;
 };
-struct CharSys00632480 {
-  char pad0[0x18];
-  char *models;
-  u16 *map;
-};
 struct List00632480 {
   char *entries;
   char pad4[2];
@@ -246,17 +243,17 @@ void RailSys_Update(List00632480 *list, f32 blend) {
             e->flags = flags & ~4;
           } else {
             i32 c = e->chr;
-            u16 m = ((CharSys00632480 *)apicharsys)->map[c];
+            u16 m = ((APICHARSYS_s *)apicharsys)->map[c];
             if (m != 0xffff) {
               UpdateMiniAnimPacket(
-                  (PoiLayersAt59a2c0 *)(((CharSys00632480 *)apicharsys)
+                  (PoiLayersAt59a2c0 *)(((APICHARSYS_s *)apicharsys)
                                                  ->models +
                                              (i16)m * 0x6c),
                   (MINIANIMPACKET_s *)e->pk1, FRAMETIME * 30.0, 1.0f, blend);
               UpdateMiniAnimPacket(
                   (PoiLayersAt59a2c0
-                       *)(((CharSys00632480 *)apicharsys)->models +
-                          (i16)((CharSys00632480 *)apicharsys)->map[c] * 0x6c),
+                       *)(((APICHARSYS_s *)apicharsys)->models +
+                          (i16)((APICHARSYS_s *)apicharsys)->map[c] * 0x6c),
                   (MINIANIMPACKET_s *)e->pk2, FRAMETIME * 30.0, 1.0f, blend);
             }
           }
@@ -364,17 +361,13 @@ struct Rail00632800Ent {
   char pad[0xa7c];
   f32 f7c;
 };
-struct DrawRailSparksWorld {
-  char pad0[0x138];
-  char *p138;
-};
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
 // FUNCTION: LEGOBATMAN 0x00632800
 void DrawRailSparks(List006326a0 *list, i32 index, char *obj) {
   u32 mask = 0;
-  DrawRailSparksWorld *world =
-      (DrawRailSparksWorld *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world =
+      (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   if (!(list != 0 && index >= 0 && index <= list->count && obj != 0))
     return;
   char *e;
@@ -392,22 +385,22 @@ void DrawRailSparks(List006326a0 *list, i32 index, char *obj) {
   }
   if ((mask & 1) && *(i32 *)(*(char **)(obj + 0x50) + 0x1c) != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(world->p138 + 8) + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)(world->p138_138_ + 8) + g_unk00966644 * 0x14),
         (nuvec_s *)(obj + 0xc48), 0x28, FRAMETIME, 0, 0, 0);
   }
   if ((mask & 2) && *(i32 *)(*(char **)(obj + 0x50) + 0x20) != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(world->p138 + 8) + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)(world->p138_138_ + 8) + g_unk00966644 * 0x14),
         (nuvec_s *)(obj + 0xc88), 0x28, FRAMETIME, 0, 0, 0);
   }
   if ((mask & 4) && *(i32 *)(*(char **)(obj + 0x50) + 0x24) != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(world->p138 + 8) + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)(world->p138_138_ + 8) + g_unk00966644 * 0x14),
         (nuvec_s *)(obj + 0xcc8), 0x28, FRAMETIME, 0, 0, 0);
   }
   if ((mask & 8) && *(i32 *)(*(char **)(obj + 0x50) + 0x28) != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(world->p138 + 8) + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)(world->p138_138_ + 8) + g_unk00966644 * 0x14),
         (nuvec_s *)(obj + 0xd08), 0x28, FRAMETIME, 0, 0, 0);
   }
   if (mask != 0) {

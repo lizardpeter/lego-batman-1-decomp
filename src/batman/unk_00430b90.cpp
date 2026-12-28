@@ -228,12 +228,6 @@ struct Fx00431190 {
   char pad0[8];
   Eff00431190 *eff;
 };
-struct World00431190 {
-  char pad0[0x138];
-  Fx00431190 *fx;
-  char pad13c[0x2b04 - 0x13c];
-  u8 *special;
-};
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x00431190
@@ -296,13 +290,13 @@ void FUN_00431190(List00430f60 *l) {
         NuMtxPreRotateZ(&m, ang);
         NuMtxTranslate(&m, &v);
         NuSpecialDrawAt(
-            (nuhspecial_s *)(((World00431190 *)((WORLDINFO_s *)WORLD))
-                                 ->special +
+            (nuhspecial_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
+                                 ->specials +
                              0x450),
             &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((World00431190 *)((WORLDINFO_s *)WORLD))->fx->eff->effect,
+              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->fx->eff->effect,
               (nuvec_s *)&m.m30, 0x43, FRAMETIME, 0, 0, 0);
         }
         v.x = b;
@@ -313,13 +307,13 @@ void FUN_00431190(List00430f60 *l) {
         NuMtxPreRotateZ(&m, -ang);
         NuMtxTranslate(&m, &v);
         NuSpecialDrawAt(
-            (nuhspecial_s *)(((World00431190 *)((WORLDINFO_s *)WORLD))
-                                 ->special +
+            (nuhspecial_s *)(((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
+                                 ->specials +
                              0x460),
             &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((World00431190 *)((WORLDINFO_s *)WORLD))->fx->eff->effect,
+              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->fx->eff->effect,
               (nuvec_s *)&m.m30, 0x43, FRAMETIME, 0, 0, 0);
         }
         if (sfx) {

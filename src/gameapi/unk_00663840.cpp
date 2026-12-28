@@ -39,6 +39,8 @@ void Unk_InlineUser_00663840(f32 *v, f32 a, i32 i) {
 
 struct Unk663d70Obj;
 struct Unk663e30Ref;
+struct GIZOBSTACLE_s;
+struct GameObject_s;
 struct Unk663db0Entry {
   union {
     void *key; // 0x0
@@ -47,26 +49,35 @@ struct Unk663db0Entry {
   union {
     char pad[0x34]; // 0x4
     struct {
-      u8 pad_4[0x8 - 0x4];
+      GIZOBSTACLE_s *obst; // 0x4
       void *owner; // 0x8
       f32 fc; // 0xc
       f32 radius; // 0x10
       void *special; // 0x14
-      u8 pad_18[0x24 - 0x18];
+      i32 anim18; // 0x18
+      i32 anim1c; // 0x1c
+      i32 anim20; // 0x20
       u8 b24; // 0x24
       char f25; // 0x25
-      u8 pad_26[0x2c - 0x26];
+      i16 rot26; // 0x26
+      u8 b28; // 0x28
+      u8 pad_29[0x2c - 0x29];
       nuvec_s off; // 0x2c
     };
     struct {
-      u8 pad_4_[0x8 - 0x4];
+      u8 pad_4[0x8 - 0x4];
       Unk663d70Obj *owner_8; // 0x8
       u8 pad_c[0x24 - 0xc];
       char f24; // 0x24
+      u8 b25; // 0x25
+    };
+    struct {
+      u8 pad_4_[0x8 - 0x4];
+      int f8; // 0x8
     };
     struct {
       u8 pad_4__[0x8 - 0x4];
-      int f8; // 0x8
+      struct GameObject_s *owner_8_; // 0x8
     };
   };
 };
@@ -390,60 +401,6 @@ struct Unk663fb0Pad {
   u32 f4;
   u32 f8;
 };
-struct Unk663fb0Ent {
-  Unk663e30Ref *ref;
-  GIZOBSTACLE_s *obst;
-  struct Unk663fb0Obj *owner;
-  char pad0c[4];
-  f32 radius;
-  void *special;
-  i32 anim18;
-  i32 anim1c;
-  i32 anim20;
-  u8 b24;
-  u8 b25;
-  i16 rot26;
-  u8 b28;
-  char pad29[3];
-  nuvec_s off;
-  char pad38[0x38 - 0x38];
-};
-struct Unk663fb0Obj {
-  char pad0[0x5c];
-  nuvec_s p5c;
-  char pad68[0x80 - 0x68];
-  nuvec_s pos;
-  char pad8c[0xa8 - 0x8c];
-  f32 fa8;
-  char padac[0x1fc - 0xac];
-  u32 flags1fc;
-  char pad200[0x24c - 0x200];
-  i8 b24c;
-  char pad24d[0x98c - 0x24d];
-  f32 f98c;
-  char pad990[0x9bc - 0x990];
-  void *f9bc;
-  char pad9c0[0x9d0 - 0x9c0];
-  i16 s9d0;
-  char pad9d2[0x9d9 - 0x9d2];
-  u8 b9d9;
-  char pad9da;
-  i8 b9db;
-  char pad9dc[0x1098 - 0x9dc];
-  char mtx1098[0x30];
-  nuvec_s p10c8;
-  char pad10d4[0x112c - 0x10d4];
-  Unk663fb0Pad *pad;
-  char pad1130[0x1418 - 0x1130];
-  u32 flags1418;
-  char pad141c[0x1524 - 0x141c];
-  f32 f1524;
-  f32 f1528;
-  char pad152c[0x15b0 - 0x152c];
-  i16 s15b0;
-  char pad15b2[0x15c2 - 0x15b2];
-  u8 b15c2;
-};
 
 // GLOBAL: LEGOBATMAN 0x00ad2278
 f32 g_unk00ad2278[2];
@@ -484,19 +441,19 @@ void GizObstacle_JumpToStart(GIZOBSTACLE_s *obstacle);
 void GizObstacle_SetTechnoControlled(GIZOBSTACLE_s *obstacle, f32 amount);
 void Hint_SetComplete(i32 id);
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
-void FUN_00663ad0_4(Unk663fb0Obj *obj, f32 scale, f32 intensity,
+void FUN_00663ad0_4(GameObject_s *obj, f32 scale, f32 intensity,
                     const char *text);
 
 // FUNCTION: LEGOBATMAN 0x00663fb0
-void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
-  Unk663fb0Ent *e;
+void FUN_00663fb0(void *unused, GameObject_s *obj) {
+  Unk663db0Entry *e;
   nuvec_s tgt;
   numtx_s *dm;
   if (*(i32 *)(char *)&g_unk00960594 == -1) {
     return;
   }
-  if (obj->b9db == *(i32 *)(char *)&g_unk00960594) {
-    e = (Unk663fb0Ent *)FUN_00663db0(obj->f9bc);
+  if (obj->context_id == *(i32 *)(char *)&g_unk00960594) {
+    e = (Unk663db0Entry *)FUN_00663db0(obj->grapple);
     if (e == 0) {
       return;
     }
@@ -509,21 +466,21 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
              (numtx_s *)obj->mtx1098, 1);
     NuMtxPreRotateY((numtx_s *)obj->mtx1098, e->rot26);
     if (obj->b9d9 != 1 && obj->b9d9 != 0) {
-      SeekVec(&obj->pos, &obj->pos, &tgt, 100.0f);
+      SeekVec(&obj->v80, &obj->v80, &tgt, 100.0f);
     } else {
-      obj->pos.x = SeekValF(obj->pos.x, tgt.x, 10.0f);
-      obj->pos.y = SeekValF(obj->pos.y, tgt.y, 100.0f);
-      obj->pos.z = SeekValF(obj->pos.z, tgt.z, 10.0f);
+      obj->v80.x = SeekValF(obj->v80.x, tgt.x, 10.0f);
+      obj->v80.y = SeekValF(obj->v80.y, tgt.y, 100.0f);
+      obj->v80.z = SeekValF(obj->v80.z, tgt.z, 10.0f);
     }
-    obj->p10c8 = obj->pos;
-    obj->p5c = obj->pos;
-    obj->p5c.y = obj->pos.y - (obj->f1528 + obj->f1524) * obj->fa8 * 0.5;
+    obj->p10c8 = obj->v80;
+    obj->position = obj->v80;
+    obj->position.y = obj->v80.y - (obj->top1528 + obj->bottom1524) * obj->scale * 0.5;
     switch (obj->b9d9) {
     case 0: {
       f32 t;
       ResetAnimPacket((ANIMPACKET_s *)((char *)obj + 8), e->anim1c);
       obj->s9d0 = (i16)e->anim1c;
-      t = AnimDuration(obj->s15b0, e->anim1c, 0.0f, 0.0f, 1);
+      t = AnimDuration(obj->type15b0, e->anim1c, 0.0f, 0.0f, 1);
       obj->f98c = t;
       if (t <= 0.0f) {
         obj->f98c = 0.5f;
@@ -533,8 +490,8 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
     }
     case 1: {
       f32 t;
-      if (obj->b24c == 0 || obj->b24c == 1) {
-        g_unk00ad2278[obj->b24c] = 0.0f;
+      if (obj->player_index == 0 || obj->player_index == 1) {
+        g_unk00ad2278[obj->player_index] = 0.0f;
       }
       t = obj->f98c - FRAMETIME;
       obj->f98c = t;
@@ -569,7 +526,7 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
       if (pa != 0 && ((GameObject_s *)player2) != 0) {
         g_unk00ad2280 = 1;
         other = ((GameObject_s *)player2);
-        if (e->owner != (Unk663fb0Obj *)pa) {
+        if (e->owner_8_ != (GameObject_s *)pa) {
           other = pa;
         }
         n = e->ref->mid->list;
@@ -595,34 +552,34 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
           }
         }
       }
-      if (((obj->pad->f4 & ((u32)GAMEPAD_JUMP)) != 0 && found != 0) ||
+      if (((obj->f_112c___->f4 & ((u32)GAMEPAD_JUMP)) != 0 && found != 0) ||
           inArea != 0) {
-        if (g_unk00ad2278[obj->b24c] < 0.0f) {
-          g_unk00ad2278[obj->b24c] = 0.0f;
+        if (g_unk00ad2278[obj->player_index] < 0.0f) {
+          g_unk00ad2278[obj->player_index] = 0.0f;
         }
         Hint_SetComplete(g_unk00960e54);
-        PlaySfxById(0x9f, &obj->pos);
-        g_unk00ad2278[obj->b24c] =
-            SeekLinearF(g_unk00ad2278[obj->b24c], 1.0f, FRAMETIME * 2.5);
-        GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)obj->f9bc,
-                                        g_unk00ad2278[obj->b24c]);
-        ang = (i32)(NuFmax(g_unk00967c44, g_unk00ad2278[obj->b24c]) * 16384.0 +
+        PlaySfxById(0x9f, &obj->v80);
+        g_unk00ad2278[obj->player_index] =
+            SeekLinearF(g_unk00ad2278[obj->player_index], 1.0f, FRAMETIME * 2.5);
+        GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)obj->grapple,
+                                        g_unk00ad2278[obj->player_index]);
+        ang = (i32)(NuFmax(g_unk00967c44, g_unk00ad2278[obj->player_index]) * 16384.0 +
                     49152.0);
         ConstantRumble((GameObject_s *)obj, NuSinApprox(ang + 0x4000), 0.0f);
-        ang = (i32)(NuFmax(g_unk00967c48, g_unk00ad2278[obj->b24c]) * 16384.0 +
+        ang = (i32)(NuFmax(g_unk00967c48, g_unk00ad2278[obj->player_index]) * 16384.0 +
                     32768.0);
         sh = NuSinApprox(ang + 0x4000);
         GameCam_NewShake(GameCam, sh + 1.0, 1.0f, 1.0f);
       } else {
-        if ((obj->pad->f8 & ((u32)GAMEPAD_TAG)) != 0) {
+        if ((obj->f_112c___->f8 & ((u32)GAMEPAD_TAG)) != 0) {
           obj->b9d9 = 3;
         }
-        g_unk00ad2278[obj->b24c] =
-            SeekLinearF(g_unk00ad2278[obj->b24c], -1.0f, FRAMETIME * 2.5);
-        GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)obj->f9bc,
-                                        g_unk00ad2278[obj->b24c]);
+        g_unk00ad2278[obj->player_index] =
+            SeekLinearF(g_unk00ad2278[obj->player_index], -1.0f, FRAMETIME * 2.5);
+        GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)obj->grapple,
+                                        g_unk00ad2278[obj->player_index]);
         ConstantRumble((GameObject_s *)obj, g_unk00967c44, 0.0f);
-        ang = (i32)(NuFmax(g_unk00967c48, g_unk00ad2278[obj->b24c]) * 16384.0 +
+        ang = (i32)(NuFmax(g_unk00967c48, g_unk00ad2278[obj->player_index]) * 16384.0 +
                     32768.0);
         sh = NuSinApprox(ang + 0x4000);
         GameCam_NewShake(GameCam, sh + 1.0, 1.0f, 1.0f);
@@ -642,7 +599,7 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
       obj->flags1418 &= ~0x1000000;
       if (obj->s9d0 != e->anim20) {
         ResetAnimPacket((ANIMPACKET_s *)((char *)obj + 8), e->anim20);
-        t = AnimDuration(obj->s15b0, e->anim20, 0.0f, 0.0f, 1);
+        t = AnimDuration(obj->type15b0, e->anim20, 0.0f, 0.0f, 1);
         obj->f98c = t;
         if (t <= 0.0f) {
           obj->f98c = 0.5f;
@@ -653,24 +610,24 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
           GizmoGetOutput(
               ((WORLDINFO_s *)WORLD)->gizmoSys2b0c,
               GizmoFindByData(((WORLDINFO_s *)WORLD)->gizmoSys2b0c,
-                              obstacle_gizmotype_id, obj->f9bc),
+                              obstacle_gizmotype_id, obj->grapple),
               0, 1) == 0) {
-        g_unk00ad2278[obj->b24c] =
-            SeekLinearF(g_unk00ad2278[obj->b24c], -1.0f, FRAMETIME * 2.5);
-        GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)obj->f9bc,
-                                        g_unk00ad2278[obj->b24c]);
+        g_unk00ad2278[obj->player_index] =
+            SeekLinearF(g_unk00ad2278[obj->player_index], -1.0f, FRAMETIME * 2.5);
+        GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)obj->grapple,
+                                        g_unk00ad2278[obj->player_index]);
       }
       t = obj->f98c - FRAMETIME;
       obj->f98c = t;
       if (t <= 0.0f) {
         obj->f98c = 0.0f;
-        obj->b9db = -1;
-        e->owner = 0;
+        obj->context_id = -1;
+        e->owner_8_ = 0;
         if ((obj->flags1fc & 0x80) != 0) {
           if (GizmoGetOutput(
                   ((WORLDINFO_s *)WORLD)->gizmoSys2b0c,
                   GizmoFindByData(((WORLDINFO_s *)WORLD)->gizmoSys2b0c,
-                                  obstacle_gizmotype_id, obj->f9bc),
+                                  obstacle_gizmotype_id, obj->grapple),
                   0, 1) != 0) {
             e->b25 = 0;
           } else if (e->obst != 0) {
@@ -679,17 +636,17 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
             GizObstacle_PlayForwards((GIZOBSTACLE_s *)e->obst);
           }
         }
-        obj->p5c = tgt;
-        obj->pos = tgt;
+        obj->position = tgt;
+        obj->v80 = tgt;
       }
       return;
     }
     }
-  } else if (obj->b9db == -1) {
+  } else if (obj->context_id == -1) {
     nuvec_s dd;
     f32 d;
-    Unk663fb0Ent *e =
-        (Unk663fb0Ent *)RideObject_FindAvailable((Unk663e30Obj *)obj, 1);
+    Unk663db0Entry *e =
+        (Unk663db0Entry *)RideObject_FindAvailable((Unk663e30Obj *)obj, 1);
     if ((obj->flags1fc & 0x80) == 0 || e == 0) {
       return;
     }
@@ -697,20 +654,20 @@ void FUN_00663fb0(void *unused, Unk663fb0Obj *obj) {
     tgt.x = e->off.x + dm->m30;
     tgt.y = e->off.y + dm->m31;
     tgt.z = e->off.z + dm->m32;
-    d = NuVecDistSqr(&tgt, &obj->pos, &dd);
+    d = NuVecDistSqr(&tgt, &obj->v80, &dd);
     if (!(d < e->radius)) {
       return;
     }
-    if ((obj->pad->f8 & ((u32)GAMEPAD_TAG)) != 0) {
-      obj->b9db = (*(char *)&g_unk00960594);
-      obj->f9bc = e->ref;
+    if ((obj->f_112c___->f8 & ((u32)GAMEPAD_TAG)) != 0) {
+      obj->context_id = (*(char *)&g_unk00960594);
+      obj->grapple = e->ref;
       obj->f98c = 0.0f;
       obj->b9d9 = 0;
-      e->owner = obj;
+      e->owner_8_ = obj;
       return;
     }
     if (MiniCutCam == 0) {
-      ((void (*)(Unk663fb0Obj *, f32, f32, const char *))FUN_00663ad0)(
+      ((void (*)(GameObject_s *, f32, f32, const char *))FUN_00663ad0)(
           obj, 0.75f, 1.0f, "[T]");
     }
   }

@@ -284,7 +284,7 @@ void FortBloxHero_C_Update(WORLDINFO_s *world) {
               ((Unk502e80Slot *)(((char *)g_unk009c9fd0.f_4) + 0xbc8))[s].pos;
         }
         GetUnk4b5ed0Pos((Unk4b5ed0Obj *)g_unk009c9fd0.f_8, (nuvec_s *)&to);
-        FUN_004b5f50(world, (Unk4b5f50Obj *)((char *)g_unk009c9fd0.f_4), &from,
+        FUN_004b5f50(world, (GameObject_s *)((char *)g_unk009c9fd0.f_4), &from,
                      &to, dist);
       } else {
         *(u16 *)(((char *)g_unk009c9fd0.f_4) + 0x1644) += FRAMETIME * 65536.0;
@@ -3004,7 +3004,7 @@ void FUN_005051d0(char *self) {
           NuVecAdd(&pos, &pos, &tmp);
         }
       }
-      FUN_004b5f50(WORLD, (Unk4b5f50Obj *)op, &tgt, &pos, 0.0f);
+      FUN_004b5f50(WORLD, (GameObject_s *)op, &tgt, &pos, 0.0f);
     }
   } else {
     for (char **pp = (char **)Player; (i32)pp < (i32)(((char **)Player) + 2);

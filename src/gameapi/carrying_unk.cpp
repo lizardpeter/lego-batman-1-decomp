@@ -583,7 +583,7 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
         } while (i < g_unk00960a28);
       }
     }
-    Plug_MakeDrawMtx((carry_plug_s *)hit, (numtx_s *)inner);
+    Plug_MakeDrawMtx((PLUG_s *)hit, (numtx_s *)inner);
     Plug_Plug((Unk66ebf0 *)hit, 0, *(u16 *)(inner + 0xaa));
     *(i32 *)(hit + 0x28) = (i32)(inner - OF(WORLD, char *, 0x5230)) / 300;
     Hint_SetComplete(g_unk00960e14);
@@ -1154,7 +1154,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
         FUN_0062c880((char *)object, (i32)blowup, 0xc);
       }
     }
-    target = (char *)FUN_0062bff0((Unk0062bff0Obj *)object);
+    target = (char *)FUN_0062bff0((Unk0062bf60Obj *)object);
     if (target == 0) {
       return;
     }

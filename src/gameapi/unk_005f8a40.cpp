@@ -129,54 +129,6 @@ void FUN_005f8b30() {
 
 struct GameObject_s;
 
-// The fields of GameObject_s the surface functions touch.
-struct SurfaceObjView {
-  u8 pad_0[0x54 - 0x0];
-  char *character_data; // 0x54
-  u8 pad_58[0x5c - 0x58];
-  nuvec_s position; // 0x5c
-  u8 pad_68[0x84 - 0x68];
-  f32 a; // 0x84
-  u8 pad_88[0x17c - 0x88];
-  f32 f17c; // 0x17c
-  u8 pad_180[0x188 - 0x180];
-  f32 f188; // 0x188
-  u8 pad_18c[0x21c - 0x18c];
-  f32 floor_height; // 0x21c
-  f32 water_height; // 0x220
-  f32 roof_height; // 0x224
-  u8 pad_228[0x24f - 0x228];
-  union {
-    i8 ground_layer; // 0x24f
-    char f24f; // 0x24f
-  };
-  i8 roof_surface_id; // 0x250
-  u8 jump_animation_state; // 0x251
-  u8 in_water; // 0x252
-  u8 water_intersects; // 0x253
-  u8 pad_254[0x132c - 0x254];
-  u8 raw_surface_id; // 0x132c
-  u8 pad_132d[0x1418 - 0x132d];
-  u32 flags1418_0 : 28; // 0x1418:0, 0, 0
-  u32 flag_surface6 : 1; // 0x1418:28, 28, 28
-  u32 flags1418_29 : 3; // 0x1418:29, 29, 29
-  u8 pad_141c[0x144c - 0x141c];
-  nuvec_s surface_normal; // 0x144c
-  nuvec_s water_normal; // 0x1458
-  u8 pad_1464[0x1548 - 0x1464];
-  f32 reflection_height; // 0x1548
-  u8 pad_154c[0x159e - 0x154c];
-  i16 shadow_pitch; // 0x159e
-  i16 shadow_roll; // 0x15a0
-  i16 surface_pitch; // 0x15a2
-  i16 surface_roll; // 0x15a4
-  i16 tilt_target_pitch; // 0x15a6
-  i16 tilt_target_roll; // 0x15a8
-  u8 pad_15aa[0x15b8 - 0x15aa];
-  i16 terrain_platform_id; // 0x15b8
-  u8 pad_15ba[0x15c3 - 0x15ba];
-  u8 reflection_enabled; // 0x15c3
-};
 
 extern "C" i32 ShadowInfo(void);
 extern "C" i32 EShadowInfo(void);
@@ -200,7 +152,7 @@ extern void (*g_unk00aca1fc)(GameObject_s *obj);
 // FUNCTION: LEGOBATMAN 0x005f8be0
 void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
                     f32 floor_height) {
-  SurfaceObjView *object = (SurfaceObjView *)game_object;
+  GameObject_s *object = (GameObject_s *)game_object;
   i32 raw_surface;
   i32 surface_index;
 
@@ -211,48 +163,48 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
       surface_index = 0;
     }
     object->reflection_enabled = 2;
-    if ((*(u32 *)(*(char **)(object->character_data + 0x24) + 0x13c) &
+    if ((*(u32 *)(*(char **)(object->character_data_54_ + 0x24) + 0x13c) &
          0x8000) == 0 &&
         (TerSurface[surface_index].flags & 2) != 0) {
-      object->reflection_height = floor_height;
+      object->f1548 = floor_height;
     } else {
-      object->reflection_height = 2000000.0f;
+      object->f1548 = 2000000.0f;
     }
-    object->terrain_platform_id = (i16)NewShadowOnPlatform();
+    object->s15b8 = (i16)NewShadowOnPlatform();
   } else {
     surface_index = 0;
     raw_surface = 0;
-    object->reflection_height = 2000000.0f;
+    object->f1548 = 2000000.0f;
     object->reflection_enabled = 0;
-    object->terrain_platform_id = -1;
+    object->s15b8 = -1;
   }
 
   if (update_fields != 0) {
     object->raw_surface_id = (u8)raw_surface;
-    if (object->floor_height == 2000000.0) {
-      object->jump_animation_state = (u8)surface_index;
+    if (object->f21c == 2000000.0) {
+      object->f251 = (u8)surface_index;
       object->surface_normal = v010;
     } else {
-      object->jump_animation_state = (u8)surface_index;
+      object->f251 = (u8)surface_index;
       object->surface_normal = ShadNorm;
     }
   }
 
-  object->water_height = EShadY;
-  if (object->water_height != 2000000.0) {
-    object->ground_layer = (i8)EShadowInfo();
+  object->f220 = EShadY;
+  if (object->f220 != 2000000.0) {
+    object->b24f = (i8)EShadowInfo();
     if (VehicleArea != 0 && BonusArea != 0 &&
-        (object->ground_layer == 7 || object->ground_layer == 16)) {
-      object->water_height = 2000000.0f;
-      object->ground_layer = -1;
+        (object->b24f == 7 || object->b24f == 16)) {
+      object->f220 = 2000000.0f;
+      object->b24f = -1;
       object->water_normal = v010;
       object->tilt_target_pitch = 0;
       object->tilt_target_roll = 0;
     } else {
-      if (object->ground_layer < 0 || object->ground_layer >= 17) {
-        object->ground_layer = 0;
+      if (object->b24f < 0 || object->b24f >= 17) {
+        object->b24f = 0;
       }
-      object->ground_layer &= ~((u8)g_unk00aca1f0 | (u8)g_unk009623b4 | 0x40);
+      object->b24f &= ~((u8)g_unk00aca1f0 | (u8)g_unk009623b4 | 0x40);
       FindAnglesZX(&EShadNorm, 0, 0);
       object->water_normal = EShadNorm;
       FindAnglesZX(&object->water_normal, 0, 0);
@@ -260,20 +212,20 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
       object->tilt_target_roll = temp_zrot;
     }
   } else {
-    object->ground_layer = -1;
+    object->b24f = -1;
     object->water_normal = v010;
     object->tilt_target_pitch = 0;
     object->tilt_target_roll = 0;
   }
 
-  object->roof_height = ShadRoofY;
-  if (object->roof_height != 2000000.0) {
-    object->roof_surface_id = (i8)ShadowRoofInfo();
-    if (object->roof_surface_id < 0 || object->roof_surface_id >= 32) {
-      object->roof_surface_id = 0;
+  object->f224 = ShadRoofY;
+  if (object->f224 != 2000000.0) {
+    object->b250 = (i8)ShadowRoofInfo();
+    if (object->b250 < 0 || object->b250 >= 32) {
+      object->b250 = 0;
     }
   } else {
-    object->roof_surface_id = -1;
+    object->b250 = -1;
   }
 
   if (g_unk00aca1fc != 0) {
@@ -320,7 +272,7 @@ i32 WorldApplyOffset(f32 *pos) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f8fb0
-i32 Obj_CheckSurfaceHeight(SurfaceObjView *obj) {
+i32 Obj_CheckSurfaceHeight(GameObject_s *obj) {
   char s = obj->f24f;
   if (s != 9) {
     if (s < 0) {
@@ -333,7 +285,7 @@ i32 Obj_CheckSurfaceHeight(SurfaceObjView *obj) {
       return 0;
     }
   }
-  if (obj->a <= obj->water_height) {
+  if (obj->v80.y <= obj->f220) {
     return 1;
   }
   return 0;
@@ -362,12 +314,12 @@ static inline bool Unk_GroundLayerIsLiquid(char layer) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f9000
-i32 Unk_005f9000(SurfaceObjView *o) {
+i32 Unk_005f9000(GameObject_s *o) {
   if (o->f24f == 9 || Unk_GroundLayerIsLiquid(o->f24f)) {
-    if (o->f188 < o->water_height) {
+    if (o->collision_max.y < o->f220) {
       return 0;
     }
-    if (o->f17c > o->water_height) {
+    if (o->collision_min.y > o->f220) {
       return 0;
     }
     return 1;
@@ -376,8 +328,8 @@ i32 Unk_005f9000(SurfaceObjView *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f9060
-i32 FUN_005f9060(SurfaceObjView *o) {
-  if (o->f24f == 6 && o->position.y < o->water_height)
+i32 FUN_005f9060(GameObject_s *o) {
+  if (o->f24f == 6 && o->position.y < o->f220)
     return 1;
   return 0;
 }
@@ -856,41 +808,41 @@ i32 Unk_005f9f10(void) { return g_unk00aca208 != 0; }
 // from saga-pc legoapi/surfaces.cpp (InitSurfaceInfo)
 // FUNCTION: LEGOBATMAN 0x005f9f20
 void InitSurfaceInfo(GameObject_s *game_object) {
-  SurfaceObjView *object = (SurfaceObjView *)game_object;
+  GameObject_s *object = (GameObject_s *)game_object;
 
-  object->floor_height =
+  object->f21c =
       GameShadow(game_object, &object->position, g_unk009ca98c, -1);
-  if (object->floor_height != 2000000.0) {
-    GetSurfaceInfo(game_object, 1, object->floor_height);
+  if (object->f21c != 2000000.0) {
+    GetSurfaceInfo(game_object, 1, object->f21c);
     FindAnglesZX(&object->surface_normal, 0, 0);
     object->surface_pitch = temp_xrot;
     object->shadow_pitch = temp_xrot;
     object->surface_roll = temp_zrot;
     object->shadow_roll = temp_zrot;
   } else {
-    GetSurfaceInfo(game_object, 0, object->floor_height);
-    object->jump_animation_state = 0;
+    GetSurfaceInfo(game_object, 0, object->f21c);
+    object->f251 = 0;
     object->raw_surface_id = 0;
     object->surface_normal = v010;
   }
 
-  object->flag_surface6 = FUN_005f9060((SurfaceObjView *)object);
-  object->in_water = Obj_CheckSurfaceHeight((SurfaceObjView *)object);
-  object->water_intersects = Unk_005f9000((SurfaceObjView *)object);
+  object->flag_surface6 = FUN_005f9060((GameObject_s *)object);
+  object->in_water = Obj_CheckSurfaceHeight((GameObject_s *)object);
+  object->water_intersects = Unk_005f9000((GameObject_s *)object);
 
-  object->water_height = 2000000.0f;
-  object->roof_height = 2000000.0f;
-  object->ground_layer = -1;
-  object->roof_surface_id = -1;
-  GetSurfaceInfo(game_object, 1, object->floor_height);
+  object->f220 = 2000000.0f;
+  object->f224 = 2000000.0f;
+  object->b24f = -1;
+  object->b250 = -1;
+  GetSurfaceInfo(game_object, 1, object->f21c);
 
-  if ((*(u32 *)(*(char **)(object->character_data + 0x24) + 0x13c) & 0x8000) ==
+  if ((*(u32 *)(*(char **)(object->character_data_54_ + 0x24) + 0x13c) & 0x8000) ==
           0 &&
-      object->reflection_height == 2000000.0 &&
-      object->terrain_platform_id != -1) {
+      object->f1548 == 2000000.0 &&
+      object->s15b8 != -1) {
     f32 reflection = FindReflectionNoPlatforms(&object->position);
     if (reflection != 2000000.0) {
-      object->reflection_height = reflection;
+      object->f1548 = reflection;
       object->reflection_enabled = 2;
     }
   }

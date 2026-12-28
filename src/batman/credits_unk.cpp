@@ -77,6 +77,7 @@
 #include "move_unk_vars.h"
 #include "players_unk_vars.h"
 #include "levels_unk_types.h"
+#include "edata_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ab086c
 i32 g_unk00ab086c;
@@ -126,13 +127,6 @@ void Unk_InlineUser_004a6440(Unk4a84c0Vec *colour) { Unk_004a6440(colour); }
 // FUNCTION: LEGOBATMAN 0x004a6470
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-// Episode data entries indexed by WORLDINFO_s::i2974; bit 0 of +0x1b
-// selects hero vs villain.
-struct EDATA_s {
-  u8 pad0[0x1b];
-  u8 flags1b; // 0x1b
-  u8 pad1[0x20 - 0x1c];
-};
 
 struct Unk_LastAData {
   u8 pad0[0x8e];
@@ -2301,8 +2295,8 @@ void EvilHarbourB_Reset(WORLDINFO_s *world);
 void EvilHarbourB_Update(WORLDINFO_s *world);
 void EvilHarbourB_End(void *);
 void EvilHarbourC_Reset(WORLDINFO_s *world);
-struct Unk5081e0World;
-void EvilHarbourC_Update(Unk5081e0World *world);
+struct WORLDINFO_s;
+void EvilHarbourC_Update(WORLDINFO_s *world);
 void EvilHarbourC_End(void *);
 extern LEVELDATA_s *g_unk009ca838;
 void NastySewersA_Reset(WORLDINFO_s *world);

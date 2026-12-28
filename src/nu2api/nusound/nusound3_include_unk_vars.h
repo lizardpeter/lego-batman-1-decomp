@@ -5,8 +5,18 @@
 
 #include "../nucore/common.h"
 
+struct GameObject_s;
 typedef struct Unk_00a95908_s { // size 0x19c
-  u8 pad_0[0x19c];
+  union {
+    i32 (*override_footstep_fn)(GameObject_s *, i32); // 0x0
+    i32 a; // 0x0
+  };
+  union {
+    i32 (*check_reverb_fn)(void); // 0x4
+    i32 b; // 0x4
+  };
+  i16 sfx_ids[201]; // 0x8
+  u8 pad_19a[0x19c - 0x19a];
 } Unk_00a95908_s;
 // GLOBAL: LEGOBATMAN 0x00a95908
 extern Unk_00a95908_s g_unk00a95908;

@@ -11,6 +11,7 @@
 #include "terrain_unk_api.h"
 #include "unk_006410f0_types.h"
 #include "gameobject_unk.h"
+#include "itemtable.h"
 
 // FUNCTION: LEGOBATMAN 0x006410f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -19,11 +20,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_006410f0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-struct ItemTable {
-  char *items;
-  i32 count;                 // at most 32
-  u8 player_items[2][0x500]; // 0x8, each player's 32 entries of 0x28 bytes
-};
 
 struct Item {
   char pad0[0x14];

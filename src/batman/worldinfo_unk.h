@@ -134,6 +134,11 @@ struct PunchRails;
 struct Unk4d1100DebrisSys;
 struct Unk4d1100Grabber;
 struct TurnAreaSplines;
+struct Fx00431190;
+struct SpecialList00656990;
+struct List00481fa0;
+struct DrawBeamP138;
+struct Unk5081e0Ai;
 struct WORLDINFO_s {
   union {
     u8 pad0[0x80]; // 0x0
@@ -191,9 +196,11 @@ struct WORLDINFO_s {
     Unk005014a0Fx *p138_138; // 0x138
     Unk4b5f50Mid *mid; // 0x138
     Unk4d1100DebrisSys *debris; // 0x138
+    Fx00431190 *fx; // 0x138
+    char *p138_138_; // 0x138
+    DrawBeamP138 *p138_138__; // 0x138
   };
   union {
-    u8 pad2[0x140 - 0x13c]; // 0x13c
     void *part_debris; // 0x13c
   };
   union {
@@ -279,6 +286,7 @@ struct WORLDINFO_s {
     AISYS_s *aiSys2bf8; // 0x2bf8
     Unk5e1f10Ai *ai; // 0x2bf8
     void *ai_2bf8; // 0x2bf8
+    Unk5081e0Ai *ai_2bf8_; // 0x2bf8
   };
   i32 processor_count; // 0x2bfc
   u8 processors[0x4780 - 0x2c00]; // 0x2c00, 0xdc-byte LEVELSCRIPTPROCESS
@@ -309,6 +317,7 @@ struct WORLDINFO_s {
   union {
     struct GIZOBSTACLESYS_s *giz_obstacle_sys; // 0x47b4
     Unk418870Table *table; // 0x47b4
+    void *obstacles; // 0x47b4
   };
   struct GIZBUILDITSYS_s *giz_buildit_sys; // 0x47b8
   struct GIZFORCESYS_s *giz_force_sys; // 0x47bc
@@ -395,6 +404,7 @@ struct WORLDINFO_s {
   union {
     Unk_WorldInfo5220 *p5220; // 0x5220
     Unk636d00Sys *sys_5220; // 0x5220
+    List00481fa0 *list_5220; // 0x5220
   };
   i32 gizmo_blowup_type_count; // 0x5224
   union {
@@ -451,7 +461,8 @@ struct WORLDINFO_s {
   i32 entry_count; // 0x539c
   u8 pad_53a0[0x53b0 - 0x53a0];
   void *shop; // 0x53b0, shop_unk.cpp
-  u8 pad_53b4[0x53c8 - 0x53b4];
+  SpecialList00656990 *hidden; // 0x53b4
+  u8 pad_53b8[0x53c8 - 0x53b8];
 };
 
 // The current level and the one that is loading.

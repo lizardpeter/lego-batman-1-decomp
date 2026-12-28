@@ -221,12 +221,68 @@ struct Unk004cb750Src;
 struct Unk4cdfd0Info;
 struct Unk4c52d0Sub;
 struct MvObj;
+struct Unk00637080Mid;
+struct Unk5a1770Pad;
+struct Unk631670Mid;
+struct Unk631670Tab;
+struct Unk663fb0Pad;
+struct Tf590Anim;
+struct Tf590Char;
+struct ShockChar;
+struct ShockModel;
+struct ShockPadHolder;
+struct Zap4e0Char;
+struct Zap4e0Pad;
+struct WMCHARMODEL_s;
+struct Unk0062d160Char;
+struct Unk0062d160Model;
+// TCS layout, from saga-pc legoapi/render/core/gameliball.h
+typedef struct CHARACTER_SHADOW_RESET_SLOT { // size 0x14
+  NUVEC position;                            // 0x00
+  u16 x_rotation;                            // 0x0c
+  u16 z_rotation;                            // 0x0e
+  f32 opacity;                               // 0x10
+} CHARACTER_SHADOW_RESET_SLOT;
+// TCS layout, from saga-pc legoapi/characters/motion/charshadows.h
+typedef struct CHARACTER_SHADOW_PACKET {  // size 0x64
+  CHARACTER_SHADOW_RESET_SLOT shadows[5]; // 0x00
+} CHARACTER_SHADOW_PACKET;
+struct Unk0062d160Matrix {
+  u8 pad0[0x30];
+  nuvec_s translation; // 0x30
+  u8 pad3c[4];
+};
+struct Unk42d220Score;
+struct TORPEDOPACKET;
+struct Unk42ddb0Fl;
+struct TechnoHoldAnims;
+struct TechnoHoldPad;
+struct Unk5a7140Ent;
+struct Unk5a73d0Link;
+struct Unk5a73d0PlayerMid;
+struct PushCharacterData;
+struct SPINNER_s;
+struct GIZOBSTACLE_s;
+struct Unk659d40Part;
+struct Unk659fb0Inner;
+struct Unk65a100Part;
+struct Unk659c10Inner;
+struct Unk5e3850Flags;
+struct Unk5e3850Model;
+struct Unk5e2de0Mid;
+struct Unk5e25e0Data;
+struct TextViewPad;
+struct MGO_Group_s;
 struct GameObject_s {
-  GameObject_s *objptr; // 0x0, AddGameObject: itself
+  union {
+    GameObject_s *objptr; // 0x0, AddGameObject: itself
+    u32 f0; // 0x0
+  };
   union {
     struct Unk_GameObject4 *p4; // 0x4, AddGameObject: &process290
     IsAliveAIUnk_s *ai; // 0x4
     Unk6af2e0Inner *inner_4; // 0x4
+    u32 f4; // 0x4
   };
   union {
     struct {
@@ -277,46 +333,140 @@ struct GameObject_s {
     };
     char anim[0x58 - 8]; // 0x8
     struct {
-      u8 pad_8_[0x50 - 0x8];
+      u32 packet_8[1]; // 0x8
+      u8 pad_c[0x50 - 0xc];
       GRVVicModel *vmodel; // 0x50
       SecLink_0062b680 *l54; // 0x54
     };
     struct {
-      u8 pad_8__[0x50 - 0x8];
+      u8 anim_packet_8[0x50 - 8]; // 0x8
       Unk00504390Info *info; // 0x50
       Unk41a080Def *def; // 0x54
     };
     struct {
-      u8 pad_8___[0x50 - 0x8];
+      u8 pad_8_[0x50 - 0x8];
       i32 *slots_50; // 0x50
       Unk4199a0Def *def_54; // 0x54
     };
     struct {
-      u8 pad_8____[0x50 - 0x8];
+      u8 pad_8__[0x50 - 0x8];
       Unk4cdfd0Info *info_50; // 0x50
       Unk432480Char *chr; // 0x54
     };
     struct {
-      u8 pad_8_____[0x54 - 0x8];
+      u8 pad_8___[0x50 - 0x8];
+      Unk631670Tab *tab; // 0x50
       Fun4396c0Inner *a_54; // 0x54
     };
     struct {
-      u8 pad_8______[0x54 - 0x8];
+      u8 pad_8____[0x50 - 0x8];
+      struct {
+    char pad0[8];
+    Tf590Anim **anims;
+    void **table;
+  } *model_50_; // 0x50
       struct {
     char pad0[0x24];
     char *chr;
   } *cfg; // 0x54
     };
     struct {
-      u8 pad_8_______[0x54 - 0x8];
+      u8 pad_8_____[0x50 - 0x8];
+      ShockModel *model_50__; // 0x50
       Pk6352d0Char *cd; // 0x54
     };
     struct {
-      u8 pad_8________[0x54 - 0x8];
+      u8 pad_8______[0x50 - 0x8];
+      Unk0062d160Model *character_model; // 0x50
       Ai445230Data *data_54; // 0x54
     };
+    struct {
+      u8 pad_8_______[0x50 - 0x8];
+      TechnoHoldAnims *model_50___; // 0x50
+      Unk00637080Mid *mid54; // 0x54
+    };
+    struct {
+      u8 pad_8________[0x50 - 0x8];
+      Unk5e3850Model *model_50____; // 0x50
+      Unk631670Mid *mid_54_; // 0x54
+    };
+    struct {
+      u8 pad_8_________[0x54 - 0x8];
+      struct {
+    char pad0[0x24];
+    Tf590Char *ch;
+  } *f54_54_; // 0x54
+    };
+    struct {
+      u8 pad_8__________[0x54 - 0x8];
+      ShockChar *ch; // 0x54
+    };
+    struct {
+      u8 pad_8___________[0x54 - 0x8];
+      Zap4e0Char *ch_54; // 0x54
+    };
+    struct {
+      u8 pad_8____________[0x54 - 0x8];
+      char *character_data_54_; // 0x54
+    };
+    struct {
+      u8 pad_8_____________[0x54 - 0x8];
+      WMCHARMODEL_s *p54_54_; // 0x54
+    };
+    struct {
+      u8 pad_8______________[0x54 - 0x8];
+      Unk0062d160Char *character_data_54__; // 0x54
+    };
+    struct {
+      u8 pad_8_______________[0x54 - 0x8];
+      Unk42ddb0Fl *f54_54__; // 0x54
+    };
+    struct {
+      u8 pad_8________________[0x54 - 0x8];
+      Unk5a73d0PlayerMid *mid_54__; // 0x54
+    };
+    struct {
+      u8 pad_8_________________[0x54 - 0x8];
+      Unk659d40Part *f54_54___; // 0x54
+    };
+    struct {
+      u8 pad_8__________________[0x54 - 0x8];
+      PushCharacterData *data_54_; // 0x54
+    };
+    struct {
+      u8 pad_8___________________[0x54 - 0x8];
+      Unk65a100Part *f54_54____; // 0x54
+    };
+    struct {
+      u8 pad_8____________________[0x54 - 0x8];
+      struct {
+    char pad0[0x24];
+    Unk5e3850Flags *flags; // 0x24
+  } *p54_54__; // 0x54
+    };
+    struct {
+      u8 pad_8_____________________[0x54 - 0x8];
+      Unk5e2de0Mid *mid_54___; // 0x54
+    };
+    struct {
+      u8 pad_8______________________[0x54 - 0x8];
+      Unk5e25e0Data *data_54__; // 0x54
+    };
+    struct {
+      u8 pad_8_______________________[0x54 - 0x8];
+      struct {
+    char pad0[0x24];
+    struct {
+      char pad0[0x128];
+      f32 f128;
+    } *p24;
+  } *p54_54___; // 0x54
+    };
   };
-  u16 yaw58; // 0x58, Action_SetCurrentSpeed rotates velocity by it
+  union {
+    u16 yaw58; // 0x58, Action_SetCurrentSpeed rotates velocity by it
+    i16 s58; // 0x58
+  };
   union {
     i16 facing_angle; // 0x5a
     u16 move_angle; // 0x5a
@@ -331,293 +481,348 @@ struct GameObject_s {
   };
   nuvec_s previous_velocity; // 0x74, GameObjectOrigin: times FRAMETIME
   union {
-    nuvec_s v80; // 0x80
-    f32 pos_80[3]; // 0x80
-  };
-  nuvec_s v8c; // 0x8c, SnapToOrigin: copy of v80
-  union {
-    nuvec_s v98; // 0x98, SnapToOrigin: copy of position
-    f32 v98_98[3]; // 0x98
-  };
-  f32 scaled_radius; // 0xa4, ScaleGameObject
-  f32 scale; // 0xa8
-  f32 collision_radius; // 0xac, ScaleGameObject
-  f32 collision_height; // 0xb0, ScaleGameObject
-  f32 scaled_height; // 0xb4, ScaleGameObject
-  u8 pad2[0x178 - 0xb8]; // 0xb8
-  // GameObjectOrigin: v80 -/+ radius and height, then the three points below
-  // (saga names).
-  nuvec_s collision_min; // 0x178
-  nuvec_s collision_max; // 0x184
-  nuvec_s upper_position; // 0x190
-  union {
-    nuvec_s lower_position; // 0x19c
-    f32 pos2[1]; // 0x19c
-    f32 lower_position_19c[3]; // 0x19c
-  };
-  nuvec_s collision_origin; // 0x1a8
-  nuvec_s last_safe_position; // 0x1b4, SetToLastSafePos
-  nuvec_s v1c0; // 0x1c0, UpdateLastSafePosition: copy of position
-  nuvec_s respawn_position; // 0x1cc, SnapCreaturePos (saga respawn_position)
-  f32 respawn_timer; // 0x1d8
-  f32 radius; // 0x1dc, PartyMemberInWay: sphere radius - 0.125
-  f32 height; // 0x1e0, GameObjectDimensions
-  u8 pad_1e4[0x1e8 - 0x1e4];
-  unsigned __int64 collide_mask; // 0x1e8, CollidingWithObject: what I am
-  unsigned __int64 collide_with; // 0x1f0, CollidingWithObject: what I touch
-  union {
-    u32 flags1f8; // 0x1f8
-    u8 flags_1f8; // 0x1f8
     struct {
-      u32 flags_1f8_lo : 10; // 0x1f8:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-      u32 creature : 1; // 0x1f8:10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
-      u32 flags_1f8_hi : 21; // 0x1f8:11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11
-    };
-  };
-  union {
-    u32 flags1fc; // 0x1fc
-    struct {
-      u32 : 1;
-      u32 dont_push : 1; // 0x1fc:1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, bit 1
-    };
-    struct {
-      u32 : 8;
-      u32 ai_override_control : 1; // 0x1fc:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
-    };
-    u8 b1fc; // 0x1fc, low byte; bit 7 = active player (PlayerIdToGameObj)
-    struct {
+      union {
+        nuvec_s v80; // 0x80
+        f32 pos_80[3]; // 0x80
+      };
+      nuvec_s v8c; // 0x8c, SnapToOrigin: copy of v80
+      union {
+        nuvec_s v98; // 0x98, SnapToOrigin: copy of position
+        f32 v98_98[3]; // 0x98
+      };
+      f32 scaled_radius; // 0xa4, ScaleGameObject
+      f32 scale; // 0xa8
+      f32 collision_radius; // 0xac, ScaleGameObject
+      f32 collision_height; // 0xb0, ScaleGameObject
+      f32 scaled_height; // 0xb4, ScaleGameObject
+      u8 pad_b8[0x178 - 0xb8];
+      // GameObjectOrigin: v80 -/+ radius and height, then the three points below
+      // (saga names).
+      nuvec_s collision_min; // 0x178
+      nuvec_s collision_max; // 0x184
+      nuvec_s upper_position; // 0x190
+      union {
+        nuvec_s lower_position; // 0x19c
+        f32 pos2[1]; // 0x19c
+        f32 lower_position_19c[3]; // 0x19c
+      };
+      nuvec_s collision_origin; // 0x1a8
+      nuvec_s last_safe_position; // 0x1b4, SetToLastSafePos
+      nuvec_s v1c0; // 0x1c0, UpdateLastSafePosition: copy of position
+      nuvec_s respawn_position; // 0x1cc, SnapCreaturePos (saga respawn_position)
+      f32 respawn_timer; // 0x1d8
+      f32 radius; // 0x1dc, PartyMemberInWay: sphere radius - 0.125
+      f32 height; // 0x1e0, GameObjectDimensions
+      u8 pad_1e4[0x1e8 - 0x1e4];
+      unsigned __int64 collide_mask; // 0x1e8, CollidingWithObject: what I am
+      unsigned __int64 collide_with; // 0x1f0, CollidingWithObject: what I touch
+      union {
+        u32 flags1f8; // 0x1f8
+        u8 flags_1f8; // 0x1f8
+        struct {
+          u32 flags_1f8_lo : 10; // 0x1f8:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          u32 creature : 1; // 0x1f8:10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
+          u32 flags_1f8_hi : 21; // 0x1f8:11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11
+        };
+      };
+      union {
+        u32 flags1fc; // 0x1fc
+        struct {
+          u32 : 1;
+          u32 dont_push : 1; // 0x1fc:1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, bit 1
+        };
+        struct {
+          u32 : 8;
+          u32 ai_override_control : 1; // 0x1fc:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
+        };
+        u8 b1fc; // 0x1fc, low byte; bit 7 = active player (PlayerIdToGameObj)
+        struct {
       u32 in_use : 1;
       u32 low : 6;
       u32 player : 1; // 0x80
       u32 mid : 4;
       u32 character : 1; // 0x1000
     } b1fc_1fc; // 0x1fc
+        struct {
+          u32 b0 : 7; // 0x1fc:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          u32 : 1;
+          u32 b8 : 24; // 0x1fc:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8
+        };
+      };
+      union {
+        u8 pad3[0x21c - 0x200]; // 0x200
+        f32 movement_direction_x; // 0x200
+        struct {
+          u8 pad_200[0x208 - 0x200];
+          f32 movement_direction_z; // 0x208
+        };
+        nuvec_s velocity_200; // 0x200
+      };
+      f32 f21c; // 0x21c, AddGameObject: 2000000
+      f32 f220; // 0x220, AddGameObject: 2000000
+      f32 f224; // 0x224, AddGameObject: 2000000
+      f32 velocity_magnitude; // 0x228, APIObjectVelocities
+      f32 horizontal_velocity_magnitude; // 0x22c, APIObjectVelocities
+      f32 view_distance; // 0x230
+      f32 hear_distance; // 0x234
+      f32 max_view_height; // 0x238
+      f32 min_view_height; // 0x23c
+      u8 pad_240[0x244 - 0x240];
+      u16 pitch_angle; // 0x244
+      u16 u246; // 0x246, MovingBackwards: facing compared with pad input
+      union {
+        u8 pad248[0x24a - 0x248]; // 0x248
+        u16 roll_angle; // 0x248
+      };
+      union {
+        i16 supporting_platform_id; // 0x24a, UpdateLastSafePosition (saga name)
+        u16 id; // 0x24a
+      };
+      union {
+        char b24c; // 0x24c
+        i8 player_index; // 0x24c
+        u8 b24c_24c; // 0x24c
+      };
+      union {
+        i8 b24d; // 0x24d, AISysGetCharacterPathPos last argument
+        u8 ground_flags; // 0x24d
+      };
+      u8 previous_ground_flags; // 0x24e
+      i8 b24f; // 0x24f, 9 = in swamp (Condition_InSwamp)
+      i8 b250; // 0x250, AddGameObject: -1
+      union {
+        i8 surface; // 0x251, TerSurface index (Hub_CanStartMenu)
+        u8 f251; // 0x251
+      };
+      u8 pad4[0x254 - 0x252]; // 0x252
+      u8 b254; // 0x254, Action_FollowDirection: drawn (fire only if set)
+      u8 pad_255[0x257 - 0x255];
+      union {
+        char b257; // 0x257
+        u8 dead; // 0x257
+      };
+      u8 b258; // 0x258, GameObjectDimensions
+      u8 b259; // 0x259, object index (bit in collide_mask)
+      u8 pad_25a[0x270 - 0x25a];
+      unsigned __int64 mask270; // 0x270, bit per object (RemoveGameObject)
+      union {
+        unsigned __int64 area_mask; // 0x278, bit per AI trigger area
+        i64 mask; // 0x278
+      };
+      u8 pad_280[0x290 - 0x280];
+      union {
+        u8 process290[0x3c8 - 0x290]; // 0x290, AISCRIPTPROCESS_s
+        struct {
+          u32 f290; // 0x290
+          u8 pad_294[0x298 - 0x294];
+          AIStateView *state; // 0x298
+          u8 pad_29c[0x2f4 - 0x29c];
+          u32 f2f4; // 0x2f4
+          u8 pad_2f8[0x334 - 0x2f8];
+          i32 area334; // 0x334
+          i32 locator338; // 0x338
+          u8 pad_33c[0x344 - 0x33c];
+          u8 area; // 0x344
+          u8 pad_345[0x360 - 0x345];
+          GameObject_s *ai_owner; // 0x360, AddGameObject
+          GameObject_s *nearest_opponent; // 0x364
+          f32 nearest_opponent_metric; // 0x368
+          void *nearest_opponent_36c; // 0x36c
+          f32 nearest_opponent_metric_370; // 0x370
+          GameObject_s *opponent_374; // 0x374
+          f32 pending_nearest_metric; // 0x378
+          void *pending_opponent; // 0x37c
+          f32 pending_opponent_metric; // 0x380
+          u8 pad_384[0x3a4 - 0x384];
+          f32 x3a4; // 0x3a4
+          f32 y3a8; // 0x3a8
+          f32 z3ac; // 0x3ac
+          u8 pad_3b0[0x3b4 - 0x3b0];
+          i16 s3b4; // 0x3b4, ResetPlayerAI: -1
+          i16 s3b6; // 0x3b6, ResetPlayerAI: -1
+          i16 s3b8; // 0x3b8, ResetPlayerAI: -1
+          u8 pad_3ba[0x3c0 - 0x3ba];
+          u64 route_mask; // 0x3c0
+        };
+        char ai_packet[8]; // 0x290
+        struct {
+          u8 pad_290[0x364 - 0x290];
+          void *opponent_364; // 0x364
+          u8 pad_368[0x374 - 0x368];
+          void *pending_nearest; // 0x374
+        };
+        struct {
+          u8 pad_290_[0x374 - 0x290];
+          Unk448a10Inner *inner_374; // 0x374
+        };
+      };
+      u8 b3c8; // 0x3c8
+      u8 pad6[0x3cc - 0x3c9]; // 0x3c9
+      u8 b3cc; // 0x3cc, Action_UpdatePathInfo reset_route: 0xff
+      union {
+        u8 b3cd; // 0x3cd, Action_UpdatePathInfo reset_route: 0
+        char b3cd_3cd; // 0x3cd
+      };
+      u8 b3ce; // 0x3ce
+      u8 goal_speed_mode; // 0x3cf, its packet's goal_speed_mode
+      u8 control_rotational; // 0x3d0, Action_SetControlSystem
+      u8 pad_3d1[0x3d4 - 0x3d1];
+      MGO_Group_s *group; // 0x3d4
+      u8 group_member_index; // 0x3d8
+      u8 pad_3d9[0x3da - 0x3d9];
+      u8 group_row; // 0x3da
+      u8 pad_3db[0x3dc - 0x3db];
+      nuvec_s terrain_origin; // 0x3dc
+      union {
+        struct {
+          u8 pad_3e8[0x3ec - 0x3e8];
+          i32 f3ec; // 0x3ec
+          u8 f3f0; // 0x3f0
+          u8 pad_3f1[0x3f6 - 0x3f1];
+          u16 path_flags3f6; // 0x3f6, bit 0: on path (SnapToOrigin clears)
+        };
+        Unk432c60Blk blk; // 0x3e8
+        Unk510a90W7 w3e8; // 0x3e8
+      };
+      u8 pad_404[0x418 - 0x404];
+      union {
+        u32 u418; // 0x418, ResetPlayerAI: 0
+        char *node; // 0x418
+      };
+      u8 pad_41c[0x420 - 0x41c];
+      f32 antinode_timer; // 0x420
+      void *p424; // 0x424, ResetPlayerAI: NULL
+      void *p428; // 0x428, ResetPlayerAI: NULL
+      u8 pad_42c[0x444 - 0x42c];
+      i32 creature_set; // 0x444
+      u8 pad_448[0x47c - 0x448];
+      nuvec_s *look_target; // 0x47c, AI look target (process290 + 0x1ec)
+      union {
+        u32 flags480; // 0x480
+        struct {
+          u32 flags480_lo : 26; // 0x480:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          u32 move_range_type : 2; // 0x480:26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, bits 26-27
+          u32 flags480_hi : 4; // 0x480:28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28
+        };
+        struct {
+          u32 : 18;
+          u32 zero_acceleration : 1; // 0x480:18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, bit 18
+        };
+        struct {
+          u32 : 5;
+          u32 b480_5 : 1; // 0x480:5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, bits 5, 6, 9: ResetPlayerAI clears them
+          u32 b480_6 : 1; // 0x480:6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+          u32 : 2;
+          u32 b480_9 : 1; // 0x480:9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9
+          u32 : 1;
+          u32 b480_11 : 1; // 0x480:11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, Action_SetSide clears it on a side change
+        };
+      };
+      u8 pad_484[0x488 - 0x484];
+      f32 move_range; // 0x488
+      u32 capabilities; // 0x48c, Action_SetCapability
+      u32 u490; // 0x490, ResetPlayerAI: 0
+      u32 respawn_count; // 0x494
+      f32 spawn_delay; // 0x498
+      u8 pad_49c[0x530 - 0x49c];
+      char packet_530[0xb0]; // 0x530
+      nuvec_s pk_intensity[3]; // 0x5e0
+      nuvec_s pk_direction[3]; // 0x604
+      nuvec_s pk_ambient; // 0x628
+      u8 pad_634[0x81c - 0x634];
+      nuvec_s st_ambient; // 0x81c
+      nuvec_s st_intensity[3]; // 0x828
+      nuvec_s st_direction[3]; // 0x84c
+      union {
+        struct {
+          u8 sock_pos870; // 0x870, ComplexSockPosition out
+          char sock_id; // 0x871, -1 = none
+          i16 sock_segment; // 0x872
+          u8 pad_874[0x878 - 0x874];
+          nuvec_s sock_mid; // 0x878, ComplexSockPosition midpoint
+          u8 pad_884[0x896 - 0x884];
+          u16 sock_mid_rot_y; // 0x896
+          u8 pad_898[0x89c - 0x898];
+          f32 sock_distance; // 0x89c, distance along the current sock
+        };
+        SndInst sock_position; // 0x870
+      };
+      union {
+        struct {
+          u8 pad8a0[0x950 - 0x8a0]; // 0x8a0
+          f32 f950; // 0x950, GameObjectOrigin: terrain origin y for one context
+          u8 pad954[0x958 - 0x954]; // 0x954
+        };
+        struct {
+          u8 pad_8a0[0x8b4 - 0x8a0];
+          f32 f8b4; // 0x8b4
+          f32 contact_normal_y; // 0x8b8
+          f32 f8bc; // 0x8bc
+          char b8c0; // 0x8c0
+          u8 pad_8c1[0x94c - 0x8c1];
+          nuvec_s ledge_attach; // 0x94c, Ledge_SetPlayerAttach
+        };
+        struct {
+          u8 pad_8a0_[0x94c - 0x8a0];
+          u32 v94c[3]; // 0x94c
+        };
+      };
+      nuvec_s v958; // 0x958, GameObjectOrigin: terrain origin for one context
+      nuvec_s ledge_body_offset; // 0x964, relative to the ledge
+      nuvec_s ledge_attach_offset; // 0x970, relative to the ledge
+    };
+    char pos_80_[0x908]; // 0x80
     struct {
-      u32 b0 : 7; // 0x1fc:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-      u32 : 1;
-      u32 b8 : 24; // 0x1fc:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8
+      u8 pad_80[0x1fc - 0x80];
+      u32 : 13;
+      u32 b1fc_13 : 1; // 0x1fc:13, 13, 13
+      u8 pad_200_[0x246 - 0x200];
+      i16 s246; // 0x246
+      u8 pad_248[0x24f - 0x248];
+      char f24f; // 0x24f
+      u8 pad_250[0x252 - 0x250];
+      u8 in_water; // 0x252
+      u8 water_intersects; // 0x253
+      u8 pad_254[0x270 - 0x254];
+      i32 awareness; // 0x270
+      i32 seen_opponents; // 0x274
+      u8 pad_278[0x338 - 0x278];
+      void *locator; // 0x338
+      u8 pad_33c_[0x364 - 0x33c];
+      u32 u364; // 0x364
+      u8 pad_368_[0x36c - 0x368];
+      u32 u36c; // 0x36c
+      u8 pad_370[0x374 - 0x370];
+      u32 alert_target_374; // 0x374
+      u8 pad_378[0x37c - 0x378];
+      u32 u37c; // 0x37c
+      u8 pad_380[0x3a4 - 0x380];
+      nuvec_s pos3a4; // 0x3a4
+      u8 pad_3b0_[0x444 - 0x3b0];
+      void *respawn_locator; // 0x444
+      u8 pad_448_[0x8a8 - 0x448];
+      nuvec_s v8a8; // 0x8a8
+      nuvec_s v8b4; // 0x8b4
+      i8 b8c0_8c0; // 0x8c0
+      u8 pad_8c1_[0x8c8 - 0x8c1];
+      CHARACTER_SHADOW_PACKET shadows; // 0x8c8
+      u8 pad_92c[0x94c - 0x92c];
+      nuvec_s rows[4]; // 0x94c
+    };
+    struct {
+      u8 pad_80_[0x290 - 0x80];
+      char name[0x94c - 0x290]; // 0x290
     };
   };
-  union {
-    u8 pad3[0x21c - 0x200]; // 0x200
-    f32 movement_direction_x; // 0x200
-    struct {
-      u8 pad_200[0x208 - 0x200];
-      f32 movement_direction_z; // 0x208
-    };
-    nuvec_s velocity_200; // 0x200
-  };
-  f32 f21c; // 0x21c, AddGameObject: 2000000
-  f32 f220; // 0x220, AddGameObject: 2000000
-  f32 f224; // 0x224, AddGameObject: 2000000
-  f32 velocity_magnitude; // 0x228, APIObjectVelocities
-  f32 horizontal_velocity_magnitude; // 0x22c, APIObjectVelocities
-  u8 pad_230[0x244 - 0x230];
-  u16 pitch_angle; // 0x244
-  u16 u246; // 0x246, MovingBackwards: facing compared with pad input
-  union {
-    u8 pad248[0x24a - 0x248]; // 0x248
-    u16 roll_angle; // 0x248
-  };
-  union {
-    i16 supporting_platform_id; // 0x24a, UpdateLastSafePosition (saga name)
-    u16 id; // 0x24a
-  };
-  union {
-    char b24c; // 0x24c
-    i8 player_index; // 0x24c
-    u8 b24c_24c; // 0x24c
-  };
-  union {
-    i8 b24d; // 0x24d, AISysGetCharacterPathPos last argument
-    u8 ground_flags; // 0x24d
-  };
-  u8 previous_ground_flags; // 0x24e
-  i8 b24f; // 0x24f, 9 = in swamp (Condition_InSwamp)
-  i8 b250; // 0x250, AddGameObject: -1
-  union {
-    i8 surface; // 0x251, TerSurface index (Hub_CanStartMenu)
-    u8 f251; // 0x251
-  };
-  u8 pad4[0x254 - 0x252]; // 0x252
-  u8 b254; // 0x254, Action_FollowDirection: drawn (fire only if set)
-  u8 pad_255[0x257 - 0x255];
-  union {
-    char b257; // 0x257
-    u8 dead; // 0x257
-  };
-  u8 b258; // 0x258, GameObjectDimensions
-  u8 b259; // 0x259, object index (bit in collide_mask)
-  u8 pad_25a[0x270 - 0x25a];
-  unsigned __int64 mask270; // 0x270, bit per object (RemoveGameObject)
-  union {
-    unsigned __int64 area_mask; // 0x278, bit per AI trigger area
-    i64 mask; // 0x278
-  };
-  u8 pad_280[0x290 - 0x280];
-  union {
-    u8 process290[0x3c8 - 0x290]; // 0x290, AISCRIPTPROCESS_s
-    struct {
-      u32 f290; // 0x290
-      u8 pad_294[0x298 - 0x294];
-      AIStateView *state; // 0x298
-      u8 pad_29c[0x2f4 - 0x29c];
-      u32 f2f4; // 0x2f4
-      u8 pad_2f8[0x334 - 0x2f8];
-      i32 area334; // 0x334
-      i32 locator338; // 0x338
-      u8 pad_33c[0x344 - 0x33c];
-      u8 area; // 0x344
-      u8 pad_345[0x360 - 0x345];
-      GameObject_s *ai_owner; // 0x360, AddGameObject
-      GameObject_s *nearest_opponent; // 0x364
-      f32 nearest_opponent_metric; // 0x368
-      void *nearest_opponent_36c; // 0x36c
-      f32 nearest_opponent_metric_370; // 0x370
-      GameObject_s *opponent_374; // 0x374
-      f32 pending_nearest_metric; // 0x378
-      void *pending_opponent; // 0x37c
-      f32 pending_opponent_metric; // 0x380
-      u8 pad_384[0x3a4 - 0x384];
-      f32 x3a4; // 0x3a4
-      f32 y3a8; // 0x3a8
-      f32 z3ac; // 0x3ac
-      u8 pad_3b0[0x3b4 - 0x3b0];
-      i16 s3b4; // 0x3b4, ResetPlayerAI: -1
-      i16 s3b6; // 0x3b6, ResetPlayerAI: -1
-      i16 s3b8; // 0x3b8, ResetPlayerAI: -1
-      u8 pad_3ba[0x3c0 - 0x3ba];
-      u64 route_mask; // 0x3c0
-    };
-    char ai_packet[8]; // 0x290
-    struct {
-      u8 pad_290[0x364 - 0x290];
-      void *opponent_364; // 0x364
-      u8 pad_368[0x374 - 0x368];
-      void *pending_nearest; // 0x374
-    };
-    struct {
-      u8 pad_290_[0x374 - 0x290];
-      Unk448a10Inner *inner_374; // 0x374
-    };
-  };
-  u8 b3c8; // 0x3c8
-  u8 pad6[0x3cc - 0x3c9]; // 0x3c9
-  u8 b3cc; // 0x3cc, Action_UpdatePathInfo reset_route: 0xff
-  union {
-    u8 b3cd; // 0x3cd, Action_UpdatePathInfo reset_route: 0
-    char b3cd_3cd; // 0x3cd
-  };
-  u8 b3ce; // 0x3ce
-  u8 goal_speed_mode; // 0x3cf, its packet's goal_speed_mode
-  u8 control_rotational; // 0x3d0, Action_SetControlSystem
-  u8 pad_3d1[0x3d8 - 0x3d1];
-  u8 group_member_index; // 0x3d8
-  u8 pad_3d9[0x3dc - 0x3d9];
-  nuvec_s terrain_origin; // 0x3dc
-  union {
-    struct {
-      u8 pad_3e8[0x3ec - 0x3e8];
-      i32 f3ec; // 0x3ec
-      u8 f3f0; // 0x3f0
-      u8 pad_3f1[0x3f6 - 0x3f1];
-      u16 path_flags3f6; // 0x3f6, bit 0: on path (SnapToOrigin clears)
-    };
-    Unk432c60Blk blk; // 0x3e8
-    Unk510a90W7 w3e8; // 0x3e8
-  };
-  u8 pad_404[0x418 - 0x404];
-  union {
-    u32 u418; // 0x418, ResetPlayerAI: 0
-    char *node; // 0x418
-  };
-  u8 pad_41c[0x424 - 0x41c];
-  void *p424; // 0x424, ResetPlayerAI: NULL
-  void *p428; // 0x428, ResetPlayerAI: NULL
-  u8 pad_42c[0x444 - 0x42c];
-  i32 creature_set; // 0x444
-  u8 pad_448[0x47c - 0x448];
-  nuvec_s *look_target; // 0x47c, AI look target (process290 + 0x1ec)
-  union {
-    u32 flags480; // 0x480
-    struct {
-      u32 flags480_lo : 26; // 0x480:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-      u32 move_range_type : 2; // 0x480:26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, bits 26-27
-      u32 flags480_hi : 4; // 0x480:28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28
-    };
-    struct {
-      u32 : 18;
-      u32 zero_acceleration : 1; // 0x480:18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, bit 18
-    };
-    struct {
-      u32 : 5;
-      u32 b480_5 : 1; // 0x480:5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, bits 5, 6, 9: ResetPlayerAI clears them
-      u32 b480_6 : 1; // 0x480:6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
-      u32 : 2;
-      u32 b480_9 : 1; // 0x480:9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9
-      u32 : 1;
-      u32 b480_11 : 1; // 0x480:11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, Action_SetSide clears it on a side change
-    };
-  };
-  u8 pad_484[0x488 - 0x484];
-  f32 move_range; // 0x488
-  u32 capabilities; // 0x48c, Action_SetCapability
-  u32 u490; // 0x490, ResetPlayerAI: 0
-  u32 respawn_count; // 0x494
-  f32 spawn_delay; // 0x498
-  u8 pad_49c[0x530 - 0x49c];
-  char packet_530[0xb0]; // 0x530
-  nuvec_s pk_intensity[3]; // 0x5e0
-  nuvec_s pk_direction[3]; // 0x604
-  nuvec_s pk_ambient; // 0x628
-  u8 pad_634[0x81c - 0x634];
-  nuvec_s st_ambient; // 0x81c
-  nuvec_s st_intensity[3]; // 0x828
-  nuvec_s st_direction[3]; // 0x84c
-  union {
-    struct {
-      u8 sock_pos870; // 0x870, ComplexSockPosition out
-      char sock_id; // 0x871, -1 = none
-      i16 sock_segment; // 0x872
-      u8 pad_874[0x878 - 0x874];
-      nuvec_s sock_mid; // 0x878, ComplexSockPosition midpoint
-      u8 pad_884[0x896 - 0x884];
-      u16 sock_mid_rot_y; // 0x896
-      u8 pad_898[0x89c - 0x898];
-      f32 sock_distance; // 0x89c, distance along the current sock
-    };
-    SndInst sock_position; // 0x870
-  };
-  union {
-    struct {
-      u8 pad8a0[0x950 - 0x8a0]; // 0x8a0
-      f32 f950; // 0x950, GameObjectOrigin: terrain origin y for one context
-      u8 pad954[0x958 - 0x954]; // 0x954
-    };
-    struct {
-      u8 pad_8a0[0x8b4 - 0x8a0];
-      f32 f8b4; // 0x8b4
-      f32 contact_normal_y; // 0x8b8
-      f32 f8bc; // 0x8bc
-      char b8c0; // 0x8c0
-      u8 pad_8c1[0x94c - 0x8c1];
-      nuvec_s ledge_attach; // 0x94c, Ledge_SetPlayerAttach
-    };
-    struct {
-      u8 pad_8a0_[0x94c - 0x8a0];
-      u32 v94c[3]; // 0x94c
-    };
-  };
-  nuvec_s v958; // 0x958, GameObjectOrigin: terrain origin for one context
-  nuvec_s ledge_body_offset; // 0x964, relative to the ledge
-  nuvec_s ledge_attach_offset; // 0x970, relative to the ledge
-  u8 pad_97c[0x988 - 0x97c];
   f32 f988; // 0x988
   f32 f98c; // 0x98c
   f32 f990; // 0x990
   u8 pad_994[0x998 - 0x994];
   f32 f998; // 0x998
-  u8 pad_99c[0x9a8 - 0x99c];
+  u8 pad_99c[0x9a0 - 0x99c];
+  f32 airborne_action_timer; // 0x9a0
+  f32 jump_start_height; // 0x9a4
   union {
     GameObject_s *force_target; // 0x9a8
     void *p9a8; // 0x9a8
@@ -626,7 +831,7 @@ struct GameObject_s {
   BlowupTarget_s *blowup_target; // 0x9ac
   void *p9b0; // 0x9b0, Action_ThrowDetonator clears
   void *p9b4; // 0x9b4
-  u8 pad_9b8[0x9bc - 0x9b8];
+  Unk5a7140Ent *build; // 0x9b8
   union {
     struct TECHNO_s *techno; // 0x9bc
     struct LEDGE_s *ledge; // 0x9bc, Ledge_AttachTo
@@ -642,16 +847,34 @@ struct GameObject_s {
     WhipperObstacleData *data_9bc; // 0x9bc
     i32 f9bc_9bc; // 0x9bc
     GIZMOBLOWUP_s *gizmo; // 0x9bc
+    Unk5a7140Ent *techno_9bc; // 0x9bc
+    Unk659fb0Inner *f9bc_9bc_; // 0x9bc
+    GIZOBSTACLE_s *obstacle; // 0x9bc
+    SPINNER_s *spinner; // 0x9bc
+    Unk659c10Inner *f9bc_9bc__; // 0x9bc
   };
-  u8 pad_9c0[0x9d0 - 0x9c0];
+  u8 pad_9c0[0x9c8 - 0x9c0];
+  u16 a9c8; // 0x9c8
+  u16 start_angle; // 0x9ca
+  u16 h9cc; // 0x9cc
+  u8 pad_9ce[0x9d0 - 0x9ce];
   union {
     i16 s9d0; // 0x9d0
     u16 h9d0; // 0x9d0
   };
   i16 s9d2; // 0x9d2
-  u8 pad10[0x9d8 - 0x9d4]; // 0x9d4
+  union {
+    u8 pad10[0x9d8 - 0x9d4]; // 0x9d4
+    struct {
+      u8 pad_9d4[0x9d7 - 0x9d4];
+      u8 landing_followup; // 0x9d7
+    };
+  };
   u8 b9d8; // 0x9d8
-  u8 b9d9; // 0x9d9
+  union {
+    u8 b9d9; // 0x9d9
+    char b9d9_9d9; // 0x9d9
+  };
   u8 b9da; // 0x9da
   union {
     char b9db; // 0x9db
@@ -659,7 +882,10 @@ struct GameObject_s {
     i8 context_id; // 0x9db
   };
   u8 pad_9dc[0x9dd - 0x9dc];
-  u8 b9dd; // 0x9dd, GameObjectOrigin: 5 with context 0x960494 = use v958
+  union {
+    u8 b9dd; // 0x9dd, GameObjectOrigin: 5 with context 0x960494 = use v958
+    i8 context_variant; // 0x9dd
+  };
   char special_move; // 0x9de, -1 = none
   u8 b9df; // 0x9df
   u8 b9e0; // 0x9e0
@@ -675,7 +901,7 @@ struct GameObject_s {
     u32 flags9e4; // 0x9e4
     struct {
       u32 : 7;
-      u32 facing_reversed : 1; // 0x9e4:7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, bit 7, ObjOpponentStillThere
+      u32 facing_reversed : 1; // 0x9e4:7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, bit 7, ObjOpponentStillThere
     };
     struct {
       u32 low : 9;
@@ -687,9 +913,9 @@ struct GameObject_s {
   char b9ec; // 0x9ec
   union {
     struct {
-      u8 b9ed_lo : 1; // 0x9ed:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-      u8 tag_disabled : 1; // 0x9ed:1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, bit 1, Action_SetTaggable
-      u8 b9ed_hi : 6; // 0x9ed:2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+      u8 b9ed_lo : 1; // 0x9ed:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      u8 tag_disabled : 1; // 0x9ed:1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, bit 1, Action_SetTaggable
+      u8 b9ed_hi : 6; // 0x9ed:2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
     };
     u8 b9ed; // 0x9ed
   };
@@ -730,8 +956,12 @@ struct GameObject_s {
     CoinMultPacket *packet_b88; // 0xb88
     struct COINPACKET_s *coin_packet; // 0xb88
     Unk4dbe70Coins *coin_packet_b88; // 0xb88
+    Unk42d220Score *score; // 0xb88
   };
-  i32 fb8c; // 0xb8c
+  union {
+    i32 fb8c; // 0xb8c
+    void *fb8c_b8c; // 0xb8c
+  };
   u8 pad_b90[0xb94 - 0xb90];
   void *fb94; // 0xb94
   union {
@@ -757,14 +987,15 @@ struct GameObject_s {
         Unk_GameObject112c *p112c; // 0x112c
         GAMEPAD_s *f_112c; // 0x112c
       };
-      u8 pad_1130[0x1144 - 0x1130];
+      void *batarang; // 0x1130
+      u8 pad_1134[0x1144 - 0x1134];
       union {
         struct Unk_GameObject1144 *p1144; // 0x1144, byte 0x14 bit 2: Player_HasDeflectBolts
         Unk641500Inner *inner; // 0x1144
         Unk641450Inner *inner_1144; // 0x1144
         IconDrawName *icon_name; // 0x1144
       };
-      u8 pad_1148[0x114c - 0x1148];
+      void *sock_pos; // 0x1148
       struct TORPEDOPACKET_s *torpedo; // 0x114c
       GameObject_s *target1150; // 0x1150, TargetGameObject: kept only as fallback
       u8 pad_1154[0x1158 - 0x1154];
@@ -775,7 +1006,7 @@ struct GameObject_s {
       u8 pad_1168[0x11b0 - 0x1168];
       i32 i11b0; // 0x11b0
       GameObject_s *force_throw_target; // 0x11b4
-      u8 pad_11b8[0x11bc - 0x11b8];
+      GameObject_s *collision_target_11b8; // 0x11b8
       union {
         i32 i11bc; // 0x11bc
         GameObject_s *force_action_target; // 0x11bc
@@ -793,37 +1024,75 @@ struct GameObject_s {
       nuvec_s vc08; // 0xc08
       u8 pad_c14[0x1098 - 0xc14];
       f32 f1098[3][4]; // 0x1098, camera axes
-      u8 pad_10c8[0x1108 - 0x10c8];
+      nuvec_s p10c8; // 0x10c8
+      u8 pad_10d4[0x1108 - 0x10d4];
       u32 pos_1108[3]; // 0x1108
       nuvec_s attack_target_velocity_1114; // 0x1114
       u8 pad_1120_[0x112c - 0x1120];
       GAMEPAD_s *f112c; // 0x112c
-      u8 pad_1130_[0x1144 - 0x1130];
+      u8 pad_1130[0x1144 - 0x1130];
       Unk40c450Sub *sub_1144; // 0x1144
-      u8 pad_1148_[0x114c - 0x1148];
+      u8 pad_1148[0x114c - 0x1148];
       char *f114c; // 0x114c
       Unk004cb750Src *area_1150; // 0x1150
       u8 pad_1154_[0x1158 - 0x1154];
       void *takeover; // 0x1158
     };
     struct {
-      u8 pad_b98_[0x112c - 0xb98];
+      Unk0062d160Matrix locator_matrices[20]; // 0xb98
+      char mtx1098[0x30]; // 0x1098
+      u8 pad_10c8[0x112c - 0x10c8];
       GAMEPAD_s *f112c_112c; // 0x112c
-      u8 pad_1130__[0x1144 - 0x1130];
+      u8 pad_1130_[0x1144 - 0x1130];
       char *item; // 0x1144
-      u8 pad_1148__[0x114c - 0x1148];
+      u8 pad_1148_[0x114c - 0x1148];
       TORPEDOPACKET *packet_114c; // 0x114c
       void *collision_target; // 0x1150
       u8 pad_1154__[0x1158 - 0x1154];
       i32 f1158; // 0x1158
     };
     struct {
-      u8 pad_b98__[0x1144 - 0xb98];
+      u8 pad_b98_[0xbc8 - 0xb98];
+      char locators[0x112c - 0xbc8]; // 0xbc8
+      Unk5a1770Pad *f_112c_; // 0x112c
+      u8 pad_1130__[0x1144 - 0x1130];
       Unk4199a0Surf *surf; // 0x1144
+      u8 pad_1148__[0x114c - 0x1148];
+      TORPEDOPACKET *torpedo_114c; // 0x114c
     };
     struct {
-      u8 pad_b98___[0x1144 - 0xb98];
+      u8 pad_b98__[0xbc8 - 0xb98];
+      f32 pos_bc8[20][16]; // 0xbc8
+      u8 pad_10c8_[0x112c - 0x10c8];
+      nupad_s **f_112c__; // 0x112c
+      u8 pad_1130___[0x1144 - 0x1130];
       i32 f1144; // 0x1144
+    };
+    struct {
+      u8 pad_b98___[0x112c - 0xb98];
+      Unk663fb0Pad *f_112c___; // 0x112c
+      u8 pad_1130____[0x1144 - 0x1130];
+      Unk5a73d0Link *link_1144; // 0x1144
+    };
+    struct {
+      u8 pad_b98____[0x112c - 0xb98];
+      ShockPadHolder *f_112c____; // 0x112c
+    };
+    struct {
+      u8 pad_b98_____[0x112c - 0xb98];
+      Zap4e0Pad *f_112c_____; // 0x112c
+    };
+    struct {
+      u8 pad_b98______[0x112c - 0xb98];
+      TechnoHoldPad *f_112c______; // 0x112c
+    };
+    struct {
+      u8 pad_b98_______[0x112c - 0xb98];
+      f32 *f112c_112c_; // 0x112c
+    };
+    struct {
+      u8 pad_b98________[0x112c - 0xb98];
+      TextViewPad *f_112c_______; // 0x112c
     };
   };
   f32 f11d4; // 0x11d4
@@ -900,13 +1169,18 @@ struct GameObject_s {
       u32 mid : 9;
       u32 glowing : 1; // 0x100000
     } e20; // 0x130c
+    u8 flags_130c; // 0x130c
+    struct {
+      u32 : 19;
+      u32 weapon_out : 1; // 0x130c:19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19
+    };
   };
   union {
     u32 flags1310; // 0x1310
     struct {
-      u32 bits1310_low : 19; // 0x1310:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-      u32 hit_side : 3; // 0x1310:19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19
-      u32 bits1310_high : 10; // 0x1310:22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22
+      u32 bits1310_low : 19; // 0x1310:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      u32 hit_side : 3; // 0x1310:19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19
+      u32 bits1310_high : 10; // 0x1310:22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22
     };
     u8 flags1310_1310; // 0x1310
   };
@@ -925,9 +1199,12 @@ struct GameObject_s {
   u8 f1325; // 0x1325
   u8 pad_1326[0x132b - 0x1326];
   u8 b132b; // 0x132b
-  u8 pad_132c[0x132e - 0x132c];
+  u8 raw_surface_id; // 0x132c
+  u8 pad_132d[0x132e - 0x132d];
   u16 f132e; // 0x132e
-  u8 pad_1330[0x135c - 0x1330];
+  u8 pad_1330[0x134c - 0x1330];
+  char *items; // 0x134c
+  u8 pad_1350[0x135c - 0x1350];
   f32 f135c; // 0x135c
   u8 pad_1360[0x1364 - 0x1360];
   nuvec_s aim_target; // 0x1364, EngageBlowup
@@ -944,16 +1221,33 @@ struct GameObject_s {
   u8 pad_13a8[0x13b8 - 0x13a8];
   GameObject_s *fire_target13b8; // 0x13b8, Action_FollowDirection
   GameObject_s *takeover_target; // 0x13bc
-  u8 pad_13c0[0x13c8 - 0x13c0];
-  unsigned __int64 mask13c8; // 0x13c8, bit per object (RemoveGameObject)
-  unsigned __int64 mask13d0; // 0x13d0, bit per object (RemoveGameObject)
+  void (*tag_callback)(GameObject_s *); // 0x13c0
+  u8 pad_13c4[0x13c8 - 0x13c4];
+  union {
+    unsigned __int64 mask13c8; // 0x13c8, bit per object (RemoveGameObject)
+    void *ai_opponent; // 0x13c8
+    struct {
+      u8 pad_13c8[0x13cc - 0x13c8];
+      void *last_attacker_13cc; // 0x13cc
+    };
+  };
+  union {
+    unsigned __int64 mask13d0; // 0x13d0, bit per object (RemoveGameObject)
+    void *f13d0; // 0x13d0
+    struct {
+      u8 pad_13d0[0x13d4 - 0x13d0];
+      void *f13d4; // 0x13d4
+    };
+  };
   union {
     GameObject_s *alert_target; // 0x13d8, Action_SetSide clears
     void *alert_target_13d8; // 0x13d8
+    u32 u13d8; // 0x13d8
   };
   f32 alert_target_timer; // 0x13dc
   f32 current_speed_mul; // 0x13e0
-  u8 pad_13e4[0x13ec - 0x13e4];
+  f32 timer_13e4; // 0x13e4
+  u8 pad_13e8[0x13ec - 0x13e8];
   f32 run_speed_override; // 0x13ec, Action_SetRunSpeed (1e9 = none)
   f32 walk_speed_override; // 0x13f0
   u8 pad_13f4[0x13fc - 0x13f4];
@@ -965,106 +1259,106 @@ struct GameObject_s {
     u32 flags140c; // 0x140c
     struct {
       u32 : 26;
-      u32 portal_enabled : 1; // 0x140c:26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, bit 26, PortalGameObject
-      u32 portal_update_room : 1; // 0x140c:27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, bit 27, PortalGameObject
+      u32 portal_enabled : 1; // 0x140c:26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, bit 26, PortalGameObject
+      u32 portal_update_room : 1; // 0x140c:27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, bit 27, PortalGameObject
     };
     struct {
-      u32 flags140c_lo : 24; // 0x140c:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-      u32 respawnable : 1; // 0x140c:24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, bit 24
-      u32 respawn_at_origin : 1; // 0x140c:25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, bit 25
+      u32 flags140c_lo : 24; // 0x140c:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      u32 respawnable : 1; // 0x140c:24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, bit 24
+      u32 respawn_at_origin : 1; // 0x140c:25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, bit 25
     };
     struct {
       u32 : 21;
-      u32 predictive_aim : 1; // 0x140c:21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, bit 21, EngageBlowup "predictive"
+      u32 predictive_aim : 1; // 0x140c:21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, bit 21, EngageBlowup "predictive"
     };
     struct {
       u32 : 29;
-      u32 catch_up_forbidden : 1; // 0x140c:29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, bit 29
+      u32 catch_up_forbidden : 1; // 0x140c:29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, bit 29
     };
     struct {
       u32 : 30;
-      u32 cannot_drop_in : 1; // 0x140c:30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, bit 30
+      u32 cannot_drop_in : 1; // 0x140c:30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, bit 30
     };
     struct {
       u32 : 8;
-      u32 keep_weapon_out : 1; // 0x140c:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
+      u32 keep_weapon_out : 1; // 0x140c:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
     };
     struct {
       u32 : 13;
-      u32 can_attack : 1; // 0x140c:13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, bit 13
+      u32 can_attack : 1; // 0x140c:13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, bit 13
     };
   };
   union {
     u32 flags1410; // 0x1410
     struct {
-      u32 flags1410_lo : 15; // 0x1410:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-      u32 doomed_take_damage : 1; // 0x1410:15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, bit 15
-      u32 flags1410_hi : 16; // 0x1410:16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16
+      u32 flags1410_lo : 15; // 0x1410:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      u32 doomed_take_damage : 1; // 0x1410:15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, bit 15
+      u32 flags1410_hi : 16; // 0x1410:16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16
     };
     struct {
       u32 : 9;
-      u32 dont_set_stopped : 1; // 0x1410:9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, bit 9
+      u32 dont_set_stopped : 1; // 0x1410:9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, bit 9
     };
     struct {
       u32 : 28;
-      u32 not_with_party : 1; // 0x1410:28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, bit 28
+      u32 not_with_party : 1; // 0x1410:28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, bit 28
     };
     struct {
       u32 : 25;
-      u32 b1410_25 : 1; // 0x1410:25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, bit 25, ResetPlayerAI clears it
+      u32 b1410_25 : 1; // 0x1410:25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, bit 25, ResetPlayerAI clears it
     };
     struct {
       u32 : 8;
-      u32 dont_move : 1; // 0x1410:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
+      u32 dont_move : 1; // 0x1410:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
     };
     struct {
       u32 : 16;
-      u32 still_do_take_hit_anim : 1; // 0x1410:16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, bit 16
+      u32 still_do_take_hit_anim : 1; // 0x1410:16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, bit 16
       u32 : 9;
-      u32 invulnerable : 1; // 0x1410:26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, bit 26
+      u32 invulnerable : 1; // 0x1410:26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, bit 26
     };
     Unk4199a0Flags fl; // 0x1410
     struct {
-      u32 fpad : 25; // 0x1410:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      u32 fpad : 25; // 0x1410:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     };
   };
   union {
     u32 flags1414; // 0x1414
     struct {
-      u32 flags1414_lo : 25; // 0x1414:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-      u32 item_ignore_los : 1; // 0x1414:25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, bit 25
+      u32 flags1414_lo : 25; // 0x1414:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      u32 item_ignore_los : 1; // 0x1414:25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, bit 25
     };
     struct {
       u32 : 15;
-      u32 spline_follow_terrain : 1; // 0x1414:15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, bit 15
+      u32 spline_follow_terrain : 1; // 0x1414:15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, bit 15
     };
     struct {
       u32 : 13;
-      u32 ignore_slide_terrain : 1; // 0x1414:13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, bit 13
+      u32 ignore_slide_terrain : 1; // 0x1414:13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, bit 13
     };
     struct {
       u32 : 10;
-      u32 awkward_shape_override : 1; // 0x1414:10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, bit 10
+      u32 awkward_shape_override : 1; // 0x1414:10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, bit 10
     };
     struct {
       u32 : 27;
-      u32 no_idle_speed : 1; // 0x1414:27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, bit 27
+      u32 no_idle_speed : 1; // 0x1414:27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, bit 27
     };
     struct {
       u32 : 8;
-      u32 no_time_based_update : 1; // 0x1414:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
+      u32 no_time_based_update : 1; // 0x1414:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
     };
     struct {
       u32 : 4;
-      u32 can_be_carried : 1; // 0x1414:4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, bit 4
+      u32 can_be_carried : 1; // 0x1414:4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, bit 4
     };
     struct {
       u32 : 26;
-      u32 ignore_last_safe_path_pos : 1; // 0x1414:26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, bit 26
+      u32 ignore_last_safe_path_pos : 1; // 0x1414:26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, bit 26
     };
     struct {
       u32 : 16;
-      u32 use_one_at_once : 1; // 0x1414:16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, bit 16
+      u32 use_one_at_once : 1; // 0x1414:16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, bit 16
     };
     struct {
       u8 pad_1414[0x1416 - 0x1414];
@@ -1074,36 +1368,46 @@ struct GameObject_s {
   union {
     u32 flags1418; // 0x1418
     struct {
-      u32 flags1418_lo : 13; // 0x1418:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-      u32 can_be_mind_controlled : 1; // 0x1418:13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, bit 13
+      u32 flags1418_lo : 13; // 0x1418:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      u32 can_be_mind_controlled : 1; // 0x1418:13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, bit 13
     };
     struct {
       u32 : 22;
-      u32 whip_disabled : 1; // 0x1418:22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, bit 22
+      u32 whip_disabled : 1; // 0x1418:22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, bit 22
     };
     struct {
       u32 : 8;
-      u32 ignore_phobia : 1; // 0x1418:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
+      u32 ignore_phobia : 1; // 0x1418:8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, bit 8
     };
     struct {
       u32 : 7;
-      u32 dont_target_others_opponent : 1; // 0x1418:7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, bit 7
+      u32 dont_target_others_opponent : 1; // 0x1418:7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, bit 7
     };
     struct {
       u32 : 10;
-      u32 deflect_bolts : 1; // 0x1418:10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, bit 10
+      u32 deflect_bolts : 1; // 0x1418:10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, bit 10
     };
     struct {
       u32 : 3;
-      u32 process_when_deactivated : 1; // 0x1418:3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, bit 3
+      u32 process_when_deactivated : 1; // 0x1418:3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, bit 3
     };
     struct {
       u32 : 17;
-      u32 woozy : 1; // 0x1418:17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, bit 17
+      u32 woozy : 1; // 0x1418:17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, bit 17
     };
     struct {
       u32 : 9;
-      u32 can_be_targetted_by_cable : 1; // 0x1418:9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, bit 9
+      u32 can_be_targetted_by_cable : 1; // 0x1418:9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, bit 9
+    };
+    struct {
+      u32 flags1418_0 : 28; // 0x1418:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      u32 flag_surface6 : 1; // 0x1418:28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28
+      u32 flags1418_29 : 3; // 0x1418:29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
+    };
+    struct {
+      u32 bits1418 : 21; // 0x1418:0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      u32 near_techno : 1; // 0x1418:21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21
+      u32 bits1418b : 10; // 0x1418:22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22
     };
   };
   union {
@@ -1137,7 +1441,8 @@ struct GameObject_s {
     };
     NUVEC p1440; // 0x1440
   };
-  u8 pad_144c[0x1464 - 0x144c];
+  nuvec_s surface_normal; // 0x144c
+  nuvec_s water_normal; // 0x1458
   union {
     struct {
       f32 facing_x; // 0x1464
@@ -1154,12 +1459,13 @@ struct GameObject_s {
   f32 f1534; // 0x1534
   f32 collision_y_scale; // 0x1538, GetTopBot
   f32 f153c; // 0x153c, ResetAIOverrideCharacter: 0
-  u8 pad_1540[0x1544 - 0x1540];
+  f32 death_delay; // 0x1540
   f32 f1544; // 0x1544, ResetAIOverrideCharacter: 0
   f32 f1548; // 0x1548, AddGameObject: 2000000
   f32 flicker_time; // 0x154c
   f32 camera_distance; // 0x1550, GameObjectToCameraDistances
-  u8 pad_1554[0x155c - 0x1554];
+  f32 shadow_opacity; // 0x1554
+  f32 shadow_radius; // 0x1558
   f32 hover_height_override; // 0x155c
   u8 pad_1560[0x1568 - 0x1560];
   f32 anim_speed_mul; // 0x1568
@@ -1169,17 +1475,31 @@ struct GameObject_s {
     u32 f1574; // 0x1574
     SecLink_0062b680 *l1574; // 0x1574
     Ai445230Data *disguise; // 0x1574
+    i32 attract_count; // 0x1574
   };
-  u8 pad_1578[0x157c - 0x1578];
+  void *p1578; // 0x1578
   CABLE_s *cable157c; // 0x157c
   u32 flags1580; // 0x1580, 4 = can shoot off screen
   u32 u1584; // 0x1584, AddGameObject: 1
   union {
     u8 pad18[0x15b0 - 0x1588]; // 0x1588
     struct {
-      u8 pad_1588[0x15aa - 0x1588];
+      u8 pad_1588[0x1594 - 0x1588];
+      i32 shadow_joint_mask; // 0x1594
+      u8 pad_1598[0x159e - 0x1598];
+      i16 shadow_pitch; // 0x159e
+      i16 shadow_roll; // 0x15a0
+      i16 surface_pitch; // 0x15a2
+      i16 surface_roll; // 0x15a4
+      i16 tilt_target_pitch; // 0x15a6
+      i16 tilt_target_roll; // 0x15a8
       u16 a15aa; // 0x15aa
       u16 f15ac; // 0x15ac
+    };
+    struct {
+      u8 pad_1588_[0x15a2 - 0x1588];
+      u16 floor_x_rotation; // 0x15a2
+      u16 floor_z_rotation; // 0x15a4
     };
   };
   union {
@@ -1199,7 +1519,10 @@ struct GameObject_s {
   u8 reflection_enabled; // 0x15c3
   u8 reflection_active; // 0x15c4
   u8 pad_15c5[0x15c6 - 0x15c5];
-  u8 hitpoints; // 0x15c6, max
+  union {
+    u8 hitpoints; // 0x15c6, max
+    i8 max_hitpoints; // 0x15c6
+  };
   union {
     i8 current_hp; // 0x15c7
     u8 f15c7; // 0x15c7
@@ -1219,9 +1542,18 @@ struct GameObject_s {
   f32 f15d4; // 0x15d4
   u32 f15d8; // 0x15d8
   u8 pad_15dc[0x15e8 - 0x15dc];
-  GameObject_s *opponent; // 0x15e8, Action_SetOpponent
-  GameObject_s *last_attacker; // 0x15ec, Condition_BeenHitBy
-  u8 pad_15f0[0x1608 - 0x15f0];
+  union {
+    GameObject_s *opponent; // 0x15e8, Action_SetOpponent
+    void *f15e8; // 0x15e8
+    u32 u15e8; // 0x15e8
+  };
+  union {
+    GameObject_s *last_attacker; // 0x15ec, Condition_BeenHitBy
+    void *f15ec; // 0x15ec
+  };
+  u8 pad_15f0[0x1600 - 0x15f0];
+  i16 s1600; // 0x1600
+  u8 pad_1602[0x1608 - 0x1602];
   nuvec_s saved_position; // 0x1608
   f32 f1614; // 0x1614
   union {
@@ -1239,7 +1571,17 @@ struct GameObject_s {
     i16 s162c; // 0x162c
     u16 default_idle; // 0x162c
   };
-  u8 pad20[0x1648 - 0x162e]; // 0x162e
+  union {
+    u8 pad20[0x1648 - 0x162e]; // 0x162e
+    struct {
+      u8 pad_162e[0x1634 - 0x162e];
+      i16 weapon_anim; // 0x1634
+      u8 pad_1636[0x1638 - 0x1636];
+      i16 shoot_anim; // 0x1638
+      u8 pad_163a[0x1640 - 0x163a];
+      i16 anim_1640; // 0x1640
+    };
+  };
 };
 
 struct GrabberCarriedBlowup;

@@ -20,6 +20,7 @@
 #include "../nu2api/nufile/nufpar.h"
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "../batman/episodesave_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 i32 EPISODECOUNT;
@@ -279,11 +280,6 @@ i32 FUN_00648f00(i32 level) {
   return -1;
 }
 
-struct EpSaveEntry00648f60 {
-  char pad0[8];
-  u8 superstory_complete;
-  char pad9[3];
-};
 
 struct EPISODESAVE_s;
 // GLOBAL: LEGOBATMAN 0x00ad11c8
@@ -354,8 +350,8 @@ i32 Episode_CountOpenAreas(i32 episode_index, i32 area_index) {
   }
   if (EpisodeGoldBrickForSuperStory != 0) {
     EpGoldBrickTotal = 1;
-    if (((EpSaveEntry00648f60 *)EpisodeSave) != 0 &&
-        ((EpSaveEntry00648f60 *)EpisodeSave)[episode_index]
+    if (((EPISODESAVE_s *)EpisodeSave) != 0 &&
+        ((EPISODESAVE_s *)EpisodeSave)[episode_index]
                 .superstory_complete != 0) {
       EpGoldBrickCount = 1;
     }

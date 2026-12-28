@@ -219,6 +219,7 @@ void Unk_InlineUser_gizdig_unk(f32 *v, f32 a, i32 i) {
 
 #include "../batman/leveldata_unk.h"
 #include "anim_unk.h"
+#include "diguserview_s.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -900,14 +901,6 @@ struct DigAnimView_s {
   i32 state; // 0x18
 };
 
-struct DigUserView_s {
-  u8 pad0[0x34];
-  DigAnimView_s *anim_set; // 0x34
-  u8 pad38[0x58 - 0x38];
-  u32 flags58; // 0x58
-  u8 pad5c[0x9c - 0x5c];
-  u32 flags9c; // 0x9c
-};
 
 // FUNCTION: LEGOBATMAN 0x0063c3a0
 i32 GizDig_ObjAnimComplete(DigUserView_s *obj) {
@@ -1277,8 +1270,8 @@ void GameCam_HitJudder(void);
 void Hint_SetComplete(i32 id);
 struct Unk0062bf50;
 struct Unk0062c3c0Obj;
-struct Unk0062c3c0Target;
-Unk0062c3c0Target *FUN_0062c3c0(Unk0062c3c0Obj *o);
+struct DigUserView_s;
+DigUserView_s *FUN_0062c3c0(Unk0062c3c0Obj *o);
 
 // FUNCTION: LEGOBATMAN 0x0063c990
 static void FUN_0063c990(Unk63ca10Obj *o, i32 debris, i32 part) {

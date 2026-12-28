@@ -3,12 +3,12 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct FadeGrpFull;
+struct PC_NUFADEGROUP_s;
 struct FadeSource;
 struct numtx_s;
 struct nuvec_s;
 
-extern "C" FadeGrpFull *NuFadeObjCreateMtx(FadeSource *source,
+extern "C" PC_NUFADEGROUP_s *NuFadeObjCreateMtx(FadeSource *source,
                                            numtx_s *matrices, i16 count,
                                            f32 near_distance, f32 far_distance,
                                            i32 flags);

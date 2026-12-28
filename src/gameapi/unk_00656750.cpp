@@ -14,6 +14,7 @@
 #include "utilities_unk_api.h"
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../batman/worldinfo_unk.h"
+#include "../nu2api/nufile/nufpar.h"
 
 // FUNCTION: LEGOBATMAN 0x00656750
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -164,16 +165,8 @@ void SpecialList00656990::AddHidden(WORLDINFO_s *world, char *name) {
   }
 }
 
-struct NUFPAR;
-struct WORLDINFO {
-  char pad0[0x53b4];
-  SpecialList00656990 *hidden;
-};
+struct nufpar_s;
 
-struct ParserView {
-  char pad0[0x910];
-  char *name;
-};
 
 struct Obj00656ba0 {
   char pad0[1];
@@ -497,15 +490,15 @@ void Obj00656ce0::Unk_00656f60() {
 
 // FUNCTION: LEGOBATMAN 0x00657110
 void Unk_00657110(void) {
-  ((ParticleView *)((WORLDINFO *)WorldInfo_CurrentlyLoading())->hidden)
+  ((ParticleView *)((WORLDINFO_s *)WorldInfo_CurrentlyLoading())->hidden)
       ->flags |= 0x10;
 }
 
 // FUNCTION: LEGOBATMAN 0x00657120
-void ParseHiddenSpecial(ParserView *parser) {
+void ParseHiddenSpecial(nufpar_s *parser) {
   if (NuFParGetWord((nufpar_s *)parser)) {
-    ((WORLDINFO *)WorldInfo_CurrentlyLoading())
+    ((WORLDINFO_s *)WorldInfo_CurrentlyLoading())
         ->hidden->AddHidden((WORLDINFO_s *)WorldInfo_CurrentlyLoading(),
-                            parser->name);
+                            parser->word_buf);
   }
 }

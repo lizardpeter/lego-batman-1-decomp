@@ -35,6 +35,7 @@
 #include "../batman/levels_unk_vars.h"
 #include "timer_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "characterdata_s.h"
 
 // FUNCTION: LEGOBATMAN 0x00671d10
 static void MtxCopy_00671d10(f32 *dst, f32 *src) {
@@ -286,12 +287,6 @@ void CustomiserInternal::PieceConfig(Out00672220 *out, Obj00672220 *obj) {
   }
 }
 
-struct Unk672310Inner {
-  char pad0[0x2c];
-  char *tbl[11];
-  char pad1[0x17c - 0x58];
-  u8 ids[11];
-};
 
 struct CustomiserData;
 i32 FUN_00640950(i32 a, u32 mask);
@@ -342,10 +337,10 @@ u32 CustomiserInternal::GetPartsExtraLayerBits(u16 *idx, i32 sel, i32 unused,
                                                i32 mode) {
   u32 r = 0;
   for (i32 i = 0; i < 11; i++) {
-    if (((Unk672310Inner *)data)->ids[i] != 0xff &&
-        !(((Unk672310Inner *)data)->tbl[i][idx[i] * 0x2c + 0x12] & 0x40)) {
+    if (((CustomiserData *)data)->ids_17c[i] != 0xff &&
+        !(((CustomiserData *)data)->tbl[i][idx[i] * 0x2c + 0x12] & 0x40)) {
       if ((mode == 0 && i != sel) || (mode == 1 && i == sel)) {
-        r |= 1 << ((Unk672310Inner *)data)->ids[i];
+        r |= 1 << ((CustomiserData *)data)->ids_17c[i];
       }
     }
   }
@@ -730,11 +725,6 @@ struct Rec00672ed0 {
   u8 f12;
   char pad13[0x2c - 0x13];
 };
-struct Cd00672ed0 {
-  char pad0[0x16];
-  i16 s16;
-  char pad18[0x48 - 0x18];
-};
 struct CHARACTERDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x00672c60
@@ -839,7 +829,7 @@ i32 CustomiserInternal::GetCharacterIcon(i32 x) {
     }
   }
   if (v != -1) {
-    return ((Cd00672ed0 *)CDataList)[v].s16;
+    return ((CHARACTERDATA_s *)CDataList)[v].icon_model;
   }
   return g_unk009631b8;
 }
@@ -916,14 +906,6 @@ struct Ent00673ef0 {
   u8 b3a;
 };
 struct Ent00673ef0 *FUN_0060ff90_2(i32 x, i32 y);
-struct Pl00673130 {
-  char pad0[0x58];
-  u16 a58;
-  u16 a5a;
-  nuvec_s pos;
-  char pad68[0x15b0 - 0x68];
-  i16 f15b0;
-};
 
 // FUNCTION: LEGOBATMAN 0x00673130
 void CustomiserInternal::TestDriveModeLeave(i32 a, i32 b) {
@@ -933,11 +915,11 @@ void CustomiserInternal::TestDriveModeLeave(i32 a, i32 b) {
   }
   if (b != 0) {
     test_drive[a].leave_time = 0.0f;
-    nuvec_s *v = &((Pl00673130 *)Player[idx])->pos;
+    nuvec_s *v = &((GameObject_s *)Player[idx])->position;
     NuVec4Set(test_drive[a].pos, v->x, v->y, v->z, 1.0f);
     NuVec4Copy(test_drive[a].from, test_drive[a].pos);
     i32 g = g_customiserInternal.angles[a][1];
-    i32 nc = ((Pl00673130 *)Player[idx])->a58 - 0x8000;
+    i32 nc = ((GameObject_s *)Player[idx])->yaw58 - 0x8000;
     i32 step = g > nc ? 0x10000 : -0x10000;
     i32 n = 0;
     i32 cur = nc;
@@ -958,10 +940,10 @@ void CustomiserInternal::TestDriveModeLeave(i32 a, i32 b) {
     test_drive[a].leave_time = g_unk0086ed4c;
   }
   NewPlayerCharacter((char *)Player[idx], test_drive[a].model,
-                     ((Pl00673130 *)Player[idx])->f15b0, 0);
-  ((Pl00673130 *)Player[idx])->pos = *(nuvec_s *)test_drive[a].position;
-  ((Pl00673130 *)Player[idx])->a58 = (u16)test_drive[a].angle;
-  ((Pl00673130 *)Player[idx])->a5a = ((Pl00673130 *)Player[idx])->a58;
+                     ((GameObject_s *)Player[idx])->type15b0, 0);
+  ((GameObject_s *)Player[idx])->position = *(nuvec_s *)test_drive[a].position;
+  ((GameObject_s *)Player[idx])->yaw58 = (u16)test_drive[a].angle;
+  ((GameObject_s *)Player[idx])->move_angle = ((GameObject_s *)Player[idx])->yaw58;
   *(i32 *)((char *)this + 0xc8 + a * 4) = 0;
   Unk_0060ff20(a, 0);
 }

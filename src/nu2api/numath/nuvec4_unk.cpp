@@ -18,6 +18,7 @@
 #include "numtx_api.h"
 #include "numath_includes_api.h"
 #include "../../batman/cnuconsole_unk_api.h"
+#include "shaderslotentry.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00691c20
@@ -693,12 +694,6 @@ struct Unk00692f20Slot {
   int pad5ac;
 };
 
-struct ShaderSlotEntry {
-  i32 unk0;
-  i32 refcount;
-  u32 key;
-  char pad[0x5b0 - 12];
-};
 struct ShaderSlotsRetr {
   union {
     ShaderSlotEntry entries[1000]; // 0x4

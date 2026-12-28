@@ -1656,9 +1656,9 @@ extern i32 LIFTPLAYER;
 extern u16 g_unk00acb6a0[2]; // Hub_PadAngle
 // GLOBAL: LEGOBATMAN 0x00acb6b4
 extern f32 g_unk00acb6b4[2]; // Hub_PadSpeed
-struct PlayerObj005a2b30;
+struct GameObject_s;
 struct GAMEPAD_s;
-f32 FUN_005a2b30(PlayerObj005a2b30 *object);
+f32 FUN_005a2b30(GameObject_s *object);
 i32 GamePad_Waggle(GAMEPAD_s *pad);
 i32 GetUnk0093618c();
 extern "C" f32 NuFsqrt(f32 f);
@@ -1821,7 +1821,7 @@ void MovePlayer(GameObject_s *obj) {
         pad->waggle = GamePad_Waggle((GAMEPAD_s *)object->pad);
         pad->waggle_magnitude = (char *)object == ((char **)Player)[0] ||
                                         (char *)object == ((char **)Player)[1]
-                                    ? FUN_005a2b30((PlayerObj005a2b30 *)object)
+                                    ? FUN_005a2b30((GameObject_s *)object)
                                     : 0.0f;
       }
     } else {
@@ -2016,7 +2016,7 @@ static __declspec(noinline) i32 FUN_00420770(i32 idx, char *obj, f32 *p) {
   u32 flags = TerSurface[idx].flags;
   i32 ebp = 0;
   if (flags & 0x80000) {
-    if (Unk_006370f0((f32 *)(obj + 0x5c), (Unk00637080Obj *)obj) == 0)
+    if (Unk_006370f0((f32 *)(obj + 0x5c), (GameObject_s *)obj) == 0)
       ebp = 1;
   }
   flags = TerSurface[idx].flags;
@@ -2523,10 +2523,10 @@ void TerrainPlayer(GameObject_s *obj) {
               GetSurfaceInfo(obj, 0, object->floor_height);
               FUN_00420680((char *)object);
             }
-            object->flag1418_28 = FUN_005f9060((SurfaceObjView *)object);
+            object->flag1418_28 = FUN_005f9060((GameObject_s *)object);
             object->is_underwater =
-                Obj_CheckSurfaceHeight((SurfaceObjView *)object);
-            object->water_intersects = Unk_005f9000((SurfaceObjView *)object);
+                Obj_CheckSurfaceHeight((GameObject_s *)object);
+            object->water_intersects = Unk_005f9000((GameObject_s *)object);
             if (object->supporting_platform_id == -1 &&
                 object->ground_flags != 0 &&
                 object->terrain_platform_id != -1) {
@@ -3139,9 +3139,9 @@ void TerrainPlayer(GameObject_s *obj) {
               }
             }
           }
-          object->flag1418_28 = FUN_005f9060((SurfaceObjView *)object);
-          object->is_underwater = Obj_CheckSurfaceHeight((SurfaceObjView *)object);
-          object->water_intersects = Unk_005f9000((SurfaceObjView *)object);
+          object->flag1418_28 = FUN_005f9060((GameObject_s *)object);
+          object->is_underwater = Obj_CheckSurfaceHeight((GameObject_s *)object);
+          object->water_intersects = Unk_005f9000((GameObject_s *)object);
         }
 
         if ((object->flags1418 & 0x10000000) != 0 && entry_surface_flag == 0) {

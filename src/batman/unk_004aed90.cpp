@@ -307,7 +307,7 @@ struct LEVEL_SFX_PULSE;
 struct Unk0060ef10Obj;
 struct List00632480;
 struct Unk6425e0Obj;
-struct WorldView005c9920;
+struct WORLDINFO_s;
 struct GameTimingWorld;
 struct LEVEL_DISPLAY_unk;
 
@@ -463,7 +463,7 @@ void GameObjectToCameraDistances();
 void SetCameraMatrices(void);
 void FUN_005d7ee0(f32 dt);
 void BackDrop_Update(f32 dt);
-void FUN_005c9920(WorldView005c9920 *w);
+void FUN_005c9920(WORLDINFO_s *w);
 void FUN_005a5280(void);
 void NuTexUnk006e6fa0(float f);
 void NuTexUnk006e6ba0();
@@ -854,7 +854,7 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
   if (callback != 0) {
     callback(world);
   }
-  FUN_005c9920((WorldView005c9920 *)world);
+  FUN_005c9920((WORLDINFO_s *)world);
   FUN_005a5280();
   if (Paused != 0 && editor_active == 0) {
     NuTexUnk006e6fa0(0.0f);

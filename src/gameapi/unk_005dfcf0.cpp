@@ -44,6 +44,7 @@ void Unk_InlineUser_005dfcf0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "utilities_unk_vars.h"
 #include "anim_unk.h"
 #include "gamepads_unk.h"
+#include "../batman/gamecamera_s.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -515,10 +516,6 @@ struct Unk5e1e80 {
   f32 o1440, o1444, o1448;
 };
 
-struct Unk5e0970Cam {
-  char pad0[0x1fc];
-  i32 angle;
-};
 f32 g_unk009615a0 = 2.0f;
 
 #include <math.h>
@@ -547,7 +544,7 @@ static i32 Ledge_LateralMiss(nuvec_s *pos, GameObject_s *obj) {
   nuvec_s v;
   v.x = pos->x - obj->position.x;
   v.z = pos->z - obj->position.z;
-  NuVecRotateY(&v, &v, -((Unk5e0970Cam *)GameCam)->angle);
+  NuVecRotateY(&v, &v, -((GAMECAMERA_s *)GameCam)->yaw);
   f32 a = v.x;
   u32 bits = *(u32 *)&a;
   bits &= 0x7fffffff;
@@ -1203,7 +1200,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
       Ledge_AttachTo((GameObject_s *)obj, ledge, &position, angle);
       obj->end_right = can_right != 0;
       obj->end_left = can_left != 0;
-      GameCam_Blend((GAMECAMERA_s *)((Unk5e0970Cam *)GameCam), 0.4f, 0.0f, 1);
+      GameCam_Blend((GAMECAMERA_s *)((GAMECAMERA_s *)GameCam), 0.4f, 0.0f, 1);
     } else {
       obj->flags1310 &= 0xffbfffff;
     }

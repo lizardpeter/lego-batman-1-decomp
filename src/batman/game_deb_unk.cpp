@@ -68,6 +68,7 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page) {
 
 #include "../nu2api/nu3d/nugscn_unk.h"
 #include "game_deb_unk_vars.h"
+#include "../gameapi/debcollentry.h"
 // GLOBAL: LEGOBATMAN 0x009f78a0
 i32 g_unk009f78a0[8];
 
@@ -324,10 +325,6 @@ DebrisSingleTorusCollisionCheckScaleYFlag(i32 key_index, NUVEC *position,
          (radius + horizontal_radius) * (radius + horizontal_radius);
 }
 
-struct TorusCollData {
-  i32 key_index;
-  u32 flags;
-};
 struct DebCollEntry;
 DebCollEntry *toruscolldata;
 // FUNCTION: LEGOBATMAN 0x00560530
@@ -336,11 +333,11 @@ i32 DebrisTorusCollisionCheckScaleYFlag(NUVEC *position, f32 radius,
                                         f32 y_scale, u8 flags) {
   i32 i;
   for (i = 0; i < numtoruscolldata; ++i) {
-    if ((((TorusCollData *)toruscolldata)[i].flags & flags) != 0 &&
+    if ((((DebCollEntry *)toruscolldata)[i].flags_4 & flags) != 0 &&
         DebrisSingleTorusCollisionCheckScaleYFlag(
-            ((TorusCollData *)toruscolldata)[i].key_index, position, radius,
+            ((DebCollEntry *)toruscolldata)[i].key_index, position, radius,
             y_scale, flags) != 0) {
-      return ((TorusCollData *)toruscolldata)[i].key_index;
+      return ((DebCollEntry *)toruscolldata)[i].key_index;
     }
   }
   return -1;

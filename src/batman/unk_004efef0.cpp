@@ -56,42 +56,47 @@ void Unk_InlineUser_004efef0(f32 *v, f32 a, i32 i) {
 #include "../gameapi/anim_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmoblowup_unk.h"
+#include "apicharsys_s.h"
+#include "gamecamera_s.h"
 #include <math.h>
 #include <stddef.h>
 #include <string.h>
 
 typedef struct SIGNAL_s {
-  u8 pad0[0x30];
+  u8 pad0[0x30]; // 0x0
   nuvec_s v30; // 0x30
-  u32 pad3c;
-  char name[0x10];  // 0x40
+  u8 pad_3c[0x40 - 0x3c];
+  char name[0x10]; // 0x40
   nuvec_s position; // 0x50
   u32 special5c[3]; // 0x5c, nuhspecial_s
-  i16 s68;          // 0x68
-  u16 ang6a;        // 0x6a
-  u16 ang6c;        // 0x6c
-  u16 s6e, s70, s72;
+  i16 s68; // 0x68
+  u16 ang6a; // 0x6a
+  u16 ang6c; // 0x6c
+  u16 s6e; // 0x6e
+  u16 s70; // 0x70
+  u16 s72; // 0x72
   char b74; // 0x74
   char b75; // 0x75
-  u8 pad76;
-  u8 visible : 1;                                    // 0x77
-  u8 active : 1;                                     // 0x77 bit 1
-  u8 b77_2 : 1;                                      // 0x77 bit 2
-  u8 has_platform : 1;                               // 0x77 bit 3
-  u8 cnt : 2;                                        // 0x77 bits 4-5
-  u8 b77_6 : 1;                                      // 0x77 bit 6
-  f32 f78, f7c;                                      // 0x78
-  nuvec_s v80;                                       // 0x80
-  char *item8c;                                      // 0x8c
-  nuvec_s v90;                                       // 0x90
-  nuvec_s v9c;                                       // 0x9c
-  i16 platform_id;                                   // 0xa8
-  u16 saa;                                           // 0xaa
-  u16 sac;                                           // 0xac
-  i16 sae;                                           // 0xae
+  u8 b76; // 0x76
+  u8 visible : 1; // 0x77:0
+  u8 active : 1; // 0x77:1, bit 1
+  u8 b77_2 : 1; // 0x77:2, bit 2
+  u8 has_platform : 1; // 0x77:3, bit 3
+  u8 cnt : 2; // 0x77:4, bits 4-5
+  u8 b77_6 : 1; // 0x77:6, bit 6
+  f32 f78; // 0x78
+  f32 f7c; // 0x7c
+  nuvec_s v80; // 0x80
+  char *item8c; // 0x8c
+  nuvec_s v90; // 0x90
+  nuvec_s v9c; // 0x9c
+  i16 platform_id; // 0xa8
+  u16 saa; // 0xaa
+  u16 sac; // 0xac
+  i16 sae; // 0xae
   struct GIZMOBLOWUP_s *blowups[(0x3d0 - 0xb0) / 4]; // 0xb0
-  f32 f3d0;                                          // 0x3d0
-  f32 f3d4;                                          // 0x3d4
+  f32 f3d0; // 0x3d0
+  f32 f3d4; // 0x3d4
 } SIGNAL;
 
 typedef struct SIGNALPROGRESS_s {
@@ -256,16 +261,6 @@ void Unk_004f0650(Unk004f0650View *view, const nuvec_s *pos) {
   }
 }
 
-struct Unk4f0c80Cam {
-  char pad0[0x11c];
-  f32 x, y, z;
-};
-struct Unk4f0c80Sig {
-  char pad0[0x50];
-  f32 x, y, z;
-  char pad1[0x76 - 0x5c];
-  u8 b76;
-};
 extern const f32 g_unk0085d324;
 extern const f32 g_unk0085d328;
 
@@ -448,10 +443,10 @@ i32 Unk_004f0a70(i16 *type) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004f0c80
-void FUN_004f0c80(Unk4f0c80Sig *s) {
-  f32 dx = ((Unk4f0c80Cam *)GameCam)->x - s->x;
-  f32 dy = ((Unk4f0c80Cam *)GameCam)->y - s->y;
-  f32 dz = ((Unk4f0c80Cam *)GameCam)->z - s->z;
+void FUN_004f0c80(SIGNAL_s *s) {
+  f32 dx = ((GAMECAMERA_s *)GameCam)->position.x - s->position.x;
+  f32 dy = ((GAMECAMERA_s *)GameCam)->position.y - s->position.y;
+  f32 dz = ((GAMECAMERA_s *)GameCam)->position.z - s->position.z;
   f32 d = NuFsqrt(dx * dx + dy * dy + dz * dz);
   if (((u32)GameTimer.update_count) > 0) {
     if (d > 5.5f) {
@@ -478,22 +473,17 @@ struct SignalCharModelInner {
   char pad0[0x550];
   i32 f550;
 };
-struct SignalCharSys {
-  char pad0[0x18];
-  CHARACTERMODEL_s *models;
-  i16 *model_ids;
-};
 struct APICHARSYS_s;
 
 // FUNCTION: LEGOBATMAN 0x004f0690
 static void Signal_ResetAnim(SIGNAL_s *signal) {
-  SignalCharSys *sys = ((SignalCharSys *)apicharsys);
-  i16 *ids = sys->model_ids;
+  APICHARSYS_s *sys = ((APICHARSYS_s *)apicharsys);
+  i16 *ids = sys->playermodelids;
   CHARACTERMODEL_s *model = NULL;
   i32 anim = 0x154;
   i32 id = ids[signal->sae];
   if (id != -1) {
-    model = &sys->models[id];
+    model = &sys->models_18[id];
     if (model->inner->f550 == 0)
       anim = 1;
   }
@@ -559,7 +549,7 @@ void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
         } else {
           target = s->f3d0;
         }
-        FUN_004f0c80((Unk4f0c80Sig *)s);
+        FUN_004f0c80((SIGNAL_s *)s);
         s->f7c = SeekLinearF(s->f7c, target, FRAMETIME * 3.0);
         if (s->cnt > 0) {
           s->cnt = s->cnt - 1;
@@ -567,20 +557,20 @@ void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
         FUN_0063e260(&s->position, (char *)s + 0xc0, world->rtl_set);
         if (s->sae != -1) {
           if (s->b74 == 'b') {
-            i16 m = ((SignalCharSys *)apicharsys)->model_ids[g_unk009363bc];
+            i16 m = ((APICHARSYS_s *)apicharsys)->playermodelids[g_unk009363bc];
             if (m != -1) {
               UpdateMiniAnimPacket(
-                  (PoiLayersAt59a2c0 *)&((SignalCharSys *)apicharsys)
-                      ->models[m],
+                  (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)
+                      ->models_18[m],
                   (MINIANIMPACKET_s *)((char *)s + 0x3ac), FRAMETIME * 30.0,
                   1.0f, FRAMETIME);
             }
           } else if (s->b74 == 'r') {
-            i16 m = ((SignalCharSys *)apicharsys)->model_ids[g_unk009363c0];
+            i16 m = ((APICHARSYS_s *)apicharsys)->playermodelids[g_unk009363c0];
             if (m != -1) {
               UpdateMiniAnimPacket(
-                  (PoiLayersAt59a2c0 *)&((SignalCharSys *)apicharsys)
-                      ->models[m],
+                  (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)
+                      ->models_18[m],
                   (MINIANIMPACKET_s *)((char *)s + 0x3ac), FRAMETIME * 30.0,
                   1.0f, FRAMETIME);
             }
@@ -671,7 +661,7 @@ static void FUN_004f1330(nuvec_s *pos, f32 scale, f32 alpha) {
     NuMtxRotateZInline(
         &mtx.m00,
         -(u16)(i32)(NuFmod(GameTimer.time_elapsed, 15.0f) / 15.0 * 65536.0));
-    NuMtxMulR(m, m, (numtx_s *)((char *)((Unk4f0c80Cam *)GameCam) + 0xb8));
+    NuMtxMulR(m, m, (numtx_s *)((char *)((GAMECAMERA_s *)GameCam) + 0xb8));
     NuMtxTranslate(m, pos);
     NuSpecialDrawAtAlpha(&WORLD->lev_objs[200].special, m, alpha);
   }
@@ -680,7 +670,7 @@ static void FUN_004f1330(nuvec_s *pos, f32 scale, f32 alpha) {
     NuMtxRotateZInline(
         &mtx.m00,
         (u16)(i32)(NuFmod(GameTimer.time_elapsed, 15.0f) / 15.0 * 65536.0));
-    NuMtxMulR(m, m, (numtx_s *)((char *)((Unk4f0c80Cam *)GameCam) + 0xb8));
+    NuMtxMulR(m, m, (numtx_s *)((char *)((GAMECAMERA_s *)GameCam) + 0xb8));
     NuMtxTranslate(m, pos);
     NuSpecialDrawAtAlpha(&WORLD->lev_objs[201].special, m, alpha);
   }
@@ -718,23 +708,23 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
     i16 a = g_unk009363bc;
     u16 t;
     if (a != -1 &&
-        (i16)(t = ((SignalCharSys *)apicharsys)->model_ids[a]) != -1) {
+        (i16)(t = ((APICHARSYS_s *)apicharsys)->playermodelids[a]) != -1) {
       cd = ((char *)CDataList) + a * 0x48;
       h = *(f32 *)(cd + 0x38) - *(f32 *)(cd + 0x34);
-      model = (char *)((SignalCharSys *)apicharsys)->models + (i16)t * 0x6c;
+      model = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)t * 0x6c;
     } else {
       a = g_unk009364e8;
       if (a != -1 &&
-          (i16)(t = ((SignalCharSys *)apicharsys)->model_ids[a]) != -1) {
+          (i16)(t = ((APICHARSYS_s *)apicharsys)->playermodelids[a]) != -1) {
         cd = ((char *)CDataList) + a * 0x48;
         h = *(f32 *)(cd + 0x38) - *(f32 *)(cd + 0x34);
-        model = (char *)((SignalCharSys *)apicharsys)->models + (i16)t * 0x6c;
+        model = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)t * 0x6c;
       }
     }
     if (*(u8 *)(s->item8c + 0x14) & 2) {
-      u16 u = ((SignalCharSys *)apicharsys)->model_ids[g_unk009363d4];
+      u16 u = ((APICHARSYS_s *)apicharsys)->playermodelids[g_unk009363d4];
       if ((i16)u != -1) {
-        model2 = (char *)((SignalCharSys *)apicharsys)->models + (i16)u * 0x6c;
+        model2 = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)u * 0x6c;
       }
     }
     u8 kind = *(u8 *)(s->item8c + 0x4c);
@@ -747,11 +737,11 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
     u16 a = g_unk009363c0;
     u16 t;
     if (a != 0xffff &&
-        (i16)(t = ((SignalCharSys *)apicharsys)->model_ids[(i16)a]) != -1) {
+        (i16)(t = ((APICHARSYS_s *)apicharsys)->playermodelids[(i16)a]) != -1) {
       cd = ((char *)CDataList) + g_unk009363bc * 0x48;
       h = *(f32 *)(((char *)CDataList) + (i16)a * 0x48 + 0x38) -
           *(f32 *)(((char *)CDataList) + (i16)a * 0x48 + 0x34);
-      model = (char *)((SignalCharSys *)apicharsys)->models + (i16)t * 0x6c;
+      model = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)t * 0x6c;
       if (*(u8 *)(s->item8c + 0x4c) == 9) {
         special = 0x4a;
       }
@@ -760,13 +750,13 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
       if (a == 0xffff) {
         return;
       }
-      t = ((SignalCharSys *)apicharsys)->model_ids[(i16)a];
+      t = ((APICHARSYS_s *)apicharsys)->playermodelids[(i16)a];
       if ((i16)t == -1) {
         return;
       }
       cd = ((char *)CDataList) + (i16)a * 0x48;
       h = *(f32 *)(cd + 0x38) - *(f32 *)(cd + 0x34);
-      model = (char *)((SignalCharSys *)apicharsys)->models + (i16)t * 0x6c;
+      model = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)t * 0x6c;
       if (*(u8 *)(s->item8c + 0x4c) == 9) {
         special = 0x4b;
       }
@@ -871,7 +861,7 @@ static void Signals_Draw(void *world, void *unused, f32 dt) {
           f32 alpha = 1.0f;
           nuvec_s diff;
           NuVecSub(&diff,
-                   (nuvec_s *)((char *)((Unk4f0c80Cam *)GameCam) + 0x11c),
+                   (nuvec_s *)((char *)((GAMECAMERA_s *)GameCam) + 0x11c),
                    &s->position);
           f32 dot = NuVecDot(&diff, &s->v80);
           f32 mag = NuVecMag(&diff);

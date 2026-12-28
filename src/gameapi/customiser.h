@@ -56,6 +56,7 @@ struct CustomiserData {
     Item00673420 *tab[11]; // 0x2c
     Piece006111a0 *sets[11]; // 0x2c
     Piece00612090 *sets_2c[11]; // 0x2c
+    char *tbl[11]; // 0x2c
   };
   i32 counts[11]; // 0x58
   union {
@@ -66,6 +67,9 @@ struct CustomiserData {
       i16 b; // 0x86
     };
   };
+  u8 pad_88[0x17c - 0x88];
+  u8 ids_17c[11]; // 0x17c
+  u8 pad_187[0x188 - 0x187];
 };
 
 struct CustomPieceAnim;

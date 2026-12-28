@@ -28,6 +28,7 @@ void Unk_InlineUser_005a2950(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 
 #include "gamepads_unk.h"
+#include "gameobject_unk.h"
 // GLOBAL: LEGOBATMAN 0x00a96388
 GAMEPAD_s GamePad[64];
 
@@ -73,10 +74,6 @@ void GamePads_Init(void) {
 
 i32 RotDiff(u16 current, u16 target);
 
-struct PlayerObj005a2b30 {
-  char pad0[0x112c];
-  GAMEPAD_s *pad;
-};
 struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -97,19 +94,19 @@ void Unk_005a2b10(void) {}
 void Unk_005a2b20(void) {}
 
 // FUNCTION: LEGOBATMAN 0x005a2b30
-f32 FUN_005a2b30(PlayerObj005a2b30 *object) {
+f32 FUN_005a2b30(GameObject_s *object) {
   GAMEPAD_s *pad;
   i32 index;
   i32 current_delta;
   i32 previous_delta;
-  if (object == (PlayerObj005a2b30 *)Player[0]) {
+  if (object == (GameObject_s *)Player[0]) {
     index = 0;
-  } else if (object == (PlayerObj005a2b30 *)Player[1]) {
+  } else if (object == (GameObject_s *)Player[1]) {
     index = 1;
   } else {
     return 0.0f;
   }
-  pad = object->pad;
+  pad = object->f_112c;
   if (pad->input_magnitude != 0.0f && g_unk00a97b9c[index] != 0.0f &&
       g_unk00a97b90[index] != 0.0f) {
     current_delta = RotDiff(g_unk00a96380[index], pad->input_angle);

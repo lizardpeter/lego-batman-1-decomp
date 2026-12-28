@@ -1039,7 +1039,7 @@ struct Unk5a6520Obj;
 struct Unk5e7900Obj;
 struct Unk5f9090View;
 struct GameObject_s;
-struct Unk659d40Obj;
+struct GameObject_s;
 struct APIDEBRISSYS_s;
 struct GAMEPAD_s;
 extern "C" int abs(int);
@@ -1769,7 +1769,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
         FUN_005a6750((char *)object->big_jump_destination, 0);
       }
     }
-    ReleasePush((Unk659d40Obj *)object);
+    ReleasePush((GameObject_s *)object);
     if ((object->context_251 == 5 || object->context_251 == 4) &&
         object->vehicle != 0 && (object->vehicle->flags_14 & 0x40) != 0 &&
         object->character_context == g_unk00960498) {

@@ -3,6 +3,6 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct FLIGHTOBJ_s;
+struct GameObject_s;
 
-i32 CraneDirtyHackCheck(FLIGHTOBJ_s *obj, FLIGHTOBJ_s *other);
+i32 CraneDirtyHackCheck(GameObject_s *obj, GameObject_s *other);

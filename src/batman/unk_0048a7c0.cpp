@@ -24,6 +24,7 @@
 #include "move_unk_api.h"
 #include "unk_004ff120_api.h"
 #include "../gameapi/bolt_unk.h"
+#include "../gameapi/bolts_unk_types.h"
 
 // FUNCTION: LEGOBATMAN 0x0048a7c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -118,11 +119,6 @@ struct BOLT_s;
 struct nupad_s;
 
 
-struct Unk0048acaBoltSys {
-  u8 pad00[0x10];
-  void (*debris)(bolt_s *bolt, nuvec_s *points, i32 a, void *b,
-                 i32 c); // 0x10
-};
 
 struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
@@ -230,7 +226,7 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, bolt_s *bolt,
           ((UnkGizmoBoltHitFn)type->fns.bolt_hit_fn)(
               world, set->data, bolt->owner_4, hit_points, mode, radius, minimum,
               maximum, bolt, 1, hit_flags) != 0) {
-        ((Unk0048acaBoltSys *)BoltSys)->debris(bolt, points, -1, NULL, 0);
+        ((BTSys_s *)BoltSys)->debris_10(bolt, points, -1, NULL, 0);
         if (bolt->owner_4 != NULL) {
           NewRumble(**(nupad_s ***)(bolt->owner_4 + 0x112c), 0.6f, 0);
         }

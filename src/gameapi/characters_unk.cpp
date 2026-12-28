@@ -156,6 +156,8 @@ typedef struct nugscn_s NUGSCN;
 #include "anim_unk.h"
 #include "../batman/levels_unk_types.h"
 #include "../batman/worldinfo_unk.h"
+#include "../batman/apicharsys_s.h"
+#include "../nu2api/nu3d/nuspecial.h"
 
 typedef struct CHARSCENE_s {
   NUGSCN *scene;      // 0x00
@@ -226,12 +228,6 @@ void CharScenes_LevelLoad(CSWORLD *world) {
   }
 }
 
-struct CharSysView {
-  char pad0[0x10];
-  i32 count;
-  char pad14[4];
-  char *chars;
-};
 struct APICHARSYS_s;
 
 // FUNCTION: LEGOBATMAN 0x0061f430
@@ -239,8 +235,8 @@ void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end) {
   if (CharScene_Area == NULL) {
     return;
   }
-  for (i32 i = 0; i < ((CharSysView *)apicharsys)->count; i++) {
-    i32 id = *(i16 *)(((CharSysView *)apicharsys)->chars + i * 0x6c);
+  for (i32 i = 0; i < ((APICHARSYS_s *)apicharsys)->count; i++) {
+    i32 id = *(i16 *)(((APICHARSYS_s *)apicharsys)->models + i * 0x6c);
     if (CharScene_Area[id].scene == NULL &&
         (((GCDATA_s *)GCDataList)[id].flags144 & 0x400)) {
       if (InModelList((APICHARACTERMODELLIST_s *)list, id, &i) != 0 &&
@@ -341,10 +337,6 @@ typedef struct ICONLISTENT_s {
   u8 pad3;
 } ICONLISTENT;
 
-typedef struct GSCNIconView_s {
-  u8 pad0[0x110];
-  u8 *extra; // 0x110, flags dword at +0x74
-} GSCNIconView;
 
 // FUNCTION: LEGOBATMAN 0x0061f6b0
 void IconScenes_Load(ICONLISTENT *list, i32 unused, VARIPTR *buf_a,
@@ -371,7 +363,7 @@ void IconScenes_Load(ICONLISTENT *list, i32 unused, VARIPTR *buf_a,
         scene = NuGScnRead(buf_a, *buf_end, path);
         IconScene[id] = scene;
         if (scene != NULL) {
-          GSCNIconView *view = (GSCNIconView *)scene;
+          nugscn_s *view = (nugscn_s *)scene;
           char *p;
           if (view->extra != NULL)
             *(u32 *)(view->extra + 0x74) |= 0x10;
@@ -816,13 +808,13 @@ void CharacterBitsAlloc(u32 *cursor) {
 // FUNCTION: LEGOBATMAN 0x00620440
 char *FUN_00620440(u32 mask) {
   i32 i;
-  for (i = 0; i < ((CharSysView *)apicharsys)->count; i++) {
-    i32 id = *(i16 *)(((CharSysView *)apicharsys)->chars + i * 0x6c);
+  for (i = 0; i < ((APICHARSYS_s *)apicharsys)->count; i++) {
+    i32 id = *(i16 *)(((APICHARSYS_s *)apicharsys)->models + i * 0x6c);
     if (Collection_Got(id) &&
         (((GCDATA_s *)GCDataList)[id].abilities & mask) == mask) {
       CustomiserData *p = ((CustomiserData *)g_customiserInternal.data);
       if (p == NULL || (id != p->a && id != p->b))
-        return ((CharSysView *)apicharsys)->chars + i * 0x6c;
+        return ((APICHARSYS_s *)apicharsys)->models + i * 0x6c;
     }
   }
   return NULL;

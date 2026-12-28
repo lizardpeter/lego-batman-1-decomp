@@ -745,7 +745,7 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
       destination->ai_controlled = source_ai;
       FUN_004c6fa0((Unk4c6980Obj *)source, 0);
       ReleaseBuildIt((GameObject_s *)source, 0);
-      ReleasePush((Unk659d40Obj *)source);
+      ReleasePush((GameObject_s *)source);
       Player_ResetContexts((GameObject_s *)source);
       if ((source->flags140c & 0x100) == 0) {
         SetWeaponIn((GameObject_s *)source);
@@ -1103,7 +1103,7 @@ void SetWeaponIn(struct GameObject_s *object);
 i32 TakeOverStart_004a4750(char *obj, char *other, i32 blend, i32) {
   FUN_004c6fa0((Unk4c6980Obj *)obj, 0);
   ReleaseBuildIt((GameObject_s *)obj, 0);
-  ReleasePush((Unk659d40Obj *)obj);
+  ReleasePush((GameObject_s *)obj);
   Player_ResetContexts((GameObject_s *)obj);
   if ((*(u32 *)(obj + 0x140c) & 0x100) == 0) {
     SetWeaponIn((GameObject_s *)obj);
@@ -1303,7 +1303,7 @@ struct World004a4b70 {
 };
 struct Unk631c30Obj;
 struct TagObj;
-struct FLIGHTOBJ;
+struct GameObject_s;
 struct nupad_s;
 struct GameObject_s;
 void Hint_SetComplete(i32 id);
@@ -1475,7 +1475,7 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
       continue;
     }
     if (crane != 0 &&
-        !CraneDirtyHackCheck((FLIGHTOBJ_s *)object, (FLIGHTOBJ_s *)candidate)) {
+        !CraneDirtyHackCheck((GameObject_s *)object, (GameObject_s *)candidate)) {
       continue;
     }
     Obj004a4b70 *part = candidate->i1164 == 2 && candidate->part1160 != NULL

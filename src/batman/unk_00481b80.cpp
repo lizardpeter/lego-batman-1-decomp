@@ -80,16 +80,13 @@ void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
   }
 }
 
-struct Special00481d70 {
-  int a, b, c;
-};
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x00481d70
 void GizAction_SetVisibility(void *a, void *b, char **args, i32 count) {
   i32 visible = 1;
-  Special00481d70 special;
+  nuhspecial_s special;
   memset(&special, 0, sizeof(special));
   for (i32 i = 0; i < count; i++) {
     char *s = NuStrIStr(args[i], "name=");
@@ -150,10 +147,6 @@ struct List00481fa0 {
   int b;
   int count;
 };
-struct World00481fa0 {
-  char pad0[0x5220];
-  List00481fa0 *list;
-};
 struct WORLDINFO_s;
 struct Unk_WorldInfo5220Entry;
 Unk_WorldInfo5220Entry *GizmoPickup_FindByName(WORLDINFO_s *world, char *name);
@@ -188,9 +181,9 @@ void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
   if (id < 0) {
     return;
   }
-  pickup = ((World00481fa0 *)((WORLDINFO_s *)WORLD))->list->first;
+  pickup = ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->list_5220->first;
   for (i = 0; pickup != NULL &&
-              i < ((World00481fa0 *)((WORLDINFO_s *)WORLD))->list->count;
+              i < ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->list_5220->count;
        ++i, ++pickup) {
     if (pickup->collected == 0 && pickup->b17 == id) {
       pickup->enabled = visible;
@@ -390,10 +383,6 @@ struct Operator00482aa0 {
   u8 pad0[0x9db];
   u8 character_context; // 0x9db
 };
-struct GizWorld00482aa0 {
-  u8 pad0[0x2b0c];
-  void *gizmo_sys; // 0x2b0c
-};
 struct GameObject_s;
 struct GAMEPAD_s;
 // GLOBAL: LEGOBATMAN 0x0095ff24
@@ -482,9 +471,9 @@ void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params,
     return;
   }
   void **gizmo = (void **)GizmoFindByName(
-      (GIZMOSYS_s *)((GizWorld00482aa0 *)((WORLDINFO_s *)WORLD))->gizmo_sys,
+      (GIZMOSYS_s *)((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->gizmo_sys,
       GizmoGetTypeIDByName(
-          (GIZMOSYS_s *)((GizWorld00482aa0 *)((WORLDINFO_s *)WORLD))
+          (GIZMOSYS_s *)((WORLDINFO_s *)((WORLDINFO_s *)WORLD))
               ->gizmo_sys,
           "Techno"),
       techno_name);

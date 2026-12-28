@@ -127,6 +127,8 @@ struct GAMECAMERA_s {
 
 #include "../../batman/worldinfo_unk.h"
 #include "../nufile/nufpar.h"
+#include "../../gameapi/gameaudio.h"
+#include "../../gameapi/cutstopinfo_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
@@ -285,10 +287,6 @@ void FUN_005a0960(LEVELDATA_s *o, i32 same, Unk5a0960Flag *f, i32 flag) {
   }
 }
 
-struct MusicCutInfo005a0af0 {
-  u8 pad0[0xf4];
-  i16 skip_level; // 0xf4
-};
 struct MusicLevel005a0af0 {
   u8 pad0[0x64];
   u32 flags; // 0x64
@@ -362,8 +360,8 @@ void ProcessMusicChanges(LEVELDATA_s *level, MusicOptions005a0af0 *options) {
     g_unk00a95d94 = g_unk00a95ab4;
     g_unk00a95d98 = sticky_attack_timeout[g_unk00a95ab4];
   }
-  if (((MusicCutInfo005a0af0 *)g_unk00acb71c) != 0) {
-    MusicCutInfo005a0af0 *cut = ((MusicCutInfo005a0af0 *)g_unk00acb71c);
+  if (((CutStopInfo_unk *)g_unk00acb71c) != 0) {
+    CutStopInfo_unk *cut = ((CutStopInfo_unk *)g_unk00acb71c);
     if (cut->skip_level != -1 && (LDataList[cut->skip_level].flags & 1) != 0) {
       level = (LEVELDATA_s *)&LDataList[cut->skip_level];
     }
@@ -415,18 +413,13 @@ void Unk_005a0e20(void) {}
 // FUNCTION: LEGOBATMAN 0x005a0e30
 void Unk_005a0e30(void) {}
 
-struct GameAudioView005a0e40 {
-  i32 a;
-  i32 b;
-  i16 sfx[201];
-};
 struct SfxNamePair005a0e40 {
   char *name;
   u32 idx;
 };
-struct GAMEAUDIO;
-extern GAMEAUDIO *GameAudio;
-struct GAMEAUDIO;
+struct Unk_00a95908_s;
+extern Unk_00a95908_s *GameAudio;
+struct Unk_00a95908_s;
 // GLOBAL: LEGOBATMAN 0x00a95908
 Unk_00a95908_s g_unk00a95908;
 // GLOBAL: LEGOBATMAN 0x0095edd8
@@ -658,13 +651,13 @@ void MenuRegisterSoundFX(i32 a, i32 b, i32 c, i32 d);
 // FUNCTION: LEGOBATMAN 0x005a0e40
 void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
   char buf[64];
-  (*(GameAudioView005a0e40 **)&GameAudio) =
-      (GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908);
-  memset((GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908), 0, 0x19c);
+  (*(Unk_00a95908_s **)&GameAudio) =
+      (Unk_00a95908_s *)&(*(Unk_00a95908_s *)&g_unk00a95908);
+  memset((Unk_00a95908_s *)&(*(Unk_00a95908_s *)&g_unk00a95908), 0, 0x19c);
   for (i32 i = 0; i < 201; i++)
-    (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).sfx[i] = -1;
-  (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).a = a;
-  (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).b = b;
+    (*(Unk_00a95908_s *)&(*(Unk_00a95908_s *)&g_unk00a95908)).sfx_ids[i] = -1;
+  (*(Unk_00a95908_s *)&(*(Unk_00a95908_s *)&g_unk00a95908)).a = a;
+  (*(Unk_00a95908_s *)&(*(Unk_00a95908_s *)&g_unk00a95908)).b = b;
   nufpar_s *p = (nufpar_s *)NuFParCreate(filename);
   if (p != 0) {
     while (NuFParGetLine((nufpar_s *)p)) {
@@ -676,7 +669,7 @@ void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
             if (NuStrICmp(buf, e->name) == 0) {
               u32 idx = e->idx;
               if (idx <= 200)
-                ((GameAudioView005a0e40 *)GameAudio)->sfx[idx] =
+                ((Unk_00a95908_s *)GameAudio)->sfx_ids[idx] =
                     GetSfxId(p->word_buf);
             }
           }
@@ -685,10 +678,10 @@ void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
     }
     NuFParDestroy((NuPadUnk006dd5b0 *)p);
   }
-  MenuRegisterSoundFX(((GameAudioView005a0e40 *)GameAudio)->sfx[66],
-                      ((GameAudioView005a0e40 *)GameAudio)->sfx[67],
-                      ((GameAudioView005a0e40 *)GameAudio)->sfx[68],
-                      ((GameAudioView005a0e40 *)GameAudio)->sfx[69]);
+  MenuRegisterSoundFX(((Unk_00a95908_s *)GameAudio)->sfx_ids[66],
+                      ((Unk_00a95908_s *)GameAudio)->sfx_ids[67],
+                      ((Unk_00a95908_s *)GameAudio)->sfx_ids[68],
+                      ((Unk_00a95908_s *)GameAudio)->sfx_ids[69]);
 }
 
 // FUNCTION: LEGOBATMAN 0x005a21e0

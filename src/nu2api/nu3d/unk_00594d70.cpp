@@ -10,6 +10,7 @@
 #include "nu3d_includes_api.h"
 #include "../nucore/nuapi_unk.h"
 #include "../nufile/nufpar.h"
+#include "../nufile/nufparpos_s.h"
 
 // FUNCTION: LEGOBATMAN 0x00594d70
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -44,14 +45,11 @@ struct SubEntry00594dc0 {
   f32 time;
   char *text;
 };
-struct SubPos00594dc0 {
-  i32 v[5];
-};
 
 // FUNCTION: LEGOBATMAN 0x00594dc0
 void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,
                          u32 arg) {
-  SubPos00594dc0 pos;
+  nufparpos_s pos;
   i32 from_strings;
   g_unk00a946a4 = 0.0f;
   from_strings = 0;

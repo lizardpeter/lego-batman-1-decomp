@@ -21,6 +21,7 @@
 #include "utilities_unk_api.h"
 #include "utilities_unk_vars.h"
 #include "timer_unk.h"
+#include "nurnd_vertex3d.h"
 
 void RE_texture_name(NUFPAR *parser);
 void RE_effect_type(NUFPAR *parser);
@@ -409,12 +410,6 @@ void DrawRippleSet(RIPPLE_SET *set) {
   }
 }
 
-struct NURND_VERTEX3D {
-  NUVEC position;
-  NUVEC normal;
-  u32 colour;
-  f32 u, v;
-};
 
 // FUNCTION: LEGOBATMAN 0x00656470
 extern "C" void DrawRipple(RIPPLE_NODE *node) {
@@ -598,8 +593,8 @@ void LMC_AddCutSceneStrike(NUFPAR *parser) {
 }
 
 void Unk_00657110(void);
-struct ParserView;
-void ParseHiddenSpecial(ParserView *parser);
+struct nufpar_s;
+void ParseHiddenSpecial(nufpar_s *parser);
 // GLOBAL: LEGOBATMAN 0x00967218
 static nufpcomjmp_s Lightning_ConfigKeywords[4] = {
     {"set_automate", (void (*)(NUFPAR *))Unk_00657110},

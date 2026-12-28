@@ -5,6 +5,7 @@
 
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
+#include "nushaderobjectbase_s.h"
 
 // FUNCTION: LEGOBATMAN 0x0069c950
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -15,12 +16,6 @@ void Unk_InlineUser_0069c950(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 extern f32 PCShaderWaterThetaStep;
 
-struct nushaderobjectbase_s {
-  i32 field0;
-  i32 field1;
-  u32 key;
-  i32 field3;
-};
 typedef struct nushaderobjectbase_s NUSHADEROBJECTBASE;
 
 // FUNCTION: LEGOBATMAN 0x0069c970

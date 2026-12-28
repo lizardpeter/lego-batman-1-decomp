@@ -220,38 +220,50 @@ struct AILOCATORSET_s { // size 0x1c
 };
 
 struct AICREATURE_s {           // size 0xa8
-  char name[0x10];              // 0x00
-  char script_name[0x10];       // 0x10
-  nuvec_s position;             // 0x20
-  i32 y_rotation;               // 0x2c
-  AIPATHINFO path_info;         // 0x30
-  i32 flags;                    // 0x4c
-  i16 type;                     // 0x50
-  i16 variant;                  // 0x52
-  u8 count;                     // 0x54
-  u8 count_across;              // 0x55
-  u8 set;                       // 0x56
-  u8 pad57;                     // 0x57
-  i32 active_mask;              // 0x58
-  f32 x_spacing;                // 0x5c
-  f32 z_spacing;                // 0x60
-  f32 script_params[4];         // 0x64
-  AIAREA_s *activate_area;      // 0x74
-  AIAREA_s *area;               // 0x78
-  AILOCATOR_s *locator;         // 0x7c
-  AILOCATOR_s *respawn_locator; // 0x80
-  u8 activation_difficulty;     // 0x84
-  i8 min_respawn_count;         // 0x85
-  i8 max_respawn_count;         // 0x86
-  u8 activation_type;           // 0x87
-  f32 min_respawn_time;         // 0x88
-  f32 max_respawn_time;         // 0x8c
-  f32 start_stagger;            // 0x90
-  f32 view_distance;            // 0x94
-  f32 hear_distance;            // 0x98
-  f32 max_view_height;          // 0x9c
-  f32 min_view_height;          // 0xa0
-  u8 pada4[4];                  // 0xa4
+  char name[0x10]; // 0x0
+  char script_name[0x10]; // 0x10
+  nuvec_s position; // 0x20
+  i32 y_rotation; // 0x2c
+  AIPATHINFO path_info; // 0x30
+  i32 flags; // 0x4c
+  i16 type; // 0x50
+  i16 variant; // 0x52
+  u8 count; // 0x54
+  u8 count_across; // 0x55
+  u8 set; // 0x56
+  u8 pad_57[0x58 - 0x57];
+  union {
+    i32 active_mask; // 0x58
+    u32 active_mask_58; // 0x58
+  };
+  f32 x_spacing; // 0x5c
+  f32 z_spacing; // 0x60
+  f32 script_params[4]; // 0x64
+  AIAREA_s *activate_area; // 0x74
+  union {
+    AIAREA_s *area; // 0x78
+    i32 locator_78; // 0x78
+  };
+  union {
+    AILOCATOR_s *locator; // 0x7c
+    i32 respawn_locator_7c; // 0x7c
+  };
+  union {
+    AILOCATOR_s *respawn_locator; // 0x80
+    i32 set_80; // 0x80
+  };
+  u8 activation_difficulty; // 0x84
+  i8 min_respawn_count; // 0x85
+  i8 max_respawn_count; // 0x86
+  u8 activation_type; // 0x87
+  f32 min_respawn_time; // 0x88
+  f32 max_respawn_time; // 0x8c
+  f32 start_stagger; // 0x90
+  f32 view_distance; // 0x94
+  f32 hear_distance; // 0x98
+  f32 max_view_height; // 0x9c
+  f32 min_view_height; // 0xa0
+  u8 pad_a4[0xa8 - 0xa4];
 };
 
 // APIOBJECT_s in ref/saga/src/legoapi/items/base/apiobject.h: a GameObject_s*

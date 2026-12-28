@@ -21,6 +21,7 @@
 #include "hub_unk_api.h"
 #include "levels_unk_api.h"
 #include "worldmap_unk_vars.h"
+#include "../gameapi/characterdata_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00518430
@@ -69,16 +70,7 @@ struct WMCHARMODEL_s {
   i16 icon; // 0x16
 };
 
-struct WMPLAYER_s {
-  u8 pad00[0x54];
-  WMCHARMODEL_s *p54; // 0x54
-};
 
-struct WMCDATA_s {
-  u8 pad00[0x16];
-  i16 icon; // 0x16
-  u8 pad18[0x48 - 0x18];
-};
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
@@ -574,11 +566,11 @@ void WorldMap::UpdateOverallMode() {
 // FUNCTION: LEGOBATMAN 0x00518aa0
 void UpdatePlayerCharacterIcons() {
   for (i32 i = 0; i < 2; i++) {
-    if (((WMPLAYER_s *)Player[i]) && ((WMPLAYER_s *)Player[i])->p54 &&
-        PlayerID[i] >= 0 && ((WMCDATA_s *)CDataList) &&
-        NuStrIStr(((WMPLAYER_s *)Player[i])->p54->file, "dummychar"))
-      ((WMPLAYER_s *)Player[i])->p54->icon =
-          ((WMCDATA_s *)CDataList)[PlayerID[i]].icon;
+    if (((GameObject_s *)Player[i]) && ((GameObject_s *)Player[i])->p54_54_ &&
+        PlayerID[i] >= 0 && ((CHARACTERDATA_s *)CDataList) &&
+        NuStrIStr(((GameObject_s *)Player[i])->p54_54_->file, "dummychar"))
+      ((GameObject_s *)Player[i])->p54_54_->icon =
+          ((CHARACTERDATA_s *)CDataList)[PlayerID[i]].icon_model;
   }
 }
 

@@ -28,6 +28,7 @@
 #include "../nucore/nufile.h"
 #include "nutrig.h"
 #include "nuinline_unk.h"
+#include "nurand_s.h"
 
 // GLOBAL: LEGOBATMAN 0x009696f0
 NUMTX numtx_identity = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
@@ -3313,9 +3314,6 @@ i32 NuWindRand(void) {
   return qseed;
 }
 
-typedef struct nurand_s {
-  int value;
-} NURAND;
 
 // GLOBAL: LEGOBATMAN 0x00969730
 static NURAND global_rand = {1};

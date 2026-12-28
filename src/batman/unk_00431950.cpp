@@ -3032,7 +3032,7 @@ extern CHARCONTEXTINFO *CInfo;
 
 struct JObj;
 struct Unk5f04d0Obj;
-struct Unk659d40Obj;
+struct GameObject_s;
 struct Obj005dfb50;
 struct PowerObjView;
 struct Unk0048dd90Obj;
@@ -3148,7 +3148,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
         } else {
           GameCam_Judder((GAMECAMERA_s *)((void *)GameCam), 0.2f, 0, 0);
           ReleaseBuildIt((GameObject_s *)object, 0);
-          ReleasePush((Unk659d40Obj *)object);
+          ReleasePush((GameObject_s *)object);
           if (object->shieldScale >= 1.0f) {
             ObjHitShield((GameObject_s *)part->objd4, (GameObject_s *)object,
                          object->shieldHitpoints, 0);

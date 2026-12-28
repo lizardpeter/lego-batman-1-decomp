@@ -57,6 +57,7 @@ void Unk_InlineUser_unk_00637650(f32 *v, f32 a, i32 i) {
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "../batman/worldinfo_unk.h"
+#include "door_s.h"
 
 // TCS layout, from saga-pc legoapi/actions/character/tagging.h
 typedef struct tag_transfer_s { // size 0x38
@@ -308,10 +309,6 @@ void RegisterTakeOverObject(GameObject_s *obj_) {
 
 extern u64 CharacterMaskAll;
 extern i32 g_unk009604c0;
-struct Unk00637cf0Area {
-  char pad0[0x108];
-  u64 mask;
-};
 struct DOOR_s;
 extern DOOR_s *g_unk00acaff8;
 extern "C" i8 Area_CharIDInCurrentList(i32 character_id);
@@ -352,12 +349,12 @@ void FUN_00637cf0(void) {
     takeoverobjects[index].heading = object->u246;
     if (object->p1158 != NULL && g_unk009604c0 != -1 &&
         object->p1158->b9db == g_unk009604c0 && object->b24c != -1 &&
-        ((Unk00637cf0Area *)g_unk00acaff8) != NULL &&
-        ((Unk00637cf0Area *)g_unk00acaff8)->mask != 0 &&
-        (((Unk00637cf0Area *)g_unk00acaff8)->mask == CharacterMaskAll ||
+        ((DOOR_s *)g_unk00acaff8) != NULL &&
+        ((DOOR_s *)g_unk00acaff8)->takeover_character_mask != 0 &&
+        (((DOOR_s *)g_unk00acaff8)->takeover_character_mask == CharacterMaskAll ||
          ((character_index =
                (u8)Area_CharIDInCurrentList((i16)object->type15b0)) < 63 &&
-          (((Unk00637cf0Area *)g_unk00acaff8)->mask &
+          (((DOOR_s *)g_unk00acaff8)->takeover_character_mask &
            ((u64)1 << character_index)) != 0))) {
       takeoverobjects[index].contact_index =
           takeoverobjects[index].object->b24c;

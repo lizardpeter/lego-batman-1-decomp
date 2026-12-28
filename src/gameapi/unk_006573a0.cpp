@@ -33,39 +33,13 @@ void Unk_InlineUser_006573a0(f32 *v, f32 a, i32 i) {
 #include "../nu2api/nufile/nufpar.h"
 #include "gameobject_unk.h"
 #include "gameapi_types.h"
+#include "../batman/worldinfo_unk.h"
+#include "level_sfx_pulse_prefix_s.h"
 
 #include <stddef.h>
 #include <string.h>
 
-// TCS layout, from saga-pc legoapi/pulses.cpp
-typedef struct PULSE {  // size 0x34
-  nuhspecial_s special; // 0x00
-  f32 on_time;          // 0x0c
-  f32 off_time;         // 0x10
-  f32 timer;            // 0x14
-  f32 start_wait;       // 0x18
-  u16 active;           // 0x1c
-  u16 disabled;         // 0x1e
-  char gizmo_name[16];  // 0x20
-  void *gizmo;          // 0x30
-} PULSE;
 
-// TCS layout, from saga-pc legoapi/pulses.cpp
-struct level_sfx_pulse_prefix_s {  // size 0x20
-  PULSE *pulses;                   // 0x00
-  u16 pulse_count;                 // 0x04
-  i16 sfx_turn_on;                 // 0x06
-  i16 sfx_turn_off;                // 0x08
-  i16 sfx_on_loop;                 // 0x0a
-  i16 sfx_off_loop;                // 0x0c
-  i16 sfx_hit_player;              // 0x0e
-  f32 collide_radius;              // 0x10
-  f32 hit_direction_line;          // 0x14
-  f32 hit_direction_radius_origin; // 0x18
-  i16 debris_hit_player;           // 0x1c
-  u8 radial_hit_direction;         // 0x1e
-  u8 unknown_1f;                   // 0x1f
-};
 
 // TCS layout, from saga-pc legoapi/items/fx/pulses.h
 typedef struct level_sfx_pulse_prefix_s LEVEL_SFX_PULSE;
@@ -76,10 +50,6 @@ struct GIZMOSYS_s;
 struct GIZMO_s;
 struct WORLDINFO_s;
 
-struct WorldView2b0c {
-  u8 pad[0x2b0c];
-  GIZMOSYS_s *gizmo_sys;
-};
 
 struct PulseDebrisEntry {
   i32 effect;
@@ -239,7 +209,7 @@ void Pulses_Reset(LEVEL_SFX_PULSE *system) {
     system->pulses[i].timer = system->pulses[i].start_wait;
     if (system->pulses[i].gizmo_name[0] != '\0') {
       system->pulses[i].gizmo = GizmoFindByName(
-          ((WorldView2b0c *)WorldInfo_CurrentlyActive())->gizmo_sys, -1,
+          ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->gizmoSys2b0c, -1,
           system->pulses[i].gizmo_name);
     }
   }

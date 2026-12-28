@@ -14,6 +14,7 @@
 #include "../gameapi/gameliball_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "aiconditions_unk_api.h"
+#include "../gameapi/gameobject_unk.h"
 
 typedef struct WORLDINFO_s WORLDINFO;
 
@@ -24,20 +25,6 @@ struct GIZAIMESSAGE_s {
 };
 typedef struct GIZAIMESSAGESYS_s GIZAIMESSAGESYS;
 
-typedef struct FLIGHTOBJ_s {
-  u8 pad0[0x80];
-  f32 v80[3]; // 0x80
-  u8 pad8c[0x1fc - 0x8c];
-  u32 flags1fc; // 0x1fc
-  u8 pad200[0x24d - 0x200];
-  i8 b24d; // 0x24d
-  u8 pad24e[0x15b0 - 0x24e];
-  i16 type15b0; // 0x15b0
-  u8 pad15b2[0x15c7 - 0x15b2];
-  i8 current_hp; // 0x15c7
-  u8 pad15c8[0x1600 - 0x15c8];
-  i16 s1600; // 0x1600
-} FLIGHTOBJ;
 
 typedef struct FLIGHTEFFECTS_s {
   u8 pad0[0xa78];
@@ -52,20 +39,10 @@ typedef struct FLIGHTP138_s {
 } FLIGHTP138;
 
 #include "../nu2api/numath/nuvec.h"
+#include "../gameapi/gizturret_s.h"
 #include "../gameapi/gizmoblowup_unk.h"
-struct FLIGHTTURRET {
-  u8 pad0[0xe4];
-  nuvec_s *pe4; // 0xe4
-  u8 pade8[0xf8 - 0xe8];
-  f32 ff8; // 0xf8
-  u8 padfc[0x12c - 0xfc];
-  u8 b12c; // 0x12c
-  u8 b12d; // 0x12d
-  u8 pad12e[0x13a - 0x12e];
-  u16 flags; // 0x13a
-};
 struct FLIGHTTURRETENT {
-  FLIGHTTURRET *turret; // 0x00
+  GIZTURRET_s *turret; // 0x00
   GIZMOBLOWUP_s *blowup; // 0x04
   u16 count;            // 0x08
   u16 index;            // 0x0a
@@ -80,7 +57,7 @@ typedef struct FLIGHTDATA_s {
   i32 vcount;                  // 0x4c
   nuvec_s vecs[10];            // 0x50
   GIZAIMESSAGE *mad_turret[2]; // 0xc8
-  FLIGHTOBJ *boss_chopper;     // 0xd0
+  GameObject_s *boss_chopper;     // 0xd0
 } FLIGHTDATA;
 
 typedef struct WORLDINFO_s {
@@ -137,7 +114,7 @@ void Flight_Reset(WORLDINFO_s *world) {
     void *sys = *(void **)((char *)world + 0x47cc);
     if (sys != 0) {
       e->turret =
-          (FLIGHTTURRET *)GizTurret_FindByName((GIZTURRETSYS_s *)sys, name);
+          (GIZTURRET_s *)GizTurret_FindByName((GIZTURRETSYS_s *)sys, name);
       if (e->turret != 0) {
         NuSPrintf(name, "scare_bup%d", i);
         e->blowup =
@@ -147,7 +124,7 @@ void Flight_Reset(WORLDINFO_s *world) {
           e->vecs = FlightData.vecs;
           e->state = 0;
           FlightData.count++;
-          e->turret->b12d = g_unk00961c48;
+          e->turret->b12d_12d = g_unk00961c48;
         }
       }
     }
@@ -185,7 +162,7 @@ void Flight_Update(WORLDINFO_s *world) {
         e->turret->flags &= ~8;
         e->turret->flags |= 0x1000;
         e->turret->flags |= 0x2000;
-        e->turret->b12d = (*(u8 *)&g_unk00961c4c);
+        e->turret->b12d_12d = (*(u8 *)&g_unk00961c4c);
         e->index = 0;
         if (world->area == (void *)g_unk009ca8b8) {
           e->turret->flags |= 1;
@@ -224,15 +201,15 @@ void Flight_Update(WORLDINFO_s *world) {
           e->state = 0;
           e->turret->flags &= ~1;
           e->turret->flags &= ~0x2000;
-          FlightData.ent[i].turret->b12d = g_unk00961c48;
+          FlightData.ent[i].turret->b12d_12d = g_unk00961c48;
         } else if (world->area == (void *)g_unk009ca8b8) {
           e->timer -= FRAMETIME;
           if (e->timer <= 0.0f) {
             e->timer = wait;
             e->turret->pe4 = &e->vecs[e->index];
-            e->turret->b12c = 2;
+            e->turret->opponent_type_12c = 2;
             e->turret->flags |= 0x40;
-            e->turret->ff8 = 0.0f;
+            e->turret->fire_cooldown = 0.0f;
             e->index++;
             if (e->index >= e->count)
               e->index = 0;
@@ -280,7 +257,7 @@ void Flight_C_Reset(WORLDINFO_s *world) {
       CheckGizAIMessage(gizaimessagesys, "MadTurret1", 0);
   FlightData.mad_turret[1] =
       CheckGizAIMessage(gizaimessagesys, "MadTurret2", 0);
-  FlightData.boss_chopper = (FLIGHTOBJ *)GetNamedGameObject(
+  FlightData.boss_chopper = (GameObject_s *)GetNamedGameObject(
       (AISYS_s *)world->ai_sys, "policeBossChopper");
   if (FlightData.boss_chopper != NULL)
     FlightData.boss_chopper->s1600 = g_unk00961c54;
@@ -298,11 +275,11 @@ void Flight_C_Update(WORLDINFO_s *world) {
       FlightData.boss_chopper->current_hp <= 4) {
     AddVariableShotDebrisEffectTimed1(
         ((WORLDINFO_s *)WORLD)->p138->effects->smoke,
-        (nuvec_s *)FlightData.boss_chopper->v80, 0x1e, FRAMETIME, 0, 0, 0);
+        (nuvec_s *)FlightData.boss_chopper->pos_80, 0x1e, FRAMETIME, 0, 0, 0);
     if (FlightData.boss_chopper->current_hp <= 2)
       AddVariableShotDebrisEffectTimed1(
           ((WORLDINFO_s *)WORLD)->p138->effects->fire,
-          (nuvec_s *)FlightData.boss_chopper->v80, 0x1e, FRAMETIME, 0, 0, 0);
+          (nuvec_s *)FlightData.boss_chopper->pos_80, 0x1e, FRAMETIME, 0, 0, 0);
   }
 }
 
@@ -318,7 +295,7 @@ i32 TurnOnCraneDirtyHack() {
 extern i16 g_unk00936538; // character id the hack applies to
 
 // FUNCTION: LEGOBATMAN 0x005117d0
-i32 CraneDirtyHackCheck(FLIGHTOBJ *obj, FLIGHTOBJ *other) {
+i32 CraneDirtyHackCheck(GameObject_s *obj, GameObject_s *other) {
   if (obj != NULL && other != NULL && other->type15b0 == g_unk00936538)
     return 1;
   return obj->b24d;

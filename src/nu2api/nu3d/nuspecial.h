@@ -119,22 +119,24 @@ struct NUDISPLAYSPECIAL {
 };
 
 struct nugscn_s {
-  unsigned char pad0[0x18];
-  nugobject_s **objects;   // 0x18, indexed by nuinstance_s::object_index
-  int instance_count;      // 0x1c
+  unsigned char pad0[0x18]; // 0x0
+  nugobject_s **objects; // 0x18, indexed by nuinstance_s::object_index
+  int instance_count; // 0x1c
   nuinstance_s *instances; // 0x20
-  int numspecial;          // 0x24
-  nuspecial_s *specials;   // 0x28
-  unsigned char pad2[0x30 - 0x2c];
-  int numsplines;       // 0x30
+  int numspecial; // 0x24
+  nuspecial_s *specials; // 0x28
+  u8 pad_2c[0x30 - 0x2c];
+  int numsplines; // 0x30
   nugspline_s *splines; // 0x34
-  unsigned char pad3[0x4c - 0x38];
-  nuinstanim_s *instance_animations;    // 0x4c, 0x60 bytes each (EvalAnim2)
+  unsigned char pad3[0x4c - 0x38]; // 0x38
+  nuinstanim_s *instance_animations; // 0x4c, 0x60 bytes each (EvalAnim2)
   numtx_s *instance_animation_matrices; // 0x50, parallel to 0x4c
-  void **instance_animation_data;       // 0x54
-  unsigned char pad4[0x110 - 0x58];
-  struct nudisplay_list_s
-      *display_list; // 0x110, non-zero once specials became display specials
+  void **instance_animation_data; // 0x54
+  unsigned char pad4[0x110 - 0x58]; // 0x58
+  union {
+    struct nudisplay_list_s *display_list; // 0x110, non-zero once specials became display specials
+    u8 *extra; // 0x110, flags dword at +0x74
+  };
 };
 
 struct nudisplaylistitem_s;

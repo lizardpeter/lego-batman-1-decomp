@@ -451,6 +451,7 @@ void GizActions_PlayRadio(GIZFLOW_s *flow, FLOWBOX_s *box, char **args,
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "worldinfo_unk.h"
+#include "../gameapi/itemtable.h"
 #include <stddef.h>
 
 void SetGizActionDefs(GIZACTIONDEFN_s *defs);
@@ -558,14 +559,10 @@ GIZACTIONDEFN_s g_gizActionDefs[38] = {
     {"ForceBoxReProcess", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
                                     i32))GizAction_ForceBoxReProcess}};
 
-struct Unk00487280Player;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-struct Unk483f20ItemTable {
-  char pad0[4];
-  i32 count;
-};
 struct ItemTable;
 extern ItemTable *g_itemTable;
 i32 Unk_ItemMaskTest(char *item);
@@ -584,14 +581,14 @@ void GizActions_GetNextSignalSuit(void *flow, void *box, char **params,
   char *obj = FindPickupByName((WORLDINFO_s *)WORLD, name);
   if (obj != 0) {
     char *pp[2];
-    pp[0] = ((Unk00487280Player *)Player[0])
-                ? *(char **)((char *)((Unk00487280Player *)Player[0]) + 0x1144)
+    pp[0] = ((GameObject_s *)Player[0])
+                ? *(char **)((char *)((GameObject_s *)Player[0]) + 0x1144)
                 : 0;
-    pp[1] = ((Unk00487280Player *)Player[1])
-                ? *(char **)((char *)((Unk00487280Player *)Player[1]) + 0x1144)
+    pp[1] = ((GameObject_s *)Player[1])
+                ? *(char **)((char *)((GameObject_s *)Player[1]) + 0x1144)
                 : 0;
     *(char **)(obj + 0x8c) = Unk_NextItem(*(char **)(obj + 0x8c));
-    i32 n = ((Unk483f20ItemTable *)g_itemTable)->count;
+    i32 n = ((ItemTable *)g_itemTable)->count;
     for (i32 k = 1; k < n; k++) {
       i32 mask = Unk_ItemMaskTest(*(char **)(obj + 0x8c));
       char *item = *(char **)(obj + 0x8c);
@@ -1092,6 +1089,7 @@ void GizActions_HitBlowup(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
 // RegisterGizmo 0x48a620 slot.
 
 #include "leveldata_unk.h"
+#include "socksys_s.h"
 #include <string.h>
 
 typedef struct GIZFORCEPROGRESS_s {
@@ -1131,10 +1129,6 @@ void GizActions_ActivateBelt(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
 
 struct SOCK_s {
   u8 pad0[0x184];
-};
-struct SOCKSYS_s {
-  SOCK_s *socks; // 0x00
-  i32 count;     // 0x04
 };
 void SockOn(SOCKSYS_s *sys, i32 index);
 void SockOff(SOCKSYS_s *sys, i32 index);
@@ -1201,16 +1195,6 @@ struct Unk00487280Cam {
 struct Unk00487280World {
   char pad0[0x130];
   Unk00487280Cam *cam;
-};
-struct Unk00487280Player {
-  char pad0[0x1fc];
-  u8 flags;
-  char pad1fd[0xb64 - 0x1fd];
-  i32 b64;
-  char padb68[4];
-  f32 b6c;
-  char padb70[0xb82 - 0xb70];
-  u8 b82;
 };
 
 #include "../nu2api/numath/nuvec.h"

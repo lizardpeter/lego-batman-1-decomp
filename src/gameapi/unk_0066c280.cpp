@@ -367,21 +367,15 @@ extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00ad2614
 i32 g_unk00ad2614;
 
-struct TpFindObj {
-  u8 pad0[0xac];
-  f32 radius; // 0xac
-  u8 padb0[0x19c - 0xb0];
-  nuvec_s pos; // 0x19c
-};
 
 // FUNCTION: LEGOBATMAN 0x0066cc20
-TELEPORT *FUN_0066cc20(TpFindObj *object, f32 range, TELEPORT *only) {
+TELEPORT *FUN_0066cc20(GameObject_s *object, f32 range, TELEPORT *only) {
   TELEPORT *t = WORLD->teleports;
   if (t == NULL) {
     return NULL;
   }
   TELEPORT *best = NULL;
-  f32 radius_sq = object->radius * 2.0f;
+  f32 radius_sq = object->collision_radius * 2.0f;
   radius_sq *= radius_sq;
   f32 best_dist = 100000000.0f;
   for (i32 i = 0; i < WORLD->teleport_count; i++, t++) {
@@ -403,7 +397,7 @@ TELEPORT *FUN_0066cc20(TpFindObj *object, f32 range, TELEPORT *only) {
       }
     }
     i32 range_flag = t->sae & 2;
-    f32 dist = NuVecDistSqr(&object->pos, &t->v40, 0);
+    f32 dist = NuVecDistSqr(&object->lower_position, &t->v40, 0);
     if ((range != 0.0f ? dist < range : dist < (f64)(0.35f * 0.35f)) &&
         (best == NULL || dist < best_dist)) {
       best_dist = dist;
@@ -413,7 +407,7 @@ TELEPORT *FUN_0066cc20(TpFindObj *object, f32 range, TELEPORT *only) {
     if (t->sae & 1) {
       continue;
     }
-    dist = NuVecDistSqr(&object->pos, &t->v64, 0);
+    dist = NuVecDistSqr(&object->lower_position, &t->v64, 0);
     if (((range != 0.0f && dist < range) ||
          (range_flag ? dist < (f64)(0.35f * 0.35f) : dist < radius_sq)) &&
         (best == NULL || dist < best_dist)) {
@@ -733,14 +727,14 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
     }
     if (((i32(*)(Unk0062bf50 *, i32))IsUnk0062bf50Clear)((Unk0062bf50 *)o,
                                                          0x23)) {
-      char *r = (char *)FUN_0066cc20((TpFindObj *)o, 0.0f, 0);
+      char *r = (char *)FUN_0066cc20((GameObject_s *)o, 0.0f, 0);
       if (r)
         FUN_0062c880(o, (i32)r, 0x23);
     }
     target = FUN_0062c540((Unk0062c540Obj *)o);
     if (!target)
       return;
-    tgt = (char *)FUN_0066cc20((TpFindObj *)o, 0.0f, (TELEPORT_s *)target);
+    tgt = (char *)FUN_0066cc20((GameObject_s *)o, 0.0f, (TELEPORT_s *)target);
     if (!tgt)
       return;
     if (NetCharMatches((NetCharView *)o, g_unk00960544)) {
@@ -843,7 +837,7 @@ i32 FUN_0066da00(i16 *id) {
         if (o != NULL && (o->flags1fc & 1) != 0 &&
             (o->flags1fc & 0x1000) != 0 && (o->flags1fc & 0x80) != 0 &&
             (o->data->flags & 0x40000) == 0 &&
-            FUN_0066cc20((TpFindObj *)o, 0.0f, NULL) != NULL) {
+            FUN_0066cc20((GameObject_s *)o, 0.0f, NULL) != NULL) {
           return 1;
         }
       }

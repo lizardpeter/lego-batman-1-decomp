@@ -9,7 +9,7 @@ struct MISSIONSYS_s;
 struct Unk0062bf50;
 struct Unk0062bf60Obj;
 struct Unk0062bf60Target;
-struct Unk0062bff0Obj;
+struct Unk0062bf60Obj;
 struct Unk0062bff0Target;
 struct Unk0062c240Obj;
 struct Unk0062c240Target;
@@ -19,7 +19,7 @@ struct Unk0062c4c0Obj;
 struct Unk0062c4c0Target;
 
 Unk0062bf60Target *FUN_0062bf60(Unk0062bf60Obj *o);
-Unk0062bff0Target *FUN_0062bff0(Unk0062bff0Obj *o);
+Unk0062bff0Target *FUN_0062bff0(Unk0062bf60Obj *o);
 Unk0062c240Target *FUN_0062c240(Unk0062c240Obj *o);
 Unk0062c340Target *Unk0062c340_Func(Unk0062c340 *p);
 Unk0062c4c0Target *FUN_0062c4c0(Unk0062c4c0Obj *o);

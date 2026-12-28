@@ -26,6 +26,7 @@
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
 #include "carrying_unk_vars.h"
+#include "addpart_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x00966720
 i32 g_unk00966720 = 1;
@@ -238,9 +239,6 @@ extern i32 g_unk00960a28;
 extern i16 g_unk00960a2c[];
 // GLOBAL: LEGOBATMAN 0x00960e14
 extern i32 g_unk00960e14;
-struct Unk642e40Mtx {
-  u32 w[16];
-};
 void Hint_SetComplete(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x00642e40
@@ -276,7 +274,7 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
         } while (i < g_unk00960a28);
       }
     }
-    Plug_MakeDrawMtx((carry_plug_s *)hit, (numtx_s *)inner);
+    Plug_MakeDrawMtx((PLUG_s *)hit, (numtx_s *)inner);
     Plug_Plug((Unk66ebf0 *)hit, 0, *(u16 *)(inner + 0xaa));
     *(i32 *)(hit + 0x28) =
         (i32)(inner - *(char **)(((char *)WORLD) + 0x5230)) / 300;
@@ -297,7 +295,7 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
       NuMtxSetRotationY((numtx_s *)inner, rot);
       *(u16 *)(inner + 0xf6) = rot;
     } else {
-      *(Unk642e40Mtx *)inner = (*(Unk642e40Mtx *)&numtx_identity);
+      *(numtx_s *)inner = (*(numtx_s *)&numtx_identity);
     }
     NuMtxTranslate((numtx_s *)inner, (nuvec_s *)pos);
     *(u32 *)(inner + 0xa0) = (*(u32 *)(inner + 0xa0) & 0x9fffffff) | 0x800000;
@@ -485,16 +483,16 @@ extern GameObject_s *Obj;
 // FUNCTION: LEGOBATMAN 0x00643720
 i32 SuperCarry_BlowUp(i32 key, i32 arg) {
   u32 sv[3];
-  Unk642e40Mtx A;
-  Unk642e40Mtx B;
-  Unk642e40Mtx C;
+  numtx_s A;
+  numtx_s B;
+  numtx_s C;
   char *p;
   char *b;
   i32 i;
   i32 idx;
-  f32 *fa = (f32 *)A.w;
-  f32 *fb = (f32 *)B.w;
-  f32 *fc = (f32 *)C.w;
+  f32 *fa = (f32 *)A.v;
+  f32 *fb = (f32 *)B.v;
+  f32 *fc = (f32 *)C.v;
   if (key == 0) {
     return 0;
   }
@@ -510,31 +508,31 @@ i32 SuperCarry_BlowUp(i32 key, i32 arg) {
         if (g_unk00966720 != 0) {
           NuMtxSetRotationY((numtx_s *)&A, *(u16 *)(b + 0x9ca));
         } else {
-          A = (*(Unk642e40Mtx *)&numtx_identity);
-          A.w[0] = *(u32 *)(b + 0x94c);
-          A.w[1] = *(u32 *)(b + 0x950);
-          A.w[2] = *(u32 *)(b + 0x954);
-          A.w[4] = *(u32 *)(b + 0x958);
-          A.w[5] = *(u32 *)(b + 0x95c);
-          A.w[6] = *(u32 *)(b + 0x960);
-          A.w[8] = *(u32 *)(b + 0x964);
-          A.w[9] = *(u32 *)(b + 0x968);
-          A.w[10] = *(u32 *)(b + 0x96c);
+          A = (*(numtx_s *)&numtx_identity);
+          A.v[0] = *(u32 *)(b + 0x94c);
+          A.v[1] = *(u32 *)(b + 0x950);
+          A.v[2] = *(u32 *)(b + 0x954);
+          A.v[4] = *(u32 *)(b + 0x958);
+          A.v[5] = *(u32 *)(b + 0x95c);
+          A.v[6] = *(u32 *)(b + 0x960);
+          A.v[8] = *(u32 *)(b + 0x964);
+          A.v[9] = *(u32 *)(b + 0x968);
+          A.v[10] = *(u32 *)(b + 0x96c);
         }
         NuMtxRotateY((numtx_s *)&A, *(u16 *)(b + 0x246));
         NuMtxTranslate((numtx_s *)&A, (nuvec_s *)(b + idx * 0x40 + 0xbc8));
       } else {
-        A = *(Unk642e40Mtx *)(b + idx * 0x40 + 0xb98);
+        A = *(numtx_s *)(b + idx * 0x40 + 0xb98);
       }
       idx = *(i8 *)(*(char **)(*(char **)(b + 0x54) + 0x24) + 0x209);
       if (idx != -1 && *(i32 *)(*(char **)(b + 0x50) + idx * 4 + 0x14) != 0) {
-        sv[0] = A.w[12];
-        sv[1] = A.w[13];
-        sv[2] = A.w[14];
+        sv[0] = A.v[12];
+        sv[1] = A.v[13];
+        sv[2] = A.v[14];
         if (g_unk0096671c == 0) {
           C = A;
           fc[12] = fc[13] = fc[14] = 0.0f;
-          B = *(Unk642e40Mtx *)(b + idx * 0x40 + 0xb98);
+          B = *(numtx_s *)(b + idx * 0x40 + 0xb98);
           fb[12] = fb[13] = fb[14] = 0.0f;
           QuatInterpolateRotationMatrix((numtx_s *)&A, (numtx_s *)&C,
                                         (numtx_s *)&B, 0.5f);
@@ -547,16 +545,16 @@ i32 SuperCarry_BlowUp(i32 key, i32 arg) {
       if (g_unk00966720 != 0) {
         NuMtxSetRotationY((numtx_s *)&A, *(u16 *)(b + 0x9ca));
       } else {
-        A = (*(Unk642e40Mtx *)&numtx_identity);
-        A.w[0] = *(u32 *)(b + 0x94c);
-        A.w[1] = *(u32 *)(b + 0x950);
-        A.w[2] = *(u32 *)(b + 0x954);
-        A.w[4] = *(u32 *)(b + 0x958);
-        A.w[5] = *(u32 *)(b + 0x95c);
-        A.w[6] = *(u32 *)(b + 0x960);
-        A.w[8] = *(u32 *)(b + 0x964);
-        A.w[9] = *(u32 *)(b + 0x968);
-        A.w[10] = *(u32 *)(b + 0x96c);
+        A = (*(numtx_s *)&numtx_identity);
+        A.v[0] = *(u32 *)(b + 0x94c);
+        A.v[1] = *(u32 *)(b + 0x950);
+        A.v[2] = *(u32 *)(b + 0x954);
+        A.v[4] = *(u32 *)(b + 0x958);
+        A.v[5] = *(u32 *)(b + 0x95c);
+        A.v[6] = *(u32 *)(b + 0x960);
+        A.v[8] = *(u32 *)(b + 0x964);
+        A.v[9] = *(u32 *)(b + 0x968);
+        A.v[10] = *(u32 *)(b + 0x96c);
       }
       NuMtxRotateY((numtx_s *)&A, *(u16 *)(b + 0x246));
       NuMtxTranslate((numtx_s *)&A, (nuvec_s *)(b + 0x80));
@@ -565,7 +563,7 @@ i32 SuperCarry_BlowUp(i32 key, i32 arg) {
     *(u32 *)(b + 0x130c) |= 0x2000000;
     *(u8 *)(b + 0x9db) = 0xff;
     NewRumble((nupad_s *)**(void ***)(b + 0x112c), 0.6f, 0);
-    GizmoBlowUp_AddEffects((nuvec_s *)&A.w[12],
+    GizmoBlowUp_AddEffects((nuvec_s *)&A.v[12],
                            (GIZMOBLOWUP_s *)*(char **)(b + 0x9bc), 0, arg, 0);
     return 1;
   }
@@ -677,9 +675,6 @@ void FUN_00643e20(char *obj, f32 *out, f32 *add) {
 
 struct GameObject_s;
 struct PART_s;
-struct ADDPART_s {
-  u32 w[0x36];
-};
 // GLOBAL: LEGOBATMAN 0x00960e10
 extern i32 g_unk00960e10;
 // GLOBAL: LEGOBATMAN 0x00966704
@@ -702,12 +697,12 @@ i32 FUN_006433f0(char *obj);
 // of the object's first or second attach node and aiming it by mode.
 // FUNCTION: LEGOBATMAN 0x00643ec0
 void FUN_00643ec0(char *obj, i32 mode) {
-  Unk642e40Mtx A;
-  Unk642e40Mtx B;
-  Unk642e40Mtx C;
-  f32 *fa = (f32 *)A.w;
-  f32 *fb = (f32 *)B.w;
-  f32 *fc = (f32 *)C.w;
+  numtx_s A;
+  numtx_s B;
+  numtx_s C;
+  f32 *fa = (f32 *)A.v;
+  f32 *fb = (f32 *)B.v;
+  f32 *fc = (f32 *)C.v;
   nuvec_s offset;
   nuvec_s pos;
   nuvec_s vel;
@@ -724,7 +719,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
   *(u32 *)(obj + 0x9e4) |= 0x20000000;
   idx[0] = *(i8 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x208);
   if (mode == 2) {
-    Unk642e40Mtx R;
+    numtx_s R;
     nuvec_s v;
     nuvec_s w;
     FUN_00643aa0(obj, &A, &v);
@@ -743,15 +738,15 @@ void FUN_00643ec0(char *obj, i32 mode) {
         if (g_unk00966720 != 0) {
           NuMtxSetRotationY((numtx_s *)&A, *(u16 *)(obj + 0x9ca));
         } else {
-          A = (*(Unk642e40Mtx *)&numtx_identity);
-          *(nuvec_s *)&A.w[0] = *(nuvec_s *)(obj + 0x94c);
-          *(nuvec_s *)&A.w[4] = *(nuvec_s *)(obj + 0x958);
-          *(nuvec_s *)&A.w[8] = *(nuvec_s *)(obj + 0x964);
+          A = (*(numtx_s *)&numtx_identity);
+          *(nuvec_s *)&A.v[0] = *(nuvec_s *)(obj + 0x94c);
+          *(nuvec_s *)&A.v[4] = *(nuvec_s *)(obj + 0x958);
+          *(nuvec_s *)&A.v[8] = *(nuvec_s *)(obj + 0x964);
         }
         NuMtxRotateY((numtx_s *)&A, *(u16 *)(obj + 0x246));
         NuMtxTranslate((numtx_s *)&A, (nuvec_s *)(obj + idx[0] * 0x40 + 0xbc8));
       } else {
-        A = *(Unk642e40Mtx *)(obj + idx[0] * 0x40 + 0xb98);
+        A = *(numtx_s *)(obj + idx[0] * 0x40 + 0xb98);
       }
       idx[1] = *(i8 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x209);
       if (idx[1] != -1 &&
@@ -760,7 +755,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
         if (g_unk0096671c == 0) {
           C = A;
           fc[12] = fc[13] = fc[14] = 0.0f;
-          B = *(Unk642e40Mtx *)(obj + idx[1] * 0x40 + 0xb98);
+          B = *(numtx_s *)(obj + idx[1] * 0x40 + 0xb98);
           fb[12] = fb[13] = fb[14] = 0.0f;
           QuatInterpolateRotationMatrix((numtx_s *)&A, (numtx_s *)&C,
                                         (numtx_s *)&B, 0.5f);
@@ -773,10 +768,10 @@ void FUN_00643ec0(char *obj, i32 mode) {
       if (g_unk00966720 != 0) {
         NuMtxSetRotationY((numtx_s *)&A, *(u16 *)(obj + 0x9ca));
       } else {
-        A = (*(Unk642e40Mtx *)&numtx_identity);
-        *(nuvec_s *)&A.w[0] = *(nuvec_s *)(obj + 0x94c);
-        *(nuvec_s *)&A.w[4] = *(nuvec_s *)(obj + 0x958);
-        *(nuvec_s *)&A.w[8] = *(nuvec_s *)(obj + 0x964);
+        A = (*(numtx_s *)&numtx_identity);
+        *(nuvec_s *)&A.v[0] = *(nuvec_s *)(obj + 0x94c);
+        *(nuvec_s *)&A.v[4] = *(nuvec_s *)(obj + 0x958);
+        *(nuvec_s *)&A.v[8] = *(nuvec_s *)(obj + 0x964);
       }
       NuMtxRotateY((numtx_s *)&A, *(u16 *)(obj + 0x246));
       NuMtxTranslate((numtx_s *)&A, (nuvec_s *)(obj + 0x80));
@@ -787,12 +782,12 @@ void FUN_00643ec0(char *obj, i32 mode) {
         NuMtxTranslate((numtx_s *)&A, &offset);
       }
     } else {
-      *(nuvec_s *)&B.w[0] = *(nuvec_s *)(obj + 0x94c);
-      *(nuvec_s *)&B.w[4] = *(nuvec_s *)(obj + 0x958);
-      *(nuvec_s *)&B.w[8] = *(nuvec_s *)(obj + 0x964);
-      pos = *(nuvec_s *)&A.w[12];
+      *(nuvec_s *)&B.v[0] = *(nuvec_s *)(obj + 0x94c);
+      *(nuvec_s *)&B.v[4] = *(nuvec_s *)(obj + 0x958);
+      *(nuvec_s *)&B.v[8] = *(nuvec_s *)(obj + 0x964);
+      pos = *(nuvec_s *)&A.v[12];
       NuMtxMulR((numtx_s *)&A, (numtx_s *)&B, (numtx_s *)&A);
-      *(nuvec_s *)&A.w[12] = pos;
+      *(nuvec_s *)&A.v[12] = pos;
     }
   }
   h = GameShadow(0, (nuvec_s *)&fa[12], 1.0f, -1);
@@ -801,7 +796,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
       fa[13] = h + (f64)0.1f;
     }
   }
-  ADDPART_s part = (*(ADDPART_s *)&g_unk0095e070);
+  AddPartParams part = (*(AddPartParams *)&g_unk0095e070);
   part.w[0] = (u32)&A;
   if (mode == 0) {
     *(u32 *)(*(char **)(obj + 0x9bc) + 0xa0) |= 0x40000000;

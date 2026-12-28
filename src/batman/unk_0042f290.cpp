@@ -158,7 +158,7 @@ struct CHEAT_s;
 struct Unk4b5ed0Obj;
 struct Unk4b5ed0Vec;
 struct nupad_s;
-struct Zap4e0Obj;
+struct GameObject_s;
 struct NURAND_s;
 struct Zap4e0Game {
   char pad0[0x13c];
@@ -179,53 +179,6 @@ struct Zap4e0Char {
 struct Zap4e0Pad {
   nupad_s *pad;
 };
-struct Zap4e0Obj {
-  char pad0[8];
-  u32 packet[1];
-  char padc[0x50 - 0xc];
-  CHARACTERMODEL_s *model;
-  Zap4e0Char *ch;
-  char pad58[0x5a - 0x58];
-  u16 angle;
-  nuvec_s pos5c;
-  char pad68[0x80 - 0x68];
-  nuvec_s pos80;
-  char pad8c[0x190 - 0x8c];
-  nuvec_s pos190;
-  char pad19c[0x1fc - 0x19c];
-  u32 flags1fc;
-  char pad200[0x246 - 0x200];
-  u16 facing;
-  char pad248[0x24d - 0x248];
-  u8 b24d;
-  char pad24e[0x257 - 0x24e];
-  char dead;
-  char pad258[0x988 - 0x258];
-  f32 f988;
-  f32 timer;
-  char pad990[0x9a8 - 0x990];
-  Zap4e0Obj *target;
-  char pad9ac[0x9d0 - 0x9ac];
-  i16 anim;
-  char pad9d2[0x9db - 0x9d2];
-  u8 state;
-  char pad9dc[0x9df - 0x9dc];
-  u8 b9df;
-  char pad9e0[0x9e4 - 0x9e0];
-  u32 flags;
-  char pad9e8[0xbc8 - 0x9e8];
-  char locators[0x112c - 0xbc8];
-  Zap4e0Pad *pad;
-  char pad1130[0x1298 - 0x1130];
-  i32 light;
-  char pad129c[0x131c - 0x129c];
-  u8 jump_state;
-  char pad131d[0x15b0 - 0x131d];
-  i16 id;
-  char pad15b2[0x1638 - 0x15b2];
-  i16 shoot_anim;
-  char pad163a[0x1648 - 0x163a];
-};
 // GLOBAL: LEGOBATMAN 0x00ac7454
 extern i32 g_unk00ac7454;
 // GLOBAL: LEGOBATMAN 0x009612e4
@@ -242,7 +195,7 @@ void GameCam_HitJudder(void);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
 // FUNCTION: LEGOBATMAN 0x0042f4e0
-void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
+void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
   f32 temp;
   i32 event = 0;
   nuvec_s end;
@@ -253,31 +206,31 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
   f32 lightning_start;
   f32 lightning_end;
   f32 *frame;
-  Zap4e0Obj *target;
-  if (obj->state == 0x16) {
+  GameObject_s *target;
+  if (obj->character_context == 0x16) {
     nuvec_s origin;
-    frame = AnimPlaying((ANIMPACKET_s *)obj->packet, obj->anim, 1, 0);
+    frame = AnimPlaying((ANIMPACKET_s *)obj->packet_8, obj->s9d0, 1, 0);
     if (frame == 0) {
       return;
     }
-    target = obj->target;
+    target = obj->force_target;
     nuvec_s *zap_origin = (nuvec_s *)FUN_0042f3a0((Unk42f3a0 *)obj);
-    if ((obj->flags & 0x40) == 0) {
-      f32 start = AnimListFrame((CHARACTERMODEL_s *)obj->model, obj->anim, 0);
+    if ((obj->flags9e4 & 0x40) == 0) {
+      f32 start = AnimListFrame((CHARACTERMODEL_s *)obj->model, obj->s9d0, 0);
       if (start >= 1.0f && *frame >= start) {
         event = 1;
       }
       if (!(start >= 1.0f) || event != 0) {
-        obj->flags |= 0x40;
+        obj->flags9e4 |= 0x40;
       }
-      if ((obj->flags & 0x40) != 0) {
-        NewBuzz(obj->pad->pad, 0.1f, 0);
+      if ((obj->flags9e4 & 0x40) != 0) {
+        NewBuzz(obj->f_112c_____->pad, 0.1f, 0);
         if (target != 0) {
-          NuAtan2D(obj->pos80.x - target->pos80.x,
-                   obj->pos80.z - target->pos80.z);
+          NuAtan2D(obj->v80.x - target->v80.x,
+                   obj->v80.z - target->v80.z);
           i32 deactivated;
           if ((obj->flags1fc & 0x80) != 0 && Cheat_IsOn(&Cheat[40]) != 0 &&
-              (target->ch->flags4 & 0x10) != 0) {
+              (target->ch_54->flags4 & 0x10) != 0) {
             g_unk00ac7454 = 1;
             if (ObjHitObj((GameObject_s *)obj, (GameObject_s *)target, -1,
                           0x401, 0, 1) == 2) {
@@ -286,14 +239,14 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
             deactivated =
                 DeactivatePlayer((GameObject_s *)target, Unk009612e4, 0);
           } else {
-            deactivated = DeactivatePlayer((GameObject_s *)obj->target,
+            deactivated = DeactivatePlayer((GameObject_s *)obj->force_target,
                                            Unk009612e4, (GameObject_s *)obj);
           }
           if (deactivated != 0 && (obj->flags1fc & 0x80) != 0) {
             GameCam_HitJudder();
             if (Cheat_IsOn(&Cheat[23]) != 0 &&
-                (target->ch->flags4 & 0x10) != 0 &&
-                (target->ch->game->f13c & 0x40) == 0) {
+                (target->ch_54->flags4 & 0x10) != 0 &&
+                (target->ch_54->game->f13c & 0x40) == 0) {
               target->b9df = 2;
               target->f988 =
                   (f32)((f64)qrand() * (f64)(1.0f / 65535.0f) * (f64)0.3f +
@@ -306,28 +259,28 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
       }
     }
   after_event:
-    animation_end = NuAnimEndFrame(obj->model->model_data_b[obj->anim]);
+    animation_end = NuAnimEndFrame(obj->model->model_data_b[obj->s9d0]);
     lightning_start =
-        AnimListFrame((CHARACTERMODEL_s *)obj->model, obj->anim, 1);
+        AnimListFrame((CHARACTERMODEL_s *)obj->model, obj->s9d0, 1);
     if (lightning_start >= 1.0f && lightning_start < animation_end) {
       lightning_end =
-          AnimListFrame((CHARACTERMODEL_s *)obj->model, obj->anim, 2);
+          AnimListFrame((CHARACTERMODEL_s *)obj->model, obj->s9d0, 2);
       if (lightning_end > lightning_start) {
         if (animation_end < lightning_end) {
           lightning_end = animation_end;
         }
         if (*frame >= lightning_start && *frame <= lightning_end &&
-            obj->light != -1) {
-          signed char loc = obj->ch->game->locator;
+            obj->dynamic_light_id != -1) {
+          signed char loc = obj->ch_54->game->locator;
           if (loc != -1) {
             nuvec_s *s = (nuvec_s *)(obj->locators + loc * 64);
             ((i32 *)&origin)[0] = ((i32 *)&obj->locators[loc * 64])[0];
             ((i32 *)&origin)[1] = ((i32 *)s)[1];
             ((i32 *)&origin)[2] = ((i32 *)s)[2];
           } else {
-            ((i32 *)&origin)[0] = ((i32 *)&obj->pos190)[0];
-            ((i32 *)&origin)[1] = ((i32 *)&obj->pos190)[1];
-            ((i32 *)&origin)[2] = ((i32 *)&obj->pos190)[2];
+            ((i32 *)&origin)[0] = ((i32 *)&obj->upper_position)[0];
+            ((i32 *)&origin)[1] = ((i32 *)&obj->upper_position)[1];
+            ((i32 *)&origin)[2] = ((i32 *)&obj->upper_position)[2];
           }
           if (target != 0) {
             GetUnk4b5ed0Pos((Unk4b5ed0Obj *)target, (nuvec_s *)&end);
@@ -343,40 +296,40 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
             offset.z = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
                                              *(NURAND_s *)&g_unk0095fd58)) *
                                              (f64)0.2f);
-            NuVecRotateY(&end, &end, obj->facing);
+            NuVecRotateY(&end, &end, obj->u246);
             NuVecAdd(&end, &end, &origin);
             NuVecAdd(&end, &end, &offset);
           }
           temp = NuVecDist(&origin, &end, 0);
-          FUN_004b5f50(WORLD, (Unk4b5f50Obj *)obj, &origin, &end, temp);
+          FUN_004b5f50(WORLD, (GameObject_s *)obj, &origin, &end, temp);
           if (event != 0) {
             if (target != 0) {
               AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, 0x88, &end);
             }
             GameAudio_PlaySfxById(GetSfxId("Riddler_MindControl_Zap"),
-                                  &obj->pos80, GameAudio_GetPlrSfxBits(obj), 1);
+                                  &obj->v80, GameAudio_GetPlrSfxBits(obj), 1);
           }
         }
       }
     }
     SetObjAsHeadTarget((GameObject_s *)obj, (GameObject_s *)target, 3, 1.0f,
                        0.0f, 0.0f);
-    temp = obj->timer - FRAMETIME;
-    obj->timer = temp;
+    temp = obj->f98c - FRAMETIME;
+    obj->f98c = temp;
     if (temp <= 0.0f) {
-      obj->state = 0xff;
+      obj->character_context = 0xff;
     }
     return;
   }
   if (pressed == 0) {
     return;
   }
-  if ((obj->ch->game->f148 & 0x2000) == 0) {
+  if ((obj->ch_54->game->f148 & 0x2000) == 0) {
     return;
   }
   i32 anim;
-  if (obj->jump_state == 1) {
-    if (obj->state != 0xff) {
+  if (obj->b131c == 1) {
+    if (obj->character_context != 0xff) {
       return;
     }
     if (obj->model->model_data_b[0x3c] == 0) {
@@ -385,7 +338,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
     anim = 0x3c;
   } else {
     void **table;
-    if (obj->b24d == 0 || ObjLandReady((GameObject_s *)obj) == 0) {
+    if (obj->ground_flags == 0 || ObjLandReady((GameObject_s *)obj) == 0) {
       return;
     }
     table = obj->model->model_data_b;
@@ -403,11 +356,11 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
     }
   }
   nearest = 0.36f;
-  obj->target = 0;
-  NuVecRotateY(&offset, &v001, obj->angle);
+  obj->force_target = 0;
+  NuVecRotateY(&offset, &v001, obj->move_angle);
   {
     nuvec_s origin;
-    Zap4e0Obj *cand = (Zap4e0Obj *)Obj;
+    GameObject_s *cand = (GameObject_s *)Obj;
     i32 index;
     for (index = 0; index < HIGHGAMEOBJECT; index++, cand++) {
       if (cand == obj) {
@@ -415,43 +368,43 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
       }
       if (FUN_0042f410((Unk0042f410Obj *)cand) == 0) {
         if ((obj->flags1fc & 0x80) == 0 || (cand->flags1fc & 1) == 0 ||
-            (cand->flags1fc & 0x1000) == 0 || cand->dead != 0 ||
-            cand->state == 0x17) {
+            (cand->flags1fc & 0x1000) == 0 || cand->b257 != 0 ||
+            cand->character_context == 0x17) {
           continue;
         }
-        if ((obj->ch->flags4 & 0x40) == 0 || cand->ch->game->f22b != 1) {
+        if ((obj->ch_54->flags4 & 0x40) == 0 || cand->ch_54->game->f22b != 1) {
           if (Cheat_IsOn(&Cheat[40]) == 0 || cand->model->model_data_b[0x41] == 0) {
             continue;
           }
         }
       }
       {
-        signed char loc = obj->ch->game->locator;
+        signed char loc = obj->ch_54->game->locator;
         if (loc != -1) {
           nuvec_s *s = (nuvec_s *)(obj->locators + loc * 64);
           ((i32 *)&origin)[0] = ((i32 *)&obj->locators[loc * 64])[0];
           ((i32 *)&origin)[1] = ((i32 *)s)[1];
           ((i32 *)&origin)[2] = ((i32 *)s)[2];
         } else {
-          ((i32 *)&origin)[0] = ((i32 *)&obj->pos190)[0];
-          ((i32 *)&origin)[1] = ((i32 *)&obj->pos190)[1];
-          ((i32 *)&origin)[2] = ((i32 *)&obj->pos190)[2];
+          ((i32 *)&origin)[0] = ((i32 *)&obj->upper_position)[0];
+          ((i32 *)&origin)[1] = ((i32 *)&obj->upper_position)[1];
+          ((i32 *)&origin)[2] = ((i32 *)&obj->upper_position)[2];
         }
       }
       GetUnk4b5ed0Pos((Unk4b5ed0Obj *)cand, (nuvec_s *)&candpos);
       f32 dsq = NuVecDistSqr(&candpos, &origin, &end);
       if (dsq < nearest && offset.z * end.z + offset.x * end.x > 0.0) {
         nearest = dsq;
-        obj->target = cand;
+        obj->force_target = cand;
       }
     }
   }
-  obj->state = 0x16;
-  obj->anim = anim;
-  obj->timer = AnimDuration(obj->id, obj->anim, 0.0f, 0.0f, 1);
-  obj->flags &= ~0x40;
-  if (obj->target != 0) {
-    FaceOpponent((GameObject_s *)obj, &obj->target->pos5c);
+  obj->character_context = 0x16;
+  obj->s9d0 = anim;
+  obj->f98c = AnimDuration(obj->type15b0, obj->s9d0, 0.0f, 0.0f, 1);
+  obj->flags9e4 &= ~0x40;
+  if (obj->force_target != 0) {
+    FaceOpponent((GameObject_s *)obj, &obj->force_target->position);
   }
   SetWeaponOut((GameObject_s *)obj);
 }
@@ -577,65 +530,6 @@ struct ShockPadHolder {
   char pad4[0x28 - 4];
   f32 f28;
 };
-struct ShockObj {
-  char pad0[8];
-  u32 packet[1];
-  char padc[0x50 - 0xc];
-  ShockModel *model;
-  ShockChar *ch;
-  char pad58[0x5a - 0x58];
-  u16 angle;
-  char pad5c[0x80 - 0x5c];
-  nuvec_s pos80;
-  char pad8c[0x19c - 0x8c];
-  nuvec_s lower;
-  char pad1a8[0x1fc - 0x1a8];
-  u32 flags1fc;
-  char pad200[0x246 - 0x200];
-  u16 facing;
-  char pad248[0x24c - 0x248];
-  u8 b24c;
-  u8 b24d;
-  char pad24e[0x257 - 0x24e];
-  char dead;
-  char pad258[0x94c - 0x258];
-  nuvec_s rows[4];
-  char pad97c[0x988 - 0x97c];
-  f32 f988;
-  f32 timer;
-  char pad990[0x9a8 - 0x990];
-  ShockObj *target;
-  char pad9ac[0x9b0 - 0x9ac];
-  void *p9b0;
-  char pad9b4[0x9d0 - 0x9b4];
-  i16 anim;
-  char pad9d2[0x9da - 0x9d2];
-  u8 b9da;
-  char state;
-  char pad9dc[0x9df - 0x9dc];
-  u8 b9df;
-  char pad9e0[0x9e4 - 0x9e0];
-  u32 flags9e4;
-  char pad9e8[0xbc8 - 0x9e8];
-  char locators[0x112c - 0xbc8];
-  ShockPadHolder *padh;
-  char pad1130[0x1158 - 0x1130];
-  void *p1158;
-  char pad115c[0x130c - 0x115c];
-  u32 f130c;
-  char pad1310[0x131d - 0x1310];
-  u8 b131d;
-  char pad131e[0x140c - 0x131e];
-  u32 f140c;
-  u32 f1410;
-  char pad1414[0x1534 - 0x1414];
-  f32 f1534;
-  char pad1538[0x15b0 - 0x1538];
-  i16 id;
-  char pad15b2[0x1634 - 0x15b2];
-  i16 weapon_anim;
-  char pad1636[0x1648 - 0x1636];
-};
 // GLOBAL: LEGOBATMAN 0x00936d48
 f32 g_unk00936d48 = 32768.0f;
 // GLOBAL: LEGOBATMAN 0x00936e34
@@ -656,30 +550,30 @@ void FastWeaponIn(GameObject_s *obj, i32 force_sound);
 
 // FUNCTION: LEGOBATMAN 0x0042ffd0
 void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
-  ShockObj *obj = (ShockObj *)go;
+  GameObject_s *obj = (GameObject_s *)go;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   f32 *frame;
   f32 temp;
   f32 dist;
-  ShockObj *target;
+  GameObject_s *target;
   nuvec_s forward;
   nuvec_s delta;
-  if (obj->state == 0x7b) {
-    target = obj->target;
-    if (target == 0 || target->state != 0x71) {
-      obj->state = 0xff;
+  if (obj->b9db == 0x7b) {
+    target = obj->force_target;
+    if (target == 0 || target->b9db != 0x71) {
+      obj->b9db = 0xff;
       return;
     }
-    temp = obj->timer - FRAMETIME;
-    obj->timer = temp;
+    temp = obj->f98c - FRAMETIME;
+    obj->f98c = temp;
     if (temp <= 0.0f) {
-      obj->state = 0xff;
+      obj->b9db = 0xff;
     }
-    frame = AnimPlaying((ANIMPACKET_s *)obj->packet, obj->anim, 0, 0);
+    frame = AnimPlaying((ANIMPACKET_s *)obj->packet_8, obj->s9d0, 0, 0);
     if (frame == 0) {
       return;
     }
-    target = obj->target;
+    target = obj->force_target;
     nuvec_s *hand = (nuvec_s *)FUN_0042fe30((Unk42fe30 *)obj);
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(i32 *)((char *)WORLD->p138 + 8) + 0x6f4),
@@ -692,8 +586,8 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       iv[1] = g_unk00936c78;
       iv[2] = g_unk00936c7c;
       nuvec_s *v = &forward;
-      NuVecRotateY(v, v, obj->facing);
-      NuVecAdd(v, v, &obj->pos80);
+      NuVecRotateY(v, v, obj->u246);
+      NuVecAdd(v, v, &obj->v80);
       NuMtxSetIdentity((numtx_s *)mtx);
       NuMtxTranslate((numtx_s *)mtx, v);
       obj->rows[0] = *(nuvec_s *)&mtx[0];
@@ -718,14 +612,14 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
           }
         }
       }
-      if (obj->timer <= 0.0f) {
-        obj->state = 0xff;
+      if (obj->f98c <= 0.0f) {
+        obj->b9db = 0xff;
         AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, 2, hand);
-        NewBuzz(obj->padh->pad, 0.1f, 0);
-        GameAudio_PlaySfxById(GetSfxId("Joker_Elec_Hand_end"), &obj->pos80,
+        NewBuzz(obj->f_112c____->pad, 0.1f, 0);
+        GameAudio_PlaySfxById(GetSfxId("Joker_Elec_Hand_end"), &obj->v80,
                               GameAudio_GetPlrSfxBits(obj), 1);
         if (target != 0) {
-          if (target->b24c != 0xff) {
+          if (target->b24c_24c != 0xff) {
             ObjHitObj((GameObject_s *)obj, (GameObject_s *)target, 2, 0, 0, 1);
           } else {
             i32 points;
@@ -734,7 +628,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
             KillGameObject((GameObject_s *)target, 2, 0);
             points = target->b9da * 100;
             if (points > 0) {
-              AddMiscPickups(&target->pos80, -1, points, 0, 1);
+              AddMiscPickups(&target->v80, -1, points, 0, 1);
             }
           }
           if ((obj->flags1fc & 0x80) != 0) {
@@ -744,7 +638,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
           AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, 0x34, hand);
         }
       } else {
-        GameAudio_PlaySfxById(GetSfxId("Joker_Elec_Hand_Loop"), &obj->pos80,
+        GameAudio_PlaySfxById(GetSfxId("Joker_Elec_Hand_Loop"), &obj->v80,
                               GameAudio_GetPlrSfxBits(obj), 1);
       }
     }
@@ -752,13 +646,13 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
                        0.0f, 0.0f);
     return;
   }
-  if (obj->state == 0x71) {
-    target = obj->target;
-    if (target != 0 && (target->flags1fc & 0x1000) != 0 && target->dead == 0 &&
-        target->state == 0x7b && target->target == obj) {
+  if (obj->b9db == 0x71) {
+    target = obj->force_target;
+    if (target != 0 && (target->flags1fc & 0x1000) != 0 && target->b257 == 0 &&
+        target->b9db == 0x7b && target->force_target == obj) {
       return;
     }
-    obj->state = 0xff;
+    obj->b9db = 0xff;
     return;
   }
   if ((obj->flags1fc & 0x80) == 0) {
@@ -773,30 +667,30 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
   if (ObjLandReady((GameObject_s *)obj) == 0) {
     return;
   }
-  if (obj->model->table[0x117] == 0) {
+  if (obj->model_50__->table[0x117] == 0) {
     return;
   }
-  if (obj->b24d == 0) {
+  if (obj->ground_flags == 0) {
     return;
   }
   if (ObjLandReady((GameObject_s *)obj) == 0) {
     return;
   }
   temp = 0.36f;
-  obj->target = 0;
+  obj->force_target = 0;
   obj->p9b0 = 0;
-  NuVecRotateY(&forward, &v001, obj->angle);
-  obj->target = 0;
+  NuVecRotateY(&forward, &v001, obj->move_angle);
+  obj->force_target = 0;
   {
-    ShockObj *cand = (ShockObj *)Obj;
+    GameObject_s *cand = (GameObject_s *)Obj;
     i32 index;
     for (index = 0; index < HIGHGAMEOBJECT; index++, cand++) {
-      if ((cand->flags1fc & 0x1000) == 0 || cand->dead != 0 ||
-          (cand->f140c & 0x80000000) != 0 || (cand->ch->flags4 & 0x2000) != 0 ||
-          cand->id == g_unk00936408) {
+      if ((cand->flags1fc & 0x1000) == 0 || cand->b257 != 0 ||
+          (cand->flags140c & 0x80000000) != 0 || (cand->ch->flags4 & 0x2000) != 0 ||
+          cand->type15b0 == g_unk00936408) {
         continue;
       }
-      if (cand->p1158 != 0 && cand->state == 0x3b) {
+      if (cand->takeover != 0 && cand->b9db == 0x3b) {
         continue;
       }
       if (CannotKill((Obj005dfb50 *)cand) != 0) {
@@ -805,27 +699,27 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       if (cand->f1534 > 0.0f) {
         continue;
       }
-      if ((cand->f1410 & 0x4000000) != 0 || cand == obj) {
+      if ((cand->flags1410 & 0x4000000) != 0 || cand == obj) {
         continue;
       }
       i32 can = FUN_0042f410((Unk0042f410Obj *)cand);
       if (can == 0 &&
           ((obj->flags1fc & 0x80) == 0 || (cand->flags1fc & 1) == 0 ||
-           (cand->flags1fc & 0x1000) == 0 || cand->dead != can ||
-           cand->state == 0x17)) {
+           (cand->flags1fc & 0x1000) == 0 || cand->b257 != can ||
+           cand->b9db == 0x17)) {
         continue;
       }
-      if (cand->lower.y > obj->pos80.y) {
+      if (cand->lower_position.y > obj->v80.y) {
         continue;
       }
-      dist = NuVecDistSqr(&cand->pos80, &obj->pos80, &delta);
+      dist = NuVecDistSqr(&cand->v80, &obj->v80, &delta);
       if (dist < temp && delta.x * forward.x + delta.z * forward.z > 0.0) {
         temp = dist;
-        obj->target = cand;
+        obj->force_target = cand;
       }
     }
   }
-  target = obj->target;
+  target = obj->force_target;
   if (target == 0) {
     return;
   }
@@ -837,25 +731,25 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       level = 1;
     }
     obj->flags9e4 &= 0xffffffbe;
-    obj->timer = 1.5f;
+    obj->f98c = 1.5f;
     obj->f988 = 0.0f;
-    obj->state = 0x7b;
-    obj->anim = 0x117;
+    obj->b9db = 0x7b;
+    obj->s9d0 = 0x117;
     obj->b9da = (u8)level;
     Player_ClearContext((GameObject_s *)target, 1);
-    target->state = 0x71;
-    target->target = obj;
-    target->anim = target->model->table[0x117] != 0 ? 0x117 : 5;
+    target->b9db = 0x71;
+    target->force_target = obj;
+    target->s9d0 = target->model_50__->table[0x117] != 0 ? 0x117 : 5;
     target->flags9e4 &= ~1;
     target->b9da = (u8)level;
     Hint_SetComplete(0x1c0);
   }
-  if ((obj->f130c & 0x80000) != 0 && obj->b131d == 0 && obj->state != 6 &&
-      obj->state != 7) {
-    if (obj->b24d != 0 && obj->padh->f28 == 0.0f &&
-        obj->model->table[obj->weapon_anim] != 0) {
-      if (obj->state == -1 ||
-          (((CHARCONTEXTINFO_s *)CInfo)[obj->state].flags & 4) != 0) {
+  if ((obj->flags130c & 0x80000) != 0 && obj->weapon_scale_state == 0 && obj->b9db != 6 &&
+      obj->b9db != 7) {
+    if (obj->ground_flags != 0 && obj->f_112c____->f28 == 0.0f &&
+        obj->model_50__->table[obj->weapon_anim] != 0) {
+      if (obj->b9db == -1 ||
+          (((CHARCONTEXTINFO_s *)CInfo)[obj->b9db].flags & 4) != 0) {
         SlowWeaponIn((GameObject_s *)obj);
         return;
       }

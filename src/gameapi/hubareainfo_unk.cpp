@@ -21,6 +21,7 @@
 #include "unk_005cf5c0_api.h"
 #include "unk_005d4570_api.h"
 #include "unk_00648950_vars.h"
+#include "../batman/edata_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00618070
@@ -33,12 +34,6 @@ struct nugspline_s {
 };
 
 
-// Raw view of LEVELDATA_s: only the episode is evidenced.
-struct HILEVELDATA_s {
-  u8 pad00[0x1a];
-  u8 episode; // 0x1a
-  u8 pad1b[0x20 - 0x1b];
-};
 
 #include "hubareainfo_unk_types.h"
 #include "area_unk.h"
@@ -135,7 +130,7 @@ void HubEpisodeInfo_Init(WORLDINFO_s *world) {
     HUBEPISODEINFO *e = info;
     do {
       if (e->episode >= 0 && e->episode < EPISODECOUNT)
-        e->level = &((HILEVELDATA_s *)EDataList)[e->episode];
+        e->level = &((EDATA_s *)EDataList)[e->episode];
       else
         e->level = NULL;
       e->gizmo_ptr = e->gizmo != NULL

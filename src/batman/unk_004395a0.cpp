@@ -77,6 +77,7 @@
 #include "credits_unk_vars.h"
 #include "../gameapi/gamemsg_unk.h"
 #include "worldinfo_unk.h"
+#include "episodesave_s.h"
 
 // TCS layout, from saga-pc legoapi/props/system/socksys.h
 typedef struct sockrot_s { // size 0x4
@@ -197,20 +198,6 @@ extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x009c5b24
 RIPPLE_SET *g_unk009c5b24;
 
-// TCS layout, from saga-pc legogame/game.h
-struct EPISODESAVE_s {         // size 0xc
-  f32 superstory_time_limit;   // 0x0
-  i32 superstory_score_target; // 0x4
-
-  union { // size 0x4
-    u32 flags;
-
-    struct {                  // size 0x4
-      u8 superstory_complete; // 0x8
-      u8 reserved_0x9[3];     // 0x9
-    };
-  }; // 0x8
-};
 
 extern struct EPISODESAVE_s *EpisodeSave;
 
@@ -1654,9 +1641,9 @@ extern i32 (*g_unk00a95d9c)(void);
 extern i32 (*g_unk00a95da0)(void);
 // GLOBAL: LEGOBATMAN 0x00a95da8
 extern void (*g_unk00a95da8)(void *);
-struct Unk5a1770Pl;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00a96094
-extern i32 (*g_unk00a96094)(Unk5a1770Pl *);
+extern i32 (*g_unk00a96094)(GameObject_s *);
 struct World004afd60;
 // GLOBAL: LEGOBATMAN 0x00a97bb4
 extern i32 (*g_unk00a97bb4)(World004afd60 *world);

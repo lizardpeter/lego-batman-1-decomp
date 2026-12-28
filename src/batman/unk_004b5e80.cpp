@@ -85,12 +85,6 @@ struct Unk4b5f50Mid {
   char pad0[8];
   Unk4b5f50Inner *inner;
 };
-struct Unk4b5f50Obj {
-  char pad0[0x80];
-  nuvec_s pos;
-  char pad8c[0x1298 - 0x8c];
-  i32 light;
-};
 extern "C++" i32 rtlDynamicEnable(i32 id, i32 enabled);
 extern "C++" i32 rtlDynamicSetRadii(i32 id, f32 inner, f32 outer);
 extern "C++" i32 rtlDynamicSetColours(i32 id, nuvec_s *colour,
@@ -113,7 +107,7 @@ struct WORLDINFO_s;
 // FUNCTION: LEGOBATMAN 0x004b5f50
 // Force-lightning bolt between two points: dynamic light, laser, debris at
 // each end.
-void FUN_004b5f50(WORLDINFO_s *world, Unk4b5f50Obj *obj, nuvec_s *a, nuvec_s *b,
+void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj, nuvec_s *a, nuvec_s *b,
                   f32 prob) {
   nuvec_s delta;
   nuvec_s colour;
@@ -121,16 +115,16 @@ void FUN_004b5f50(WORLDINFO_s *world, Unk4b5f50Obj *obj, nuvec_s *a, nuvec_s *b,
   nuvec_s ray;
   nuvec_s hit;
   f32 radius;
-  rtlDynamicEnable(obj->light, 1);
+  rtlDynamicEnable(obj->dynamic_light_id, 1);
   radius = NuVecDist(b, a, &delta) * 0.5;
-  rtlDynamicSetRadii(obj->light, radius, radius + 0.5);
+  rtlDynamicSetRadii(obj->dynamic_light_id, radius, radius + 0.5);
   colour.y = qrand() < 0x8000 ? 2.0f : 0.25f;
   colour.z = colour.x = 0.0f;
-  rtlDynamicSetColours(obj->light, &colour, 0);
-  position.x = delta.x * 0.5 + obj->pos.x;
-  position.y = delta.y * 0.5 + obj->pos.y;
-  position.z = 0.5 * delta.z + obj->pos.z;
-  rtlDynamicSetPos(obj->light, &position);
+  rtlDynamicSetColours(obj->dynamic_light_id, &colour, 0);
+  position.x = delta.x * 0.5 + obj->v80.x;
+  position.y = delta.y * 0.5 + obj->v80.y;
+  position.z = 0.5 * delta.z + obj->v80.z;
+  rtlDynamicSetPos(obj->dynamic_light_id, &position);
   if (prob == 0.0f || prob < 2.5f) {
     NuLgtLaser(g_unk009caf2c, Unk941534, Unk941538, Unk94153c, a, &delta,
                0xff00f000, Unk941540, radius);
@@ -313,7 +307,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
           ((i32 *)&own)[2] = ((i32 *)&obj->upper_position)[2];
         }
         GetUnk4b5ed0Pos((Unk4b5ed0Obj *)target, (nuvec_s *)&other);
-        FUN_004b5f50(world, (Unk4b5f50Obj *)obj, &own, &other, dist);
+        FUN_004b5f50(world, (GameObject_s *)obj, &own, &other, dist);
       }
       return;
     }

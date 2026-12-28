@@ -35,30 +35,10 @@ void Unk_InlineUser_005c9ac0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "shard_s.h"
 #include <stddef.h>
 #include <string.h>
 
-typedef struct SHARD_s {
-  char name[0x10];         // 0x00
-  nuvec_s position;        // 0x10
-  nuvec_s draw_position;   // 0x1c
-  nuvec_s screen_position; // 0x28
-  i16 special;             // 0x34, index into ShardSys->list
-  u16 rot36;               // 0x36
-  u16 rot38;               // 0x38
-  u16 rot3a;               // 0x3a
-  u8 active : 1;           // 0x3c
-  u8 visible : 1;          // 0x3c bit 1
-  u8 spinning : 1;         // 0x3c bit 2
-  u8 collected : 1;        // 0x3c bit 3
-  u8 drawn : 1;            // 0x3c bit 4
-  u8 touched : 1;          // 0x3c bit 5
-  u8 tilt_x : 1; // 0x3c bit 6, the spin goes into rot36 instead of rot38
-  u8 pad3d[0x40 - 0x3d];
-  f32 f40;                 // 0x40
-  GameObject_s *collector; // 0x44
-  nuvec_s velocity;        // 0x48
-} SHARD;
 
 typedef struct SHARDPROGRESS_s {
   u32 collected[4]; // 0x00
@@ -187,11 +167,6 @@ void Shards_UpdateBeforeCharacters(void *world_ptr, void *unused, f32 dt) {
     world->shards[i].touched = 0;
 }
 
-// The part of GameObject_s counted here.
-typedef struct SHARDCOLLECTOR_s {
-  u8 pad0[0x15ac];
-  u16 shards; // 0x15ac
-} SHARDCOLLECTOR;
 
 typedef struct SHARDEFFECT_s {
   i32 effect; // 0x00, -1 none
@@ -286,7 +261,7 @@ void Shards_UpdateAfterCharacters(void *world_ptr, void *unused, f32 dt) {
       if (NuVecDistSqr(&shard->draw_position, &target, NULL) < 0.2f * 0.2f) {
         shard->spinning = 0;
         shard->collected = 1;
-        ((SHARDCOLLECTOR *)shard->collector)->shards++;
+        ((GameObject_s *)shard->collector)->f15ac++;
         if (g_unk009605b4 != -1 && shard->collector->b9db == g_unk009605b4)
           shard->collector->f988 = 0.2f;
         NewBuzzFrames(shard->collector->p112c->pad0, 1, 0);

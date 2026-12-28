@@ -84,6 +84,8 @@ typedef struct PORTALDOOR_s {
 } PORTALDOOR;
 
 struct Wall005c8350;
+struct AreaView005c9920;
+struct LevelView005c9920;
 typedef struct WORLDINFO_s {
   char name[0x80]; // 0x0
   char config_file[0x80]; // 0x80
@@ -98,8 +100,14 @@ typedef struct WORLDINFO_s {
   i32 level_idx; // 0x120
   i32 area_index; // 0x124
   i32 episode_index; // 0x128
-  LEVELDATA *current_level; // 0x12c
-  AREADATA *area; // 0x130
+  union {
+    LEVELDATA *current_level; // 0x12c
+    LevelView005c9920 *level; // 0x12c
+  };
+  union {
+    AREADATA *area; // 0x130
+    AreaView005c9920 *area_130; // 0x130
+  };
   LEVELPROGRESS *level_progress; // 0x134
   u8 pad_138[0x140 - 0x138];
   struct NUGSCN_s *current_gscn; // 0x140
@@ -225,6 +233,7 @@ void WorldInfo_LoadObjectAnimFile(WORLDINFO *world) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "cutstopinfo_unk.h"
 struct Line005c8350 {
   f32 x0, y0, z0, x1, y1, z1;
 };
@@ -237,23 +246,19 @@ i32 InsideLineXZ(f32 x, f32 z, f32 x0, f32 z0, f32 x1, f32 z1);
 
 void FUN_00657270(void);
 
-struct WorldView140 {
-  char pad0[0x140];
-  NUGSCN_s *scene;
-};
 extern i32 g_unk00acb764;
 void NuPortalInit(void);
 
 // FUNCTION: LEGOBATMAN 0x005c82d0
-void FUN_005c82d0(WorldView140 *w) {
-  if (w->scene != 0) {
-    if (g_unk00acb764 == 0 && w->scene->f110 == 0) {
+void FUN_005c82d0(WORLDINFO_s *w) {
+  if (w->current_gscn != 0) {
+    if (g_unk00acb764 == 0 && w->current_gscn->f110 == 0) {
       NuPortalInit();
-      NuPortalVisibility((NUGSCN_s *)w->scene);
+      NuPortalVisibility((NUGSCN_s *)w->current_gscn);
       WorldInfo_UpdateRoomVisibility((WORLDINFO *)w, 0);
     }
-    FUN_006f04f0((NUGSCN_s *)w->scene);
-    if (w->scene->f110 != 0) {
+    FUN_006f04f0((NUGSCN_s *)w->current_gscn);
+    if (w->current_gscn->f110 != 0) {
       WorldInfo_UpdateRoomVisibility((WORLDINFO *)w, 0);
     }
   }
@@ -292,10 +297,6 @@ struct DOOR_s {
   unsigned char pade0[0x128 - 0xe0];
 };
 
-struct CutStopInfo_unk {
-  unsigned char pad0[0xf4];
-  i16 skip_level; // 0xf4
-};
 
 struct LevelLoad_unk {
   i16 level;
@@ -426,13 +427,6 @@ struct LevelView005c9920 {
   char pad0[0x64];
   u32 flags; // 0x64
 };
-struct WorldView005c9920 {
-  char pad0[0x124];
-  i32 unk124; // 0x124
-  char pad128[4];
-  LevelView005c9920 *level; // 0x12c
-  AreaView005c9920 *area;   // 0x130
-};
 
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
@@ -442,12 +436,12 @@ i32 g_unk00acb6d8;
 extern i32 FUN_005fa160(i32 area);
 
 // FUNCTION: LEGOBATMAN 0x005c8820
-void LevelStreaming_DrawDebugDestination(WorldView005c9920 *world) {
+void LevelStreaming_DrawDebugDestination(WORLDINFO_s *world) {
   char buf[256];
   i32 idx;
-  if (g_unk009cac28 != 0 && ((i32)NewLData) == 0 && world->area != NULL &&
-      (world->area->flags & 8) == 0) {
-    if (FUN_005fa160(world->area->area) != 0 &&
+  if (g_unk009cac28 != 0 && ((i32)NewLData) == 0 && world->area_130 != NULL &&
+      (world->area_130->flags & 8) == 0) {
+    if (FUN_005fa160(world->area_130->area) != 0 &&
         ((world->level->flags & 0x1000000) == 0 || g_unk00acb6d8 == 0)) {
       idx = FUN_005c8410((WORLDINFO *)world);
       if (idx != -1) {
@@ -974,11 +968,11 @@ struct BGPROCREQ *bgPostRequest(void *fn, void *param, void *data, int size);
 void Unk_00719d90Set(i32 v);
 
 // FUNCTION: LEGOBATMAN 0x005c9920
-void FUN_005c9920(WorldView005c9920 *w) {
+void FUN_005c9920(WORLDINFO_s *w) {
   if (g_unk009cac38 != 0 || g_unk00940f40 == 0) {
     return;
   }
-  AreaView005c9920 *area = w->area;
+  AreaView005c9920 *area = w->area_130;
   if (area == NULL) {
     return;
   }
@@ -1004,7 +998,7 @@ void FUN_005c9920(WorldView005c9920 *w) {
   if ((*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c == -1 &&
       bgGetProcActive() == 0 && g_unk0096089c != -1 &&
       g_unk0096089c != WorldInfo_OtherLevel((WORLDINFO *)w) &&
-      ((LEVELDATA_s *)LDataList)[g_unk0096089c].area == w->unk124) {
+      ((LEVELDATA_s *)LDataList)[g_unk0096089c].area == w->area_index) {
     (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_4 = 0.0f;
     (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c = g_unk0096089c;
     (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_8 = g_unk0096089c;
@@ -1015,7 +1009,7 @@ void FUN_005c9920(WorldView005c9920 *w) {
   if ((*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c != -1 &&
       bgGetProcActive() != 0 && g_unk0096089c != -1 &&
       g_unk0096089c != (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_c &&
-      ((LEVELDATA_s *)LDataList)[g_unk0096089c].area == w->unk124) {
+      ((LEVELDATA_s *)LDataList)[g_unk0096089c].area == w->area_index) {
     Unk_00719d90Set(1);
     (*(Unk_00ab39d0_s *)&g_unk00ab39d0).f_0 = 1;
   }

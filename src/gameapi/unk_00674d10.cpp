@@ -15,6 +15,7 @@
 #include "gamepads_unk_api.h"
 #include "../nu2api/nu3d/nuspecial.h"
 #include "../batman/worldinfo_unk.h"
+#include "idlistowner.h"
 
 // FUNCTION: LEGOBATMAN 0x00674d10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -27,11 +28,6 @@ struct IdEntry16 {
   char pad0[6];
   short id;
   char pad8[8];
-};
-struct IdListOwner {
-  char pad0[0x47e8];
-  int count;
-  IdEntry16 *entries;
 };
 
 struct IdListInit {

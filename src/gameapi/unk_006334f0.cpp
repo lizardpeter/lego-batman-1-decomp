@@ -367,6 +367,7 @@ struct Unk633ef0Bits {
   u16 rest : 11;
 };
 #include "../nu2api/numath/nuvec.h"
+#include "pickuplevellist_s.h"
 f32 NuFmod(f32 a, f32 b);
 i32 FUN_0073c990(f32 v);
 
@@ -764,11 +765,6 @@ void GizmoPickup_SetVisibility(GIZMO *gizmo, i32 visible) {
     ((Unk_WorldInfo5220Entry *)gizmo->object)->visible = visible != 0;
 }
 
-struct PICKUPLEVELLIST_s {
-  char names[10][8]; // 0x00
-  u8 count;          // 0x50
-  u8 pad51[3];
-};
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;

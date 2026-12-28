@@ -9,6 +9,7 @@
 #include "../numath/nuinline_unk.h"
 #include "nufpar.h"
 #include "nufpar_com_unk_vars.h"
+#include "nufparpos_s.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -23,13 +24,6 @@ void Unk_006d24d0(...) {}
 
 typedef void nufpcomfn(struct nufpar_s *parser);
 
-typedef struct nufparpos_s {
-  i32 line_num;  // 0x00
-  i32 line_pos;  // 0x04
-  i32 char_pos;  // 0x08
-  i32 buf_start; // 0x0c
-  i32 buf_end;   // 0x10
-} NUFPARPOS;
 
 // FUNCTION: LEGOBATMAN 0x006d25b0
 void Unk_006d25b0(void) {}

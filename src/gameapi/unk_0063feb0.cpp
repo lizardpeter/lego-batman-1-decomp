@@ -25,6 +25,8 @@
 #include "unk_00648950_api.h"
 #include "timer_unk.h"
 #include "../batman/batman_types.h"
+#include "../batman/gamecharacterdata_s.h"
+#include "characterdata_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad0bf0
 i32 g_unk00ad0bf0;
@@ -60,13 +62,6 @@ struct COLLECTION_s {     // size 0x18
   f32 unknown_14;         // 0x14
 };
 
-struct GCDataView_s {
-  char pad0[0x13c];
-  u32 f13c;
-  char pad140[0x1c8 - 0x140];
-  i16 s1c8;
-  char pad1ca[0x240 - 0x1ca];
-};
 static COLLECTID *g_unk00ad0bf4;
 struct GAMECHARACTERDATA_s;
 
@@ -83,19 +78,9 @@ i32 InCollectList_Index(i32 id, COLLECTID *list, i32 count) {
   }
   if (!g_unk00ad0bf4)
     return -1;
-  return ((GCDataView_s *)GCDataList)[id].s1c8;
+  return ((GAMECHARACTERDATA_s *)GCDataList)[id].s1c8;
 }
 
-struct CollectCfg_s {
-  i16 id;        // 0x00
-  u8 type;       // 0x02
-  u8 area_index; // 0x03
-  i32 price;     // 0x04
-  u8 flags;      // 0x08, bit0 debug, bit1 buy, bit2 counts
-  u8 pad9;
-  u16 gold_bricks;     // 0x0a
-  char cheat_code[16]; // 0x0c
-};
 
 extern "C" int abs(int);
 i32 g_unk00ad0bf8;
@@ -103,14 +88,14 @@ i32 g_unk00ad0bf8;
 // FUNCTION: LEGOBATMAN 0x0063ffe0
 void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
   NUFPAR *parser = NuFParCreate(file);
-  CollectCfg_s *entry;
+  COLLECTID *entry;
   i32 area;
   if (parser == 0) {
     Unk_0063fea0(file);
     return;
   }
 
-  entry = (CollectCfg_s *)((buffer->addr + 3) & ~3u);
+  entry = (COLLECTID *)((buffer->addr + 3) & ~3u);
   buffer->void_ptr = entry;
   g_unk00ad0bf4 = (COLLECTID *)entry;
   g_unk00ad0bf0 = 0;
@@ -131,8 +116,8 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
       continue;
     }
 
-    entry->flags &= 0xf8;
-    entry->price = 0;
+    entry->can_buy &= 0xf8;
+    entry->price_4 = 0;
     entry->gold_bricks = 0;
     entry->type = 0;
     entry->area_index = 0xff;
@@ -174,8 +159,8 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
       } else if (NuStrICmp(parser->word_buf, "minikit") == 0) {
         entry->type = 9;
       } else if (NuStrICmp(parser->word_buf, "buy_in_shop") == 0) {
-        entry->flags |= 2;
-        entry->price = NuFParGetInt(parser);
+        entry->can_buy |= 2;
+        entry->price_4 = NuFParGetInt(parser);
       } else if (NuStrICmp(parser->word_buf, "cheat_code") == 0) {
         if (NuFParGetWord(parser) != 0 && NuStrLen(parser->word_buf) == 6) {
           NuStrCpy(entry->cheat_code, parser->word_buf);
@@ -183,14 +168,14 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
         }
       } else if (NuStrICmp(parser->word_buf, "debug") == 0 ||
                  NuStrICmp(parser->word_buf, "debug_only") == 0) {
-        entry->flags |= 1;
+        entry->can_buy |= 1;
       }
     }
-    if ((entry->type != 0 || (entry->flags & 2) != 0) && entry->type != 0xb) {
-      entry->flags |= 4;
+    if ((entry->type != 0 || (entry->can_buy & 2) != 0) && entry->type != 0xb) {
+      entry->can_buy |= 4;
       ++g_unk00ad0bf8;
     }
-    if ((entry->flags & 1) == 0) {
+    if ((entry->can_buy & 1) == 0) {
       ++entry;
       ++g_unk00ad0bf0;
     }
@@ -229,7 +214,7 @@ void Collection_Init(void *a, void *b, Unk640420View *c, u16 count, f32 f) {
   c->count_y = n;
   c->w14 = n;
   for (i = 0; i < c->count_y; i++) {
-    ((GCDataView_s *)GCDataList)[c->list[i].id].s1c8 = (u16)i;
+    ((GAMECHARACTERDATA_s *)GCDataList)[c->list[i].id].s1c8 = (u16)i;
   }
 }
 
@@ -241,11 +226,6 @@ struct APICHARDATA_s {
 struct APICHARSYS_s {
   u8 pad0[0x20];
   APICHARDATA_s *char_data; // 0x20
-};
-struct CDATA48_s {
-  u8 pad0[4];
-  u32 model_flags; // 0x04
-  u8 pad8[0x48 - 8];
 };
 struct CHARACTERDATA_s;
 extern i32 CHARCOUNT;
@@ -290,13 +270,13 @@ void FUN_006404a0(char *name, void *title, UnkCollection4f7920 *collection,
         continue;
       }
       if (game_mask != 0 &&
-          (((GCDataView_s *)GCDataList)[id].f13c & game_mask) != game_mask) {
+          (((GAMECHARACTERDATA_s *)GCDataList)[id].flags13c & game_mask) != game_mask) {
         continue;
       }
       if (check != 0 && check(id) == 0) {
         continue;
       }
-      if (model_mask != 0 && (((CDATA48_s *)CDataList)[id].model_flags &
+      if (model_mask != 0 && (((CHARACTERDATA_s *)CDataList)[id].model_flags &
                               model_mask) != model_mask) {
         continue;
       }
@@ -313,10 +293,10 @@ void FUN_006404a0(char *name, void *title, UnkCollection4f7920 *collection,
         continue;
       }
       if (game_mask != 0 &&
-          (((GCDataView_s *)GCDataList)[i].f13c & game_mask) != game_mask) {
+          (((GAMECHARACTERDATA_s *)GCDataList)[i].flags13c & game_mask) != game_mask) {
         continue;
       }
-      if (model_mask != 0 && (((CDATA48_s *)CDataList)[i].model_flags &
+      if (model_mask != 0 && (((CHARACTERDATA_s *)CDataList)[i].model_flags &
                               model_mask) != model_mask) {
         continue;
       }
@@ -447,14 +427,14 @@ i32 AreaFromMiniKitID(i32 minikitId);
 static inline i32 Unk_InList(i32 id) {
   if (id == -1 || g_unk00ad0bf4 == 0)
     return -1;
-  return ((GCDataView_s *)GCDataList)[id].s1c8;
+  return ((GAMECHARACTERDATA_s *)GCDataList)[id].s1c8;
 }
 
 // FUNCTION: LEGOBATMAN 0x006408d0
 i32 Collection_Got(i32 id) {
   i32 result;
   i32 area;
-  if ((((CDATA48_s *)CDataList)[id].model_flags & 0x4000000) &&
+  if ((((CHARACTERDATA_s *)CDataList)[id].model_flags & 0x4000000) &&
       (area = AreaFromMiniKitID(id)) != -1) {
     if (Game_AreaSave == 0 || Game_AreaSave[area].minikit_complete == 0)
       return 0;
@@ -477,9 +457,9 @@ i32 FUN_00640950(i32 a, u32 mask) {
   for (i32 i = 0; i < g_unk00ad0bf0; i++) {
     i32 id = *(i16 *)((char *)g_unk00ad0bf4 + i * 0x1c);
     if (a == -1 ||
-        *((i8 *)((GCDataView_s *)GCDataList) + id * 0x240 + 0x22b) == a) {
+        *((i8 *)((GAMECHARACTERDATA_s *)GCDataList) + id * 0x240 + 0x22b) == a) {
       if (mask == 0 ||
-          (*(u32 *)((char *)((CDATA48_s *)CDataList) + id * 0x48 + 4) & mask) ==
+          (*(u32 *)((char *)((CHARACTERDATA_s *)CDataList) + id * 0x48 + 4) & mask) ==
               mask) {
         if (Collection_Got(id) != 0) {
           return 1;
@@ -533,7 +513,7 @@ i32 FUN_00640aa0(Unk640aa0List *list, u32 mask, u32 value, i16 *out, i32 *first,
   }
   for (i32 i = 0; i < list->count; i++) {
     i32 id = *(i16 *)(list->entries + i * 0x1c);
-    if ((*(u32 *)((char *)((CDATA48_s *)CDataList) + id * 0x48 + 4) & mask) ==
+    if ((*(u32 *)((char *)((CHARACTERDATA_s *)CDataList) + id * 0x48 + 4) & mask) ==
             value &&
         Collection_Got(id) != 0) {
       if (out != NULL) {

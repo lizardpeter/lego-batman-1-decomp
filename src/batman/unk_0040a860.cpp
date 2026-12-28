@@ -61,6 +61,7 @@ void Unk_InlineUser_0040a860(f32 *v, f32 a, i32 i) {
 #include "../nu2api/numath/nuvec.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
+#include "../gameapi/shard_s.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -587,34 +588,16 @@ ADDGIZMOTYPE *Attractos_RegisterGizmo(i32 type_id) {
   return &addtype;
 }
 
-struct Unk0040c0d0Shard {
-  char name[0x10];       // 0x00
-  nuvec_s position;      // 0x10
-  nuvec_s draw_position; // 0x1c
-  f32 screen_x;          // 0x28
-  f32 screen_y;          // 0x2c
-  char pad30[0x36 - 0x30];
-  u16 angle_x; // 0x36
-  u16 angle_z; // 0x38
-  char pad3a[0x3c - 0x3a];
-  u8 active : 1;  // 0x3c
-  u8 visible : 1; // 0x3c bit 1
-  u8 spinning : 1;
-  u8 collected : 1;
-  u8 drawn : 1;
-  u8 f3c_5 : 1;
-  char pad3d[0x54 - 0x3d];
-};
 
 // GLOBAL: LEGOBATMAN 0x0009be5dc
 i32 g_unk009be5dc;
 u64 Cheats_CheckFlags(u64 flags);
 
 // FUNCTION: LEGOBATMAN 0x0040c0d0
-static Unk0040c0d0Shard *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
-  Unk0040c0d0Shard *shard;
-  Unk0040c0d0Shard *nearest;
-  Unk0040c0d0Shard *result;
+static SHARD_s *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
+  SHARD_s *shard;
+  SHARD_s *nearest;
+  SHARD_s *result;
   NUVEC delta;
   NUVEC origin;
   NUVEC target;
@@ -622,7 +605,7 @@ static Unk0040c0d0Shard *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
   f32 best;
   i32 index;
 
-  shard = (Unk0040c0d0Shard *)world->shards;
+  shard = (SHARD_s *)world->shards;
   if (shard == NULL) {
     return NULL;
   }
@@ -636,9 +619,9 @@ static Unk0040c0d0Shard *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
       f32 dx;
       f32 dy;
       f32 distance;
-      if (all || ((dx = NuFabs(shard->screen_x -
+      if (all || ((dx = NuFabs(shard->screen_position.x -
                                *(f32 *)((char *)obj + 0x94c))) < range &&
-                  (dy = NuFabs(shard->screen_y - obj->f950)) < range)) {
+                  (dy = NuFabs(shard->screen_position.y - obj->f950)) < range)) {
         distance = NuVecDistSqr(&shard->position, &obj->v80, &delta);
         if (distance < best) {
           best = distance;
@@ -655,11 +638,11 @@ static Unk0040c0d0Shard *FUN_0040c0d0(WORLDINFO_s *world, GameObject_s *obj) {
     target.z = 0.0f;
     target.x = 0.0f;
     target.y = 0.05f;
-    if (nearest->angle_z != 0) {
-      NuVecRotateZ(&target, &target, nearest->angle_z);
+    if (nearest->rot38 != 0) {
+      NuVecRotateZ(&target, &target, nearest->rot38);
     }
-    if (nearest->angle_x != 0) {
-      NuVecRotateX(&target, &target, nearest->angle_x);
+    if (nearest->rot36 != 0) {
+      NuVecRotateX(&target, &target, nearest->rot36);
     }
     NuVecAdd(&target, &target, &nearest->position);
     NuVecSub(&ray, &target, &origin);
@@ -709,11 +692,25 @@ struct Unk0040c390Obj {
   Unk0040c390Owner *owner; // 0x50
   Unk0040c390Inner *inner; // 0x54
   u8 pad_58[0x80 - 0x58];
-  u32 pos[3]; // 0x80
+  union {
+    u32 pos[3]; // 0x80
+    nuvec_s pos_80; // 0x80
+  };
   u8 pad_8c[0x94c - 0x8c];
   f32 screen[3]; // 0x94c
   u32 v[3]; // 0x958
-  u8 pad_964[0xbc8 - 0x964];
+  u8 pad_964[0x988 - 0x964];
+  f32 f988; // 0x988
+  f32 f98c; // 0x98c
+  u8 pad_990[0x998 - 0x990];
+  f32 f998; // 0x998
+  u8 pad_99c[0x9d0 - 0x99c];
+  u16 w9d0; // 0x9d0
+  u8 pad_9d2[0x9db - 0x9d2];
+  u8 b9db; // 0x9db
+  u8 pad_9dc[0x9e4 - 0x9dc];
+  u32 flags9e4; // 0x9e4
+  u8 pad_9e8[0xbc8 - 0x9e8];
   u32 slotpos[1][16]; // 0xbc8
   u8 pad_c08[0x1310 - 0xc08];
   u8 flags; // 0x1310
@@ -893,24 +890,9 @@ static void FUN_0040c920(Unk0040c390Obj *obj) {
   obj->v[2] = g_unk00ab056c.v000[2];
 }
 
-struct Unk0040c990Obj {
-  char pad0[0x80];
-  nuvec_s pos;
-  char pad8c[0x988 - 0x8c];
-  f32 f988;
-  f32 f98c;
-  char pad990[0x998 - 0x990];
-  f32 f998;
-  char pad99c[0x9d0 - 0x99c];
-  u16 w9d0;
-  char pad9d2[0x9db - 0x9d2];
-  u8 b9db;
-  char pad9dc[0x9e4 - 0x9dc];
-  u32 flags9e4;
-};
 
 // FUNCTION: LEGOBATMAN 0x0040c990
-static void FUN_0040c990(Unk0040c990Obj *obj) {
+static void FUN_0040c990(Unk0040c390Obj *obj) {
   f32 z = 0.0f;
   obj->f98c = z;
   obj->f998 = 0.2f;
@@ -919,7 +901,7 @@ static void FUN_0040c990(Unk0040c990Obj *obj) {
   obj->w9d0 = 0x9a;
   obj->f988 = z;
   FUN_0040c920((Unk0040c390Obj *)obj);
-  GameAudio_PlaySfx(0xac, &obj->pos, 0, 0);
+  GameAudio_PlaySfx(0xac, &obj->pos_80, 0, 0);
 }
 
 // GLOBAL: LEGOBATMAN 0x0095f730
@@ -1084,7 +1066,7 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
           obj->aim.x += obj->aim_velocity.x * FRAMETIME;
           obj->aim.y += obj->aim_velocity.y * FRAMETIME;
         }
-        Unk0040c0d0Shard *shard = FUN_0040c0d0(world, (GameObject_s *)obj);
+        SHARD_s *shard = FUN_0040c0d0(world, (GameObject_s *)obj);
         if (shard != NULL) {
           obj->angle = NuAtan2D(shard->position.x - obj->pos.x,
                                 shard->position.z - obj->pos.z);
@@ -1093,7 +1075,7 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
                                  FRAMETIME) > 0) {
             Shard_Collect((SHARD_s *)shard, (GameObject_s *)obj);
           } else {
-            shard->f3c_5 = 1;
+            shard->touched = 1;
             NewRumble((nupad_s *)obj->pad->pad,
                       qrand() * 1.5259021893143654e-05 * 0.25, 0);
           }
@@ -1127,7 +1109,7 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
       obj->angle = attracto->angle + 0x8000;
     } else if (obj->b254 != 0 && obj->f10f8 > 0.0f &&
                (obj->pad->pressed & ((u32)GAMEPAD_SPECIAL))) {
-      FUN_0040c990((Unk0040c990Obj *)obj);
+      FUN_0040c990((Unk0040c390Obj *)obj);
     }
   }
 }

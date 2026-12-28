@@ -20,6 +20,9 @@
 #include "characters_unk_vars.h"
 #include "unk_0063feb0_api.h"
 #include "../batman/leveldata_unk.h"
+#include "../batman/gamecharacterdata_s.h"
+#include "gizaimessage_s.h"
+#include "characterdata_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005c11b0
@@ -47,19 +50,7 @@ extern GameObject_s *Player[8];
 extern WORLDINFO_s *WORLD;
 
 
-struct RememberCharData_s {
-  u8 pad0[4];
-  u32 model_flags; // 0x04
-  u8 pad8[0x48 - 8];
-};
 
-struct RememberGameCharData_s {
-  u8 pad0[0x148];
-  u32 flags148; // 0x148
-  u8 pad14c[0x22b - 0x14c];
-  u8 b22b; // 0x22b
-  u8 pad22c[0x240 - 0x22c];
-};
 
 // GLOBAL: LEGOBATMAN 0x00acb6c0
 i32 g_unk00acb6c0;
@@ -79,14 +70,14 @@ void SetPlayerIDs(i32 id0, i32 id1) {
   PlayerID[0] = id0;
   PlayerID[1] = id1;
   if (id0 != -1) {
-    u32 flags = ((RememberGameCharData_s *)GCDataList)[id0].flags148;
+    u32 flags = ((GAMECHARACTERDATA_s *)GCDataList)[id0].flags148;
     if (flags & 0x100000)
       g_unk00960684[0] = id0;
     else if (flags & 0x200000)
       g_unk0096068c[0] = id0;
   }
   if (id1 != -1) {
-    u32 flags = ((RememberGameCharData_s *)GCDataList)[id1].flags148;
+    u32 flags = ((GAMECHARACTERDATA_s *)GCDataList)[id1].flags148;
     if (flags & 0x100000)
       g_unk00960684[1] = id1;
     else if (flags & 0x200000)
@@ -111,16 +102,16 @@ void RememberPlayerIDs(i32 a, i32 b, i32 c) {
   for (i32 i = 0; i < 2; i++) {
     i32 id = ids[i];
     if (id != -1 &&
-        !(((RememberCharData_s *)CDataList)[id].model_flags & 0x2000) &&
+        !(((CHARACTERDATA_s *)CDataList)[id].model_flags & 0x2000) &&
         id != PlayerID[i]) {
       i32 got = Collection_Got(id);
       if (got != 0 && got == 1) {
-        if (((RememberGameCharData_s *)GCDataList)[id].b22b != 0 &&
+        if (((GAMECHARACTERDATA_s *)GCDataList)[id].b22b != 0 &&
             id != PlayerID[(i - 1) & 1]) {
           PlayerID[i] = id;
-          if (((RememberGameCharData_s *)GCDataList)[id].flags148 & 0x100000) {
+          if (((GAMECHARACTERDATA_s *)GCDataList)[id].flags148 & 0x100000) {
             g_unk00960684[i] = id;
-          } else if (((RememberGameCharData_s *)GCDataList)[id].flags148 &
+          } else if (((GAMECHARACTERDATA_s *)GCDataList)[id].flags148 &
                      0x200000) {
             g_unk0096068c[i] = id;
           }
@@ -161,10 +152,6 @@ i32 Players_AveragePos(nuvec_s *position, SOCKPOSITION_s *socket_position) {
   return 0;
 }
 
-struct Unk00ad2110 {
-  u32 pad0[0x28 / 4];
-  f32 f28; // 0x28
-};
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
@@ -196,9 +183,9 @@ void SetPlayer() {
   } else {
     player = 0;
   }
-  if (((Unk00ad2110 *)g_unk00ad2110) != 0) {
+  if (((GIZAIMESSAGE_s *)g_unk00ad2110) != 0) {
     f32 v = player2 != 0 ? 1.0f : 0.0f;
-    ((Unk00ad2110 *)g_unk00ad2110)->f28 = v;
+    ((GIZAIMESSAGE_s *)g_unk00ad2110)->value = v;
   }
 }
 

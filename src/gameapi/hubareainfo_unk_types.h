@@ -28,7 +28,7 @@ typedef struct HUBAREAINFO_s {
   nugspline_s *camera_spline; // 0x3c
 } HUBAREAINFO;
 
-struct HILEVELDATA_s;
+struct EDATA_s;
 // 0x3c bytes, terminated by episode -1.
 typedef struct HUBEPISODEINFO_s {
   i16 episode; // 0x00
@@ -38,7 +38,7 @@ typedef struct HUBEPISODEINFO_s {
   char *special2; // 0x0c
   char *spline;   // 0x10
   u8 pad14[0x18 - 0x14];
-  HILEVELDATA_s *level;    // 0x18
+  EDATA_s *level;    // 0x18
   GIZMO_s *gizmo_ptr;      // 0x1c
   u32 sp[3];               // 0x20, an nuhspecial_s
   u32 sp2[3];              // 0x2c, an nuhspecial_s

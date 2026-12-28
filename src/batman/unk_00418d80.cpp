@@ -490,7 +490,7 @@ void FUN_004199a0(void) {
                                    (nuvec_s *)&c, 0.0f, 1.0f, 0, 0);
         }
       }
-      if (Obj_CheckSurfaceHeight((SurfaceObjView *)p) != 0 && p->surf != 0 &&
+      if (Obj_CheckSurfaceHeight((GameObject_s *)p) != 0 && p->surf != 0 &&
           (p->surf->flags14 & 0x10) != 0 &&
           (((WORLDINFO_s *)WORLD)->level_12c->flags64 & 0x10000000) != 0) {
         p->fl.grounded = 1;
@@ -550,71 +550,9 @@ void InteractiveDisplayManager::UpdateCamera(nuvec_s &pos, nuvec_s &target) {
 #include "../nu2api/numath/nuvec.h"
 #include "unk_004395a0_api.h"
 #include "leveldata_unk.h"
+#include "gamecamera_s.h"
 
-struct Unk41a080Sock { // SOCKPOSITION, size 0x38
-  u8 b0;
-  i8 sock_index;      // 0x01
-  i16 segment;        // 0x02
-  f32 ratio;          // 0x04
-  f32 f8[8];          // 0x08
-  i16 next_segment;   // 0x28
-  i8 candidate_count; // 0x2a
-  u8 flags;           // 0x2b
-  i32 i2c[3];         // 0x2c
-};
 
-// Saga's GAMECAMERA (saga-pc legoapi_types.h) in Batman's order.
-struct GAMECAMERA_s {
-  Unk41a080Sock sock_position;    // 0x000
-  numtx_s mtx;                    // 0x038
-  numtx_s target_mtx;             // 0x078
-  numtx_s render_mtx;             // 0x0b8
-  NUVEC shaken_right;             // 0x0f8
-  NUVEC shaken_up;                // 0x104
-  NUVEC dir;                      // 0x110
-  NUVEC position;                 // 0x11c
-  NUVEC target;                   // 0x128
-  NUVEC blend_start_position;     // 0x134
-  NUVEC desired_position;         // 0x140
-  NUVEC blend_end_position;       // 0x14c
-  NUVEC blend_destination_pos;    // 0x158
-  NUVEC blend_start_target;       // 0x164
-  u8 pad170[0x17c - 0x170];       // 0x170
-  NUVEC blend_end_target;         // 0x17c
-  NUVEC blend_destination_target; // 0x188
-  u8 pad194[0x1bc - 0x194];       // 0x194
-  f32 blend_time;                 // 0x1bc
-  f32 blend_duration;             // 0x1c0
-  f32 blend_curve;                // 0x1c4
-  f32 judder_time;                // 0x1c8
-  f32 judder_duration;            // 0x1cc
-  u8 pad1d0[0x1e0 - 0x1d0];       // 0x1d0
-  f32 position_seek;              // 0x1e0
-  f32 angle_seek;                 // 0x1e4
-  f32 pullback_target;            // 0x1e8
-  f32 pullback;                   // 0x1ec
-  f32 lateral_target;             // 0x1f0
-  f32 lateral;                    // 0x1f4
-  i32 pitch;                      // 0x1f8
-  i32 yaw;                        // 0x1fc
-  i32 roll;                       // 0x200
-  u16 blend_start_pitch;          // 0x204
-  u16 desired_pitch;              // 0x206
-  u16 blend_start_yaw;            // 0x208
-  u16 desired_yaw;                // 0x20a
-  u16 blend_start_roll;           // 0x20c
-  u16 desired_roll;               // 0x20e
-  u8 judder_reverse;              // 0x210
-  u8 judder_axis;                 // 0x211
-  u8 reset_blend;                 // 0x212
-  u8 blend_mode;                  // 0x213
-  i8 mode;                        // 0x214
-  i8 previous_mode;               // 0x215
-  i8 previous_camera_mode;        // 0x216
-  u8 pad217[0x238 - 0x217];       // 0x217
-  f32 adjusted_pitch_offset;      // 0x238
-  f32 adjusted_yaw_offset;        // 0x23c
-};
 
 struct Unk41a080Spline {
   u8 pad0[8];

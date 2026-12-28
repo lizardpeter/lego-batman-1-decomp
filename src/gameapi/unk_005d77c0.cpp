@@ -20,6 +20,7 @@ void Unk_InlineUser_005d77c0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "nurnd_vertex3d.h"
 
 struct Unk5d83f0B {
   Unk5d83f0B *next;
@@ -352,13 +353,6 @@ void FUN_005d7ee0(f32 dt) {
   }
 }
 
-struct Unk5d7fe0Vtx {
-  NUVEC position;
-  NUVEC normal;
-  u32 colour;
-  f32 u;
-  f32 v;
-};
 struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00ac6f6c
 numtl_s *g_unk00ac6f6c;
@@ -376,7 +370,7 @@ f32 g_unk00961054 = 2.0f;
 // from saga-pc legoapi/streaks.cpp DrawStreaks
 // FUNCTION: LEGOBATMAN 0x005d7fe0
 void DrawStreaks(void) {
-  Unk5d7fe0Vtx vertices[256];
+  NURND_VERTEX3D vertices[256];
   for (Unk5d7ee0Node *header = g_unk00ac6f64; header; header = header->next) {
     i32 vertex_count = 0;
     u32 colour;

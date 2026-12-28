@@ -63,12 +63,6 @@ struct Unk5a1770Pad {
   u8 pad8[0x1d];
   u8 type; // 0x25
 };
-struct Unk5a1770Pl {
-  u8 pad0[0x1fc];
-  u32 flags; // 0x1fc
-  u8 pad200[0x112c - 0x200];
-  Unk5a1770Pad *pad; // 0x112c
-};
 struct Unk5a1770Wx {
   u8 pad0[0xc8];
   f32 fc8, fcc;
@@ -84,7 +78,7 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00a96094
-i32 (*g_unk00a96094)(Unk5a1770Pl *);
+i32 (*g_unk00a96094)(GameObject_s *);
 // GLOBAL: LEGOBATMAN 0x0095f740
 i32 GAMEPAD_DUP = 4096;
 // GLOBAL: LEGOBATMAN 0x0095f744
@@ -118,14 +112,14 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
   if (MiniCutCam == 0) {
     f32 n = 0.0f;
     for (i32 i = 0; i < 2; i++) {
-      Unk5a1770Pl *pl = (Unk5a1770Pl *)Player[i];
-      if (pl != 0 && (pl->flags & 0x80) && pl->pad->raw != 0) {
+      GameObject_s *pl = (GameObject_s *)Player[i];
+      if (pl != 0 && (pl->flags1fc & 0x80) && pl->f_112c_->raw != 0) {
         f32 xv, yv;
         i32 mode = 1;
         if (g_unk00a96094 != 0)
           mode = g_unk00a96094(pl);
         if (mode == 2) {
-          Unk5a1770Pad *pad = ((Unk5a1770Pl *)Player[i])->pad;
+          Unk5a1770Pad *pad = ((GameObject_s *)Player[i])->f_112c_;
           if (pad->type == 1) {
             u32 btn = pad->btn;
             u32 m = btn & (GAMEPAD_DLEFT | GAMEPAD_DRIGHT);
@@ -143,9 +137,9 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
             else
               yv = 0.0f;
           } else {
-            xv = (f32)(((Unk5a1770Pl *)Player[i])->pad->raw->rx - 127.5);
+            xv = (f32)(((GameObject_s *)Player[i])->f_112c_->raw->rx - 127.5);
             xv = xv * (1.0f / 127.5f);
-            yv = (f32)(((Unk5a1770Pl *)Player[i])->pad->raw->ry - 127.5);
+            yv = (f32)(((GameObject_s *)Player[i])->f_112c_->raw->ry - 127.5);
             yv = yv * (1.0f / 127.5f);
           }
           Unk5a1770Wx *wx = ((WORLDINFO_s *)WORLD)->f12c;
@@ -155,7 +149,7 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
               (f32)((g_unk0095f634 << 16) / 360) * xv * wx->fcc + cam->f22c;
           n = n + 1.0;
         } else if (mode == 1) {
-          Unk5a1770Raw *raw = ((Unk5a1770Pl *)Player[i])->pad->raw;
+          Unk5a1770Raw *raw = ((GameObject_s *)Player[i])->f_112c_->raw;
           xv = (f32)(raw->lx - 127.5);
           xv = xv * (1.0f / 127.5f);
           yv = (f32)(raw->ly - 127.5);

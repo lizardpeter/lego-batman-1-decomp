@@ -9,16 +9,19 @@ struct BTFixUp_s;
 struct BoltObj_s;
 struct BoltTypeKw_s;
 struct bolt_s;
+struct nuvec_s;
 struct BTSys_s {
-  BoltTypeKw_s *types;                                         // 0x0
-  BTFixUp_s *fixups;                                           // 0x4
-  i32 count;                                                   // 0x8
-  void (*stop_targeting)(struct BoltObj_s *, NUVEC *, i32);    // 0xc
-  void (*debris)(struct bolt_s *, NUVEC *, i32, NUVEC *, i32); // 0x10
-  void (*shoot_origin)(struct BoltObj_s *, NUVEC *);           // 0x14
-  i32 (*shoot_direction)(struct BoltObj_s *, NUVEC *,
-                         struct BoltTypeKw_s *);  // 0x18
-  i32 (*hit_part)(struct bolt_s *, void *);       // 0x1c
+  BoltTypeKw_s *types; // 0x0
+  BTFixUp_s *fixups; // 0x4
+  i32 count; // 0x8
+  void (*stop_targeting)(struct BoltObj_s *, NUVEC *, i32); // 0xc
+  union {
+    void (*debris)(struct bolt_s *, NUVEC *, i32, NUVEC *, i32); // 0x10
+    void (*debris_10)(bolt_s *bolt, nuvec_s *points, i32 a, void *b, i32 c); // 0x10
+  };
+  void (*shoot_origin)(struct BoltObj_s *, NUVEC *); // 0x14
+  i32 (*shoot_direction)(struct BoltObj_s *, NUVEC *, struct BoltTypeKw_s *); // 0x18
+  i32 (*hit_part)(struct bolt_s *, void *); // 0x1c
   i32 (*alternate_fire)(struct BoltObj_s *, i32); // 0x20
 };
 

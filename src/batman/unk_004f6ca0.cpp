@@ -2020,7 +2020,7 @@ struct TEXTENTRY;
 struct LEVELOBJECT;
 struct LEVELSPLINE;
 typedef struct CHARACTERDATA_s CHARACTERDATA;
-struct AREAX;
+struct AREADATA_s;
 struct EpisodeRec;
 struct APICHARDATA;
 struct GIZAIMESSAGESYS;
@@ -2060,7 +2060,7 @@ LEVELDATA_s *Levels_ConfigureList(char *path, VARIPTR *buffer,
                                   VARIPTR *buffer_end, i32 max_count,
                                   i32 *count_out, void (*fixup)(LEVELDATA_s *));
 void FixUpLevels(void);
-AREAX *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
+AREADATA_s *Areas_ConfigureList(char *path, variptr_u *buffer, variptr_u *buffer_end,
                            i32 max_count, i32 *count_out);
 void FUN_004ab9d0();
 EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
@@ -3631,7 +3631,7 @@ void Unk_004f7d80(i32 show_legal) {
   LDataList = Levels_ConfigureList("levels\\levels.txt", THINGS_BUF, THINGS_END,
                                    0x16d, &LEVELCOUNT, FUN_004ab800);
   FixUpLevels();
-  (*(AREAX **)&ADataList) = Areas_ConfigureList("levels\\areas.txt", THINGS_BUF,
+  (*(AREADATA_s **)&ADataList) = Areas_ConfigureList("levels\\areas.txt", THINGS_BUF,
                                                 THINGS_END, 0x48, &AREACOUNT);
   FUN_004ab9d0();
   (*(EpisodeRec **)&EDataList) = Episodes_ConfigureList(

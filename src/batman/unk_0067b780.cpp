@@ -34,21 +34,25 @@ struct numtx_s;
 // saga-pc nu2api/nu3d/nuobject.h, size 0x40; only `active` has evidence here.
 struct PC_NUFADEGROUP_s {
   i16 active; // 0x0
-  u8 pad_2[0x4 - 0x2];
+  i16 flags; // 0x2
   void *scene; // 0x4
   void *special; // 0x8
   void *terrain; // 0xc
-  u8 pad_10[0x14 - 0x10];
+  i16 instance_index; // 0x10
+  u8 pad_12[0x14 - 0x12];
   numtx_s *matrices; // 0x14
   i16 *platforms; // 0x18
-  u8 pad_1c[0x28 - 0x1c];
+  f32 cx; // 0x1c
+  f32 cy; // 0x20
+  f32 cz; // 0x24
   u8 drawn; // 0x28
   u8 in_range; // 0x29
   i16 count; // 0x2a
-  u8 pad_2c[0x30 - 0x2c];
+  f32 radius_squared; // 0x2c
   f32 near_distance; // 0x30
   f32 far_distance; // 0x34
-  u8 pad_38[0x40 - 0x38];
+  f32 cull_distance_squared; // 0x38
+  f32 fade_range; // 0x3c
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad396c
@@ -162,26 +166,6 @@ struct FadeSource {
   void *pad4;
   FadeDispSpecial *special;
 };
-struct FadeGrpFull {
-  i16 active;
-  i16 flags;
-  void *scene;
-  void *special;
-  void *terrain;
-  i16 instance_index;
-  u8 pad12[2];
-  numtx_s *matrices;
-  i16 *platforms;
-  f32 cx, cy, cz;
-  u8 pad28;
-  u8 in_range;
-  i16 count;
-  f32 radius_squared;
-  f32 near_distance;
-  f32 far_distance;
-  f32 cull_distance_squared;
-  f32 fade_range;
-};
 
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm;
@@ -218,11 +202,11 @@ void FUN_0067b9c0(f32 *m) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067bac0
-extern "C" FadeGrpFull *NuFadeObjCreateMtx(FadeSource *source,
+extern "C" PC_NUFADEGROUP_s *NuFadeObjCreateMtx(FadeSource *source,
                                            numtx_s *matrices, i16 count,
                                            f32 near_distance, f32 far_distance,
                                            i32 flags) {
-  FadeGrpFull *group;
+  PC_NUFADEGROUP_s *group;
   numtx_s *matrix = matrices;
   i16 *platform;
   i32 i;
@@ -232,7 +216,7 @@ extern "C" FadeGrpFull *NuFadeObjCreateMtx(FadeSource *source,
   f32 max_y;
   f32 min_z;
   f32 max_z;
-  group = (FadeGrpFull *)NuFadeObjAllocateGrp();
+  group = (PC_NUFADEGROUP_s *)NuFadeObjAllocateGrp();
   if (NuFadeObjDataIndex + count < NuFadeMaxDataPC) {
     NuFadeObjDataIndex += count;
     platform = &NuFadeData[NuFadeObjDataIndex - count];
@@ -300,7 +284,7 @@ extern "C" void NuFadeObjUpdateArray(nuvec_s **positions) {
   i32 nearby;
   numtx_s *matrix;
   i16 *platform;
-  FadeGrpFull *group = (FadeGrpFull *)NuFadeObjGroup;
+  PC_NUFADEGROUP_s *group = (PC_NUFADEGROUP_s *)NuFadeObjGroup;
   void *terrain;
   NuFadeObjWave += 501;
   NuFadeObjDir += 133;

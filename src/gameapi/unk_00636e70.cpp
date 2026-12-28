@@ -133,17 +133,9 @@ struct Unk00637080Mid {
   Unk00637080Info *info24;
 };
 
-struct Unk00637080Obj {
-  char pad0[0x54];
-  Unk00637080Mid *mid54;
-  char pad58[0x24f - 0x58];
-  i8 b24f;
-  char pad250[0x1418 - 0x250];
-  u32 flags1418;
-};
 
 // FUNCTION: LEGOBATMAN 0x00637080
-static i32 Unk_00637080(Unk00637080Obj *o) {
+static i32 Unk_00637080(GameObject_s *o) {
   if (!(o->flags1418 & 0x100)) {
     u8 b = o->mid54->info24->b232;
     if (b) {
@@ -168,7 +160,7 @@ extern i32 g_unk00960e34;
 void Hint_SetComplete(i32 id);
 
 // FUNCTION: LEGOBATMAN 0x006370f0
-i32 Unk_006370f0(f32 *pos, Unk00637080Obj *o) {
+i32 Unk_006370f0(f32 *pos, GameObject_s *o) {
   i32 n = g_unk00acde90;
   if (n != 0) {
     i32 i;
@@ -244,7 +236,7 @@ void FUN_00637200(GameObject_s *o) {
   if (id == -1) {
     return;
   }
-  near = Unk_00637080((Unk00637080Obj *)o);
+  near = Unk_00637080((GameObject_s *)o);
   if (near == 0) {
     i32 n = g_unk00acde94;
     i32 i;
@@ -268,7 +260,7 @@ void FUN_00637200(GameObject_s *o) {
       // Written in both arms: c2 counts both stores before merging them.
       o->context_id = -1;
     } else if (near != 0 && Unk_006370f0((f32 *)((u8 *)o + 0x5c),
-                                         (Unk00637080Obj *)o) == 0) {
+                                         (GameObject_s *)o) == 0) {
       ((Unk006371b0 *)o)->Update();
       return;
     } else {
@@ -285,7 +277,7 @@ void FUN_00637200(GameObject_s *o) {
       Unk_005f40d0((u8 *)o, 0x80, 0, 0, 1);
       return;
     }
-    if (Unk_006370f0((f32 *)((u8 *)o + 0x5c), (Unk00637080Obj *)o) == 0) {
+    if (Unk_006370f0((f32 *)((u8 *)o + 0x5c), (GameObject_s *)o) == 0) {
       Player_ClearContext((struct GameObject_s *)o, 0);
       o->context_id = (u8)g_unk00960554;
       ((Unk006371b0 *)o)->Update();

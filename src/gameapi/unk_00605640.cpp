@@ -1343,7 +1343,7 @@ struct Unk0062c1d0Obj;
 struct Unk0062c1d0Target;
 struct Unk0062bf60Obj;
 struct Unk0062c0f0Target;
-struct Unk0062bff0Obj;
+struct Unk0062bf60Obj;
 struct Unk0062bff0Target;
 struct Unk0062bf60Obj;
 struct Unk0062bf60Target;
@@ -1797,7 +1797,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (pressed) {
-          blowup = (Unk606640Target *)FUN_0062bff0((Unk0062bff0Obj *)object);
+          blowup = (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
           if (blowup != NULL) {
             blowup = (Unk606640Target *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.0f, 0.24f, 5, 0, 0, 4, 0x42, 0,
@@ -1822,7 +1822,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (pressed) {
-          blowup = (Unk606640Target *)FUN_0062bff0((Unk0062bff0Obj *)object);
+          blowup = (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
           if (blowup != NULL) {
             blowup = (Unk606640Target *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.0f, 0.24f, 5, 0, 0, 1, 0x42, 0,
@@ -1921,7 +1921,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
           if (pressed) {
             Unk606640Target *near_blowup =
-                (Unk606640Target *)FUN_0062bff0((Unk0062bff0Obj *)object);
+                (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
             if (near_blowup != NULL) {
               blowup = (Unk606640Target *)GizmoBlowUpOpponent(
                   object, 2.0f, 0.34f, 0.0f, 5, 0x18080, 0, 0, 0x42, 0,
@@ -1946,7 +1946,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
           if (pressed) {
             Unk606640Target *near_blowup =
-                (Unk606640Target *)FUN_0062bff0((Unk0062bff0Obj *)object);
+                (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
             if (near_blowup != NULL) {
               blowup = (Unk606640Target *)GizmoBlowUpOpponent(
                   object, 2.0f, 1.0f, 0.24f, 5, 0x18080, 0, 0, 0x42, 0,
@@ -1976,7 +1976,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
           if (pressed) {
             Unk606640Target *near_blowup =
-                (Unk606640Target *)FUN_0062bff0((Unk0062bff0Obj *)object);
+                (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
             if (near_blowup != NULL) {
               blowup = (Unk606640Target *)GizmoBlowUpOpponent(
                   object, 2.0f, 1.8f, 0.75f, 5, 0x18080, 0, 0, 0x42, 1,

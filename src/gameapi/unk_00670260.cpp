@@ -292,13 +292,10 @@ i32 GizMiniCut_GetGuid(GIZMO *gizmo) {
   return ((MINICUT *)gizmo->object)->guid;
 }
 
-struct Special006708d0 {
-  int a, b, c;
-};
 
 // FUNCTION: LEGOBATMAN 0x006708d0
 void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world) {
-  Special006708d0 special = {0};
+  nuhspecial_s special = {0};
   if (minicut == NULL)
     return;
   minicut->state = 0;

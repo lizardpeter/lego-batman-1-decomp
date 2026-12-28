@@ -22,6 +22,7 @@
 #include "unk_005cf5c0_vars.h"
 #include "unk_00639330_api.h"
 #include "utilities_unk_vars.h"
+#include "gameobject_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x0065c4a0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -59,19 +60,12 @@ f32 g_unk00967800 = 0.2f;
 
 struct nuvec_s;
 struct GameObject_s;
-struct Obj0065c530 {
-  char pad0[0x80];
-  char pos[0x908];
-  f32 f988;
-  char pad98c[0x4d];
-  char b9d9;
-};
 
 // FUNCTION: LEGOBATMAN 0x0065c530
-void FUN_0065c530(Obj0065c530 *obj) {
+void FUN_0065c530(GameObject_s *obj) {
   obj->f988 = 1.0f;
-  obj->b9d9 = 2;
-  GameAudio_PlaySfx(0xbb, (nuvec_s *)obj->pos, 0, 0);
+  obj->b9d9_9d9 = 2;
+  GameAudio_PlaySfx(0xbb, (nuvec_s *)obj->pos_80_, 0, 0);
   HitRumble((GameObject_s *)obj);
 }
 
@@ -322,6 +316,7 @@ struct Obj0065cc10 {
 };
 
 #include "../nu2api/numath/nuvec.h"
+#include "contextopponent_unk.h"
 extern i32 (*g_unk00967808)(char *obj, nuvec_s *v);
 
 // FUNCTION: LEGOBATMAN 0x0065cad0
@@ -406,9 +401,6 @@ struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
-struct Opp0065cc60 {
-  u32 a, b, c, d;
-};
 
 #define O65_DEBRIS(type)                                                       \
   AddGameDebrisXYZ(*(APIDEBRISSYS_s **)(((char *)WORLD) + 0x138), type,        \
@@ -545,7 +537,7 @@ void FUN_0065cc60(char *o) {
             *(f32 *)(o + 0x968) == 0.0f && st == 0 && g_unk00961a9c != -1 &&
             (*(i32 **)(*(char **)(o + 0x50) + 0xc))[g_unk00961a9c] != 0 &&
             AnimPlaying((ANIMPACKET_s *)(o + 8), g_unk00961a9c, 1, 1) == 0) {
-          Opp0065cc60 opp;
+          CONTEXTOPPONENT_s opp;
           *(f32 *)(o + 0x964) = 0.0f;
           *(u8 *)(o + 0x9d9) = 1;
           *(i16 *)(o + 0x9d0) = g_unk00961a9c;

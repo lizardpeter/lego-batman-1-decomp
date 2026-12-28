@@ -9,7 +9,7 @@ struct TechnoViewWorld;
 struct Unk5a7010World;
 struct WORLDINFO_s;
 struct Unk5a7970Obj;
-struct Unk5a7b30Obj;
+struct Unk5a7140Ent;
 struct WORLDINFO_s;
 
 void *Technos_ReserveBufferSpace(WORLDINFO_s *world);
@@ -18,5 +18,5 @@ i32 GizTechno_CanUseTechno(TechnoViewWorld *world, TechnoViewTech *techno);
 void Technos_EarlyUpdate(Unk5a7010World *world, void *, f32);
 void Technos_Draw(WORLDINFO_s *world, void *, f32);
 i32 FUN_005a7970(Unk5a7970Obj *obj, i32 anim, f32 *out);
-i32 Unk5a7b30(Unk5a7b30Obj *obj);
+i32 Unk5a7b30(Unk5a7140Ent *obj);
 u32 Techno_GetFlag25(TechnoFlagView *t);

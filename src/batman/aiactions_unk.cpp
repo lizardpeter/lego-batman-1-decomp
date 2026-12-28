@@ -86,6 +86,7 @@
 #include "unk_005e4dd0_api.h"
 #include "../gameapi/carrying_unk_vars.h"
 #include "../gameapi/splinepos.h"
+#include "apicharsys_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad6918
 extern i32 (*AIActionParseSpeedFn)(char *str, u8 *out);
@@ -129,11 +130,6 @@ struct APICHARDATA_s {
   u8 pad34[0x48 - 0x34];
 };
 
-struct APICHARSYS_s {
-  u8 pad0[0x1c];
-  i16 *playermodelids;      // 0x1c
-  APICHARDATA_s *char_data; // 0x20
-};
 
 // GLOBAL: LEGOBATMAN 0x00ab0818
 u32 LEGO_AIPATHCNX_FORGOODIES;
@@ -4942,6 +4938,7 @@ i32 Action_SetTechnoComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 #include "leveldata_unk.h"
+#include "torpedopacket_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
@@ -4985,18 +4982,6 @@ i32 Action_CompleteLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-struct TORPEDOPACKET_s {
-  u8 count;  // 0x00
-  u8 flags1; // 0x01
-  u8 pad2;
-  u8 field_03; // 0x03
-  u8 field_04; // 0x04
-  u8 pad5[3];
-  f32 field_08; // 0x08
-  u8 padc[0x3c - 0xc];
-  nuvec_s pickup_positions[6]; // 0x3c
-  i32 field_84;                // 0x84
-};
 
 // FUNCTION: LEGOBATMAN 0x00470370
 i32 Action_AddTorpedoPacket(AISYS_s *sys, AISCRIPTPROCESS_s *process,

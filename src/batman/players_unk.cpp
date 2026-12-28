@@ -389,6 +389,7 @@ static void FUN_0043db90(Unk43d9d0Obj *o, f32 f) {
 
 // KillParts view of the object tree (offsets from the disassembly).
 #include "../nu2api/numath/numtx.h"
+#include "gamecharacterdata_s.h"
 struct KnPartParams {
   numtx_s *matrix;        // 0x00
   u32 pad04;              // 0x04
@@ -919,13 +920,13 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
 
 struct APIOBJECT_s;
 struct MvObj;
-struct Unk631670Obj;
+struct GameObject_s;
 struct DETONATOR_s;
 struct EXPLOSION;
 i32 Move_CanGrabPair(MvObj *a, MvObj *b);
 i32 FUN_00597080(APIOBJECT_s *first, APIOBJECT_s *second);
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
-i32 FUN_00631670(Unk631670Obj *a, Unk631670Obj *b);
+i32 FUN_00631670(GameObject_s *a, GameObject_s *b);
 i16 g_unk009364f4 = -1;
 extern i16 g_unk009364a0;
 extern i16 g_unk00936408;
@@ -1800,12 +1801,12 @@ i32 Collide2Objects(APIOBJECT_s *first_api, APIOBJECT_s *second_api) {
           ((b->p54->p24->flags14c & 0x10) ||
            first->horizontal_velocity_magnitude >
                a->p54->p24->run_speed * 0.5) &&
-          FUN_00631670((Unk631670Obj *)a, (Unk631670Obj *)b)) {
+          FUN_00631670((GameObject_s *)a, (GameObject_s *)b)) {
       } else if ((b->p54->p24->flags13c & 0x1000) &&
                  ((a->p54->p24->flags14c & 0x10) ||
                   second->horizontal_velocity_magnitude >
                       b->p54->p24->run_speed * 0.5) &&
-                 FUN_00631670((Unk631670Obj *)b, (Unk631670Obj *)a)) {
+                 FUN_00631670((GameObject_s *)b, (GameObject_s *)a)) {
       } else if (second_vertical_velocity < 0.0f &&
                  (a->p54->p24->flags13c & 0x40) && a->platform_id == -1) {
         first->velocity.y =
@@ -4171,7 +4172,7 @@ void (*Player_ClearContextFn)(GameObject_s *object, i32 mode);
 // FUNCTION: LEGOBATMAN 0x005c1b10
 void Player_ClearContext(GameObject_s *object, i32 mode) {
   ReleaseBuildIt(object, 0);
-  ReleasePush((Unk659d40Obj *)object);
+  ReleasePush((GameObject_s *)object);
   if (Player_ClearContextFn != 0)
     Player_ClearContextFn(object, mode);
   FUN_00606d20(object);
@@ -4974,15 +4975,6 @@ i32 ActivePlayerInRange(nuvec_s *position, float range_squared,
   return 0;
 }
 
-// Mac: GAMECHARACTERDATA_s, 0x240 bytes. CanPullLevers gates on flags13c
-// bit 4; AvailableToPlayer tests flags13c bit 31 and the weapon byte.
-typedef struct GAMECHARACTERDATA_s {
-  u8 pad0[0x13c];
-  u32 flags13c; // 0x13c
-  u8 pad140[0x22b - 0x140];
-  i8 weapon22b; // 0x22b
-  u8 pad22c[0x240 - 0x22c];
-} GCDATA;
 
 i32 InStory(void);
 

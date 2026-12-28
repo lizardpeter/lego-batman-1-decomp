@@ -4405,6 +4405,7 @@ extern i32 debrisseed;
 
 #include "../nu2api/numusic/debris_types.h"
 #include "thing.h"
+#include "debcollentry.h"
 
 // FUNCTION: LEGOBATMAN 0x005798d0
 // from saga-pc gameapi/gameliball.cpp
@@ -4761,10 +4762,6 @@ CreateAlphaBlendTexture(variptr_u *buffer, variptr_u buffer_end, char *name,
   return material;
 }
 
-struct DebCollEntry {
-  i32 key_index;
-  i32 flags;
-};
 
 // GLOBAL: LEGOBATMAN 0x00a28c8c
 extern u32 debris_trash_space;
@@ -8497,7 +8494,7 @@ EdgraClumpView *GrassClumps;
 
 struct FadeSource;
 struct FadeMtx;
-struct FadeGrpFull;
+struct PC_NUFADEGROUP_s;
 struct NuWSrc;
 struct numtx_s;
 struct NuWNewGrp;

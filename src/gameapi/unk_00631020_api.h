@@ -6,7 +6,7 @@
 struct GameObject_s;
 struct Unk631040Obj;
 struct Unk631120Obj;
-struct Unk631670Obj;
+struct GameObject_s;
 struct Unk631c30Obj;
 struct nuvec_s;
 

@@ -22,6 +22,8 @@
 #include "../nu2api/nu3d/nuspecial.h"
 #include "../gameapi/gizobstacle_unk.h"
 #include "../gameapi/ai/aisys_unk.h"
+#include "torpedopacket_s.h"
+#include "../gameapi/gizaimessage_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005070a0
@@ -217,20 +219,10 @@ struct Obj00507520Z {
   char pad0[0x60];
   f32 f60;
 };
-struct Obj00507520Y {
-  char pad0[4];
-  u8 b4;
-  char pad5[3];
-  f32 f8;
-  char pad_c[0x40 - 0xc];
-  f32 f40;
-  char pad_44[0x84 - 0x44];
-  char *p84;
-};
 struct Obj00507520 {
   Obj00507520X *x;
   char pad4[0x1c - 4];
-  Obj00507520Y *y;
+  TORPEDOPACKET_s *y;
   char *z;
   void *w;
 };
@@ -245,7 +237,7 @@ static void SearchLight_UpdateTarget(Obj00507520 *self, WORLDINFO_s *o) {
       (self->w != 0 && *(i16 *)((char *)self->w + 0x100) == 0)) {
     x->flags |= 2;
     self->x->flags &= 0xffef;
-    self->y->f8 = 0.0f;
+    self->y->field_08 = 0.0f;
     self->x->flags |= 0x80;
   } else if (self->x->flags & 0x80) {
     self->x->flags |= 0x10;
@@ -255,8 +247,8 @@ static void SearchLight_UpdateTarget(Obj00507520 *self, WORLDINFO_s *o) {
   if (self->w != 0)
     self->y->p84 = self->x->pe4;
   if (self->z != 0 && self->y->p84 != 0) {
-    self->y->f40 = *(f32 *)(self->z + 0x60);
-    self->y->b4 = 4;
+    self->y->pickup_positions[0].y = *(f32 *)(self->z + 0x60);
+    self->y->field_04 = 4;
   }
   SearchLight_Reticule((Obj00507460B *)self, o);
 }
@@ -321,10 +313,10 @@ void EvilHarbourA_Update(WORLDINFO_s *world) {
     SearchLight_UpdateTarget((Obj00507520 *)&g_unk009cebd8.turret,
                              (WORLDINFO_s *)world);
   } else if (g_unk009cebd8.target != 0 && g_unk009cebd8.target[0x257] == 0 &&
-             !(((Obj00507520Y *)g_unk009cebd8.packet)->f8 > 5.5f) &&
+             !(((TORPEDOPACKET_s *)g_unk009cebd8.packet)->field_08 > 5.5f) &&
              (g_unk009cebd8.f_24 == 0 ||
               *(i16 *)(g_unk009cebd8.f_24 + 0x100) == 0)) {
-    ((Obj00507520Y *)g_unk009cebd8.packet)->f8 += FRAMETIME;
+    ((TORPEDOPACKET_s *)g_unk009cebd8.packet)->field_08 += FRAMETIME;
     SearchLight_Reticule((Obj00507460B *)&g_unk009cebd8.turret,
                          (WORLDINFO_s *)world);
   } else {
@@ -332,7 +324,7 @@ void EvilHarbourA_Update(WORLDINFO_s *world) {
     g_unk009cebd8.f_24 = 0;
     g_unk009cebd8.target = 0;
     g_unk009cebd8.turret->fe4 = 0;
-    ((Obj00507520Y *)g_unk009cebd8.packet)->p84 = 0;
+    ((TORPEDOPACKET_s *)g_unk009cebd8.packet)->p84 = 0;
   }
 }
 
@@ -396,14 +388,14 @@ void EvilHarbourB_Update(WORLDINFO_s *world) {
     *(u32 *)((u8 *)g_unk009ceb88.f_4 + 0xc8) &= ~1;
   } else if (g_unk009ceb88.target != 0 && g_unk009ceb88.target[0x257] == 0 &&
              (g_unk009ceb88.packet == 0 ||
-              !(((Obj00507520Y *)g_unk009ceb88.packet)->f8 > 5.5f)) &&
+              !(((TORPEDOPACKET_s *)g_unk009ceb88.packet)->field_08 > 5.5f)) &&
              (g_unk009ceb88.f_24 == 0 ||
               *(i16 *)(g_unk009ceb88.f_24 + 0x100) != 0)) {
-    ((Obj00507520Y *)g_unk009ceb88.packet)->f8 += FRAMETIME;
+    ((TORPEDOPACKET_s *)g_unk009ceb88.packet)->field_08 += FRAMETIME;
     SearchLight_Reticule((Obj00507460B *)&g_unk009ceb88.turret,
                          (WORLDINFO_s *)world);
   } else {
-    ((Obj00507520Y *)g_unk009ceb88.packet)->p84 = 0;
+    ((TORPEDOPACKET_s *)g_unk009ceb88.packet)->p84 = 0;
     g_unk009ceb88.turret->flags &= ~2;
     *(u32 *)((u8 *)g_unk009ceb88.f_4 + 0xc8) |= 1;
     g_unk009ceb88.target = 0;
@@ -416,14 +408,14 @@ void EvilHarbourB_Update(WORLDINFO_s *world) {
                              (WORLDINFO_s *)world);
     *(u32 *)((u8 *)g_unk009cebb0.f_4 + 0xc8) &= ~1;
   } else if (g_unk009cebb0.target != 0 && g_unk009cebb0.target[0x257] == 0 &&
-             !(((Obj00507520Y *)g_unk009cebb0.packet)->f8 > 5.5f) &&
+             !(((TORPEDOPACKET_s *)g_unk009cebb0.packet)->field_08 > 5.5f) &&
              (g_unk009cebb0.f_24 == 0 ||
               *(i16 *)(g_unk009cebb0.f_24 + 0x100) != 0)) {
-    ((Obj00507520Y *)g_unk009cebb0.packet)->f8 += FRAMETIME;
+    ((TORPEDOPACKET_s *)g_unk009cebb0.packet)->field_08 += FRAMETIME;
     SearchLight_Reticule((Obj00507460B *)&g_unk009cebb0.turret,
                          (WORLDINFO_s *)world);
   } else {
-    ((Obj00507520Y *)g_unk009cebb0.packet)->p84 = 0;
+    ((TORPEDOPACKET_s *)g_unk009cebb0.packet)->p84 = 0;
     g_unk009cebb0.turret->flags &= ~2;
     *(u32 *)((u8 *)g_unk009cebb0.f_4 + 0xc8) |= 1;
     g_unk009cebb0.target = 0;
@@ -535,10 +527,6 @@ void EvilHarbourC_Reset(WORLDINFO_s *world) {
 
 struct CHEAT_s;
 
-struct Unk5081e0Message {
-  char pad0[0x28];
-  f32 state; // 0x28
-};
 struct Unk5081e0Blowup {
   char pad0[0xa0];
   u32 flags; // 0xa0
@@ -554,19 +542,13 @@ struct Unk5081e0Ai {
   i32 f1698;
   i32 f169c;
 };
-struct Unk5081e0World {
-  char pad0[0x130];
-  char *f130; // 0x130, +0xb8 is a scale
-  char pad134[0x2bf8 - 0x134];
-  Unk5081e0Ai *ai; // 0x2bf8
-};
 struct Unk5081e0Entry {      // 0x28 bytes at 0x9ceaf0
   GIZTURRET_s *turret;       // 0x00
   u32 unknown_04;            // 0x04
-  Unk5081e0Message *message; // 0x08
+  GIZAIMESSAGE_s *message; // 0x08
   nuhspecial_s detect;       // 0x0c
   Unk5081e0Area *area;       // 0x18
-  Obj00507520Y *packet;      // 0x1c
+  TORPEDOPACKET_s *packet;      // 0x1c
   char *target;              // 0x20
   void *spotlight_light;     // 0x24
 };
@@ -585,7 +567,7 @@ extern GameObject_s *Player[8];
 extern u16 g_unk00936474;
 
 // FUNCTION: LEGOBATMAN 0x005081e0
-void EvilHarbourC_Update(Unk5081e0World *world) {
+void EvilHarbourC_Update(WORLDINFO_s *world) {
   FUN_00507100();
   void *message = 0;
   if (g_unk009c9fd0.f_0_3 != 0) {
@@ -620,8 +602,8 @@ void EvilHarbourC_Update(Unk5081e0World *world) {
       Unk5081e0Blowup *blowup = g_unk009ca23c.f_c;
       if (blowup != 0 && (blowup->flags & 0x800000)) {
         f32 scale;
-        if (world->f130 != 0) {
-          scale = *(f32 *)(world->f130 + 0xb8);
+        if (world->area_130 != 0) {
+          scale = *(f32 *)(world->area_130 + 0xb8);
         } else {
           scale = AreaPickupScale;
         }
@@ -642,30 +624,30 @@ void EvilHarbourC_Update(Unk5081e0World *world) {
         entry->area->x = position->x;
         entry->area->z = position->z;
       }
-      Unk5081e0Message *spotlight = entry->message;
-      if (spotlight->state == 1.0f) {
-        entry->target = (char *)world->ai->f1698;
-      } else if (spotlight->state == 2.0f) {
-        entry->target = (char *)world->ai->f169c;
+      GIZAIMESSAGE_s *spotlight = entry->message;
+      if (spotlight->value == 1.0f) {
+        entry->target = (char *)world->ai_2bf8_->f1698;
+      } else if (spotlight->value == 2.0f) {
+        entry->target = (char *)world->ai_2bf8_->f169c;
       }
-      if (spotlight->state != 0.0f) {
+      if (spotlight->value != 0.0f) {
         if (entry->turret != 0 && !(entry->turret->flags & 0x20)) {
           SearchLight_UpdateTarget((Obj00507520 *)entry, (WORLDINFO_s *)world);
           goto after;
         }
       }
       if (entry->target != 0 && entry->target[0x257] == 0 &&
-          (entry->packet == 0 || !(entry->packet->f8 > 5.5f)) &&
+          (entry->packet == 0 || !(entry->packet->field_08 > 5.5f)) &&
           (entry->spotlight_light == 0 ||
            *(i16 *)((char *)entry->spotlight_light + 0x100) != 0)) {
-        Obj00507520Y *packet = entry->packet;
-        packet->f8 += FRAMETIME;
-        Unk5081e0Message *attack =
-            ((Unk5081e0Message *)g_unk507d70_attack_message);
-        if ((attack->state == 1.0f && (i32)entry->target == world->ai->f1698) ||
-            (attack->state == 2.0f && (i32)entry->target == world->ai->f169c)) {
+        TORPEDOPACKET_s *packet = entry->packet;
+        packet->field_08 += FRAMETIME;
+        GIZAIMESSAGE_s *attack =
+            ((GIZAIMESSAGE_s *)g_unk507d70_attack_message);
+        if ((attack->value == 1.0f && (i32)entry->target == world->ai_2bf8_->f1698) ||
+            (attack->value == 2.0f && (i32)entry->target == world->ai_2bf8_->f169c)) {
           *(void **)((char *)entry->packet + 0x84) = g_unk009ca23c.f_c;
-          entry->packet->b4 = 1;
+          entry->packet->field_04 = 1;
         } else {
           SearchLight_Reticule((Obj00507460B *)entry, (WORLDINFO_s *)world);
         }

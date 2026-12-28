@@ -4961,7 +4961,7 @@ extern f32 PUNCHGAP;
 
 struct CONTEXTOPPONENT;
 struct Unk0062bf50;
-struct Unk0062bff0Obj;
+struct Unk0062bf60Obj;
 struct Unk0062bff0Target;
 struct Unk0062bf60Obj;
 struct Unk0062c0f0Target;
@@ -5475,7 +5475,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           PIItem *item;
           GIZMOBLOWUP_s *blowup;
           if (PIOBJ(obj)->queued_type == 9 &&
-              (blowup = (GIZMOBLOWUP_s *)FUN_0062bff0((Unk0062bff0Obj *)obj)) !=
+              (blowup = (GIZMOBLOWUP_s *)FUN_0062bff0((Unk0062bf60Obj *)obj)) !=
                   NULL) {
             if (blowup->kind->f106 == -1) {
               item = (PIItem *)Unk_005f40d0((u8 *)obj, need, 0x100, 1, 1);

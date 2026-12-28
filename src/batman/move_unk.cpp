@@ -1709,7 +1709,7 @@ CHARCONTEXTINFO_s CInfo_List[124] = {{"Jump", -1, 549772591104},
                                      {"Dodge", -1, 4294967442},
                                      {"Punch", -1, 4295032882},
                                      {"Push", -1, 8240},
-                                     {"PushSpinner", -1, 12304},
+                                     {"SPINNER_s", -1, 12304},
                                      {"LandCombatRoll", -1, 180},
                                      {"Turn", -1, 400},
                                      {"Doomed", -1, 2199027450128},
@@ -1758,7 +1758,7 @@ CHARCONTEXTINFO_s CInfo_List[124] = {{"Jump", -1, 549772591104},
                                      {"Transform", -1, 51},
                                      {"WallJumpWait", -1, 9265},
                                      {"SuperCarry", -1, 51},
-                                     {"Unk00659cc0Data", -1, 12304},
+                                     {"GIZOBSTACLE_s", -1, 12304},
                                      {"Stunned", -1, 4398314946609},
                                      {"Ledge", -1, 962072675377},
                                      {"Security", -1, 2199090364723},
@@ -3211,9 +3211,9 @@ struct TurnAreaSplines {
 };
 struct Obj631c70;
 void FUN_00631c70(Obj631c70 *obj);
-struct Obj0065c530;
+struct GameObject_s;
 i32 Unk_0065c500(char *obj);
-void FUN_0065c530(Obj0065c530 *obj);
+void FUN_0065c530(GameObject_s *obj);
 // GLOBAL: LEGOBATMAN 0x00acd80c
 i32 g_unk00acd80c;
 
@@ -3334,7 +3334,7 @@ void FUN_004bdc20(JObj *object, i32 mode, GAMEPAD_s *pad) {
     }
     if (object->character_context == 0x4b) {
       if (Unk_0065c500((char *)object) != 0) {
-        FUN_0065c530((Obj0065c530 *)object);
+        FUN_0065c530((GameObject_s *)object);
       }
     } else {
       Jump_StartSfx((JObj *)object);
@@ -13145,7 +13145,7 @@ void FUN_004d1100(JObj *object) {
         object->facing_angle = NuAtan2D(position.x, position.z);
       }
     } else if ((CInfo[object->context].flags & 0x2000) != 0) {
-      FUN_00659c10((Unk659c10Obj *)object);
+      FUN_00659c10((GameObject_s *)object);
     } else if (object->context == 0xa &&
                (((ACTIONINFO_s *)((
                     u32 *)g_unk00942cb0))[object->context_animation]
@@ -13424,7 +13424,7 @@ void FUN_004d1100(JObj *object) {
     object->collision_position = object->initial_position;
     object->velocity = g_unk00ab056c.v000_2;
   } else if (object->context == 0x45) {
-    move_vertical = FUN_00659d40((Unk659d40Obj *)object, input_angle);
+    move_vertical = FUN_00659d40((GameObject_s *)object, input_angle);
   } else if (object->context == 0x78) {
     move_vertical = FUN_0065a0a0((Unk0065a0a0Obj *)object);
   } else if (object->context == 0x55) {
@@ -15344,7 +15344,7 @@ void Move_CANNON(GameObject_s *go) {
   ApplyGravity(go, NULL, hover, 8.0f, NULL);
   FUN_004bf320((JObj *)go);
   FUN_004317e0(go, FRAMETIME);
-  FUN_00500590((Tf450World *)((WORLDINFO_s *)WORLD), (Tf590Obj *)go,
+  FUN_00500590((Tf450World *)((WORLDINFO_s *)WORLD), (GameObject_s *)go,
                (((u32)GAMEPAD_SPECIAL) | ((u32)GAMEPAD_ACTION)) &
                    OF(PlayerPad *, 0x112c)->lo,
                10.0f);
@@ -15480,8 +15480,8 @@ void WeaponOutCode(GameObject_s *o);
 void FUN_006073a0(GameObject_s *o, i32 a);
 void FUN_005f56d0(GameObject_s *o, u32 a, u32 b, i32 c);
 struct Unk5a7140World;
-struct TechnoHoldPlayer;
-void FUN_005a8400(Unk5a7140World *world, TechnoHoldPlayer *player);
+struct GameObject_s;
+void FUN_005a8400(Unk5a7140World *world, GameObject_s *player);
 void BuildIt_MoveCode(GameObject_s *o);
 void FUN_004f37e0(void *w, GameObject_s *o);
 void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed);
@@ -15535,7 +15535,7 @@ void Move_JEDI(GameObject_s *object) {
       : *(i8 *)(o + 0x1334) != -1 ? BladeTypes[*(i8 *)(o + 0x1334)].glow
                                   : -1;
   FUN_005a8400((Unk5a7140World *)((WORLDINFO_s *)WORLD),
-               (TechnoHoldPlayer *)object);
+               (GameObject_s *)object);
   Signal_MoveCode((char *)((WORLDINFO_s *)WORLD), (SignalObject *)object);
   FUN_004be910(object);
   FUN_0065cc60((char *)object);
@@ -15546,14 +15546,14 @@ void Move_JEDI(GameObject_s *object) {
   if (g_unk00ac74f0 != 0) {
     FUN_005e25e0(object);
   }
-  FUN_005e3850((Unk5e3850Obj *)object);
+  FUN_005e3850((GameObject_s *)object);
   FUN_0064b630((char *)object, jump_pressed);
   ForcePushed_MoveCode((GameObject_s *)object);
   ForcedBackCode((GameObject_s *)object);
   FUN_005e5850(object, (WORLDINFO_s *)((WORLDINFO_s *)WORLD));
   FUN_004bf320((JObj *)object);
   FUN_004317e0(object, FRAMETIME);
-  PushCode((Unk659d40Obj *)object, 0);
+  PushCode((GameObject_s *)object, 0);
   FUN_005d0160((char *)object);
   TakeOverCode(object,
                (*(PlayerPad **)(o + 0x112c))->hi & ((u32)((u32)GAMEPAD_TAG)));
@@ -16312,7 +16312,7 @@ after_move:
       }
     }
   }
-  FUN_00663fb0((WORLDINFO_s *)WORLD, (Unk663fb0Obj *)object);
+  FUN_00663fb0((WORLDINFO_s *)WORLD, (GameObject_s *)object);
   Signal_MoveCode((char *)((WORLDINFO_s *)WORLD), (SignalObject *)object);
   FUN_004be910(object);
   FUN_0065cc60((char *)object);
@@ -16327,7 +16327,7 @@ after_move:
   if (g_unk00ac74f0) {
     FUN_005e25e0(object);
   }
-  FUN_005e3850((Unk5e3850Obj *)object);
+  FUN_005e3850((GameObject_s *)object);
   FUN_0064b630((char *)object, pb_28);
   ForcePushCode((GameObject_s *)object, pb_30, pa_30);
   ForcePushed_MoveCode((GameObject_s *)object);
@@ -16335,10 +16335,10 @@ after_move:
   FUN_005e5850(object, (WORLDINFO_s *)((WORLDINFO_s *)WORLD));
   FUN_004bf320((JObj *)object);
   FUN_004317e0(object, FRAMETIME);
-  if (FUN_0065a100((Unk65a100Obj *)object, (Unk65a100Input *)pad)) {
+  if (FUN_0065a100((GameObject_s *)object, (Unk65a100Input *)pad)) {
     pb_30 = 0;
   }
-  PushCode((Unk659d40Obj *)object, 0);
+  PushCode((GameObject_s *)object, 0);
   FUN_005d0160((char *)object);
   if (((WORLDINFO_s *)WORLD) &&
       (*(char **)((char *)WORLD + 0x12c) == BatcaveLevels.f_10 ||
@@ -16391,7 +16391,7 @@ after_move:
   }
   FUN_005f56d0(object, pb_2c, pb_30, 0);
   HatTimerUpdate(object);
-  FUN_005a8400((Unk5a7140World *)WORLD, (TechnoHoldPlayer *)object);
+  FUN_005a8400((Unk5a7140World *)WORLD, (GameObject_s *)object);
   BuildIt_MoveCode(object);
   FUN_0063ca10(object);
   FUN_00676fc0(object, pb_30);
@@ -16408,7 +16408,7 @@ after_move:
     }
   }
   if (!(*(u8 *)(*(char **)(c + 0x54) + 4) & 8)) {
-    FUN_00500590((Tf450World *)((WORLDINFO_s *)WORLD), (Tf590Obj *)object,
+    FUN_00500590((Tf450World *)((WORLDINFO_s *)WORLD), (GameObject_s *)object,
                  pa_30 | pb_30, 2.0f);
   }
   FUN_0066d190(object, pb_30);
@@ -16479,7 +16479,7 @@ after_move:
   FUN_004bfa00(object);
   ElectricShock_MoveCode(object, pb_2c, pb_30);
   FUN_004b6540(object, pb_30);
-  FUN_0042f4e0((Zap4e0Obj *)object, pb_2c, pb_30);
+  FUN_0042f4e0((GameObject_s *)object, pb_2c, pb_30);
   ForceGlowCode((GameObject_s *)object, 0xca);
   k = *(char **)(*(char **)(c + 0x54) + 0x24);
   if ((*(u32 *)(k + 0x148) & 0x200) && !(*(u32 *)(c + 0x1418) & 0x400000)) {

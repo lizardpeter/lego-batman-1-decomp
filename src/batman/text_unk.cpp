@@ -604,6 +604,8 @@ void IntroText_Draw(f32 alpha) {
 
 #include "../nu2api/numath/numtx.h"
 #include "../gameapi/area_unk.h"
+#include "../gameapi/gameobject_unk.h"
+#include "../gameapi/missiondata_s.h"
 
 // TCS layout, from saga-pc legoapi/menus/core/text.h
 typedef struct textcrawl_s { // size 0x10
@@ -653,11 +655,6 @@ struct TextCrawlEpisode { // size 0x20
   i16 text_id;            // 0x2
   char pad4[0x20 - 4];
 };
-struct TextCrawlMission {
-  char pad0[4];
-  i16 name_id; // 0x4
-  i16 text_id; // 0x6
-};
 struct MISSIONSYS_s;
 
 void NuQFntSetMtx(VUFNT *font, NUMTX *mtx);
@@ -694,7 +691,7 @@ f32 TextCrawlLineSpacing = 1.3f;
 // FUNCTION: LEGOBATMAN 0x0059e210
 void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
   AREADATA_s *area;
-  TextCrawlMission *mission;
+  MISSIONDATA_s *mission;
   i32 body_text_id;
   i32 episode_index;
   i32 area_index;
@@ -738,7 +735,7 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     lines[0] = text;
     body_text_id = -1;
   } else {
-    mission = (TextCrawlMission *)Mission_Active(NULL);
+    mission = (MISSIONDATA_s *)Mission_Active(NULL);
     if (mission != NULL) {
       i32 name_id = mission->name_id;
       if (name_id != -1 && TTab[name_id] != NULL) {
@@ -887,10 +884,6 @@ struct TextViewPad {
   u32 buttons_held; // 0x04
 };
 
-struct TextViewPlayer {
-  u8 pad0[0x112c];
-  TextViewPad *pad; // 0x112c
-};
 
 struct MENU_s {
   u8 pad0[0x0a];
@@ -926,9 +919,9 @@ void MenuUpdateViewTextStrings(MENU_s *menu) {
     BackupMenu();
     return;
   }
-  if ((Player[0] == NULL || (((TextViewPlayer *)Player[0])->pad->buttons_held &
+  if ((Player[0] == NULL || (((GameObject_s *)Player[0])->f_112c_______->buttons_held &
                              g_unk0095f778) == 0) &&
-      (Player[1] == NULL || (((TextViewPlayer *)Player[1])->pad->buttons_held &
+      (Player[1] == NULL || (((GameObject_s *)Player[1])->f_112c_______->buttons_held &
                              g_unk0095f778) == 0)) {
     return;
   }
@@ -1470,14 +1463,6 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
   qrand();
 }
 
-// TCS layout, from saga-pc legoapi/core/input/timing.h
-typedef struct main_frame_counters_s { // size 0x5
-  i8 warmup_frame;                     // 0x0
-  i8 every_frame;                      // 0x1
-  i8 alternate_frame;                  // 0x2
-  i8 third_frame;                      // 0x3
-  i8 fourth_frame;                     // 0x4
-} MAINFRAMECOUNTERS;
 
 // GLOBAL: LEGOBATMAN 0x00a96000
 MainFrameCounters_vars MainFrameCounters;
@@ -1485,11 +1470,11 @@ MainFrameCounters_vars MainFrameCounters;
 // from saga-pc legoapi/timing.cpp
 // FUNCTION: LEGOBATMAN 0x005a15b0
 void ResetFrameCounters(void) {
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame = 0;
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).every_frame = -1;
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame = -1;
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame = -1;
-  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame = -1;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).warmup_frame = 0;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).every_frame = -1;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).alternate_frame = -1;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).f_3 = -1;
+  (*(MainFrameCounters_vars *)&MainFrameCounters).fourth_frame = -1;
 }
 
 i32 do_multiframe_update;
@@ -1498,17 +1483,17 @@ i32 do_multiframe_update;
 // FUNCTION: LEGOBATMAN 0x005a15d0
 void UpdateFrameCounters(void) {
   if (do_multiframe_update != 0) {
-    if ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame > 0) {
-      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).every_frame = 1;
-      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame =
-          ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame + 1) & 1;
-      if (++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame == 3) {
-        (*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame = 0;
+    if ((*(MainFrameCounters_vars *)&MainFrameCounters).warmup_frame > 0) {
+      (*(MainFrameCounters_vars *)&MainFrameCounters).every_frame = 1;
+      (*(MainFrameCounters_vars *)&MainFrameCounters).alternate_frame =
+          ((*(MainFrameCounters_vars *)&MainFrameCounters).alternate_frame + 1) & 1;
+      if (++(*(MainFrameCounters_vars *)&MainFrameCounters).f_3 == 3) {
+        (*(MainFrameCounters_vars *)&MainFrameCounters).f_3 = 0;
       }
-      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame =
-          ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame + 1) & 3;
+      (*(MainFrameCounters_vars *)&MainFrameCounters).fourth_frame =
+          ((*(MainFrameCounters_vars *)&MainFrameCounters).fourth_frame + 1) & 3;
     } else {
-      ++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame;
+      ++(*(MainFrameCounters_vars *)&MainFrameCounters).warmup_frame;
     }
     return;
   }

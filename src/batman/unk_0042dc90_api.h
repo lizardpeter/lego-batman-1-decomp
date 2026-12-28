@@ -4,7 +4,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct AISYS_s;
-struct Unk0042AiSys;
+struct AISYS_s;
 struct Unk42de40;
 struct Unk42e480;
 

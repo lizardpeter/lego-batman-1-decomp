@@ -33,6 +33,8 @@ static f32 NuSinApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #include "timer_unk.h"
+#include "characterdata_s.h"
+#include "../batman/gamecharacterdata_s.h"
 
 i32 Arcade;
 
@@ -174,16 +176,6 @@ void Arcade_DrawPanel(i32 paused) {
   }
 }
 
-struct ArcCData {
-  char pad0[0x16];
-  i16 icon_model;
-  char pad18[0x30];
-};
-struct ArcGCData {
-  char pad0[0x22b];
-  u8 variant;
-  char pad22c[0x240 - 0x22c];
-};
 struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
@@ -272,11 +264,11 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
     return;
   }
   character_id = *(i16 *)((char *)((GameObject_s *)Player[player_index]) + 0x15b0);
-  icon = ((ArcCData *)CDataList)[character_id].icon_model;
+  icon = ((CHARACTERDATA_s *)CDataList)[character_id].icon_model;
   if (icon == -1) {
     return;
   }
-  if (((ArcGCData *)GCDataList)[character_id].variant == 0 &&
+  if (((GAMECHARACTERDATA_s *)GCDataList)[character_id].b22b == 0 &&
       icon != g_unk009631b8) {
     icon++;
   }
