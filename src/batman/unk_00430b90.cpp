@@ -184,6 +184,7 @@ i32 List00430f60Add(List00430f60 *l, Src00430f60 *src) {
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
 #include "unk4b5f50mid.h"
+#include "drawbeamp8.h"
 
 // FUNCTION: LEGOBATMAN 0x00430ff0
 void FUN_00430ff0(List00430f60 *l, f32 dt) {
@@ -221,10 +222,6 @@ void FUN_00430ff0(List00430f60 *l, f32 dt) {
   }
 }
 
-struct Eff00431190 {
-  char pad0[0x62c];
-  i32 effect;
-};
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x00431190

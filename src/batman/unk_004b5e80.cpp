@@ -59,11 +59,8 @@ void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out) {
 struct GameObject_s;
 #include "../nu2api/numath/nuvec.h"
 #include "worldinfo_unk.h"
+#include "drawbeamp8.h"
 #include "unk4b5f50mid.h"
-struct Unk4b5f50Inner {
-  char pad0[0x8fc];
-  i32 effect;
-};
 extern "C++" i32 rtlDynamicEnable(i32 id, i32 enabled);
 extern "C++" i32 rtlDynamicSetRadii(i32 id, f32 inner, f32 outer);
 extern "C++" i32 rtlDynamicSetColours(i32 id, nuvec_s *colour,
@@ -115,14 +112,14 @@ void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj, nuvec_s *a, nuvec_s *b,
   if (NewRayCastScaleYMask(a, &ray, 0.0f, 1.0f, 0, 0)) {
     NuVecAdd(&hit, a, &ray);
     AddVariableShotDebrisEffectTimed1(
-        ((WORLDINFO_s *)world)->mid->inner->effect, &hit, 60, FRAMETIME, 0,
+        ((WORLDINFO_s *)world)->mid->inner->effect_8fc, &hit, 60, FRAMETIME, 0,
         0, 0);
   }
   NuVecNeg(&ray, &delta);
   if (NewRayCastScaleYMask(b, &ray, 0.0f, 1.0f, 0, 0)) {
     NuVecAdd(&hit, b, &ray);
     AddVariableShotDebrisEffectTimed1(
-        ((WORLDINFO_s *)world)->mid->inner->effect, &hit, 60, FRAMETIME, 0,
+        ((WORLDINFO_s *)world)->mid->inner->effect_8fc, &hit, 60, FRAMETIME, 0,
         0, 0);
   }
 }

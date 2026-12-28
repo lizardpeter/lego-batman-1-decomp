@@ -10891,6 +10891,7 @@ void MoveBeastStartFallKeep(GameObject_s *object) { BeastStartFallCode(object); 
 #include "batman_types.h"
 #include "pth_tab_s.h"
 #include "unk4b5f50mid.h"
+#include "drawbeamp8.h"
 #include <stddef.h>
 #include <stdlib.h>
 
@@ -12646,10 +12647,6 @@ struct Unk4d1100Grabber {
   u16 last_angle; // 0x68a
   u8 pad68c[0x694 - 0x68c];
   u32 flags694; // 0x694
-};
-struct Unk4d1100Debris {
-  u8 pad00[0x1e0];
-  i32 effect1e0; // 0x1e0
 };
 struct Unk4d1100Camera {
   u8 pad00[0x11c];

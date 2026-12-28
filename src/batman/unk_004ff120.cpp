@@ -61,6 +61,7 @@ i32 Unk_InlineUser_NuASin_004ff180(f32 a) { return NuASin(a); }
 #include "../gameapi/characterdata_s.h"
 #include "../gameapi/pushcharacter.h"
 #include "unk4b5f50mid.h"
+#include "drawbeamp8.h"
 #include <stddef.h>
 
 
@@ -205,14 +206,6 @@ static FzItem *Transform_FindFreezeObstacleTarget(GameObject_s *obj, WORLDINFO_s
   return found;
 }
 
-struct DrawBeamP8 {
-  char pad0[0x348];
-  i32 e348;
-  char pad1[0x5dc - 0x34c];
-  i32 e5dc;
-  char pad2[0x870 - 0x5e0];
-  i32 e870;
-};
 struct DrawBeamChar {
   char pad0[0x1f0];
   i8 f1f0;
@@ -354,11 +347,6 @@ void Unk_ResetGlowState(GameObject_s *o_) {
   }
 }
 
-struct TdEffects {
-  char pad0[0x5b4];
-  i32 snow[15];
-  i32 leaf[15];
-};
 
 struct nucamera_s;
 struct numtx_s;
