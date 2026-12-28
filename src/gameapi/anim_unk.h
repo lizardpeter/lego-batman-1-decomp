@@ -62,6 +62,8 @@ struct PTH_Tab_s;
 struct NUHGOBJ_EVAL;
 struct PTH_Tab_s;
 struct NUHGOBJ_EVAL;
+struct COINPACKET_s;
+struct Unk5f4e00Slot;
 // A loaded character model; APICHARSYS_s::models holds these.
 struct CHARACTERMODEL_s {
   i16 model_id; // 0x0
@@ -77,6 +79,8 @@ struct CHARACTERMODEL_s {
     PTH_Tab_s **animation_configs; // 0x8
     u32 **anims; // 0x8
     MoveCharData *p08; // 0x8
+    COINPACKET_s **anims_8; // 0x8
+    Unk5f4e00Slot **slots; // 0x8
   };
   union {
     void **model_data_b; // 0xc

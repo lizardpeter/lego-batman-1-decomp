@@ -101,7 +101,10 @@ struct nugspline_s {
   short length; // 0x0
   short pt_size; // 0x2, signed: MoveSplinePosition movsx
   char *name; // 0x4
-  nuvec_s *pts; // 0x8
+  union {
+    nuvec_s *pts; // 0x8
+    f32 *pos; // 0x8, position at +0xc
+  };
 };
 
 // Display-list special, 0xd0 bytes (saga NUDISPLAYSPECIAL).

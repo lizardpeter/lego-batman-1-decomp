@@ -34,12 +34,30 @@ struct GAMEPAD_s {               // size 0x60
   };
   u32 buttons_held; // 0x4
   u32 buttons_pressed; // 0x8
-  u32 left_held; // 0xc
-  u32 left_pressed; // 0x10
-  u32 left_previous; // 0x14
-  u32 right_held; // 0x18
-  u32 right_pressed; // 0x1c
-  u32 right_previous; // 0x20
+  union {
+    u32 left_held; // 0xc
+    i32 left_held_c; // 0xc
+  };
+  union {
+    u32 left_pressed; // 0x10
+    i32 left_pressed_10; // 0x10
+  };
+  union {
+    u32 left_previous; // 0x14
+    i32 left_previous_14; // 0x14
+  };
+  union {
+    u32 right_held; // 0x18
+    i32 right_held_18; // 0x18
+  };
+  union {
+    u32 right_pressed; // 0x1c
+    i32 right_pressed_1c; // 0x1c
+  };
+  union {
+    u32 right_previous; // 0x20
+    i32 right_previous_20; // 0x20
+  };
   u8 input_ready; // 0x24
   u8 input_mode; // 0x25
   u16 input_angle; // 0x26

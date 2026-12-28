@@ -454,18 +454,12 @@ Unk0062c450Target *FUN_0062c450(Unk0062c450Obj *o) {
   return 0;
 }
 
-struct Unk0062c160Target {
-  char pad0[0x26];
-  u8 flags;
-  char pad27[5];
-  u16 f2c;
-};
 
 // FUNCTION: LEGOBATMAN 0x0062c160
-Unk0062c160Target *FUN_0062c160(GameObject_s *o) {
-  Unk0062c160Target *t = o->target_b64___;
+WHIPPER_s *FUN_0062c160(GameObject_s *o) {
+  WHIPPER_s *t = o->target_b64___;
   if (t != 0 && g_unk0062c340Table[o->glow.glow_kind].a == 3) {
-    u8 f = t->flags;
+    u8 f = t->flags_26;
     if ((f & 1) == 0 || (f & 2) == 0 || t->f2c != 0) {
       o->target_b64___ = 0;
       o->glow.glow_alpha = 0.0f;

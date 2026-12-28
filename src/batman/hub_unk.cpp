@@ -80,6 +80,7 @@
 #include "../gameapi/collection_s.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizaimessage_s.h"
+#include "../nu2api/nu3d/nuspecial.h"
 #include <stddef.h>
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -1272,11 +1273,6 @@ void Unk_00494f30(void) {
 // FUNCTION: LEGOBATMAN 0x00495d20
 void FUN_00495d20(WORLDINFO_s *wi, i32 unused) { Customiser::LoadAll(wi); }
 
-// Raw view of the hub's WORLDINFO_s: only what the mini-kit code touches.
-struct HubMkLevel {
-  u16 pad0[0x62 / 2];
-  i16 id; // 0x62
-};
 struct MINIKIT;
 extern i32 AREACOUNT;
 struct LEVELDATA_s;
@@ -1311,7 +1307,7 @@ void Unk_00495d30(WORLDINFO_s *w, variptr_u *buf, variptr_u *end) {
     i32 count;
     i32 id;
     u32 flags;
-    if (bgGetProcActive() != 0 && g_unk00ab39d0.f_c == w->current_level_12c___->id &&
+    if (bgGetProcActive() != 0 && g_unk00ab39d0.f_c == w->current_level_12c___->index &&
         g_unk00ab39d0.f_0 != 0) {
       return;
     }
@@ -1357,10 +1353,6 @@ struct HubAreaBox {
   f32 a1c;
   u32 pad20;
   f32 a24;
-};
-struct HubPosHolder {
-  u32 pad0[2];
-  f32 *pos; // 0x8, position at +0xc
 };
 struct HubAreaEnt {
   f32 x, y, z; // 0x00
@@ -2040,9 +2032,6 @@ struct HubResetAreaData {
 struct HubResetGizObj {
   u8 pad0[0xc8];
   u32 flags; // 0xc8
-};
-struct HubResetGizRef {
-  HubResetGizObj *obj;
 };
 
 struct Cam00705500;

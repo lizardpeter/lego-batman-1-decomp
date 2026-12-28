@@ -719,14 +719,10 @@ struct Unk601ac0GameChar {
   u32 b0_14 : 15;
   u32 ghost : 1;
 };
-struct Unk601ac0CharData {
-  char pad0[0x24];
-  Unk601ac0GameChar *game_character;
-};
 
 // FUNCTION: LEGOBATMAN 0x00601ac0
 i32 IsGrabbable(GameObject_s *object) {
-  return !((GameObject_s *)object)->character_data_54__->game_character->ghost;
+  return !((GameObject_s *)object)->character_data_54__->game_character_24____->ghost;
 }
 
 #ifndef NULL

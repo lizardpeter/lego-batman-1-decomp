@@ -13,6 +13,7 @@
 
 struct APICHARACTERMODELLIST_s;
 struct SCElem51c;
+struct Item00652b90;
 typedef struct AREADATA_s {
   union {
     struct {
@@ -72,6 +73,7 @@ typedef struct AREADATA_s {
     void *super_counters; // 0x88
     u32 f_88; // 0x88
     SCElem51c *elems; // 0x88
+    Item00652b90 *items; // 0x88
   };
   u16 challenge_trial_time; // 0x8c
   union {

@@ -78,6 +78,9 @@
 #include "apicharsys_s.h"
 #include "dyncharsys.h"
 #include "../gameapi/itemtable.h"
+#include "leveldata_unk.h"
+#include "../gameapi/gamepads_unk.h"
+#include "icondrawname.h"
 
 struct MISSIONDATA_s;
 
@@ -1298,17 +1301,13 @@ struct Unk4467c0Area {
   u8 flags;
   char pad2b[0x40 - 0x2b];
 };
-struct Unk4467c0Sub {
-  char pad0[0x244];
-  Unk4467c0Area *areas;
-};
 struct GameObject_s;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x004467c0
 static void GameAIUpdateArea(Unk4467c0Area *area) {
-  i32 idx = area - ((WORLDINFO_s *)WORLD)->sub->areas;
+  i32 idx = area - ((WORLDINFO_s *)WORLD)->sub->areas_244_;
   area->flags &= 0xf8;
   GameObject_s *o = (GameObject_s *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
@@ -1428,18 +1427,6 @@ struct CharRangeView {
   f32 max_view_height; // 0x100
   f32 min_view_height; // 0x104
 };
-struct CharNameView {
-  char pad0[0xc];
-  char *name;
-  char pad10[0x24 - 0x10];
-  CharRangeView *range; // 0x24
-  char pad28[0x48 - 0x28];
-};
-struct CharModelView {
-  char pad0[4];
-  void *hierarchy;
-  char pad8[0x6c - 8];
-};
 struct APICHARSYS_s;
 
 // GLOBAL: LEGOBATMAN 0x0093afb8
@@ -1481,11 +1468,6 @@ i32 Unk_InlineUser_00446de0(char *a, char *b, char *c) {
          IsSpecialRouteCharacterSkipped(c);
 }
 
-struct SuitRouteRecord {
-  u8 pad0[8];
-  char *name; // 0x8
-  u8 padc[0x50 - 0xc];
-};
 struct ItemTable;
 // GLOBAL: LEGOBATMAN 0x00965a14
 extern ItemTable *g_itemTable;
@@ -1498,7 +1480,7 @@ static char SpecialRouteCharacterTypeID(char *name) {
   }
   if (((ItemTable *)g_itemTable)->items_0_ != NULL) {
     for (i32 suit = 0; suit < ((ItemTable *)g_itemTable)->count; ++suit) {
-      if (NuStrICmp(name, ((ItemTable *)g_itemTable)->items_0_[suit].name) ==
+      if (NuStrICmp(name, ((ItemTable *)g_itemTable)->items_0_[suit].name_8) ==
           0) {
         return (char)suit;
       }
@@ -1546,7 +1528,7 @@ static char *FUN_00447020(u8 id) {
   if (id != 0xff) {
     if (((ItemTable *)g_itemTable)->items_0_ != NULL &&
         id < ((ItemTable *)g_itemTable)->count) {
-      return ((ItemTable *)g_itemTable)->items_0_[id].name;
+      return ((ItemTable *)g_itemTable)->items_0_[id].name_8;
     }
     i32 route = 0;
     while (CurrentStoryCList[route + skipped].model_id != -1 &&
@@ -1661,7 +1643,7 @@ void *FUN_00447330(i32 id) {
   if (id != -1) {
     i16 model = ((APICHARSYS_s *)apicharsys)->playermodelids[id];
     if (model != -1) {
-      return ((APICHARSYS_s *)apicharsys)->models_18__[model].hierarchy;
+      return ((APICHARSYS_s *)apicharsys)->models_18__[model].ptr;
     }
   }
   return NULL;
@@ -4434,9 +4416,6 @@ i32 oneAtOnce_CanAttack(GameObject_s *obj_, GameObject_s *target_) {
 }
 
 struct GameObject_s;
-struct Unk448a10Api {
-  GameObject_s *owner; // 0x0
-};
 struct Unk448a10Ent {
   GameObject_s *obj;
   f32 distance;
@@ -4542,10 +4521,6 @@ struct Unk449f70Inner {
   u16 f1d8;
 };
 
-struct Unk449f70Mid {
-  char pad0[0x24];
-  Unk449f70Inner *inner;
-};
 
 
 // FUNCTION: LEGOBATMAN 0x00449f70
@@ -4801,7 +4776,7 @@ void oneAtOnce_MaintainArray(void) {
     object->player_index_15c8 = 0xff;
     for (player_index = 0; player_index < 8; ++player_index) {
       if (Player[player_index] != NULL &&
-          object->opponent_374_->owner == (GameObject_s *)Player[player_index]) {
+          object->opponent_374_->objptr == (GameObject_s *)Player[player_index]) {
         slot = attacker_count[player_index];
         g_unk009c5b68[player_index].ents[slot].obj = object;
         g_unk009c5b68[player_index].ents[slot].distance = NuVecDistSqr(
@@ -5488,22 +5463,6 @@ ADDGIZMOTYPE *AIProcessor_RegisterGizmo(i32 type_id) {
   return &addtype;
 }
 
-// Local views for GameAIProcess (offsets from the disassembly).
-struct GameAIPad {
-  void *bound_pad;     // 0x0
-  u32 buttons_held;    // 0x4
-  u32 buttons_pressed; // 0x8
-  i32 left_held;       // 0xc
-  i32 left_pressed;    // 0x10
-  i32 left_previous;   // 0x14
-  i32 right_held;      // 0x18
-  i32 right_pressed;   // 0x1c
-  i32 right_previous;  // 0x20
-  u8 pad24[4];
-  f32 input_magnitude; // 0x28
-  u8 pad2c[0x5a - 0x2c];
-  u8 runtime_flags; // 0x5a
-};
 struct GameAICharacter {
   u8 pad0[0xa8];
   f32 tiptoe_speed; // 0xa8
@@ -5514,12 +5473,6 @@ struct GameAICharacter {
   u32 flags_148; // 0x148
   u32 flags_14c; // 0x14c
 };
-struct GameAICharacterData {
-  u8 pad0[4];
-  u32 model_flags; // 0x4
-  u8 pad8[0x24 - 8];
-  GameAICharacter *game_character; // 0x24
-};
 struct GameAIConnection {
   u32 traversal_flags[2];          // 0x0, per direction
   u32 original_traversal_flags[2]; // 0x8
@@ -5527,12 +5480,6 @@ struct GameAIConnection {
   u16 route_mask; // 0x14
 };
 struct GameObject_s;
-struct GameAILevel {
-  u8 pad0[0x64];
-  u32 flags_64; // 0x64
-  u8 pad68[0xde - 0x68];
-  u8 raycast_step; // 0xde
-};
 #define GAME_AI_WORLD ((WORLDINFO_s *)WORLD)
 #define GAME_AI_PLAYER(index) ((GameObject_s *)Player[index])
 BoltTypeKw_s *BoltType_FindByID(i32 id, struct WORLDINFO_s *world);
@@ -5787,7 +5734,7 @@ void FUN_00449ff0(void) {
       CHARACTERDATA_s *disguise = object->l1574;
       if ((disguise != NULL && GameAIBaddieFlags(disguise) != 0) ||
           ((FreePlay != 0 ||
-            (GAME_AI_WORLD->current_level_12c->flags_64 & 0x1000000) != 0) &&
+            (GAME_AI_WORLD->current_level_12c->flags & 0x1000000) != 0) &&
            GameAIBaddieFlags(*(CHARACTERDATA_s **)&object->character_data_54___) != 0 &&
            object->takeover == NULL)) {
         if (g_unk009c5ff8 == NULL ||
@@ -5913,7 +5860,7 @@ void FUN_00449ff0(void) {
     if ((object->flags1f8 & 0x40000) != 0) {
       if ((object->flags1fc & 0x1000) != 0 && object->dead == 0 &&
           object->context_target_position_13c4 == NULL &&
-          (object->character_data_54___->game_character->flags_13c & 0x8000) == 0) {
+          (object->character_data_54___->game_character_24->flags_13c & 0x8000) == 0) {
         ++interactive_count;
         *interactive_cursor++ = object;
         object->collision_priority = HIGHGAMEOBJECT - object->b259;
@@ -5942,13 +5889,13 @@ void FUN_00449ff0(void) {
       }
       continue;
     }
-    if (object->f_112c___->bound_pad == NULL) {
-      object->f_112c___->left_held = 0;
-      object->f_112c___->left_pressed = 0;
-      object->f_112c___->left_previous = 0;
-      object->f_112c___->right_held = 0;
-      object->f_112c___->right_pressed = 0;
-      object->f_112c___->right_previous = 0;
+    if (object->f_112c___->bound_pad_0 == NULL) {
+      object->f_112c___->left_held_c = 0;
+      object->f_112c___->left_pressed_10 = 0;
+      object->f_112c___->left_previous_14 = 0;
+      object->f_112c___->right_held_18 = 0;
+      object->f_112c___->right_pressed_1c = 0;
+      object->f_112c___->right_previous_20 = 0;
       object->f_112c___->buttons_held = 0;
       object->f_112c___->buttons_pressed = 0;
     }
@@ -6161,7 +6108,7 @@ void FUN_00449ff0(void) {
       if (g_unk00962144 == 0) {
         if ((object->flags140c & 0x800) != 0 &&
             object->ai_packet_290.opponent != NULL &&
-            (object->character_data_54___->game_character->flags_14c & 0x10000000) ==
+            (object->character_data_54___->game_character_24->flags_14c & 0x10000000) ==
                 0) {
           i32 bolt_id;
           if ((object->character_data_54___->model_flags & 0x4000000) != 0) {
@@ -6184,7 +6131,7 @@ void FUN_00449ff0(void) {
                         ? 1.0f / object->ai_packet_290.opponent_metric
                         : 0.0f;
             NuVecScale(&direction, &direction, scale);
-            if ((object->character_data_54___->game_character->flags_148 &
+            if ((object->character_data_54___->game_character_24->flags_148 &
                  0x400000) != 0) {
               NuVecRotateY(&forward, &v001,
                            object->move_angle + 0x8000);
@@ -6202,7 +6149,7 @@ void FUN_00449ff0(void) {
           }
         }
         if ((object->flags1410 & 2) != 0 &&
-            (object->character_data_54___->game_character->flags_14c & 0x10000000) ==
+            (object->character_data_54___->game_character_24->flags_14c & 0x10000000) ==
                 0) {
           defend = 1;
           if ((object->flags130c & 0x80000) != 0) {
@@ -6228,9 +6175,9 @@ void FUN_00449ff0(void) {
         }
       }
     }
-    if ((object->character_data_54___->game_character->flags_148 & 0x100) != 0 &&
+    if ((object->character_data_54___->game_character_24->flags_148 & 0x100) != 0 &&
         (object->flags1fc & 0x80) == 0) {
-      threshold = object->character_data_54___->game_character->walk_speed - 0.01f;
+      threshold = object->character_data_54___->game_character_24->walk_speed - 0.01f;
       if (object->b131c == 1) {
         if (object->f_112c___->input_magnitude <= threshold) {
           object->f1274 += FRAMETIME;
@@ -6259,7 +6206,7 @@ void FUN_00449ff0(void) {
   interaction:
     if ((object->flags1fc & 0x1000) != 0 && object->dead == 0 &&
         object->context_target_position_13c4 == NULL &&
-        (object->character_data_54___->game_character->flags_13c & 0x8000) == 0) {
+        (object->character_data_54___->game_character_24->flags_13c & 0x8000) == 0) {
       ++interactive_count;
       *interactive_cursor++ = object;
       object->collision_priority = HIGHGAMEOBJECT - object->b259;
@@ -6277,7 +6224,7 @@ void FUN_00449ff0(void) {
         if ((object->ai_packet_290.navigation_flags & 1) != 0) {
           object->collision_priority |= 0x1000;
         }
-        if ((object->f_112c___->runtime_flags & 2) != 0) {
+        if ((object->f_112c___->flags5a & 2) != 0) {
           object->collision_priority |= 0x800;
         }
         if ((object->ai_packet_290.path_flags & 1) == 0 ||
@@ -6319,12 +6266,12 @@ void FUN_00449ff0(void) {
         if (WALKSTEALTH != 0) {
           if (object->ground_flags != 0 &&
               object->f_112c___->input_magnitude >
-                  object->character_data_54___->game_character->walk_speed) {
+                  object->character_data_54___->game_character_24->walk_speed) {
             object->flags140c |= 0x8000;
           }
         } else if (object->ground_flags != 0 &&
                    object->f_112c___->input_magnitude >
-                       object->character_data_54___->game_character->tiptoe_speed) {
+                       object->character_data_54___->game_character_24->tiptoe_speed) {
           object->flags140c |= 0x8000;
         }
       }
@@ -6351,7 +6298,7 @@ void FUN_00449ff0(void) {
   APIObjectLOSChecks(GAME_AI_WORLD->object_sys_29d0, GameAiLosDivisor, goody_count,
                      (APIOBJECT_s **)goodies, los_count,
                      (APIOBJECT_s **)baddies,
-                     (f32)GAME_AI_WORLD->current_level_12c->raycast_step);
+                     (f32)GAME_AI_WORLD->current_level_12c->raycaststep);
   if (test_new_interaction != 0) {
     GameCreatureInteraction2D(GAME_AI_WORLD->aiSys2bf8, interactive_count,
                               (Ai2DObj **)interactive_objects, NULL, FRAMETIME);
@@ -8110,7 +8057,6 @@ void *Condition_NumForceObjectsInit(AISYS_s *system, char *name,
   return (void *)flags;
 }
 
-#include "leveldata_unk.h"
 #include "isaliveaiunk_s.h"
 #include "../gameapi/playeritemtype_s.h"
 

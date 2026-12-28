@@ -6920,9 +6920,15 @@ i32 AIBugSearchLinks(AISYS_s *system, AIPATH_s *path, AIPATH_s *target) {
   return 0;
 }
 
-struct Unk6ac4a0Ptr {
-  char pad0[0x10];
-  u8 b10;
+struct Unk6addf0Sel {
+  char pad0[0x10]; // 0x0
+  union {
+    struct {
+      u8 a; // 0x10
+      u8 b; // 0x11
+    };
+    u8 node_indices[2]; // 0x10
+  };
 };
 struct Unk6ac4a0Entry {
   char pad0[4];
@@ -6931,7 +6937,7 @@ struct Unk6ac4a0Entry {
   char pad14[0x28 - 0x14];
   u8 count;
   char pad29[0x34 - 0x29];
-  Unk6ac4a0Ptr **ptrs;
+  Unk6addf0Sel **ptrs;
   char pad38[0x5c - 0x38];
 };
 struct Unk6ac4a0Ctx {
@@ -7014,8 +7020,8 @@ i32 AIPACKET_s::Init() {
     memset(&i1d0_1d0_, 0, 0x1c);
     i1d0_1d0_ = (i32)ctx_158;
     p1d4 = e->ptrs[0];
-    fallback_path_info.direction = e->ptrs[0]->b10 == b143;
-    fallback_path_info.distance = e->ptrs[0]->b10 == b143 ? 0.0f : 1.0f;
+    fallback_path_info.direction = e->ptrs[0]->a == b143;
+    fallback_path_info.distance = e->ptrs[0]->a == b143 ? 0.0f : 1.0f;
     return 1;
   }
   return 0;
@@ -7032,6 +7038,7 @@ struct BugRouteNode6ac580 {
   char pad31[0x5c - 0x31];
 };
 struct Unk6ac760Item;
+struct Unk6addf0Ent;
 struct BugRouteGraph6ac580 {
   char pad0[0x7a]; // 0x0
   u8 special_route_count; // 0x7a
@@ -7039,6 +7046,7 @@ struct BugRouteGraph6ac580 {
   union {
     BugRouteNode6ac580 *nodes; // 0x7c
     Unk6ac760Item *items; // 0x7c
+    Unk6addf0Ent *ents; // 0x7c
   };
   u8 pad_80[0x8c - 0x80];
   struct {
@@ -7046,10 +7054,6 @@ struct BugRouteGraph6ac580 {
     u8 pad1;
     i16 special_route_index;
   } *special_routes; // 0x8c
-};
-struct BugRoutePair6ac580 {
-  char pad0[0x10];
-  u8 node_indices[2];
 };
 f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 
@@ -7582,15 +7586,6 @@ struct Unk6addf0Ent {
   f32 radius;
   char pad2[0x5c - 0x18];
 };
-struct Unk6addf0Sel {
-  char pad0[0x10];
-  u8 a;
-  u8 b;
-};
-struct Unk6addf0Set {
-  char pad0[0x7c];
-  Unk6addf0Ent *ents;
-};
 i32 g_ad437c;
 extern i32 g_unk00ad4394;
 
@@ -7720,7 +7715,7 @@ void FUN_006addf0(AIPACKET_s *unused, AIPACKET_s *self, nuvec_s *p,
                   i32 checks) {
   nuvec_s *pos = (nuvec_s *)((char *)p + 0x5c);
   Unk6addf0Sel *sel = self->sel;
-  Unk6addf0Set *set = self->set;
+  BugRouteGraph6ac580 *set = self->set;
   nuvec_s tmp;
   if ((NuVecDistSqr(pos, &set->ents[sel->a].pos, &tmp) >
            set->ents[sel->a].radius &&
@@ -12657,10 +12652,6 @@ void FollowAPIObject(APIOBJECT_s *api, void *target, u8 flags, f32 param);
 // annotated in batman/aiactions_unk.cpp (0x00ad6918)
 extern i32 (*AIActionParseSpeedFn)(char *str, u8 *out);
 
-struct FaiRoute {
-  u8 pad[0x84];
-  u8 **route_matrix;
-};
 struct FaiCnx {
   u8 pad[0x10];
   u8 node_indices[2];

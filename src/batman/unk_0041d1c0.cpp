@@ -223,6 +223,7 @@ COLLECTION *VehicleArea_GetCollection(AREADATA *area) {
   return &(*(COLLECTION *)&g_unk009c58a0);
 }
 
+struct Unk4269a0Data;
 typedef struct CHARACTERDATA_s {
   i32 type; // 0x0
   u32 flags; // 0x4
@@ -231,7 +232,13 @@ typedef struct CHARACTERDATA_s {
   u8 pad_16[0x18 - 0x16];
   void *move_fn; // 0x18
   void *animate_fn; // 0x1c
-  u8 pad20[0x48 - 0x20]; // 0x20
+  union {
+    u8 pad20[0x48 - 0x20]; // 0x20
+    struct {
+      u8 pad_20[0x24 - 0x20];
+      Unk4269a0Data *data; // 0x24
+    };
+  };
 } CHARACTERDATA;
 
 #include "unk_0041d1c0_types.h"
@@ -243,6 +250,7 @@ typedef struct CHARACTERDATA_s {
 #include "../gameapi/cutlevelprogress.h"
 #include "../gameapi/apicharactermodel.h"
 #include "../gameapi/gamepads_unk.h"
+#include "icondrawname.h"
 
 extern i32 CHARCOUNT;
 i32 MakeLayerList_Index(CHARACTERMODEL_s *model, i16 *layers, u32 mask);
@@ -3545,10 +3553,6 @@ struct Unk424a20Obj {
   char pad154c[0x15c3 - 0x154c];
   u8 f15c3;
 };
-struct Unk424a20Pw {
-  char pad0[0xd0];
-  f32 fd0;
-};
 
 extern "C" void NuRndrStartReflectionRender(i32 value);
 extern "C" void NuRndrEndReflectionRender(void);
@@ -3693,7 +3697,7 @@ static __declspec(noinline) void FUN_00424a20(Unk424a20Obj *obj, i32 reflect) {
     numtx_s r;
     if (MatrixReflection(
             &m, obj->f15c3, obj->f1548,
-            ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->fd0, &r) != 0) {
+            ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y, &r) != 0) {
       NuRndrStartReflectionRender(0);
       Draw3DObjectMtx(0, obj->f11d0 > 0.0f ? 0x7b : 0x7a, &r);
       NuRndrEndReflectionRender();
@@ -3737,7 +3741,7 @@ void FUN_00424bf0(GameObject_s *obj, i32 reflect) {
       if (reflect != 0 &&
           MatrixReflection(
               &matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->fd0,
+              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
               &reflected) != 0) {
         first = LevelObject_GetReflection(0x66);
         if (WORLD->lev_objs[first].active == 0) {
@@ -3836,7 +3840,7 @@ void FUN_00424e90(GameObject_s *obj, i32 reflect) {
   if (reflection_model != -1 && WORLD->lev_objs[reflection_model].active != 0 &&
       reflect != 0 &&
       MatrixReflection(&matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->fd0,
+                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
                        &reflected) != 0) {
     NuRndrStartReflectionRender(0);
     NuSpecialDrawAt((nuhspecial_s *)&WORLD->lev_objs[reflection_model],
@@ -3909,7 +3913,7 @@ static __declspec(noinline) void FUN_004251d0(i32 locator, GameObject_s *obj,
   }
   if (reflect != 0 &&
       MatrixReflection(&matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->fd0,
+                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
                        &reflected) != 0) {
     NuSpecialDrawAt((nuhspecial_s *)&WORLD->lev_objs[model], &reflected);
     if (extra_model != -1 && WORLD->lev_objs[extra_model].active != 0) {
@@ -4034,7 +4038,7 @@ static __declspec(noinline) void FUN_004256d0(i32 locator, GameObject_s *obj,
   }
   if (reflect != 0 &&
       MatrixReflection(&matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->fd0,
+                       ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
                        &reflected) != 0) {
     NuSpecialDrawAt((nuhspecial_s *)&WORLD->lev_objs[model], &reflected);
     if (extra_model != -1 && WORLD->lev_objs[extra_model].active != 0) {
@@ -4117,7 +4121,7 @@ static __declspec(noinline) void FUN_00425c60(GameObject_s *obj, i32 reflect) {
     if (reflect != 0 &&
         MatrixReflection(
             &matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-            ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->fd0,
+            ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->f12c->reflect_y,
             &reflected) != 0) {
       NuRndrStartReflectionRender(0);
       Draw3DObjectMtx(0, model, &reflected);
@@ -4793,20 +4797,6 @@ struct Unk4269a0Data {
   signed char b22e;
   signed char b22f;
 };
-struct Unk4269a0P54 {
-  char pad0[0x24];
-  Unk4269a0Data *data;
-};
-struct Unk4269a0P1144 {
-  char pad0[0x14];
-  u32 flags14;
-  char pad18[4];
-  u32 v1c;
-  u32 v20;
-  u32 v24;
-  u32 v28;
-  u32 v2c;
-};
 // GLOBAL: LEGOBATMAN 0x009ca894
 extern i32 g_unk009ca894;
 // GLOBAL: LEGOBATMAN 0x009363fc
@@ -4856,9 +4846,9 @@ u32 FUN_004269a0(u32 bits, GameObject_s *obj) {
   if (c != 0 && FUN_005e7810((Unk5e76b0Obj *)obj) != 0) {
     bits &= ~c;
   }
-  Unk4269a0P1144 *p = obj->p1144_1144_;
+  IconDrawName *p = obj->p1144_1144_;
   if (p != 0) {
-    if ((p->flags14 & 0x200) != 0) {
+    if ((p->mask & 0x200) != 0) {
       bits &= ~a;
     }
     switch (obj->b1590) {
@@ -6457,10 +6447,6 @@ struct Unk42a990Obj {
   u8 f15c3;
   u8 f15c4;
 };
-struct Unk42a990WorldPlayer {
-  char padd[0xd0];
-  f32 fd0;
-};
 
 // FUNCTION: LEGOBATMAN 0x0042a990
 static void FUN_0042a990(i32 locator, numtx_s *override_matrix,
@@ -6488,7 +6474,7 @@ static void FUN_0042a990(i32 locator, numtx_s *override_matrix,
   }
   if (reflect != 0 && obj->f15c4 != 0 && obj->f1548 != 2000000.0 &&
       MatrixReflection(&matrix, obj->f15c3, obj->f1548,
-                       ((WORLDINFO_s *)WORLD)->f12c_12c___->fd0, &reflected) != 0) {
+                       ((WORLDINFO_s *)WORLD)->f12c_12c___->reflect_y, &reflected) != 0) {
     reflection = &reflected;
   } else {
     reflection = 0;

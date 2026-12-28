@@ -8,8 +8,20 @@
 typedef struct WHIPPER_s {
   char name[0x10]; // 0x0
   nuvec_s position; // 0x10
-  nuvec_s v1c; // 0x1c
-  numtx_s mtx; // 0x28
+  union {
+    nuvec_s v1c; // 0x1c
+    struct {
+      u8 pad_1c[0x26 - 0x1c];
+      u8 flags_26; // 0x26
+    };
+  };
+  union {
+    numtx_s mtx; // 0x28
+    struct {
+      u8 pad_28[0x2c - 0x28];
+      u16 f2c; // 0x2c
+    };
+  };
   f32 f68; // 0x68
   u16 angle; // 0x6c
   u8 b6e; // 0x6e

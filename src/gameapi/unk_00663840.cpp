@@ -39,7 +39,7 @@ void Unk_InlineUser_00663840(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct Unk663d70Obj;
+struct GameObject_s;
 struct Unk663e30Ref;
 struct GIZOBSTACLE_s;
 struct GameObject_s;
@@ -205,10 +205,6 @@ void FUN_00663ad0(Unk663ad0Obj *obj, f32 scale, f32 intensity) {
   AddGameMsg((ADDGAMEMSG_s *)&msg);
 }
 
-struct Unk663d70Obj {
-  char pad0[0x9db];
-  u8 b9db;
-};
 
 // FUNCTION: LEGOBATMAN 0x00663d70
 void FUN_00663d70(void *key) {
@@ -216,7 +212,7 @@ void FUN_00663d70(void *key) {
   for (i32 i = 0; i < 4; i++) {
     if (entries[i].key == key) {
       if (entries[i].owner_8 != 0) {
-        entries[i].owner_8->b9db = 0xff;
+        entries[i].owner_8->character_context = 0xff;
       }
       entries[i].fc = 0.0f;
       entries[i].owner_8 = 0;

@@ -43,16 +43,10 @@
 #include "characterdata_s.h"
 #include "gamepads_unk.h"
 #include "turretresetobjdata.h"
+#include "gizturretsys_s.h"
 
 struct GameObject_s;
 
-typedef struct GIZTURRETSYS_s {
-  GIZTURRET_s *turrets; // 0x00
-  void *pool;           // 0x04
-  u16 count;            // 0x08
-  u16 max;              // 0x0a
-  i8 opponent_cursor;   // 0x0c
-} GIZTURRETSYS_s;
 
 typedef struct GIZTURRETPROGRESS_s {
   u32 active[2];  // 0x00

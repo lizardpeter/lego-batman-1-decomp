@@ -147,7 +147,7 @@ struct Unk_WorldInfo5220;
 struct Unk4b5f50Mid;
 struct AISYS_s;
 struct LEVEL_OBJECT_RUNTIME_s;
-struct Unk004fcca0AnimList;
+struct GIZTURRETSYS_s;
 struct GIZMOBLOWUP_s;
 struct AREADATA_s;
 struct Unk41a080Splines;
@@ -155,7 +155,7 @@ struct LEVEL_OBJECT_RUNTIME_s;
 struct Unk4b5f50Mid;
 struct GAMEANIMSYS_s;
 struct GIZFLOW;
-struct LevelData004afd60;
+struct LEVELDATA_s;
 struct Sys004316f0;
 struct Obj00656ce0;
 struct Parallax004afd60;
@@ -202,20 +202,20 @@ struct partdebrissys_s;
 struct AREADATA_s;
 struct BDSYS_s;
 struct PunchRails;
-struct HubMkLevel;
+struct LEVELDATA_s;
 struct MINIKIT;
 struct Sys004316f0;
 struct AREADATA_s;
 struct LEVEL_OBJECT_RUNTIME_s;
 struct APIDEBRISSYS_s;
 struct AREADATA_s;
-struct Counter00652b90;
-struct Unk424a20Pw;
-struct Unk42a990WorldPlayer;
-struct Unk4467c0Sub;
+struct AREADATA_s;
+struct LEVELDATA_s;
+struct LEVELDATA_s;
+struct AISYS_s;
 struct APIOBJECTSYS_s;
 struct GIZTURRETSYS_s;
-struct GameAILevel;
+struct LEVELDATA_s;
 struct WORLDINFO_s {
   union {
     u8 pad0[0x80]; // 0x0
@@ -253,7 +253,7 @@ struct WORLDINFO_s {
     i32 f12c_12c; // 0x12c
     char *p12c_12c; // 0x12c
     u32 f12c_12c_; // 0x12c
-    LevelData004afd60 *current_level_12c_; // 0x12c
+    LEVELDATA_s *current_level_12c_; // 0x12c
     struct {
     char pad0[0xd0];
     f32 f_d0;
@@ -263,21 +263,21 @@ struct WORLDINFO_s {
     char pad0[0x64];
     u32 flags;
   } *p12c_12c_; // 0x12c
-    HubMkLevel *current_level_12c___; // 0x12c
-    Unk424a20Pw *f12c; // 0x12c
+    LEVELDATA_s *current_level_12c___; // 0x12c
+    LEVELDATA_s *f12c; // 0x12c
     struct {
     char pad[0xd0];
     f32 fd0;
   } *f12c_12c__; // 0x12c
-    Unk42a990WorldPlayer *f12c_12c___; // 0x12c
-    GameAILevel *current_level_12c; // 0x12c
+    LEVELDATA_s *f12c_12c___; // 0x12c
+    LEVELDATA_s *current_level_12c; // 0x12c
   };
   union {
     struct AREADATA_s *area; // 0x130
     char *area_130; // 0x130
     i32 level2; // 0x130
     void *area_130___; // 0x130
-    Counter00652b90 *counter; // 0x130
+    AREADATA_s *counter; // 0x130
   };
   CutLevelProgress *level_progress; // 0x134
   union {
@@ -394,7 +394,7 @@ struct WORLDINFO_s {
   union {
     AISYS_s *aiSys2bf8; // 0x2bf8
     void *ai_2bf8; // 0x2bf8
-    Unk4467c0Sub *sub; // 0x2bf8
+    AISYS_s *sub; // 0x2bf8
   };
   i32 processor_count; // 0x2bfc
   u8 processors[0x4780 - 0x2c00]; // 0x2c00, 0xdc-byte LEVELSCRIPTPROCESS
@@ -429,7 +429,7 @@ struct WORLDINFO_s {
   struct EQUIVALENTOBJECTGROUP_s *equivalent_groups; // 0x47c4
   i32 equivalent_group_count; // 0x47c8
   union {
-    Unk004fcca0AnimList *anims; // 0x47cc
+    GIZTURRETSYS_s *anims; // 0x47cc
     struct GIZTURRETSYS_s *giz_turret_sys; // 0x47cc
   };
   struct PUSHBLOCK_s *pushblocks; // 0x47d0

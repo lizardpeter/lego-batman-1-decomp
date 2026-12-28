@@ -333,16 +333,19 @@ struct PIItemId {
   u32 flags;
   u32 plug_flags;
 };
-struct Unk5f3720Anim;
-struct Unk5f3720Type;
+struct Unk5f4e00Seek;
+struct PLAYERITEMTYPE_s;
 struct Unk5f3720Id {
   u32 a;
   u32 b;
 };
 struct Unk005f2190Info;
-struct Unk5f4270Anim;
+struct Unk5f4e00Seek;
 struct PLAYERITEMTYPE_s;
-struct Unk5f4550Anim;
+struct Unk5f4e00Seek;
+struct Unk5f10f0Inner;
+struct Unk5f1480Flags;
+struct Unk005f1f50Inner;
 struct PLAYERITEM_s {
   union {
     NULISTLNK link; // 0x0
@@ -354,7 +357,11 @@ struct PLAYERITEM_s {
   };
   union {
     PLAYERITEMTYPE_s *type; // 0x8
-    Unk5f3720Type *type_8_; // 0x8
+    PLAYERITEMTYPE_s *type_8_; // 0x8
+    int f8; // 0x8
+    struct Unk5f1480Flags *p8; // 0x8
+    Unk5f10f0Inner *inner; // 0x8
+    Unk005f1f50Inner *inner_8; // 0x8
   };
   union {
     nuvec_s pos; // 0xc
@@ -368,7 +375,7 @@ struct PLAYERITEM_s {
     Unk5f3720Id id_c; // 0xc
     struct {
       u8 pad_c_[0x14 - 0xc];
-      Unk5f3720Anim *anim; // 0x14
+      Unk5f4e00Seek *anim; // 0x14
     };
     struct {
       u8 pad_c__[0x14 - 0xc];
@@ -376,11 +383,11 @@ struct PLAYERITEM_s {
     };
     struct {
       u8 pad_c___[0x14 - 0xc];
-      Unk5f4270Anim *anim_14; // 0x14
+      Unk5f4e00Seek *anim_14; // 0x14
     };
     struct {
       u8 pad_c____[0x14 - 0xc];
-      Unk5f4550Anim *f14; // 0x14
+      Unk5f4e00Seek *f14; // 0x14
     };
   };
   union {

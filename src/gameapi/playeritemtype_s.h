@@ -9,8 +9,11 @@ struct Unk5d87d0Vec {
 };
 
 struct Unk5f4e00Seek {
-  char pad0[0x1c];
-  f32 f1c;
+  union {
+    char pad0[0x1c]; // 0x0
+    i16 id; // 0x0
+  };
+  f32 f1c; // 0x1c
 };
 struct PLAYERITEMTYPE_s {
   union {

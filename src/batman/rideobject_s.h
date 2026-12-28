@@ -9,7 +9,7 @@ struct TECHNO_s;
 struct nuhspecial_s;
 
 struct GIZOBSTACLE_s;
-struct Unk663d70Obj;
+struct GameObject_s;
 struct Unk663e30Ref;
 struct RIDEOBJECT_s {
   union {
@@ -21,7 +21,7 @@ struct RIDEOBJECT_s {
   union {
     GameObject_s *rider; // 0x8
     void *owner; // 0x8
-    Unk663d70Obj *owner_8; // 0x8
+    GameObject_s *owner_8; // 0x8
     int f8; // 0x8
   };
   union {

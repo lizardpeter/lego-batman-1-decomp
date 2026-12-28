@@ -21,6 +21,7 @@ struct Techno00409a20;
 struct HubSpecialView;
 struct HubAreaBox;
 struct HubAreaAnchor;
+struct HubResetGizObj;
 typedef struct GIZMO_s {
   union {
     void *object; // 0x0, the type's own record (TECHNO_s, GIZOBSTACLE_s, ...)
@@ -33,6 +34,7 @@ typedef struct GIZMO_s {
     HubSpecialView *view; // 0x0
     HubAreaBox *box; // 0x0
     HubAreaAnchor *anchor; // 0x0
+    HubResetGizObj *obj; // 0x0
   };
   i16 user_index; // 0x4
   u8 type_id; // 0x6

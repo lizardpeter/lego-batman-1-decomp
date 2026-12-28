@@ -3,6 +3,14 @@
 #include "../nu2api/nucore/common.h"
 
 struct WorldView04de700;
+struct WORLDINFO_s;
+struct LevelFlags004afd60 {
+  u32 b0 : 3;
+  u32 terrain : 1; // 0x8
+  u32 b4 : 6;
+  u32 status : 1; // 0x400
+  u32 b11 : 21;
+};
 typedef struct LEVELDATA_s {
   char dir[0x40]; // 0x0
   char name[0x20]; // 0x40
@@ -11,40 +19,48 @@ typedef struct LEVELDATA_s {
   union {
     u32 flags; // 0x64
     i32 flags_64; // 0x64
+    LevelFlags004afd60 bits; // 0x64
   };
   union {
     void (*fns[10])(void); // 0x68, per-level callbacks set by Levels_FixUp
     struct {
       i32 bit; // 0x68
-      u8 pad_6c[0x78 - 0x6c];
+      u8 pad_6c[0x74 - 0x6c];
+      void (*update_early)(WORLDINFO_s *); // 0x74
       void (*callback_78)(void *); // 0x78
-      u8 pad_7c[0x80 - 0x7c];
+      void (*always_update)(WORLDINFO_s *); // 0x7c
       void (*callback)(void *); // 0x80
       void (*draw_panel)(WorldView04de700 *world); // 0x84
+      void (*f88)(WORLDINFO_s *); // 0x88
     };
   };
-  f32 farclip_hack; // 0x90
-  f32 nearclip; // 0x94
-  i16 farclip; // 0x98
-  u8 backr_top; // 0x9a
-  u8 backr_bottom; // 0x9b
-  u8 backg_top; // 0x9c
-  u8 backg_bottom; // 0x9d
-  u8 backb_top; // 0x9e
-  u8 backb_bottom; // 0x9f
-  i16 sfx_ambient; // 0xa0
-  u16 max_ter_platforms; // 0xa2
-  u16 max_ter_groups; // 0xa4
-  i16 music_other_index; // 0xa6
-  u8 mipmapmode; // 0xa8
-  u8 blobshadow_alpha; // 0xa9
   union {
-    char dfs_mode; // 0xaa
-    i8 episode; // 0xaa
-  };
-  union {
-    i8 area_index; // 0xab
-    char area; // 0xab
+    struct {
+      f32 farclip_hack; // 0x90
+      f32 nearclip; // 0x94
+      i16 farclip; // 0x98
+      u8 backr_top; // 0x9a
+      u8 backr_bottom; // 0x9b
+      u8 backg_top; // 0x9c
+      u8 backg_bottom; // 0x9d
+      u8 backb_top; // 0x9e
+      u8 backb_bottom; // 0x9f
+      i16 sfx_ambient; // 0xa0
+      u16 max_ter_platforms; // 0xa2
+      u16 max_ter_groups; // 0xa4
+      i16 music_other_index; // 0xa6
+      u8 mipmapmode; // 0xa8
+      u8 blobshadow_alpha; // 0xa9
+      union {
+        char dfs_mode; // 0xaa
+        i8 episode; // 0xaa
+      };
+      union {
+        i8 area_index; // 0xab
+        char area; // 0xab
+      };
+    };
+    u8 display[0xab - 0x90]; // 0x90
   };
   f32 cam_tilt; // 0xac
   f32 hover_height; // 0xb0

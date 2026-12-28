@@ -207,13 +207,13 @@ struct AIPATHSYS_s {                    // size 0x10
 struct GTNPATHCNX_s;
 struct AIPATH_s;
 struct FaiCnx;
-struct FaiRoute;
+struct AIPATH_s;
 // Per-character route cursor. This type is shared by the AI runtime packet,
 // creature spawn records, and formation rows.
 typedef struct AIPATHINFO_s {
   union {
     AIPATH_s *path; // 0x0
-    FaiRoute *path_0_; // 0x0
+    AIPATH_s *path_0_; // 0x0
   };
   union {
     AIPATHCNX_s *connection; // 0x4
@@ -726,7 +726,7 @@ typedef struct AISCRIPTPROCESS_s {
 
 struct Unk6ac2b0Node;
 struct BugRouteGraph6ac580;
-struct BugRoutePair6ac580;
+struct Unk6addf0Sel;
 struct AIRoutePathView;
 struct BugRouteGraph6ac580;
 struct Unk6ad660Inner;
@@ -734,9 +734,9 @@ struct Unk6ad660Vec {
   i32 x, y, z;
 };
 struct Unk6addf0Sel;
-struct Unk6addf0Set;
+struct BugRouteGraph6ac580;
 struct Unk6ac4a0Ctx;
-struct Unk6ac4a0Ptr;
+struct Unk6addf0Sel;
 // saga-pc's AIPACKET with every AIPATHINFO 4 bytes larger, so the fields after
 // 0x158 sit +4 and after 0x1cc +8.
 struct AIPACKET_s {                // size 0x29c
@@ -795,7 +795,7 @@ struct AIPACKET_s {                // size 0x29c
         BugRouteGraph6ac580 *graph; // 0x158
         struct {
           u8 pad_158[0x15c - 0x158];
-          BugRoutePair6ac580 *pair; // 0x15c
+          Unk6addf0Sel *pair; // 0x15c
         };
         struct {
     AIRoutePathView *path;
@@ -818,7 +818,7 @@ struct AIPACKET_s {                // size 0x29c
       nuvec_s left_diversion; // 0x1a8
     };
     char b158[0x1b8 - 0x158]; // 0x158
-    Unk6addf0Set *set; // 0x158
+    BugRouteGraph6ac580 *set; // 0x158
     struct {
       Unk6ac4a0Ctx *ctx_158; // 0x158
       Unk6addf0Sel *cur; // 0x15c
@@ -854,7 +854,7 @@ struct AIPACKET_s {                // size 0x29c
     };
     struct {
       u8 pad_1d0[0x1d4 - 0x1d0];
-      Unk6ac4a0Ptr *p1d4; // 0x1d4
+      Unk6addf0Sel *p1d4; // 0x1d4
     };
   };
   nuvec_s *movement_look_target; // 0x1ec

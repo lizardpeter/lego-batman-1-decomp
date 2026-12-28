@@ -4089,11 +4089,6 @@ bool FindFurthestPlayerFromVec(nuvec_s *position, GameObject_s **found,
   return *found ? true : false;
 }
 
-struct Unk005c2250Model {
-  i16 id;     // 0x00
-  u8 flags02; // 0x02
-  u8 pad3[0x6c - 3];
-};
 struct Unk005c2250CharData {
   u8 pad0[4];
   u32 model_flags; // 0x04
@@ -4293,7 +4288,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
        index < ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count;
        ++index) {
     if (object->type15b0 ==
-        ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->models_18_[index].id) {
+        ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->models_18_[index].model_id) {
       break;
     }
   }
@@ -4310,7 +4305,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
                ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count) {
       index = 0;
     }
-    id = ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->models_18_[index].id;
+    id = ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->models_18_[index].model_id;
     ++attempts;
     if (NuStrICmp("Clown_Goon", ((Unk005c2250CharData *)CDataList)[id].file) ==
         0) {
@@ -4326,7 +4321,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
     collected = InCollectList_Index(id, NULL, 0);
     if (!(((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
               ->models_18_[index]
-              .flags02 &
+              .flags &
           1)) {
       continue;
     }

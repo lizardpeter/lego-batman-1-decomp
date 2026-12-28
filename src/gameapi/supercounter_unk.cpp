@@ -424,18 +424,13 @@ struct Item00652b90 {
   char pad1[0x51c - 0x51c];
 };
 
-struct Counter00652b90 {
-  char pad0[0x87];
-  u8 count;
-  Item00652b90 *items;
-};
 
 
 // FUNCTION: LEGOBATMAN 0x00652b90
 void SuperCounters_ResetProcessed(WORLDINFO_s *o) {
   int i;
   if (o->counter && o->counter->items) {
-    for (i = 0; i < o->counter->count; i++) {
+    for (i = 0; i < o->counter->super_counter_count; i++) {
       o->counter->items[i].flags &= 0xfd;
     }
   }

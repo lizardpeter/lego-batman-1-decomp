@@ -1063,7 +1063,7 @@ extern i32 g_unk009c90ac;
 // GLOBAL: LEGOBATMAN 0x009c9184
 extern f32 g_unk009c9184;
 
-struct LevelData004afd60;
+struct LEVELDATA_s;
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 i32 GetMenuID();
@@ -1072,7 +1072,7 @@ i32 GetMenuID();
 void FUN_00432ff0(f32 *alpha) {
   if (((char *)WORLD) != 0) {
     if (((WORLDINFO_s *)((char *)WORLD))->p12c_12c ==
-        (char *)((LevelData004afd60 *)TITLES_LDATA)) {
+        (char *)((LEVELDATA_s *)TITLES_LDATA)) {
       *alpha *= g_unk009cadec;
       return;
     }
@@ -1639,18 +1639,18 @@ void *FUN_00433f50(Unk433f50Obj *obj) {
 }
 
 extern i32 g_unk009cae58;
-struct LevelData004afd60;
+struct LEVELDATA_s;
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 struct Unk434000Obj {
   char pad0[0x12c];
-  LevelData004afd60 *level;
+  LEVELDATA_s *level;
 };
 
 // FUNCTION: LEGOBATMAN 0x00434000
 i32 FUN_00434000(Unk434000Obj *obj) {
   if (obj != 0) {
-    if (obj->level == ((LevelData004afd60 *)TITLES_LDATA) &&
+    if (obj->level == ((LEVELDATA_s *)TITLES_LDATA) &&
         g_unk009cae58 != 0) {
       return 1;
     }

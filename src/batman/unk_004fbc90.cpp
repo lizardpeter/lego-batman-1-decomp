@@ -257,6 +257,7 @@ extern WORLDINFO_s *WORLD;
 #include "../gameapi/bolttypekw_s.h"
 #include "../gameapi/characterdata_s.h"
 #include "../gameapi/gizmoblowup_unk.h"
+#include "../gameapi/gizturretsys_s.h"
 
 // FUNCTION: LEGOBATMAN 0x004fc520
 static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
@@ -284,11 +285,6 @@ struct Unk004fcca0Anim {
   u32 f108; // 0x108
   char pad10c[0x13a - 0x10c];
   u16 f13a; // 0x13a
-};
-struct Unk004fcca0AnimList {
-  Unk004fcca0Anim *items; // 0x00
-  char pad4[4];
-  u16 count; // 0x08
 };
 struct TORPEDOPACKET;
 struct CHARACTERDATA_s;
