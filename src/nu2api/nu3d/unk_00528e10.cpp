@@ -1,6 +1,7 @@
 // nu2api/nu3d/unk_00528e10.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../../batman/nuwin32_unk_vars.h"
 #include "../../batman/unk_0051e910_api.h"
 #include "unk_00528e10_api.h"
 
@@ -15,13 +16,10 @@
 #include "../../batman/pc/d3dCore.h"
 #include "../../batman/pcsettings.h"
 #include "../../batman/unk_004091a0_api.h"
-#include "../numath/nutrig_gen_api.h"
-#include "nuanim_gen_api.h"
-#include "nurndrstat_android_unk_api.h"
-#include "nuspecial_unk_api.h"
+#include "../numath/numath_includes_api.h"
+#include "nu3d_includes_api.h"
+#include "nu3d_pc_includes_api.h"
 #include "pc/effectsurface.h"
-#include "pc/nutex_pc_api.h"
-#include "unk_00734e80_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00528e10
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -37,12 +35,11 @@ typedef struct vufnt_s VUFNT;
 
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 
-extern f32 pc_aspect_3;
-
 void Unk_006ecc70(void);
 void NuRndrReleaseVertexBuffer(void);
 
-extern i32 g_unk009d58f4;
+// GLOBAL: LEGOBATMAN 0x009d58f4
+i32 g_unk009d58f4;
 extern CNuConsole g_nuConsole;
 void FUN_006ef490(void);
 
@@ -98,12 +95,9 @@ struct Unk00528eb0Vt {
   virtual void v3();
   virtual void v4();
 };
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 struct NuPostFilterGen;
 extern NuPostFilterGen *g_unk029f3e18;
 i32 FUN_0052fee0();
-extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
-                                        u32 stride);
 void FUN_006ea5f0(void);
 void PCFMVReleaseVideoResources();
 void FUN_006e5300(void);
@@ -203,7 +197,7 @@ f32 PcInputAspectRatio(void) {
     r = 1.6f;
     break;
   case 3:
-    r = pc_aspect_3;
+    r = d3dCore.aspect2;
     break;
   default:
     r = 1.3333334f;
@@ -322,8 +316,6 @@ struct PC_FRAME_STATS {
   i32 indexed_primitive_calls; // 0x2c
   u32 pad30[6];                // 0x30
 };
-// GLOBAL: LEGOBATMAN 0x009d1054
-extern PC_FRAME_STATS g_unk009d1054;
 
 // name from the Mac build
 // FUNCTION: LEGOBATMAN 0x00529440
@@ -341,25 +333,26 @@ extern "C" void NudxFw_DrawFrameStats(f32 x, f32 y) {
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "FPS %3.1f", fps);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Scene Gobj drawn %d of %d",
-                   g_unk009d1054.scene_gobjs_drawn, g_unk009d1054.scene_gobjs);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs_drawn,
+                   (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Opaque Geoms drawn %d",
-                   g_unk009d1054.opaque_geoms_drawn);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).opaque_geoms_drawn);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Trans Geoms drawn %d",
-                   g_unk009d1054.trans_geoms_drawn);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).trans_geoms_drawn);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Total 3d geoms drawn %d",
-                   g_unk009d1054.geoms_drawn);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).geoms_drawn);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Total DIP calls %d",
-                   g_unk009d1054.indexed_primitive_calls);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).indexed_primitive_calls);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Total DP calls %d",
-                   g_unk009d1054.primitive_calls);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).primitive_calls);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Blank 3d Gobjs drawn %d",
-                   g_unk009d1054.blank_gobjs_drawn);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).blank_gobjs_drawn);
   NuQFntPopPrintMode();
   NuQFntPopCoordinateSystem();
   PcFrameStatsReset();
@@ -387,19 +380,14 @@ struct UnkD3DMatrix {
     m[15] = p;
   }
 };
-extern "C" void PCDeviceSetTransform(i32 state, const void *matrix);
 
 // FUNCTION: LEGOBATMAN 0x00529680
 extern "C" void PCDeviceSetWorldIdentity(void) {
   static UnkD3DMatrix identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
                                0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-  PCDeviceSetTransform(0x100, &identity);
+  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)0x100,
+                       (const _D3DMATRIX *)&identity);
 }
-
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
-
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
-extern "C" void PCDeviceSetTextureStageState(u32 stage, u32 type, u32 value);
 
 // FUNCTION: LEGOBATMAN 0x00529710
 void PCDeviceSetDefaultRenderStates(void) {
@@ -421,8 +409,8 @@ void PCDeviceSetDefaultRenderStates(void) {
   PCDeviceSetTexture(0, 0);
   PCDeviceSetTexture(1, 0);
   PCDeviceSetRenderState(0x16, 1);
-  PCDeviceSetTextureStageState(1, 1, 1);
-  PCDeviceSetTextureStageState(1, 4, 1);
+  PCDeviceSetTextureStageState(1, (_D3DTEXTURESTAGESTATETYPE)1, 1);
+  PCDeviceSetTextureStageState(1, (_D3DTEXTURESTAGESTATETYPE)4, 1);
 }
 
 // FUNCTION: LEGOBATMAN 0x005297e0
@@ -482,7 +470,8 @@ extern "C" void PcSetGammaContrast(f32 gamma) {
   PCDeviceSetGammaRamp((const _D3DGAMMARAMP *)ramp);
 }
 
-extern int g_unk009d5900;
+// GLOBAL: LEGOBATMAN 0x009d5900
+int g_unk009d5900;
 
 struct GammaRampView {
   unsigned short red[256];
@@ -630,7 +619,8 @@ void FUN_00529c00(void) { d3dCore.FUN_0052e160(); }
 // FUNCTION: LEGOBATMAN 0x00529c10
 i32 PcGetValue009d5900(void) { return g_unk009d5900; }
 
-extern void *g_unk009d58fc;
+// GLOBAL: LEGOBATMAN 0x009d58fc
+void *g_unk009d58fc;
 
 // FUNCTION: LEGOBATMAN 0x00529c20
 i32 PcGetValue009d58fc(void) { return ((i32)g_unk009d58fc); }

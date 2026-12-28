@@ -3,17 +3,21 @@
 #include "powerup_unk_api.h"
 
 #include "../gameapi/area_unk.h"
+#include "../gameapi/carrying_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gamemsg_unk.h"
 #include "../gameapi/gameobject_unk.h"
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/unk_00584780_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
+#include "unk_00431950_vars.h"
+#include "unk_005bd720_vars.h"
 #include "worldinfo_unk.h"
 #include <string.h>
 
@@ -24,20 +28,19 @@
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
-#include "../gameapi/menu_unk_api.h"
+#include "../gameapi/gamemenuall_api.h"
 #include "../gameapi/playeritems_unk_api.h"
 #include "../gameapi/scoremultiplier_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/unk_006334f0_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "gizforce_unk_api.h"
@@ -318,7 +321,8 @@ extern f32 REDBRICKPOSX;
 extern f32 REDBRICKPOSY;
 extern f32 PANEL_REDBRICKSCALE;
 extern f32 DrawRedBrickTime;
-extern i32 g_unk00aca420;
+// GLOBAL: LEGOBATMAN 0x00aca420
+extern i32 g_unkaca420;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern f32 RedBrickScale;
@@ -355,8 +359,6 @@ extern i32 g_unk00aca430;
 extern i32 g_unk00965318[];
 // GLOBAL: LEGOBATMAN 0x009cca78
 extern f32 CoinTotalScale;
-// GLOBAL: LEGOBATMAN 0x00ab0898
-extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00ab0858
 extern i32 SuperStoryScore;
 // GLOBAL: LEGOBATMAN 0x00ab0870
@@ -367,6 +369,7 @@ u32 g_unkab0880;
 extern i32 BonusWinFlag;
 // GLOBAL: LEGOBATMAN 0x00960314
 extern i32 BonusWinner;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab0854
@@ -454,8 +457,8 @@ void EndScoreMessage(Unk48bf70Msg *message) {
 // from saga-pc legogame/gizmopickup.cpp (EndRedBrickMessage)
 // FUNCTION: LEGOBATMAN 0x0048c8e0
 static void FUN_0048c8e0(void *message) {
-  if (g_unk00aca420 != 0) {
-    g_unk00aca420 = 2;
+  if (g_unkaca420 != 0) {
+    g_unkaca420 = 2;
   }
   RedBrickScale = 2.0f;
   GameAudio_PlaySfx(0x39, 0, 0, 0);
@@ -463,11 +466,6 @@ static void FUN_0048c8e0(void *message) {
   GameCam_Judder((GAMECAMERA_s *)((char *)GameCam), -0.2f, 0, 0);
 }
 
-struct CoinPickupType {
-  i16 first_model_id;
-  u16 score;
-  char pad4[56];
-};
 struct CoinPlayerView {
   char pad0[0x1fc];
   u8 flags_1fc;
@@ -483,7 +481,9 @@ struct CoinObjView {
   CoinMultPacket *packet;
 };
 struct CHEAT_s;
-extern CoinPlayerView *g_unkab3960[2];
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 extern f32 DoubleScoreTime;
 extern f32 g_unk00acd9c4[2];
 extern f32 STATSPOSY;
@@ -495,10 +495,46 @@ extern f32 g_unk009652c8;
 extern f32 g_unk0096530c;
 extern f32 DrawCoinTotalTime;
 extern f32 DrawBuildUpTime;
-struct StatusMiniKitRow64;
-extern StatusMiniKitRow64 g_unk0093e358[];
+struct PupPickupView;
+void Pup_CollectCoin(void *world, PupPickupView *pickup, int type, void *object,
+                     int flags);
+void FUN_0048e440(void *world, PupPickupView *pickup, int type, void *object,
+                  int flags);
+void Pup_CollectHeart(void *world, PupPickupView *pickup, int type,
+                      void *object, int flags);
+void FUN_0048e4a0(void *world, PupPickupView *pickup, int type, void *object,
+                  int flags);
+// GLOBAL: LEGOBATMAN 0x0093e348
+GIZMOPICKUPTYPE_s g_unk0093e348[10] = {
+    {"Silver Coin", 0, 0, 115, 4, 64, 0, 150, 10, 0.045f, 0.045f, 10.0f, 0.0f,
+     0, (void (*)(void *, char *, i32, char *, i32))Pup_CollectCoin, -1, -1,
+     -1},
+    {"Gold Coin", 0, 0, 103, 4, 64, 0, 158, 100, 0.045f, 0.045f, 10.0f, 0.0f, 0,
+     (void (*)(void *, char *, i32, char *, i32))Pup_CollectCoin, -1, -1, -1},
+    {"Blue Coin", "PickupCoinB", 0, 98, 4, 64, 0, 166, 1000, 0.045f, 0.045f,
+     6.0f, 0.0f, FUN_0048bf10,
+     (void (*)(void *, char *, i32, char *, i32))Pup_CollectCoin, 4, -1, -1},
+    {"Purple Coin", "PickupCoinB", 0, 112, 4, 64, 0, 184, 10000, 0.045f, 0.045f,
+     6.0f, 0.0f, FUN_0048bf40,
+     (void (*)(void *, char *, i32, char *, i32))Pup_CollectCoin, 4, -1, -1},
+    {"Minikit", "MK-Appear", 0, 109, 0, 69, 0, 173, 0, 0.125f, 0.15f, 2.0f,
+     0.05f, 0, (void (*)(void *, char *, i32, char *, i32))FUN_0048e440, 13,
+     174, 175},
+    {"Heart", 0, 0, 104, 0, 130, 0, 170, 0, 0.1f, 0.08f, 4.0f, 0.0f, 0,
+     (void (*)(void *, char *, i32, char *, i32))Pup_CollectHeart, -1, -1, -1},
+    {"Red Brick", "MK-Appear", 0, 114, 0, 73, 0, 180, 0, 0.12f, 0.06f, 2.0f,
+     0.1f, 0, (void (*)(void *, char *, i32, char *, i32))FUN_0048e4a0, 9, -1,
+     -1},
+    {"Charkit", "MK-Appear", "MK-Pickup", 99, 0, 33, 0, 177, 0, 0.125f, 0.15f,
+     2.0f, 0.05f, 0, FUN_0048bd00, 13, -1, -1},
+    {"Torpedo", 0, 0, 116, 0, 2, 0, 108, 0, 0.1f, 0.1f, 5.0f, 0.0f, 0, 0, -1,
+     -1, -1},
+    {"Power Up", "MK-Appear", 0, 117, 0, 1, 0, 178, 0, 0.125f, 0.125f, 2.0f,
+     0.05f, (void (*)(void *, char *))Pup_UpdatePowerUp, Pup_CollectPowerUp, -1,
+     179, -1}};
 extern i32 g_unk009cca68;
-extern i32 g_unk009c5a04;
+// GLOBAL: LEGOBATMAN 0x009c5a04
+extern i32 g_9c5a04;
 extern i32 g_unk009c5a00;
 extern i32 g_unk00960b0c;
 struct CHEAT_s;
@@ -521,10 +557,10 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
   if (object != 0) {
     player_index = ((CoinObjView *)object)->player_index;
   } else {
-    player0_active =
-        g_unkab3960[0] != 0 && (g_unkab3960[0]->flags_1fc & 0x80) != 0;
-    player1_active =
-        g_unkab3960[1] != 0 && (g_unkab3960[1]->flags_1fc & 0x80) != 0;
+    player0_active = ((CoinPlayerView **)Player)[0] != 0 &&
+                     (((CoinPlayerView **)Player)[0]->flags_1fc & 0x80) != 0;
+    player1_active = ((CoinPlayerView **)Player)[1] != 0 &&
+                     (((CoinPlayerView **)Player)[1]->flags_1fc & 0x80) != 0;
     if (player0_active && player1_active) {
       player_index = qrand() / 32768;
     } else if (player0_active) {
@@ -569,8 +605,7 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
     target_scale = PANEL_COINSCALE_END;
   }
   target.z = 1.0f;
-  model_id = ((CoinPickupType *)&g_unk0093e358)[type_index].first_model_id +
-             model_variant;
+  model_id = g_unk0093e348[type_index].model_id + model_variant;
   if (model_id == -1 || world->lev_objs[model_id].active == 0) {
     return;
   }
@@ -579,7 +614,7 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
   message.icon = (i16)model_id;
   message.special = &world->lev_objs[message.icon].special;
   message.player = (i8)player_index;
-  message.score = ((CoinPickupType *)&g_unk0093e358)[type_index].score;
+  message.score = g_unk0093e348[type_index].score;
   if (object != 0 && ((CoinObjView *)object)->packet != 0) {
     i32 req = 0;
     if (((u32)g_unk009cca68) & (1 << player_index)) {
@@ -594,7 +629,7 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
       req = ((CoinObjView *)object)->packet->multiplier;
     }
     if (req > 0) {
-      if (g_unk009c5a04 == 0 && g_unk009c5a00 == 0) {
+      if (g_9c5a04 == 0 && g_unk009c5a00 == 0) {
         multiplier = ((CoinObjView *)object)->packet->multiplier;
         message.score *= ((CoinObjView *)object)->packet->multiplier;
         ScoreMultiplier_IncrementMultiplier(object, 1, req, 0.5f);
@@ -680,7 +715,7 @@ void FUN_0048c970(nuvec_s *pos) {
     AddGameMsg((ADDGAMEMSG_s *)&msg);
     DrawRedBrickTime = 2.0f;
     if (*(i32 *)((char *)WORLD + 0x124) != -1)
-      g_unk00aca420 = 1;
+      g_unkaca420 = 1;
   }
 }
 
@@ -689,21 +724,15 @@ struct Unk48cae0Piece {
   i16 level;
   i16 pad;
 };
-extern f32 g_unk00a95ff0;
 struct SC_MINI;
-extern SC_MINI g_unk00ad10e0[];
 extern i32 g_unk00aca428;
 extern i32 g_unk00aca424;
-extern i32 GAMEDEMO;
 f32 NuFmod(f32 a, f32 b);
 void Hint_SetHintFromId(i32 id, i32 force, i32 allow_completed);
 i32 RotDiff(u16 current, u16 target);
 
-// GLOBAL: LEGOBATMAN 0x00851bb8
-extern const f64 g_unk00851bb8;
 // GLOBAL: LEGOBATMAN 0x009c8f30
 f32 g_unk009c8f30;
-extern i32 GAMEDEMO;
 
 struct CoinPartViewImpact {
   char pad0[0x30];
@@ -745,18 +774,21 @@ void FUN_0048cae0(nuvec_s *position, char *name, u16 rotation) {
     *(u8 *)(queued + 0x102) = 5;
     *(u16 *)(queued + 0xe2) =
         RotDiff(*(u16 *)(((char *)GameCam) + 0x1fc), rotation);
-    *(u16 *)(queued + 0xfa) =
-        RotDiff(*(u16 *)(queued + 0xe2),
-                (u16)(NuFmod(g_unk00a95ff0, 4.0f) * 0.25 * 65536.0));
+    *(u16 *)(queued + 0xfa) = RotDiff(
+        *(u16 *)(queued + 0xe2),
+        (u16)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0));
   }
   DrawMiniKitTime = 2.0f;
   if (area_id != -1 && ((u8 *)Game_)[area_id * 12 + 0x77dd] < 10) {
     if (NuStrLen(name) <= 8) {
-      NuStrCpy(((Unk48cae0Piece *)&g_unk00ad10e0)[g_unk00aca428].name, name);
+      NuStrCpy(
+          ((Unk48cae0Piece *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].name,
+          name);
     } else {
-      ((Unk48cae0Piece *)&g_unk00ad10e0)[g_unk00aca428].name[0] = 0;
+      ((Unk48cae0Piece *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].name[0] =
+          0;
     }
-    ((Unk48cae0Piece *)&g_unk00ad10e0)[g_unk00aca428].level =
+    ((Unk48cae0Piece *)((SC_MINI *)&g_unk00ad10e0))[g_unk00aca428].level =
         *(i16 *)((char *)WORLD + 0x120);
     ++g_unk00aca428;
     ++g_unk00aca424;
@@ -791,8 +823,7 @@ void PartImpact_Coin(PART_s *part) {
       if (speed > 1.5f) {
         speed = 1.5f;
       }
-      speed = NuSinApprox(
-          0x4000 - (i32)((g_unk00851bb8 - speed) / g_unk00851bb8 * -16384.0));
+      speed = NuCosApprox((i32)(16384.0 * ((1.5 - speed) / 1.5)));
       if (GAMEDEMO != 0) {
         PlaySfxAndSetVolume("PickupCoin", &p->position, speed);
         g_unk009c8f30 = 0.1f;
@@ -908,9 +939,6 @@ struct Unk48d2c0Add {
   u32 padd4;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
-f32 g_unk0093e53c = 0.1f;
-f32 g_unk0093e55c;
 extern f32 AreaPickupGravity;
 
 void PartCollide_2D(PART_s *part);
@@ -921,9 +949,9 @@ int Unk_004fdf00(numtx_s *mtx);
 void FUN_0048d2c0(void *a, void *b, f32 c, f32 d, i32) {
   Unk48d2c0Add p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
-  p = (*(Unk48d2c0Add *)&Default_ADDPART);
-  p.f14 = g_unk0093e53c * 4.0;
-  p.f18 = 4.0 * g_unk0093e55c;
+  p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
+  p.f14 = g_unk0093e348[8].f14 * 4.0;
+  p.f18 = 4.0 * g_unk0093e348[8].f34;
   p.matrix = a;
   p.velocity = b;
   p.f28 = 0x6c;
@@ -967,8 +995,6 @@ void AddOffsetToVec80(char *obj);
 void PartUpdate_Heart(struct Unk00636080Obj *o);
 void PartCollide_2D(PART_s *part);
 void PartCollide_3D(PART_s *part);
-f32 g_unk0093e488 = 0.1f;
-f32 g_unk0093e4a8 = 0.0f;
 
 // FUNCTION: LEGOBATMAN 0x0048d480
 void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
@@ -977,9 +1003,9 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
   if (a == 0) {
     return;
   }
-  p = (*(Unk48d2c0Add *)&Default_ADDPART);
-  p.f14 = g_unk0093e488 * d;
-  p.f18 = d * g_unk0093e4a8;
+  p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
+  p.f14 = g_unk0093e348[5].f14 * d;
+  p.f18 = d * g_unk0093e348[5].f34;
   p.gravity = AreaPickupGravity;
   p.matrix = b;
   p.velocity = c;
@@ -1089,15 +1115,13 @@ u32 GizmoPickups_TotalScore(void *world);
 u32 GizmoBlowups_TotalScore(void *world);
 u32 GizBuildIts_TotalScore(void *world);
 
-f32 g_unk0093e578 = 0.125f;
-f32 g_unk0093e598;
 // FUNCTION: LEGOBATMAN 0x0048d870
 void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32) {
   Unk48d2c0Add p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
-  p = (*(Unk48d2c0Add *)&Default_ADDPART);
-  p.f14 = g_unk0093e578 * c;
-  p.f18 = g_unk0093e598 * c;
+  p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
+  p.f14 = g_unk0093e348[9].f14 * c;
+  p.f18 = g_unk0093e348[9].f34 * c;
   p.gravity = AreaPickupGravity;
   p.matrix = a;
   p.velocity = b;
@@ -1198,7 +1222,6 @@ extern i32 MAXPARTS;
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern i8 (*g_unk00936e68)[4];
-extern i32 g_unk009c59d4;
 struct CHEAT_s;
 
 struct HeartPlayerView {
@@ -1263,7 +1286,8 @@ i32 ReleaseHearts(void) {
   }
   chance = (missing_hitpoints << 16) / total_hitpoints;
   if (Cheat_IsOn(&Cheat[53])) {
-    adjustment = ((i8(*)[4])(*(i8 **)&g_unk00936e68))[g_unk009c59d4][1];
+    adjustment =
+        ((i8(*)[4])(*(i8 **)&g_unk00936e68))[adaptivedifficulty.f_0_2][1];
     if (adjustment == 1) {
       chance /= 2;
     } else if (adjustment == -1) {
@@ -1312,20 +1336,6 @@ extern "C" i32 IsACoinType(i32 type) {
   return 0;
 }
 
-struct Unk0093e348 {
-  char pad0[0xd];
-  u8 random_model_count;
-  char pade;
-  u8 disabled;
-  i16 first_model_id;
-  u16 score;
-  f32 radius;
-  char pad18[0x34 - 0x18];
-  f32 height;
-  char pad38[0x3c - 0x38];
-};
-extern Unk0093e348 g_unk0093e348[];
-
 // FUNCTION: LEGOBATMAN 0x0048de90
 void FUN_0048de90(i32 coins, u8 *counts) {
   i32 i;
@@ -1345,7 +1355,6 @@ void FUN_0048de90(i32 coins, u8 *counts) {
 struct CHEAT_s;
 extern f32 DoubleScoreTime;
 extern i8 (*g_unk00936e68)[4];
-extern i32 g_unk009c59d4;
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 struct Unk0048df00Obj {
   char pad0[0x54];
@@ -1385,7 +1394,7 @@ u32 FUN_0048df00(Unk0048df00Obj *obj, i32 type) {
     break;
   }
   if (Cheat_IsOn(&Cheat[53])) {
-    i32 m = (*(i8 **)&g_unk00936e68)[g_unk009c59d4 * 4];
+    i32 m = (*(i8 **)&g_unk00936e68)[adaptivedifficulty.f_0_2 * 4];
     if (m == 1) {
       amount += amount;
     } else if (m == -1) {
@@ -1413,8 +1422,6 @@ u32 FUN_0048df00(Unk0048df00Obj *obj, i32 type) {
   }
   return amount;
 }
-
-extern i32 ChallengeMode;
 
 i32 Arcade_GetMode(u32 *flags);
 
@@ -1584,20 +1591,20 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
                   f32 scale, i32) {
   Unk48d2c0Add params;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  Unk0093e348 *type = &g_unk0093e348[type_id];
-  i32 model = type->first_model_id;
-  if (type->random_model_count > 0) {
-    model += qrand() / (0xffff / type->random_model_count + 1);
+  GIZMOPICKUPTYPE_s *type = &g_unk0093e348[type_id];
+  i32 model = type->model_id;
+  if (type->variants > 0) {
+    model += qrand() / (0xffff / type->variants + 1);
   }
   if (world->lev_objs[model].active == 0) {
     return;
   }
-  params = (*(Unk48d2c0Add *)&Default_ADDPART);
+  params = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
   params.matrix = position;
   params.velocity = velocity;
   params.f28 = model;
-  params.f14 = type->radius * scale;
-  params.f18 = type->height * scale;
+  params.f14 = type->f14 * scale;
+  params.f18 = type->f34 * scale;
   params.gravity = AreaPickupGravity;
   params.special = &world->lev_objs[model].special;
   params.flags = 0x56;
@@ -1652,7 +1659,7 @@ void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused,
   u8 counts[10];
   nuvec_s target;
   f32 target_scale;
-  Unk0093e348 *pickup;
+  GIZMOPICKUPTYPE_s *pickup;
   ADDGAMEMSG message;
   if (coins == 0) {
     return;
@@ -1709,11 +1716,11 @@ void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused,
   for (i = 0; i < 4; ++i) {
     type = CoinTab[i];
     pickup = &g_unk0093e348[type];
-    base_model = pickup->first_model_id;
+    base_model = pickup->model_id;
     for (j = 0; j < counts[type]; ++j) {
       model = base_model;
-      if (pickup->random_model_count > 0) {
-        model += qrand() / (0xffff / pickup->random_model_count + 1);
+      if (pickup->variants > 0) {
+        model += qrand() / (0xffff / pickup->variants + 1);
       }
       if (world->lev_objs[model].active == 0 || player == -1) {
         continue;

@@ -2,6 +2,7 @@
 // keyword parsers (keyword table 0x00936288); between pcbatman.cpp and
 // pcapi.cpp by link order, file name unproven.
 
+#include "../gameapi/charconfig_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
@@ -23,12 +24,6 @@ struct CHARCONFIG_RUNTIME_s {
   u8 security_guard;  // 0x234
   u8 security_access; // 0x235
 };
-
-struct CHARCONFIG_s {
-  CHARCONFIG_RUNTIME_s *runtime;
-};
-
-extern CHARCONFIG_s charconfig;
 
 // FUNCTION: LEGOBATMAN 0x0041d020
 void CC_variant(NUFPAR *parser) {
@@ -66,14 +61,14 @@ extern i32 g_unk00936e38;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x009c5a04
-extern i32 g_unk009c5a04;
+extern i32 g_9c5a04;
 
 // Name from the Mac order (after CC_security_access); same shape there.
 // FUNCTION: LEGOBATMAN 0x0041d190
 i32 InitDefaultGame(void) {
   i32 ok = 0;
   if (g_unk00936e38 == 0) {
-    g_unk009c5a04 = 0;
+    g_9c5a04 = 0;
     g_unk00936e34 = 1;
     g_unk009c5a00 = 0;
     ok = 1;

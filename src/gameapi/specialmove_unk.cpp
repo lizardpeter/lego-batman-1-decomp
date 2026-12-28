@@ -8,10 +8,12 @@
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "anim_unk.h"
+#include "characters_unk_vars.h"
 #include "contextopponent_unk.h"
 #include "gameapi_types.h"
 #include <string.h>
@@ -19,11 +21,9 @@
 #include "../batman/creaturecrate_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "characters_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -140,7 +140,6 @@ typedef struct GCDATA_s {
 } GCDATA;
 
 struct GAMECHARACTERDATA_s;
-extern GAMECHARACTERDATA_s *GCDataList;
 
 // FUNCTION: LEGOBATMAN 0x0062df90
 static void SpecialMove_ConfigParticipant(NUFPAR *parser, u32 *bits,
@@ -228,7 +227,7 @@ struct SPECIALMOVEFIXUP_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00acd804
-i32 SpecialMoveCount;
+static i32 SpecialMoveCount;
 
 // FUNCTION: LEGOBATMAN 0x0062e360
 void SpecialMoves_Configure(char *filename, variptr_u *buffer,

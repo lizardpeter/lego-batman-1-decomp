@@ -21,13 +21,11 @@
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "players_unk_api.h"
 #include "unk_004db8b0_api.h"
 
@@ -109,7 +107,7 @@ typedef struct LEVERPROGRESS_s {
 } LEVERPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00960050
-char *Lever_OutputName = "Down";
+static char *Lever_OutputName = "Down";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void PlatOnOff(i32 index, i32 enabled);

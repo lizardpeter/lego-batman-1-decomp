@@ -1,10 +1,15 @@
 #pragma once
 
+#include "../batman/game_deb_unk_vars.h"
+#include "../batman/text_unk_vars.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nulist.h"
 #include "../nu2api/numath/nuvec.h"
 #include "cheat_types.h"
+#include "gameliball_vars.h"
+#include "unk_005cf5c0_vars.h"
+#include "timer_unk.h"
 
 struct ChainNodeB;
 struct PLAYERITEMTYPE_s;
@@ -196,22 +201,38 @@ struct GAMEMENU_s {
 };
 
 struct GIZMOPICKUPTYPE_s {
-  u8 pad_0x0[0x4];
-  char *sfx;
-  u8 pad_0x8[0x4];
-  char code;
-  u8 variants;
-  u8 flags;
-  u8 pad_0xf[0x3];
-  u16 score;
+  char *name;        // 0x00
+  char *sfx;         // 0x04
+  char *collect_sfx; // 0x08
+  char code;         // 0x0c
+  u8 variants;       // 0x0d
+  u8 flags;          // 0x0e
+  u8 disabled;       // 0x0f
+  i16 model_id;      // 0x10, the first of the variants
+  u16 score;         // 0x12
   f32 f14;
   f32 f18;
   f32 f1c;
-  u8 pad_0x20[0xc];
-  i16 debris;
-  u8 pad_0x2e[0x6];
+  f32 f20;
+  void (*update)(void *pickup, char *context); // 0x24
+  void (*collect)(void *pickup, char *context, i32 type, char *player,
+                  i32 player_index); // 0x28
+  i16 debris;                        // 0x2c
+  i16 overlay_model_id;              // 0x2e
+  i16 overlay_model_id2;             // 0x30
+  u8 pad_0x32[0x2];
   f32 f34;
   f32 f38;
+};
+struct GIZMOPICKUPSYS_s {
+  GIZMOPICKUPTYPE_s *types; // 0x00
+  u8 *coin_types;           // 0x04
+  u16 count;                // 0x08
+  i8 type_a;                // 0x0a
+  i8 type_b;                // 0x0b
+  i8 type_c;                // 0x0c
+  i8 type_d;                // 0x0d
+  i8 type_e;                // 0x0e
 };
 
 typedef struct HINT { // size 0x1c
@@ -239,22 +260,16 @@ typedef struct HINT { // size 0x1c
   f32 cooldown;     // 0x18
 } HINT;
 
-typedef struct HINTSYS { // size 0x20
-
-  union { // size 0x4
-    u8 unknown_0[4];
-    void (*draw_fn)(HINT *, i32);
-  }; // 0x00
-
-  HINT *hints;         // 0x04
-  HINT *active_hint;   // 0x08
-  u8 unknownc;         // 0x0c
-  u8 state;            // 0x0d
-  u8 unknowne[2];      // 0x0e
-  u32 *save_bits;      // 0x10
-  i32 save_word_count; // 0x14
-  f32 display_elapsed; // 0x18
-  f32 alpha;           // 0x1c
+typedef struct HINTSYS { // size 0x1c
+  HINT *hints;           // 0x00
+  HINT *active_hint;     // 0x04
+  u8 unknownc;           // 0x08
+  u8 state;              // 0x09
+  u8 unknowne[2];        // 0x0a
+  u32 *save_bits;        // 0x0c
+  i32 save_word_count;   // 0x10
+  f32 display_elapsed;   // 0x14
+  f32 alpha;             // 0x18
 } HINTSYS;
 
 struct PLAYERITEM_s {
@@ -274,17 +289,12 @@ typedef struct PLAYERSTARTENTRY_s {
   u16 pade;
 } PLAYERSTARTENTRY;
 
+struct Unk0040c390Obj;
 typedef struct SHARDSYS_s {
-  i16 *list; // 0x00, -1 terminated
-  u8 pad4[4];
-  i32 count; // 0x08
+  i16 *list;                                              // 0x00, -1 terminated
+  void (*colour)(struct Unk0040c390Obj *shard, u32 *out); // 0x04
+  i32 count;                                              // 0x08
 } SHARDSYS;
-
-struct TERRSURFACE_s {
-  f32 f0;
-  u32 flags; // 0x04
-  u32 pad8[5];
-};
 
 struct Unk5e7600Ent {
   i32 a;
@@ -344,21 +354,19 @@ typedef unsigned int u32;
 
 extern EDANIM_PARAM AnimParams[64];
 extern GIZMOPICKUPSYS_s *GizmoPickupSys;
+// GLOBAL: LEGOBATMAN 0x00ac6f20
 extern HINTSYS hintsys;
-extern char *g_unk00936e70;
+extern char *g_unk00936e6c[5];
 extern f32 DAT_00850fac;
 extern f32 MenuAlpha;
 extern f32 STATSPOSY;
 extern f32 default_path_heighttol;
 extern f32 g_unk00851124;
 extern f32 g_unk0095e22c;
-extern f32 g_unk00a95ff0;
-extern f32 g_unk00a96060;
 extern f32 g_unk00a97d4c;
 extern f32 memcard_deletemessage_delay;
 extern f32 memcard_formatmessage_delay;
 extern i16 g_unk00960a2c[];
-extern i16 g_unk009618d0;
 extern i32 *IndGrassClumpsUsed;
 extern i32 BonusArea;
 extern i32 BonusWinFlag;
@@ -378,7 +386,6 @@ extern i32 edgra_clumps_used;
 extern i32 edgra_ind_clumps_used;
 extern i32 edgra_page_on[8];
 extern i32 edgra_page_used[8];
-extern i32 g_a96070;
 extern i32 GAMEPAD_SKIP;
 extern i32 g_unk0095f834;
 extern i32 g_unk00960478;
@@ -393,12 +400,7 @@ extern i32 GameMenuLevel;
 extern i32 g_unk009c5a00;
 extern i32 g_unk009c9f50;
 extern i32 g_unk009c9f54;
-extern i32 g_unk009e8954[8];
 extern i32 g_unk009e89a8;
-extern i32 g_unk009f78a0[8];
-extern i32 g_unk00a0fa1c[8];
-extern i32 g_unk00a28cb0;
-extern i32 g_unk00a29550;
 extern i32 PLAYERCOUNT;
 extern i32 g_unk00aca428;
 extern i32 g_unk00acb110;
@@ -427,7 +429,22 @@ extern u8 (*g_unk00ad68ec)(char *name);
 extern u8 *Game_CharacterSave;
 extern void *edgra_page_scene[8];
 
+// What the game keeps of a level of the current area. Names of the form
+// f_<offset> are made up.
+typedef struct LEVELPROGRESS_s { // size 0x2e90
+  u8 scene_progress[0x2800];     // 0x0000
+  u32 flags;                     // 0x2800: 1 completed
+  u8 pad_2804[0x10];
+  f32 f_2814; // 0x2814
+  u8 pad_2818[0xc];
+  u32 f_2824; // 0x2824
+  u8 pad_2828[0x654];
+  u32 debris_off[4]; // 0x2e7c
+  u8 pad_2e8c[4];
+} LEVELPROGRESS;
+
 typedef struct CHARCONTEXTINFO_s {
-  u8 pad0[8];
+  char *name;
+  i32 f_4;
   unsigned __int64 flags; // 0x08, 0x10: the context owns the animation
 } CHARCONTEXTINFO;

@@ -3,6 +3,7 @@
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "doors_unk_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x006162c0
 static f32 NuSinApprox(i32 angle);
@@ -17,7 +18,6 @@ void Unk_InlineUser_006162c0(f32 *v, f32 a, i32 i) {
 }
 
 #include <string.h>
-extern char g_unk00acb130[0x540];
 
 // FUNCTION: LEGOBATMAN 0x00616390
-void FUN_00616390(void) { memset(g_unk00acb130, 0, 0x540); }
+void FUN_00616390(void) { memset(MiniCam.f_0, 0, 0x540); }

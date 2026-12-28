@@ -4,14 +4,19 @@
 
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
+#include "../gameapi/terrsurface.h"
+#include "../gameapi/unk_00584780_vars.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "batman_types.h"
+#include "gameobjects_unk_vars.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
@@ -24,10 +29,8 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "aiconditions_unk_api.h"
 #include "move_unk_api.h"
 #include "players_unk_api.h"
@@ -46,10 +49,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // Both tables are 0x1c-byte entries tested at +0x9623cc / +0x96274c, 0x380
 // (32 entries) apart; the +4 flags offset (and so both bases) is assumed.
 
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern TERRSURFACE_s TerSurface[32];
-// GLOBAL: LEGOBATMAN 0x00962748
-extern TERRSURFACE_s TerLayer[17];
 // GLOBAL: LEGOBATMAN 0x009e81c4
 extern "C" f32 EShadY; // C data in terrain.c (Mac: _EShadY)
 // GLOBAL: LEGOBATMAN 0x009ca98c
@@ -278,7 +277,6 @@ struct TdAddPart {
   u16 padd6;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
 extern f32 FRAMETIME;
@@ -286,7 +284,6 @@ void PartCollide_3D(PART_s *part);
 i32 PartDraw_ThermalDetonator(PART_s *part);
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
-extern nuvec_s v000;
 // Reached through the 0x401cb2 jump thunk (MakeThrowVector at 0x4c36a0).
 
 // Throws a thermal detonator from the object's locator: aimed at a target
@@ -297,7 +294,7 @@ void FUN_004fa390(GameObject_s *object) {
   nuvec_s origin;
   nuvec_s centre;
   nuvec_s velocity;
-  TdAddPart params = (*(TdAddPart *)&Default_ADDPART);
+  TdAddPart params = (*(TdAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   numtx_s matrix;
   void *target = NULL;
   i32 locator;
@@ -338,13 +335,13 @@ void FUN_004fa390(GameObject_s *object) {
   if (!(TAT(object, 0x1fc, u32) & 0x80) && TAT(object, 0x9db, u8) == 0x2e) {
     if (TAT(object, 0x9a8, char *) != NULL) {
       MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
-                      (f32 *)(TAT(object, 0x9a8, char *) + 0x80), (f32 *)&v000,
-                      2.0f, -5.0f);
+                      (f32 *)(TAT(object, 0x9a8, char *) + 0x80),
+                      (f32 *)&g_unk00ab056c.v000_2, 2.0f, -5.0f);
       goto done;
     } else if (TAT(object, 0x9ac, char *) != NULL) {
       MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
-                      (f32 *)(TAT(object, 0x9ac, char *) + 0x58), (f32 *)&v000,
-                      2.0f, -5.0f);
+                      (f32 *)(TAT(object, 0x9ac, char *) + 0x58),
+                      (f32 *)&g_unk00ab056c.v000_2, 2.0f, -5.0f);
       target = TAT(object, 0x9ac, void *);
       goto done;
     }
@@ -412,7 +409,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
   f32 speed;
   f32 cur;
   f32 hi;
-  TdAddPart params = (*(TdAddPart *)&Default_ADDPART);
+  TdAddPart params = (*(TdAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   i32 blocked;
@@ -457,7 +454,8 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
       if (target != NULL) {
         if (t < 0.0f || (t == 0.0f && mode == 1)) {
           MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
-                          (f32 *)(target + 0x80), (f32 *)&v000, speed, -7.5f);
+                          (f32 *)(target + 0x80), (f32 *)&g_unk00ab056c.v000_2,
+                          speed, -7.5f);
         } else if (t == 0.0f) {
           velocity.z = -(3.0 * NuSinApprox(TAT(object, 0x5a, u16) + 0x4000) +
                          TAT(object, 0x70, f32));
@@ -531,7 +529,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
   nuvec_s movement;
   nuvec_s origin;
   nuvec_s centre;
-  TdAddPart params = (*(TdAddPart *)&Default_ADDPART);
+  TdAddPart params = (*(TdAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   PART_s *part;

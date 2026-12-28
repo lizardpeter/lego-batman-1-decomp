@@ -11,6 +11,7 @@
 
 #include "unk_00528e10_api.h"
 #include "unk_00693bf0_api.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00694350
@@ -115,10 +116,6 @@ extern "C" long __stdcall D3DXCompileShader(
     const char *function_name, const char *profile, u32 flags,
     D3dxBuffer **shader, D3dxBuffer **errors, ID3DXConstantTable **constants);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" void PCDeviceCreateVertexShader(const unsigned long *function,
-                                           IDirect3DVertexShader9 **shader);
-extern "C" void PCDeviceCreatePixelShader(const unsigned long *function,
-                                          IDirect3DPixelShader9 **shader);
 void NuShaderObjectInit(NUSHADEROBJECT *shader, const u32 *key, i32 index,
                         const char *vertex_source, i32 vertex_length,
                         const char *pixel_source, i32 pixel_length,
@@ -861,14 +858,14 @@ bool ShaderManagerHLSL::CreateShader(ShaderMtlDescFilter *filter, bool c,
 }
 
 // FUNCTION: LEGOBATMAN 0x006950d0
-ShaderManagerTemplate::ShaderManagerTemplate() {
+inline ShaderManagerTemplate::ShaderManagerTemplate() {
   unk_163788 = 0;
   unk_163784 = -1;
   elems[0].AddRef();
 }
 
 // FUNCTION: LEGOBATMAN 0x00695120
-ShaderManagerTemplate::~ShaderManagerTemplate() {}
+inline ShaderManagerTemplate::~ShaderManagerTemplate() {}
 
 // FUNCTION: LEGOBATMAN 0x00695140
 bool ShaderManagerTemplate::CreateShader(ShaderMtlDescFilter *, bool,
@@ -880,6 +877,12 @@ bool ShaderManagerTemplate::CreateShader(ShaderMtlDescFilter *, bool,
 void ShaderManagerTemplate::AdaptDescriptor(AdaptDesc *, AdaptMaterial *) {}
 
 // SYNTHETIC: LEGOBATMAN 0x00695160 ShaderManagerTemplate::`scalar deleting destructor'
+
+// The copies of the constructor and the destructor are in this file; what uses
+// them here is not known.
+void Unk_InlineUser_ShaderManagerTemplate() {
+  delete new ShaderManagerTemplate;
+}
 
 // FUNCTION: LEGOBATMAN 0x006951a0
 void Unk_006951a0(void) {}

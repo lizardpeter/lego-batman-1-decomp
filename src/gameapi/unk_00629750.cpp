@@ -9,17 +9,15 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "apiobject_unk_vars.h"
 #include "gizmo_unk.h"
 #include "timer_unk.h"
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "carrying_unk_api.h"
 #include "edtools/edfile_unk_api.h"
@@ -86,15 +84,12 @@ typedef struct SECURITYDOORPROGRESS_s {
 } SECURITYDOORPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00964b08
-char *SecurityDoor_OutputName = "Opened";
+static char *SecurityDoor_OutputName = "Opened";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void PlatOnOff(i32 index, i32 enabled);
 
-typedef struct SECURITYDOORTYPE_s {
-  char *name;
-  u8 pad4[0x8c - 4];
-} SECURITYDOORTYPE;
+#include "unk_00629750_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00acd774
 static SECURITYDOORTYPE *SecurityDoorTypes = 0;
@@ -103,13 +98,14 @@ i32 g_unk00964b04 = -1;
 
 // FUNCTION: LEGOBATMAN 0x00629810
 void SecurityDoorType_SetTable(SECURITYDOORTYPE *types) {
+  // GLOBAL: LEGOBATMAN 0x00acd774
   SecurityDoorTypes = types;
   g_unk00964b04 = -1;
   if (types != 0) {
     i32 i = 0;
     if (types->name != 0) {
       do {
-        if (types[i].pad4[0x44 - 4] & 2) {
+        if (types[i].flags & 2) {
           g_unk00964b04 = i;
           return;
         }
@@ -423,10 +419,6 @@ extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm;
 struct APICHARSYS_s;
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
-// GLOBAL: LEGOBATMAN 0x00acd774
-char *g_unk00acd774;
 // GLOBAL: LEGOBATMAN 0x00961ae4
 extern i16 g_unk00961ae4;
 // GLOBAL: LEGOBATMAN 0x00961ae8
@@ -537,7 +529,8 @@ static void FUN_00629fa0(char *o) {
       }
     }
   }
-  if ((*(u8 *)(*(i8 *)(o + 0x1ba) * 0x8c + 0x44 + g_unk00acd774) & 1) &&
+  if ((*(u8 *)(*(i8 *)(o + 0x1ba) * 0x8c + 0x44 + (char *)SecurityDoorTypes) &
+       1) &&
       (*(u16 *)(o + 0x16c) & 0x400)) {
     ResetMiniAnimPacket((MINIANIMPACKET_s *)(o + 0x194), g_unk00961b04);
   } else {
@@ -948,7 +941,6 @@ struct nuhspecial_s;
 struct APICHARACTERMODEL;
 struct SecCharSys_0062b540;
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void SetZeroLights(void);
 void SetLevelLights(void *set, f32 scale);
@@ -1325,13 +1317,10 @@ struct SecObj_0062b540 {
   SecCharEnt_0062b540 *ent;
 };
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 extern i16 DAT_00961ae0;
 
 extern i16 DAT_00961af8;
 extern i16 g_unk00961b00;
-extern char DAT_00853230[];
-extern char DAT_00853264[];
 
 // FUNCTION: LEGOBATMAN 0x0062b540
 static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
@@ -1341,14 +1330,14 @@ static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
   }
   *out1 = -1;
   *out2 = -1;
-  if (door->type == SecurityDoor_FindTypeIX(DAT_00853230)) {
+  if (door->type == SecurityDoor_FindTypeIX("LoveHearts")) {
     if (g_unk00961b00 != -1 && door->c1b8 >= 0 &&
         ((SecCharSys_0062b540 *)apicharsys)
                 ->ents[((SecCharSys_0062b540 *)apicharsys)->map[door->c1b8]]
                 .tab[g_unk00961b00] != 0) {
       *out1 = g_unk00961b00;
     }
-  } else if (door->type == SecurityDoor_FindTypeIX(DAT_00853264)) {
+  } else if (door->type == SecurityDoor_FindTypeIX("NoDoor")) {
     if (DAT_00961af8 != -1 && door->c1b8 >= 0 &&
         ((SecCharSys_0062b540 *)apicharsys)
                 ->ents[((SecCharSys_0062b540 *)apicharsys)->map[door->c1b8]]
@@ -1374,7 +1363,7 @@ static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
 // FUNCTION: LEGOBATMAN 0x0062b680
 static i32 FUN_0062b680(SecPlayer_0062b680 *pl, SecDoorView_0062b680 *door) {
   signed char t = door->type;
-  if (SecurityDoorTypes[t].pad4[0] != 0) {
+  if (SecurityDoorTypes[t].f_4 != 0) {
     SecChar_0062b680 *c = pl->l54->ch;
     if ((c->flags & 0x2000000) == 0 && c->c235 != t) {
       SecLink_0062b680 *l = pl->l1574;
@@ -1575,6 +1564,8 @@ i32 SteerTowardsTarget(SteerObj *o) {
 }
 
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern i32 g_unk00960e94;
 

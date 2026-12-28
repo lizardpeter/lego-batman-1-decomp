@@ -10,9 +10,10 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 
-#include "../nu2api/nuvp_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "gamepads_unk_api.h"
 #include "screen_unk_api.h"
+#include "screen_unk_vars.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -21,7 +22,6 @@ static f32 NuCosApprox(i32 angle);
 // FUNCTION: LEGOBATMAN 0x00670cf0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
 #include "fade_unk.h"
 
 // Mac: FadeSystem; starts with the FADEINFO_s handed to every fade.
@@ -97,12 +97,10 @@ static f32 NuSinApprox(i32 angle);
 i32 wait_till_next_frame;
 // GLOBAL: LEGOBATMAN 0x00a97d34
 extern i32 g_unk00a97d34;
-// GLOBAL: LEGOBATMAN 0x00a97da0
-extern i32 g_unk00a97da0;
 // GLOBAL: LEGOBATMAN 0x00968494
-i32 FRAMES_TO_WAIT = 1;
+static i32 FRAMES_TO_WAIT = 1;
 // GLOBAL: LEGOBATMAN 0x009684a8
-f32 SPINFADETIME = 1.0f;
+static f32 SPINFADETIME = 1.0f;
 
 // GLOBAL: LEGOBATMAN 0x00968498
 i32 g_unk00968498 = 1; // spin wipe mode
@@ -313,10 +311,10 @@ void StillScreenWipe::InitFade() {
     g_unk00a97d34 = 0;
     info->fade = 1.0f;
     info->rate = 2.0f;
-    if (g_unk00a97da0)
+    if (g_unk00a97d6c.f_34)
       NeedScreenGrab(1);
     else
-      g_unk00a97da0 = 1;
+      g_unk00a97d6c.f_34 = 1;
     wait_till_next_frame = FRAMES_TO_WAIT;
   }
   do {
@@ -356,10 +354,10 @@ void CrossFade::InitFade() {
     g_unk00a97d34 = 0;
     info->fade = 1.0f;
     info->rate = 2.0f;
-    if (g_unk00a97da0)
+    if (g_unk00a97d6c.f_34)
       NeedScreenGrab(1);
     else
-      g_unk00a97da0 = 1;
+      g_unk00a97d6c.f_34 = 1;
     wait_till_next_frame = FRAMES_TO_WAIT;
   }
   do {
@@ -402,10 +400,10 @@ void BlackCrossFade::InitFade() {
     g_unk00a97d34 = 0;
     info->fade = 0.0f;
     info->rate = 2.0f;
-    if (g_unk00a97da0)
+    if (g_unk00a97d6c.f_34)
       NeedScreenGrab(1);
     else
-      g_unk00a97da0 = 1;
+      g_unk00a97d6c.f_34 = 1;
     wait_till_next_frame = FRAMES_TO_WAIT;
   }
 }
@@ -535,10 +533,10 @@ void SpinWipe::InitFade() {
     g_unk00a97d34 = 0;
     info->fade = 0.0f;
     info->rate = 1.0f / SPINFADETIME;
-    if (g_unk00a97da0)
+    if (g_unk00a97d6c.f_34)
       NeedScreenGrab(1);
     else
-      g_unk00a97da0 = 1;
+      g_unk00a97d6c.f_34 = 1;
     wait_till_next_frame = FRAMES_TO_WAIT;
   }
   do {

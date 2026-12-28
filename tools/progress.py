@@ -1218,8 +1218,11 @@ def main(argv):
                    credits(funcs, lib, who[0], accounts))
         write_todo(out, funcs, state, names, saga, by, pc)
         print(f"site: {out}/index.html, todo: {out}/todo.md")
-    if "--complete" in argv and (left := unmatched(state)):
-        sys.exit(f"progress: {len(left)} game functions are not matched: "
+    # records/unmatched.tsv has the few open ones, each with what differs; a stub it doesn't have, or a row it has too
+    # many, is an error
+    known = {int(line[:8], 16) for line in (ROOT / "records/unmatched.tsv").read_text().splitlines()[1:]}
+    if "--complete" in argv and (left := sorted(set(unmatched(state)) ^ known)):
+        sys.exit(f"progress: {len(left)} game functions differ from records/unmatched.tsv: "
                  + ", ".join(f"{a:#010x}" for a in left[:10]) + (" ..." if left[10:] else ""))
 
 

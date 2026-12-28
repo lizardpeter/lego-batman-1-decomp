@@ -5,16 +5,19 @@
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include <stddef.h>
 
 #include "../batman/killobj_unk_api.h"
 #include "../batman/players_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
+#include "characters_unk_vars.h"
 #include "gamepads_unk_api.h"
+#include "terrsurface.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00631020
@@ -35,7 +38,6 @@ struct GCData00631be0 {
 };
 
 struct GAMECHARACTERDATA_s;
-extern GAMECHARACTERDATA_s *GCDataList;
 i32 GameAudio_GetSfxId(i32 id);
 
 struct Unk631040Inner {
@@ -164,12 +166,6 @@ struct Unk631120Obj {
   i16 f15b0; // 0x15b0
 };
 
-struct Unk631120ClimbType {
-  u32 flags;
-  char pad[24];
-};
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern Unk631120ClimbType ClimbTypes[];
 // GLOBAL: LEGOBATMAN 0x00960588
 extern i32 g_unk00960588;
 // GLOBAL: LEGOBATMAN 0x00960574
@@ -207,7 +203,7 @@ void Hint_SetComplete(i32 id);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 
 #define UNK631120_CLIMB_200(o)                                                 \
-  ((o)->b251 >= 0 && (o)->b251 < 0x20 && (ClimbTypes[(o)->b251].flags & 0x200))
+  ((o)->b251 >= 0 && (o)->b251 < 0x20 && (TerSurface[(o)->b251].flags & 0x200))
 
 // FUNCTION: LEGOBATMAN 0x00631120
 void FUN_00631120(Unk631120Obj *obj) {
@@ -323,6 +319,7 @@ struct WORLDINFO_s {
 };
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -420,7 +417,6 @@ extern i32 g_unk00960488;
 extern i32 g_unk00960590;
 extern i32 g_unk009604f8;
 extern i16 g_unk00961ad0;
-extern i16 LEGOACT_FALL;
 
 // FUNCTION: LEGOBATMAN 0x00631670
 i32 FUN_00631670(Unk631670Obj *a, Unk631670Obj *b) {

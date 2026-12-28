@@ -10,8 +10,8 @@
 #include "gameapi_types.h"
 
 #include "../batman/unk_00418d80_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "ai/aisys/AIBugPit_api.h"
 #include "edtools/edfile_unk_api.h"
 
@@ -42,6 +42,7 @@ void Unk_InlineUser_0065d8a0(f32 *v, f32 a, i32 i) {
 #include "../nu2api/numath/nuvec.h"
 
 #include "../nu2api/nu3d/nuspecial.h"
+#include "utilities_unk_vars.h"
 
 // TCS layout, from saga-pc nu2api/numath/nuvec.h
 typedef struct GAME_ANTI_NODE_DATA {
@@ -122,7 +123,9 @@ struct Unk65dc50Box {
   char pad15c[4];
   f32 z1;
 };
-extern Unk65dc50Player *Player;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0065dc50
 void FUN_0065dc50(Unk65dc50Box *b) {
@@ -136,20 +139,20 @@ void FUN_0065dc50(Unk65dc50Box *b) {
   for (i = 0.0f; i < 64.0f; i++) {
     x = i * cell_x + b->x0;
     start.x = x;
-    start.y = Player->y;
+    start.y = ((Unk65dc50Player *)Player[0])->y;
     start.z = b->z0;
     end.x = x;
-    end.y = Player->y;
+    end.y = ((Unk65dc50Player *)Player[0])->y;
     end.z = b->z1;
     NuRndrLine3dDbg(start.x, start.y, start.z, end.x, end.y, end.z, 0xff0000ff);
   }
   for (i = 0.0f; i < 64.0f; i++) {
     start.x = b->x0;
-    start.y = Player->y;
+    start.y = ((Unk65dc50Player *)Player[0])->y;
     z = i * cell_z + b->z0;
     start.z = z;
     end.x = b->x1;
-    end.y = Player->y;
+    end.y = ((Unk65dc50Player *)Player[0])->y;
     end.z = z;
     NuRndrLine3dDbg(start.x, start.y, start.z, end.x, end.y, end.z, 0xff00ff00);
   }
@@ -473,8 +476,6 @@ void GameAntinode_UnregisterAntiNode(void *opaque_system, void *opaque_node) {
 void *GameAntinode_RegisterAntiNode(void *, NUVEC *, f32, f32, f32, u16, i32,
                                     f32);
 
-extern NUVEC v000;
-
 // FUNCTION: LEGOBATMAN 0x0065e2d0
 // from saga-pc legoapi/gameantinode.cpp
 void *GameAntinode_RegisterAntiNode(void *opaque_system, NUVEC *position,
@@ -490,7 +491,7 @@ void *GameAntinode_RegisterAntiNode(void *opaque_system, NUVEC *position,
   if (position != NULL) {
     node->position = *position;
   } else {
-    node->position = v000;
+    node->position = (*(NUVEC *)&g_unk00ab056c);
   }
   node->radius = radius;
   node->extent_x = extent_x;

@@ -5,6 +5,7 @@
 
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/headtarget.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
@@ -19,14 +20,12 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "creaturecrate_unk_api.h"
 #include "players_unk_api.h"
 #include "unk_004395a0_api.h"
@@ -238,8 +237,6 @@ struct Zap4e0Obj {
 extern i32 g_unk00ac7454;
 // GLOBAL: LEGOBATMAN 0x009612e4
 extern f32 Unk009612e4;
-// GLOBAL: LEGOBATMAN 0x0095fd58
-extern NURAND_s GAMERAND;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
@@ -344,15 +341,15 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
           } else {
             end.x = end.y = 0.0f;
             end.z = 0.36f * 0.8f;
-            offset.x =
-                (f32)((f64)0.1f -
-                      (f64)NuFloatRand((nurand_s *)&GAMERAND) * (f64)0.2f);
-            offset.y =
-                (f32)((f64)0.1f -
-                      (f64)NuFloatRand((nurand_s *)&GAMERAND) * (f64)0.2f);
-            offset.z =
-                (f32)((f64)0.1f -
-                      (f64)NuFloatRand((nurand_s *)&GAMERAND) * (f64)0.2f);
+            offset.x = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
+                                             *(NURAND_s *)&g_unk0095fd58)) *
+                                             (f64)0.2f);
+            offset.y = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
+                                             *(NURAND_s *)&g_unk0095fd58)) *
+                                             (f64)0.2f);
+            offset.z = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
+                                             *(NURAND_s *)&g_unk0095fd58)) *
+                                             (f64)0.2f);
             NuVecRotateY(&end, &end, obj->facing);
             NuVecAdd(&end, &end, &origin);
             NuVecAdd(&end, &end, &offset);

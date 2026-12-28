@@ -1,10 +1,12 @@
 // gameapi/unk_005fcc40.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../nu2api/numath/numtx.h"
 #include "unk_005fcc40_api.h"
 
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -16,15 +18,10 @@
 #include "../batman/unk_004db8b0_api.h"
 #include "../batman/unk_005e4dd0_api.h"
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/pc/nutex_pc_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/numaths_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -33,11 +30,12 @@
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x005fcc40
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x005fcc60
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x005fcc90
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x005fcdf0
@@ -52,9 +50,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // FUNCTION: LEGOBATMAN 0x005fcdd0
 u16 FUN_005fcdd0(f32 cosine) { return 0x4000 - NuASin(cosine); }
 
-// GLOBAL: LEGOBATMAN 0x00969650
-extern f32 g_unk00969650[8];
-
 // FUNCTION: LEGOBATMAN 0x005fcee0
 static void NuMtxSetRotationZInline(f32 *m, i32 a) {
   f32 cosx = NuSinApprox(a + 0x4000);
@@ -67,14 +62,14 @@ static void NuMtxSetRotationZInline(f32 *m, i32 a) {
   m[5] = cosx;
   m[6] = 0.0f;
   m[7] = 0.0f;
-  m[8] = g_unk00969650[0];
-  m[9] = g_unk00969650[1];
-  m[10] = g_unk00969650[2];
-  m[11] = g_unk00969650[3];
-  m[12] = g_unk00969650[4];
-  m[13] = g_unk00969650[5];
-  m[14] = g_unk00969650[6];
-  m[15] = g_unk00969650[7];
+  m[8] = vumtx_identity.m20;
+  m[9] = vumtx_identity.m21;
+  m[10] = vumtx_identity.m22;
+  m[11] = vumtx_identity.m23;
+  m[12] = vumtx_identity.m30;
+  m[13] = vumtx_identity.m31;
+  m[14] = vumtx_identity.m32;
+  m[15] = vumtx_identity.m33;
 }
 
 void Unk_InlineUser_005fcee0(f32 *m, i32 a) { NuMtxSetRotationZInline(m, a); }
@@ -86,7 +81,7 @@ static void NuMtxRotateXInline(f32 *m, i32 a);
 // matched.
 void Unk_InlineUser_005fcc40(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Copy(v + 4, v);
@@ -99,7 +94,6 @@ void Unk_InlineUser_005fcc40(f32 *v, f32 a, i32 i) {
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
-#include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "area_unk.h"
 #include "gameobject_unk.h"
@@ -152,28 +146,7 @@ typedef struct ZIPUPPROGRESS_s {
   u32 visible[1]; // 0x04
 } ZIPUPPROGRESS;
 
-typedef struct ZIPUPSTATE_s {
-  u16 hook;            // 0x00
-  u16 swirl_a;         // 0x02
-  u16 swirl_b;         // 0x04
-  u16 endpoint;        // 0x06
-  u16 marker;          // 0x08
-  u16 marker_alt;      // 0x0a
-  nuvec_s hook_offset; // 0x0c
-  f32 f18;             // 0x18
-  f32 f1c;             // 0x1c
-  f32 f20;             // 0x20
-  f32 f24;             // 0x24
-  f32 hook_z;          // 0x28
-  f32 hook_y;          // 0x2c
-  union {
-    u32 flags; // 0x30
-    struct {
-      u32 flat_hook : 1; // 0x30 bit 0
-    };
-  };
-  i16 sfx; // 0x34
-} ZIPUPSTATE;
+#include "unk_005fcc40_vars.h"
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" void NewTerrPlatformsOff(void);
@@ -183,8 +156,25 @@ extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00962a74
+ZIPUPSTATE_s ZipUp_State_Default = {65535,
+                                    65535,
+                                    65535,
+                                    65535,
+                                    65535,
+                                    65535,
+                                    {0.0f, -0.1143f, -0.0859f},
+                                    0.0f,
+                                    0.0f,
+                                    1.9236159f,
+                                    0.251503f,
+                                    0.9229f,
+                                    0.84f,
+                                    {1},
+                                    -1};
 // GLOBAL: LEGOBATMAN 0x00962aac
-extern ZIPUPSTATE *ZipUp_State;
+ZIPUPSTATE *ZipUp_State = (ZIPUPSTATE *)&ZipUp_State_Default;
 
 // GLOBAL: LEGOBATMAN 0x00962ab8
 static char *ZipUp_OutputNames[2] = {"Active", "InUse"};
@@ -610,7 +600,6 @@ void Hint_SetComplete(i32 id);
 void SetWeaponIn(GameObject_s *object);
 
 extern f32 FRAMETIME;
-extern nuvec_s v000;
 extern nuvec_s v001;
 // FUNCTION: LEGOBATMAN 0x005fd970
 static __declspec(noinline) i32 Unk_005fd970(Unk5fd7a0Ent *e) {
@@ -689,7 +678,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
           object->context_timer = object->context_duration;
         }
       }
-      object->velocity = v000;
+      object->velocity = g_unk00ab056c.v000_2;
       switch (object->context_phase) {
       case 0:
         if (playing != NULL && *playing > 0.0f) {
@@ -826,9 +815,9 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
         object->fall_animation_timer = 0.2f;
         object->zipup = NULL;
         object->saved_pitch = 0;
-        object->target_velocity = v000;
+        object->target_velocity = g_unk00ab056c.v000_2;
         object->target_velocity.y = -1.0f;
-        object->velocity = v000;
+        object->velocity = g_unk00ab056c.v000_2;
         object->velocity.y = -1.0f;
         GameAudio_PlaySfx(0x82, &object->collision_position, 0, 0);
         return;
@@ -1091,6 +1080,7 @@ struct HINT_s {
   u8 pad00[0x16];
   u8 b16; // 0x16
 };
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 i32 ActivePlayerInRange(nuvec_s *position, float range_squared,

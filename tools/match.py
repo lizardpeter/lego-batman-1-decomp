@@ -146,11 +146,73 @@ def u32(b, o):
 sys.modules.setdefault("match", sys.modules[__name__])  # one copy for both, also as a command
 from annotated.matching import *  # noqa: E402,F403
 import annotated.matching  # noqa: E402
+from functools import lru_cache  # noqa: E402
 
 # `unsigned long` in a parameter list is one word, not a type and a name. Before anything reads an annotation: what it
 # says is kept in build/memo.
 _params_of = annotated.matching.params_of
 annotated.matching.params_of = lambda text: _params_of(re.sub(r"\bunsigned (char|short|int|long)\b", r"\1", text))
+
+# A SYNTHETIC name can end with a parameter list, `std::logic_error::logic_error(const std::logic_error &)`, to tell the
+# overloads of a class from the compiler's headers apart. A FUNCTION's list comes from the source line below it.
+_parse_annotations = annotated.matching.parse_annotations
+
+
+def parse_annotations(text, stubs):
+    out, sigs, lost = _parse_annotations(text, stubs)
+    for i, (addr, name) in enumerate(out):
+        if is_instance(name):
+            out[i] = addr, re.sub(r"\s+", "", name)
+        elif "(" in name and "::" in name.partition("(")[0]:
+            out[i] = addr, name.partition("(")[0]
+            sigs.append((addr, annotated.matching.params_of(name[name.index("("):])))
+    return out, sigs, lost
+
+
+annotated.matching.parse_annotations = parse_annotations
+
+
+# A SYNTHETIC name with template arguments, `std::vector<Entry>::push_back`, is one instance of a template: the others
+# have the same name without the arguments. It is the demangled name without the types of the result and the allocators;
+# a parameter list tells overloads apart here too.
+def is_instance(name):
+    return re.search(r"\w<", re.sub("operator<+", "operator", name)) is not None
+
+
+@lru_cache(maxsize=None)
+def instance(symbol):
+    """(name, name with its parameters) of a demangled function, as a SYNTHETIC annotation spells an instance."""
+    s = re.sub(r"\b(?:struct|class|union|enum) ", "", symbol)
+    while (short := re.sub(r", std::allocator<[^<>]*>", "", s)) != s:
+        s = short
+    depth = start = 0
+    end = len(s)
+    for i, c in enumerate(s):
+        if s.startswith("operator", i):
+            depth = 0
+        if c == "<":
+            depth += 1
+        elif c == ">":
+            depth -= 1
+        elif depth <= 0 and c == " " and not s[:i].endswith("operator"):
+            start = i + 1
+        elif depth <= 0 and c == "(":
+            end = i
+            break
+    name = re.sub(r"(\w+)(<.*>)::(~?)\1\2$", r"\1\2::\3\1", s[start:end])
+    return re.sub(r"\s+", "", name), re.sub(r"\s+", "", name + s[end:])
+
+
+_named = annotated.matching.named
+
+
+def named(funcs, name):
+    if not is_instance(name):
+        return _named(funcs, name)
+    return {k: untemplate(k) for k in funcs if "<" in k and name in instance(k)}  # noqa: F405
+
+
+annotated.matching.named = named
 
 if __name__ == "__main__":
     run()  # noqa: F405

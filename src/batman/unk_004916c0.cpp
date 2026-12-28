@@ -12,9 +12,9 @@
 
 #include "../gameapi/edtools/edfile_unk_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "players_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004916c0
@@ -346,7 +346,7 @@ void GizTorpedoes_SetReset(void *world, void *system_ptr, void *progress_ptr) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009c8fe4
-i32 giztorpmachine_gizmotype_id;
+static i32 giztorpmachine_gizmotype_id;
 
 void GizTorp_Draw(void *world, void *unused, f32 dt);
 i32 GizTorp_Load(void *world, void *unused);

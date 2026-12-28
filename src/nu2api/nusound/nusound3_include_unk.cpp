@@ -9,15 +9,17 @@
 #include "../numath/nurand.h"
 #include "../numusic/numusic_unk.h"
 #include "../numusic/sfx_id.h"
+#include "nusound3_include_unk_vars.h"
 #include "nusound_types.h"
 
 #include "../../batman/levels_unk_api.h"
 #include "../../gameapi/unk_005a1700_api.h"
 #include "../../gameapi/utilities_unk_api.h"
-#include "../nu3d/nurndrstat_android_unk_api.h"
+#include "../nu3d/nu3d_pc_includes_api.h"
 #include "../nucore/nupad_gen_api.h"
-#include "../numath/nuvec_unk_api.h"
-#include "../numusic/sfx_unk_api.h"
+#include "../numath/numath_includes_api.h"
+#include "../../gameapi/gameliball_api.h"
+#include "../nu3d/nucamera.h"
 
 // GLOBAL: LEGOBATMAN 0x00a95dc0
 NuMusic music_man;
@@ -27,9 +29,9 @@ typedef struct nusound_filename_info_s nusound_filename_info_s;
 // GLOBAL: LEGOBATMAN 0x0095d910
 char *audio_ps2_music_ext = ".vag";
 // GLOBAL: LEGOBATMAN 0x00a958f0
-i16 *ActionPairTab;
+static i16 *ActionPairTab;
 // GLOBAL: LEGOBATMAN 0x00a95d84
-i16 *AmbientPairTab;
+static i16 *AmbientPairTab;
 // GLOBAL: LEGOBATMAN 0x00a95d88
 char *(*g_unk00a95d88)(void);
 // GLOBAL: LEGOBATMAN 0x00a95d8c
@@ -140,12 +142,16 @@ static inline f32 NuFabs(f32 f) {
 // GLOBAL: LEGOBATMAN 0x00a95d98
 f32 g_unk00a95d98;
 // GLOBAL: LEGOBATMAN 0x00a95da4
-f32 chattersfxwait;            // GLOBAL: LEGOBATMAN 0x00a95da8
-void (*g_unk00a95da8)(void *); // GLOBAL: LEGOBATMAN 0x00a95dac
+f32 chattersfxwait;
+// GLOBAL: LEGOBATMAN 0x00a95da8
+void (*g_unk00a95da8)(void *);
+// GLOBAL: LEGOBATMAN 0x00a95dac
 void (*ExtraHurtSfxFn)(GameObject_s *object);
 // GLOBAL: LEGOBATMAN 0x00a95db0
-void (*ExtraDieSfxFn)(GameObject_s *object); // GLOBAL: LEGOBATMAN 0x00a95db4
-i32 ticktock;                                // GLOBAL: LEGOBATMAN 0x00a95db8
+void (*ExtraDieSfxFn)(GameObject_s *object);
+// GLOBAL: LEGOBATMAN 0x00a95db4
+i32 ticktock;
+// GLOBAL: LEGOBATMAN 0x00a95db8
 i32 BeenAttacked;
 // GLOBAL: LEGOBATMAN 0x00a958f4
 f32 g_unk00a958f4;
@@ -314,6 +320,8 @@ struct MusicOptions005a0af0 {
 i32 (*g_unk00a95da0)(void);
 extern i32 g_unk009cca68;
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern i32 Paused;
 extern f32 FRAMETIME;
@@ -441,20 +449,244 @@ struct SfxNamePair005a0e40 {
 struct GAMEAUDIO;
 extern GAMEAUDIO *GameAudio;
 struct GAMEAUDIO;
-extern GAMEAUDIO GameAudio_Default;
-extern SfxNamePair005a0e40 g_sfxNames005a0e40[];
+// GLOBAL: LEGOBATMAN 0x00a95908
+Unk_00a95908_s g_unk00a95908;
+// GLOBAL: LEGOBATMAN 0x0095edd8
+SfxNamePair005a0e40 g_sfxNames005a0e40[223] = {
+    {"jump_normal"},
+    {"jump_astromech", 1},
+    {"jump_jedi_normal", 2},
+    {"jump_jedi_double", 3},
+    {"jump_jedi_lunge", 4},
+    {"jump_jedi_slam", 5},
+    {"jump_jedi_flip", 6},
+    {"land_normal", 7},
+    {"land_normal_metal", 8},
+    {"land_metal", 9},
+    {"land_droid_metal", 10},
+    {"land_lunge", 11},
+    {"land_slam", 12},
+    {"land_bigjump", 13},
+    {"land_combatroll", 14},
+    {"footstep_normal", 15},
+    {"footstep_normal_metal", 16},
+    {"footstep_droid", 17},
+    {"footstep_droid_metal", 18},
+    {"footstep_water", 19},
+    {"footstep_beast_small", 20},
+    {"footstep_beast_medium", 21},
+    {"footstep_beast_big", 22},
+    {"footstep_beast_huge", 23},
+    {"footstep_magnetic_normal", 24},
+    {"footstep_magnetic_surface", 25},
+    {"footstep_mud", 26},
+    {"footstep_climb", 27},
+    {"footstep_swim", 28},
+    {"footstep_tightrope_walk", 29},
+    {"footstep_tightrope_hang", 30},
+    {"grunt_beast", 31},
+    {"grunt_girl", 32},
+    {"grunt_boy", 33},
+    {"hurt_beast", 34},
+    {"hurt_girl", 35},
+    {"hurt_boy", 36},
+    {"die_vehicle", 37},
+    {"die_vehicle", 38},
+    {"die_vehicle", 39},
+    {"die_vehicle_flying", 38},
+    {"die_vehicle_floating", 39},
+    {"die_minikit", 40},
+    {"die_droid", 41},
+    {"die_beast", 42},
+    {"die_girl", 43},
+    {"die_boy", 44},
+    {"tick", 45},
+    {"tock", 46},
+    {"dropin", 47},
+    {"dropout", 48},
+    {"tag", 49},
+    {"tag_fail", 50},
+    {"swap", 51},
+    {"toggle_left", 52},
+    {"toggle_right", 53},
+    {"minikit_appear", 54},
+    {"minikit_nearby", 55},
+    {"minikit_pickup", 56},
+    {"minikit_hitpanel", 57},
+    {"heart", 58},
+    {"bolt_hit", 59},
+    {"bolt_ricochet", 60},
+    {"bolt_deflect", 61},
+    {"award_jingle", 62},
+    {"award_100percent", 63},
+    {"screenwipe", 64},
+    {"cutscene_skip", 190},
+    {"magnet", 65},
+    {"menu_move", 66},
+    {"menu_select", 67},
+    {"menu_back", 68},
+    {"menu_noentry", 69},
+    {"blowup_destroy", 70},
+    {"blowup_damage", 71},
+    {"doublescore", 72},
+    {"pause", 73},
+    {"unpause", 74},
+    {"spinner_move", 75},
+    {"spinner_stuck", 76},
+    {"buildit_clunk", 77},
+    {"buildit_piece", 78},
+    {"buildit_hop", 79},
+    {"lego_click", 80},
+    {"lego_clatter", 81},
+    {"sword_putaway", 82},
+    {"sword_getout", 83},
+    {"sword_block", 84},
+    {"sword_swing", 85},
+    {"sword_hit", 86},
+    {"sword_spark", 87},
+    {"sword_combo1", 88},
+    {"sword_combo2", 89},
+    {"gun_putaway", 90},
+    {"gun_getout", 91},
+    {"grapple_attach", 92},
+    {"grapple_up", 93},
+    {"grapple_down", 94},
+    {"grapple_swing", 95},
+    {"grapple_detach", 96},
+    {"splash", 97},
+    {"splash", 98},
+    {"splash", 99},
+    {"splash", 100},
+    {"splash_in", 97},
+    {"splash_in", 99},
+    {"splash_out", 98},
+    {"splash_out", 100},
+    {"splash_deep_in", 97},
+    {"splash_deep_out", 98},
+    {"splash_shallow_in", 99},
+    {"splash_shallow_out", 100},
+    {"splash_mud", 101},
+    {"splash_mud", 102},
+    {"splash_mud", 103},
+    {"splash_mud", 104},
+    {"splash_mud_in", 101},
+    {"splash_mud_in", 103},
+    {"splash_mud_out", 102},
+    {"splash_mud_out", 104},
+    {"splash_mud_deep_in", 101},
+    {"splash_mud_deep_out", 102},
+    {"splash_mud_shallow_in", 103},
+    {"splash_mud_shallow_out", 104},
+    {"pushblock_start", 105},
+    {"pushblock_moving", 106},
+    {"shoot", 107},
+    {"punch_swipe", 108},
+    {"punch_hit", 109},
+    {"beepbeep", 110},
+    {"whip_swish", 111},
+    {"whip_hit", 112},
+    {"whip_miss", 113},
+    {"fallapart", 114},
+    {"powerup_on", 115},
+    {"powerup_loop", 116},
+    {"powerup_off", 117},
+    {"supercounter", 118},
+    {"gunshot", 119},
+    {"ricochet", 120},
+    {"suit_change", 121},
+    {"batarang_target", 122},
+    {"batarang_target", 123},
+    {"batarang_target_p1", 122},
+    {"batarang_target_p2", 123},
+    {"batarang_throw", 124},
+    {"batarang_catch", 125},
+    {"batarang_spin", 126},
+    {"zipup_attach", 127},
+    {"zipup_wind", 128},
+    {"zipup_swing", 129},
+    {"zipup_detach", 130},
+    {"explode", 131},
+    {"detonator_drop", 132},
+    {"detonator_beep", 133},
+    {"detonator_explode", 134},
+    {"penguin_bomb", 135},
+    {"penguin_bomb_detonate", 136},
+    {"grabber_idle", 137},
+    {"grabber_move", 138},
+    {"grabber_down", 139},
+    {"grabber_grab", 140},
+    {"grabber_drop", 141},
+    {"grabber_up", 142},
+    {"grabber_magnetattach", 143},
+    {"zipdown", 144},
+    {"throw", 145},
+    {"pickup", 146},
+    {"lever_up", 147},
+    {"lever_down", 148},
+    {"trampoline_low", 149},
+    {"trampoline_high", 150},
+    {"supercarry_impact", 151},
+    {"slide", 152},
+    {"teleport_hatchopen", 153},
+    {"teleport_hatchclose", 154},
+    {"dig_spadein", 155},
+    {"dig_spadeout", 156},
+    {"sonar", 157},
+    {"rideengine_idle", 158},
+    {"rideengine_drive", 159},
+    {"mechanic", 160},
+    {"wheelie", 161},
+    {"puzzlesimon", 162},
+    {"puzzleright", 163},
+    {"puzzlewrong", 164},
+    {"puzzlecomplete", 165},
+    {"puzzlecursor", 166},
+    {"security_access_knock", 167},
+    {"lady_scream", 168},
+    {"blacksleep_enter", 169},
+    {"blacksleep_leave", 170},
+    {"glide", 171},
+    {"attracto_target_start", 172},
+    {"attracto_target_loop", 173},
+    {"attracto_target_end", 174},
+    {"attracto_target_collect", 175},
+    {"attracto_deposit_plop", 176},
+    {"attracto_deposit_loop", 177},
+    {"underwater", 178},
+    {"techno_operate", 179},
+    {"glide_start_suit", 180},
+    {"glide_end_suit", 181},
+    {"glide_start_brolly", 182},
+    {"glide_end_brolly", 183},
+    {"icecube_loop", 184},
+    {"icecube_smash", 185},
+    {"mindcontrol_loop", 186},
+    {"vehicle_manoeuvre", 187},
+    {"vehicle_impact", 188},
+    {"vehicle_dive", 189},
+    {"levelselect_rollover", 191},
+    {"levelselect_rolloff", 192},
+    {"levelselect_radarbeep", 193},
+    {"TVSTATIC_2S", 194},
+    {"TVSTATIC_3S", 195},
+    {"grabthrow", 196},
+    {"skid", 197},
+    {"sonar_smash", 198},
+    {"mud_sink", 199},
+    {"torpedo_fire", 200},
+    {0, 0xffffffff}};
 void MenuRegisterSoundFX(i32 a, i32 b, i32 c, i32 d);
 
 // FUNCTION: LEGOBATMAN 0x005a0e40
 void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
   char buf[64];
   (*(GameAudioView005a0e40 **)&GameAudio) =
-      (GameAudioView005a0e40 *)&GameAudio_Default;
-  memset((GameAudioView005a0e40 *)&GameAudio_Default, 0, 0x19c);
+      (GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908);
+  memset((GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908), 0, 0x19c);
   for (i32 i = 0; i < 201; i++)
-    (*(GameAudioView005a0e40 *)&GameAudio_Default).sfx[i] = -1;
-  (*(GameAudioView005a0e40 *)&GameAudio_Default).a = a;
-  (*(GameAudioView005a0e40 *)&GameAudio_Default).b = b;
+    (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).sfx[i] = -1;
+  (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).a = a;
+  (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).b = b;
   NuFParView005a0e40 *p = (NuFParView005a0e40 *)NuFParCreate(filename);
   if (p != 0) {
     while (NuFParGetLine((nufpar_s *)p)) {
@@ -526,8 +758,6 @@ void GameCam_HitJudder(void) {
 struct SceNumtx {
   f32 m[4][4];
 };
-// GLOBAL: LEGOBATMAN 0x029f3d20
-extern SceNumtx CameraMtx;
 i32 Unk_ReturnOne_006ecb20(SceNumtx *m);
 
 // FUNCTION: LEGOBATMAN 0x005a23d0
@@ -543,7 +773,8 @@ void SetCameraEffectMatrix(void) {
   scale.x = 0.5f;
   scale.y = 0.5f;
   scale.z = 0.5f;
-  NuMtxInvR((numtx_s *)&effect_matrix, (numtx_s *)&CameraMtx);
+  NuMtxInvR((numtx_s *)&effect_matrix,
+            (numtx_s *)&(*(SceNumtx *)&global_camera.mtx));
   NuMtxScale((numtx_s *)&effect_matrix, &scale);
   effect_matrix.m[3][0] = 0.5f;
   effect_matrix.m[3][1] = 0.5f;
@@ -712,7 +943,8 @@ struct CamResetWorld {
 };
 extern i32 MiniCutCam;
 struct Unk41a080Spline;
-Unk41a080Spline *ObstacleCamSpl;
+// GLOBAL: LEGOBATMAN 0x00acb114
+extern Unk41a080Spline *ObstacleCamSpl;
 extern void FUN_00616390(void);
 
 // FUNCTION: LEGOBATMAN 0x005a26f0
@@ -732,7 +964,7 @@ void GameCam_Reset(GAMECAMERA_s *cam_) {
   cam->f1dc = 1.0f;
   cam->f1c0 = 0.0f;
   cam->f1bc = 0.0f;
-  (*(i32 *)&ObstacleCamSpl) = 0;
+  ObstacleCamSpl = 0;
   MiniCutCam = 0;
   cam->f1e0 = (f32)((CamResetWorld *)WORLD)->level->b0db;
   cam->f1e4 = (f32)((CamResetWorld *)WORLD)->level->b0dc;

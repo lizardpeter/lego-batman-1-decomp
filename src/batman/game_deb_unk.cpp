@@ -3,6 +3,7 @@
 #include "game_deb_unk_api.h"
 
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/gameliball_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -15,12 +16,10 @@
 
 #include "../gameapi/edtools/edfile_unk_api.h"
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "../gameapi/gameliball_api.h"
 
 // GLOBAL: LEGOBATMAN 0x009e818c
 i32 numtoruscolldata;
@@ -68,6 +67,9 @@ extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page) {
 #include "../nu2api/nu3d/nuspecial.h"
 
 #include "../nu2api/nu3d/nugscn_unk.h"
+#include "game_deb_unk_vars.h"
+// GLOBAL: LEGOBATMAN 0x009f78a0
+i32 g_unk009f78a0[8];
 
 // TCS layout, from saga-pc gameapi/edtools/edanim_internal.h
 
@@ -207,7 +209,8 @@ i32 DebrisTorusCollisionCheckScaleYFlag(NUVEC *, f32, f32, u8);
 
 i32 DebrisCollisionCheckScaleYFlag(NUVEC *, f32, f32, u8);
 
-extern NUVEC debris_collide_pt;
+// GLOBAL: LEGOBATMAN 0x00a0f7c0
+NUVEC debris_collide_pt;
 
 // from saga-pc gameapi/gameliball.cpp
 // FUNCTION: LEGOBATMAN 0x005601b0
@@ -491,7 +494,7 @@ static NUMTL *DebrisGlassCopyMaterial = 0;
 // GLOBAL: LEGOBATMAN 0x00a28ce8
 i32 DebrisGlassInitialized = 0;
 // GLOBAL: LEGOBATMAN 0x00a28ccc
-extern i32 g_unk00a28ccc;
+extern i32 debris_rt;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/gameliball.cpp
@@ -502,9 +505,9 @@ void DebrisGlassClose(void) {
       NuMtlDestroy(DebrisGlassCopyMaterial);
       DebrisGlassCopyMaterial = NULL;
     }
-    if (g_unk00a28ccc != 0) {
-      NuTexDestroy(g_unk00a28ccc);
-      g_unk00a28ccc = 0;
+    if (debris_rt != 0) {
+      NuTexDestroy(debris_rt);
+      debris_rt = 0;
     }
     DebrisGlassInitialized = 0;
   }
@@ -638,11 +641,12 @@ float edanimPlayerAnimDistance(i32 parameter_index) {
 
 extern i32 edanim_nearest;
 
-NUGSCN *edbits_base_scene;
-
 extern NUVEC edanim_cam_pos;
 
 // from saga-pc gameapi/gameliball.cpp
+// GLOBAL: LEGOBATMAN 0x00a28d00
+extern void *edbits_base_scene;
+
 // FUNCTION: LEGOBATMAN 0x00560cb0
 void edanimDetermineNearestAnim(f32 distance) {
   nuhspecial_s special;

@@ -11,11 +11,11 @@
 
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../gameapi/gameliball_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "aiconditions_unk_api.h"
 
-typedef struct FLIGHTWORLD_s WORLDINFO;
+typedef struct WORLDINFO_s WORLDINFO;
 
 typedef struct GIZAIMESSAGE_s GIZAIMESSAGE;
 struct GIZAIMESSAGE_s {
@@ -86,7 +86,7 @@ typedef struct FLIGHTDATA_s {
   FLIGHTOBJ *boss_chopper;     // 0xd0
 } FLIGHTDATA;
 
-typedef struct FLIGHTWORLD_s {
+typedef struct WORLDINFO_s {
   u8 pad0[0x12c];
   void *area; // 0x12c
   u8 pad130[0x138 - 0x130];
@@ -98,20 +98,20 @@ typedef struct FLIGHTWORLD_s {
 // GLOBAL: LEGOBATMAN 0x009cee28
 static FLIGHTDATA FlightData;
 
-void Flight_Reset(WORLDINFO *world);
-void Flight_Update(WORLDINFO *world);
+void Flight_Reset(WORLDINFO_s *world);
+void Flight_Update(WORLDINFO_s *world);
 
 // FUNCTION: LEGOBATMAN 0x00510ff0
-void Flight_Init(WORLDINFO *world) {
+void Flight_Init(WORLDINFO_s *world) {
   memset(&FlightData, 0, sizeof(FlightData));
 }
 
 #include "../nu2api/nu3d/nuhspecial.h"
 extern i32 g_unk009ca8b8;
-extern u8 g_unk00961c48;
+extern i32 g_unk00961c48;
 
 // FUNCTION: LEGOBATMAN 0x00511010
-void Flight_Reset(WORLDINFO *world) {
+void Flight_Reset(WORLDINFO_s *world) {
   char name[20];
   nuhspecial_s sp;
   if (world == 0 || *(i32 *)((char *)world + 0x2b0c) == 0)
@@ -166,12 +166,12 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00961c4c
 extern i32 g_unk00961c4c;
 // GLOBAL: LEGOBATMAN 0x00961c54
-extern i16 g_unk00961c54;
+extern i32 g_unk00961c54;
 // GLOBAL: LEGOBATMAN 0x00961c58
-extern i16 g_unk00961c58;
+extern i32 g_unk00961c58;
 
 // FUNCTION: LEGOBATMAN 0x005111f0
-void Flight_Update(WORLDINFO *world) {
+void Flight_Update(WORLDINFO_s *world) {
   // GLOBAL: LEGOBATMAN 0x0085eb30
   static f32 wait = 0.3f;
   FLIGHTTURRETENT *e = FlightData.ent;
@@ -247,29 +247,29 @@ void Flight_Update(WORLDINFO *world) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005115b0
-void Flight_A_Init(WORLDINFO *world) {
+void Flight_A_Init(WORLDINFO_s *world) {
   memset(&FlightData, 0, sizeof(FlightData));
 }
 
 // FUNCTION: LEGOBATMAN 0x005115d0
-void Flight_A_Reset(WORLDINFO *world) { Flight_Reset(world); }
+void Flight_A_Reset(WORLDINFO_s *world) { Flight_Reset(world); }
 
 // FUNCTION: LEGOBATMAN 0x005115e0
-void Flight_A_Update(WORLDINFO *world) { Flight_Update(world); }
+void Flight_A_Update(WORLDINFO_s *world) { Flight_Update(world); }
 
 // FUNCTION: LEGOBATMAN 0x005115f0
-void Flight_B_Init(WORLDINFO *world) {
+void Flight_B_Init(WORLDINFO_s *world) {
   memset(&FlightData, 0, sizeof(FlightData));
 }
 
 // FUNCTION: LEGOBATMAN 0x00511610
-void Flight_B_Reset(WORLDINFO *world) { Flight_Reset(world); }
+void Flight_B_Reset(WORLDINFO_s *world) { Flight_Reset(world); }
 
 // FUNCTION: LEGOBATMAN 0x00511620
-void Flight_B_Update(WORLDINFO *world) { Flight_Update(world); }
+void Flight_B_Update(WORLDINFO_s *world) { Flight_Update(world); }
 
 // FUNCTION: LEGOBATMAN 0x00511630
-void Flight_C_Init(WORLDINFO *world) {
+void Flight_C_Init(WORLDINFO_s *world) {
   memset(&FlightData, 0, sizeof(FlightData));
 }
 
@@ -277,7 +277,7 @@ void Flight_C_Init(WORLDINFO *world) {
 extern GIZAIMESSAGESYS *gizaimessagesys;
 
 // FUNCTION: LEGOBATMAN 0x00511650
-void Flight_C_Reset(WORLDINFO *world) {
+void Flight_C_Reset(WORLDINFO_s *world) {
   Flight_Reset(world);
   FlightData.mad_turret[0] =
       CheckGizAIMessage(gizaimessagesys, "MadTurret1", 0);
@@ -294,17 +294,17 @@ struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x005116d0
-void Flight_C_Update(WORLDINFO *world) {
+void Flight_C_Update(WORLDINFO_s *world) {
   Flight_Update(world);
   if (FlightData.boss_chopper != NULL &&
       (FlightData.boss_chopper->flags1fc & 0x1000) &&
       FlightData.boss_chopper->current_hp <= 4) {
     AddVariableShotDebrisEffectTimed1(
-        ((FLIGHTWORLD_s *)WORLD)->p138->effects->smoke,
+        ((WORLDINFO_s *)WORLD)->p138->effects->smoke,
         (nuvec_s *)FlightData.boss_chopper->v80, 0x1e, FRAMETIME, 0, 0, 0);
     if (FlightData.boss_chopper->current_hp <= 2)
       AddVariableShotDebrisEffectTimed1(
-          ((FLIGHTWORLD_s *)WORLD)->p138->effects->fire,
+          ((WORLDINFO_s *)WORLD)->p138->effects->fire,
           (nuvec_s *)FlightData.boss_chopper->v80, 0x1e, FRAMETIME, 0, 0, 0);
   }
 }
@@ -314,7 +314,7 @@ extern void *g_unk009ca8a8; // the crane level's area
 
 // FUNCTION: LEGOBATMAN 0x005117b0
 i32 TurnOnCraneDirtyHack() {
-  return ((FLIGHTWORLD *)((FLIGHTWORLD_s *)WORLD))->area == g_unk009ca8a8;
+  return ((FLIGHTWORLD *)((WORLDINFO_s *)WORLD))->area == g_unk009ca8a8;
 }
 
 // GLOBAL: LEGOBATMAN 0x00936538

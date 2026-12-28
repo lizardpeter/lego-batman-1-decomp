@@ -9,10 +9,9 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "utilities_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0065e670
@@ -116,7 +115,7 @@ extern "C" char EdFileReadChar(void);
 extern "C" void *memset(void *dst, int c, unsigned int n);
 
 // GLOBAL: LEGOBATMAN 0x00967964
-extern char *g_unk00967964;
+char *g_unk00967964 = "EDSPLINE v. ";
 
 // FUNCTION: LEGOBATMAN 0x0065e780
 i32 LoadEditorSplines(WORLDINFO_s *world, char *path, variptr_u *buf,

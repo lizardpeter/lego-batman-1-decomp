@@ -10,7 +10,8 @@
 #include "shader_alloc_unk.h"
 #include <string.h>
 
-#include "../numath/nuvec_unk_api.h"
+#include "../numath/numath_includes_api.h"
+#include "shader_lexical.h"
 #include "unk_00694a00_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0069cae0
@@ -19,8 +20,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // Keeps the header-static copies above alive until their real callers are
 // matched.
 void Unk_InlineUser_0069cae0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
-
-extern NUCAMERA global_camera;
 
 struct ShaderParamTableView {
   u8 pad0[0x130];
@@ -104,21 +103,23 @@ struct CharClassBits {
   u8 b1 : 1;
   u8 rest : 6;
 };
-CharClassBits g_charClassTable[256];
 
 struct ShaderLexicalReader {
+  bool Next(StringBuffer *input, i32 *cursor, ShaderLexicalSlice *slice);
   i32 IsWordChar(u8 c);
   i32 IsTokenChar(u8 c);
 };
 
+char ShaderLexicalClasses[256];
+
 // FUNCTION: LEGOBATMAN 0x0069cd50
 i32 ShaderLexicalReader::IsWordChar(u8 c) {
-  return ((u8 *)g_charClassTable)[c] & 1;
+  return ShaderLexicalClasses[c] & 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x0069cd70
 i32 ShaderLexicalReader::IsTokenChar(u8 c) {
-  return (((u8 *)g_charClassTable)[c] & 3) != 0;
+  return (ShaderLexicalClasses[c] & 3) != 0;
 }
 
 struct Unk_0069cd90_s {
@@ -207,15 +208,13 @@ i32 ShaderLexicalSlice::AsInteger(i32 skipped_prefix) {
 
 #define SHADER_CHAR_IDENTIFIER 0x1 /* letters and '_' */
 
-static char ShaderLexicalClasses[256] = {0};
-
 static inline bool IsDigitChar(char c) {
   return (ShaderLexicalClasses[(u8)c] & SHADER_CHAR_DIGIT) != 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x0069cee0
-bool __stdcall ShaderLexicalReaderNext(StringBuffer *input, i32 *cursor,
-                                       ShaderLexicalSlice *slice) {
+bool ShaderLexicalReader::Next(StringBuffer *input, i32 *cursor,
+                               ShaderLexicalSlice *slice) {
   const char *p = input->data + *cursor;
   while (*cursor < input->len &&
          ShaderLexicalClasses[(u8)*p] == SHADER_CHAR_BLANK) {

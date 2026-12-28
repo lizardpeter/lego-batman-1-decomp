@@ -3,16 +3,15 @@
 
 #include "unk_004117f0_api.h"
 
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../gameapi/ai/aisys/AIBugPit_api.h"
 #include "../gameapi/unk_005dfcf0_api.h"
 #include "../gameapi/unk_005e20c0_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/numath/numaths_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "gameobjects_unk_api.h"
 #include "unk_005be5b0_api.h"
 #include "unk_005e4dd0_api.h"
@@ -78,8 +77,6 @@ extern i32 GAMEPAD_JUMP;
 extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00ab3790
 extern nuvec_s plr_lastpos;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 #define TAIL_411890(tpv)                                                       \
   {                                                                            \
@@ -89,7 +86,7 @@ extern nuvec_s v000;
     UAT(o, 0x80, nuvec_s) = UAT(t, 0x5c, nuvec_s);                             \
     plr_lastpos = UAT(o, 0x80, nuvec_s);                                       \
     UAT(o, 0x8c, nuvec_s) = UAT(o, 0x80, nuvec_s);                             \
-    UAT(o, 0x68, nuvec_s) = v000;                                              \
+    UAT(o, 0x68, nuvec_s) = g_unk00ab056c.v000_2;                              \
     if (UAT(o, 0x15d0, i32) != 0) {                                            \
       if (FUN_005e22c0((Unk5e22c0 *)o, 2) == 0)                                \
         UAT(o, 0x15d0, i32) = 0;                                               \
@@ -303,6 +300,7 @@ extern i32 HIGHGAMEOBJECT;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern GameObject_s *Obj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 
@@ -1227,7 +1225,18 @@ struct PrepareSpecialMove00414670 {
   PrepareSpecialMoveFn00414670 prepare;
 };
 // GLOBAL: LEGOBATMAN 0x009359c0
-extern PrepareSpecialMove00414670 g_unk009359c0[];
+PrepareSpecialMove00414670 g_unk009359c0[12] = {
+    {0x1000000, (PrepareSpecialMoveFn00414670)FUN_00413830},
+    {4, (PrepareSpecialMoveFn00414670)FUN_004121f0},
+    {35, (PrepareSpecialMoveFn00414670)FUN_004121f0},
+    {8, (PrepareSpecialMoveFn00414670)FUN_00413b80},
+    {0x20000000, (PrepareSpecialMoveFn00414670)FUN_00414140},
+    {16, (PrepareSpecialMoveFn00414670)FUN_00412be0},
+    {64, (PrepareSpecialMoveFn00414670)FUN_004143a0},
+    {4096, (PrepareSpecialMoveFn00414670)FUN_00412e60},
+    {32768, (PrepareSpecialMoveFn00414670)FUN_004145c0},
+    {0xc0000, (PrepareSpecialMoveFn00414670)FUN_00412fe0},
+    {0x300000, (PrepareSpecialMoveFn00414670)FUN_00413160}};
 
 // from saga-pc legogame/starwars_gameai.cpp
 // (StarWars_PreparingForSpecialMove)

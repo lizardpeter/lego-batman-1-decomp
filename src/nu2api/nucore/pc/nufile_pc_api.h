@@ -4,5 +4,3 @@
 #include "../common.h"
 
 extern "C" i32 NuFileCreateDir(char *path);
-void Unk_006e40c0(void *);
-void Unk_006e40d0(...);

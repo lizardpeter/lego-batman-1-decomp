@@ -3,6 +3,7 @@
 
 #include "unk_00636e70_api.h"
 
+#include "../batman/text_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "ai/aisys/AIBugPit.h"
@@ -13,6 +14,7 @@
 #include "gizflock_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "terrain_unk_api.h"
+#include "timer_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00636e70
 static f32 NuSinApprox(i32 angle);
@@ -63,6 +65,8 @@ struct Unk636f40V3 {
   u32 x, y, z;
 };
 #include "../nu2api/numath/nuvec.h"
+#include "terrsurface.h"
+#include "unk_005cf5c0_vars.h"
 struct Unk636f40Aux {
   char pad0[0x30];
   bugThing bugs;
@@ -104,7 +108,7 @@ void FUN_00636f40(f32 *pos, f32 r) {
       v.y = f.y;
       v.z = f.z;
       v.w = 1.0f;
-      a->bugs.BugPitAddLight(v, r, g_unk00a96060);
+      a->bugs.BugPitAddLight(v, r, LevelTimer.time_elapsed);
     }
   }
 }
@@ -139,15 +143,12 @@ struct Unk00637080Obj {
   u32 flags1418;
 };
 
-struct Unk005c2250TerLayer;
-extern Unk005c2250TerLayer g_unk0096274c[];
-
 // FUNCTION: LEGOBATMAN 0x00637080
 static i32 Unk_00637080(Unk00637080Obj *o) {
   if (!(o->flags1418 & 0x100)) {
     u8 b = o->mid54->info24->b232;
     if (b) {
-      u32 m = ((u32(*)[7]) & g_unk0096274c)[o->b24f][0];
+      u32 m = TerLayer[o->b24f].flags;
       if (m & 0x700000) {
         if ((m & 0x100000) && (b & 1)) {
           return 1;
@@ -164,7 +165,6 @@ static i32 Unk_00637080(Unk00637080Obj *o) {
   return 0;
 }
 
-extern u32 ClimbTypes[][7];
 extern i32 g_unk00960e34;
 void Hint_SetComplete(i32 id);
 
@@ -182,7 +182,7 @@ i32 Unk_006370f0(f32 *pos, Unk00637080Obj *o) {
         if (o != 0 && Unk_00637080(o)) {
           if (*(i8 *)((char *)o + 0x251) >= 0 &&
               *(i8 *)((char *)o + 0x251) < 0x20 &&
-              (ClimbTypes[*(i8 *)((char *)o + 0x251)][0] & 0x80000)) {
+              (TerSurface[*(i8 *)((char *)o + 0x251)].flags & 0x80000)) {
             Hint_SetComplete(g_unk00960e34);
           }
         }
@@ -201,7 +201,7 @@ void Unk006371b0::Update() {
       result = g_unk00961a64;
     }
   } else {
-    result = g_unk009618d0;
+    result = LEGOACT_FALL;
   }
 }
 
@@ -357,6 +357,7 @@ i32 FUN_00637430(Unk00637430Obj *o) {
   return 0;
 }
 
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;

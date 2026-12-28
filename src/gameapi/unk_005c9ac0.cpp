@@ -12,10 +12,9 @@
 #include "gizmo_unk.h"
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
@@ -70,7 +69,7 @@ typedef struct SHARDPROGRESS_s {
 // GLOBAL: LEGOBATMAN 0x00960964
 extern SHARDSYS *ShardSys;
 // GLOBAL: LEGOBATMAN 0x0096096c
-char *Shard_OutputName = "Got";
+static char *Shard_OutputName = "Got";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 extern "C" i32 EdFileReadInt(void);
@@ -208,6 +207,7 @@ typedef void (*SHARDSUCKPOSFN)(GameObject_s *obj, nuvec_s *out);
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;

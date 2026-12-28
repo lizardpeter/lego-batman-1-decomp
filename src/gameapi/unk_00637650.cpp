@@ -10,6 +10,7 @@
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "anim_unk.h"
+#include "characters_unk_vars.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
 #include <stddef.h>
@@ -19,11 +20,11 @@
 #include "../batman/gameobjects_unk_api.h"
 #include "../batman/unk_0041d1c0_api.h"
 #include "../batman/unk_005be5b0_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_0063feb0_api.h"
@@ -64,6 +65,7 @@ typedef struct tag_transfer_s { // size 0x38
   f32 elapsed;                  // 0x34
 } TAG_TRANSFER;
 
+// GLOBAL: LEGOBATMAN 0x00acdff8
 static TAG_TRANSFER Tag_Transfer[2];
 
 #define Tag_TransferResetTimer 0.5f
@@ -145,6 +147,8 @@ extern i32 HIGHGAMEOBJECT;
 extern GameObject_s *Obj;
 struct GameObject_s;
 f32 g_unk00965488 = 0.7f;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 // GLOBAL: LEGOBATMAN 0x00960544
@@ -493,13 +497,6 @@ i16 g_unk009619e8 = -1;
 
 extern i32 HIGHGAMEOBJECT;
 
-struct Unk006380a0Entry {
-  void *src;
-  nuvec_s pts[3];
-  f32 r[3];
-  f32 f34;
-};
-Unk006380a0Entry g_unk00acdff8[2];
 struct Unk006380a0Src {
   char pad0[0x80];
   f32 f80;
@@ -519,13 +516,13 @@ struct Unk006380a0Player {
 void FUN_006380a0(Unk006380a0Src *s, Unk006380a0Player *p) {
   if (g_unk00ace070 & 2) {
     if (p->b24c == 0 || p->b24c == 1) {
-      g_unk00acdff8[p->b24c].src = s;
-      g_unk00acdff8[p->b24c].f34 = 0.0f;
+      Tag_Transfer[p->b24c].source = (GameObject_s *)s;
+      Tag_Transfer[p->b24c].elapsed = 0.0f;
       for (i32 i = 0; i < 3; i++) {
-        g_unk00acdff8[p->b24c].r[i] =
+        Tag_Transfer[p->b24c].height_fraction[i] =
             (f32)((f64)qrand() * 1.5259021893143654e-05 * 0.4f + 0.4f);
-        f32 r = g_unk00acdff8[p->b24c].r[i];
-        nuvec_s *pt = &g_unk00acdff8[p->b24c].pts[i];
+        f32 r = Tag_Transfer[p->b24c].height_fraction[i];
+        nuvec_s *pt = &Tag_Transfer[p->b24c].previous[i];
         pt->x = s->f80;
         pt->z = s->f88;
         f32 a = s->f17c;
@@ -782,8 +779,6 @@ extern f32 MissionPlayerIconSize;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 
 // FUNCTION: LEGOBATMAN 0x00638900
 void FUN_00638900(char *o, i32 alpha) {

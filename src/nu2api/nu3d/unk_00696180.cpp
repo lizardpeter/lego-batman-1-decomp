@@ -10,15 +10,19 @@
 #include "../numath/nuvec4.h"
 #include "nu3d_types.h"
 #include "nutex.h"
+#include "shader_lexical.h"
+#include "shader_uniforms.h"
 #include "shaderbuilder.h"
 
 #include "../../batman/pc/d3dCore.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
-#include "numtl_unk_api.h"
-#include "pc/nutex_pc_api.h"
+#include "nu3d_includes_api.h"
+#include "nu3d_pc_includes_api.h"
 #include "unk_0069c950_api.h"
+#include "../nucore/nuapi_unk.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00696180
 static f32 NuSinApprox(i32 angle);
@@ -92,11 +96,6 @@ struct PC_SHADER_PARAMETER_LOCAL { // size 0xc
 
 void SetMatrixValues(i32 first_element, i32 count, const f32 *values);
 
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
-                                                  u32 count);
-extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
-                                                 u32 count);
-
 // FUNCTION: LEGOBATMAN 0x00696260
 // from saga-pc nu2api/nushaderobject.cpp
 void PC_SHADER_PARAMETER_LOCAL::SetScalar(f32 value) {
@@ -153,10 +152,6 @@ struct NuShaderObject {                         // size 0x4d8
   u32 stage_flags;                              // 0x4d4
 };
 
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
-extern i32 g_unk00adf6ec;
-extern i32 g_unk00adf6f0;
-
 // FUNCTION: LEGOBATMAN 0x00696340
 static void SetSamplerAnisotropy(i32 index, i32 **textures, i16 *stage,
                                  f32 bias) {
@@ -166,12 +161,12 @@ static void SetSamplerAnisotropy(i32 index, i32 **textures, i16 *stage,
   if (tex) {
     value = *tex;
   } else {
-    value = g_unk00adf6f0;
+    value = nuapi.unka8;
   }
   if (!(bias < 0.0f) && !((f32)value > 1.0f)) {
-    level = g_unk00adf6f0;
+    level = nuapi.unka8;
   } else {
-    level = g_unk00adf6ec;
+    level = nuapi.unka4;
   }
   if (level < 1) {
     level = 1;
@@ -313,18 +308,6 @@ struct Unk006f6410Obj {
   Unk006964a0Desc shader; // 0xb4
 };
 
-struct ShaderUniformRecord {
-  const char *vertex_name;   // 0x00
-  const char *fragment_name; // 0x04
-  u32 pad08[2];
-  u32 stage_mask;     // 0x10
-  i32 register_index; // 0x14
-  i32 binding_scope;  // 0x18
-  f32 values[16];     // 0x1c
-};
-// GLOBAL: LEGOBATMAN 0x0099af10
-extern ShaderUniformRecord ShaderUniformRecords[118];
-
 struct NuAngVecUnk {
   i32 x, y, z;
 };
@@ -346,17 +329,12 @@ struct ShaderParamTableView;
 struct Unk0069cb00Material;
 void FUN_0069cb00(ShaderParamTableView *shader, Unk0069cb00Material *material);
 void FUN_006ea520(i32 v);
-extern "C" void PCDeviceSetTexture(u32 stage, void *texture);
 f32 NuVec4Unk00969f00(void);
 i32 ClampPositiveF32(f32 x);
 
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 PCDeviceHardwareVertexProcessingPC;
-// GLOBAL: LEGOBATMAN 0x00adf68c
-extern i32 g_unkadf68c;
 struct nuwind_s;
-// GLOBAL: LEGOBATMAN 0x00adf6cc
-extern nuwind_s *g_unk00adf6cc;
 struct NuTexMat16;
 // GLOBAL: LEGOBATMAN 0x00b109d0
 extern NuTexMat16 g_unk00b109d0;
@@ -1023,7 +1001,7 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
     }
     // back buffer sampler
     case 60: {
-      FUN_006ea520(g_unkadf68c);
+      FUN_006ea520(nuapi.frame_count);
       PCGraphicsBindEffectTexture(g_unk029dcc08, parameter->register_index);
       PCDeviceSetSamplerState(parameter->register_index, 1, 3);
       PCDeviceSetSamplerState(parameter->register_index, 2, 3);
@@ -1064,7 +1042,7 @@ void FUN_006964a0(char *p, Unk006f6410Obj *material) {
     }
     // wind
     case 86: {
-      NUWIND *wind = ((NUWIND *)g_unk00adf6cc);
+      NUWIND *wind = (NUWIND *)nuapi.wind;
       if (wind != NULL) {
         f32 parameter4c = wind->f4c;
         f32 component0 =
@@ -1122,10 +1100,9 @@ struct CharClassBits {
   u8 b1 : 1;
   u8 rest : 6;
 };
-extern CharClassBits g_charClassTable[];
 
 static inline bool IsDigitChar(char c) {
-  return (((char *)g_charClassTable)[(u8)c] & 2) != 0;
+  return (ShaderLexicalClasses[(u8)c] & 2) != 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00697ae0
@@ -1221,7 +1198,8 @@ StringBuffer &StringBuffer::FUN_00697bb0(i32 v) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0086f9d0
-extern i32 g_unk0086f9d0[]; // component count per type
+extern const i32 g_unk0086f9d0[22] = {-1, 1, 1, 2,  3, 4, 9,  16, 1,  1,  2,
+                                      3,  4, 9, 16, 1, 1, -1, -1, -1, -1, -1};
 // GLOBAL: LEGOBATMAN 0x0099ac20
 extern const char *g_unk0099ac20[]; // name per type
 

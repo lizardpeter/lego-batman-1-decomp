@@ -3,7 +3,9 @@
 #include "creaturecrate_unk_api.h"
 
 #include "../gameapi/gameapi_types.h"
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
+#include "../gameapi/unk_00584780_vars.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -22,16 +24,15 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/specialmove_unk_api.h"
 #include "../gameapi/techno_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/unk_005c9ac0_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "move_unk_api.h"
@@ -146,7 +147,6 @@ struct CC_Obj_s {
   u8 b3ce;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 extern i32 g_unk00936e34;
 extern f32 g_unk008514cc;
 extern f32 FRAMETIME;
@@ -168,7 +168,7 @@ void CreateCrateDebrisPart(CC_Obj_s *obj, f32 y_offset, f32 arg3) {
   }
   NuMtxSetTranslation(&matrix, &obj->v80);
   matrix.m31 += y_offset;
-  parameters = (*(CC_AddPart_s *)&Default_ADDPART);
+  parameters = (*(CC_AddPart_s *)&(*(ADDPART_s *)&g_unk0095e070));
   parameters.matrix = &matrix;
   parameters.velocity = &velocity;
   parameters.f14 = 0.1f;
@@ -381,6 +381,7 @@ i32 g_unk009cb340;
 struct GAMESAVE_s;
 // GLOBAL: LEGOBATMAN 0x009c59cc
 extern GAMESAVE_s *Game_;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00966620
@@ -723,8 +724,6 @@ extern i16 g_unk009363fc;
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x009652cc
 extern f32 AreaPickupScale;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x009c5a14
 extern f32 g_unk009c5a14;
 // GLOBAL: LEGOBATMAN 0x00ab08a0
@@ -741,7 +740,7 @@ extern EXPLOSION Explosion[8];
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x0093a4c4
-extern i32 g_unk0093a4c4[2];
+i32 g_unk0093a4c4[2] = {-1, -1};
 
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
 void Unk_00535c90(void);
@@ -841,7 +840,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
         momentum.y = object->velocity.y * 0.5;
         momentum.z = object->velocity.z * 0.5;
       } else {
-        momentum = v000;
+        momentum = g_unk00ab056c.v000_2;
       }
       for (i = 0; i < 4; ++i) {
         if (debris[i] != -1) {

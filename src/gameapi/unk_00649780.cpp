@@ -7,27 +7,25 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
 
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_005be5b0_api.h"
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/pc/nutex_pc_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/numaths_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamepads_unk_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -58,6 +56,7 @@ void Unk_InlineUser_00649780(f32 *v, f32 a, i32 i) {
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "utilities_unk_vars.h"
 #include <stddef.h>
 #include <stdlib.h>
 
@@ -299,6 +298,7 @@ void FUN_00649e40(void *a, u32 *cursor, i32 *c) {
   }
 }
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -416,8 +416,11 @@ struct Unk64a130World {
   TIGHTROPE *ropes;
   i32 count;
 };
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00966a74
+unsigned short g_unk00966a78_Default = 65535;
 // GLOBAL: LEGOBATMAN 0x00966a78
-extern u16 *g_unk00966a78;
+u16 *g_unk00966a78 = (u16 *)&g_unk00966a78_Default;
 // GLOBAL: LEGOBATMAN 0x00966a7c
 f32 g_unk00966a7c = 0.004f;
 // GLOBAL: LEGOBATMAN 0x0096661c
@@ -428,8 +431,6 @@ nuvec_s g_unk00969604 = {0.0f, 1.0f, 0.0f};
 extern numtx_s numtx_identity;
 // GLOBAL: LEGOBATMAN 0x00961a88
 extern i16 g_unk00961a88;
-// GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 LEGOACT_FALL;
 void MtxCalcCheapFaceY(f32 *m, f32 *pos);
 
 // FUNCTION: LEGOBATMAN 0x0064a130
@@ -902,7 +903,6 @@ extern i16 g_unk00961ad4;
 extern i16 g_unk00961b1c;
 extern nuvec_s v010;
 extern i32 g_unk00960dac;
-extern nuvec_s v000;
 extern i32 g_unk009604ec;
 extern i32 g_unk009604f0;
 
@@ -974,7 +974,7 @@ static i32 FUN_0064b1f0(char *o, void *world, i32 check) {
                    *(u16 *)(o + 0x9c8));
       NuVecSub((nuvec_s *)(o + 0x964), &pos, (nuvec_s *)(o + 0x964));
     } else {
-      *(nuvec_s *)(o + 0x964) = v000;
+      *(nuvec_s *)(o + 0x964) = g_unk00ab056c.v000_2;
     }
     rope->users++;
     if (g_unk00960dac != -1 && (*(u8 *)(o + 0x1fc) & 0x80))
@@ -995,7 +995,7 @@ i32 FUN_0064b500(GameObject_s *object, nuvec_s *position) {
   object->v80 = *position;
   object->upper_position.y += object->height;
   object->lower_position.y -= object->height;
-  if (FUN_0064b1f0((char *)object, ((void *)WORLD), 0) != 0) {
+  if (FUN_0064b1f0((char *)object, (void *)WORLD, 0) != 0) {
     object->position.x = object->v80.x;
     object->position.z = object->v80.z;
     if ((object->p54->p24->flags13c & 0x80000) != 0 ||
@@ -1072,7 +1072,7 @@ void FUN_0064b630(char *o, i32 jump) {
     if (!(*(u8 *)(o + 0x1fc) & 0x80) &&
         !((Flags1414_64b630 *)(o + 0x1414))->attach_ropes)
       return;
-    if (FUN_0064b1f0(o, ((void *)WORLD), 1) == 0)
+    if (FUN_0064b1f0(o, (void *)WORLD, 1) == 0)
       return;
     *(f32 *)(o + 0x954) = 0.0f;
     *(u8 *)(o + 0x9da) = 0;
@@ -1102,7 +1102,7 @@ void FUN_0064b630(char *o, i32 jump) {
       TIGHTROPE *rope = *(TIGHTROPE **)(o + 0x9bc);
       *(f32 *)(o + 0x98c) = FRAMETIME + *(f32 *)(o + 0x98c);
       if (*(f32 *)(o + 0x6c) <= 0.0f) {
-        if (FUN_0064b1f0(o, ((void *)WORLD), 0) != 0) {
+        if (FUN_0064b1f0(o, (void *)WORLD, 0) != 0) {
           TightRope_PlaySfx((SfxObj_s *)o);
         } else if (*(u8 *)(o + 0x24d) != 0) {
           TightRope_Release((GameObject_s *)o);

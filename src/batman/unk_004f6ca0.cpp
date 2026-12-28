@@ -2,9 +2,20 @@
 // emitted between 0x4f6c80 and 0x4f7530 (before LoadPerm2).
 
 #include "../gameapi/apiobject_load.h"
+#include "../gameapi/apiobject_unk_types.h"
+#include "../gameapi/bolts_unk_types.h"
+#include "../gameapi/characters_unk_types.h"
+#include "../gameapi/characters_unk_vars.h"
+#include "../gameapi/cheat_types.h"
 #include "../gameapi/cutscene/cutscene_types.h"
+#include "../gameapi/cutscene/gcutscn_vars.h"
+#include "../gameapi/cutscene_unk_types.h"
+#include "../gameapi/gamestatus_lsw_unk_vars.h"
+#include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/unk_00648950_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
+#include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -14,35 +25,34 @@
 #include "interactivedisplay.h"
 #include "interactivedisplaymanager.h"
 #include "leveldata_unk.h"
+#include "levels_unk_types.h"
+#include "shop_unk_vars.h"
 #include "shopcomputer.h"
+#include "text_unk_types.h"
+#include "text_unk_vars.h"
+#include "unk_0041d1c0_types.h"
+#include "unk_0041d1c0_vars.h"
+#include "unk_004aed90_vars.h"
+#include "unk_005bd720_vars.h"
 #include "worldmap.h"
 #include <string.h>
 
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/cutscene/gcutscn_api.h"
-#include "../gameapi/cutscene/unk_006d06f0_api.h"
 #include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
-#include "../gameapi/menu_unk_api.h"
-#include "../gameapi/parts_unk_api.h"
+#include "../gameapi/gamemenuall_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/ripples_unk_api.h"
-#include "../gameapi/saveload_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
 #include "../gameapi/unk_0058b6d0_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
-#include "../nu2api/nu3d/unk_006f3b70_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "pc/d3dCore.h"
 #include "pcsettings.h"
 #include "text_unk_api.h"
@@ -51,6 +61,11 @@
 #include "unk_004395a0_api.h"
 #include "unk_004dbbc0_api.h"
 #include "unk_004f28c0_api.h"
+#include "unk_004b18d0_vars.h"
+#include "hub_unk_vars.h"
+#include "aiconditions_unk_api.h"
+#include "../nu2api/nu3d/nucamera.h"
+#include "../gameapi/timer_unk.h"
 
 struct SpecialSlot {
   u32 v[3];
@@ -333,7 +348,6 @@ extern GAMESAVE_s *Game_;
 struct nucamera_s;
 struct numtx_s;
 extern numtx_s *pNuCam;
-extern f32 pc_aspect_3;
 struct GAMESAVE_s;
 struct numtx_s;
 
@@ -358,7 +372,7 @@ f32 Unk_004f4e70(f32 a) {
 void FUN_004f4ea0() {
   if (((Unk4f4ea0Game *)Game_)->f10 != 0) {
     f32 r;
-    switch (((u32)g_PCSettings.widescreen)) {
+    switch ((u32)g_PCSettings.widescreen) {
     case 1:
       r = 16.0f / 9.0f;
       break;
@@ -382,11 +396,16 @@ void FUN_004f4ea0() {
 }
 
 struct Unk4f5000Tbl {
-  char pad0[8];
+  i32 f_0;
+  const char *f_4;
   const char *name;
-  int pad0c;
+  i32 f_c;
 };
-extern Unk4f5000Tbl g_unk00944158[4];
+// GLOBAL: LEGOBATMAN 0x00944158
+Unk4f5000Tbl g_unk00944158[4] = {{0, "batman", "batman_titles", 1050905},
+                                 {0, "batman", "batman", 1050905},
+                                 {0, "henchman", "r_goon", 99},
+                                 {0, "bat", "bat", 1}};
 
 struct Unk4f5000Ent {
   char pad0[0x40];
@@ -453,7 +472,6 @@ static void *g_unk009cd0c0;
 extern void FUN_004f5d40();
 
 extern i32 Text_Language;
-extern i32 g_unk00a96070;
 char *Text_GetLanguagePath(i32 language);
 
 // FUNCTION: LEGOBATMAN 0x004f5d90
@@ -778,7 +796,8 @@ extern f32 g_unk0094414c;
 f32 g_unk0094419c = -1.0f;
 f32 g_unk00944198 = 3.0f;
 volatile i32 g_unk009cced8; // set by the loading thread
-extern char *g_unk00944154;
+// GLOBAL: LEGOBATMAN 0x00944154
+char *g_unk00944154 = "Ident_WB_Batman";
 i32 g_unk009ccf04;
 extern i32 g_unk00a28b4c;
 extern i32 NOMUSIC;
@@ -862,7 +881,6 @@ struct Cam4f5ae0 {
 };
 struct numtx_s;
 extern numtx_s g_unk00ad7490;
-extern u8 CutSceneCameraCTRL;
 extern f32 g_unk00ad755c;
 struct numtl_s;
 extern numtl_s *g_unk00a97cf0;
@@ -1036,15 +1054,11 @@ void BoltSys_Init(char *path, BTSys_s *system, void *buf, void *buf_end);
 
 // GLOBAL: LEGOBATMAN 0x0095dee4
 extern f32 debris_thinning_level;
-// GLOBAL: LEGOBATMAN 0x029f3d50
-extern NUVEC g_unk029f3d50;
 // GLOBAL: LEGOBATMAN 0x00abe184
 extern i32 Grass_Available;
 struct UnkMtl4f6230;
 // GLOBAL: LEGOBATMAN 0x009cd0cc
 numtl_s *g_unk009cd0cc;
-// GLOBAL: LEGOBATMAN 0x009f79d4
-extern NUMTL *g_unk009f79d4;
 // GLOBAL: LEGOBATMAN 0x009665e4
 extern i32 g_unk009665e4;
 // GLOBAL: LEGOBATMAN 0x009665e8
@@ -1093,8 +1107,140 @@ extern APIDEBRISSYS_s *perm_debrissys;
 i32 g_unk009622f8 = -1;
 // GLOBAL: LEGOBATMAN 0x00a958ac
 extern nugscn_s *things_scene;
+void FUN_00415ef0(u8 *part);
+extern i32 g_unk00961c0c;
+struct TorpBolt;
+void Unk_004fd9b0(TorpBolt *bolt);
+void Torpedo_UpdateBolt(TorpBolt *bolt);
+void FUN_004fdc00(TorpBolt *bolt);
+void Torpedo_InitRicochet(TorpBolt *bolt, NUVEC *position);
+f32 Torpedo_Scale(TorpBolt *bolt);
+extern i32 g_unk00961c10;
+extern i32 g_unk00961c14;
+extern i32 FireBoltCreatureMinikit;
+extern i32 FireBoltCreatureDefault;
+extern i32 FireBoltCreatureLarge;
+void FUN_00415c20(char *part);
+extern i32 FireBoltCreatureSmall;
+extern i32 g_unk00961c34;
+extern i32 g_unk00961c38;
+extern i32 g_unk00961c3c;
+extern i32 g_unk00961c40;
+extern i32 g_unk00961c44;
+extern i32 g_unk00961c48;
+extern i32 g_unk00961c4c;
+extern i32 g_unk00961c54;
+extern i32 g_unk00961c58;
+extern i32 g_unk00961c50;
+struct Unk004fdce0Bolt;
+void FUN_00502c60(Unk004fdce0Bolt *bolt);
+struct MoveObj;
+struct MoveBolt;
+u16 FUN_004cb3a0(MoveObj *object, nuvec_s *direction, MoveBolt *bolt);
+i32 FUN_00415c60(char *object, i32 kind);
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00961c04
+int g_unk00935c04_Default = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00961c08
+int g_unk00935c04_Default_961c08 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00961c1c
+int g_unk00935c04_Default_961c1c = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00961c28
+int g_unk00935c04_Default_961c28 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00961c30
+int g_unk00935c04_Default_961c30 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00935c28
+BTFixUp_s g_unk00935c04_List_935c28[23] = {
+    {"red", (i32 *)&g_unk00935c04_Default},
+    {"bazooka",
+     (i32 *)&g_unk00935c04_Default_961c08,
+     {0, 0, (void (*)(bolt_s *))FUN_00415ef0}},
+    {"photontorpedo_s",
+     (i32 *)&g_unk00961c0c,
+     {(void (*)(bolt_s *))Unk_004fd9b0, (void (*)(bolt_s *))Torpedo_UpdateBolt,
+      (void (*)(bolt_s *))FUN_004fdc00,
+      (void (*)(bolt_s *))Torpedo_InitRicochet,
+      (void (*)(bolt_s *))Torpedo_Scale}},
+    {"photontorpedo",
+     (i32 *)&g_unk00961c10,
+     {(void (*)(bolt_s *))Unk_004fd9b0, (void (*)(bolt_s *))Torpedo_UpdateBolt,
+      (void (*)(bolt_s *))FUN_004fdc00,
+      (void (*)(bolt_s *))Torpedo_InitRicochet,
+      (void (*)(bolt_s *))Torpedo_Scale}},
+    {"boulder", (i32 *)&g_unk00961c14},
+    {"minikitred", (i32 *)&FireBoltCreatureMinikit},
+    {"spaceship", (i32 *)&g_unk00935c04_Default_961c1c},
+    {"bullet", (i32 *)&FireBoltCreatureDefault},
+    {"villaintracer", (i32 *)&FireBoltCreatureLarge},
+    {"rocket",
+     (i32 *)&g_unk00935c04_Default_961c28,
+     {0, 0, (void (*)(bolt_s *))FUN_00415c20}},
+    {"herotracer", (i32 *)&FireBoltCreatureSmall},
+    {"freeze", (i32 *)&g_unk00935c04_Default_961c30},
+    {"torpedo_turret",
+     (i32 *)&g_unk00961c34,
+     {(void (*)(bolt_s *))Unk_004fd9b0, (void (*)(bolt_s *))Torpedo_UpdateBolt,
+      (void (*)(bolt_s *))FUN_004fdc00,
+      (void (*)(bolt_s *))Torpedo_InitRicochet,
+      (void (*)(bolt_s *))Torpedo_Scale}},
+    {"batmantorpedo",
+     (i32 *)&g_unk00961c38,
+     {(void (*)(bolt_s *))Unk_004fd9b0, (void (*)(bolt_s *))Torpedo_UpdateBolt,
+      (void (*)(bolt_s *))FUN_004fdc00,
+      (void (*)(bolt_s *))Torpedo_InitRicochet,
+      (void (*)(bolt_s *))Torpedo_Scale}},
+    {"robintorpedo",
+     (i32 *)&g_unk00961c3c,
+     {(void (*)(bolt_s *))Unk_004fd9b0, (void (*)(bolt_s *))Torpedo_UpdateBolt,
+      (void (*)(bolt_s *))FUN_004fdc00,
+      (void (*)(bolt_s *))Torpedo_InitRicochet,
+      (void (*)(bolt_s *))Torpedo_Scale}},
+    {"penguintorpedo",
+     (i32 *)&g_unk00961c40,
+     {(void (*)(bolt_s *))Unk_004fd9b0, (void (*)(bolt_s *))Torpedo_UpdateBolt,
+      (void (*)(bolt_s *))FUN_004fdc00,
+      (void (*)(bolt_s *))Torpedo_InitRicochet,
+      (void (*)(bolt_s *))Torpedo_Scale}},
+    {"scarecrowtorp",
+     (i32 *)&g_unk00961c44,
+     {(void (*)(bolt_s *))Unk_004fd9b0, (void (*)(bolt_s *))Torpedo_UpdateBolt,
+      (void (*)(bolt_s *))FUN_004fdc00,
+      (void (*)(bolt_s *))Torpedo_InitRicochet,
+      (void (*)(bolt_s *))Torpedo_Scale}},
+    {"flight_turret", (i32 *)&g_unk00961c48},
+    {"evil_turret", (i32 *)&g_unk00961c4c},
+    {"policeboss_torp",
+     (i32 *)&g_unk00961c54,
+     {(void (*)(bolt_s *))Unk_004fd9b0, (void (*)(bolt_s *))Torpedo_UpdateBolt,
+      (void (*)(bolt_s *))FUN_004fdc00,
+      (void (*)(bolt_s *))Torpedo_InitRicochet,
+      (void (*)(bolt_s *))Torpedo_Scale}},
+    {"policeboss_fast",
+     (i32 *)&g_unk00961c58,
+     {(void (*)(bolt_s *))Unk_004fd9b0, (void (*)(bolt_s *))Torpedo_UpdateBolt,
+      (void (*)(bolt_s *))FUN_004fdc00,
+      (void (*)(bolt_s *))Torpedo_InitRicochet,
+      (void (*)(bolt_s *))Torpedo_Scale}},
+    {"FBLaserbolt",
+     (i32 *)&g_unk00961c50,
+     {0, 0, (void (*)(bolt_s *))FUN_00502c60}},
+    {0}};
 // GLOBAL: LEGOBATMAN 0x00935c04
-extern char g_unk00935c04[];
+BTSys_s g_unk00935c04 = {
+    0,
+    (BTFixUp_s *)&g_unk00935c04_List_935c28,
+    0,
+    (void (*)(BoltObj_s *, NUVEC *, i32))AlertSurroundingCreatures,
+    0,
+    0,
+    (i32(*)(BoltObj_s *, NUVEC *, BoltTypeKw_s *))FUN_004cb3a0,
+    0,
+    (i32(*)(BoltObj_s *, i32))FUN_00415c60};
 
 // FUNCTION: LEGOBATMAN 0x004f61f0
 static __declspec(noinline) void Unk_004f61f0() {
@@ -1110,6 +1256,9 @@ void Unk_InlineUser_004f61f0() { Unk_004f61f0(); }
 // FUNCTION: LEGOBATMAN 0x004f6220
 void Unk_004f6220(void) {}
 
+// GLOBAL: LEGOBATMAN 0x009f79c0
+extern NUMTL *DebMat[20];
+
 // FUNCTION: LEGOBATMAN 0x004f6230
 void LoadPerm1(void) {
   char path[0x100];
@@ -1122,7 +1271,7 @@ void LoadPerm1(void) {
               0xc0);
   Unk_SetGlobal_00560ba0(0);
   debris_thinning_level = 1.0f;
-  Unk_SetGlobal_0055fe60((i32)&g_unk029f3d50);
+  Unk_SetGlobal_0055fe60((i32)(NUVEC *)&global_camera.mtx.m30);
   if (Grass_Available != 0)
     edgraSetup(&permbuffer_ptr, *(VARIPTR **)&permbuffer_end, 0x80, 0x10, 0x20);
   g_unk009cd0cc = NuMtlCreateEx(1, 10);
@@ -1140,7 +1289,7 @@ void LoadPerm1(void) {
       (g_unk009cd0cc->attribs.word & ~0x200u) | 0x100u;
   g_unk009cd0cc->attribs.word =
       (g_unk009cd0cc->attribs.word & ~0x800u) | 0x400u;
-  g_unk009cd0cc->tex_id = g_unk009f79d4->tex_id;
+  g_unk009cd0cc->tex_id = DebMat[5]->tex_id;
   g_unk009cd0cc->attribs.word2 = (g_unk009cd0cc->attribs.word2 & ~2u) | 1u;
   NuMtlUpdate(g_unk009cd0cc);
   NuLgtSetArcMat((i32)g_unk009cd0cc, 0.0f, 0.50390625f, 0.25f, 0.5625f);
@@ -1179,7 +1328,7 @@ void LoadPerm1(void) {
   LoadThingsScene();
   FloorTarget_Init("target", 5.0f, NULL, 0.0f, 0.5f);
   FUN_00620950("chars\\defined_locators.txt", &permbuffer_ptr, &permbuffer_end);
-  if (g_unk009c5a04 != 0)
+  if (g_9c5a04 != 0)
     BackDrop_Init("stuff\\starfield.gsc", &permbuffer_ptr, &permbuffer_end);
   NuMtlSetCurrentRenderPlane(15);
   edpartSetParticlePage(g_unk009665e4);
@@ -1190,18 +1339,20 @@ void LoadPerm1(void) {
   PlayerItemTypeSys_LoadGlobal("Chars\\PlayerItemTypes.txt", things_scene,
                                &permbuffer_ptr, &permbuffer_end);
   AIScriptLoadAll("scripts", &permbuffer_ptr, &permbuffer_end, NULL);
-  BoltSys_Init("Stuff\\BoltTypes.txt", (BTSys_s *)g_unk00935c04,
-               &permbuffer_ptr, &permbuffer_end);
+  BoltSys_Init("Stuff\\BoltTypes.txt", &g_unk00935c04, &permbuffer_ptr,
+               &permbuffer_end);
 }
 
 extern nugscn_s *g_unk00a958b4;
 char *g_unk00940f38 = "mem_card";
-char *g_unk0093837c = "save_icon";
+
+// GLOBAL: LEGOBATMAN 0x00938378
+extern LEVELOBJECT g_unk00938378[750];
 
 // FUNCTION: LEGOBATMAN 0x004f67d0
 void LoadPermLoadSaveIconScene(void) {
-  if (g_unk009c5a04 != 0) {
-    g_unk0093837c = g_unk00940f38;
+  if (g_9c5a04 != 0) {
+    g_unk00938378[0].name = g_unk00940f38;
     g_unk00a958b4 =
         NuGScnRead(&permbuffer_ptr, permbuffer_end, "stuff\\pc_bits.gsc");
   } else {
@@ -1766,33 +1917,28 @@ void SpecialMoves_Configure(char *filename, variptr_u *buffer,
                             variptr_u *buffer_end, SPECIALMOVEFIXUP_s *fixup);
 void initHose();
 
+void CC_variant(NUFPAR *parser);
+void CC_security_guard(NUFPAR *parser);
+void CC_security_access(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00936288
-extern char g_unk00936288[];
+nufpcomjmp_s g_unk00936288[5] = {
+    {"variant", (void (*)(NUFPAR *))CC_variant},
+    {"security_type", (void (*)(NUFPAR *))CC_security_guard},
+    {"security_guard", (void (*)(NUFPAR *))CC_security_guard},
+    {"security_access", (void (*)(NUFPAR *))CC_security_access}};
 // GLOBAL: LEGOBATMAN 0x00936570
 char g_unk00936570[8] = {-1, -1, 0, 0, -1, -1, -1, -1};
 struct COLLECTION_s;
-// GLOBAL: LEGOBATMAN 0x009c58a0
-extern COLLECTION_s g_unk009c58a0;
 struct COLLECTION_s;
 // GLOBAL: LEGOBATMAN 0x009c58b8
 extern COLLECTION_s g_unk009c58b8;
 // GLOBAL: LEGOBATMAN 0x009c58d4
 UnkCollection4f7920 g_unk009c58d4;
-// GLOBAL: LEGOBATMAN 0x009c58ec
-extern UnkCollection4f7920 g_unk009c58ec;
 struct COLLECTION_s;
-// GLOBAL: LEGOBATMAN 0x009c5904
-extern COLLECTION_s g_unk009c5904;
 struct COLLECTION_s;
-// GLOBAL: LEGOBATMAN 0x009c591c
-extern COLLECTION_s MiniKitCollection;
 struct COLLECTION_s;
-// GLOBAL: LEGOBATMAN 0x009c5934
-extern COLLECTION_s g_unk009c5934;
 // GLOBAL: LEGOBATMAN 0x009cd804
 i32 g_unk009cd804[2];
-// GLOBAL: LEGOBATMAN 0x00ad0bd8
-extern i32 g_unk00ad0bd8[];
 // GLOBAL: LEGOBATMAN 0x0096067c
 extern i32 PlayerID[2];
 // GLOBAL: LEGOBATMAN 0x00963fc4
@@ -1816,39 +1962,44 @@ void Unk_004f7920() {
   AnimInclude_Init("chars\\animincludes.txt", &permbuffer_ptr, &permbuffer_end);
   ((void (*)(char *, variptr_u *, variptr_u *))Unk_LoadActionIndex)(
       "chars\\animindexes.txt", &permbuffer_ptr, &permbuffer_end);
-  CharConfig_ConfigureAll(1, (nufpcomjmp_s *)g_unk00936288);
+  CharConfig_ConfigureAll(1, g_unk00936288);
   SetPlayerIDs(PlayerID[0], PlayerID[1]);
   ExtraCharacterFixUpAfterConfig();
   g_unk00a94750 = g_unk00963fc4 == 0;
   APILoadCharacterModels((APICHARACTERMODELLIST_s *)g_unk00936570, 1,
                          &permbuffer_ptr, permbuffer_end, 1, 0, 0, 1);
   g_unk0096595c = 0.8f;
-  Collection_Init("All", NULL, (Unk640420View *)g_unk00ad0bd8, 0xf,
+  Collection_Init("All", NULL, (Unk640420View *)g_unk00ad0bd8.f_0, 0xf,
                   g_unk0096595c);
   FUN_006404a0("Characters", g_unk009cd804,
                (UnkCollection4f7920 *)&g_unk009c58b8, 0, 0x4002000, 0, 0, 0xc,
                &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
   FUN_006404a0("Vehicles", NULL, &g_unk009c58d4, 0x2000, 0x4000000, 0, 0, 7,
                &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c, NULL);
-  FUN_006404a0("Minikits", NULL, (UnkCollection4f7920 *)&MiniKitCollection,
+  FUN_006404a0("Minikits", NULL,
+               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c591c),
                0x4000000, 0, 0, 0, 0xc, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, NULL);
-  FUN_006404a0("Shop", NULL, &g_unk009c58ec, 0, 0, 0, 1, 0xa, &permbuffer_ptr,
-               &permbuffer_end, 0, g_unk0096595c, NULL);
-  FUN_006404a0("DrivingVehicles", NULL, (UnkCollection4f7920 *)&g_unk009c58a0,
+  FUN_006404a0("Shop", NULL, &(*(UnkCollection4f7920 *)&g_unk009c58ec), 0, 0, 0,
+               1, 0xa, &permbuffer_ptr, &permbuffer_end, 0, g_unk0096595c,
+               NULL);
+  FUN_006404a0("DrivingVehicles", NULL,
+               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c58a0),
                0x2000, 0x4000000, 0, 0, 4, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckDrivingVehicleFn);
-  FUN_006404a0("FloatingVehicles", NULL, (UnkCollection4f7920 *)&g_unk009c5934,
+  FUN_006404a0("FloatingVehicles", NULL,
+               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5934),
                0x2000, 0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFloatingVehicleFn);
-  FUN_006404a0("FlyingVehicles", NULL, (UnkCollection4f7920 *)&g_unk009c5904,
+  FUN_006404a0("FlyingVehicles", NULL,
+               (UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5904),
                0x2000, 0x4000000, 0, 0, 5, &permbuffer_ptr, &permbuffer_end, 0,
                g_unk0096595c, Collection_CheckFlyingVehicleFn);
   g_unk009c58d4.flags |= 1;
-  (*(UnkCollection4f7920 *)&MiniKitCollection).flags |= 1;
-  (*(UnkCollection4f7920 *)&g_unk009c58a0).flags |= 1;
-  (*(UnkCollection4f7920 *)&g_unk009c5934).flags |= 1;
-  (*(UnkCollection4f7920 *)&g_unk009c5904).flags |= 1;
+  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c591c)).flags |= 1;
+  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c58a0)).flags |= 1;
+  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5934)).flags |= 1;
+  (*(UnkCollection4f7920 *)&(*(COLLECTION_s *)&g_unk009c5904)).flags |= 1;
   ((void (*)(variptr_u *, variptr_u *))Areas_ConfigurePlayersAndResidents)(
       &permbuffer_ptr, &permbuffer_end);
   SpecialMoves_Configure("chars\\specialmoves.txt", &permbuffer_ptr,
@@ -1893,13 +2044,8 @@ struct TEXTENTRY;
 struct LEVELOBJECT;
 struct LEVELSPLINE;
 typedef struct CHARACTERDATA_s CHARACTERDATA;
-struct CHARFIXUP;
-struct CHARVARIANT;
-struct CHEATENTRY_s;
 struct AREAX;
 struct EpisodeRec;
-struct ACTIONINFO_s;
-struct EXTRAACTIONDATA_s;
 struct APICHARDATA;
 struct GIZAIMESSAGESYS;
 
@@ -1975,8 +2121,867 @@ extern "C" void FUN_0063e9b0(struct Unk63e9b0Owner *object);
 
 // GLOBAL: LEGOBATMAN 0x009cd0d0
 volatile i32 g_unk009cd0d0;
+extern i16 tNULL;
+extern i16 tUNKNOWN;
+extern i16 g_unk009cd6cc;
+extern i16 g_unk009cd6d0;
+extern i16 g_unk009cd6d4;
+extern i16 g_unk009cd6d8;
+extern i16 g_unk009cd6dc;
+extern i16 g_unk009cd6e0;
+extern i16 g_unk009cd6f4;
+extern i16 g_unk009cd708;
+extern i16 g_unk009cd6f8;
+extern i16 g_unk009cd718;
+extern i16 g_unk009cd70c;
+extern i16 g_unk009cd710;
+extern i16 g_unk009cd714;
+extern i16 g_unk009cd71c;
+extern i16 g_unk009cd720;
+extern i16 g_unk009cd724;
+extern i16 g_unk009cd728;
+extern i16 g_unk009cd730;
+extern i16 g_unk009cd734;
+extern i16 g_unk009cd738;
+extern i16 g_unk009cd740;
+extern i16 g_unk009cd744;
+extern i16 g_unk009cd748;
+extern i16 g_unk009cd74c;
+extern i16 g_unk009cd750;
+extern i16 g_unk009cd758;
+extern i16 g_unk009cd760;
+extern i16 g_unk009cd764;
+extern i16 g_unk009cd768;
+extern i16 g_unk009cd76c;
+extern i16 g_unk009cd770;
+extern i16 g_unk009cd780;
+extern i16 g_unk009cd788;
+extern i16 g_unk009cd790;
+extern i16 g_unk009cd798;
+extern i16 g_unk009cd7a4;
+extern i16 g_unk009cd7a8;
+extern i16 g_unk009cd7b8;
+extern i16 g_unk009cd7bc;
+extern i16 g_unk009cd7c0;
+extern i16 g_unk009cd830;
+extern i16 g_unk009cd834;
+extern i16 g_unk009cd6ec;
+extern "C" i16 g_unk009cd850;
+extern "C" i16 g_unk009cd854;
+extern "C" i16 g_unk009cd858;
+extern i16 g_unk009cd85c;
+extern i16 g_unk009cd868;
+extern "C" i16 g_unk009cd86c;
+extern i16 g_unk009cd870;
+extern i16 g_unk009cd874;
+extern i16 g_unk009cd880;
+extern "C" i16 g_unk009cd884;
+extern "C" i16 g_unk009cd894;
+extern i16 g_unk009cd898;
+extern i16 g_unk009cd8a8;
+extern i16 tON;
+extern i16 tOFF;
+extern i16 tBACK;
+extern i16 g_unk009cd8c4;
+extern "C" i16 g_unk009cd8d0;
+extern i16 g_unk009cd8d8;
+extern i16 g_unk009cd8dc;
+// GLOBAL: LEGOBATMAN 0x009cd8ec
+i16 g_unk009cd8ec;
+extern i16 g_unk009cd8f4;
+extern "C" i16 g_unk009cd8f8;
+extern i16 g_unk009cd904;
+extern i16 g_unk009cd910;
+extern "C" i16 g_unk009cd928;
+extern i16 g_unk009cd92c;
+extern "C" i16 g_unk009cd938;
+extern i16 g_unk009cd940;
+extern i16 g_unk009cd944;
+extern i16 g_unk009cd954;
+extern i16 g_unk009cd958;
+extern i16 g_unk009cd9d4;
+extern i16 g_unk009cd6f0;
+extern i16 g_unk009cd94c;
+extern i16 g_unk009cda5c;
+extern i16 g_unk009cda60;
+extern i16 g_unk009cda64;
+extern i16 g_unk009cda68;
+extern i16 g_unk009cda88;
+extern "C" i16 g_unk009cda8c;
+extern "C" i16 g_unk009cda90;
+extern i16 g_unk009cda94;
+extern "C" i16 g_unk009cda98;
+extern i16 g_unk009cda9c;
+extern i16 g_unk009cdaa0;
+extern i16 g_unk009cdaa8;
+extern i16 g_unk009cdaac;
+extern i16 g_unk009cd700;
+extern i16 g_unk009cd838;
+extern i16 g_unk009cd83c;
+extern i16 g_unk009cd840;
+extern i16 g_unk009cd844;
+extern i16 g_unk009cd848;
+extern i16 g_unk009cd84c;
+extern i16 g_unk009cd82c;
+extern i16 g_unk009cd704;
+extern i16 g_unk009cd908;
+extern i16 g_unk009cd90c;
+extern i16 g_unk009cdb54;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd6e4
+short g_unk009443b8_Default_9cd6e4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd6e8
+short g_unk009443b8_Default_9cd6e8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd72c
+short g_unk009443b8_Default_9cd72c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd73c
+short g_unk009443b8_Default_9cd73c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd754
+short g_unk009443b8_Default_9cd754;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd75c
+short g_unk009443b8_Default_9cd75c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd77c
+short g_unk009443b8_Default_9cd77c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd784
+short g_unk009443b8_Default_9cd784;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd78c
+short g_unk009443b8_Default_9cd78c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd794
+short g_unk009443b8_Default_9cd794;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd7a0
+short g_unk009443b8_Default_9cd7a0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd7ac
+short g_unk009443b8_Default_9cd7ac;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd7b0
+short g_unk009443b8_Default_9cd7b0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd7b4
+short g_unk009443b8_Default_9cd7b4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd860
+short g_unk009443b8_Default_9cd860;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd864
+short g_unk009443b8_Default_9cd864;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd87c
+short g_unk009443b8_Default_9cd87c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd888
+short g_unk009443b8_Default_9cd888;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd88c
+short g_unk009443b8_Default_9cd88c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd890
+short g_unk009443b8_Default_9cd890;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd89c
+short g_unk009443b8_Default_9cd89c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8a0
+short g_unk009443b8_Default_9cd8a0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8a4
+short g_unk009443b8_Default_9cd8a4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8b4
+short g_unk009443b8_Default_9cd8b4;
+// GLOBAL: LEGOBATMAN 0x009cd8b8
+extern i16 tACCEPT;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8c8
+extern short PcControlTextIds_Default_9cd8c8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8cc
+extern short PcControlTextIds_Default_9cd8cc;
+// Made-up name.
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8d4
+short g_unk009443b8_Default_9cd8d4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8e0
+short g_unk009443b8_Default_9cd8e0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8e4
+short g_unk009443b8_Default_9cd8e4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8e8
+short g_unk009443b8_Default_9cd8e8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8f0
+short g_unk009443b8_Default_9cd8f0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd8fc
+short g_unk009443b8_Default_9cd8fc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd900
+short g_unk009443b8_Default_9cd900;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd914
+short g_unk009443b8_Default_9cd914;
+// GLOBAL: LEGOBATMAN 0x009cd918
+extern i16 tLEVEL;
+// Made-up name.
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd91c
+short g_unk009443b8_Default_9cd91c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd920
+short g_unk009443b8_Default_9cd920;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd924
+short g_unk009443b8_Default_9cd924;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd930
+short g_unk009443b8_Default_9cd930;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd934
+short g_unk009443b8_Default_9cd934;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd93c
+short g_unk009443b8_Default_9cd93c;
+// GLOBAL: LEGOBATMAN 0x009cd95c
+extern i16 tAUDIOVOLUME;
+// Made-up name.
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd960
+short g_unk009443b8_Default_9cd960;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd964
+short g_unk009443b8_Default_9cd964;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd968
+short g_unk009443b8_Default_9cd968;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd96c
+short g_unk009443b8_Default_9cd96c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd970
+short g_unk009443b8_Default_9cd970;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd974
+short g_unk009443b8_Default_9cd974;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd978
+short g_unk009443b8_Default_9cd978;
+// GLOBAL: LEGOBATMAN 0x009cd97c
+extern i16 tMUSIC;
+// Made-up name.
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd980
+short g_unk009443b8_Default_9cd980;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd984
+short g_unk009443b8_Default_9cd984;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd988
+short g_unk009443b8_Default_9cd988;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd98c
+short g_unk009443b8_Default_9cd98c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd990
+short g_unk009443b8_Default_9cd990;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd994
+short g_unk009443b8_Default_9cd994;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd99c
+short g_unk009443b8_Default_9cd99c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9a0
+short g_unk009443b8_Default_9cd9a0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9ac
+short g_unk009443b8_Default_9cd9ac;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9b0
+short g_unk009443b8_Default_9cd9b0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9b4
+short g_unk009443b8_Default_9cd9b4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9b8
+short g_unk009443b8_Default_9cd9b8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9bc
+short g_unk009443b8_Default_9cd9bc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9c0
+short g_unk009443b8_Default_9cd9c0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9c4
+short g_unk009443b8_Default_9cd9c4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9c8
+short g_unk009443b8_Default_9cd9c8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9cc
+short g_unk009443b8_Default_9cd9cc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9d0
+short g_unk009443b8_Default_9cd9d0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd950
+short g_unk009443b8_Default_9cd950;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda84
+short g_unk009443b8_Default_9cda84;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdaa4
+short g_unk009443b8_Default_9cdaa4;
+// GLOBAL: LEGOBATMAN 0x009cdab0
+extern i16 tOPT_EXTRA;
+// Made-up name.
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd6fc
+short g_unk009443b8_Default_9cd6fc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd774
+short g_unk009443b8_Default_9cd774;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd778
+short g_unk009443b8_Default_9cd778;
+// GLOBAL: LEGOBATMAN 0x009cda14
+extern i16 tCHEAT_ADAPTIVEDIFFICULTY;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9d8
+extern i16 tCHEAT_EXTRATOGGLE;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9dc
+extern i16 tCHEAT_DISGUISE;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda18
+extern i16 tCHEAT_SILHOUETTES;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdae4
+extern i16 tCHEAT_BEEPBEEP;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb3c
+extern i16 tCHEAT_HIT_BUBBLES;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdaf0
+extern i16 tCHEAT_POWERBRICKDETECTOR;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdae8
+extern i16 tCHEAT_COINMAGNET;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb04
+extern i16 tCHEAT_DISARMTROOPERS;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb28
+extern i16 tCHEAT_CHARACTERSTUDS;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9e8
+extern i16 tCHEAT_INVINCIBILITY;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9ec
+extern i16 tCHEAT_X2;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9f4
+extern i16 tCHEAT_X4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda00
+extern i16 tCHEAT_X6;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda0c
+extern i16 tCHEAT_X8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda10
+extern i16 tCHEAT_X10;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9f0
+extern i16 tCHEAT_FASTBUILD;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9f8
+extern i16 tCHEAT_REGENERATE;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd9fc
+extern i16 tCHEAT_MINIKITDETECTOR;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb40
+extern i16 tCHEAT_INSTANTCABLEZAP;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdad4
+extern i16 tCHEAT_INFINITETORPEDOS;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb38
+extern i16 tCHEAT_ICERINK;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb44
+extern i16 tCHEAT_SUPERFREEZE;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb48
+extern i16 tCHEAT_IMMUNETOFREEZE;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb4c
+extern i16 tCHEAT_EXTRAHEARTS;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb50
+extern i16 tCHEAT_ALWAYSSCOREMULTIPLY;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda38
+extern i16 tCHEAT_BATARANGSX10;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda3c
+extern i16 tCHEAT_BATARANGMAXDMG;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda20
+extern i16 tCHEAT_DETONATORX6;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda24
+extern i16 tCHEAT_GLIDESLAM;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda34
+extern i16 tCHEAT_HEATAURA;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda1c
+extern i16 tCHEAT_SONAR_360;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda2c
+extern i16 tCHEAT_ATTRACTOSPEED;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda28
+extern i16 tCHEAT_MAGNETMOVE;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda30
+extern i16 tCHEAT_TECHNODECOY;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda40
+extern i16 tCHEAT_FASTBATARANGS;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda44
+extern i16 tCHEAT_SHARDDETECTOR;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb34
+extern i16 tCHEAT_SONAR_DISABLE;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda48
+extern i16 tCHEAT_SONAR_BATS;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda4c
+extern i16 tCHEAT_FASTGRAPPLE;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda50
+extern i16 tCHEAT_FLAMINGBATARANGS;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda54
+extern i16 tCHEAT_FREEZINGBATARANGS;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cda58
+extern i16 tCHEAT_ARMOURPLATING;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb58
+extern short PcControlTextIds_Default_9cdb58;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb5c
+extern short PcControlTextIds_Default_9cdb5c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb68
+extern short PcControlTextIds_Default_9cdb68;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb60
+extern short PcControlTextIds_Default_9cdb60;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb64
+extern short PcControlTextIds_Default_9cdb64;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb98
+extern short PcControlTextIds_Default_9cdb98;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb9c
+extern short PcControlTextIds_Default_9cdb9c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdba0
+extern short PcControlTextIds_Default_9cdba0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdba4
+extern short PcControlTextIds_Default_9cdba4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdba8
+extern short PcControlTextIds_Default_9cdba8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbac
+extern short PcControlTextIds_Default_9cdbac;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbb0
+extern short PcControlTextIds_Default_9cdbb0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbb4
+extern short PcControlTextIds_Default_9cdbb4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbc0
+extern short PcControlTextIds_Default_9cdbc0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbb8
+extern short PcControlTextIds_Default_9cdbb8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbc4
+extern short PcControlTextIds_Default_9cdbc4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbbc
+extern short PcControlTextIds_Default_9cdbbc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbc8
+extern short PcControlTextIds_Default_9cdbc8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbcc
+extern short PcControlTextIds_Default_9cdbcc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbd0
+extern short PcControlTextIds_Default_9cdbd0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbd4
+extern short PcControlTextIds_Default_9cdbd4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb6c
+extern short PcControlTextIds_Default_9cdb6c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb70
+extern short PcControlTextIds_Default_9cdb70;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb74
+extern short PcControlTextIds_Default_9cdb74;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb78
+extern short PcControlTextIds_Default_9cdb78;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb7c
+extern short PcControlTextIds_Default_9cdb7c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb80
+extern short PcControlTextIds_Default_9cdb80;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb84
+extern short PcControlTextIds_Default_9cdb84;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb88
+extern short PcControlTextIds_Default_9cdb88;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb8c
+extern short PcControlTextIds_Default_9cdb8c;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb90
+extern short PcControlTextIds_Default_9cdb90;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdb94
+extern short PcControlTextIds_Default_9cdb94;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbe4
+extern short PcControlTextIds_Default_9cdbe4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbdc
+extern short PcControlTextIds_Default_9cdbdc;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbe0
+extern short PcControlTextIds_Default_9cdbe0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbd8
+extern short PcControlTextIds_Default_9cdbd8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbe8
+extern short PcControlTextIds_Default_9cdbe8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbf0
+extern short PcControlTextIds_Default_9cdbf0;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbec
+extern short PcControlTextIds_Default_9cdbec;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbf4
+extern short PcControlTextIds_Default_9cdbf4;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cdbf8
+extern short PcControlTextIds_Default_9cdbf8;
+// Made-up name.
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd998
+short g_unk009443b8_Default_9cd998;
 // GLOBAL: LEGOBATMAN 0x009443b8
-extern char g_unk009443b8[];
+TEXTENTRY g_unk009443b8[271] = {{(i16 *)&tNULL},
+                                {(i16 *)&tUNKNOWN, 1},
+                                {(i16 *)&g_unk009cd6cc, 2},
+                                {(i16 *)&g_unk009cd6d0, 3},
+                                {(i16 *)&g_unk009cd6d4, 4},
+                                {(i16 *)&g_unk009cd6d8, 5},
+                                {(i16 *)&g_unk009cd6dc, 6},
+                                {(i16 *)&g_unk009cd6e0, 7},
+                                {(i16 *)&g_unk009443b8_Default_9cd6e4, 8},
+                                {(i16 *)&g_unk009443b8_Default_9cd6e8, 200},
+                                {(i16 *)&g_unk009cd6f4, -1},
+                                {(i16 *)&g_unk009cd708, -1},
+                                {(i16 *)&g_unk009cd6f8, -1},
+                                {(i16 *)&g_unk009cd718, -1},
+                                {(i16 *)&g_unk009cd70c, -1},
+                                {(i16 *)&g_unk009cd710, -1},
+                                {(i16 *)&g_unk009cd714, -1},
+                                {(i16 *)&g_unk009cd71c, -1},
+                                {(i16 *)&g_unk009cd720, -1},
+                                {(i16 *)&g_unk009cd724, -1},
+                                {(i16 *)&g_unk009cd728, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd72c, -1},
+                                {(i16 *)&g_unk009cd730, -1},
+                                {(i16 *)&g_unk009cd734, -1},
+                                {(i16 *)&g_unk009cd738, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd73c, -1},
+                                {(i16 *)&g_unk009cd740, -1},
+                                {(i16 *)&g_unk009cd744, -1},
+                                {(i16 *)&g_unk009cd748, -1},
+                                {(i16 *)&g_unk009cd74c, -1},
+                                {(i16 *)&g_unk009cd750, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd754, -1},
+                                {(i16 *)&g_unk009cd758, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd75c, -1},
+                                {(i16 *)&g_unk009cd760, -1},
+                                {(i16 *)&g_unk009cd764, -1},
+                                {(i16 *)&g_unk009cd768, -1},
+                                {(i16 *)&g_unk009cd76c, -1},
+                                {(i16 *)&g_unk009cd770, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd77c, -1},
+                                {(i16 *)&g_unk009cd780, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd784, -1},
+                                {(i16 *)&g_unk009cd788, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd78c, -1},
+                                {(i16 *)&g_unk009cd790, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd794, -1},
+                                {(i16 *)&g_unk009cd798, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd7a0, -1},
+                                {(i16 *)&g_unk009cd7a4, -1},
+                                {(i16 *)&g_unk009cd7a8, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd7ac, 241},
+                                {(i16 *)&g_unk009443b8_Default_9cd7b0, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd7b4, -1},
+                                {(i16 *)&g_unk009cd7b8, -1},
+                                {(i16 *)&g_unk009cd7bc, -1},
+                                {(i16 *)&g_unk009cd7c0, -1},
+                                {(i16 *)&g_unk009cd830, -1},
+                                {(i16 *)&g_unk009cd834, -1},
+                                {(i16 *)&g_unk009cd6ec, -1},
+                                {(i16 *)&g_unk009cd850, -1},
+                                {(i16 *)&g_unk009cd854, -1},
+                                {(i16 *)&g_unk009cd858, -1},
+                                {(i16 *)&g_unk009cd85c, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd860, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd864, -1},
+                                {(i16 *)&g_unk009cd868, -1},
+                                {(i16 *)&g_unk009cd86c, -1},
+                                {(i16 *)&g_unk009cd870, -1},
+                                {(i16 *)&g_unk009cd874, -1},
+                                {(i16 *)&g_unk009cd878, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd87c, -1},
+                                {(i16 *)&g_unk009cd880, -1},
+                                {(i16 *)&g_unk009cd884, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd888, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd88c, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd890, -1},
+                                {(i16 *)&g_unk009cd894, -1},
+                                {(i16 *)&g_unk009cd898, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd89c, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd8a0, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd8a4, -1},
+                                {(i16 *)&g_unk009cd8a8, -1},
+                                {(i16 *)&tON, -1},
+                                {(i16 *)&tOFF, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd8b4, -1},
+                                {(i16 *)&tACCEPT, -1},
+                                {(i16 *)&g_unk009cd8bc, -1},
+                                {(i16 *)&tBACK, -1},
+                                {(i16 *)&g_unk009cd8c4, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cd8c8, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cd8cc, -1},
+                                {(i16 *)&g_unk009cd8d0, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd8d4, -1},
+                                {(i16 *)&g_unk009cd8d8, -1},
+                                {(i16 *)&g_unk009cd8dc, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd8e0, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd8e4, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd8e8, -1},
+                                {(i16 *)&g_unk009cd8ec, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd8f0, -1},
+                                {(i16 *)&g_unk009cd8f4, -1},
+                                {(i16 *)&g_unk009cd8f8, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd8fc, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd900, -1},
+                                {(i16 *)&g_unk009cd904, -1},
+                                {(i16 *)&g_unk009cd910, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd914, -1},
+                                {(i16 *)&tLEVEL, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd91c, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd920, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd924, -1},
+                                {(i16 *)&g_unk009cd928, -1},
+                                {(i16 *)&g_unk009cd92c, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd930, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd934, -1},
+                                {(i16 *)&g_unk009cd938, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd93c, -1},
+                                {(i16 *)&g_unk009cd940, -1},
+                                {(i16 *)&g_unk009cd944, -1},
+                                {(i16 *)&g_unk009cd948, -1},
+                                {(i16 *)&g_unk009cd954, -1},
+                                {(i16 *)&g_unk009cd958, -1},
+                                {(i16 *)&tAUDIOVOLUME, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd960, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd964, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd968, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd96c, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd970, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd974, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd978, -1},
+                                {(i16 *)&tMUSIC, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd980, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd984, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd988, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd98c, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd990, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd994, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd99c, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9a0, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9ac, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9b0, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9b4, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9b8, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9bc, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9c0, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9c4, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9c8, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9cc, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd9d0, -1},
+                                {(i16 *)&g_unk009cd9d4, -1},
+                                {(i16 *)&g_unk009cd6f0, -1},
+                                {(i16 *)&g_unk009cd94c, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd950, -1},
+                                {(i16 *)&g_unk009cda5c, 206},
+                                {(i16 *)&g_unk009cda60, 207},
+                                {(i16 *)&g_unk009cda64, 345},
+                                {(i16 *)&g_unk009cda68, 346},
+                                {(i16 *)&g_unk009443b8_Default_9cda84, 347},
+                                {(i16 *)&g_unk009cda88, -1},
+                                {(i16 *)&g_unk009cda8c, -1},
+                                {(i16 *)&g_unk009cda90, -1},
+                                {(i16 *)&g_unk009cda94, -1},
+                                {(i16 *)&g_unk009cda98, -1},
+                                {(i16 *)&g_unk009cda9c, -1},
+                                {(i16 *)&g_unk009cdaa0, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cdaa4, -1},
+                                {(i16 *)&g_unk009cdaa8, -1},
+                                {(i16 *)&g_unk009cdaac, -1},
+                                {(i16 *)&tOPT_EXTRA, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd6fc, -1},
+                                {(i16 *)&g_unk009cd700, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd774, 368},
+                                {(i16 *)&g_unk009443b8_Default_9cd778, -1},
+                                {(i16 *)&g_unk009cd838, 372},
+                                {(i16 *)&g_unk009cd83c, -1},
+                                {(i16 *)&g_unk009cd840, -1},
+                                {(i16 *)&g_unk009cd844, -1},
+                                {(i16 *)&g_unk009cd848, -1},
+                                {(i16 *)&g_unk009cd84c, -1},
+                                {(i16 *)&g_unk009cd82c, 382},
+                                {(i16 *)&g_unk009cd704, 383},
+                                {(i16 *)&g_unk009cd908, 563},
+                                {(i16 *)&g_unk009cd90c, 564},
+                                {(i16 *)&tCHEAT_ADAPTIVEDIFFICULTY, 600},
+                                {(i16 *)&tCHEAT_EXTRATOGGLE, -1},
+                                {(i16 *)&tCHEAT_DISGUISE, -1},
+                                {(i16 *)&tCHEAT_SILHOUETTES, -1},
+                                {(i16 *)&tCHEAT_BEEPBEEP, -1},
+                                {(i16 *)&tCHEAT_HIT_BUBBLES, -1},
+                                {(i16 *)&tCHEAT_POWERBRICKDETECTOR, -1},
+                                {(i16 *)&tCHEAT_COINMAGNET, -1},
+                                {(i16 *)&tCHEAT_DISARMTROOPERS, -1},
+                                {(i16 *)&tCHEAT_CHARACTERSTUDS, -1},
+                                {(i16 *)&tCHEAT_INVINCIBILITY, -1},
+                                {(i16 *)&tCHEAT_X2, -1},
+                                {(i16 *)&tCHEAT_X4, -1},
+                                {(i16 *)&tCHEAT_X6, -1},
+                                {(i16 *)&tCHEAT_X8, -1},
+                                {(i16 *)&tCHEAT_X10, -1},
+                                {(i16 *)&tCHEAT_FASTBUILD, -1},
+                                {(i16 *)&tCHEAT_REGENERATE, -1},
+                                {(i16 *)&tCHEAT_MINIKITDETECTOR, -1},
+                                {(i16 *)&tCHEAT_INSTANTCABLEZAP, -1},
+                                {(i16 *)&tCHEAT_INFINITETORPEDOS, -1},
+                                {(i16 *)&tCHEAT_ICERINK, -1},
+                                {(i16 *)&tCHEAT_SUPERFREEZE, -1},
+                                {(i16 *)&tCHEAT_IMMUNETOFREEZE, -1},
+                                {(i16 *)&tCHEAT_EXTRAHEARTS, -1},
+                                {(i16 *)&tCHEAT_ALWAYSSCOREMULTIPLY, -1},
+                                {(i16 *)&tCHEAT_BATARANGSX10, 640},
+                                {(i16 *)&tCHEAT_BATARANGMAXDMG, -1},
+                                {(i16 *)&tCHEAT_DETONATORX6, -1},
+                                {(i16 *)&tCHEAT_GLIDESLAM, -1},
+                                {(i16 *)&tCHEAT_HEATAURA, -1},
+                                {(i16 *)&tCHEAT_SONAR_360, -1},
+                                {(i16 *)&tCHEAT_ATTRACTOSPEED, -1},
+                                {(i16 *)&tCHEAT_MAGNETMOVE, -1},
+                                {(i16 *)&tCHEAT_TECHNODECOY, -1},
+                                {(i16 *)&tCHEAT_FASTBATARANGS, -1},
+                                {(i16 *)&tCHEAT_SHARDDETECTOR, -1},
+                                {(i16 *)&tCHEAT_SONAR_DISABLE, -1},
+                                {(i16 *)&tCHEAT_SONAR_BATS, -1},
+                                {(i16 *)&tCHEAT_FASTGRAPPLE, -1},
+                                {(i16 *)&tCHEAT_FLAMINGBATARANGS, -1},
+                                {(i16 *)&tCHEAT_FREEZINGBATARANGS, -1},
+                                {(i16 *)&tCHEAT_ARMOURPLATING, -1},
+                                {(i16 *)&g_unk009cdb54, 700},
+                                {(i16 *)&tOPT_EXTRA, 920},
+                                {(i16 *)&PcControlTextIds_Default_9cdb58, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb5c, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb68, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb60, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb64, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb98, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb9c, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdba0, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdba4, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdba8, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbac, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbb0, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbb4, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbc0, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbb8, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbc4, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbbc, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbc8, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbcc, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbd0, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbd4, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb6c, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb70, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb74, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb78, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb7c, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb80, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb84, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb88, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb8c, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb90, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdb94, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbe4, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbdc, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbe0, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbd8, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbe8, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbf0, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbec, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbf4, -1},
+                                {(i16 *)&PcControlTextIds_Default_9cdbf8, -1},
+                                {(i16 *)&g_unk009443b8_Default_9cd998, 990},
+                                {0, -1}};
 // GLOBAL: LEGOBATMAN 0x009cd0d4
 volatile i32 g_unk009cd0d4;
 // GLOBAL: LEGOBATMAN 0x009cd6c4
@@ -2095,8 +3100,6 @@ extern void *OldLevelHackData;
 extern void *LevelHackData;
 // GLOBAL: LEGOBATMAN 0x009cb1e8
 extern i32 LevelHackDataSize;
-// GLOBAL: LEGOBATMAN 0x00a97d6c
-extern FadeSystem g_unk00a97d6c;
 // GLOBAL: LEGOBATMAN 0x0095f8f0
 class Fade;
 extern Fade g_unk0095f8f0;
@@ -2118,53 +3121,396 @@ extern CrossFade g_unk0095f918;
 // GLOBAL: LEGOBATMAN 0x0095f920
 class BlackCrossFade;
 extern BlackCrossFade g_unk0095f920;
-struct FadeSystem;
-struct FadeSystem;
+class FadeSystem;
+class FadeSystem;
 // GLOBAL: LEGOBATMAN 0x009cabec
-struct FadeSystem;
-extern FadeSystem *g_unk009cabec;
+class FadeSystem;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x00ad10a4
 extern i32 g_unk00ad10a4;
 // GLOBAL: LEGOBATMAN 0x00962144
 extern i32 g_unk00962144;
-struct Unk426270Sc;
-// GLOBAL: LEGOBATMAN 0x00938378
-extern Unk426270Sc g_unk00938378[];
 // GLOBAL: LEGOBATMAN 0x009381d8
-extern char g_unk009381d8[];
+LEVELSPLINE g_unk009381d8[26] = {{0, "start", 2, 0, -1, -1},
+                                 {0, "start_cam", 2, 0, -1, -1},
+                                 {0, "point_cam", 2, 2, -1, -1},
+                                 {0, "finish_line", 2, 2, -1, -1},
+                                 {0, "cam_start", 2, 2, -1, -1},
+                                 {0, "split", 2, 2, -1, -1},
+                                 {0, "map_cam", 2, 0, -1, -1},
+                                 {0, "map_look", 2, 0, -1, -1},
+                                 {0, "e1_entrance", 2, 2, -1, -1},
+                                 {0, "e2_entrance", 2, 2, -1, -1},
+                                 {0, "e3_entrance", 2, 2, -1, -1},
+                                 {0, "e4_entrance", 2, 2, -1, -1},
+                                 {0, "e5_entrance", 2, 2, -1, -1},
+                                 {0, "e6_entrance", 2, 2, -1, -1},
+                                 {0, "jabba_entrance1", 2, 2, -1, -1},
+                                 {0, "custom_cam", 2, 2, -1, -1},
+                                 {0, "Turn_Around_1", 2, 1024, -1, -1},
+                                 {0, "Turn_Around_2", 2, 1024, -1, -1},
+                                 {0, "custard", 4, 4, -1, -1},
+                                 {0, "bonus_zone_1", 3, 0, -1, -1},
+                                 {0, "bonus_zone_2", 3, 0, -1, -1},
+                                 {0, "bonus_zone_3", 3, 0, -1, -1},
+                                 {0, "bonus_zone_4", 3, 0, -1, -1},
+                                 {0, "bonus_zone_5", 3, 0, -1, -1},
+                                 {0, "mission_cam", 2, 2, -1, -1}};
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009cd0e0
+Unk4f6ad0 g_unk00944054_Default;
 // GLOBAL: LEGOBATMAN 0x00944054
-extern Unk4f6ad0 *g_unk00944054;
+Unk4f6ad0 *g_unk00944054 = (Unk4f6ad0 *)&g_unk00944054_Default;
 // GLOBAL: LEGOBATMAN 0x00ab06e0
 extern void (*g_unk00ab06e0)();
 // GLOBAL: LEGOBATMAN 0x00acb820
 extern i32 CHARCOUNT;
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA *CDataList;
+extern i16 g_unk009363b4;
+extern i16 g_unk009363b8;
+extern i16 g_unk009363bc;
+extern u16 g_unk009363c4;
+extern i16 g_unk009363c0;
+extern u16 g_unk009363cc;
+extern i16 g_unk009363d4;
+extern i16 g_unk009363e0;
+extern u16 dat_009363e4;
+extern u16 g_unk009363e8;
+extern i16 g_unk009363f4;
+extern u16 g_unk009363f8;
+extern i16 g_unk009363fc;
+extern i16 g_unk00936400;
+extern i16 g_unk00936404;
+extern i16 g_unk00936408;
+extern i16 g_unk0093640c;
+extern i16 g_unk00936410;
+extern i16 g_unk00936414;
+extern i16 g_unk00936418;
+extern i16 g_unk0093641c;
+extern i16 g_unk00936420;
+extern u16 g_unk0093642c;
+extern i16 g_unk00936434;
+extern i16 g_unk00936438;
+extern i16 g_unk0093643c;
+extern u16 g_unk00936440;
+extern i16 g_unk00936444;
+extern i16 g_unk00936448;
+extern u16 g_unk0093644c;
+extern i16 g_unk00936454;
+extern i16 g_unk00936458;
+extern u16 g_unk00936460;
+extern i16 id_BAT;
+extern i16 g_unk0093646c;
+extern i16 g_unk00936470;
+extern u16 g_unk00936474;
+extern u16 g_unk00936478;
+extern i16 g_unk0093647c;
+extern i16 g_unk00936480;
+extern u16 g_unk00936484;
+extern i16 g_unk00936488;
+extern u16 g_unk0093648c;
+extern u16 g_unk00936490;
+extern i16 g_unk00936494;
+extern u16 g_unk00936498;
+extern i16 g_unk009364a0;
+extern i16 id_DRAGBOMBGROUND;
+extern i16 id_DRAGBOMBAIR;
+extern i16 id_DRAGBOMBWATER;
+extern i16 id_DRAGBOMBLAND;
+// GLOBAL: LEGOBATMAN 0x009364b4
+extern i16 id_DRAGBOMBSPACE;
+extern u16 g_unk009364b8;
+extern u16 g_unk009364c0;
+extern u16 g_unk009364c4;
+extern u16 g_unk009364c8;
+extern u16 g_unk009364cc;
+extern i16 g_unk009364d0;
+extern u16 g_unk009364d4;
+extern u16 g_unk009364d8;
+// GLOBAL: LEGOBATMAN 0x009364dc
+extern u16 g_9364dc;
+// GLOBAL: LEGOBATMAN 0x009364e0
+extern u16 g_9364e0;
+extern u16 g_unk009364e4;
+extern i16 g_unk009364e8;
+extern u16 g_unk009364ec;
+extern u16 g_unk009364f0;
+extern i16 g_unk009364f4;
+extern u16 g_unk009364f8;
+extern u16 g_unk009364fc;
+extern i16 g_936500;
+extern i16 g_unk00936510;
+extern u16 g_unk00936504;
+extern u16 g_unk00936508;
+extern u16 g_unk0093650c;
+extern u16 g_unk00936534;
+extern u16 g_unk00936530;
+extern u16 g_unk00936514;
+extern u16 MoveAimCharacterId;
+extern i16 g_unk00936538;
+extern i16 g_unk0093653c;
+extern u16 g_unk00936540;
+extern i16 g_unk00936544;
+extern u16 g_unk00936548;
+extern u16 g_93654c;
+extern i16 g_unk00936550;
+extern i16 g_unk00936554;
+extern i16 g_unk00936558;
+extern u16 g_unk0093655c;
+extern u16 g_unk00936560;
+extern u16 g_unk00936564;
+// GLOBAL: LEGOBATMAN 0x009363c8
+extern short g_unk00937bbc_Default_9363c8;
+// Made-up name.
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009363d0
+short g_unk00936578_Default_9363d0 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009363d8
+short g_unk00936578_Default_9363d8 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009363dc
+short g_unk00936578_Default_9363dc = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009363ec
+short g_unk00936578_Default_9363ec = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009363f0
+short g_unk00936578_Default_9363f0 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00936424
+short g_unk00936578_Default_936424 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00936428
+short g_unk00936578_Default_936428 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00936430
+short g_unk00936578_Default_936430 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00936450
+short g_unk00936578_Default_936450 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0093645c
+short g_unk00936578_Default_93645c = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00936464
+short g_unk00936578_Default_936464 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0093649c
+short g_unk00936578_Default_93649c = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009364bc
+short g_unk00936578_Default_9364bc = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0093651c
+short g_unk00936578_Default_93651c = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00936520
+short g_unk00936578_Default_936520 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00936524
+short g_unk00936578_Default_936524 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00936528
+short g_unk00936578_Default_936528 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0093652c
+short g_unk00936578_Default_93652c = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00936568
+short g_unk00936578_Default_936568 = -1;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0093656c
+short g_unk00936578_Default_93656c = -1;
 // GLOBAL: LEGOBATMAN 0x00936578
-extern char g_unk00936578[];
+CHARFIXUP_s g_unk00936578[112] = {
+    {"weirdo1", (i16 *)&g_unk009363b4},
+    {"weirdo2", (i16 *)&g_unk009363b8},
+    {"batman", (i16 *)&g_unk009363bc},
+    {"batcar", (i16 *)&g_unk009363c4},
+    {"robin", (i16 *)&g_unk009363c0},
+    {"alfred", (i16 *)&g_unk00937bbc_Default_9363c8},
+    {"henchman", (i16 *)&g_unk009363cc},
+    {"buggy", (i16 *)&g_unk00936578_Default_9363d0},
+    {"glide_pack", (i16 *)&g_unk009363d4},
+    {"radiocar", (i16 *)&g_unk00936578_Default_9363d8},
+    {"policecar", (i16 *)&g_unk00936578_Default_9363dc},
+    {"twoface", (i16 *)&g_unk009363e0},
+    {"harleyquinn", (i16 *)&dat_009363e4},
+    {"catwoman", (i16 *)&g_unk009363e8},
+    {"catwoman2", (i16 *)&g_unk00936578_Default_9363ec},
+    {"scarecrow", (i16 *)&g_unk00936578_Default_9363f0},
+    {"riddler", (i16 *)&g_unk009363f4},
+    {"madhatter", (i16 *)&g_unk009363f8},
+    {"poisonbattrap", (i16 *)&g_unk009363fc},
+    {"civvy", (i16 *)&g_unk00936400},
+    {"whip", (i16 *)&g_unk00936404},
+    {"PenguinBomb", (i16 *)&g_unk00936408},
+    {"p_goon", (i16 *)&g_unk0093640c},
+    {"p_goon_gun", (i16 *)&g_unk00936410},
+    {"j_goon", (i16 *)&g_unk00936414},
+    {"j_goon_gun", (i16 *)&g_unk00936418},
+    {"r_goon", (i16 *)&g_unk0093641c},
+    {"r_goon_gun", (i16 *)&g_unk00936420},
+    {"jackinabox", (i16 *)&g_unk00936578_Default_936424},
+    {"mower", (i16 *)&g_unk00936578_Default_936428},
+    {"dodgem", (i16 *)&g_unk0093642c},
+    {"gyrocopter", (i16 *)&g_unk00936578_Default_936430},
+    {"clayface", (i16 *)&g_unk00936434},
+    {"penguin", (i16 *)&g_unk00936438},
+    {"umbrella", (i16 *)&g_unk0093643c},
+    {"poisonivy", (i16 *)&g_unk00936440},
+    {"batbike", (i16 *)&g_unk00936444},
+    {"batcar", (i16 *)&g_unk00936448},
+    {"riddlerGoonVan", (i16 *)&g_unk0093644c},
+    {"riddlerGoonCar", (i16 *)&g_unk00936578_Default_936450},
+    {"MrFreeze", (i16 *)&g_unk00936454},
+    {"policeChopper", (i16 *)&g_unk00936458},
+    {"factoryCannon", (i16 *)&g_unk00936578_Default_93645c},
+    {"policeman_1", (i16 *)&g_unk00936460},
+    {"policeman_2", (i16 *)&g_unk00936578_Default_936464},
+    {"bat", (i16 *)&id_BAT},
+    {"rat", (i16 *)&g_unk0093646c},
+    {"Bat_Boat", (i16 *)&g_unk00936470},
+    {"RobinJetSki", (i16 *)&g_unk00936474},
+    {"PoliceJetSki", (i16 *)&g_unk00936478},
+    {"mini_waynemansion", (i16 *)&g_unk0093647c},
+    {"mini_arkham", (i16 *)&g_unk00936480},
+    {"robin_sub", (i16 *)&g_unk00936484},
+    {"PenguinSub", (i16 *)&g_unk00936488},
+    {"Penguin_uBoat", (i16 *)&g_unk0093648c},
+    {"water_cannon", (i16 *)&g_unk00936490},
+    {"Penguin_Mine", (i16 *)&g_unk00936494},
+    {"Joker", (i16 *)&g_unk00936498},
+    {"jokerforklift", (i16 *)&g_unk00936578_Default_93649c},
+    {"TwoFaceTruck", (i16 *)&g_unk009364a0},
+    {"dragbombGround", (i16 *)&id_DRAGBOMBGROUND},
+    {"dragbombAir", (i16 *)&id_DRAGBOMBAIR},
+    {"dragbombWater", (i16 *)&id_DRAGBOMBWATER},
+    {"dragBombBonus", (i16 *)&id_DRAGBOMBLAND},
+    {"dragBombBonus2", (i16 *)&id_DRAGBOMBSPACE},
+    {"crocodile", (i16 *)&g_unk009364b8},
+    {"GrabberControl", (i16 *)&g_unk00936578_Default_9364bc},
+    {"batWing", (i16 *)&g_unk009364c0},
+    {"scarecrowPlane", (i16 *)&g_unk009364c4},
+    {"battank", (i16 *)&g_unk009364c8},
+    {"JokerHelicopter", (i16 *)&g_unk009364cc},
+    {"JGoonHeli", (i16 *)&g_unk009364d0},
+    {"ManBat", (i16 *)&g_unk009364d4},
+    {"KillerMoth", (i16 *)&g_unk009364d8},
+    {"t-rex", (i16 *)&g_9364dc},
+    {"raptor", (i16 *)&g_9364e0},
+    {"Nightwing", (i16 *)&g_unk009364e4},
+    {"Batgirl", (i16 *)&g_unk009364e8},
+    {"jokerVanFP", (i16 *)&g_unk009364ec},
+    {"harlequin4x4", (i16 *)&g_unk009364f0},
+    {"bombCar", (i16 *)&g_unk009364f4},
+    {"stompyRobot", (i16 *)&g_unk009364f8},
+    {"policeBossChopper", (i16 *)&g_unk009364fc},
+    {"wrecking_ball_arm", (i16 *)&g_936500},
+    {"policeTruckCab", (i16 *)&g_unk00936510},
+    {"batCopter", (i16 *)&g_unk00936504},
+    {"dustbinlorry", (i16 *)&g_unk00936508},
+    {"killerkrocjetski", (i16 *)&g_unk0093650c},
+    {"bossbot", (i16 *)&g_unk00936534},
+    {"FBI_Agent", (i16 *)&g_unk00936578_Default_93651c},
+    {"SwatTeam", (i16 *)&g_unk00936578_Default_936520},
+    {"RiotPolice", (i16 *)&g_unk00936578_Default_936524},
+    {"PoliceMarksman", (i16 *)&g_unk00936578_Default_936528},
+    {"Bane", (i16 *)&g_unk00936578_Default_93652c},
+    {"CommissionerGordon", (i16 *)&g_unk00936530},
+    {"clownWalker", (i16 *)&g_unk00936514},
+    {"clownWalkerP2", (i16 *)&MoveAimCharacterId},
+    {"FairCrane", (i16 *)&g_unk00936538},
+    {"bulldozer", (i16 *)&g_unk0093653c},
+    {"walkersuit", (i16 *)&g_unk00936540},
+    {"hovergunker", (i16 *)&g_unk00936544},
+    {"riddlerJet", (i16 *)&g_unk00936548},
+    {"ride_croc", (i16 *)&g_93654c},
+    {"dummyChar", (i16 *)&g_unk00936550},
+    {"dummyCharB", (i16 *)&g_unk00936554},
+    {"dummyCharC", (i16 *)&g_unk00936558},
+    {"policebike", (i16 *)&g_unk0093655c},
+    {"icecreamvan", (i16 *)&g_unk00936560},
+    {"bigmower", (i16 *)&g_unk00936564},
+    {"f_goon", (i16 *)&g_unk00936578_Default_936568},
+    {"f_goon_gun", (i16 *)&g_unk00936578_Default_93656c}};
 // GLOBAL: LEGOBATMAN 0x009363bc
 extern i16 g_unk009363bc;
 // GLOBAL: LEGOBATMAN 0x009363c0
 extern i16 g_unk009363c0;
 // GLOBAL: LEGOBATMAN 0x009363b0
-extern i16 g_9363b0[2];
+extern i16 g_unk009363b0[2];
 // GLOBAL: LEGOBATMAN 0x00937394
-extern char g_unk00937394[];
+CHARVARIANT_s g_unk00937394[14] = {
+    {"weirdo"}, {"stormtrooper"}, {"fett"},     {"battledroid"}, {"clone"},
+    {"tie"},    {"luke"},         {"critter"},  {"henchman"},    {"police"},
+    {"civvy"},  {"joker"},        {"catwoman"}, {"wreckingball"}};
 // GLOBAL: LEGOBATMAN 0x00937dc8
-extern char g_unk00937dc8[];
+CHEATENTRY_s g_unk00937dc8[37] = {
+    {(CHEAT_s *)((char *)&Cheat + 0x350), 0, "------", -1},
+    {(CHEAT_s *)((char *)&Cheat + 0x60), 10000, "YK4TPH", -1, "shopextra01"},
+    {(CHEAT_s *)((char *)&Cheat + 0x70), 20000, "RAFTU8", -1, "shopextra02"},
+    {(CHEAT_s *)((char *)&Cheat + 0x90), 30000, "KLKL4G", -1, "shopextra03"},
+    {(CHEAT_s *)((char *)&Cheat + 0x20), 40000, "GEC3MD", -1, "shopextra04"},
+    {(CHEAT_s *)&Cheat, 50000, "EWAW7W", -1, "shopextra05"},
+    {(CHEAT_s *)((char *)&Cheat + 0x210), 1000000, "N4NR3E", -1,
+     "brickextra01"},
+    {(CHEAT_s *)((char *)&Cheat + 0x240), 2000000, "CX9MAT", -1,
+     "brickextra02"},
+    {(CHEAT_s *)((char *)&Cheat + 0x270), 3000000, "MLVNF2", -1,
+     "brickextra03"},
+    {(CHEAT_s *)((char *)&Cheat + 0x2a0), 4000000, "WCCDB9", -1,
+     "brickextra04"},
+    {(CHEAT_s *)((char *)&Cheat + 0x2d0), 0x4c4b40, "18HW07", -1,
+     "brickextra05"},
+    {(CHEAT_s *)((char *)&Cheat + 0x100), 100000, "LK2DY4", -1, "brickextra07"},
+    {(CHEAT_s *)((char *)&Cheat + 0x120), 200000, "DY13BD", -1, "brickextra08"},
+    {(CHEAT_s *)((char *)&Cheat + 0x260), 300000, "ZXGH9J", -1, "brickextra09"},
+    {(CHEAT_s *)((char *)&Cheat + 0xd0), 400000, "MMN786", -1, "brickextra10"},
+    {(CHEAT_s *)((char *)&Cheat + 0x340), 500000, "9LRGNB", -1, "brickextra10"},
+    {(CHEAT_s *)((char *)&Cheat + 0x230), 100000, "GHJ2DY", -1, "brickextra06"},
+    {(CHEAT_s *)((char *)&Cheat + 0x320), 200000, "JXUDY6", -1, "brickextra11"},
+    {(CHEAT_s *)((char *)&Cheat + 0x250), 300000, "HJH7HJ", -1, "brickextra13"},
+    {(CHEAT_s *)((char *)&Cheat + 0x330), 400000, "ML3KHP", -1, "brickextra14"},
+    {(CHEAT_s *)((char *)&Cheat + 0x200), 500000, "WYD5CP", -1, "brickextra15"},
+    {(CHEAT_s *)((char *)&Cheat + 0x430), 10000, "RM4PR8", -1, "suitupgrade01",
+     (i16 *)&g_unk009443b8_Default_9cd950},
+    {(CHEAT_s *)((char *)&Cheat + 0x410), 20000, "JRBDCB", -1, "suitupgrade02",
+     (i16 *)&g_unk009443b8_Default_9cd950},
+    {(CHEAT_s *)((char *)&Cheat + 0x3f0), 30000, "XWP645", -1, "suitupgrade03",
+     (i16 *)&g_unk009443b8_Default_9cd950},
+    {(CHEAT_s *)((char *)&Cheat + 0x440), 40000, "D8NYWH", -1, "suitupgrade04",
+     (i16 *)&g_unk009443b8_Default_9cd9b0},
+    {(CHEAT_s *)((char *)&Cheat + 0x3a0), 50000, "BBD7BY", -1, "suitupgrade05",
+     (i16 *)&g_unk009443b8_Default_9cd9b4},
+    {(CHEAT_s *)((char *)&Cheat + 0x390), 10000, "TNTN6B", -1, "suitupgrade06",
+     (i16 *)&g_unk009443b8_Default_9cd9b8},
+    {(CHEAT_s *)((char *)&Cheat + 0x460), 20000, "N8JZEK", -1, "suitupgrade07",
+     (i16 *)&g_unk009443b8_Default_9cd9b8},
+    {(CHEAT_s *)((char *)&Cheat + 0x360), 30000, "THTL4X", -1, "suitupgrade08",
+     (i16 *)&g_unk009443b8_Default_9cd9bc},
+    {(CHEAT_s *)((char *)&Cheat + 0x370), 40000, "TL3EKT", -1, "suitupgrade09",
+     (i16 *)&g_unk009443b8_Default_9cd9bc},
+    {(CHEAT_s *)((char *)&Cheat + 0x380), 50000, "XFP4E2", -1, "suitupgrade10",
+     (i16 *)&g_unk009443b8_Default_9cd9bc},
+    {(CHEAT_s *)((char *)&Cheat + 0x450), 10000, "XPN4NG", -1, "suitupgrade11",
+     (i16 *)&g_unk009443b8_Default_9cd9c4},
+    {(CHEAT_s *)((char *)&Cheat + 0x3d0), 20000, "TQ09K3", -1, "suitupgrade12",
+     (i16 *)&g_unk009443b8_Default_9cd9c8},
+    {(CHEAT_s *)((char *)&Cheat + 0x3b0), 30000, "ZOLM6N", -1, "suitupgrade13",
+     (i16 *)&g_unk009443b8_Default_9cd9cc},
+    {(CHEAT_s *)((char *)&Cheat + 0x3c0), 40000, "EVG26J", -1, "suitupgrade14",
+     (i16 *)&g_unk009443b8_Default_9cd9d0},
+    {(CHEAT_s *)((char *)&Cheat + 0x420), 50000, "KHJ544", -1, "suitupgrade15",
+     (i16 *)&g_unk009443b8_Default_9cd9d0}};
 struct AREADATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca554
 extern AREADATA_s *ADataList;
 // GLOBAL: LEGOBATMAN 0x00aca560
 extern i32 AREACOUNT;
 struct EDATA_s;
-// GLOBAL: LEGOBATMAN 0x00ad11c0
-extern EDATA_s *EDataList;
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 extern i32 EPISODECOUNT;
 // GLOBAL: LEGOBATMAN 0x009363b4
@@ -2188,7 +3534,43 @@ i16 g_unk009cd84c;
 // GLOBAL: LEGOBATMAN 0x00942cb0
 extern ACTIONINFO_s *g_unk00942cb0;
 // GLOBAL: LEGOBATMAN 0x00942cb8
-extern char g_unk00942cb8[];
+EXTRAACTIONDATA_s g_unk00942cb8[38] = {{"run1", 3},
+                                       {"idle1", 1},
+                                       {"interface1", 24},
+                                       {"deactivated1", 65},
+                                       {"fall1", 5},
+                                       {"fire1", 2},
+                                       {"force1", 11},
+                                       {"walk1"},
+                                       {"tiptoe1", 4},
+                                       {"jump1", 6},
+                                       {"land1", 7},
+                                       {"shoot1", 22},
+                                       {"block", 26},
+                                       {"takehit1", 61},
+                                       {"punch", 81},
+                                       {"punch1", 81},
+                                       {"punch2", 85},
+                                       {"punch3", 86},
+                                       {"trooperaccess", 69},
+                                       {"throw1", 101},
+                                       {"hunteraccess", 70},
+                                       {"stun1", 167},
+                                       {"stunned1", 170},
+                                       {"ride", 108},
+                                       {"stun_die", 186},
+                                       {"ride_generic", 108},
+                                       {"ride_generic_offset", 112},
+                                       {"ride_armsbyside", 131},
+                                       {"ride_stickfront", 132},
+                                       {"ride_stickside", 134},
+                                       {"ride_bike", 193},
+                                       {"ride_standing", 194},
+                                       {"ride_scooter", 195},
+                                       {"ride_ws_idle", 196},
+                                       {"ride_ws_walk", 197},
+                                       {"ride_ws_attack", 297},
+                                       {"ride_ws_attack2", 298}};
 struct GIZAIMESSAGESYS_s;
 // GLOBAL: LEGOBATMAN 0x00ad210c
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
@@ -2196,7 +3578,7 @@ class GameThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad2a50
 extern GameThingManager *g_sfxThingManager;
 // GLOBAL: LEGOBATMAN 0x00ad7448
-extern vufnt_s *g_unk00ad7448;
+extern VUFNT *SmartTextFont;
 struct vufnt_s;
 // GLOBAL: LEGOBATMAN 0x00ad7434
 extern vufnt_s *QFont2D;
@@ -2215,7 +3597,7 @@ void Unk_004f7d80(i32 show_legal) {
   while (g_unk009cd0d0 != 3) {
   }
   Text_InitStringTable(0x3e8, THINGS_BUF, THINGS_END);
-  Text_InitTable((TEXTENTRY *)g_unk009443b8, 0, 0x3e7);
+  Text_InitTable(g_unk009443b8, 0, 0x3e7);
   Text_LoadStrings(THINGS_BUF, THINGS_END);
   Text_InitDefaultStrings();
   g_unk009cd0d4 = 1;
@@ -2231,22 +3613,22 @@ void Unk_004f7d80(i32 show_legal) {
   LevelHackData = GameBufferAlloc(THINGS_BUF, THINGS_END, 0x80);
   LevelHackDataSize = 0;
   ((void (*)(variptr_u *, variptr_u))FUN_004a77c0)(THINGS_BUF, permbuffer_end);
-  g_unk00a97d6c.Init();
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f8f0);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f8f8);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f900);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f908);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f918);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f910);
-  g_unk00a97d6c.AddFade((FadeBase *)&g_unk0095f920);
-  (*(FadeSystem **)(FadeSystem **)&g_unk009cabec) = &g_unk00a97d6c;
+  (*(FadeSystem *)&g_unk00a97d6c).Init();
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f8f0);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f8f8);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f900);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f908);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f918);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f910);
+  (*(FadeSystem *)&g_unk00a97d6c).AddFade((FadeBase *)&g_unk0095f920);
+  g_unk009cabec = &(*(FadeSystem *)&g_unk00a97d6c);
   if (g_unk00936e34 != 0) {
     g_unk00ad10a4 = 1;
     g_unk00962144 = 0;
   }
-  LevelObjects_InitForGame((LEVELOBJECT *)((char *)&g_unk00938378), THINGS_BUF,
-                           THINGS_END, 0x2ee, 0x1f40);
-  LevelSplines_InitForGame((LEVELSPLINE *)g_unk009381d8);
+  LevelObjects_InitForGame(g_unk00938378, THINGS_BUF, THINGS_END, 0x2ee,
+                           0x1f40);
+  LevelSplines_InitForGame(g_unk009381d8);
   LoadPermLoadSaveIconScene();
   g_unk00944054->FUN_004f6ad0((int *)THINGS_BUF, (int)THINGS_END, 0x200);
   GameThingManager_Create();
@@ -2262,14 +3644,14 @@ void Unk_004f7d80(i32 show_legal) {
                              &CHARCOUNT, 0x240, (void **)&GCDataList);
   CharScenes_Init(THINGS_BUF, THINGS_END);
   IconScenes_Init("stuff\\icons\\", THINGS_BUF, THINGS_END);
-  FixUpCharacters((CHARFIXUP_s *)g_unk00936578);
+  FixUpCharacters(g_unk00936578);
   MiniKits_Init(THINGS_BUF, THINGS_END);
   CharacterBitsAlloc((u32 *)THINGS_BUF);
-  g_9363b0[0] = g_unk009363bc;
-  g_9363b0[1] = g_unk009363c0;
-  SetPlayerIDs(g_9363b0[0], g_9363b0[1]);
-  CharVariants_Init((CHARVARIANT_s *)g_unk00937394, 0xe);
-  CheatSys_Init((CHEATENTRY_s *)g_unk00937dc8);
+  g_unk009363b0[0] = g_unk009363bc;
+  g_unk009363b0[1] = g_unk009363c0;
+  SetPlayerIDs(g_unk009363b0[0], g_unk009363b0[1]);
+  CharVariants_Init(g_unk00937394, 0xe);
+  CheatSys_Init(g_unk00937dc8);
   LDataList = Levels_ConfigureList("levels\\levels.txt", THINGS_BUF, THINGS_END,
                                    0x16d, &LEVELCOUNT, FUN_004ab800);
   FixUpLevels();
@@ -2290,26 +3672,26 @@ void Unk_004f7d80(i32 show_legal) {
                            &g_unk009cd84c);
   APICharacterSysInit(THINGS_BUF, permbuffer_end, CHARCOUNT, 0x30, 0x1a3, 0x900,
                       (APICHARDATA *)CDataList, FUN_0063e9b0);
-  SetActionInfo(g_unk00942cb0, (EXTRAACTIONDATA_s *)g_unk00942cb8);
+  SetActionInfo(g_unk00942cb0, g_unk00942cb8);
   ((void (*)(char *, variptr_u *, variptr_u))CharPivot_Init)(
       "chars\\pivots.txt", THINGS_BUF, permbuffer_end);
   (*(GIZAIMESSAGESYS **)&gizaimessagesys) =
       (GIZAIMESSAGESYS *)CreateGizAIMessageSys(THINGS_BUF, THINGS_END, 0x40);
   *(u32 *)THINGS_BUF = (*(u32 *)THINGS_BUF + 0xf) & ~0xfu;
   LoadVersionName("stuff\\version.txt");
-  if (g_unk009c5a04 != 0)
+  if (g_9c5a04 != 0)
     BackDrop_Init("stuff\\starfield.gsc", THINGS_BUF, THINGS_END);
   LoadPerm1();
   Unk_004f7920();
   Game_Configure("stuff\\game.txt", THINGS_BUF, permbuffer_end, 1);
   ((void (*)(variptr_u *, variptr_u))CopyTables_005f9580)(THINGS_BUF,
                                                           permbuffer_end);
-  ((void(__fastcall *)(void *))Unk_00674c30)(((void *)g_sfxThingManager));
+  ((void(__fastcall *)(void *))Unk_00674c30)((void *)g_sfxThingManager);
   Unk_004db8e0();
 
   PC_CONTROL_CONFIG config;
   memset(&config, 0, sizeof(config));
-  vufnt_s *font = g_unk00ad7448;
+  vufnt_s *font = SmartTextFont;
   u8 keys[4] = {0x3b, 0x3c, 1, 0};
   config.font = font != NULL ? font : QFont2D;
   config.draw_background = (void (*)(f32, f32, f32))FUN_004f6860;
@@ -2323,7 +3705,6 @@ void Unk_004f7d80(i32 show_legal) {
   g_unk00944098 = 1;
 }
 
-struct TIMER;
 struct MENU;
 struct APIOBJECTSYS_s;
 struct vufnt_s;
@@ -2346,7 +3727,6 @@ void NuRndrGradClear(i32 clear_flags, i32 top_colour, i32 bottom_colour,
 void FUN_004a9c60(f32 a);
 void DrawMenu(i32 paused);
 void IntroText_Draw(f32 alpha);
-void CutScenes_InitSystem(i32 system);
 
 // GLOBAL: LEGOBATMAN 0x009cced4
 i32 g_unk009cced4;
@@ -2356,16 +3736,10 @@ APIOBJECTSYS_s *g_unk009cced0;
 extern i32 g_unk00940f40;
 // GLOBAL: LEGOBATMAN 0x009cac38
 extern i32 g_unk009cac38;
-// GLOBAL: LEGOBATMAN 0x00ab0950
-extern i32 GAMEDEMO;
 // GLOBAL: LEGOBATMAN 0x00a97ba8
 extern i32 readpads_always;
-// GLOBAL: LEGOBATMAN 0x00a95ff8
-extern f32 g_unk00a95ff8;
 // GLOBAL: LEGOBATMAN 0x00ad6974
 extern i32 menu_flash;
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade;
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
 // GLOBAL: LEGOBATMAN 0x00ad341c
@@ -2375,7 +3749,7 @@ f32 g_unk00a9601c;
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 CUTSTOPGAME;
 // GLOBAL: LEGOBATMAN 0x00936f04
-i32 g_unk00936f04[3] = {0x935f30, -1, 206};
+DcoCutScene g_unk00936f04 = {&Cheat[2], -1, -1, 206};
 
 // The start-up screens: shows the legal/logo objects, each faded in, held and
 // faded out in turn, while Unk_004f7d80 loads the permanent data in the
@@ -2462,8 +3836,9 @@ void FUN_004f84b0(void) {
         }
       }
       elapsed += FRAMETIME;
-      UpdateTimer((TIMER_s *)&g_unk00a95ff0);
-      menu_flash = NuFmod(g_unk00a95ff8, 0.2f) < 0.1f ? 1 : 0;
+      UpdateTimer(&g_unk00a95ff0);
+      menu_flash =
+          NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.2f) < 0.1f ? 1 : 0;
       if (g_unk00a28b4c == 0) {
         NuSound3Update();
         NuMusic_Process_005380f0(&music_man, FRAMETIME);
@@ -2472,7 +3847,7 @@ void FUN_004f84b0(void) {
         if (save_icon_time == 0.0f &&
             !NuSpecialExistsFn((nuhspecial_s *)&save_icon)) {
           if (!NuSpecialFind(g_unk00a958b4, (nuhspecial_s *)&save_icon,
-                             g_unk0093837c, 1)) {
+                             g_unk00938378[0].name, 1)) {
             save_icon_time = Unk_004f4e70(2.5f);
           }
         } else {
@@ -2486,7 +3861,7 @@ void FUN_004f84b0(void) {
           save_icon_time >= Unk_004f4e70(2.5f) && Text_IsFontLoaded()) {
         if (g_unk009cd0d0 == 0) {
           NewMenuBatte(7, 0, -1);
-          FadeSysFade = -1.0f;
+          g_unk00a97d6c.FadeSysFade = -1.0f;
           g_unk009cd0d0 = 1;
         }
         if (g_unk009cd0d0 == 1 && GameMenuLevel == 0) {
@@ -2630,7 +4005,7 @@ void FUN_004f84b0(void) {
     }
     WORLD = world;
   }
-  CutScenes_InitSystem((i32)g_unk00936f04);
+  CutScenes_InitSystem(&g_unk00936f04);
 }
 
 // FUNCTION: LEGOBATMAN 0x004f9840

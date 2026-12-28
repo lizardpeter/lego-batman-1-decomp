@@ -3,6 +3,7 @@
 
 #include "unk_00648950_api.h"
 
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -11,10 +12,10 @@
 
 #include "../batman/levels_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "area_unk_api.h"
-#include "menu_unk_api.h"
+#include "gamemenuall_api.h"
 #include "unk_0062bf50_api.h"
+#include "unk_00648950_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 i32 EPISODECOUNT;
@@ -195,7 +196,8 @@ struct EpLevelEntry {
   char pad1c[0x20 - 0x1c];
 };
 struct EDATA_s;
-extern EDATA_s *EDataList;
+// GLOBAL: LEGOBATMAN 0x00ad11c0
+EDATA_s *EDataList;
 
 // FUNCTION: LEGOBATMAN 0x00648d00
 i32 FindEpisodeOfLevel(i32 level, i32 *level_index_out) {
@@ -528,8 +530,6 @@ struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
 // GLOBAL: LEGOBATMAN 0x009629c4
 extern i32 g_unk009629c4;
-// GLOBAL: LEGOBATMAN 0x00ab084c
-extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x009630ac
 i32 g_unk009630ac = -1;
 // GLOBAL: LEGOBATMAN 0x009630b0

@@ -2,14 +2,15 @@
 // WORLDINFO_s: only fields with evidence.
 
 #include "../gameapi/gameobject_unk.h"
+#include "../gameapi/terrain_unk_vars.h"
 #include "../nu2api/nu3d/nuhspecial.h"
 
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "players_unk_api.h"
+#include "text_unk_vars.h"
 
 struct nugscn_s;
 struct GIZMOSYS_s;
@@ -74,7 +75,8 @@ struct LEVEL_OBJECT_RUNTIME_s {
 
 struct WORLDINFO_s {
   u8 pad0[0x80];
-  char config_file[0x84]; // 0x80
+  char config_file[0x80]; // 0x80
+  variptr_u buf100;       // 0x100
   variptr_u buf104;       // 0x104
   variptr_u bufEnd108;    // 0x108
   i32 config_count;       // 0x10c
@@ -208,13 +210,14 @@ struct WORLDINFO_s {
   u8 pad53b4[0x53c8 - 0x53b4]; // WorldInfo[] stride is 0x53c8
 };
 
+// The current level and the one that is loading.
+// GLOBAL: LEGOBATMAN 0x00ab39e8
+extern WORLDINFO_s WorldInfo[2];
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x0095eb8c
 extern i32 Text_Language; // language
-// GLOBAL: LEGOBATMAN 0x00a96070
-extern i32 g_unk00a96070;
 
 AILOCATOR_s *AIPathFindLocator(AISYS_s *aisys, char *name);

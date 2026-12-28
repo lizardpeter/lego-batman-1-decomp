@@ -9,9 +9,9 @@
 #include "gizmo_unk.h"
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "edtools/edfile_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0066e490
@@ -332,6 +332,7 @@ void *AddPulseGameMsg(void *position, f32 intensity);
 
 // GLOBAL: LEGOBATMAN 0x009604fc
 extern i32 LEGOCONTEXT_SUPERCARRY;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00a95fe0

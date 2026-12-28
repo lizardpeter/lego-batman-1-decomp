@@ -3,20 +3,22 @@
 
 #include "unk_00659930_api.h"
 
+#include "../batman/players_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 #include <stdlib.h>
 
 #include "../batman/aiconditions_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_005be5b0_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -25,8 +27,10 @@
 #include "unk_005b2ce0_api.h"
 #include "unk_005b6c50_api.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_00659930_vars.h"
 #include "unk_0065e670_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x00659930
 static f32 NuFabs(f32 f);
@@ -81,7 +85,8 @@ struct Unk00659cc0Data {
   char f_c4;
 };
 typedef void *(*Unk00659cc0Fn)(void *, void *);
-extern Unk00659cc0Fn g_unk00ad1d58;
+// GLOBAL: LEGOBATMAN 0x00ad1d58
+void *g_unk00ad1d58;
 extern i32 obstacle_gizmotype_id;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
@@ -130,15 +135,11 @@ struct Unk659a20Obj {
   char pad1418[0x15c0 - 0x1418];
   u8 b15c0;
 };
-struct Unk659a20Climb {
-  u32 flags;
-  char pad4[0x1c - 4];
-};
-extern i32 g_unk009604bc;
+// GLOBAL: LEGOBATMAN 0x009604bc
+extern i32 g_9604bc;
 extern i32 g_unk009604b8;
 i16 g_unk00961928 = -1;
 i16 g_unk0096192c = -1;
-extern Unk659a20Climb ClimbTypes[];
 i32 ClimbType_Allowed(void *obj, u32 type);
 i32 RotDiff(u16 current, u16 target);
 
@@ -150,7 +151,7 @@ i32 FUN_00659a20(Unk659c10Obj *o, i32 *out_angle, i32 *out_type, i32 *out_diff,
   i32 difference;
   u16 input_angle;
   u16 angle;
-  if ((g_unk009604bc != -1 && obj->b9db == g_unk009604bc) ||
+  if ((g_9604bc != -1 && obj->b9db == g_9604bc) ||
       (g_unk009604b8 != -1 && obj->b9db == g_unk009604b8) ||
       (g_unk0096049c != -1 && obj->b9db == g_unk0096049c && obj->b9df == 9)) {
     pushing_obstacle = 1;
@@ -161,7 +162,7 @@ i32 FUN_00659a20(Unk659c10Obj *o, i32 *out_angle, i32 *out_type, i32 *out_diff,
       (obj->f112c->f28 > 0.0f || pushing_obstacle) && obj->b15c0 &&
       ClimbType_Allowed(obj, obj->b8c0) == 0 &&
       !(obj->b8c0 >= 0 && obj->b8c0 < 0x20 &&
-        (ClimbTypes[obj->b8c0].flags & 0x800000)) &&
+        (TerSurface[obj->b8c0].flags & 0x800000)) &&
       NuFabs(obj->f8b8) < NuSinApprox(0x78e3)) {
     input_angle =
         pushing_obstacle
@@ -258,7 +259,8 @@ i32 FUN_00659cc0(void *a, Unk00659cc0Data *data, void **out) {
   if (dst == 0) {
     dst = (void **)&out;
   }
-  if (g_unk00ad1d58 == 0 || (*dst = g_unk00ad1d58(a, data)) != 0) {
+  if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) == 0 ||
+      (*dst = (*(Unk00659cc0Fn *)&g_unk00ad1d58)(a, data)) != 0) {
     if (GizmoGetOutput((GIZMOSYS_s *)((Unk00659cc0World *)WORLD)->gizmoSys,
                        (GIZMO_s *)GizmoFindByData(
                            (GIZMOSYS_s *)((Unk00659cc0World *)WORLD)->gizmoSys,
@@ -353,7 +355,6 @@ struct Unk659fb0Obj {
 };
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
-extern i32 g_unk009604bc;
 
 static __inline void EndForce_00659fb0(Unk659fb0Obj *obj) {
   obj->f1250 = 0.0f;
@@ -364,7 +365,7 @@ static __inline void EndForce_00659fb0(Unk659fb0Obj *obj) {
 void ReleasePush(Unk659fb0Obj *obj) {
   i32 id = obj->b9db;
   if (((Unk659fb0Info *)CInfo)[id].flags & 0x2000) {
-    if (g_unk009604bc != -1 && id == g_unk009604bc) {
+    if (g_9604bc != -1 && id == g_9604bc) {
       GameCam_Blend(0, 0.5f, 0.0f, 1);
     } else if (g_unk009604b4 != -1 && id == g_unk009604b4) {
       if (obj->f9bc && (obj->f9bc->faa & 0x80)) {
@@ -452,15 +453,11 @@ struct Unk65a100World {
 
 // GLOBAL: LEGOBATMAN 0x009604b8
 extern i32 g_unk009604b8;
-// GLOBAL: LEGOBATMAN 0x009604bc
-extern i32 g_unk009604bc;
 struct CHARCONTEXTINFO_s;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x009618ac
 extern i16 g_unk009618ac;
-// GLOBAL: LEGOBATMAN 0x00a9602c
-extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x00a95800
 extern char *g_unk00a95800;
 // GLOBAL: LEGOBATMAN 0x0095eb6c
@@ -468,8 +465,6 @@ extern char *txt_UNKNOWN;
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 struct Unk62c8e0Rgb;
-// GLOBAL: LEGOBATMAN 0x00960694
-extern Unk62c8e0Rgb g_unk00960694[];
 // GLOBAL: LEGOBATMAN 0x00ab06d4
 extern u32 g_unk00ab06d4;
 
@@ -486,7 +481,7 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
     return 0;
   }
   Unk65a100Entry *e = &((Unk65a100Entry *)&g_unk00ad1d60)[obj->b24c];
-  if (g_unk009604bc != -1 && obj->b9db == g_unk009604bc) {
+  if (g_9604bc != -1 && obj->b9db == g_9604bc) {
     e->timer = 0.0f;
   } else if (obj->b9db == g_unk009604b8) {
     obj->f98c = obj->f98c + FRAMETIME;
@@ -513,7 +508,7 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
     }
     i32 both = Players_BothActive();
     if (obj->b24d != 0 &&
-        (!both || (i32)(PickupFlickerFrame & 1) == (i32)obj->b24c)) {
+        (!both || (i32)(((u32)GameTimer.update_count) & 1) == (i32)obj->b24c)) {
       nuvec_s a;
       nuvec_s b;
       a.x = obj->f5c;
@@ -572,9 +567,9 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
         if (both) {
           msg.b4f = ((obj->b24c ? 2 : 8) | 4);
         }
-        msg.red = ((u8(*)[3]) & g_unk00960694)[obj->b24c][0];
-        msg.green = ((u8(*)[3]) & g_unk00960694)[obj->b24c][1];
-        msg.blue = ((u8(*)[3]) & g_unk00960694)[obj->b24c][2];
+        msg.red = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][0];
+        msg.green = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][1];
+        msg.blue = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][2];
         u8 s =
             (u8)(i32)(NuSinApprox(
                           (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
@@ -753,8 +748,7 @@ extern i16 g_unk0096193c;
 i16 g_unk00961940 = -1;
 // GLOBAL: LEGOBATMAN 0x00961958
 i16 g_unk00961958 = -1;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960e40
@@ -804,7 +798,7 @@ void PushCode(PushObj *object, i32 allow_push) {
     always_push = allow_push;
   }
   terrain_flags = object->floor_surface >= 0 && object->floor_surface < 0x20
-                      ? ClimbTypes[object->floor_surface].flags
+                      ? TerSurface[object->floor_surface].flags
                       : 0;
   if (object->character_context == g_unk009604a4 && !object->player_active &&
       object->use_action != 7) {
@@ -818,7 +812,7 @@ void PushCode(PushObj *object, i32 allow_push) {
       object->character_context != g_unk009604a4) {
     pushing = 0;
     if (object->pad->input_magnitude > 0.0f ||
-        (g_unk009604bc != -1 && object->character_context == g_unk009604bc) ||
+        (g_9604bc != -1 && object->character_context == g_9604bc) ||
         (g_unk009604b8 != -1 && object->character_context == g_unk009604b8)) {
       object->platform_push_timer -= FRAMETIME;
       if (object->platform_push_timer < 0.0f) {
@@ -957,7 +951,7 @@ void PushCode(PushObj *object, i32 allow_push) {
               }
             }
           }
-        } else if (g_unk009604bc != -1) {
+        } else if (g_9604bc != -1) {
           PushObstacle *obstacle = (PushObstacle *)GizObstacle_FindNearest(
               (GIZOBSTACLESYS_s *)((Unk65a100World *)((
                                        Unk00659cc0World *)WORLD))
@@ -969,7 +963,7 @@ void PushCode(PushObj *object, i32 allow_push) {
                !object->player_active ||
                (g_unk009604b8 != -1 &&
                 object->character_context == g_unk009604b8))) {
-            object->character_context = (i8)g_unk009604bc;
+            object->character_context = (i8)g_9604bc;
             object->obstacle_timer = 0.75f;
             object->obstacle = obstacle;
             object->context_variant = (i8)surface;
@@ -1000,7 +994,7 @@ void PushCode(PushObj *object, i32 allow_push) {
                     object->action_movement_state == 9;
     if ((object->data->character->flags13c & 0x8000000) &&
         g_unk009604dc != -1 && object->supporting_platform_id == -1 &&
-        !((u32)surface <= 31 && (ClimbTypes[surface].flags & 0x810581)) &&
+        !((u32)surface <= 31 && (TerSurface[surface].flags & 0x810581)) &&
         (object->pad->input_magnitude == object->data->character->run_speed ||
          jump_nine) &&
         pushing && abs(angle_difference) > 0x6aaa &&
@@ -1024,12 +1018,12 @@ void PushCode(PushObj *object, i32 allow_push) {
       }
       object->landing_followup = 0;
       object->movement_facing_angle = wall_angle;
-      object->velocity = v000;
+      object->velocity = g_unk00ab056c.v000_2;
       NewBuzzFrames(object->pad->pad, 1, 0);
     }
   }
 
-  if (g_unk009604bc != -1 && object->character_context == g_unk009604bc) {
+  if (g_9604bc != -1 && object->character_context == g_9604bc) {
     f32 direction = 0.0f;
     f32 old_timer = object->context_timer;
     i32 forward = 0;
@@ -1114,7 +1108,7 @@ void PushCode(PushObj *object, i32 allow_push) {
       if (object->context_timer > AnimDuration(object->type15b0,
                                                object->context_animation, 0.0f,
                                                0.0f, 1)) {
-        if (g_unk009604bc != -1 && object->character_context == g_unk009604bc) {
+        if (g_9604bc != -1 && object->character_context == g_9604bc) {
           Hint_SetComplete(g_unk00960da0);
         }
         GameCam_Blend(NULL, 0.5f, 0.0f, 1);
@@ -1131,8 +1125,9 @@ void PushCode(PushObj *object, i32 allow_push) {
       }
     }
     if (direction == 1.0f) {
-      if (g_unk00ad1d58 != NULL &&
-          ((i32)g_unk00ad1d58(object, object->obstacle) & 1)) {
+      if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
+          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
+           1)) {
         if (object->obstacle->anim_set->state == 2) {
           stopped = 1;
         } else {
@@ -1144,8 +1139,9 @@ void PushCode(PushObj *object, i32 allow_push) {
         moving = 1;
       }
     } else if (direction == -1.0f) {
-      if (g_unk00ad1d58 != NULL &&
-          ((i32)g_unk00ad1d58(object, object->obstacle) & 2)) {
+      if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
+          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
+           2)) {
         if (object->obstacle->anim_set->state == 0) {
           stopped = 1;
         } else {

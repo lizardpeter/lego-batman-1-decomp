@@ -6,8 +6,12 @@
 
 #include "../gameapi/ai/aisys_unk.h"
 #include "../gameapi/area_unk.h"
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
+#include "../gameapi/terrsurface.h"
+#include "../gameapi/unk_005cf5c0_vars.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
@@ -31,9 +35,8 @@
 #include "../gameapi/unk_00631020_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "move_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005be5b0
@@ -633,18 +636,12 @@ extern i32 g_unk009604f0;
 extern i32 g_unk009604f4;
 // GLOBAL: LEGOBATMAN 0x009604f8
 extern i32 g_unk009604f8;
-// GLOBAL: LEGOBATMAN 0x009618d0
-extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x00961a88
 i16 g_unk00961a88 = -1;
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x00aa0560
 extern u16 temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00aa055c
 extern i16 temp_zrot;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 // from saga legoapi/items/base/game_object.cpp
 // FUNCTION: LEGOBATMAN 0x005bf600
@@ -726,7 +723,7 @@ void GameObjectRotation(RotationObject *object, i32 mode) {
       corner[0].y = suspension->height;
       corner[0].z = points[index].z;
     }
-    normal = v000;
+    normal = g_unk00ab056c.v000_2;
     for (index = 0; index < 4;) {
       i32 next_index = (index + 1) % 4;
       i32 after_index = (next_index + 1) % 4;
@@ -759,7 +756,7 @@ void GameObjectRotation(RotationObject *object, i32 mode) {
       (object->character_data->game_character->flags14c & 0x2000) != 0 &&
       !vehicle) {
     if (object->surface >= 0 && object->surface < 0x20 &&
-        (ClimbTypes[object->surface][0] & 0x200) != 0)
+        (TerSurface[object->surface].flags & 0x200) != 0)
       surface_slide = 1;
     else if (g_unk009604f8 != -1 && object->character_context == g_unk009604f8)
       surface_slide = 1;
@@ -958,8 +955,6 @@ void PortalGameObject(GameObject_s *object, i32 enabled, i32 update_room,
 
 // GLOBAL: LEGOBATMAN 0x00ab3790
 extern nuvec_s plr_lastpos;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 void InitSurfaceInfo(GameObject_s *object);
 
@@ -978,7 +973,7 @@ void SnapCreaturePos(GameObject_s *object, nuvec_s *position, i32 angle,
   object->respawn_position = object->position;
   object->last_safe_position = object->position;
   object->saved_position = object->position;
-  object->reset_velocity = v000;
+  object->reset_velocity = g_unk00ab056c.v000_2;
   object->velocity = object->reset_velocity;
   InitSurfaceInfo(object);
   if (set_on_surface != 0)
@@ -1003,10 +998,6 @@ extern i32 g_unk00960524;
 // GLOBAL: LEGOBATMAN 0x00960574
 extern i32 g_unk00960574;
 
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern TERRSURFACE_s TerSurface[32];
-// GLOBAL: LEGOBATMAN 0x00962748
-extern TERRSURFACE_s TerLayer[17];
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00aca578
@@ -1307,8 +1298,6 @@ struct CHARACTERDATA_s {
   u8 pad10[0x48 - 0x10];
 };
 
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x0095eb6c

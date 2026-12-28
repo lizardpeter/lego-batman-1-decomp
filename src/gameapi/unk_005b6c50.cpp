@@ -15,21 +15,21 @@
 
 #include "../batman/aiconditions_unk_api.h"
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "gameliball_api.h"
 #include "bolts_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamelib/terrain_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
+#include "unk_005b6c50_vars.h"
 #include "unk_00603a30_api.h"
 #include "unk_006334f0_api.h"
 #include "unk_0066ddd0_api.h"
 #include "utilities_unk_api.h"
+#include "timer_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x005b6c50
 static f32 NuSinApprox(i32 angle);
@@ -454,7 +454,7 @@ extern i32 g_unk00960488;
 // GLOBAL: LEGOBATMAN 0x00960e50
 extern i32 g_unk00960e50;
 // GLOBAL: LEGOBATMAN 0x00ab06d8
-extern i32 (*g_unk00ab06d8)(GIZOBSTACLE *ob, char *o, i32 z);
+Unk_00ab06d8_s g_unk00ab06d8;
 // GLOBAL: LEGOBATMAN 0x00ab06dc
 i32 (*g_unk00ab06dc)(GIZOBSTACLE *ob, char *o, i32 z);
 extern f32 FRAMETIME;
@@ -559,8 +559,9 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if (!(obstacle->flags90 & 1)) {
         OBSTACLETRIGGER *trigger = GizObstacle_Triggers;
         for (i32 i = 0; i < GizObstacle_TriggerCount; i++, trigger++) {
-          if (g_unk00ab06d8 &&
-              g_unk00ab06d8(obstacle, 0, (i32)&trigger->type)) {
+          if ((*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) & g_unk00ab06d8) &&
+              (*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) &
+               g_unk00ab06d8)(obstacle, 0, (i32)&trigger->type)) {
             continue;
           }
           dist = NuVecDistSqr(&obstacle->position2, trigger->pos, 0);
@@ -610,7 +611,9 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if ((d & 8) && !(*(u32 *)(*(char **)(o + 0x54) + 4) & 0x2000)) {
         continue;
       }
-      if (g_unk00ab06d8 && g_unk00ab06d8(obstacle, o, 0)) {
+      if ((*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) & g_unk00ab06d8) &&
+          (*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) &
+           g_unk00ab06d8)(obstacle, o, 0)) {
         continue;
       }
       u8 bt = obstacle->mode;
@@ -824,12 +827,19 @@ void GizObstacle_ShakeUnk005b8370(void) {
   GameCam_NewShake(GameCam, 1.0f, 1.0f, 1.0f);
 }
 
+void FUN_005b9c80(GIZOBSTACLE *obstacle);
 // GLOBAL: LEGOBATMAN 0x0095ff68
-extern void (*GizObstacleUpdateFns[])(GIZOBSTACLE *obstacle);
+void (*GizObstacleUpdateFns[9])(GIZOBSTACLE *obstacle) = {
+    (void (*)(GIZOBSTACLE_s *))FUN_005b9c80,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_NoTrigger,
+    (void (*)(GIZOBSTACLE_s *))Unk_005b8350,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity,
+    (void (*)(GIZOBSTACLE_s *))Unk_005b8360};
 // GLOBAL: LEGOBATMAN 0x0095fd20
 extern nuvec_s v010;
-// GLOBAL: LEGOBATMAN 0x00a9602c
-extern u32 PickupFlickerFrame;
 extern i32 obstacle_gizmotype_id;
 
 void AddShoveObject(nuhspecial_s *special, i16 platform_id);
@@ -983,7 +993,7 @@ void GizObstacles_Update(void *world_ptr, void *sys_ptr, f32 dt) {
             }
           } else {
             GameAnimSet_SetVisibility((GAMEANIMSET_s *)obstacle->parts,
-                                      PickupFlickerFrame % 6 < 3);
+                                      ((u32)GameTimer.update_count) % 6 < 3);
           }
         }
       }
@@ -1262,6 +1272,7 @@ void GizObstacles_StoreProgress(void *world, void *sys_ptr,
   }
 }
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -1614,6 +1625,8 @@ i32 Unk5b98a0(void) {
   return 0;
 }
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 extern GameObject_s *player2;
 

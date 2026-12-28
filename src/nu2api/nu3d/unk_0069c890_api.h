@@ -3,7 +3,6 @@
 
 #include "../nucore/common.h"
 
-struct shader_uniform_record_s;
+struct ShaderUniformRecord;
 
-extern "C" shader_uniform_record_s *
-NuShaderUniformGetByString(const char *name);
+extern "C" ShaderUniformRecord *NuShaderUniformGetByString(const char *name);

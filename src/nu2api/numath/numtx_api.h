@@ -4,7 +4,7 @@
 #include "numtx.h"
 #include "nuvec_api.h"
 
-#include "nuvec_unk_api.h"
+#include "numath_includes_api.h"
 
 void NuVecInvMtxTransform(nuvec_s *out, nuvec_s *v, numtx_s *m);
 void NuMtxGetPerspectiveD3D(numtx_s *mtx, f32 *fovy, f32 *aspect, f32 *zNear,

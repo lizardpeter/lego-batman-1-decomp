@@ -11,8 +11,9 @@
 #include "../nucore/nupad_gen_api.h"
 #include "../nucore/nutime_unk_api.h"
 #include "numtl.h"
-#include "numtl_unk_api.h"
-#include "unk_006fa8f0_api.h"
+#include "nu3d_includes_api.h"
+#include "nu3d_pc_includes_api.h"
+#include <windows.h>
 
 // FUNCTION: LEGOBATMAN 0x00593480
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -29,11 +30,8 @@ struct Unk_005934a0_s {
 // FUNCTION: LEGOBATMAN 0x005934a0
 void Unk_005934a0_s::Clear() { flag = 0; }
 
-// GLOBAL: LEGOBATMAN 0x02a1790c
-extern void(__stdcall *g_unk02a1790c)(u32); // imported Sleep
-
 // FUNCTION: LEGOBATMAN 0x005934b0
-static __declspec(noinline) void Unk_005934b0(u32 ms) { g_unk02a1790c(ms); }
+static __declspec(noinline) void Unk_005934b0(u32 ms) { Sleep((DWORD)ms); }
 
 // Keeps Unk_005934b0 alive and static; no caller of it is known.
 void Unk_InlineUser_005934b0(u32 ms) { Unk_005934b0(ms); }
@@ -129,7 +127,6 @@ void NuFmvCriticalSection(i32 index, i32 lock) {
 
 // ---- NuFmvPlayV (0x593600) ----
 #include "../nucore/nuapi_unk.h"
-#include "nutexanm_gen_api.h"
 #include <stdarg.h>
 
 typedef i32 (*Unk5936Input)(void);
@@ -153,8 +150,6 @@ void _NuFmvInitSubtitles(char *filename, VARIPTR *mem, VARIPTR mem_end,
 
 // GLOBAL: LEGOBATMAN 0x00a94000
 extern void *g_unk00a94000_mtl;
-// GLOBAL: LEGOBATMAN 0x00adf6fc
-extern i32 g_unk00adf6fc;
 
 static __forceinline void Unk_FmvLockAll(void) {
   if (g_unk0095e610[0] == -1) {
@@ -339,7 +334,7 @@ i32 NuFmvPlayV(i32 option, ...) {
     slot->used = 0;
     return 0;
   }
-  g_unk00adf6fc = 1;
+  (*(i32 *)&nuapi.unkb4) = 1;
   fade = 1.0f;
   stopped = 0;
   skip = 0;
@@ -389,7 +384,7 @@ i32 NuFmvPlayV(i32 option, ...) {
   } while (st != 3);
   if (sub_mem != 0)
     slot->Free(sub_mem);
-  g_unk00adf6fc = 0;
+  (*(i32 *)&nuapi.unkb4) = 0;
   stream->Close();
   stream->open = 0;
   slot->Close();

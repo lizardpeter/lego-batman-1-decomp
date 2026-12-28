@@ -8,17 +8,20 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "anim_unk.h"
 #include "gameapi_types.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 
 #include "../batman/move_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_004395a0_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "unk_00639330_api.h"
+#include "utilities_unk_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x0065c4a0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -203,7 +206,7 @@ void FUN_0065c720(Obj65c720 *p) {
       if (g_unk00ad1dc4)
         p->f9d0 = g_unk00ad1dc4(p);
       if ((u16)p->f9d0 == 0xffff || p->p50->tbl[p->f9d0] == 0) {
-        p->f9d0 = g_unk009618d0;
+        p->f9d0 = LEGOACT_FALL;
         if (p->f9d0 == -1 || p->p50->tbl[p->f9d0] == 0)
           p->f9d0 = ClimbDefault;
       }
@@ -322,11 +325,7 @@ struct Obj0065cc10 {
   AnimSet0065cc10 *anims;
 };
 
-struct Unk005c2250TerLayer;
-extern Unk005c2250TerLayer g_unk0096274c[];
-struct Unk005c2250TerLayer;
 #include "../nu2api/numath/nuvec.h"
-extern nuvec_s v000;
 extern i32 (*g_unk00967808)(char *obj, nuvec_s *v);
 
 // FUNCTION: LEGOBATMAN 0x0065cad0
@@ -336,9 +335,8 @@ i32 FUN_0065cad0(char *obj) {
       *(signed char *)(obj + 0x9db) == g_unk00960574) {
     if (*(signed char *)(obj + 0x24f) >= 0) {
       if (*(signed char *)(obj + 0x24f) < 0x11 &&
-          (((u8 *)&g_unk0096274c)[*(signed char *)(obj + 0x24f) * 28] & 8) !=
-              0) {
-        v = v000;
+          (TerLayer[*(signed char *)(obj + 0x24f)].flags & 8) != 0) {
+        v = g_unk00ab056c.v000_2;
         if (g_unk00967808 != 0 && g_unk00967808(obj, &v) != 0) {
           u16 a = (u16)NuAtan2D(v.x, v.z);
           f32 d = NuFsqrt(v.x * v.x + v.z * v.z);
@@ -452,7 +450,7 @@ void FUN_0065cc60(char *o) {
              ? 1
              : 0;
   hang = (*(i8 *)(o + 0x24f) >= 0 && *(i8 *)(o + 0x24f) < 0x11 &&
-          (((u8 *)&g_unk0096274c)[*(i8 *)(o + 0x24f) * 28] & 8) != 0)
+          (TerLayer[*(i8 *)(o + 0x24f)].flags & 8) != 0)
              ? 1
              : 0;
   if ((hang || *(i8 *)(o + 0x24f) == 6) && *(f32 *)(o + 0x220) > hi &&

@@ -1,5 +1,5 @@
 // gameapi/unk_00584780.cpp: particle kill/lookup (saga parts.cpp); a separate
-// TU from parts_unk.cpp: KillPart calls AddScaledFiniteShotDebrisEffect
+// TU from gameliball.cpp: KillPart calls AddScaledFiniteShotDebrisEffect
 // instead of inlining it. File name unproven.
 
 #include "unk_00584780_api.h"
@@ -10,6 +10,7 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nuvec.h"
@@ -22,17 +23,15 @@
 #include <string.h>
 
 #include "../batman/game_deb_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/pc/NuMovieGrab_PC_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "gameliball_api.h"
 #include "gamelib/terrain_api.h"
-#include "sfx_unk_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0058b6d0_api.h"
+#include "unk_0058b6d0_vars.h"
 
 // Layouts follow saga-pc legoapi/items/objects/{game_obj,objectsall}.h with
 // the offsets the LB1 disassembly uses (LB1 PART is 0x250 B, saga-pc 0x220).
@@ -231,8 +230,6 @@ struct PcGlobalLightingState {
   NUVEC direction[3];
   NUVEC intensity[3];
 };
-// GLOBAL: LEGOBATMAN 0x029f1b40
-extern PcGlobalLightingState PCGlobalLightingState;
 
 // from saga gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00583800
@@ -240,19 +237,19 @@ static void
 PartRuntimeDirectionalLightsPrivate(NUVEC *direction0, NUVEC *colour0,
                                     NUVEC *direction1, NUVEC *colour1,
                                     NUVEC *direction2, NUVEC *colour2) {
-  PCGlobalLightingState.direction[0] = *direction0;
-  PCGlobalLightingState.direction[1] = *direction1;
-  PCGlobalLightingState.direction[2] = *direction2;
-  PCGlobalLightingState.intensity[0] = *colour0;
-  PCGlobalLightingState.intensity[1] = *colour1;
-  PCGlobalLightingState.intensity[2] = *colour2;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).direction[0] = *direction0;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).direction[1] = *direction1;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).direction[2] = *direction2;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).intensity[0] = *colour0;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).intensity[1] = *colour1;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).intensity[2] = *colour2;
   NuRndrSetDirectionalLightsPS(direction0, colour0, direction1, colour1,
                                direction2, colour2);
 }
 
 // FUNCTION: LEGOBATMAN 0x005838c0
 static __declspec(noinline) i32 Unk_005838c0(NUVEC *colour) {
-  PCGlobalLightingState.ambient = *colour;
+  (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient = *colour;
   // Returns the callee's result (`add esp, 4`, not `pop ecx`).
   return ((i32(*)(NUVEC *))NuRndrSetAmbientLightPS)(colour);
 }
@@ -455,7 +452,7 @@ union PartVariPtr {
 // GLOBAL: LEGOBATMAN 0x00a295b0
 PARTTYPE_s part_types[128];
 // GLOBAL: LEGOBATMAN 0x00a36280
-extern PART_EMIT part_emits[40];
+PART_EMIT part_emits[40];
 // GLOBAL: LEGOBATMAN 0x00a37410
 i32 g_unk00a37410; // part_types_used
 // GLOBAL: LEGOBATMAN 0x00a37414
@@ -729,24 +726,6 @@ i32 PARTLookupType(char *name) {
   return -1;
 }
 
-struct PARTEMIT_s {
-  i32 effect_id; // 0x00
-  u8 pad04[0x14 - 0x04];
-  f32 time_20; // 0x14
-  f32 time_24; // 0x18
-  f32 time_28; // 0x1c
-  u8 pad20[0x26 - 0x20];
-  char page; // 0x26
-  u8 pad27[1];
-  i32 shots_remaining; // 0x28
-  u8 pad2c[0x34 - 0x2c];
-  f32 time_34; // 0x34
-  u8 pad38[0x6c - 0x38];
-};
-
-// GLOBAL: LEGOBATMAN 0x00a3628c
-extern PARTEMIT_s part_slots[40];
-
 i32 NuStrNCmp(const char *a, const char *b, i32 n);
 
 // FUNCTION: LEGOBATMAN 0x00584b10
@@ -771,7 +750,7 @@ i32 PARTLookupTypePageOnly(char *name, i32 page) {
 i32 GetPartCount(void) {
   i32 count = 0;
   for (i32 i = 0; i < 40; ++i) {
-    if (part_slots[i].effect_id != -1)
+    if (part_emits[i].effect_id != -1)
       ++count;
   }
   return count;
@@ -878,13 +857,13 @@ i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count) {
     return -1;
   i32 index = AddPARTEffect(effect, position);
   if (index != -1) {
-    part_slots[index].shots_remaining = count;
-    part_slots[index].time_24 = partglobaltime;
-    part_slots[index].time_28 = partglobaltime +
+    part_emits[index].shots_remaining = count;
+    part_emits[index].time_24 = partglobaltime;
+    part_emits[index].time_28 = partglobaltime +
                                 part_types[effect].emission_period +
                                 NuRandFloatSeeded(&partseed) *
                                     part_types[effect].emission_period_random;
-    part_slots[index].time_20 =
+    part_emits[index].time_20 =
         partglobaltime - 1.0f / part_types[effect].emission_rate;
   }
   return index;
@@ -994,7 +973,8 @@ typedef struct NUGSCN_s {                                    // size 0x20c
   u32 unknown_01f8[5];                           // 0x1f8
 } NUGSCN;
 
-extern char PartNullInstanceName[14];
+// GLOBAL: LEGOBATMAN 0x0095e168
+char PartNullInstanceName[14] = "NULL instance";
 
 // from saga-pc gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00584f60
@@ -1053,15 +1033,15 @@ void Unk_InlineUser_2_unk_00584780(f32 *v, f32 a, i32 i) {
   NuMtxCopyInline(v + 32, v + 16);
 }
 
-extern void *unk_00a28d00;
+extern void *edbits_base_scene;
 
 // from saga-pc gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00585050
 i32 edpartLookupObject(char *name) {
-  if (((NUGSCN *)unk_00a28d00) == NULL) {
+  if (((NUGSCN *)edbits_base_scene) == NULL) {
     return -1;
   }
-  return edpartLookupObjectInScene(name, ((NUGSCN *)unk_00a28d00));
+  return edpartLookupObjectInScene(name, ((NUGSCN *)edbits_base_scene));
 }
 
 extern "C" void EdFileRead(void *buf, i32 len);
@@ -1465,8 +1445,8 @@ i32 edpartLoadPage(char *path, i8 mode, NUGSCN *scene) {
 void edpartStartPage(char page) {
   extern i32 edpart_page_stop[];
   for (i32 i = 0; i < 40; i++) {
-    if (part_slots[i].effect_id != -1 && part_slots[i].page == page) {
-      part_slots[i].time_34 = 9999.9f;
+    if (part_emits[i].effect_id != -1 && part_emits[i].page == page) {
+      part_emits[i].camera_distance = 9999.9f;
     }
   }
   edpart_page_stop[page] = 1;
@@ -1498,13 +1478,11 @@ void FUN_00585e20(char page) {
     }
     p += 0x198;
   }
-  char *s = (char *)part_slots;
-  while ((i32)s < (i32)&part_slots[40]) {
-    if (s[0x26] == page && *(i32 *)s != -1) {
-      *(i32 *)s = -1;
+  for (i32 i = 0; i < 40; i++) {
+    if (part_emits[i].page == page && part_emits[i].effect_id != -1) {
+      part_emits[i].effect_id = -1;
       part_emits_used--;
     }
-    s += 0x6c;
   }
   for (i32 i = 0; i < 32; i++) {
     if (g_unk00a361c0[i] == pg) {
@@ -1543,12 +1521,9 @@ void AddDebrisEffect(i32 *key, i32 effect, f32 x, f32 y, f32 z);
 void FUN_0057dd70(i32 handle, f32 value);
 extern f32 PARTSCALEUPTIME;
 
-// GLOBAL: LEGOBATMAN 0x00969630
-extern f32 g_unk00969630[16];
-
 // FUNCTION: LEGOBATMAN 0x00585f90
 static __declspec(noinline) void FUN_00585f90(f32 *dst) {
-  NuMtxCopyInline(dst, g_unk00969630);
+  NuMtxCopyInline(dst, (f32 *)&vumtx_identity);
 }
 
 // Keeps FUN_00585f90 alive and static; no caller is known.
@@ -1733,9 +1708,9 @@ PART_s *AddPart(AddPartParams *parameters) {
 // from saga-pc gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00586770
 void edpartDestroy(i32 index) {
-  if (part_slots[index].effect_id != -1) {
+  if (part_emits[index].effect_id != -1) {
     --part_emits_used;
-    part_slots[index].effect_id = -1;
+    part_emits[index].effect_id = -1;
   }
 }
 
@@ -1756,14 +1731,12 @@ void FUN_005867a0(void) {
       if (partglobaltime > part_types[idx].last_used_time + 5.0) {
         if (part_types[idx].scale != 1.0f) {
           i32 used = part_emits_used;
-          char *s = (char *)part_slots;
-          while ((i32)s < (i32)&part_slots[40]) {
-            i32 e = *(i32 *)s;
-            if (e == idx && e != -1) {
-              *(i32 *)s = -1;
+          for (i32 i = 0; i < 40; i++) {
+            if (part_emits[i].effect_id == idx &&
+                part_emits[i].effect_id != -1) {
+              part_emits[i].effect_id = -1;
               used--;
             }
-            s += 0x6c;
           }
           g_unk00a37410--;
           part_emits_used = used;
@@ -1781,14 +1754,30 @@ void FUN_005867a0(void) {
 }
 
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
+// GLOBAL: LEGOBATMAN 0x0095e070
+Unk_0095e070_s g_unk0095e070 = {
+    {0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   0,   0,   0,   205, 204, 204, 61,  205, 204, 204, 61,  0,   0,
+     160, 192, 0,   0,   64,  63,  0,   0,   0,   0,   255, 255, 255, 255, 0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   255, 255, 255, 255, 0,   0,   0,   0,   255, 255, 255, 255, 255,
+     255, 255, 255, 0,   0,   112, 66,  0,   0,   112, 66,  255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 0,   0,   128, 63,  255, 255, 255,
+     255, 255, 255, 255, 255, 0,   36,  244, 73,  0,   0,   0,   0,   255, 255,
+     255, 255, 0,   36,  244, 73,  137, 136, 136, 60,  255, 255, 255, 255, 0,
+     0,   0,   0,   0,   0,   128, 63,  0,   0,   128, 63,  0,   0,   128, 63,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     128, 63}};
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 void PlaySfxById(i32 sfx_id, NUVEC *position);
 extern "C" void SetSfxBitOnByIndex(i32 index);
 f32 CameraEmitterDistance(NUVEC *pos);
 extern NUMTX numtx_identity;
 // GLOBAL: LEGOBATMAN 0x009f7808
-extern u8 debris_object_switches[4]; // debris_object_switches
+extern u8 debris_object_switches[0x80]; // debris_object_switches
 
 // from saga-pc gameapi/objectsall.cpp
 // FUNCTION: LEGOBATMAN 0x00586870
@@ -1930,7 +1919,7 @@ void UpdatePartEmits(f32 time) {
       if (emitter->state != 0 &&
           (type->maximum_distance == 0.0f ||
            emitter->camera_distance < type->maximum_distance)) {
-        params = (*(AddPartParams *)&Default_ADDPART);
+        params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
         params.model_scale = type->particle_scale;
         position.x =
             NuRandFloatSeeded(&partseed) * 2.0f * type->position_random.x -
@@ -2104,7 +2093,8 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate,
       if (++count >= 100) {
         break;
       }
-      AddPartParams params = (*(AddPartParams *)&Default_ADDPART);
+      AddPartParams params =
+          (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
       NUVEC part_position;
       NUVEC velocity;
       nuhspecial_s special;
@@ -2563,10 +2553,12 @@ void DrawParts(i32 keep_offscreen) {
       PartRuntimeDirectionalLightsPrivate(
           &part->lighting[3], &part->lighting[0], &part->lighting[4],
           &part->lighting[1], &part->lighting[5], &part->lighting[2]);
-      PCGlobalLightingState.ambient = part->lighting[6];
+      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient =
+          part->lighting[6];
       NuRndrSetAmbientLightPS(&part->lighting[6]);
     } else if ((part->active & PART_STATE_LIGHT_SCALE) != 0) {
-      PCGlobalLightingState.ambient = part->lighting[6];
+      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient =
+          part->lighting[6];
       NuRndrSetAmbientLightPS(&part->lighting[6]);
     }
     part->active &= ~PART_STATE_DRAWN;

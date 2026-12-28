@@ -1,6 +1,7 @@
 // batman/unk_00485150.cpp: TU of unknown name, found by its header-static
 // copies (the functions after them are not matched yet).
 
+#include "../gameapi/apiobject_unk_vars.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -16,9 +17,9 @@
 #include "../gameapi/unk_00603a30_api.h"
 #include "../gameapi/unk_0066ddd0_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "aiconditions_unk_api.h"
 #include "cable_unk_api.h"
 #include "creaturecrate_unk_api.h"
@@ -40,6 +41,7 @@ void Unk_InlineUser_00485150(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../gameapi/gameanim_unk.h"
 #include "../gameapi/gameobject_unk.h"
 #include "leveldata_unk.h"
+#include "unk_00485150_vars.h"
 #include "worldinfo_unk.h"
 
 typedef struct GIZBOMBGEN_s {
@@ -245,8 +247,6 @@ struct Unk485540CharSys {
 };
 
 struct APICHARSYS_s;
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
 // GLOBAL: LEGOBATMAN 0x009364a4
 extern i16 id_DRAGBOMBGROUND;
 // GLOBAL: LEGOBATMAN 0x009364a8
@@ -256,11 +256,12 @@ extern i16 id_DRAGBOMBWATER;
 // GLOBAL: LEGOBATMAN 0x009364b0
 extern i16 id_DRAGBOMBLAND;
 // GLOBAL: LEGOBATMAN 0x009364b4
-extern i16 id_DRAGBOMBBONUS2;
+extern i16 id_DRAGBOMBSPACE;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x009c6234
-extern void *BombGenerator_PlayerBomb[2];
+BombGenerator_PlayerBomb_vars BombGenerator_PlayerBomb;
 
 struct DynPathInfo;
 struct DynGroup;
@@ -283,8 +284,8 @@ static __forceinline i32 Unk_DragBombModel() {
     return id_DRAGBOMBWATER;
   if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBLAND] != -1)
     return id_DRAGBOMBLAND;
-  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBBONUS2] != -1)
-    return id_DRAGBOMBBONUS2;
+  if (((Unk485540CharSys *)apicharsys)->playermodelids[id_DRAGBOMBSPACE] != -1)
+    return id_DRAGBOMBSPACE;
   return id_DRAGBOMBGROUND;
 }
 
@@ -302,15 +303,17 @@ static void FUN_00485540(GIZBOMBGENSYS *system, GIZBOMBGENPROGRESS *progress) {
       generator->active = (progress->active_masks[word] & mask) != 0;
     }
   }
-  shared_bomb = BombGenerator_PlayerBomb[0] != NULL &&
-                BombGenerator_PlayerBomb[0] == BombGenerator_PlayerBomb[1];
+  shared_bomb =
+      BombGenerator_PlayerBomb.f_0[0] != NULL &&
+      BombGenerator_PlayerBomb.f_0[0] == BombGenerator_PlayerBomb.f_0[1];
   for (index = 0; index < 2; ++index) {
     GameObject_s *player;
     CABLE_s *cable;
     GameObject_s *bomb;
     player = Player[index];
     if (player == NULL || (player->b1fc & 0x80) == 0 ||
-        BombGenerator_PlayerBomb[index] == NULL || player->cable157c != NULL) {
+        BombGenerator_PlayerBomb.f_0[index] == NULL ||
+        player->cable157c != NULL) {
       continue;
     }
     if (index != 0 && shared_bomb != 0 && Player[0]->cable157c != NULL &&
@@ -325,7 +328,7 @@ static void FUN_00485540(GIZBOMBGENSYS *system, GIZBOMBGENPROGRESS *progress) {
       NuVecRotateY(&position, &position, Player[index]->u246);
       NuVecAdd(&position, &position, &Player[index]->v80);
       i32 model = Unk_DragBombModel();
-      if (model == id_DRAGBOMBBONUS2) {
+      if (model == id_DRAGBOMBSPACE) {
         bomb = AddDynamicCreature(model, &position, 0, "dragbombbonus", NULL,
                                   NULL, 0, NULL, NULL, 0, 0, NULL);
       } else {
@@ -409,7 +412,7 @@ void GizBombGens_Update(void *world_ptr, void *system_ptr, f32 dt) {
                                     &position, 2, 1, 1);
           if (netclient == 0) {
             i32 model = Unk_DragBombModel();
-            if (model == id_DRAGBOMBBONUS2) {
+            if (model == id_DRAGBOMBSPACE) {
               generator->bomb =
                   AddDynamicCreature(model, &position, 0, "dragbombbonus", NULL,
                                      NULL, 1, NULL, NULL, 0, 0, NULL);
@@ -428,12 +431,12 @@ void GizBombGens_Update(void *world_ptr, void *system_ptr, f32 dt) {
     }
   }
   for (i32 i = 0; i < 2; i++) {
-    BombGenerator_PlayerBomb[i] = NULL;
+    BombGenerator_PlayerBomb.f_0[i] = NULL;
     GameObject_s *player = Player[i];
     if (player != NULL && player->cable157c != NULL &&
         player->cable157c->target != NULL &&
         (player->cable157c->target->p54->p24->flags144 & 8))
-      BombGenerator_PlayerBomb[i] = player->cable157c->target;
+      BombGenerator_PlayerBomb.f_0[i] = player->cable157c->target;
   }
 }
 
@@ -522,7 +525,7 @@ void GizBombGens_StoreProgress(void *world, void *system_ptr,
 }
 
 // GLOBAL: LEGOBATMAN 0x0093e064
-i32 bombgen_gizmotype_id = -1;
+static i32 bombgen_gizmotype_id = -1;
 
 // FUNCTION: LEGOBATMAN 0x00485e90
 ADDGIZMOTYPE *GizBombGen_RegisterGizmo(i32 type_id) {

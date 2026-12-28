@@ -3,6 +3,7 @@
 // gameobjects code): qrand is inlined into FloorTarget_Init.
 
 #include "utilities_unk_api.h"
+#include "cutscene_unk_types.h"
 
 #include "../batman/worldinfo_unk.h"
 #include "../nu2api/nucore/common.h"
@@ -18,32 +19,25 @@
 #include "../nu2api/numath/numath_types.h"
 #include "../nu2api/numath/nutrig.h"
 #include "gameapi_types.h"
-#define NuFsign NuFsignStaticCopy
+#include "splinepos.h"
 #include "../nu2api/numath/nuinline_unk.h"
-#undef NuFsign
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/numaths_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "gamelib/terrain_api.h"
 #include "gamemessages_unk_api.h"
 #include "terrain_unk_api.h"
+#include "terrsurface.h"
 #include "unk_00584780_api.h"
+#include "utilities_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005adfa0
@@ -93,7 +87,7 @@ typedef struct nurand_s NURAND;
 
 struct NURAND_s;
 // GLOBAL: LEGOBATMAN 0x0095fd58
-extern NURAND_s GAMERAND;
+Unk_0095fd58_s g_unk0095fd58 = {{127, 210, 58, 31}};
 
 extern "C" void srand(unsigned int seed);
 void NuRandSeed(unsigned int seed);
@@ -105,7 +99,7 @@ void NuRandSetSeed(NURAND *rand, int seed);
 void ResetSeeds(void) {
   srand(0);
   qseed = 0x3039;
-  (*(i32 *)&GAMERAND) = 0x1f3ad27f;
+  (*(i32 *)&(*(NURAND_s *)&g_unk0095fd58)) = 0x1f3ad27f;
   NuRandSeed(0);
   DebrisSetSeed(0);
   NuRandSetSeed(NULL, 0);
@@ -377,8 +371,6 @@ void AnglesBetweenPoints(nuvec_s *from, nuvec_s *to, u16 *vertical,
 // GLOBAL: LEGOBATMAN 0x0095fd14
 nuvec_s v100 = {1.0f, 0.0f, 0.0f};
 NUVEC v010 = {0.0f, 1.0f, 0.0f};
-// GLOBAL: LEGOBATMAN 0x0095fd20
-nuvec_s g_unk0095fd20 = {0.0f, 1.0f, 0.0f};
 // GLOBAL: LEGOBATMAN 0x0095fd38
 nuvec_s g_unk0095fd38 = {1.0f, 1.0f, 1.0f};
 
@@ -1027,17 +1019,6 @@ i32 LineIntersectCircle(NUVEC *origin, NUVEC *direction, NUVEC *center,
 }
 
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
-
-struct SPLINEPOS_s {
-  nugspline_s *spline; // 0x00
-  i16 segment;         // 0x04
-  u8 looping;          // 0x06
-  u8 finished;         // 0x07
-  f32 distance;        // 0x08
-  f32 segment_length;  // 0x0c
-  nuvec_s position;    // 0x10
-  f32 along;           // 0x1c
-};
 
 // from saga-pc legoapi/utilities.cpp
 // FUNCTION: LEGOBATMAN 0x005b0170
@@ -1806,11 +1787,8 @@ struct DcoObjTab {
   u8 use_alpha;
   u8 pad2[6];
 };
-struct DcoCutScene {
-  u8 pad0[8];
-  i16 object_id;
-};
-extern nuvec_s v000;
+// GLOBAL: LEGOBATMAN 0x00ab056c
+Unk_00ab056c_s g_unk00ab056c;
 // GLOBAL: LEGOBATMAN 0x0095fd60
 i32 dco_id = -1;
 // GLOBAL: LEGOBATMAN 0x0095fd64
@@ -1850,8 +1828,8 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   DcoModel *model;
   numtx_s local;
   numtx_s reflected;
-  nuvec_s adjustment = v000;
-  nuvec_s offset = v000;
+  nuvec_s adjustment = g_unk00ab056c.v000_2;
+  nuvec_s offset = g_unk00ab056c.v000_2;
   numtx_s *mp = out;
   if (mp == NULL) {
     mp = &local;
@@ -2323,9 +2301,6 @@ u8 StreakTimeCharFromFloat(f32 time) {
 
 // FUNCTION: LEGOBATMAN 0x005b2b90
 f32 StreakTimeFloatFromChar(u8 time) { return time * 0.0078125f; }
-
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern TERRSURFACE_s TerSurface[32];
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;

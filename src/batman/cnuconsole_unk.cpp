@@ -19,6 +19,8 @@
 #include "../nu2api/nu3d/nutex.h"
 #include "../nu2api/nu3d/unk_00528e10_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "cnuconsole_unk_vars.h"
+#include "nuwin32_unk_vars.h"
 #include "pc/d3dCore.h"
 #include "pc/d3dCore_api.h"
 
@@ -579,9 +581,8 @@ extern "C" void PCDeviceDrawIndexedPrimitive(i32 type, i32 base_vertex,
                                              u32 vertex_count, u32 start_index,
                                              u32 primitive_count) {
   IDirect3DDevice9 *device;
-  extern i32 g_unk009d1080;
   device = d3dCore.device;
-  ++g_unk009d1080;
+  ++PcFrameStats.f_2c;
   PCDeviceLastResult = device->DrawIndexedPrimitive(
       (D3DPRIMITIVETYPE)type, base_vertex, minimum_vertex, vertex_count,
       start_index, primitive_count);
@@ -591,12 +592,9 @@ extern "C" void PCDeviceDrawIndexedPrimitive(i32 type, i32 base_vertex,
 extern "C" void PCDeviceDrawIndexedPrimitiveUPPc(
     i32 type, u32 minimum_vertex, u32 vertex_count, u32 primitive_count,
     const void *indices, i32 index_format, const void *vertices, u32 stride) {
-  extern i32 g_unk009d1088;
-  extern void *g_unk009d697c;
-  extern void *g_unk009d6980;
-  ++g_unk009d1088;
-  g_unk009d6980 = NULL;
-  g_unk009d697c = NULL;
+  ++PcFrameStats.f_34;
+  g_unk009d6978.vertex_buffer = NULL;
+  g_unk009d6978.index_buffer = NULL;
   IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->DrawIndexedPrimitiveUP(
       (D3DPRIMITIVETYPE)type, minimum_vertex, vertex_count, primitive_count,
@@ -606,12 +604,9 @@ extern "C" void PCDeviceDrawIndexedPrimitiveUPPc(
 // FUNCTION: LEGOBATMAN 0x005302f0
 extern "C" void PCDeviceDrawPrimitiveUPPc(i32 type, u32 count,
                                           const void *vertices, u32 stride) {
-  extern i32 g_unk009d1084;
-  extern void *g_unk009d697c;
-  extern void *g_unk009d6980;
-  ++g_unk009d1084;
-  g_unk009d6980 = NULL;
-  g_unk009d697c = NULL;
+  ++PcFrameStats.f_30;
+  g_unk009d6978.vertex_buffer = NULL;
+  g_unk009d6978.index_buffer = NULL;
   IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
       device->DrawPrimitiveUP((D3DPRIMITIVETYPE)type, count, vertices, stride);
@@ -995,9 +990,6 @@ extern "C" void PCDeviceSetMaterial(const D3DMATERIAL9 *material) {
 // does not compile yet: C2065: 'PCDeviceStateCacheEnabled' : undeclared
 // identifier
 extern "C" void PCDeviceSetRenderState(i32 state, u32 value) {
-  extern u8 PCDeviceStateCacheEnabled;
-  extern i32 g_unk009d6b64;
-  extern i32 g_unk009d6b68[];
   i16 cache_index;
 
   if (PCDeviceStateCacheEnabled != 0) {
@@ -1041,14 +1033,14 @@ extern "C" void PCDeviceSetRenderState(i32 state, u32 value) {
     default:
       goto submit;
     }
-    if ((u32)g_unk009d6b68[cache_index] == value) {
+    if ((u32)g_unk009d6978.render_states[cache_index] == value) {
       return;
     }
-    g_unk009d6b68[cache_index] = (i32)value;
+    g_unk009d6978.render_states[cache_index] = (i32)value;
   }
 
 submit:
-  g_unk009d6b64 = -1;
+  g_unk009d6978.state_key = -1;
   PCDeviceLastResult =
       d3dCore.device->SetRenderState((D3DRENDERSTATETYPE)state, value);
 }
@@ -1057,15 +1049,13 @@ submit:
 // does not compile yet: C2065: 'PCDeviceSamplerInvalidation' : undeclared
 // identifier
 extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value) {
-  extern u8 PCDeviceStateCacheEnabled;
-  extern i32 g_unk009d69a4[8][14];
   PCDeviceSamplerInvalidation[stage][0] = -1;
   PCDeviceSamplerInvalidation[stage][1] = -1;
   if (PCDeviceStateCacheEnabled != 0 && stage < 8 && state < 14 && state != 4) {
-    if ((u32)g_unk009d69a4[stage][state] == value) {
+    if ((u32)g_unk009d6978.sampler_states[stage][state] == value) {
       return;
     }
-    g_unk009d69a4[stage][state] = (i32)value;
+    g_unk009d6978.sampler_states[stage][state] = (i32)value;
   }
   PCDeviceLastResult =
       d3dCore.device->SetSamplerState(stage, (D3DSAMPLERSTATETYPE)state, value);
@@ -1081,20 +1071,17 @@ extern "C" void PCDeviceSetScissorRect(const RECT *rect) {
 // does not compile yet: C2061: syntax error : identifier 'PC_BUFFER_RESOURCE'
 extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride) {
-  extern u8 PCDeviceStateCacheEnabled;
-  extern void *g_unk009d6980;
-  extern u32 g_unk009d6984;
-  extern u32 g_unk009d6988;
-  extern u32 g_unk009d698c;
   if (PCDeviceStateCacheEnabled != 0) {
-    if (g_unk009d6980 == buffer && g_unk009d6984 == stride &&
-        g_unk009d6988 == stream && g_unk009d698c == offset) {
+    if (g_unk009d6978.vertex_buffer == buffer &&
+        g_unk009d6978.stream_stride == stride &&
+        g_unk009d6978.stream_number == stream &&
+        g_unk009d6978.stream_offset == offset) {
       return;
     }
-    g_unk009d6980 = buffer;
-    g_unk009d6988 = stream;
-    g_unk009d6984 = stride;
-    g_unk009d698c = offset;
+    g_unk009d6978.vertex_buffer = buffer;
+    g_unk009d6978.stream_number = stream;
+    g_unk009d6978.stream_stride = stride;
+    g_unk009d6978.stream_offset = offset;
   }
   PCDeviceLastResult = d3dCore.device->SetStreamSource(
       stream, (IDirect3DVertexBuffer9 *)buffer, offset, stride);
@@ -1102,13 +1089,11 @@ extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
 
 // FUNCTION: LEGOBATMAN 0x00530f90
 extern "C" void PCDeviceSetTexture(u32 stage, void *texture) {
-  extern u8 PCDeviceStateCacheEnabled;
-  extern void *g_unk009d6990[];
   if (PCDeviceStateCacheEnabled != 0 && stage < 5) {
-    if (g_unk009d6990[stage] == texture) {
+    if (g_unk009d6978.textures[stage] == texture) {
       return;
     }
-    g_unk009d6990[stage] = texture;
+    g_unk009d6978.textures[stage] = texture;
   }
   IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult =
@@ -1224,9 +1209,8 @@ extern "C" void PCDeviceGetGammaRamp(D3DGAMMARAMP *ramp) {
   device->GetGammaRamp(0, ramp);
 }
 
-extern i32 g_unk009d697c;
-extern i32 g_unk009d107c;
-extern u8 PCDeviceStateCacheEnabled;
+// GLOBAL: LEGOBATMAN 0x0094e324
+extern "C" u8 PCDeviceStateCacheEnabled = 1;
 
 // FUNCTION: LEGOBATMAN 0x00530bb0
 extern "C" void PCDeviceSetNPatchMode(f32 segments) {
@@ -1395,7 +1379,7 @@ extern "C" void PCDeviceSetVertexShaderConstantI(u32 reg, const i32 *data,
 extern "C" void PCDeviceDrawPrimitive(D3DPRIMITIVETYPE type, u32 start,
                                       u32 count) {
   IDirect3DDevice9 *device = d3dCore.device;
-  g_unk009d107c++;
+  PcFrameStats.f_28++;
   PCDeviceLastResult = device->DrawPrimitive(type, start, count);
 }
 
@@ -1413,9 +1397,9 @@ extern "C" void PCDeviceStretchRect(IDirect3DSurface9 *src,
 // FUNCTION: LEGOBATMAN 0x00530b30
 extern "C" void PCDeviceSetIndices(IDirect3DIndexBuffer9 *indices) {
   if (PCDeviceStateCacheEnabled) {
-    if ((IDirect3DIndexBuffer9 *)g_unk009d697c == indices)
+    if (g_unk009d6978.index_buffer == indices)
       return;
-    g_unk009d697c = (i32)indices;
+    g_unk009d6978.index_buffer = indices;
   }
   IDirect3DDevice9 *device = d3dCore.device;
   PCDeviceLastResult = device->SetIndices(indices);

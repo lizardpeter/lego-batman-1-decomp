@@ -5,30 +5,27 @@
 #include "../nu2api/nucore/common.h"
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
-#include "../nu2api/nusound/nusound3_include_unk_api.h"
+#include "../nu2api/numath/numtx_identity.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
-#include "gamelib/terrain_api.h"
+#include "characters_unk_vars.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
 #include "playeritems_unk_api.h"
-#include "sfx_unk_api.h"
 #include "techno_unk_api.h"
 #include "terrain_unk_api.h"
+#include "gameliball_api.h"
+#include "terrsurface.h"
 #include "unk_00584780_api.h"
 #include "unk_0058b6d0_api.h"
+#include "unk_005cf5c0_vars.h"
 #include "unk_00603a30_api.h"
-#include "unk_006334f0_api.h"
 #include "utilities_unk_api.h"
+#include "gameapi_types.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00600790
@@ -50,6 +47,8 @@ i32 Grabber_IsActiveGrabber(GameObject_s *object) {
 }
 
 #include "../batman/leveldata_unk.h"
+#include "unk_006334f0_api.h"
+#include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
@@ -58,6 +57,7 @@ i32 Grabber_IsActiveGrabber(GameObject_s *object) {
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
+#include "utilities_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00600830
@@ -66,8 +66,6 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Copy(f32 *dst, f32 *src);
 // FUNCTION: LEGOBATMAN 0x00600860
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
-// GLOBAL: LEGOBATMAN 0x00969650
-extern f32 g_unk00969650[8];
 
 // FUNCTION: LEGOBATMAN 0x00600880
 static void NuMtxSetRotationZInline(f32 *m, i32 a) {
@@ -81,14 +79,14 @@ static void NuMtxSetRotationZInline(f32 *m, i32 a) {
   m[5] = cosz;
   m[6] = 0.0f;
   m[7] = 0.0f;
-  m[8] = g_unk00969650[0];
-  m[9] = g_unk00969650[1];
-  m[10] = g_unk00969650[2];
-  m[11] = g_unk00969650[3];
-  m[12] = g_unk00969650[4];
-  m[13] = g_unk00969650[5];
-  m[14] = g_unk00969650[6];
-  m[15] = g_unk00969650[7];
+  m[8] = vumtx_identity.m20;
+  m[9] = vumtx_identity.m21;
+  m[10] = vumtx_identity.m22;
+  m[11] = vumtx_identity.m23;
+  m[12] = vumtx_identity.m30;
+  m[13] = vumtx_identity.m31;
+  m[14] = vumtx_identity.m32;
+  m[15] = vumtx_identity.m33;
 }
 
 // FUNCTION: LEGOBATMAN 0x00600910
@@ -271,7 +269,31 @@ void Grab_sfx(NUFPAR *parser) {
 void Grab_drop_when_disabled(NUFPAR *parser) { Grab_grabber->flags |= 0x1000; }
 
 // GLOBAL: LEGOBATMAN 0x00962c48
-extern char g_unk00962c48[];
+nufpcomjmp_s g_unk00962c48[25] = {
+    {"radius", (void (*)(NUFPAR *))Grab_radius},
+    {"speed", (void (*)(NUFPAR *))Grab_speed},
+    {"rotate", (void (*)(NUFPAR *))Grab_rotate},
+    {"scale", (void (*)(NUFPAR *))Grab_scale},
+    {"move_zy", (void (*)(NUFPAR *))Grab_move_zy},
+    {"move_x", (void (*)(NUFPAR *))Grab_move_x},
+    {"character", (void (*)(NUFPAR *))Grab_character},
+    {"invert_x", (void (*)(NUFPAR *))Grab_invert_x},
+    {"shadow", (void (*)(NUFPAR *))Grab_shadow},
+    {"min_rot", (void (*)(NUFPAR *))Grab_minrot},
+    {"max_rot", (void (*)(NUFPAR *))Grab_maxrot},
+    {"start_ang", (void (*)(NUFPAR *))Grab_start_ang},
+    {"not_active", (void (*)(NUFPAR *))Grab_not_active},
+    {"hide_grabber", (void (*)(NUFPAR *))Grab_hide_grabber},
+    {"can_drop", (void (*)(NUFPAR *))Grab_can_bounce},
+    {"can_bounce_heavy", (void (*)(NUFPAR *))Grab_can_bounce_heavy},
+    {"seek_to_plug", (void (*)(NUFPAR *))Grab_seek_to_plug},
+    {"magnet", (void (*)(NUFPAR *))Grab_magnet},
+    {"crane", (void (*)(NUFPAR *))Grab_crane},
+    {"grab_effect", (void (*)(NUFPAR *))Grab_grabeffect},
+    {"grab_sound_effect", (void (*)(NUFPAR *))Grab_grabsoundeffect},
+    {"swap_blowup", (void (*)(NUFPAR *))Grab_swapblowup},
+    {"sfx", (void (*)(NUFPAR *))Grab_sfx},
+    {"drop_when_disabled", (void (*)(NUFPAR *))Grab_drop_when_disabled}};
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 
@@ -294,7 +316,7 @@ void Grabber_Configure(WORLDINFO_s *world, char *config) {
   parser = NuFParCreateMem("grabbers", config, 0xffff);
   if (parser == 0)
     return;
-  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk00962c48);
+  NuFParPushCom(parser, g_unk00962c48);
   active = 0;
   while (NuFParGetLine(parser) != 0) {
     if (NuFParGetWord(parser) != 0) {
@@ -373,6 +395,8 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
 // VC8 changes the load order at the end of Grabber_Configure if the
 // following declarations are already visible.
 #include "ai/aisys/AIBugPit_api.h"
+#include "gamelib/terrain_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0066e490_api.h"
 
 struct GRVVicModel {
@@ -417,7 +441,6 @@ struct GRVVictim {
 
 struct GameObject_s;
 void Hint_SetComplete(i32 id);
-extern i16 LEGOACT_FALL;
 // GLOBAL: LEGOBATMAN 0x0096054c
 extern i32 g_unk0096054c;
 // GLOBAL: LEGOBATMAN 0x00961a4c
@@ -467,13 +490,8 @@ struct GrabberTerrainView {
   char pad67c[0x694 - 0x67c];
   u32 flags694;
 };
-struct ClimbTypeEnt {
-  u32 flags;
-  char pad4[0x18];
-};
-extern ClimbTypeEnt ClimbTypes[];
+extern "C" NUVEC ShadNorm;
 extern f32 g_unk009ca98c;
-extern f32 ShadNorm[];
 extern "C" i32 ShadowInfo(void);
 extern "C" void NewTerrPlatformsOff(void);
 
@@ -489,11 +507,10 @@ static i32 Grabber_Terrain(GrabberTerrainView *g, nuvec_s *pos, i32 off) {
   if (h != 2000000.0) {
     u32 idx = ShadowInfo();
     if (idx <= 0x1f) {
-      ClimbTypeEnt *c = &ClimbTypes[idx];
-      if ((c->flags & 0x200) || (g->flags694 & 0x200)) {
+      if ((TerSurface[idx].flags & 0x200) || (g->flags694 & 0x200)) {
         g->f660 = h;
-        FindAnglesZX((nuvec_s *)ShadNorm, &g->a678, &g->a67a);
-        if (c->flags & 2) {
+        FindAnglesZX((nuvec_s *)&ShadNorm, &g->a678, &g->a67a);
+        if (TerSurface[idx].flags & 2) {
           g->f668 = h;
         } else {
           g->f668 = 2000000.0f;
@@ -972,8 +989,7 @@ struct GRVWorld {
 extern i32 obstacle_gizmotype_id;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
-struct LEVELPROGRESS_s;
-extern LEVELPROGRESS_s *LevelProgressData;
+extern LEVELPROGRESS *LevelProgressData;
 
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
@@ -999,11 +1015,7 @@ struct CHARACTER_MODEL_LAYERS;
 // GLOBAL: LEGOBATMAN 0x0095ea64
 extern i32 (*MakeLayerList)(CHARACTER_MODEL_LAYERS *, i16 *, u32);
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 // GLOBAL: LEGOBATMAN 0x00ab093c
 extern i32 Paused;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -1340,7 +1352,6 @@ struct GRDAddPart {
   u8 padd7;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
 extern f32 FRAMETIME;
 struct AddPartParams;
 void PartStop_Grabber(Unk6014c0Part *part);
@@ -1374,7 +1385,7 @@ void Grabber_Drop(GRD *grabber, nuvec_s *previous) {
     grabber->victim->b9db = 0xff;
     grabber->victim = NULL;
   } else if (grabber->blowup != NULL) {
-    params = (*(GRDAddPart *)&Default_ADDPART);
+    params = (*(GRDAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
     matrix = *(GRDMtx *)((char *)grabber + 0x540);
     pos = (grabber->carried != NULL && (grabber->flags & 1) &&
            grabber->carried->f14 != 0)
@@ -1489,8 +1500,6 @@ i32 g_unk00962db8 = 200;
 extern i32 GAMEPAD_ACTION;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 static __forceinline void Grabber_PlayNamedSfx(char *name, nuvec_s *position) {
   if (name != NULL) {
@@ -1650,7 +1659,7 @@ void Grabber_Update(GRVWorld *world) {
         ConstantRumble(NULL, value, 0.15f);
       }
     } else {
-      *(nuvec_s *)&grabber->tx = v000;
+      *(nuvec_s *)&grabber->tx = g_unk00ab056c.v000_2;
       *(nuvec_s *)&grabber->vx = *(nuvec_s *)&grabber->tx;
     }
   }

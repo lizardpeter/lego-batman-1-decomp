@@ -109,7 +109,7 @@ extern "C" void edbobsDrawBox(NUVEC *minimum, NUVEC *maximum, i32 colour) {
 // TCS layout, from saga-pc nu2api/nu3d/nuqfnt.h
 typedef struct vufnt_s VUFNT;
 
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 
 // from saga-pc legoapi/edbobs.cpp
 // FUNCTION: LEGOBATMAN 0x0066e250

@@ -3,6 +3,8 @@
 #include "../nucore/common.h"
 #include "../numath/numtx.h"
 #include "../numath/nuvec.h"
+#include "nu3d_includes_vars.h"
+#include "nu3d_pc_includes_vars.h"
 
 struct ANI3_JOINT;
 struct InstSurfSlot;
@@ -239,7 +241,6 @@ typedef struct numtx_s NUMTX;
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-extern NUMTX g_unk009a6ed0;
 extern NUMTX g_unk009a6fd0;
 extern OcclusionManager g_OcclusionManager;
 extern PC_TEXTURE_ANIM_LIST *ntal_first;
@@ -249,13 +250,4 @@ extern const char g_str0086fb14[];
 extern const char g_str0086fb18[];
 extern f32 zx;
 extern f32 zy;
-extern i32 g_rndr_fog_state;
-extern i32 g_unk009a7214;
-extern i32 g_unk029edb20[16];
-extern i32 g_unk029f1ab0;
-extern i32 g_unk029f2b34;
-extern i32 g_unk029f2b68;
-extern i32 g_unk029f3f40;
 extern i32 numtl_renderplane;
-extern u16 DAT_00b102e2;
-extern u32 NuQFntMode;

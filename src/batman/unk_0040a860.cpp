@@ -6,6 +6,7 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -19,19 +20,15 @@
 #include "../gameapi/gamelib/terrain_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
-#include "../gameapi/saveload_unk_api.h"
+#include "../gameapi/gamemenuall_api.h"
 #include "../gameapi/screen_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005c9ac0_api.h"
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nulgt_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "interactivedisplay.h"
 #include "players_unk_api.h"
 
@@ -198,8 +195,14 @@ extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00960954
+static i16 ShardSys_DefaultList[2] = {0, -1};
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00960958
+static SHARDSYS ShardSys_Default = {ShardSys_DefaultList, 0, 1};
 // GLOBAL: LEGOBATMAN 0x00960964
-extern SHARDSYS *ShardSys;
+SHARDSYS *ShardSys = &ShardSys_Default;
 
 // FUNCTION: LEGOBATMAN 0x0040acb0
 static void ResetAttractoUnk0040acb0(ATTRACTO *attracto) {
@@ -743,8 +746,6 @@ struct Unk0040c920Obj {
   u32 v[3];
 };
 
-extern u32 v000[3];
-
 struct WORLDINFO_s;
 struct Unk40c450Obj {
   u16 id;
@@ -768,6 +769,8 @@ struct Unk40c450Player {
   char pad1148[0x15ac - 0x1148];
   u16 f15ac;
 };
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 struct Unk40c450Ent {
   char pad0[0x63];
@@ -901,9 +904,9 @@ static void FUN_0040c920(Unk0040c920Obj *obj) {
   Unk0040c390((Unk0040c390Obj *)obj, tmp);
   NuCameraTransformScreenClip((nuvec_s *)obj->screen, (nuvec_s *)tmp, 1, 0);
   obj->screen[2] = 1.0f;
-  obj->v[0] = v000[0];
-  obj->v[1] = v000[1];
-  obj->v[2] = v000[2];
+  obj->v[0] = g_unk00ab056c.v000[0];
+  obj->v[1] = g_unk00ab056c.v000[1];
+  obj->v[2] = g_unk00ab056c.v000[2];
 }
 
 struct Unk0040c990Obj {
@@ -942,7 +945,6 @@ f32 SeekValF(f32 current, f32 target, f32 rate);
 u64 Cheats_CheckFlags(u64 flags);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void Unk0040f3a0(i32 mode, i32 *a, i32 *b, i32 *c, char *name);
-char g_unk008514a4[];
 
 struct Unk0040ca00Pad {
   nupad_s *pad; // 0x00
@@ -1116,9 +1118,8 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
       KeepPointOnScreen(&obj->aim, &obj->aim_velocity);
       if (!(Cheats_CheckFlags(0x80000000) != 0 && g_unk009be5dc != 0)) {
         Unk0040f3a0(obj->id, &red, &green, &blue, 0);
-        char *msg =
-            (char *)AddGameMessage(g_unk008514a4, &obj->aim, 1.0f, 0, 0.0f, red,
-                                   green, blue, 0x1080, 0.0f);
+        char *msg = (char *)AddGameMessage("[  ]", &obj->aim, 1.0f, 0, 0.0f,
+                                           red, green, blue, 0x1080, 0.0f);
         if (msg != NULL && obj->f98c < 0.25f) {
           *(u8 *)(msg + 0xf7) = obj->f98c * 4.0 * *(u8 *)(msg + 0xf7);
         }

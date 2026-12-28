@@ -19,17 +19,16 @@
 #include "../gameapi/gamelib/terrain_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/techno_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "creaturecrate_unk_api.h"
@@ -92,8 +91,28 @@ typedef struct TECHNOTYPE_s {
   u8 pad16[0xa0 - 0x16];
 } TECHNOTYPE;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0095fa08
+// The entry without a name ends the table.
+TECHNOTYPE_s g_unk0095fb48_Default[2] = {
+    {"Default",
+     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255},
+     255,
+     -1,
+     {255, 255, 255, 255, 0, 0, 255, 255, 0,   0,  0,   0,   0, 0, 0,   0,
+      0,   0,   0,   0,   0, 0, 0,   0,   0,   0,  255, 255, 0, 0, 0,   0,
+      0,   0,   0,   0,   0, 0, 0,   0,   0,   0,  0,   0,   0, 0, 255, 255,
+      0,   0,   0,   0,   0, 0, 0,   0,   0,   0,  0,   0,   0, 0, 0,   0,
+      0,   0,   255, 255, 0, 0, 0,   0,   0,   0,  0,   0,   0, 0, 0,   0,
+      0,   0,   0,   0,   0, 0, 255, 255, 0,   0,  0,   0,   0, 0, 0,   0,
+      0,   0,   0,   0,   0, 0, 0,   0,   0,   0,  255, 255, 9, 0, 0,   0,
+      0,   0,   0,   0,   0, 0, 0,   0,   0,   0,  0,   0,   0, 0, 0,   0,
+      0,   0,   0,   0,   0, 0, 255, 255, 255, 255}}};
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0095fa04
+TECHNOTYPE_s *g_unk0095fb48_Default_95fa04 = g_unk0095fb48_Default;
 // GLOBAL: LEGOBATMAN 0x0095fb48
-extern TECHNOTYPE **g_unk0095fb48;
+TECHNOTYPE **g_unk0095fb48 = (TECHNOTYPE **)&g_unk0095fb48_Default_95fa04;
 
 extern "C" i32 EdFileReadInt(void);
 extern "C" char EdFileReadChar(void);
@@ -458,11 +477,13 @@ struct Unk5a73d0World {
   i32 count;
 };
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern Unk5a73d0Player *Player;
+extern GameObject_s *Player[8];
 struct JObj;
-// GLOBAL: LEGOBATMAN 0x00ab3964
-extern JObj *g_ab3964;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 
 f32 NuFmod(f32 a, f32 b);
 
@@ -608,8 +629,8 @@ void Technos_Draw(Unk5a73d0World *world, void *, f32) {
       }
     }
     if (ent->fc0 > 0.0f) {
-      if (Unk5a73d0_Wants(Player, ent) ||
-          Unk5a73d0_Wants(((Unk5a73d0Player *)g_ab3964), ent)) {
+      if (Unk5a73d0_Wants(((Unk5a73d0Player *)Player[0]), ent) ||
+          Unk5a73d0_Wants(((Unk5a73d0Player *)((JObj *)Player[1])), ent)) {
         FloorTarget_Draw((WORLDINFO_s *)world, &ent->p5c, ent->s7e, ent->s80,
                          ent->fc0, 1.0f, -1, -1);
       }

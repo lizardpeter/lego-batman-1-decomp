@@ -3,7 +3,9 @@
 
 #include "unk_00430b90_api.h"
 
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
 #include "batman_types.h"
@@ -12,12 +14,11 @@
 #include "../gameapi/cheats_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "creaturecrate_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "players_unk_api.h"
@@ -45,8 +46,6 @@ struct CHEAT_s;
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 void Hint_SetComplete(i32 id);
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 // GLOBAL: LEGOBATMAN 0x00960ea0
@@ -56,7 +55,7 @@ extern i32 g_unk00960ea0;
 i32 FreezePlayer(GameObject_s *obj, f32 amount, GameObject_s *attacker) {
   i32 delay;
 
-  obj->velocity = v000;
+  obj->velocity = g_unk00ab056c.v000_2;
   if ((obj->p54->p24->flags14c & 0x100000) != 0) {
     return 0;
   }
@@ -128,6 +127,7 @@ void List00430f30ClearFlag(List00430f30 *l) {
 
 // GLOBAL: LEGOBATMAN 0x00960578
 extern i32 g_unk00960578;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984

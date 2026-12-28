@@ -6,7 +6,7 @@
 #include <stddef.h>
 
 #include "../nu2api/nu3d/pc/effectsurface.h"
-#include "../nu2api/nu3d/pc/nutex_pc_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nu3d/unk_00528e10_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "pc/d3dCore.h"
@@ -21,9 +21,6 @@ void NudxFw_ReleaseThumbnailScreenshotData() {
   g_unk009d5900 = 0;
 }
 
-struct CNuConsole {
-  void FUN_0052e540();
-};
 struct NuKeyboardOwner {
   void Shutdown();
 };

@@ -8,6 +8,7 @@
 
 #include "../numath/nuinline_unk.h"
 #include "nufpar.h"
+#include "nufpar_com_unk_vars.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -99,7 +100,7 @@ void NuFParPopCom(NUFPAR *parser) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00afa240
-extern NUFPAR _fpars[4];
+NUFPAR _fpars[4];
 // GLOBAL: LEGOBATMAN 0x00adf740
 extern char _fparbuffers[4 * 0x1000];
 // GLOBAL: LEGOBATMAN 0x00b038b8
@@ -107,7 +108,7 @@ extern NUFPAR *fpars;
 // GLOBAL: LEGOBATMAN 0x00b038bc
 extern char *fparbuffers;
 
-// annotated in nufpar_unk.cpp (0x00b038c0)
+// annotated in nupad_gen.cpp (0x00b038c0)
 nufpcomfn *fnInterpreterError;
 
 // FUNCTION: LEGOBATMAN 0x006d3fe0

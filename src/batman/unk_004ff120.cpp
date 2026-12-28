@@ -3,31 +3,31 @@
 
 #include "unk_004ff120_api.h"
 
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../gameapi/apiobject_unk_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/unk_00603a30_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x004ff120
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x004ff140
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x004ff180
 static i16 NuASin(f32 sin);
 
@@ -46,7 +46,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_004ff120(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Set(v, a, a, a, a);
@@ -92,9 +92,6 @@ struct Unk4fff00Obj {
   char pad7c[0xb83 - 0xb7c];
   u8 b83;
 };
-
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 struct FzItem {
   char pad0[0x28];
@@ -309,6 +306,7 @@ signed char g_unk009ce74a;
 extern u16 g_unk00936440;
 // GLOBAL: LEGOBATMAN 0x00936454
 extern i16 g_unk00936454;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -330,7 +328,7 @@ i32 Unk_004ffa50(u16 *action) {
   f32 range = 4.0f;
 
   if (*action == 0x1b7) {
-    GameObject_s *p = PlayerOfType_004ffa50(((u16)g_unk00936454));
+    GameObject_s *p = PlayerOfType_004ffa50((u16)g_unk00936454);
     if (p != 0 && (p->b1fc & 0x80) != 0) {
       Tf450Item *item =
           FUN_004ff450((FzObj *)p, (Tf450World *)world, &range, 2.0f);
@@ -410,7 +408,7 @@ void Unk_ResetGlowState(GameObject_s *o_) {
   if (o->b83 == 0x25 || o->b83 == 0x24) {
     o->b83 = 0xff;
     o->f6c = 0.0f;
-    o->v58 = v000;
+    o->v58 = g_unk00ab056c.v000_2;
     o->f78 = 0.0f;
     o->i64 = 0;
   }
@@ -435,7 +433,6 @@ struct numtx_s;
 extern numtx_s *pNuCam;
 extern GAMECAMERA_s *GameCam;
 struct NURAND_s;
-extern NURAND_s GAMERAND;
 struct numtx_s;
 struct GAMECAMERA_s;
 struct NURAND_s;
@@ -480,12 +477,18 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
         world->inner->effects->snow[5] == -1 &&
         world->inner->effects->snow[10] == -1) {
       nuvec_s q;
-      q.x =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->x;
-      q.y =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->y;
-      q.z =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->z;
+      q.x = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->x;
+      q.y = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->y;
+      q.z = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->z;
       AddGameMessage("!!snow!!!", &q, 1.0f, 0, 0.0f, 200, 200, 200, 0x87, 0.0f);
     }
   } else if (type == g_unk009ce74a) {
@@ -510,12 +513,18 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
         world->inner->effects->leaf[5] == -1 &&
         world->inner->effects->leaf[10] == -1) {
       nuvec_s q;
-      q.x =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->x;
-      q.y =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->y;
-      q.z =
-          (NuFloatRand((nurand_s *)((char *)&GAMERAND)) - 0.5) * 0.15f + pos->z;
+      q.x = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->x;
+      q.y = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->y;
+      q.z = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->z;
       AddGameMessage("!!leaf!!!", &q, 1.0f, 0, 0.0f, 0, 200, 0, 0x87, 0.0f);
     }
   }

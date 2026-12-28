@@ -8,10 +8,12 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
+#include "terrain_unk_vars.h"
 #include "timer_unk.h"
 #include <stdio.h>
 #include <string.h>
@@ -20,12 +22,9 @@
 #include "../batman/creaturecrate_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_004395a0_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
 #include "cheats_unk_api.h"
@@ -53,17 +52,25 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 
-struct Unk5d31f0Slot {
-  u8 active;
-  char pad1[0x117];
-};
-extern Unk5d31f0Slot g_unk00abe3f4[128];
+// 0x118 bytes per message; only the fields FindGameMsgs reads are declared.
+typedef struct GAMEMESSAGE_s {
+  u8 pad000[0x94];
+  u8 f94;
+  u8 pad95[0xfc - 0x95];
+  u8 active; // 0xfc
+  u8 padfd[0x101 - 0xfd];
+  i8 player; // 0x101
+  i8 type;   // 0x102
+  u8 pad103[0x118 - 0x103];
+} GAMEMESSAGE_s;
+// GLOBAL: LEGOBATMAN 0x00abe2f8
+GAMEMESSAGE_s GameMsgs[128];
 
 // FUNCTION: LEGOBATMAN 0x005d31f0
 void ResetGameMessages(void) {
-  Unk5d31f0Slot *p;
-  for (p = g_unk00abe3f4; (i32)p < (i32)(g_unk00abe3f4 + 128); p++) {
-    p->active = 0;
+  i32 i;
+  for (i = 0; i < 128; i++) {
+    GameMsgs[i].active = 0;
   }
 }
 
@@ -104,7 +111,6 @@ typedef struct AGMSlot {
 } AGMSlot;
 
 struct GAMEMESSAGE_s;
-extern GAMEMESSAGE_s GameMsgs[];
 i32 GameMessageIndex;
 
 // FUNCTION: LEGOBATMAN 0x005d3210
@@ -410,22 +416,10 @@ typedef struct DETONATORSYS_s {
 } DETONATORSYS_s;
 
 // GLOBAL: LEGOBATMAN 0x00ac6f48
-extern DETONATORSYS_s *Detonator;
+DETONATORSYS_s *Detonator;
 
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
-
-// 0x118 bytes per message; only the fields FindGameMsgs reads are declared.
-typedef struct GAMEMESSAGE_s {
-  u8 pad000[0x94];
-  u8 f94;
-  u8 pad95[0xfc - 0x95];
-  u8 active; // 0xfc
-  u8 padfd[0x101 - 0xfd];
-  i8 player; // 0x101
-  i8 type;   // 0x102
-  u8 pad103[0x118 - 0x103];
-} GAMEMESSAGE_s;
 
 // GLOBAL: LEGOBATMAN 0x00abe2f8
 extern GAMEMESSAGE_s GameMsgs[128];
@@ -487,7 +481,7 @@ void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
               u32 alignment, u32 red, u32 green, u32 blue, u8 alpha);
 
 // GLOBAL: LEGOBATMAN 0x00ac6efc
-extern nuhspecial_s *(*g_unk00ac6efc)(void *message);
+nuhspecial_s *(*g_unk00ac6efc)(void *message);
 
 // FUNCTION: LEGOBATMAN 0x005d3ab0
 void DrawGameMessages(void) {
@@ -759,7 +753,7 @@ void FUN_005d4480(FancyView_005d4480 *v, nuvec_s *pos, f32 scale) {
   u8 r = v->f4;
   u8 b = v->f6;
   u8 al = v->f100;
-  Text3DEx(g_unk00a95800, pos->x, pos->y + scale * g_unk00851460, pos->z, scale,
+  Text3DEx(g_unk00a95800, pos->x, pos->y + (f64)(scale * 0.3f), pos->z, scale,
            scale, scale, al, r, g, b, alpha);
 }
 
@@ -1121,7 +1115,10 @@ struct DetDrawFlags {
   u8 b0 : 1;
   u8 drawn : 1;
 };
-extern DetDrawWorld *WORLD;
+
+struct WORLDINFO_s;
+// GLOBAL: LEGOBATMAN 0x00960894
+extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x005d5e80
 static void Unk_005d5e80(Unk5d6000Det *d, void *hit) {
@@ -1130,7 +1127,8 @@ static void Unk_005d5e80(Unk5d6000Det *d, void *hit) {
     d->spline = (Unk5d6000Spl *)hit;
     FUN_0065f200(hit, (nuvec_s *)d, 0, 0, 0, 0, &d->f58, &dist);
     d->b3 = d->f58 >= 0.5f ? 1 : 0;
-    if (WORLD->f12c == ((i32)g_unk009ca80c) && (d->flags & 8)) {
+    if (((DetDrawWorld *)WORLD)->f12c == ((i32)g_unk009ca80c) &&
+        (d->flags & 8)) {
       d->spline = 0;
       return;
     }
@@ -1408,8 +1406,6 @@ struct DetDrawOwner {
   u8 pad1270[0x130c - 0x1270];
   u32 flags_130c; // 0x130c
 };
-// GLOBAL: LEGOBATMAN 0x00a9602c
-extern u32 PickupFlickerFrame;
 // GLOBAL: LEGOBATMAN 0x00960f94
 extern f32 g_unk00960f94;
 
@@ -1426,21 +1422,22 @@ void FUN_005d6870() {
           NuMtxRotateZ((numtx_s *)mtx, *(u16 *)((u8 *)d + 0x2e));
           NuMtxRotateX((numtx_s *)mtx, *(u16 *)((u8 *)d + 0x2a));
           NuMtxTranslate((numtx_s *)mtx, (nuvec_s *)d);
-          NuSpecialDrawAt((nuhspecial_s *)&WORLD
+          NuSpecialDrawAt((nuhspecial_s *)&((DetDrawWorld *)WORLD)
                               ->specials[(i16)Detonator->bombs[d->pad28].u0a],
                           (numtx_s *)mtx);
           NuMtxPreTranslate((numtx_s *)mtx,
                             (nuvec_s *)&Detonator->bombs[d->pad28].v10);
         }
-        if (PickupFlickerFrame % 6 < 3 &&
+        if (((u32)GameTimer.update_count) % 6 < 3 &&
             (d->timer >= Detonator->bombs[d->pad28].f00 ||
              (d->owner != 0 && *((u8 *)d->owner + 0x257) == 0 &&
               ((DetDrawOwner *)d->owner)->f126c >= g_unk00960f94))) {
           u16 l = Detonator->bombs[d->pad28].light;
           if (l != 0xffff) {
-            if (WORLD->specials[(i16)l].fe != 0) {
-              u8 c = NuSpecialDrawAt((nuhspecial_s *)&WORLD->specials[(i16)l],
-                                     (numtx_s *)mtx);
+            if (((DetDrawWorld *)WORLD)->specials[(i16)l].fe != 0) {
+              u8 c = NuSpecialDrawAt(
+                  (nuhspecial_s *)&((DetDrawWorld *)WORLD)->specials[(i16)l],
+                  (numtx_s *)mtx);
               ((DetDrawFlags *)&d->flags)->drawn = c;
               i16 sfx = Detonator->bombs[d->pad28].u22;
               if (sfx >= 0)
@@ -1452,9 +1449,10 @@ void FUN_005d6870() {
         } else {
           u16 l = Detonator->bombs[d->pad28].u0e;
           if (l != 0xffff) {
-            if (WORLD->specials[(i16)l].fe != 0) {
-              u8 c = NuSpecialDrawAt((nuhspecial_s *)&WORLD->specials[(i16)l],
-                                     (numtx_s *)mtx);
+            if (((DetDrawWorld *)WORLD)->specials[(i16)l].fe != 0) {
+              u8 c = NuSpecialDrawAt(
+                  (nuhspecial_s *)&((DetDrawWorld *)WORLD)->specials[(i16)l],
+                  (numtx_s *)mtx);
               ((DetDrawFlags *)&d->flags)->drawn = c;
             }
           }
@@ -1684,6 +1682,8 @@ typedef struct Unk5d75d0Char_s {
 } Unk5d75d0Char;
 
 typedef struct WorldInfo_s WORLDINFO;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960e2c
 extern i32 g_unk00960e2c;
@@ -1964,7 +1964,3 @@ i32 Unk_005d7750(GameObject_s *owner) {
   }
   return 0;
 }
-
-extern WORLDINFO_s WorldInfo[];
-// GLOBAL: LEGOBATMAN 0x00960894
-DetDrawWorld *WORLD = (DetDrawWorld *)&WorldInfo;

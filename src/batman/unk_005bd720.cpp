@@ -5,6 +5,7 @@
 
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/terrain_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nufloat.h"
@@ -14,6 +15,7 @@
 #include "../nu2api/numusic/numusic_unk.h"
 #include "batman_types.h"
 #include "interactivedisplaymanager.h"
+#include "unk_005bd720_vars.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
@@ -23,20 +25,20 @@
 #include "../gameapi/cutscene_unk_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
-#include "../gameapi/menu_unk_api.h"
+#include "../gameapi/gamemenuall_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005d4570_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuinstsurfgeom_gen_api.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "levels_unk_api.h"
 #include "pc/nusound_api.h"
 #include "text_unk_api.h"
 #include "unk_0051e910_api.h"
+#include "../nu2api/nucore/nuapi_unk.h"
+#include "../gameapi/gamemenuall_vars.h"
 
 // Header statics: this TU's copies (Game_Configure inlines NuFabs).
 // FUNCTION: LEGOBATMAN 0x005bd700
@@ -73,6 +75,7 @@ struct TIMER_s;
 TIMER_s JoinInTimer;
 // GLOBAL: LEGOBATMAN 0x00960308
 extern i32 pause_i_pad;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0096069c
@@ -147,8 +150,6 @@ void NetworkSyncPause() {
     PauseGame_ExtraCodeFn();
 }
 
-// GLOBAL: LEGOBATMAN 0x00ad69d0
-extern GAMEMENU_s GameMenu[10];
 // GLOBAL: LEGOBATMAN 0x0099e384
 extern i32 GameMenuLevel;
 // GLOBAL: LEGOBATMAN 0x00ab094c
@@ -212,7 +213,7 @@ void RestoreOptions() {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab0898
-extern i32 SuperStory;
+i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00960304
 extern i32 SuperStoryEpisode;
 // GLOBAL: LEGOBATMAN 0x00a96030
@@ -239,7 +240,7 @@ typedef struct MISSIONSYS_s MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
 
 // GLOBAL: LEGOBATMAN 0x00ab084c
-extern i32 ChallengeMode;
+i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 
@@ -254,8 +255,6 @@ i32 InStory() {
 
 // GLOBAL: LEGOBATMAN 0x00ad31bc
 i32 g_unk00ad31bc;
-// GLOBAL: LEGOBATMAN 0x00ab39e8
-extern WORLDINFO_s WorldInfo[];
 // GLOBAL: LEGOBATMAN 0x00a958b4
 nugscn_s *g_unk00a958b4;
 // GLOBAL: LEGOBATMAN 0x00a958cc
@@ -295,7 +294,7 @@ i32 Game_Exit(i32 last_area) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ab0950
-extern i32 GAMEDEMO;
+i32 GAMEDEMO;
 // GLOBAL: LEGOBATMAN 0x00aca594
 extern AREASAVE_s *Game_AreaSave;
 // GLOBAL: LEGOBATMAN 0x00aca430
@@ -555,19 +554,7 @@ i32 g_unk00ab09b4;
 // GLOBAL: LEGOBATMAN 0x0096549c
 extern f32 g_unk0096549c;
 // GLOBAL: LEGOBATMAN 0x0095ed7c
-i32 g_unk0095ed7c[1] = {-1};
-// GLOBAL: LEGOBATMAN 0x0095ed80
-i32 g_unk0095ed80 = -1;
-// GLOBAL: LEGOBATMAN 0x0095ed84
-i32 g_unk0095ed84 = -1;
-// GLOBAL: LEGOBATMAN 0x0095ed88
-i32 g_unk0095ed88 = -1;
-// GLOBAL: LEGOBATMAN 0x0095ed8c
-i32 g_unk0095ed8c = -1;
-// GLOBAL: LEGOBATMAN 0x0095ed90
-i32 g_unk0095ed90 = -1;
-// GLOBAL: LEGOBATMAN 0x00adf738
-extern f32 g_unk00adf738;
+i32 g_unk0095ed7c[6] = {-1, -1, -1, -1, -1, -1};
 
 // FUNCTION: LEGOBATMAN 0x005be3a0
 void Game_Configure(char *file, variptr_u *buf, variptr_u buf_end,
@@ -605,15 +592,15 @@ void Game_Configure(char *file, variptr_u *buf, variptr_u buf_end,
         g_unk0096549c = NuFabs(NuFParGetFloat(parser));
       } else if (NuStrICmp(parser->word_buf, "music") == 0) {
         if (NuFParGetWord(parser) != 0) {
-          (*(i32 *)&g_unk0095ed7c) = g_unk0095ed80 =
+          g_unk0095ed7c[0] = g_unk0095ed7c[1] =
               music_man.GetTrackHandle(1, parser->word_buf);
-          g_unk0095ed84 = g_unk0095ed88 =
+          g_unk0095ed7c[2] = g_unk0095ed7c[3] =
               music_man.GetTrackHandle(2, parser->word_buf);
-          g_unk0095ed8c = g_unk0095ed90 =
+          g_unk0095ed7c[4] = g_unk0095ed7c[5] =
               music_man.GetTrackHandle(0x20, parser->word_buf);
         }
       } else if (NuStrICmp(parser->word_buf, "specular_spread_scale") == 0) {
-        g_unk00adf738 = NuFabs(NuFParGetFloat(parser));
+        nuapi.unkf0 = NuFabs(NuFParGetFloat(parser));
       }
     }
     NuFParDestroy((NuPadUnk006dd5b0 *)parser);

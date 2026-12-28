@@ -9,22 +9,21 @@
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gizmo_unk.h"
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "bolts_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamelib/terrain_api.h"
 #include "gamepads_unk_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00603a30_api.h"
 #include "unk_0065d8a0_api.h"
@@ -82,6 +81,7 @@ void Unk_InlineUser_2_unk_005b2ce0(f32 *v, f32 a, i32 i) {
 #include "../nu2api/nu3d/nuspecial.h"
 #include "gameanim_unk.h"
 #include "gameobject_unk.h"
+#include "utilities_unk_vars.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -1273,7 +1273,6 @@ i32 GizSpinner_BoltHitPlat(WORLDINFO_s *world, void *unused, BOLT_s *bolt,
 struct BTWorld_s;
 BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
 
-extern nuvec_s v000;
 extern nuvec_s v001;
 extern i32 spinner_gizmotype_id;
 
@@ -1287,7 +1286,7 @@ i32 *GizSpinner_GetBestBoltTarget(void *unused_set, f32 *unused_point,
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   GIZMO *result = NULL;
   BoltTypeKw_s *bolt_type = BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
-  nuvec_s target_position = v000;
+  nuvec_s target_position = g_unk00ab056c.v000_2;
   nuvec_s aim = *direction;
   if (world->spinners == NULL || bolt_type == NULL) {
     return NULL;
@@ -1371,7 +1370,7 @@ i32 *GizSpinner_GetBestBoltTarget(void *unused_set, f32 *unused_point,
         continue;
       }
       best_alignment = alignment;
-      *result_velocity = v000;
+      *result_velocity = g_unk00ab056c.v000_2;
       *result_position = target_position;
       result = gizmo;
     }
@@ -1641,6 +1640,7 @@ i32 GizSpinner_HasBoltHit(void *world, void *a, void *b, nuvec_s *position,
                           i32 c, f32 d, nuvec_s *e, nuvec_s *f, BOLT_s *bolt,
                           u32 g, u8 *h);
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -1691,6 +1691,7 @@ struct SpinnerDebrisSys {
   SpinnerDebris *entries;
 };
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 

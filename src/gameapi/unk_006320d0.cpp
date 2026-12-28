@@ -3,28 +3,29 @@
 
 #include "unk_006320d0_api.h"
 
+#include "../batman/text_unk_vars.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numusic/sfx_id.h"
+#include "apiobject_unk_vars.h"
 #include "gameapi_types.h"
 
 #include "../batman/unk_0041d1c0_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
-#include "sfx_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_0065e670_api.h"
 #include "utilities_unk_api.h"
+#include "timer_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x006320d0
 static f32 NuFabs(f32 f);
@@ -221,7 +222,6 @@ struct List00632480 {
   i16 count;
 };
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 extern f32 FRAMETIME;
 extern i32 HIGHGAMEOBJECT;
 
@@ -242,7 +242,7 @@ void RailSys_Update(List00632480 *list, f32 blend) {
       } else {
         o = 0;
       }
-      if (g_unk00a96060 > 0.0f) {
+      if (LevelTimer.time_elapsed > 0.0f) {
         if (o && (o->flags & 0x1000)) {
           if ((flags & 4) && o->b257) {
             e->flags = flags & ~4;
@@ -434,8 +434,9 @@ f32 g_unk009651ec = 0.4f;
 f32 g_unk009651f0 = 1.5f;
 // GLOBAL: LEGOBATMAN 0x009652b0
 f32 g_unk009652b0 = 40.0f;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern char *Player;
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960894
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
@@ -513,7 +514,7 @@ i32 MovePlayer_Rails(GameObject_s *object) {
         } else if (*(u8 *)((char *)object + 0x24c) != 0xff) {
           nuvec_s d;
           NuVecDist((nuvec_s *)((char *)object + 0x80),
-                    (nuvec_s *)(Player + 0x80), &d);
+                    (nuvec_s *)(((char *)Player[0]) + 0x80), &d);
           NuVecRotateY(&d, &d, *(u16 *)((char *)object + 0x246));
           step = g_unk009651e4 * FRAMETIME;
           sys->entries[idx].g = SeekLinearF(sys->entries[idx].g, 0.0f, step);
@@ -530,7 +531,7 @@ i32 MovePlayer_Rails(GameObject_s *object) {
         } else {
           nuvec_s d;
           NuVecDist((nuvec_s *)((char *)object + 0x80),
-                    (nuvec_s *)(Player + 0x80), &d);
+                    (nuvec_s *)(((char *)Player[0]) + 0x80), &d);
           NuVecRotateY(&d, &d, *(u16 *)((char *)object + 0x246));
           if (d.z < 0.0f) {
             step = g_unk009651e4 * FRAMETIME;

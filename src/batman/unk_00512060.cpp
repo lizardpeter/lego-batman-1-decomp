@@ -12,9 +12,9 @@
 
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "hub_unk_api.h"
+#include "unk_00512060_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00511ea0
@@ -76,7 +76,8 @@ struct GAMESAVE_s;
 // GLOBAL: LEGOBATMAN 0x009c59cc
 extern GAMESAVE_s *Game_;
 // GLOBAL: LEGOBATMAN 0x00945a70
-extern Unk512150Vec g_945a70;
+Unk_00945a70_s g_unk00945a70 = {
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 
 // FUNCTION: LEGOBATMAN 0x00512150
 void LightFlickerOverlay::Update(f32 dt) {
@@ -109,7 +110,8 @@ void LightFlickerOverlay::Update(f32 dt) {
       f32 b = (a - (f64)0.3f) / (f64)0.45f;
       f348 = b * (f64)0.1f + (f64)0.1f;
       GameCam_NewShake(GameCam, f348 * 4.0, a * 1.5, 3.0f);
-      __declspec(align(16)) Unk512150Vec pos = g_945a70;
+      __declspec(align(16)) Unk512150Vec pos =
+          (*(Unk512150Vec *)&g_unk00945a70);
       GetUnk716ae0((nuvec_s *)&pos);
       i32 r = NuRandInt();
       f32 cosine = NuSinApprox(r + 0x4000);

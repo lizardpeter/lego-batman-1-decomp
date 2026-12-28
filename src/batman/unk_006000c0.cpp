@@ -1,6 +1,7 @@
 // batman/, file unknown: InteractiveDisplayManager (Mac: the tail of
 // InteractiveDisplay.cpp), 0x6000c0..0x6009c0.
 
+#include "../nu2api/nu3d/nu3d_includes_vars.h"
 #include "displaymaterials.h"
 #include "interactivedisplay.h"
 #include "interactivedisplaymanager.h"
@@ -10,7 +11,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include <string.h>
 
-#include "../nu2api/nu3d/unk_006f3b70_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -35,9 +36,7 @@ extern i32 Paused;
 void NuRndrEndScene();
 
 // GLOBAL: LEGOBATMAN 0x029dcd40
-extern i32 g_unk029dcd40; // coordinate-system stack depth
-// GLOBAL: LEGOBATMAN 0x00b0bab8
-extern i32 NuPrimCoordSystemStack[];
+extern i32 NuPrimCSPos;
 
 // FUNCTION: LEGOBATMAN 0x006000c0
 InteractiveDisplayManager::InteractiveDisplayManager() {
@@ -72,7 +71,7 @@ void InteractiveDisplayManager::DumpLevel(WORLDINFO_s *world) {
 }
 
 #include "../gameapi/gamepads_unk.h"
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 
 // Raw view for UpdateInputs.
 
@@ -83,6 +82,8 @@ struct IDMPLAYER_s {
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0095f740
 extern i32 GAMEPAD_DUP;
@@ -242,7 +243,7 @@ IDISPLAY *InteractiveDisplayManager::IsDisplayOfClassPresent(char const *name) {
 void InteractiveDisplayManager::Render(i32 scene) {
   if (scene)
     NuRndrBeginScene(1);
-  g_unk029dcd40++;
+  NuPrimCSPos++;
   FUN_006ef3d0(1);
   for (i32 i = 0; i < m_oSingleton.count; i++) {
     if (m_oSingleton.displays[i] != 0 &&
@@ -251,8 +252,8 @@ void InteractiveDisplayManager::Render(i32 scene) {
         m_oSingleton.displays[i]->IsVisible())
       m_oSingleton.displays[i]->Render();
   }
-  g_unk029dcd40--;
-  FUN_006ef3d0(NuPrimCoordSystemStack[g_unk029dcd40]);
+  NuPrimCSPos--;
+  FUN_006ef3d0(NuPrimCoordSystemStack[NuPrimCSPos]);
   if (scene)
     NuRndrEndScene();
   m_oSingleton.was_paused = Paused;

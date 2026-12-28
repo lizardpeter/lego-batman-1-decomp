@@ -7,6 +7,7 @@
 
 #include "../../nufile/nupsfile.h"
 #include "../common.h"
+#include "../nufile_device.h"
 #include "../nuthread.h"
 #include <math.h>
 #include <string.h>
@@ -14,6 +15,7 @@
 
 #include "../numem_unk_api.h"
 #include "../nupad_gen_api.h"
+#include "nufile_pc_vars.h"
 
 // --- NuSysDir ---------------------------------------------------------------
 
@@ -48,7 +50,7 @@ i32 nusysdir_count;
 // GLOBAL: LEGOBATMAN 0x00b058e0
 char *nusysdir_names[16];
 // GLOBAL: LEGOBATMAN 0x00b03970
-HANDLE nusysdir_handles[16];
+Unk_00b03970_s g_unk00b03970;
 // GLOBAL: LEGOBATMAN 0x00b03c70
 WIN32_FIND_DATAA nusysdir_finddata[16];
 
@@ -71,9 +73,9 @@ i32 NuSysDirOpen(char *path) {
   nusysdir_names[i] = (char *)NuMemAllocFn(strlen(buf) + 4, __FILE__, 0x22a);
   strcpy(nusysdir_names[i], buf);
   nusysdir_count++;
-  nusysdir_handles[i] =
+  ((HANDLE *)&g_unk00b03970)[i] =
       FindFirstFileA(nusysdir_names[i], &nusysdir_finddata[i]);
-  if (nusysdir_handles[i] == INVALID_HANDLE_VALUE) {
+  if (((HANDLE *)&g_unk00b03970)[i] == INVALID_HANDLE_VALUE) {
     NuMemFreeFn(nusysdir_names[i], __FILE__, 0x232);
     nusysdir_count--;
     nusysdir_names[i - 1] = NULL; // sic (Mac too)
@@ -86,7 +88,7 @@ i32 NuSysDirOpen(char *path) {
 i32 NuSysDirClose(i32 dir) {
   NuMemFreeFn(nusysdir_names[dir], __FILE__, 0x23e);
   nusysdir_names[dir - 1] = NULL; // sic
-  FindClose(nusysdir_handles[dir]);
+  FindClose(((HANDLE *)&g_unk00b03970)[dir]);
   nusysdir_count--;
   return 0;
 }
@@ -134,7 +136,7 @@ i32 NuSysDirRead(i32 dir, NUSYSDIRENTRY_s *entry) {
   entry->accessed.zero = 0;
   if (data->dwFileAttributes == 0xffffffff)
     return 0;
-  if (FindNextFileA(nusysdir_handles[dir], data) != 1)
+  if (FindNextFileA(((HANDLE *)&g_unk00b03970)[dir], data) != 1)
     data->dwFileAttributes = 0xffffffff;
   return strlen(entry->name);
 }
@@ -142,16 +144,32 @@ i32 NuSysDirRead(i32 dir, NUSYSDIRENTRY_s *entry) {
 // --- NuFile directory API over NuSysDir
 // ---------------------------------------
 
-// The fields of nupad_gen.cpp's NUFILEDEVICE these use.
-struct NUFILEDEVICE {
-  i32 id; // 0x0, 1 = no directories (NuFileOpenDir returns 0x1000), 2 = ";1"
-  u8 pad4[0x22c - 4];
-  i32 (*format_name_fn)(NUFILEDEVICE *device, char *dst, char *path,
-                        i32 size); // 0x22c
-};
-
+i32 DEVHOST_Interrogate(NUFILEDEVICE *dev);
+i32 DEV_FormatName(NUFILEDEVICE *device, char *formatted_name, char *path,
+                   i32 buf_size);
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0099f4a0
+NUFILEDEVICE nudir_default_device_Default = {0,
+                                             0,
+                                             14,
+                                             0,
+                                             '\\',
+                                             {0},
+                                             1024,
+                                             {-1, -1, -1},
+                                             {0},
+                                             "",
+                                             4,
+                                             6,
+                                             "",
+                                             "Host pc filesystem",
+                                             "",
+                                             "",
+                                             "",
+                                             DEV_FormatName,
+                                             DEVHOST_Interrogate};
 // GLOBAL: LEGOBATMAN 0x0099f6d4
-extern NUFILEDEVICE *nudir_default_device;
+NUFILEDEVICE *nudir_default_device = &nudir_default_device_Default;
 
 // What NuFileReadDir returns (saga saveload reads it as raw bytes).
 struct NUFILEDIRTIME_s {
@@ -300,19 +318,38 @@ i32 NuFileDelete(char *path) { return DeleteFileA(path); }
 // GLOBAL: LEGOBATMAN 0x00b058dc
 volatile i32 g_nuCritSecCount;
 // volatile like the count: other threads change LockCount between two reads.
-// GLOBAL: LEGOBATMAN 0x00b039a0
-volatile CRITICAL_SECTION g_nuCritSecs[13];
 // LockCount of a freshly initialised section.
-// GLOBAL: LEGOBATMAN 0x0099f774
-extern LONG g_nuCritSecUnlocked;
+// GLOBAL: LEGOBATMAN 0x0099f6f0
+g_nuPSFileHandles_vars g_nuPSFileHandles = {
+    {255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   128, 63,  0,   0,
+     0,   0,   0,   0,   0,   0,   0,   0,   128, 63,  0,   0,   0,   0,   0,
+     0,   128, 63,  0,   0,   0,   0,   0,   0,   128, 63,  0,   0,   0,   0,
+     0,   0,   0,   0,   0,   0,   128, 63,  0,   0,   128, 63,  0,   0,   0,
+     0,   0,   0,   128, 63,  0,   0,   0,   0,   0,   0,   128, 63,  0,   0,
+     0,   0,   0,   0,   128, 191, 0,   0,   0,   0,   0,   0,   128, 63,  0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   128, 63,
+     0,   0,   128, 63}};
 
 // FUNCTION: LEGOBATMAN 0x006e3950
 i32 NuThreadCreateCriticalSection(void) {
   if (g_nuCritSecCount <= 12) {
     g_nuCritSecCount++;
-    InitializeCriticalSection(
-        (CRITICAL_SECTION *)&g_nuCritSecs[g_nuCritSecCount]);
-    g_nuCritSecUnlocked = g_nuCritSecs[g_nuCritSecCount].LockCount;
+    InitializeCriticalSection((CRITICAL_SECTION *)&(
+        (volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 +
+                                      0x30))[g_nuCritSecCount]);
+    (*(LONG *)((u8 *)&g_nuPSFileHandles + 0x84)) =
+        ((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 +
+                                       0x30))[g_nuCritSecCount]
+            .LockCount;
     return g_nuCritSecCount;
   }
   return 0;
@@ -324,19 +361,22 @@ void NuThreadDestroyCriticalSection(i32 cs) {}
 // FUNCTION: LEGOBATMAN 0x006e39b0
 void NuThreadCriticalSectionBegin(i32 cs) {
   if (cs >= 1 && cs <= 12)
-    EnterCriticalSection((CRITICAL_SECTION *)&g_nuCritSecs[cs]);
+    EnterCriticalSection((CRITICAL_SECTION *)&(
+        (volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]);
 }
 
 // FUNCTION: LEGOBATMAN 0x006e39d0
 void NuThreadCriticalSectionEnd(i32 cs) {
   if (cs >= 1 && cs <= 12)
-    LeaveCriticalSection((CRITICAL_SECTION *)&g_nuCritSecs[cs]);
+    LeaveCriticalSection((CRITICAL_SECTION *)&(
+        (volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]);
 }
 
 // FUNCTION: LEGOBATMAN 0x006e39f0
 bool NuIsCriticalSectionLocked(i32 cs) {
   if (cs >= 1 && cs <= 12) {
-    return g_nuCritSecs[cs].LockCount != g_nuCritSecUnlocked;
+    return ((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]
+               .LockCount != (*(LONG *)((u8 *)&g_nuPSFileHandles + 0x84));
   }
   return true;
 }
@@ -409,7 +449,6 @@ void NuThreadSignalRecieveTimeout(i32 thread, i32 timeout) {
 
 // --- NuPSFile ----------------------------------------------------------------
 
-extern HANDLE g_nuPSFileHandles[64]; // nufile_ps_unk.cpp
 // GLOBAL: LEGOBATMAN 0x0099f820
 volatile i32 g_nuPSFileCritSec = -1; // -1 until the first open
 
@@ -418,7 +457,7 @@ volatile i32 g_nuPSFileCritSec = -1; // -1 until the first open
 static inline i32 NuPSFileFreeSlot(void) {
   i32 i;
   for (i = 0; i < 64; i++) {
-    if (g_nuPSFileHandles[i] == INVALID_HANDLE_VALUE)
+    if (((HANDLE *)&g_nuPSFileHandles)[i] == INVALID_HANDLE_VALUE)
       return i;
   }
   return -1;
@@ -447,10 +486,10 @@ extern "C" i32 NuPSFileOpen(char *path, i32 mode) {
     g_nuPSFileCritSec = NuThreadCreateCriticalSection();
   NuThreadCriticalSectionBegin(g_nuPSFileCritSec);
   fh = NuPSFileFreeSlot();
-  g_nuPSFileHandles[fh] =
+  ((HANDLE *)&g_nuPSFileHandles)[fh] =
       CreateFileA(path, access, FILE_SHARE_READ, NULL, disposition, 0, NULL);
   NuThreadCriticalSectionEnd(g_nuPSFileCritSec);
-  if (g_nuPSFileHandles[fh] == INVALID_HANDLE_VALUE)
+  if (((HANDLE *)&g_nuPSFileHandles)[fh] == INVALID_HANDLE_VALUE)
     return -1;
   return fh;
 }
@@ -490,15 +529,3 @@ void NetStatCounters::Clear() {
   values[2] = 0;
   values[3] = 0;
 }
-
-// FUNCTION: LEGOBATMAN 0x006e40c0
-void Unk_006e40c0(void *) {}
-
-// FUNCTION: LEGOBATMAN 0x006e40d0
-void Unk_006e40d0(...) {}
-
-// FUNCTION: LEGOBATMAN 0x006e40e0
-void Unk_006e40e0(void) {}
-
-// FUNCTION: LEGOBATMAN 0x006e40f0
-void Unk_006e40f0(void) {}

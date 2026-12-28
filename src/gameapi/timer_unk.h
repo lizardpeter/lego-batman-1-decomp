@@ -18,3 +18,12 @@ typedef struct TIMER_s TIMER;
 
 // GLOBAL: LEGOBATMAN 0x00a96020
 extern TIMER_s GameTimer;
+
+// GLOBAL: LEGOBATMAN 0x00a96060
+extern TIMER_s LevelTimer;
+// GLOBAL: LEGOBATMAN 0x00a95fa4
+extern TIMER_s g_unk00a95fa4;
+// GLOBAL: LEGOBATMAN 0x00a95ff0
+extern TIMER_s g_unk00a95ff0;
+// GLOBAL: LEGOBATMAN 0x00a96050
+extern TIMER_s g_unk00a96050;

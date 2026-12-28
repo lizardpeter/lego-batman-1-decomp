@@ -9,6 +9,7 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
+#include "gameobjects_unk_vars.h"
 #include "nuvec4class.h"
 #include <stddef.h>
 #include <string.h>
@@ -26,7 +27,7 @@
 #include "../gameapi/unk_0063feb0_api.h"
 #include "../gameapi/unk_00659930_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "flight_unk_api.h"
 #include "gizforce_unk_api.h"
@@ -52,7 +53,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static void NuVecSubInline(f32 *out, f32 *a, f32 *b);
 
 // FUNCTION: LEGOBATMAN 0x004a3570
-NUVEC4::NUVEC4(const nuvec_s &v) {
+inline NUVEC4::NUVEC4(const nuvec_s &v) {
   f32 vy = v.y;
   f32 vz = v.z;
   x = v.x;
@@ -62,10 +63,10 @@ NUVEC4::NUVEC4(const nuvec_s &v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004a35b0
-f32 NUVEC4::Length() const { return NuFsqrt(x * x + y * y + z * z); }
+inline f32 NUVEC4::Length() const { return NuFsqrt(x * x + y * y + z * z); }
 
 // FUNCTION: LEGOBATMAN 0x004a35f0
-NUVEC4 NUVEC4::operator-(const NUVEC4 &o) const {
+inline NUVEC4 NUVEC4::operator-(const NUVEC4 &o) const {
   NUVEC4 out;
   out.x = x - o.x;
   out.y = y - o.y;
@@ -391,7 +392,7 @@ i16 id_HEAVYREPEATINGCANNON, id_BIGGUN, id_TROOPERCANNON, id_STAP2, id_CLONEWALK
 
 // Keeps the header-static copies above alive until their real callers are
 // matched.
-void Unk_InlineUser_gameobjects_unk(f32 *v, f32 a, i32 i) {
+void Unk_InlineUser_004a34e0(f32 *v, f32 a, i32 i) {
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Set(v, a, a, a, a);
@@ -438,7 +439,9 @@ struct Obj_004a3fc0 {
   } slots[1];
 };
 
-extern struct GameObject_s *g_unk00ab3960[8];
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x004a3630
 static void TakeOver_SetAction(char *rider, char *vehicle) {
@@ -661,10 +664,10 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
     FUN_0041e4f0((char *)source);
     if (takeover != 0) {
       if (source->player_index != -1) {
-        g_unk00ab3960[source->player_index] = (GameObject_s *)source;
+        Player[source->player_index] = (GameObject_s *)source;
       }
       if (destination->player_index != -1) {
-        g_unk00ab3960[destination->player_index] = (GameObject_s *)destination;
+        Player[destination->player_index] = (GameObject_s *)destination;
       }
     } else {
       source->hud_icon_timer = 0.0f;
@@ -677,7 +680,7 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
       destination->flags1410 |= 0x800;
       NewBuzzFrames(*destination->pad, 2, 0);
       if (source->player_index != -1) {
-        g_unk00ab3960[source->player_index] = (GameObject_s *)source;
+        Player[source->player_index] = (GameObject_s *)source;
         if (source->rider == 0) {
           source->max_hitpoints = GetMaxHitPoints((GameObject_s *)source);
         } else {
@@ -687,7 +690,7 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
         source->max_hitpoints = source->data->game->hitpoints;
       }
       if (destination->player_index != -1) {
-        g_unk00ab3960[destination->player_index] = (GameObject_s *)destination;
+        Player[destination->player_index] = (GameObject_s *)destination;
         if (destination->rider == 0) {
           destination->max_hitpoints = GetMaxHitPoints((GameObject_s *)source);
         } else {
@@ -788,7 +791,7 @@ i32 TagCharacter(char *a, char *b, i32 c) {
     found = 1;
   } else {
     for (index = 0; index < 8; ++index) {
-      candidate = (char *)g_unk00ab3960[index];
+      candidate = (char *)Player[index];
       if (UNK4A3E80_OK(candidate, a)) {
         b = candidate;
         found = 1;
@@ -871,8 +874,6 @@ void Unk_InlineUser_004a4040(Obj_004a4040 *o, Obj_004a4040 *p) {
   FUN_004a4040(0, p);
 }
 
-extern struct GameObject_s *g_unk00ab3960[8];
-
 struct Script004a40f0 {
   u8 pad0[0xb4];
   u8 creature_set; // 0xb4
@@ -949,10 +950,12 @@ extern WORLDINFO_s *WORLD;
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
 extern i32 g_unk009c9f68;
-extern u16 g_unk009364dc;
+// GLOBAL: LEGOBATMAN 0x009364dc
+extern u16 g_9364dc;
 extern f32 g_unk0096549c;
 extern f32 FRAMETIME;
-extern const nuvec_s g_unk0093f990;
+// GLOBAL: LEGOBATMAN 0x0093f990
+const nuvec_s g_unk0093f990;
 
 static i32 AreaFlag40_004a40f0(void) {
   if (WORLD && ((World004a40f0 *)WORLD)->area &&
@@ -1014,7 +1017,7 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
     rider->context = -1;
     if (special == 0) {
       FUN_004a4040(0, (Obj_004a4040 *)rider);
-      if (object->id == g_unk009364dc) {
+      if (object->id == g_9364dc) {
         f32 saved = g_unk0096549c;
         g_unk0096549c = 0.5f;
         FUN_00638420((char *)rider, (char *)object);
@@ -1070,13 +1073,13 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
       }
     }
     if (best != NULL) {
-      if (g_unk00ab3960[0] != NULL) {
-        ((Obj004a40f0 *)g_unk00ab3960[0])->velocity = g_unk0093f990;
-        ((Obj004a40f0 *)g_unk00ab3960[0])->pos = best->pos;
+      if (Player[0] != NULL) {
+        ((Obj004a40f0 *)Player[0])->velocity = g_unk0093f990;
+        ((Obj004a40f0 *)Player[0])->pos = best->pos;
       }
-      if (g_unk00ab3960[1] != NULL) {
-        ((Obj004a40f0 *)g_unk00ab3960[1])->velocity = g_unk0093f990;
-        ((Obj004a40f0 *)g_unk00ab3960[1])->pos = best->pos;
+      if (Player[1] != NULL) {
+        ((Obj004a40f0 *)Player[1])->velocity = g_unk0093f990;
+        ((Obj004a40f0 *)Player[1])->pos = best->pos;
       }
     }
   }
@@ -1086,8 +1089,8 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
 void ReleaseAllTakeOvers(void) {
   i32 index;
   for (index = 0; index < 8; ++index) {
-    if (g_unk00ab3960[index] != NULL) {
-      ReleaseTakeOver(g_unk00ab3960[index], 0);
+    if (Player[index] != NULL) {
+      ReleaseTakeOver(Player[index], 0);
     }
   }
 }
@@ -1334,7 +1337,7 @@ struct ACTIONINFO_s;
 // GLOBAL: LEGOBATMAN 0x00a94780
 extern ACTIONINFO_s *APIActionInfo;
 // GLOBAL: LEGOBATMAN 0x009ca868
-extern void *g_unk009ca868;
+i32 g_unk009ca868;
 // GLOBAL: LEGOBATMAN 0x00936490
 extern u16 g_unk00936490;
 extern f32 FRAMETIME;
@@ -1481,7 +1484,7 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
     Obj004a4b70 *part = candidate->i1164 == 2 && candidate->part1160 != NULL
                             ? candidate->part1160
                             : candidate;
-    if (((World004a4b70 *)WORLD)->current_level == g_unk009ca868 &&
+    if (((World004a4b70 *)WORLD)->current_level == (*(void **)&g_unk009ca868) &&
         candidate->type15b0 == g_unk00936490) {
       if (object->min_y > part->max_y + 0.5) {
         continue;
@@ -1495,7 +1498,7 @@ void TakeOverCode(GameObject_s *object_, i32 tag_pressed) {
       }
     }
     f32 range;
-    if (((World004a4b70 *)WORLD)->current_level == g_unk009ca868 &&
+    if (((World004a4b70 *)WORLD)->current_level == (*(void **)&g_unk009ca868) &&
         candidate->type15b0 == g_unk00936490) {
       range = part->radius * 2.0 + object->radius * 2.0;
     } else {
@@ -1581,7 +1584,11 @@ struct WORLDINFO_s;
 unsigned int Unk_GetByte16_005d4830(const unsigned char *p);
 void Unk_005d5330(Unk005d5330View *h);
 extern WORLDINFO_s *WORLD;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 extern GameObject_s *player2;
 struct GameObject_s;

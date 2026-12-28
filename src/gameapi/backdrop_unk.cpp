@@ -7,13 +7,11 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
 
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -214,9 +212,24 @@ i32 BackdropIsCurrentPlatform(NUFPAR *parser) {
 
 void NuFParPopCom(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x009673a8
-extern char g_unk009673a8[];
+nufpcomjmp_s g_unk009673a8[13] = {
+    {"obj", (void (*)(NUFPAR *))Backdrop_piece},
+    {"velx", (void (*)(NUFPAR *))Backdrop_velx},
+    {"vely", (void (*)(NUFPAR *))Backdrop_vely},
+    {"velz", (void (*)(NUFPAR *))Backdrop_velz},
+    {"startposx", (void (*)(NUFPAR *))Backdrop_posx},
+    {"startposy", (void (*)(NUFPAR *))Backdrop_posy},
+    {"startposz", (void (*)(NUFPAR *))Backdrop_posz},
+    {"useBB", (void (*)(NUFPAR *))Backdrop_useBB},
+    {"sizex", (void (*)(NUFPAR *))Backdrop_sizex},
+    {"sizey", (void (*)(NUFPAR *))Backdrop_sizey},
+    {"sizez", (void (*)(NUFPAR *))Backdrop_sizez},
+    {"deletedist", (void (*)(NUFPAR *))Backdrop_deletedist}};
 // GLOBAL: LEGOBATMAN 0x00967410
-extern char g_unk00967410[];
+nufpcomjmp_s g_unk00967410[4] = {
+    {"obj", (void (*)(NUFPAR *))Backdrop_piece2},
+    {"followed_by", (void (*)(NUFPAR *))Backdrop_followed_by},
+    {"preceeded_by", (void (*)(NUFPAR *))Backdrop_preceeded_by}};
 
 // FUNCTION: LEGOBATMAN 0x00658260
 void BackdropSys_Configure(BDWORLD_s *world, char *config) {
@@ -236,7 +249,7 @@ void BackdropSys_Configure(BDWORLD_s *world, char *config) {
   g_unk00ad1c04 = world;
   g_unk00ad1c00 = 0;
   g_unk00ad1bfc = 0;
-  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk009673a8);
+  NuFParPushCom(parser, g_unk009673a8);
   i32 inside = 0;
   while (NuFParGetLine(parser)) {
     if (NuFParGetWord(parser)) {
@@ -262,7 +275,7 @@ void BackdropSys_Configure(BDWORLD_s *world, char *config) {
   if (parser == 0) {
     return;
   }
-  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk00967410);
+  NuFParPushCom(parser, g_unk00967410);
   inside = 0;
   i32 n = 0;
   while (NuFParGetLine(parser)) {

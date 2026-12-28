@@ -7,7 +7,8 @@
 #include "../numath/nutrig_unk.h"
 
 #include "../nucore/numem_unk_api.h"
-#include "../numath/nuvec_unk_api.h"
+#include "../numath/numath_includes_api.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00693bf0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -111,8 +112,7 @@ public:
   static u32 hash(const unsigned char *, i32);
   static u32 hashInverse(const unsigned char *, i32);
 };
-extern u32 g_unk0099a98c;
-extern u32 g_unk0099a990;
+extern u32 ShaderProgramHashPC[4];
 
 union Unk693c70Key { // size 0x68
   u8 b[0x68];
@@ -141,8 +141,8 @@ void FUN_00693c70(u32 *out, PC_SHADER_MATERIAL_FILTER *filter,
   if (pixel_stage) {
     memset(key.words.program_hash, 0, sizeof(key.words.program_hash));
   } else {
-    key.words.program_hash[0] = g_unk0099a98c;
-    key.words.program_hash[1] = g_unk0099a990;
+    key.words.program_hash[0] = ShaderProgramHashPC[0];
+    key.words.program_hash[1] = ShaderProgramHashPC[1];
   }
   layers = filter->LayerFlags();
   NuMemCpy(&key.b[4], &layers, 8);
@@ -265,11 +265,6 @@ void FUN_00694070(u32 *key, nushadermtldesc_s const *desc,
 // from saga-pc nu2api/nushaderobjectbase.cpp
 // FUNCTION: LEGOBATMAN 0x006940b0
 i32 PC_SHADER_PARAMETER_LOCAL::IsBound() { return register_index >= 0; }
-
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
-                                                  u32 count);
-extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
-                                                 u32 count);
 
 // FUNCTION: LEGOBATMAN 0x006940c0
 void PC_SHADER_PARAMETER_LOCAL::SetValues(i32 first_element, i32 count,

@@ -10,6 +10,7 @@
 #include "../nu2api/nu3d/nuspecial.h"
 
 #include "gamemessages_unk_api.h"
+#include "utilities_unk_vars.h"
 
 struct GAMEMESSAGE_s {
   char *text;
@@ -67,13 +68,32 @@ struct GAMEMESSAGE_s {
   void (*end_fn)(GAMEMESSAGE_s *);
 };
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
-
-ADDGAMEMSG AddGameMsg_Default = {NULL, &v000, &v000, 1.0f, 1.0f, 0xff, 0xff,
-                                 0xff, 0x80,  0,     1.0f, 0.0f, 0,    -1,
-                                 NULL, 0,     0.0f,  0.0f, NULL, NULL, NULL,
-                                 NULL, NULL,  -1,    0,    0xff};
+ADDGAMEMSG AddGameMsg_Default = {NULL,
+                                 &g_unk00ab056c.v000_2,
+                                 &g_unk00ab056c.v000_2,
+                                 1.0f,
+                                 1.0f,
+                                 0xff,
+                                 0xff,
+                                 0xff,
+                                 0x80,
+                                 0,
+                                 1.0f,
+                                 0.0f,
+                                 0,
+                                 -1,
+                                 NULL,
+                                 0,
+                                 0.0f,
+                                 0.0f,
+                                 NULL,
+                                 NULL,
+                                 NULL,
+                                 NULL,
+                                 NULL,
+                                 -1,
+                                 0,
+                                 0xff};
 
 char *LEGOASCII_BIGARROW = NULL;
 

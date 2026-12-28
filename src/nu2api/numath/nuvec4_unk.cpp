@@ -16,7 +16,8 @@
 
 #include "../nu3d/unk_00693bf0_api.h"
 #include "numtx_api.h"
-#include "nuvec_unk_api.h"
+#include "numath_includes_api.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00691c20
@@ -522,9 +523,6 @@ void *operator new(size_t size, VirtualStackAllocator &allocator,
 // SYNTHETIC: LEGOBATMAN 0x00692a90 operator delete
 void operator delete(void *, VirtualStackAllocator &, i32) {}
 
-extern "C" void PCDeviceSetVertexShader(void *shader);
-extern "C" void PCDeviceSetPixelShader(void *shader);
-
 struct Unk00692c00Obj {
   void Unk00692c00();
   char pad[0x5a4];
@@ -612,8 +610,8 @@ i32 Unk_00692b60_s::Get() { return value >= 0; }
 
 // FUNCTION: LEGOBATMAN 0x00692b70
 static __declspec(noinline) void Unk_00692b70(Unk00692c00Obj *s) {
-  PCDeviceSetVertexShader(s->vertex_shader);
-  PCDeviceSetPixelShader(s->pixel_shader);
+  PCDeviceSetVertexShader((IDirect3DVertexShader9 *)s->vertex_shader);
+  PCDeviceSetPixelShader((IDirect3DPixelShader9 *)s->pixel_shader);
 }
 
 // Keeps Unk_00692b70 alive and static: it has no direct caller in the exe.
@@ -678,8 +676,8 @@ void Unk_InlineUser_00692ad0(Unk_00692ad0_s **p, i32 *v, u8 **d) {
 
 // FUNCTION: LEGOBATMAN 0x00692c00
 void Unk00692c00Obj::Unk00692c00() {
-  PCDeviceSetVertexShader(vertex_shader);
-  PCDeviceSetPixelShader(pixel_shader);
+  PCDeviceSetVertexShader((IDirect3DVertexShader9 *)vertex_shader);
+  PCDeviceSetPixelShader((IDirect3DPixelShader9 *)pixel_shader);
 }
 
 struct Obj00694660;
@@ -883,8 +881,8 @@ void ShaderSlotsRetr::BindShader(Unk00692f20Slot *slot) {
   }
   bound = slot;
   if (slot != 0) {
-    PCDeviceSetVertexShader(slot->vertex_shader);
-    PCDeviceSetPixelShader(slot->pixel_shader);
+    PCDeviceSetVertexShader((IDirect3DVertexShader9 *)slot->vertex_shader);
+    PCDeviceSetPixelShader((IDirect3DPixelShader9 *)slot->pixel_shader);
   }
 }
 
@@ -908,7 +906,7 @@ Unk00692f20Slot *ShaderSlotsRetr::FindShader(const u32 *key) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692f20
-Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
+inline Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
   i32 i;
   for (i = cur + 1; i < 1000; ++i) {
     if (slots[i].count <= 0) {
@@ -1030,16 +1028,14 @@ struct RenderState {
   ShaderPair *cur;
 };
 
-extern "C" void PCDeviceSetVertexShader(void *shader);
-extern "C" void PCDeviceSetPixelShader(void *shader);
 // FUNCTION: LEGOBATMAN 0x006930d0
 extern "C" void NuShaderManagerBindShader(ShaderPair *s) {
   RenderState *r = (RenderState *)((char *)PCShaderSlots);
   if (r->cur != s) {
     r->cur = s;
     if (s) {
-      PCDeviceSetVertexShader(s->vs);
-      PCDeviceSetPixelShader(s->ps);
+      PCDeviceSetVertexShader((IDirect3DVertexShader9 *)s->vs);
+      PCDeviceSetPixelShader((IDirect3DPixelShader9 *)s->ps);
     }
   }
 }

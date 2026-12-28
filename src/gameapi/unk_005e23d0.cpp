@@ -7,26 +7,28 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 
 #include "../batman/unk_004395a0_api.h"
 #include "../batman/unk_005be5b0_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
 #include "cheats_unk_api.h"
 #include "gamelib/terrain_api.h"
 #include "gamepads_unk_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_0065e670_api.h"
 #include "utilities_unk_api.h"
+#include "splinepos.h"
 
 // FUNCTION: LEGOBATMAN 0x005e23d0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -36,6 +38,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_005e23d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/nuvec.h"
+#include "utilities_unk_vars.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -103,8 +106,6 @@ struct LedgeObj_s {
 };
 
 i32 RotDiff(u16 current, u16 target);
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 g_unk009623cc[][7];
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" NUVEC ShadNorm;
 // GLOBAL: LEGOBATMAN 0x009ca98c
@@ -116,7 +117,7 @@ static i32 LedgeTerrain_Attach(LedgeObj_s *object, u16 facing,
   if (object->contact_count == 0)
     return 0;
   if (object->surface >= 0 && object->surface < 32 &&
-      (g_unk009623cc[object->surface][0] & 0x581) != 0)
+      (TerSurface[object->surface].flags & 0x581) != 0)
     return 0;
   if (object->contact_position.y <= object->collision_position.y - (f64)0.05f)
     return 0;
@@ -225,8 +226,6 @@ i32 g_unk00961718 = 1;
 extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
 
@@ -357,7 +356,7 @@ void FUN_005e25e0(GameObject_s *object) {
                           &position, &wall_angle) == 0)
     return;
   o->context = g_unk00960490;
-  o->velocity = v000;
+  o->velocity = g_unk00ab056c.v000_2;
   o->timer = 0.0f;
   o->phase = 0;
   if (g_unk009618f4 != -1 && o->model->slots[g_unk009618f4] != 0) {
@@ -491,16 +490,6 @@ struct Unk5e2e90World {
   char pad13c[0x481c - 0x13c];
   Unk5e2e90Ent *ents; // 0x481c
   i32 count;          // 0x4820
-};
-struct SPLINEPOS_s {
-  struct nugspline_s *spline; // 0x00
-  i16 segment;                // 0x04
-  u8 looping;                 // 0x06
-  u8 finished;                // 0x07
-  f32 distance;               // 0x08
-  f32 segment_length;         // 0x0c
-  nuvec_s position;           // 0x10
-  f32 along;                  // 0x1c
 };
 
 f32 NuVecMag(nuvec_s *v);
@@ -650,6 +639,8 @@ void FUN_005e30f0(Unk5e30f0World *w, u32 *mem, void **) {
 }
 
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *tmp);
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00acb714
 extern i32 CUTSTOPGAME;
@@ -1425,11 +1416,6 @@ struct World005e4c60 {
   CLIMB_SYSTEM *climb;
 };
 
-struct ClimbType_s {
-  u32 flags; // 0x00
-  u8 pad4[0x1c - 4];
-};
-extern ClimbType_s ClimbTypes[32];
 i32 g_unk00961730 = 8;
 extern "C" NUVEC ShadNorm;
 
@@ -1457,7 +1443,7 @@ void ClimbObject_FindNormal(char *p) {
     if (NewRayCastScaleYMask(&w, &v, 0.0f, 1.0f, 0,
                              g_unk009623b4 | g_unk00aca1f0 | 0x5f)) {
       i32 t = (i8)NewRayCastGetImpactTerrainType();
-      if (ClimbTypes[t].flags & 0x10000) {
+      if (TerSurface[t].flags & 0x10000) {
         *(u32 *)(p + 0x1c) |= 1;
         *(nuvec_s *)p = ShadNorm;
         *(f32 *)(p + 0xc) = w.x + v.x;
@@ -1584,7 +1570,7 @@ extern i32 (*ClimbCheckFn)(char *);
 
 // FUNCTION: LEGOBATMAN 0x005e2ce0
 i32 ClimbType_Allowed(void *obj, u32 type) {
-  if (type <= 0x1f && (ClimbTypes[type].flags & 0x10000)) {
+  if (type <= 0x1f && (TerSurface[type].flags & 0x10000)) {
     if (type == 5) {
       if ((*(i32(**)(void *obj)) & ClimbCheckFn) == NULL)
         return 0;

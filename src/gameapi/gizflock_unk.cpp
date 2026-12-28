@@ -9,21 +9,18 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "anim_unk.h"
+#include "apiobject_unk_vars.h"
 #include "gameobject_unk.h"
 #include "gizmo_unk.h"
-#include "sfx_unk.h"
+#include "gameliball.h"
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "gameliball_api.h"
 #include "apiobject_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamepads_unk_api.h"
@@ -534,7 +531,8 @@ void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 #include "../nu2api/nufile/nufpar.h"
 
 // GLOBAL: LEGOBATMAN 0x00967db8
-extern void *g_unk00967db8[];
+void *g_unk00967db8[3] = {(void *)"anim_speed",
+                          (void *)GizFlock_Config_anim_speed};
 
 // FUNCTION: LEGOBATMAN 0x00665f80
 void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
@@ -1830,8 +1828,6 @@ struct FlockCharSys {
   i16 *model_ids;         // 0x1c
   u8 *char_data;          // 0x20
 };
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern FlockCharSys *apicharsys;
 
 struct FlockPlayerView {
   u32 pad0[0x17];
@@ -1839,11 +1835,13 @@ struct FlockPlayerView {
   u32 pad68[(0x1fc - 0x68) / 4];
   u32 flags; // 0x1fc
 };
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern FlockPlayerView *Player;
+extern GameObject_s *Player[8];
 struct JObj;
-// GLOBAL: LEGOBATMAN 0x00ab3964
-extern JObj *g_ab3964;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
+extern GameObject_s *Player[8];
 
 struct FlockCreatureView {
   nuvec_s pos; // 0x00
@@ -2927,9 +2925,10 @@ static void FUN_0066ad60(FlockDrawView *f) {
     if ((i16)f->char_id >= 0) {
       if (f->b1d0 & 4) {
         if (f->packets[0].requested_animation_id != g_unk00961adc) {
-          step = NuAnimEndFrame(
-                     apicharsys->models[apicharsys->model_ids[(i16)f->char_id]]
-                         .animations[g_unk00961adc]) /
+          step = NuAnimEndFrame((*(FlockCharSys **)&apicharsys)
+                                    ->models[(*(FlockCharSys **)&apicharsys)
+                                                 ->model_ids[(i16)f->char_id]]
+                                    .animations[g_unk00961adc]) /
                  6.0;
           acc = 0.0f;
           for (i = 0; i < 5; i++) {
@@ -2941,9 +2940,10 @@ static void FUN_0066ad60(FlockDrawView *f) {
           }
         }
       } else if (f->packets[0].requested_animation_id != g_unk00961a54) {
-        step = NuAnimEndFrame(
-                   apicharsys->models[apicharsys->model_ids[(i16)f->char_id]]
-                       .animations[g_unk00961a54]) /
+        step = NuAnimEndFrame((*(FlockCharSys **)&apicharsys)
+                                  ->models[(*(FlockCharSys **)&apicharsys)
+                                               ->model_ids[(i16)f->char_id]]
+                                  .animations[g_unk00961a54]) /
                6.0;
         acc = 0.0f;
         for (i = 0; i < 5; i++) {
@@ -2960,9 +2960,11 @@ static void FUN_0066ad60(FlockDrawView *f) {
     per = (i32)f->count / 5;
     pk = &f->packets[0];
     b = 0;
-    UpdateMiniAnimPacket((CHARACTER_MODEL_LAYERS *)&apicharsys
-                             ->models[apicharsys->model_ids[(i16)f->char_id]],
-                         pk, FRAMETIME * 30.0, 1.0f, FRAMETIME);
+    UpdateMiniAnimPacket(
+        (CHARACTER_MODEL_LAYERS *)&(*(FlockCharSys **)&apicharsys)
+            ->models[(*(FlockCharSys **)&apicharsys)
+                         ->model_ids[(i16)f->char_id]],
+        pk, FRAMETIME * 30.0, 1.0f, FRAMETIME);
     AnimPacket_MiniToFull(pk, &full);
     for (i = 0; i < f->count; i++) {
       if ((f->creatures[i].flags & 1) && !(f->creatures[i].flags & 2)) {
@@ -2973,11 +2975,12 @@ static void FUN_0066ad60(FlockDrawView *f) {
         mtx.m32 = c->pos.z;
         GameDrawCharacterModel(
             (CHARACTERMODEL_s
-                 *)(&apicharsys
-                         ->models[apicharsys->model_ids[(i16)f->char_id]]),
+                 *)(&(*(FlockCharSys **)&apicharsys)
+                         ->models[(*(FlockCharSys **)&apicharsys)
+                                      ->model_ids[(i16)f->char_id]]),
             &full, &mtx, 0, 0, 0, 0,
-            *(i32 *)(*(u8 **)(apicharsys->char_data + (i16)f->char_id * 0x48 +
-                              0x24) +
+            *(i32 *)(*(u8 **)((*(FlockCharSys **)&apicharsys)->char_data +
+                              (i16)f->char_id * 0x48 + 0x24) +
                      0x160),
             0);
         if (--per == 0) {
@@ -2985,8 +2988,9 @@ static void FUN_0066ad60(FlockDrawView *f) {
           b++;
           if (b < 5) {
             UpdateMiniAnimPacket(
-                (CHARACTER_MODEL_LAYERS *)&apicharsys
-                    ->models[apicharsys->model_ids[(i16)f->char_id]],
+                (CHARACTER_MODEL_LAYERS *)&(*(FlockCharSys **)&apicharsys)
+                    ->models[(*(FlockCharSys **)&apicharsys)
+                                 ->model_ids[(i16)f->char_id]],
                 &f->packets[b], FRAMETIME * 30.0, 1.0f, FRAMETIME);
             AnimPacket_MiniToFull(&f->packets[b], &full);
           }
@@ -2997,14 +3001,16 @@ static void FUN_0066ad60(FlockDrawView *f) {
     c = f->creatures;
     p1 = 0;
     p2 = 0;
-    if (Player != 0 && (Player->flags & 1) && (Player->flags & 0x1000) &&
-        (Player->flags & 0x80))
-      p1 = Player;
-    if (((FlockPlayerView *)g_ab3964) != 0 &&
-        (((FlockPlayerView *)g_ab3964)->flags & 1) &&
-        (((FlockPlayerView *)g_ab3964)->flags & 0x1000) &&
-        (((FlockPlayerView *)g_ab3964)->flags & 0x80))
-      p2 = ((FlockPlayerView *)g_ab3964);
+    if (((FlockPlayerView *)Player[0]) != 0 &&
+        (((FlockPlayerView *)Player[0])->flags & 1) &&
+        (((FlockPlayerView *)Player[0])->flags & 0x1000) &&
+        (((FlockPlayerView *)Player[0])->flags & 0x80))
+      p1 = ((FlockPlayerView *)Player[0]);
+    if (((FlockPlayerView *)((JObj *)Player[1])) != 0 &&
+        (((FlockPlayerView *)((JObj *)Player[1]))->flags & 1) &&
+        (((FlockPlayerView *)((JObj *)Player[1]))->flags & 0x1000) &&
+        (((FlockPlayerView *)((JObj *)Player[1]))->flags & 0x80))
+      p2 = ((FlockPlayerView *)((JObj *)Player[1]));
     per = (i32)f->count / 5;
     b = 0;
     SetRndrBlock(&blks[0], 1);

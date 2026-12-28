@@ -3,7 +3,9 @@
 
 #include "unk_004fbc90_api.h"
 
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "worldinfo_unk.h"
@@ -15,13 +17,12 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/gizturret_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/unk_006334f0_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -39,7 +40,7 @@ static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x004fbcb0
 static f32 NuFdiv(f32 a, f32 b);
 // FUNCTION: LEGOBATMAN 0x004fbd00
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x004fbd40
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x004fbed0
@@ -81,7 +82,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_004fbc90(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
   v[3] = NuFdiv(a, v[4]);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Copy(v + 4, v);
@@ -373,8 +374,9 @@ i8 g_unk009ce591;
 i8 g_unk009ce592;
 // GLOBAL: LEGOBATMAN 0x009ce593
 i8 g_unk009ce593;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern Unk004fcca0Obj *Player[8];
+extern GameObject_s *Player[8];
 
 struct TorpObj {
   char pad0[0x50];
@@ -520,7 +522,7 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
   }
 
   for (index = 0; index < 2; ++index) {
-    player = ((TorpObj **)&Player)[index];
+    player = ((TorpObj **)Player)[index];
     if (player == NULL || (player->flags1fc & 0x1000) == 0 ||
         player->dead != 0 || (player->flags1fc & 0x80) == 0 ||
         (player->f130c & 0x20) != 0) {
@@ -533,21 +535,21 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
         &object->packet->pickup_positions[object->packet->count - 1],
         &player->collision_position, &direction);
     if (distance_squared < g_unk00945000 * g_unk00945000) {
-      ((TorpObj **)&Player)[index]
+      ((TorpObj **)Player)[index]
           ->packet
-          ->pickup_positions[((TorpObj **)&Player)[index]->packet->count] =
+          ->pickup_positions[((TorpObj **)Player)[index]->packet->count] =
           object->packet->pickup_positions[object->packet->count - 1];
-      ((TorpObj **)&Player)[index]
-          ->packet->pickup_data[((TorpObj **)&Player)[index]->packet->count] =
+      ((TorpObj **)Player)[index]
+          ->packet->pickup_data[((TorpObj **)Player)[index]->packet->count] =
           object->packet->pickup_data[object->packet->count - 1];
-      ((TorpObj **)&Player)[index]
-          ->packet->pickup_flags[((TorpObj **)&Player)[index]->packet->count] =
+      ((TorpObj **)Player)[index]
+          ->packet->pickup_flags[((TorpObj **)Player)[index]->packet->count] =
           object->packet->pickup_flags[object->packet->count - 1];
-      ++((TorpObj **)&Player)[index]->packet->count;
-      ((TorpObj **)&Player)[index]->packet->pickup_timer = 0.0f;
-      ((TorpObj **)&Player)[index]->packet->pickup_state = 1;
+      ++((TorpObj **)Player)[index]->packet->count;
+      ((TorpObj **)Player)[index]->packet->pickup_timer = 0.0f;
+      ((TorpObj **)Player)[index]->packet->pickup_state = 1;
       --object->packet->count;
-      ((TorpObj **)&Player)[index]->packet->steal_timer = g_unk00944ffc;
+      ((TorpObj **)Player)[index]->packet->steal_timer = g_unk00944ffc;
       return;
     }
   }
@@ -601,7 +603,8 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
           continue;
         }
       } else {
-        if (p == Player[0] || p == Player[1] ||
+        if (p == ((Unk004fcca0Obj **)Player)[0] ||
+            p == ((Unk004fcca0Obj **)Player)[1] ||
             (((CInfoEntry *)CInfo)[p->f9db].f8 & 0x8000) != 0 ||
             !(p->f54->f24[0x144] & 0x20) ||
             (p->f15b0 == g_unk009364c4 && !(p->f1310 & 0x20000000))) {
@@ -649,9 +652,6 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
   }
   return 0;
 }
-
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern NUVEC v000;
 
 void FUN_006858d0(numtx_s *m, i32 angle, NUVEC *axis);
 
@@ -754,7 +754,7 @@ void HomeNearestTorpTarget(TorpBolt *bolt, TORPEDOPACKET *packet) {
     if (target_position != NULL) {
       NuVecSub(&delta, target_position, &bolt->position);
     } else {
-      delta = v000;
+      delta = (*(NUVEC *)&g_unk00ab056c);
     }
     height = (f32)(delta.y + (f64)0.1f);
     delta.y = 0.0f;
@@ -860,7 +860,7 @@ void Torpedo_Ricochet(TorpBolt *bolt, TORPEDOPACKET *packet) {
     packet->ricochet_time += FRAMETIME;
   } else if ((flags & 8) != 0) {
     packet->flags = flags & ~0x18;
-    packet->ricochet_position = v000;
+    packet->ricochet_position = (*(NUVEC *)&g_unk00ab056c);
   }
   bolt->lifetime = (f32)(bolt->time + (f64)0.0001f);
 }
@@ -1096,8 +1096,6 @@ BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
 i32 RotDiff(u16 current, u16 target);
 i32 FUN_0073c990(f64 v);
 
-// GLOBAL: LEGOBATMAN 0x00969630
-extern numtx_s vumtx_identity;
 // GLOBAL: LEGOBATMAN 0x009364fc
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x009364c0
@@ -1148,8 +1146,6 @@ extern f32 g_unk009c8fe8;
 extern f32 AreaPickupScale;
 // GLOBAL: LEGOBATMAN 0x00960ce8
 f32 g_unk00960ce8 = 4.0f;
-// GLOBAL: LEGOBATMAN 0x00859b84
-extern char g_unk00859b84[];
 
 struct Unk004fe0c0Area {
   u8 pad00[0x7c];
@@ -1464,9 +1460,8 @@ void TorpedoCode(Unk004fe0c0Obj *obj, i32 fire, f32 fire_cooldown) {
     if (position != NULL) {
       f64 scale = WORLD->area != 0 ? *(f32 *)((char *)WORLD->area + 0xb8)
                                    : AreaPickupScale;
-      void *message =
-          AddGameMessage(g_unk00859b84, position, scale * g_unk00960ce8, 0,
-                         0.0f, 0xff, 0, 0xff, 0x10c7, 0.0f);
+      void *message = AddGameMessage("X", position, scale * g_unk00960ce8, 0,
+                                     0.0f, 0xff, 0, 0xff, 0x10c7, 0.0f);
       if (message != NULL) {
         ((char *)message)[0x102] = 4;
         *(void **)((char *)message + 0x110) = (void *)FUN_005d4220;

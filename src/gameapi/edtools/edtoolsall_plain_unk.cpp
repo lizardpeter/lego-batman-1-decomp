@@ -5,12 +5,12 @@
 
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nucore/nustring.h"
+#include "../gameliball_vars.h"
 #include "../gameapi_types.h"
 
-#include "../../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../../nu2api/nu3d/nu3d_includes_api.h"
 #include "../../nu2api/nucore/nupad_gen_api.h"
-#include "../../nu2api/numath/nuvec_unk_api.h"
-#include "../../nu2api/nuportal_unk_api.h"
+#include "../../nu2api/numath/numath_includes_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00a28a90
 void *edgra_page_scene[8];
@@ -24,14 +24,14 @@ i32 edgra_page_used[8];
 struct nugscn_s;
 
 // GLOBAL: LEGOBATMAN 0x00a28d00
-void *unk_00a28d00;
+void *edbits_base_scene;
 // GLOBAL: LEGOBATMAN 0x00a28d04
 struct nugscn_s *edbits_things_scene;
 // GLOBAL: LEGOBATMAN 0x00a28d08
 void *unk_00a28d08;
 
 // FUNCTION: LEGOBATMAN 0x00561560
-extern "C" void SetUnk00a28d00(void *value) { unk_00a28d00 = value; }
+extern "C" void SetUnk00a28d00(void *value) { edbits_base_scene = value; }
 
 // FUNCTION: LEGOBATMAN 0x00561570
 extern "C" void edbitsRegisterThingsScene(struct nugscn_s *scene) {
@@ -979,19 +979,18 @@ struct Unk00562be0Entry {
   i32 first;
   char pad[0x54];
 };
-extern Unk00562be0Entry g_unk009eaf08[512];
 extern "C" i32 edpp_page_used[8];
 
 // FUNCTION: LEGOBATMAN 0x00562be0
 void FUN_00562be0(void) {
   i32 i;
   for (i = 0; i < 512; ++i) {
-    g_unk009eaf08[i].first = -1;
+    ((Unk00562be0Entry *)((u8 *)&g_unk009eaef8 + 0x10))[i].first = -1;
   }
   for (i = 0; i < 8; ++i) {
     edpp_page_used[i] = 0;
-    g_unk00a0fa1c[i] = 0;
-    g_unk009e8954[i] = 0;
+    ((i32 *)&g_unk00a0fa1c)[i] = 0;
+    ((i32 *)&g_unk009e8954)[i] = 0;
   }
   g_unk00a29550 = 0;
   g_unk009e89a8 = 0;

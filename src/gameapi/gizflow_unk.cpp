@@ -8,13 +8,13 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
+#include "gizflow_unk_types.h"
 #include "gizmo_unk.h"
 #include <stddef.h>
 
 #include "../batman/players_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "supercounter_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -680,15 +680,18 @@ void ProcessFlowBox(GIZFLOW *system, FLOWBOX *box, u8 frame) {
 
 void NuFParPopCom(NUFPAR *parser);
 
+void xParent_Col(NUFPAR *parser);
+void xChild_Col(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00966f10
-extern u8 cfgtab_collapse[];
+nufpcomjmp_s cfgtab_collapse[3] = {{"Parent", (void (*)(NUFPAR *))xParent_Col},
+                                   {"Child", (void (*)(NUFPAR *))xChild_Col}};
 
 // from saga-pc legoapi/gizflow.cpp
 // FUNCTION: LEGOBATMAN 0x00653f70
 void GizFlowConfigCollapse(NUFPAR *parser) {
   load_nparents = 0;
   load_nchildren = 0;
-  NuFParPushCom(parser, (nufpcomjmp_s *)cfgtab_collapse);
+  NuFParPushCom(parser, cfgtab_collapse);
   while (NuFParGetLine(parser)) {
     NuFParGetWord(parser);
     if (NuStrICmp(parser->word_buf, "}") == 0) {
@@ -762,8 +765,24 @@ static VARIPTR *load_buff;
 static VARIPTR *load_endbuff;
 // GLOBAL: LEGOBATMAN 0x00ad1bdc
 static i32 load_nflowboxes = 0;
+void xParent(NUFPAR *parser);
+void xChild(NUFPAR *parser);
+void xGizmo(NUFPAR *parser);
+void xCondition(NUFPAR *parser);
+void xAction(NUFPAR *parser);
+void xName(NUFPAR *parser);
+void xNumGizmos(NUFPAR *parser);
+void xAIAssistID(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00966ec8
-extern u8 cfgtab_flowbox[];
+nufpcomjmp_s cfgtab_flowbox[9] = {
+    {"Parent", (void (*)(NUFPAR *))xParent},
+    {"Child", (void (*)(NUFPAR *))xChild},
+    {"Gizmo", (void (*)(NUFPAR *))xGizmo},
+    {"Condition", (void (*)(NUFPAR *))xCondition},
+    {"Action", (void (*)(NUFPAR *))xAction},
+    {"Name", (void (*)(NUFPAR *))xName},
+    {"Num_Gizmos", (void (*)(NUFPAR *))xNumGizmos},
+    {"AIAssistId", (void (*)(NUFPAR *))xAIAssistID}};
 
 // FUNCTION: LEGOBATMAN 0x006541d0
 void xFlowBoxCount(nufpar_s *parser) { ++load_nflowboxes; }
@@ -776,7 +795,7 @@ void GizFlowConfigFlowBox(NUFPAR *parser) {
   load_nparents = 0;
   load_nchildren = 0;
   load_numgizmos = 1;
-  NuFParPushCom(parser, (nufpcomjmp_s *)cfgtab_flowbox);
+  NuFParPushCom(parser, cfgtab_flowbox);
   while (NuFParGetLine(parser)) {
     NuFParGetWord(parser);
     if (NuStrICmp(parser->word_buf, "}") == 0) {
@@ -855,8 +874,36 @@ extern i32 gizspecial_gizmotype_id;
 extern i32 gizrandom_gizmotype_id;
 // GLOBAL: LEGOBATMAN 0x00968338
 extern i32 giztimer_gizmotype_id;
+void xGizmoType(NUFPAR *parser);
+void xGizmoName(NUFPAR *parser);
+void xStartInvis(NUFPAR *parser);
+void xEndInvis(NUFPAR *parser);
+void xEndDeact(NUFPAR *parser);
+void xReverse(NUFPAR *parser);
+void xReverseInvis(NUFPAR *parser);
+void xNotStoryMode(NUFPAR *parser);
+void xNotFreeplay(NUFPAR *parser);
+void xOutputOnly(NUFPAR *parser);
+void xGizTimer(NUFPAR *parser);
+void xGizRandomTime(NUFPAR *parser);
+void xRand_NumOutputs(NUFPAR *parser);
+void xRand_OutputChance(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00966f28
-extern u8 cfgtab_Gizmo[];
+static nufpcomjmp_s cfgtab_Gizmo[15] = {
+    {"Type", (void (*)(NUFPAR *))xGizmoType},
+    {"Name", (void (*)(NUFPAR *))xGizmoName},
+    {"StartInvisible", (void (*)(NUFPAR *))xStartInvis},
+    {"FinishedInvisible", (void (*)(NUFPAR *))xEndInvis},
+    {"FinishedDeactive", (void (*)(NUFPAR *))xEndDeact},
+    {"Reverse", (void (*)(NUFPAR *))xReverse},
+    {"RevInvis", (void (*)(NUFPAR *))xReverseInvis},
+    {"NotStoryMode", (void (*)(NUFPAR *))xNotStoryMode},
+    {"NotFreeplay", (void (*)(NUFPAR *))xNotFreeplay},
+    {"OutputOnly", (void (*)(NUFPAR *))xOutputOnly},
+    {"Timer", (void (*)(NUFPAR *))xGizTimer},
+    {"RandomTime", (void (*)(NUFPAR *))xGizRandomTime},
+    {"NumRandomOutputs", (void (*)(NUFPAR *))xRand_NumOutputs},
+    {"RandomOutputChance", (void (*)(NUFPAR *))xRand_OutputChance}};
 
 // from saga-pc legoapi/gizflow.cpp
 // FUNCTION: LEGOBATMAN 0x00654470
@@ -882,7 +929,7 @@ void xGizmo(NUFPAR *parser) {
     data->gizmo_count = 0;
   }
   NuStrCpy(load_gizmoname, "");
-  NuFParPushCom(parser, (nufpcomjmp_s *)cfgtab_Gizmo);
+  NuFParPushCom(parser, cfgtab_Gizmo);
   while (NuFParGetLine(parser)) {
     NuFParGetWord(parser);
     if (NuStrICmp(parser->word_buf, "}") == 0) {
@@ -1016,8 +1063,12 @@ void GizFlowConfigSumBox(NUFPAR *parser) {
   load_conditionParam = (i8)NuFParGetInt(parser);
 }
 
+void xConditionType(NUFPAR *parser);
+void xMonitorInputs(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00966fa0
-extern u8 cfgtab_Condition[];
+static nufpcomjmp_s cfgtab_Condition[3] = {
+    {"Type", (void (*)(NUFPAR *))xConditionType},
+    {"MonitorInputs", (void (*)(NUFPAR *))xMonitorInputs}};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legoapi/gizflow.cpp
@@ -1039,7 +1090,7 @@ void xCondition(NUFPAR *parser) {
   load_conditiontype = -1;
   load_conditionParam = -1;
   NuStrCpy(load_gizmoname, "");
-  NuFParPushCom(parser, (nufpcomjmp_s *)cfgtab_Condition);
+  NuFParPushCom(parser, cfgtab_Condition);
   while (NuFParGetLine(parser)) {
     NuFParGetWord(parser);
     if (NuStrICmp(parser->word_buf, "}") == 0)
@@ -1078,13 +1129,6 @@ void xConditionType(NUFPAR *parser) {
 void xMonitorInputs(NUFPAR *parser) { load_flowbox->state_flags |= 0x200; }
 
 struct FLOWBOXACTION_s;
-
-struct GIZACTIONDEFN_s {
-  char *name; // 0x0
-  u8 pad4[4];
-  void (*load)(GIZFLOW_s *gizflow, FLOWBOX_s *flowbox, char **parameters,
-               i32 parameter_count); // 0x8
-};
 
 struct FLOWBOXACTION_s {
   FLOWBOXACTION_s *next;       // 0x0
@@ -1212,9 +1256,12 @@ typedef void nufpcomfn(NUFPAR *parser);
 nufpcomfn *NuFParSetInterpreterErrorHandler(nufpcomfn *fn);
 
 // GLOBAL: LEGOBATMAN 0x00966e9c
-extern u8 cfgtab_gitcount[];
+nufpcomjmp_s cfgtab_gitcount[2] = {
+    {"FlowBox", (void (*)(NUFPAR *))xFlowBoxCount}};
 // GLOBAL: LEGOBATMAN 0x00966eac
-extern u8 cfgtab_git[];
+nufpcomjmp_s cfgtab_git[3] = {
+    {"FlowBox", (void (*)(NUFPAR *))GizFlowConfigFlowBox},
+    {"Collapse", (void (*)(NUFPAR *))GizFlowConfigCollapse}};
 
 // from saga-pc legoapi/gizflow.cpp
 // FUNCTION: LEGOBATMAN 0x00654e30
@@ -1233,7 +1280,7 @@ GIZFLOW *LoadGizFlow(void *world, void *gizmo_sys, char *path, VARIPTR *buffer,
   if (file != 0) {
     NUFPAR *parser = NuFParOpen(file);
     if (parser != NULL) {
-      NuFParPushCom(parser, (nufpcomjmp_s *)cfgtab_gitcount);
+      NuFParPushCom(parser, cfgtab_gitcount);
       while (NuFParGetLine(parser)) {
         NuFParGetWord(parser);
         NuFParInterpretWord(parser);
@@ -1252,7 +1299,7 @@ GIZFLOW *LoadGizFlow(void *world, void *gizmo_sys, char *path, VARIPTR *buffer,
               load_buff, load_endbuff, load_nflowboxes * sizeof(FLOWBOX));
           load_gizflow = (GIZFLOW_s *)flow;
           load_flowbox = (FLOWBOX_s *)flow->flowboxes;
-          NuFParPushCom(parser, (nufpcomjmp_s *)cfgtab_git);
+          NuFParPushCom(parser, cfgtab_git);
           while (NuFParGetLine(parser)) {
             NuFParGetWord(parser);
             NuFParInterpretWord(parser);

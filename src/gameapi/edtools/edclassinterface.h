@@ -1,8 +1,8 @@
 #pragma once
 
-// The editor's class interfaces. Names from saga-pc's editor/edlevelall.h, slots
-// and hierarchy from the vtables and RTTI (0x86805c). MSVC lays overloaded
-// virtuals out in reverse order of declaration.
+// The editor's class interfaces. Names from saga-pc's editor/edlevelall.h,
+// slots and hierarchy from the vtables and RTTI (0x86805c). MSVC lays
+// overloaded virtuals out in reverse order of declaration.
 
 #include "../../nu2api/nucore/common.h"
 #include <stddef.h>

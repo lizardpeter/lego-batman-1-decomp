@@ -2,9 +2,11 @@
 // copies (the functions after them are not matched yet).
 
 #include "unk_004f28c0_api.h"
+#include "unk_004f28c0_vars.h"
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include <math.h>
 #include <string.h>
@@ -18,9 +20,13 @@
 #include "../gameapi/unk_005cf5c0_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "players_unk_api.h"
+#include "../nu2api/numath/nuvec.h"
+
+// How close a blowup has to be for the sonar to find it.
+// GLOBAL: LEGOBATMAN 0x0085d378
+const f32 SONAR_BLOWUPRANGE = 1.7f;
 
 // FUNCTION: LEGOBATMAN 0x004f28c0
 static f32 NuFabs(f32 f);
@@ -42,20 +48,25 @@ void Unk_InlineUser_004f28c0(f32 *v, f32 a, i32 i) {
 }
 
 struct CHEAT_s;
-extern i32 g_unk009cceb4;
+// GLOBAL: LEGOBATMAN 0x009cceb4
+i32 g_unk009cceb4;
 u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 u16 SeekRot(u16 current, u16 target, f32 rate);
 
 struct nuhspecial_s;
-struct Unk004f2bc0Slot {
-  char *obj;
-  i32 a;
-  f32 b;
-  char p0c[8];
-  u16 c;
-  char pad[0x30 - 0x16];
+struct Unk004f3110Slot {
+  nuvec_s pos;   // 0x00
+  nuvec_s hit;   // 0x0c
+  char *obj;     // 0x18
+  char *target;  // 0x1c
+  f32 f20;       // 0x20
+  f32 best_dist; // 0x24
+  f32 f28;       // 0x28
+  u16 state;     // 0x2c
+  i16 index;     // 0x2e
 };
-extern Unk004f2bc0Slot g_unk009cce68[2];
+// GLOBAL: LEGOBATMAN 0x009cce50
+Unk004f3110Slot g_unk009cce50[2];
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "unk_004395a0_api.h"
@@ -103,12 +114,12 @@ f32 FUN_004f29c0(f32 value) {
 void FUN_004f2bc0(char *world) {
   for (i32 i = 0; i < 2; i++) {
     char *o = FUN_0066b920((GizFlockAllocOwner *)world, 10);
-    g_unk009cce68[i].obj = o;
+    g_unk009cce50[i].obj = o;
     if (o == 0)
       continue;
-    g_unk009cce68[i].c = 0;
-    g_unk009cce68[i].b = 0.0f;
-    g_unk009cce68[i].a = 0;
+    g_unk009cce50[i].state = 0;
+    g_unk009cce50[i].f20 = 0.0f;
+    g_unk009cce50[i].target = 0;
     *(f32 *)(o + 0x84) = 0.0f;
     *(u16 *)(o + 0x54) = *(u16 *)(o + 0x14);
     *(u16 *)(o + 0x1d0) &= 0xfff0;
@@ -151,19 +162,6 @@ void FUN_004f2bc0(char *world) {
 }
 
 #include "../nu2api/numath/nuvec.h"
-struct Unk004f3110Slot {
-  nuvec_s pos;   // 0x00
-  nuvec_s hit;   // 0x0c
-  char *obj;     // 0x18
-  char *target;  // 0x1c
-  f32 f20;       // 0x20
-  f32 best_dist; // 0x24
-  f32 f28;       // 0x28
-  u16 state;     // 0x2c
-  i16 index;     // 0x2e
-};
-// GLOBAL: LEGOBATMAN 0x009cce50
-extern Unk004f3110Slot g_unk009cce50[2];
 // GLOBAL: LEGOBATMAN 0x00ab3648
 i32 HIGHGAMEOBJECT;
 struct GameObject_s;
@@ -445,7 +443,7 @@ i32 RotDiff(u16 current, u16 target);
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 void Hint_SetComplete(i32 id);
 // GLOBAL: LEGOBATMAN 0x009cceb0
-extern i32 g_unk009cceb0;
+i32 g_unk009cceb0;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
 // GLOBAL: LEGOBATMAN 0x00944020
@@ -562,12 +560,12 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
     }
     g = PTR(world, 0x5230);
     if (g != 0) {
-      lo.x = F32(obj, 0x80) - 1.7f;
-      lo.y = F32(obj, 0x84) - 1.7f;
-      lo.z = F32(obj, 0x88) - 1.7f;
-      hi.x = F32(obj, 0x80) + 1.7f;
-      hi.y = F32(obj, 0x84) + 1.7f;
-      hi.z = F32(obj, 0x88) + 1.7f;
+      lo.x = F32(obj, 0x80) - SONAR_BLOWUPRANGE;
+      lo.y = F32(obj, 0x84) - SONAR_BLOWUPRANGE;
+      lo.z = F32(obj, 0x88) - SONAR_BLOWUPRANGE;
+      hi.x = F32(obj, 0x80) + SONAR_BLOWUPRANGE;
+      hi.y = F32(obj, 0x84) + SONAR_BLOWUPRANGE;
+      hi.z = F32(obj, 0x88) + SONAR_BLOWUPRANGE;
       n = 0;
       for (i = 0; i < *(i32 *)(world + 0x5228); i++, g += 0x12c) {
         u32 fl = *(u32 *)(g + 0xa0);
@@ -579,7 +577,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
           continue;
         if (g_unk009cceb0 != 0 && Cheat_IsOn(&Cheat[55]) == 0) {
           if (NuVecDistSqr((nuvec_s *)(g + 0x40), (nuvec_s *)(obj + 0x80),
-                           &tmp) > 2.89f)
+                           &tmp) > SONAR_BLOWUPRANGE * SONAR_BLOWUPRANGE)
             continue;
           NuVecNorm(&tmp, &tmp);
           dot = NuVecDot(&tmp, &dir);
@@ -634,6 +632,8 @@ done:
 #undef U8
 #undef PTR
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x009604c0
 extern i32 g_unk009604c0;

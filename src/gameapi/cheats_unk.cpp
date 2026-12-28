@@ -7,15 +7,17 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
+#include "cheats_unk_vars.h"
+#include "cheat_types.h"
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
-#include "menu_unk.h"
+#include "gamemenuall.h"
 
 #include "../batman/unk_004395a0_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "gamemessages_unk_api.h"
 #include "gamepads_unk_api.h"
-#include "saveload_unk_api.h"
+#include "gamemenuall_api.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -23,16 +25,6 @@
 static f32 NuFabs(f32 f);
 // FUNCTION: LEGOBATMAN 0x005ce710
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
-
-typedef struct CHEATENTRY_s {
-  CHEAT_s *cheat; // 0x00
-  u8 pad4[0xf - 4];
-  i8 b0f; // 0x0f
-  u8 pad10[0x18 - 0x10];
-  u8 enabled; // 0x18
-  i8 b19;     // 0x19
-  u8 pad1a[2];
-} CHEATENTRY_s;
 
 typedef struct CHEATSYSTEM_s {
   CHEATENTRY_s *cheats; // 0x00
@@ -42,8 +34,11 @@ typedef struct CHEATSYSTEM_s {
   unsigned __int64 flags; // 0x10
 } CHEATSYSTEM_s;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00abe2a0
+CHEATSYSTEM_s CheatSystem_Default;
 // GLOBAL: LEGOBATMAN 0x00960af4
-extern CHEATSYSTEM_s *CheatSystem;
+CHEATSYSTEM_s *CheatSystem = (CHEATSYSTEM_s *)&CheatSystem_Default;
 // GLOBAL: LEGOBATMAN 0x00960b14
 i32 ONEPLAYERPOWERUPS = 1;
 // GLOBAL: LEGOBATMAN 0x00abe2b8
@@ -222,6 +217,7 @@ void Cheat_StartPowerUp(nuvec_s *position, GameObject_s *object) {
   GameAudio_PlaySfx(0x73, 0, 0, 0);
 }
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -416,11 +412,11 @@ extern i32 PauseMenus_Align;
 // GLOBAL: LEGOBATMAN 0x00aca820
 extern f32 PauseMenus_X;
 // GLOBAL: LEGOBATMAN 0x00ad6970
-extern u8 dme_b;
+u8 dme_b;
 // GLOBAL: LEGOBATMAN 0x00ad6971
-extern u8 dme_r;
+u8 dme_r;
 // GLOBAL: LEGOBATMAN 0x00ad6972
-extern u8 dme_g;
+u8 dme_g;
 // GLOBAL: LEGOBATMAN 0x00ad7304
 extern i32 MenuA;
 // GLOBAL: LEGOBATMAN 0x00ad7358

@@ -46,7 +46,7 @@ typedef struct nuapi_s {
   NUPADREC pad_record;        // 0x54
   u32 pad7c[2];               // 0x7c
   void *wind;                 // 0x84: NUWIND *, NuWindAnimate(nuapi.wind, ...)
-  u32 pad88[3];               // 0x88
+  i32 unk88[3];               // 0x88
   i32 disable_os_menu_freeze; // 0x94
   f32 video_brightness;       // 0x98
   u32 pad9c[2];               // 0x9c
@@ -58,7 +58,9 @@ typedef struct nuapi_s {
   f32 unkb8[4];               // 0xb8
   void *current_gscene;       // 0xc8
   i32 unkcc;                  // 0xcc
-  u32 padd0[4];               // 0xd0
+  i32 unkd0;                  // 0xd0
+  i32 unkd4;                  // 0xd4
+  u32 padd8[2];               // 0xd8
   i32 unke0[4];               // 0xe0
   f32 unkf0;                  // 0xf0
 } NUAPI;

@@ -2,6 +2,8 @@
 
 #include "doors_unk_api.h"
 
+#include "../batman/players_unk_vars.h"
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
@@ -9,6 +11,7 @@
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "doors_unk_vars.h"
 #include "gameapi_types.h"
 #include "gizmo_unk.h"
 #include <stddef.h>
@@ -16,12 +19,10 @@
 #include "../batman/levels_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_005bd720_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "ai/aisys/AIBugPit_api.h"
 #include "area_unk_api.h"
@@ -46,6 +47,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuplane.h"
+#include "utilities_unk_vars.h"
 
 typedef struct DOORSPLINE_s {
   i16 length; // 0x00
@@ -185,6 +187,7 @@ struct MENU_s {
 };
 
 struct GameObject_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -238,14 +241,49 @@ nugspline_s *Door_CutSpline;
 // GLOBAL: LEGOBATMAN 0x00963654
 i32 Door_NextSock = -1;
 
+void D_spline(NUFPAR *parser);
+void D_level(NUFPAR *parser);
+void D_level_again(NUFPAR *parser);
+void D_level_freeplay(NUFPAR *parser);
+void D_cam_spline(NUFPAR *parser);
+void D_cam_wait(NUFPAR *parser);
+void D_cam_blend_time(NUFPAR *parser);
+void D_cam_lookatplayers(NUFPAR *parser);
+void D_one_way(NUFPAR *parser);
+void D_two_player_only(NUFPAR *parser);
+void D_do_not_use(NUFPAR *parser);
+void D_next_sock(NUFPAR *parser);
+void D_vehicle(NUFPAR *parser);
+void D_use_as_start(NUFPAR *parser);
+void D_cut_scene(NUFPAR *parser);
+void D_teleport_player(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00963658
-extern u8 Door_ConfigKeywords[];
+static nufpcomjmp_s Door_ConfigKeywords[22] = {
+    {"spline", (void (*)(NUFPAR *))D_spline},
+    {"level", (void (*)(NUFPAR *))D_level},
+    {"level_again", (void (*)(NUFPAR *))D_level_again},
+    {"level_freeplay", (void (*)(NUFPAR *))D_level_freeplay},
+    {"cam_spline", (void (*)(NUFPAR *))D_cam_spline},
+    {"cam_wait", (void (*)(NUFPAR *))D_cam_wait},
+    {"cam_blend_time", (void (*)(NUFPAR *))D_cam_blend_time},
+    {"cam_lookatplayers", (void (*)(NUFPAR *))D_cam_lookatplayers},
+    {"1_way", (void (*)(NUFPAR *))D_one_way},
+    {"one_way", (void (*)(NUFPAR *))D_one_way},
+    {"2_player_only", (void (*)(NUFPAR *))D_two_player_only},
+    {"2_players_only", (void (*)(NUFPAR *))D_two_player_only},
+    {"two_player_only", (void (*)(NUFPAR *))D_two_player_only},
+    {"two_players_only", (void (*)(NUFPAR *))D_two_player_only},
+    {"do_not_use", (void (*)(NUFPAR *))D_do_not_use},
+    {"next_sock", (void (*)(NUFPAR *))D_next_sock},
+    {"vehicle", (void (*)(NUFPAR *))D_vehicle},
+    {"use_as_start", (void (*)(NUFPAR *))D_use_as_start},
+    {"cut_scene", (void (*)(NUFPAR *))D_cut_scene},
+    {"cutscene", (void (*)(NUFPAR *))D_cut_scene},
+    {"teleport_player", (void (*)(NUFPAR *))D_teleport_player}};
 // GLOBAL: LEGOBATMAN 0x00acaffc
 static WORLDINFO_s *D_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00acafe0
 static DOOR_s *D_door;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 
@@ -264,7 +302,7 @@ void Doors_Configure(WORLDINFO_s *world, char *config) {
   }
   world->buf104.addr = (world->buf104.addr + 15) & ~15u;
   world->doors = door = (DOOR_s *)world->buf104.addr;
-  NuFParPushCom(parser, (nufpcomjmp_s *)Door_ConfigKeywords);
+  NuFParPushCom(parser, Door_ConfigKeywords);
   in_door = 0;
   while (NuFParGetLine(parser) != 0) {
     if (NuFParGetWord(parser) == 0) {
@@ -290,7 +328,7 @@ void Doors_Configure(WORLDINFO_s *world, char *config) {
       door->name[0] = '\0';
       door->camera_spline_name[0] = '\0';
       door->spline = NULL;
-      door->pos = v000;
+      door->pos = g_unk00ab056c.v000_2;
       door->radius = 1.0f;
       door->normal = v001;
       door->level = -1;
@@ -375,9 +413,6 @@ void Door_SetCutCam(DOOR_s *door) {
   Door_CutLookAtPlayers = door->flags & 2;
 }
 
-// GLOBAL: LEGOBATMAN 0x00ab3710
-extern PLAYERSTARTENTRY PlayerStart[8];
-
 #include "../batman/leveldata_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca894
@@ -454,9 +489,8 @@ struct Unk009ca958 {
   u8 pad2801[0x2e90 - 0x2801];
 };
 
-struct LEVELPROGRESS_s;
 // GLOBAL: LEGOBATMAN 0x009ca958
-extern LEVELPROGRESS_s *LevelProgressData;
+extern LEVELPROGRESS *LevelProgressData;
 
 i32 InStory(void);
 
@@ -490,12 +524,12 @@ i32 StartDoorPositions(void) {
             i32 k = i * 2 + 4;
             if (door->spline->length > k + 1) {
               nuvec_s tmp;
-              PlayerStart[i].pos = &door->spline->pts[k];
-              NuVecSub(&tmp, &door->spline->pts[k + 1], PlayerStart[i].pos);
-              PlayerStart[i].angle = NuAtan2D(tmp.x, tmp.z);
+              PlayerStart.f_0[i].pos = &door->spline->pts[k];
+              NuVecSub(&tmp, &door->spline->pts[k + 1], PlayerStart.f_0[i].pos);
+              PlayerStart.f_0[i].angle = NuAtan2D(tmp.x, tmp.z);
             } else {
-              PlayerStart[i].pos = PlayerStart[i - 1].pos;
-              PlayerStart[i].angle = PlayerStart[i - 1].angle;
+              PlayerStart.f_0[i].pos = PlayerStart.f_0[i - 1].pos;
+              PlayerStart.f_0[i].angle = PlayerStart.f_0[i - 1].angle;
             }
           }
           Door_Start = 1;
@@ -564,27 +598,17 @@ struct AREADATA_s {
 };
 
 // Per-player state at 0x00ab3661, stride 0x14.
-struct Unk3661Entry {
-  u8 value;
-  u8 flag;
-  u8 pad2[0x12];
-};
-
 struct AISYS_s;
 struct GAMECAMERA_s;
 struct Unk5f8e80View;
 
 typedef void (*DoorCallback)(WORLDINFO_s *world, DOOR_s *door);
 
-// GLOBAL: LEGOBATMAN 0x00ab3661
-extern Unk3661Entry g_unk00ab3661[8];
 struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca89c
 extern LEVELDATA_s *NewLData;
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;
-// GLOBAL: LEGOBATMAN 0x00ab084c
-extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x00ab089c
 extern i32 ResetBits;
 // GLOBAL: LEGOBATMAN 0x00acafd0
@@ -594,7 +618,7 @@ DOOR_s *g_unk00acaff8;
 // GLOBAL: LEGOBATMAN 0x00acb070
 i32 g_unk00acb070;
 // GLOBAL: LEGOBATMAN 0x00acb084
-extern DoorCallback g_unk00acb084;
+void *g_unk00acb084;
 // GLOBAL: LEGOBATMAN 0x00acb7a8
 extern void *g_unk00acb7a8;
 
@@ -708,8 +732,8 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
       NewGameMode();
       for (i = 0; i < 8; i++) {
         if (Player[i] != NULL) {
-          g_unk00ab3661[i].flag = Player[i]->b131c == 1;
-          g_unk00ab3661[i].value = Player[i]->b257 ? 4 : Player[i]->b1322;
+          PlayerProgress[i].f_a = Player[i]->b131c == 1;
+          PlayerProgress[i].f_9 = Player[i]->b257 ? 4 : Player[i]->b1322;
         }
       }
       g_unk00acb070 = 1;
@@ -729,8 +753,8 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
     }
   }
   g_unk00acaff8 = door;
-  if (g_unk00acb084 != NULL) {
-    g_unk00acb084(world, door);
+  if ((*(DoorCallback *)&g_unk00acb084) != NULL) {
+    (*(DoorCallback *)&g_unk00acb084)(world, door);
   }
 }
 
@@ -1023,13 +1047,17 @@ struct MINICAM_s {
   f32 time; // 0x1b4
 };
 
-// GLOBAL: LEGOBATMAN 0x00acb4b8
-extern MINICAM_s Minicam;
+// GLOBAL: LEGOBATMAN 0x00acb130
+MiniCam_vars MiniCam;
 
 // FUNCTION: LEGOBATMAN 0x006163b0
 void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add) {
-  if (add != 0 && add->id != -1 && Minicam.subtitle_count < 8) {
-    MINICAM_SUBTITLE_s *sub = &Minicam.subtitles[Minicam.subtitle_count];
+  if (add != 0 && add->id != -1 &&
+      (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).subtitle_count < 8) {
+    MINICAM_SUBTITLE_s *sub =
+        &(*(MINICAM_s *)((u8 *)&MiniCam + 0x388))
+             .subtitles[(*(MINICAM_s *)((u8 *)&MiniCam + 0x388))
+                            .subtitle_count];
     sub->id = add->id;
     sub->b2 = add->r;
     sub->b3 = add->g;
@@ -1038,11 +1066,11 @@ void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add) {
     sub->b6 = add->align;
     sub->id = add->id;
     if (add->flags & 1)
-      sub->start = add->start + Minicam.time;
+      sub->start = add->start + (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time;
     else
       sub->start = add->start;
     if (add->flags & 2)
-      sub->end = add->end + Minicam.time;
+      sub->end = add->end + (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time;
     else
       sub->end = add->end;
     sub->f10[0] = add->x;
@@ -1051,7 +1079,7 @@ void Minicam_AddSubtitle(const MINICAM_ADDSUBTITLE_s *add) {
     sub->f10[3] = add->scale_y;
     sub->f10[4] = add->fit_width;
     sub->f10[5] = add->fade_time;
-    Minicam.subtitle_count++;
+    (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).subtitle_count++;
   }
 }
 
@@ -1251,142 +1279,283 @@ typedef union MINICAM { // size 0x540
   MINICAM_COMMAND duplicate_search[33];
 } MINICAM;
 
-// GLOBAL: LEGOBATMAN 0x00acb130
-extern MINICAM MiniCam;
-
 // from saga-pc legoapi/minicamcut.cpp
 // FUNCTION: LEGOBATMAN 0x00616470
 void Minicam_AddCommand(i32 type, f32 duration, i32 argument, void *target,
                         NUVEC position) {
   if (type == MINICAM_COMMAND_MODE || type == MINICAM_COMMAND_EASING) {
     i32 i;
-    for (i = MiniCam.command_count; i >= 0; --i) {
-      if (MiniCam.duplicate_search[i].type == type) {
-        if (MiniCam.duplicate_search[i].argument == argument) {
+    for (i = (*(MINICAM *)&MiniCam).command_count; i >= 0; --i) {
+      if ((*(MINICAM *)&MiniCam).duplicate_search[i].type == type) {
+        if ((*(MINICAM *)&MiniCam).duplicate_search[i].argument == argument) {
           return;
         }
         i = -1;
       }
     }
   }
-  if (MiniCam.command_count == 32) {
+  if ((*(MINICAM *)&MiniCam).command_count == 32) {
     return;
   }
   switch (type) {
   case MINICAM_COMMAND_START:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_START;
-    MiniCam.commands[MiniCam.command_count].duration = duration;
-    MiniCam.commands[MiniCam.command_count].argument = 0;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_START;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = duration;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = 0;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_END_TIME:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_END_TIME;
-    MiniCam.commands[MiniCam.command_count].duration = duration;
-    MiniCam.commands[MiniCam.command_count].argument = 0;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_END_TIME;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = duration;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = 0;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_BLEND:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_BLEND;
-    MiniCam.commands[MiniCam.command_count].duration = duration;
-    MiniCam.commands[MiniCam.command_count].argument = 0;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_BLEND;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = duration;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = 0;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_HOLD:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_HOLD;
-    MiniCam.commands[MiniCam.command_count].duration = duration;
-    MiniCam.commands[MiniCam.command_count].argument = 0;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_HOLD;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = duration;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = 0;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_MODE:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_MODE;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = argument;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_MODE;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = argument;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_EASING:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_EASING;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = argument;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_EASING;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = argument;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_FOCUS:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_FOCUS;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = 0;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = (NUVEC *)target;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_FOCUS;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = 0;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = (NUVEC *)target;
     break;
   case MINICAM_COMMAND_DISTANCE:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_DISTANCE;
-    MiniCam.commands[MiniCam.command_count].duration = duration;
-    MiniCam.commands[MiniCam.command_count].argument = 0;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_DISTANCE;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = duration;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = 0;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_PITCH:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_PITCH;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = argument;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_PITCH;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = argument;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_YAW:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_YAW;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = argument;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_YAW;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = argument;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_ROLL:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_ROLL;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = argument;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_ROLL;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = argument;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_POSITION:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_POSITION;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = 0;
-    MiniCam.commands[MiniCam.command_count].position = position;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_POSITION;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = 0;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = position;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_PITCH_RATE:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_PITCH_RATE;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = argument;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_PITCH_RATE;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = argument;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_YAW_RATE:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_YAW_RATE;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = argument;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_YAW_RATE;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = argument;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_ROLL_RATE:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_ROLL_RATE;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = argument;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = NULL;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_ROLL_RATE;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = argument;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = NULL;
     break;
   case MINICAM_COMMAND_SPLINE:
-    MiniCam.commands[MiniCam.command_count].type = MINICAM_COMMAND_SPLINE;
-    MiniCam.commands[MiniCam.command_count].duration = 0.0f;
-    MiniCam.commands[MiniCam.command_count].argument = 0;
-    MiniCam.commands[MiniCam.command_count].position = v000;
-    MiniCam.commands[MiniCam.command_count].target = (NUVEC *)target;
+    (*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count].type =
+        MINICAM_COMMAND_SPLINE;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .duration = 0.0f;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .argument = 0;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .position = g_unk00ab056c.v000_2;
+    (*(MINICAM *)&MiniCam)
+        .commands[(*(MINICAM *)&MiniCam).command_count]
+        .target = (NUVEC *)target;
     break;
   }
-  ++MiniCam.command_count;
+  ++(*(MINICAM *)&MiniCam).command_count;
 }
 
 #define MINICAM_MODE_SPLINE 2
@@ -1407,19 +1576,25 @@ extern char **TTab;
 // Draws the active minicam subtitles (saga-pc CutScene_DrawSubtitles shape).
 // FUNCTION: LEGOBATMAN 0x00616870
 void FUN_00616870(void) {
-  for (i32 i = 0; i < Minicam.subtitle_count; ++i) {
-    MINICAM_SUBTITLE_s *sub = &Minicam.subtitles[i];
-    if (sub->id != -1 && Minicam.time >= sub->start &&
-        Minicam.time <= sub->end) {
+  for (i32 i = 0; i < (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).subtitle_count;
+       ++i) {
+    MINICAM_SUBTITLE_s *sub =
+        &(*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).subtitles[i];
+    if (sub->id != -1 &&
+        (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time >= sub->start &&
+        (*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time <= sub->end) {
       f32 alpha = 1.0f;
       if (sub->f10[5] > 0.0f) {
         f32 fade = sub->start + sub->f10[5];
-        if (Minicam.time < fade) {
-          alpha = (Minicam.time - sub->start) / (fade - sub->start);
+        if ((*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time < fade) {
+          alpha = ((*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time - sub->start) /
+                  (fade - sub->start);
         } else {
           fade = sub->end - sub->f10[5];
-          if (Minicam.time > fade) {
-            alpha = 1.0f - (Minicam.time - fade) / (sub->end - fade);
+          if ((*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time > fade) {
+            alpha =
+                1.0f - ((*(MINICAM_s *)((u8 *)&MiniCam + 0x388)).time - fade) /
+                           (sub->end - fade);
           }
         }
       }
@@ -1435,15 +1610,18 @@ void FUN_00616870(void) {
 void MiniCam_ChangeMode(i32 mode) {
   if (mode == MINICAM_MODE_FOLLOW) {
     NUVEC delta;
-    MiniCam.distance = NuVecDist(&MiniCam.target, &MiniCam.position, &delta);
-    FindAnglesXY(&delta, &MiniCam.pitch, &MiniCam.yaw);
-    MiniCam.yaw += 0x8000;
-    MiniCam.pitch = -MiniCam.pitch;
-    MiniCam.mode = MINICAM_MODE_FOLLOW;
+    (*(MINICAM *)&MiniCam).distance =
+        NuVecDist(&(*(MINICAM *)&MiniCam).target,
+                  &(*(MINICAM *)&MiniCam).position, &delta);
+    FindAnglesXY(&delta, &(*(MINICAM *)&MiniCam).pitch,
+                 &(*(MINICAM *)&MiniCam).yaw);
+    (*(MINICAM *)&MiniCam).yaw += 0x8000;
+    (*(MINICAM *)&MiniCam).pitch = -(*(MINICAM *)&MiniCam).pitch;
+    (*(MINICAM *)&MiniCam).mode = MINICAM_MODE_FOLLOW;
   } else if (mode == MINICAM_MODE_STATIC) {
-    MiniCam.mode = MINICAM_MODE_STATIC;
+    (*(MINICAM *)&MiniCam).mode = MINICAM_MODE_STATIC;
   } else if (mode == MINICAM_MODE_SPLINE) {
-    MiniCam.mode = MINICAM_MODE_SPLINE;
+    (*(MINICAM *)&MiniCam).mode = MINICAM_MODE_SPLINE;
   }
 }
 
@@ -1455,13 +1633,13 @@ extern f32 FRAMETIME;
 // from saga-pc legoapi/minicamcut.cpp
 // FUNCTION: LEGOBATMAN 0x00616a50
 void Minicam_AddDeltas(float duration) {
-  f32 fraction = NuFdiv(MiniCam.delta_time, duration);
+  f32 fraction = NuFdiv((*(MINICAM *)&MiniCam).delta_time, duration);
   if (fraction < 0.0f) {
     fraction = 0.0f;
   } else if (fraction > 1.0f) {
     fraction = 1.0f;
   }
-  switch (MiniCam.easing) {
+  switch ((*(MINICAM *)&MiniCam).easing) {
   case 1:
     fraction = NuCosApprox((i32)(fraction * 16384.0f + 32768.0f)) + 1.0f;
     break;
@@ -1487,50 +1665,72 @@ void Minicam_AddDeltas(float duration) {
     }
     break;
   }
-  if (MiniCam.mode == MINICAM_MODE_FOLLOW) {
-    i32 pitch_delta = RotDiff(MiniCam.start_pitch, MiniCam.target_pitch);
-    i32 yaw_delta = RotDiff(MiniCam.start_yaw, MiniCam.target_yaw);
-    i32 roll_delta = RotDiff(MiniCam.start_roll, MiniCam.target_roll);
-    MiniCam.pitch = SeekRot(
-        MiniCam.pitch, (u16)(i32)(MiniCam.start_pitch + pitch_delta * fraction),
+  if ((*(MINICAM *)&MiniCam).mode == MINICAM_MODE_FOLLOW) {
+    i32 pitch_delta = RotDiff((*(MINICAM *)&MiniCam).start_pitch,
+                              (*(MINICAM *)&MiniCam).target_pitch);
+    i32 yaw_delta = RotDiff((*(MINICAM *)&MiniCam).start_yaw,
+                            (*(MINICAM *)&MiniCam).target_yaw);
+    i32 roll_delta = RotDiff((*(MINICAM *)&MiniCam).start_roll,
+                             (*(MINICAM *)&MiniCam).target_roll);
+    (*(MINICAM *)&MiniCam).pitch = SeekRot(
+        (*(MINICAM *)&MiniCam).pitch,
+        (u16)(i32)((*(MINICAM *)&MiniCam).start_pitch + pitch_delta * fraction),
         10.0f);
-    MiniCam.yaw =
-        SeekRot(MiniCam.yaw,
-                (u16)(i32)(MiniCam.start_yaw + yaw_delta * fraction), 10.0f);
-    MiniCam.roll =
-        SeekRot(MiniCam.roll,
-                (u16)(i32)(MiniCam.start_roll + roll_delta * fraction), 10.0f);
-    MiniCam.distance =
-        (MiniCam.target_distance - MiniCam.start_distance) * fraction +
-        MiniCam.start_distance;
-  } else if (MiniCam.mode == MINICAM_MODE_STATIC) {
-    MiniCam.position.x += MiniCam.position_velocity.x * FRAMETIME;
-    MiniCam.position.y += MiniCam.position_velocity.y * FRAMETIME;
-    MiniCam.position.z += MiniCam.position_velocity.z * FRAMETIME;
-  } else if (MiniCam.mode == MINICAM_MODE_SPLINE) {
-    PointAlongSpline(MiniCam.position_spline, fraction, &MiniCam.position, NULL,
-                     NULL, 0);
+    (*(MINICAM *)&MiniCam).yaw = SeekRot(
+        (*(MINICAM *)&MiniCam).yaw,
+        (u16)(i32)((*(MINICAM *)&MiniCam).start_yaw + yaw_delta * fraction),
+        10.0f);
+    (*(MINICAM *)&MiniCam).roll = SeekRot(
+        (*(MINICAM *)&MiniCam).roll,
+        (u16)(i32)((*(MINICAM *)&MiniCam).start_roll + roll_delta * fraction),
+        10.0f);
+    (*(MINICAM *)&MiniCam).distance = ((*(MINICAM *)&MiniCam).target_distance -
+                                       (*(MINICAM *)&MiniCam).start_distance) *
+                                          fraction +
+                                      (*(MINICAM *)&MiniCam).start_distance;
+  } else if ((*(MINICAM *)&MiniCam).mode == MINICAM_MODE_STATIC) {
+    (*(MINICAM *)&MiniCam).position.x +=
+        (*(MINICAM *)&MiniCam).position_velocity.x * FRAMETIME;
+    (*(MINICAM *)&MiniCam).position.y +=
+        (*(MINICAM *)&MiniCam).position_velocity.y * FRAMETIME;
+    (*(MINICAM *)&MiniCam).position.z +=
+        (*(MINICAM *)&MiniCam).position_velocity.z * FRAMETIME;
+  } else if ((*(MINICAM *)&MiniCam).mode == MINICAM_MODE_SPLINE) {
+    PointAlongSpline((*(MINICAM *)&MiniCam).position_spline, fraction,
+                     &(*(MINICAM *)&MiniCam).position, NULL, NULL, 0);
   }
-  MiniCam.focus_offset.x -= MiniCam.focus_velocity.x * FRAMETIME;
-  MiniCam.focus_offset.y -= MiniCam.focus_velocity.y * FRAMETIME;
-  MiniCam.focus_offset.z -= MiniCam.focus_velocity.z * FRAMETIME;
-  if (MiniCam.focus != NULL) {
+  (*(MINICAM *)&MiniCam).focus_offset.x -=
+      (*(MINICAM *)&MiniCam).focus_velocity.x * FRAMETIME;
+  (*(MINICAM *)&MiniCam).focus_offset.y -=
+      (*(MINICAM *)&MiniCam).focus_velocity.y * FRAMETIME;
+  (*(MINICAM *)&MiniCam).focus_offset.z -=
+      (*(MINICAM *)&MiniCam).focus_velocity.z * FRAMETIME;
+  if ((*(MINICAM *)&MiniCam).focus != NULL) {
     NUVEC target;
-    NuVecAdd(&target, MiniCam.focus, &MiniCam.focus_offset);
-    MiniCam.target.x = SeekLinearF(MiniCam.target.x, target.x, 10.0f);
-    MiniCam.target.y = SeekLinearF(MiniCam.target.y, target.y, 10.0f);
-    MiniCam.target.z = SeekLinearF(MiniCam.target.z, target.z, 10.0f);
+    NuVecAdd(&target, (*(MINICAM *)&MiniCam).focus,
+             &(*(MINICAM *)&MiniCam).focus_offset);
+    (*(MINICAM *)&MiniCam).target.x =
+        SeekLinearF((*(MINICAM *)&MiniCam).target.x, target.x, 10.0f);
+    (*(MINICAM *)&MiniCam).target.y =
+        SeekLinearF((*(MINICAM *)&MiniCam).target.y, target.y, 10.0f);
+    (*(MINICAM *)&MiniCam).target.z =
+        SeekLinearF((*(MINICAM *)&MiniCam).target.z, target.z, 10.0f);
   }
 }
 
 // from saga-pc legoapi/minicamcut.cpp
 // FUNCTION: LEGOBATMAN 0x00616ed0
 void Minicam_ClearDeltas(void) {
-  MiniCam.start_distance = MiniCam.target_distance = MiniCam.distance;
-  MiniCam.start_pitch = MiniCam.target_pitch = MiniCam.pitch;
-  MiniCam.start_yaw = MiniCam.target_yaw = MiniCam.yaw;
-  MiniCam.start_roll = MiniCam.target_roll = MiniCam.roll;
-  MiniCam.focus_offset = MiniCam.focus_velocity = v000;
+  (*(MINICAM *)&MiniCam).start_distance =
+      (*(MINICAM *)&MiniCam).target_distance = (*(MINICAM *)&MiniCam).distance;
+  (*(MINICAM *)&MiniCam).start_pitch = (*(MINICAM *)&MiniCam).target_pitch =
+      (*(MINICAM *)&MiniCam).pitch;
+  (*(MINICAM *)&MiniCam).start_yaw = (*(MINICAM *)&MiniCam).target_yaw =
+      (*(MINICAM *)&MiniCam).yaw;
+  (*(MINICAM *)&MiniCam).start_roll = (*(MINICAM *)&MiniCam).target_roll =
+      (*(MINICAM *)&MiniCam).roll;
+  (*(MINICAM *)&MiniCam).focus_offset = (*(MINICAM *)&MiniCam).focus_velocity =
+      g_unk00ab056c.v000_2;
 }
 
 #include <string.h>
@@ -1540,31 +1740,45 @@ void Minicam_ClearDeltas(void) {
 void Minicam_ResetForNextCommand(void) {
   i32 i;
   Minicam_ClearDeltas();
-  for (i = 0; MiniCam.current_command + i + 1 < MiniCam.command_count; i++) {
-    MiniCam.commands[i] = MiniCam.commands[MiniCam.current_command + i + 1];
+  for (i = 0; (*(MINICAM *)&MiniCam).current_command + i + 1 <
+              (*(MINICAM *)&MiniCam).command_count;
+       i++) {
+    (*(MINICAM *)&MiniCam).commands[i] =
+        (*(MINICAM *)&MiniCam)
+            .commands[(*(MINICAM *)&MiniCam).current_command + i + 1];
   }
-  MiniCam.command_count = (u8)i;
-  memset(&MiniCam.commands[MiniCam.command_count], 0,
-         (32 - MiniCam.command_count) * sizeof(MINICAM_COMMAND));
-  MiniCam.current_command = 0;
-  MiniCam.delta_time = 0.0f;
+  (*(MINICAM *)&MiniCam).command_count = (u8)i;
+  memset(&(*(MINICAM *)&MiniCam).commands[(*(MINICAM *)&MiniCam).command_count],
+         0,
+         (32 - (*(MINICAM *)&MiniCam).command_count) * sizeof(MINICAM_COMMAND));
+  (*(MINICAM *)&MiniCam).current_command = 0;
+  (*(MINICAM *)&MiniCam).delta_time = 0.0f;
 }
 
 // FUNCTION: LEGOBATMAN 0x00617010
-void FUN_00617010(void) { memset(&MiniCam, 0, sizeof(MiniCam)); }
+void FUN_00617010(void) {
+  memset(&(*(MINICAM *)&MiniCam), 0, sizeof((*(MINICAM *)&MiniCam)));
+}
 
+// GLOBAL: LEGOBATMAN 0x00acb10c
 i16 ObstacleCamRotZ;
 
 // from saga-pc legoapi/minicamcut.cpp
 // FUNCTION: LEGOBATMAN 0x00617030
 void Minicam_CalcCamPos(void) {
-  if (MiniCam.mode == MINICAM_MODE_FOLLOW) {
-    MiniCam.position.y = MiniCam.position.x = 0.0f;
-    MiniCam.position.z = MiniCam.distance;
-    NuVecRotateX(&MiniCam.position, &MiniCam.position, MiniCam.pitch);
-    NuVecRotateY(&MiniCam.position, &MiniCam.position, MiniCam.yaw);
-    ObstacleCamRotZ = MiniCam.roll;
-    NuVecAdd(&MiniCam.position, &MiniCam.position, &MiniCam.target);
+  if ((*(MINICAM *)&MiniCam).mode == MINICAM_MODE_FOLLOW) {
+    (*(MINICAM *)&MiniCam).position.y = (*(MINICAM *)&MiniCam).position.x =
+        0.0f;
+    (*(MINICAM *)&MiniCam).position.z = (*(MINICAM *)&MiniCam).distance;
+    NuVecRotateX(&(*(MINICAM *)&MiniCam).position,
+                 &(*(MINICAM *)&MiniCam).position,
+                 (*(MINICAM *)&MiniCam).pitch);
+    NuVecRotateY(&(*(MINICAM *)&MiniCam).position,
+                 &(*(MINICAM *)&MiniCam).position, (*(MINICAM *)&MiniCam).yaw);
+    // GLOBAL: LEGOBATMAN 0x00acb10c
+    ObstacleCamRotZ = (*(MINICAM *)&MiniCam).roll;
+    NuVecAdd(&(*(MINICAM *)&MiniCam).position, &(*(MINICAM *)&MiniCam).position,
+             &(*(MINICAM *)&MiniCam).target);
   }
 }
 
@@ -1592,8 +1806,8 @@ f32 g_unk00acb108;
 f32 ObstacleCamBlendOutTime;
 // GLOBAL: LEGOBATMAN 0x00acb690
 f32 ObstacleCamTime;
-i32 ObstacleCamSpl;
-u16 g_unk00acb10c;
+struct Unk41a080Spline;
+Unk41a080Spline *ObstacleCamSpl;
 u8 g_unk00acb10e;
 nuvec_s *g_unk00acb694p;
 nuvec_s *g_unk00acb698p;
@@ -1608,9 +1822,10 @@ void FUN_006170b0(i32 a0, f32 a1, f32 a2, f32 a3, f32 a4, i32 a5, i32 a6) {
     ObstacleCamEnd = a2;
     i32 v = VehicleArea != 0 ? 0 : a6;
     ObstacleCamTime = 0.0f;
-    (*(i32 *)&ObstacleCamSpl) = a0;
+    ObstacleCamSpl = (Unk41a080Spline *)a0;
     g_unk00acb108 = a3;
-    g_unk00acb10c = 0;
+    // GLOBAL: LEGOBATMAN 0x00acb10c
+    ObstacleCamRotZ = 0;
     ObstacleCamBlendOutTime = a4;
     (*(i32 *)&g_unk00acb694p) = 0;
     (*(i32 *)&g_unk00acb698p) = 0;
@@ -1647,7 +1862,7 @@ void Door_SetCamState(nuvec_s *camera, nuvec_s *target, i32 target_guid,
   g_unk00acb120.w2 = 0xc;
   g_unk00acb120.pts = g_unk00acb670;
   g_unk00acb120.v = target_guid;
-  memset(&MiniCam, 0, sizeof(MiniCam));
+  memset(&(*(MINICAM *)&MiniCam), 0, sizeof((*(MINICAM *)&MiniCam)));
   if (camera != NULL) {
     g_unk00acb670[0] = *camera;
   }
@@ -1669,34 +1884,41 @@ extern i32 MiniCutCam;
 // TCS Minicam_Update.
 // FUNCTION: LEGOBATMAN 0x00617280
 void Minicam_Update(void) {
-  f32 distance = MiniCam.distance;
-  i32 pitch = MiniCam.pitch;
-  i32 yaw = MiniCam.yaw;
-  i32 roll = MiniCam.roll;
+  f32 distance = (*(MINICAM *)&MiniCam).distance;
+  i32 pitch = (*(MINICAM *)&MiniCam).pitch;
+  i32 yaw = (*(MINICAM *)&MiniCam).yaw;
+  i32 roll = (*(MINICAM *)&MiniCam).roll;
   i32 pitch_rate = 0;
   i32 yaw_rate = 0;
   i32 roll_rate = 0;
-  NUVEC *focus = MiniCam.focus;
-  NUVEC position = MiniCam.position;
+  NUVEC *focus = (*(MINICAM *)&MiniCam).focus;
+  NUVEC position = (*(MINICAM *)&MiniCam).position;
   f32 command_duration = 0.0f;
   i32 type;
   i32 done = 0;
 
-  while (!done && MiniCam.current_command < MiniCam.command_count) {
-    switch (MiniCam.commands[MiniCam.current_command].type) {
+  while (!done && (*(MINICAM *)&MiniCam).current_command <
+                      (*(MINICAM *)&MiniCam).command_count) {
+    switch ((*(MINICAM *)&MiniCam)
+                .commands[(*(MINICAM *)&MiniCam).current_command]
+                .type) {
     case 0:
       return;
     case 1:
     case 3:
     case 4:
-      command_duration = MiniCam.commands[MiniCam.current_command].duration;
+      command_duration = (*(MINICAM *)&MiniCam)
+                             .commands[(*(MINICAM *)&MiniCam).current_command]
+                             .duration;
       done = 1;
       break;
     case 2:
       done = 1;
       break;
     case 5:
-      command_duration = MiniCam.commands[MiniCam.current_command].duration;
+      command_duration = (*(MINICAM *)&MiniCam)
+                             .commands[(*(MINICAM *)&MiniCam).current_command]
+                             .duration;
       Minicam_ClearDeltas();
       done = 1;
       break;
@@ -1705,82 +1927,109 @@ void Minicam_Update(void) {
       i32 old_yaw;
       i32 old_roll;
       f32 old_distance;
-      MiniCam_ChangeMode(MiniCam.commands[MiniCam.current_command].argument);
-      MiniCam.target_pitch = pitch_rate == 0 ? pitch : (i32)(pitch_rate * 0.0);
-      MiniCam.start_pitch = MiniCam.pitch;
-      old_yaw = MiniCam.target_yaw;
-      old_roll = MiniCam.target_roll;
-      old_distance = MiniCam.target_distance;
-      target_pitch = MiniCam.target_pitch;
+      MiniCam_ChangeMode((*(MINICAM *)&MiniCam)
+                             .commands[(*(MINICAM *)&MiniCam).current_command]
+                             .argument);
+      (*(MINICAM *)&MiniCam).target_pitch =
+          pitch_rate == 0 ? pitch : (i32)(pitch_rate * 0.0);
+      (*(MINICAM *)&MiniCam).start_pitch = (*(MINICAM *)&MiniCam).pitch;
+      old_yaw = (*(MINICAM *)&MiniCam).target_yaw;
+      old_roll = (*(MINICAM *)&MiniCam).target_roll;
+      old_distance = (*(MINICAM *)&MiniCam).target_distance;
+      target_pitch = (*(MINICAM *)&MiniCam).target_pitch;
       Minicam_ClearDeltas();
       if (target_pitch == pitch) {
-        pitch = MiniCam.target_pitch;
+        pitch = (*(MINICAM *)&MiniCam).target_pitch;
       }
       if (old_yaw == yaw) {
-        yaw = MiniCam.target_yaw;
+        yaw = (*(MINICAM *)&MiniCam).target_yaw;
       }
       if (old_roll == roll) {
-        roll = MiniCam.target_roll;
+        roll = (*(MINICAM *)&MiniCam).target_roll;
       }
       if (old_distance == distance) {
-        distance = MiniCam.target_distance;
+        distance = (*(MINICAM *)&MiniCam).target_distance;
       }
-      ++MiniCam.current_command;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     }
     case 7:
-      MiniCam.easing = MiniCam.commands[MiniCam.current_command].argument;
-      ++MiniCam.current_command;
+      (*(MINICAM *)&MiniCam).easing =
+          (*(MINICAM *)&MiniCam)
+              .commands[(*(MINICAM *)&MiniCam).current_command]
+              .argument;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 8:
-      focus = MiniCam.commands[MiniCam.current_command].target;
-      ++MiniCam.current_command;
+      focus = (*(MINICAM *)&MiniCam)
+                  .commands[(*(MINICAM *)&MiniCam).current_command]
+                  .target;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 9:
-      distance = MiniCam.commands[MiniCam.current_command].duration;
-      ++MiniCam.current_command;
+      distance = (*(MINICAM *)&MiniCam)
+                     .commands[(*(MINICAM *)&MiniCam).current_command]
+                     .duration;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 10:
-      pitch = MiniCam.commands[MiniCam.current_command].argument;
-      ++MiniCam.current_command;
+      pitch = (*(MINICAM *)&MiniCam)
+                  .commands[(*(MINICAM *)&MiniCam).current_command]
+                  .argument;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 11:
-      yaw = MiniCam.commands[MiniCam.current_command].argument;
-      ++MiniCam.current_command;
+      yaw = (*(MINICAM *)&MiniCam)
+                .commands[(*(MINICAM *)&MiniCam).current_command]
+                .argument;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 12:
-      roll = MiniCam.commands[MiniCam.current_command].argument;
-      ++MiniCam.current_command;
+      roll = (*(MINICAM *)&MiniCam)
+                 .commands[(*(MINICAM *)&MiniCam).current_command]
+                 .argument;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 13:
-      pitch_rate = MiniCam.commands[MiniCam.current_command].argument;
-      ++MiniCam.current_command;
+      pitch_rate = (*(MINICAM *)&MiniCam)
+                       .commands[(*(MINICAM *)&MiniCam).current_command]
+                       .argument;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 14:
-      yaw_rate = MiniCam.commands[MiniCam.current_command].argument;
-      ++MiniCam.current_command;
+      yaw_rate = (*(MINICAM *)&MiniCam)
+                     .commands[(*(MINICAM *)&MiniCam).current_command]
+                     .argument;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 15:
-      roll_rate = MiniCam.commands[MiniCam.current_command].argument;
-      ++MiniCam.current_command;
+      roll_rate = (*(MINICAM *)&MiniCam)
+                      .commands[(*(MINICAM *)&MiniCam).current_command]
+                      .argument;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 16:
-      position = MiniCam.commands[MiniCam.current_command].position;
-      ++MiniCam.current_command;
+      position = (*(MINICAM *)&MiniCam)
+                     .commands[(*(MINICAM *)&MiniCam).current_command]
+                     .position;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     case 17:
-      MiniCam.position_spline =
-          (NUGSPLINE *)MiniCam.commands[MiniCam.current_command].target;
-      ++MiniCam.current_command;
+      (*(MINICAM *)&MiniCam).position_spline =
+          (NUGSPLINE *)(*(MINICAM *)&MiniCam)
+              .commands[(*(MINICAM *)&MiniCam).current_command]
+              .target;
+      ++(*(MINICAM *)&MiniCam).current_command;
       break;
     default:
-      ++MiniCam.current_command;
+      ++(*(MINICAM *)&MiniCam).current_command;
       return;
     }
   }
 
-  MiniCam.elapsed_time += FRAMETIME;
-  if (MiniCam.duration != 0.0f && MiniCam.elapsed_time > MiniCam.duration) {
+  (*(MINICAM *)&MiniCam).elapsed_time += FRAMETIME;
+  if ((*(MINICAM *)&MiniCam).duration != 0.0f &&
+      (*(MINICAM *)&MiniCam).elapsed_time > (*(MINICAM *)&MiniCam).duration) {
     Minicam_AddDeltas(command_duration);
     Minicam_CalcCamPos();
     ObstacleCamEnd = 0.0f;
@@ -1793,32 +2042,37 @@ void Minicam_Update(void) {
     }
     return;
   }
-  if (MiniCam.current_command >= MiniCam.command_count) {
+  if ((*(MINICAM *)&MiniCam).current_command >=
+      (*(MINICAM *)&MiniCam).command_count) {
     Minicam_AddDeltas(1000000000.0f);
     Minicam_CalcCamPos();
     return;
   }
-  type = MiniCam.commands[MiniCam.current_command].type;
+  type = (*(MINICAM *)&MiniCam)
+             .commands[(*(MINICAM *)&MiniCam).current_command]
+             .type;
   if (type == 1) {
-    if (MiniCam.delta_time < command_duration) {
-      MiniCam.delta_time += FRAMETIME;
+    if ((*(MINICAM *)&MiniCam).delta_time < command_duration) {
+      (*(MINICAM *)&MiniCam).delta_time += FRAMETIME;
     } else {
       NUVEC delta;
-      MiniCam.distance = NuVecDist(&((ObsCamGameCamView *)GameCam)->fe8,
-                                   MiniCam.focus, &delta);
-      MiniCam.start_distance = MiniCam.distance;
-      MiniCam.pitch = ((ObsCamGameCamView *)GameCam)->f1f8 + 0x8000;
-      MiniCam.start_pitch = MiniCam.pitch;
-      MiniCam.yaw = ((ObsCamGameCamView *)GameCam)->f1fc;
-      MiniCam.start_yaw = MiniCam.yaw;
-      MiniCam.position = ((ObsCamGameCamView *)GameCam)->f11c;
+      (*(MINICAM *)&MiniCam).distance =
+          NuVecDist(&((ObsCamGameCamView *)GameCam)->fe8,
+                    (*(MINICAM *)&MiniCam).focus, &delta);
+      (*(MINICAM *)&MiniCam).start_distance = (*(MINICAM *)&MiniCam).distance;
+      (*(MINICAM *)&MiniCam).pitch =
+          ((ObsCamGameCamView *)GameCam)->f1f8 + 0x8000;
+      (*(MINICAM *)&MiniCam).start_pitch = (*(MINICAM *)&MiniCam).pitch;
+      (*(MINICAM *)&MiniCam).yaw = ((ObsCamGameCamView *)GameCam)->f1fc;
+      (*(MINICAM *)&MiniCam).start_yaw = (*(MINICAM *)&MiniCam).yaw;
+      (*(MINICAM *)&MiniCam).position = ((ObsCamGameCamView *)GameCam)->f11c;
       Minicam_ResetForNextCommand();
     }
     return;
   }
   if (type == 3) {
-    if (MiniCam.delta_time < command_duration) {
-      MiniCam.delta_time += FRAMETIME;
+    if ((*(MINICAM *)&MiniCam).delta_time < command_duration) {
+      (*(MINICAM *)&MiniCam).delta_time += FRAMETIME;
       Minicam_AddDeltas(command_duration);
       Minicam_CalcCamPos();
       return;
@@ -1833,51 +2087,57 @@ void Minicam_Update(void) {
     Minicam_ResetForNextCommand();
     return;
   }
-  if (type == 4 && MiniCam.delta_time == 0.0f) {
+  if (type == 4 && (*(MINICAM *)&MiniCam).delta_time == 0.0f) {
     if (command_duration == 0.0f) {
-      MiniCam.focus = focus;
-      MiniCam.distance = distance;
-      MiniCam.focus_offset = v000;
-      MiniCam.position = position;
-      MiniCam.pitch = pitch;
-      MiniCam.yaw = yaw;
-      MiniCam.roll = roll;
+      (*(MINICAM *)&MiniCam).focus = focus;
+      (*(MINICAM *)&MiniCam).distance = distance;
+      (*(MINICAM *)&MiniCam).focus_offset = g_unk00ab056c.v000_2;
+      (*(MINICAM *)&MiniCam).position = position;
+      (*(MINICAM *)&MiniCam).pitch = pitch;
+      (*(MINICAM *)&MiniCam).yaw = yaw;
+      (*(MINICAM *)&MiniCam).roll = roll;
       Minicam_ClearDeltas();
       ((ObsCamGameCamView *)GameCam)->b214 = 0xff;
     } else {
       if (pitch_rate == 0) {
-        MiniCam.target_pitch = pitch;
+        (*(MINICAM *)&MiniCam).target_pitch = pitch;
       } else {
-        MiniCam.target_pitch = (i32)(pitch_rate * command_duration);
+        (*(MINICAM *)&MiniCam).target_pitch =
+            (i32)(pitch_rate * command_duration);
       }
-      MiniCam.start_pitch = MiniCam.pitch;
+      (*(MINICAM *)&MiniCam).start_pitch = (*(MINICAM *)&MiniCam).pitch;
       if (yaw_rate == 0) {
-        MiniCam.target_yaw = yaw;
+        (*(MINICAM *)&MiniCam).target_yaw = yaw;
       } else {
-        MiniCam.target_yaw = (i32)(yaw_rate * command_duration);
+        (*(MINICAM *)&MiniCam).target_yaw = (i32)(yaw_rate * command_duration);
       }
-      MiniCam.start_yaw = MiniCam.yaw;
+      (*(MINICAM *)&MiniCam).start_yaw = (*(MINICAM *)&MiniCam).yaw;
       if (roll_rate == 0) {
-        MiniCam.target_roll = roll;
+        (*(MINICAM *)&MiniCam).target_roll = roll;
       } else {
-        MiniCam.target_roll = (i32)(roll_rate * command_duration);
+        (*(MINICAM *)&MiniCam).target_roll =
+            (i32)(roll_rate * command_duration);
       }
-      MiniCam.target_distance = distance;
-      MiniCam.start_roll = MiniCam.roll;
-      MiniCam.start_distance = MiniCam.distance;
-      if (focus != MiniCam.focus) {
-        NuVecSub(&MiniCam.focus_offset, MiniCam.focus, focus);
-        NuVecScale(&MiniCam.focus_velocity, &MiniCam.focus_offset,
+      (*(MINICAM *)&MiniCam).target_distance = distance;
+      (*(MINICAM *)&MiniCam).start_roll = (*(MINICAM *)&MiniCam).roll;
+      (*(MINICAM *)&MiniCam).start_distance = (*(MINICAM *)&MiniCam).distance;
+      if (focus != (*(MINICAM *)&MiniCam).focus) {
+        NuVecSub(&(*(MINICAM *)&MiniCam).focus_offset,
+                 (*(MINICAM *)&MiniCam).focus, focus);
+        NuVecScale(&(*(MINICAM *)&MiniCam).focus_velocity,
+                   &(*(MINICAM *)&MiniCam).focus_offset,
                    1.0f / command_duration);
-        MiniCam.focus = focus;
+        (*(MINICAM *)&MiniCam).focus = focus;
       }
-      NuVecSub(&MiniCam.position_velocity, &position, &MiniCam.position);
-      NuVecScale(&MiniCam.position_velocity, &MiniCam.position_velocity,
+      NuVecSub(&(*(MINICAM *)&MiniCam).position_velocity, &position,
+               &(*(MINICAM *)&MiniCam).position);
+      NuVecScale(&(*(MINICAM *)&MiniCam).position_velocity,
+                 &(*(MINICAM *)&MiniCam).position_velocity,
                  1.0f / command_duration);
     }
   }
-  MiniCam.delta_time += FRAMETIME;
-  if (MiniCam.delta_time >= command_duration) {
+  (*(MINICAM *)&MiniCam).delta_time += FRAMETIME;
+  if ((*(MINICAM *)&MiniCam).delta_time >= command_duration) {
     Minicam_AddDeltas(command_duration);
     Minicam_ResetForNextCommand();
   } else {
@@ -1896,63 +2156,73 @@ void GameCameraMakeMiniCut3(i32 flags, f32 distance, i32 pitch, i32 yaw,
                             i32 borders, i32 spline, i8 mode, i8 easing) {
   f32 remaining;
   ((ObsCamGameCamView *)GameCam)->f1bc = ((ObsCamGameCamView *)GameCam)->f1c0;
-  MiniCam.borders = borders;
+  (*(MINICAM *)&MiniCam).borders = borders;
   if (flags & 0x200) {
     if ((flags & 0x80) && focus != NULL) {
-      Door_SetCamState(&MiniCam.position, &MiniCam.target, target_guid,
-                       start_time, 1000000000.0f, blend_in_time, 0.0f, 1, 1,
-                       MiniCam.borders);
-      MiniCam.focus = focus;
-      MiniCam.focus_offset = v000;
-      MiniCam.target = *focus;
-      MiniCam.position = *position;
-    } else {
-      Door_SetCamState(&MiniCam.position, NULL, target_guid, start_time,
+      Door_SetCamState(&(*(MINICAM *)&MiniCam).position,
+                       &(*(MINICAM *)&MiniCam).target, target_guid, start_time,
                        1000000000.0f, blend_in_time, 0.0f, 1, 1,
-                       MiniCam.borders);
-      MiniCam.focus = &MiniCam.target;
-      MiniCam.focus_offset = v000;
-      MiniCam.target = v000;
-      MiniCam.position = *position;
+                       (*(MINICAM *)&MiniCam).borders);
+      (*(MINICAM *)&MiniCam).focus = focus;
+      (*(MINICAM *)&MiniCam).focus_offset = g_unk00ab056c.v000_2;
+      (*(MINICAM *)&MiniCam).target = *focus;
+      (*(MINICAM *)&MiniCam).position = *position;
+    } else {
+      Door_SetCamState(&(*(MINICAM *)&MiniCam).position, NULL, target_guid,
+                       start_time, 1000000000.0f, blend_in_time, 0.0f, 1, 1,
+                       (*(MINICAM *)&MiniCam).borders);
+      (*(MINICAM *)&MiniCam).focus = &(*(MINICAM *)&MiniCam).target;
+      (*(MINICAM *)&MiniCam).focus_offset = g_unk00ab056c.v000_2;
+      (*(MINICAM *)&MiniCam).target = g_unk00ab056c.v000_2;
+      (*(MINICAM *)&MiniCam).position = *position;
     }
-    MiniCam.duration = max_time;
-    Minicam_AddCommand(MINICAM_COMMAND_START, blend_in_time, 0, NULL, v000);
+    (*(MINICAM *)&MiniCam).duration = max_time;
+    Minicam_AddCommand(MINICAM_COMMAND_START, blend_in_time, 0, NULL,
+                       g_unk00ab056c.v000_2);
   }
   if ((flags & 0x1c00) == 0) {
     blend_time = 0.0f;
     flags |= 0x800;
   }
   if (flags & 0x80) {
-    Minicam_AddCommand(MINICAM_COMMAND_FOCUS, 0.0f, 0, focus, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_FOCUS, 0.0f, 0, focus,
+                       g_unk00ab056c.v000_2);
   }
   if (flags & 0x100) {
     Minicam_AddCommand(MINICAM_COMMAND_POSITION, 0.0f, 0, NULL, *position);
   } else if (flags & 0x2000) {
-    Minicam_AddCommand(17, 0.0f, 0, (void *)spline, v000);
+    Minicam_AddCommand(17, 0.0f, 0, (void *)spline, g_unk00ab056c.v000_2);
   } else if (flags & 1) {
-    Minicam_AddCommand(MINICAM_COMMAND_DISTANCE, distance, 0, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_DISTANCE, distance, 0, NULL,
+                       g_unk00ab056c.v000_2);
   }
   if (flags & 0x10) {
-    Minicam_AddCommand(MINICAM_COMMAND_PITCH_RATE, 0.0f, pitch, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_PITCH_RATE, 0.0f, pitch, NULL,
+                       g_unk00ab056c.v000_2);
   } else if (flags & 2) {
-    Minicam_AddCommand(MINICAM_COMMAND_PITCH, 0.0f, pitch, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_PITCH, 0.0f, pitch, NULL,
+                       g_unk00ab056c.v000_2);
   }
   if (flags & 0x20) {
-    Minicam_AddCommand(14, 0.0f, yaw, NULL, v000);
+    Minicam_AddCommand(14, 0.0f, yaw, NULL, g_unk00ab056c.v000_2);
   } else if (flags & 4) {
-    Minicam_AddCommand(MINICAM_COMMAND_YAW, 0.0f, yaw, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_YAW, 0.0f, yaw, NULL,
+                       g_unk00ab056c.v000_2);
   }
   if (flags & 0x40) {
-    Minicam_AddCommand(15, 0.0f, roll, NULL, v000);
+    Minicam_AddCommand(15, 0.0f, roll, NULL, g_unk00ab056c.v000_2);
   }
   if (flags & 8) {
-    Minicam_AddCommand(MINICAM_COMMAND_ROLL, 0.0f, roll, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_ROLL, 0.0f, roll, NULL,
+                       g_unk00ab056c.v000_2);
   }
   if (mode != -1) {
-    Minicam_AddCommand(MINICAM_COMMAND_MODE, 0.0f, mode, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_MODE, 0.0f, mode, NULL,
+                       g_unk00ab056c.v000_2);
   }
   if (easing != -1) {
-    Minicam_AddCommand(MINICAM_COMMAND_EASING, 0.0f, easing, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_EASING, 0.0f, easing, NULL,
+                       g_unk00ab056c.v000_2);
   }
   if ((flags & 1) && (flags & 4) && blend_in_time > 0.0f &&
       blend_time == 0.0f) {
@@ -1960,16 +2230,20 @@ void GameCameraMakeMiniCut3(i32 flags, f32 distance, i32 pitch, i32 yaw,
   }
   if ((flags & 0x800) && (flags & 0x1000)) {
     if (hold_time > blend_time) {
-      Minicam_AddCommand(MINICAM_COMMAND_BLEND, blend_time, 0, NULL, v000);
+      Minicam_AddCommand(MINICAM_COMMAND_BLEND, blend_time, 0, NULL,
+                         g_unk00ab056c.v000_2);
       Minicam_AddCommand(MINICAM_COMMAND_HOLD, hold_time - blend_time, 0, NULL,
-                         v000);
+                         g_unk00ab056c.v000_2);
     } else {
-      Minicam_AddCommand(MINICAM_COMMAND_BLEND, blend_time, 0, NULL, v000);
+      Minicam_AddCommand(MINICAM_COMMAND_BLEND, blend_time, 0, NULL,
+                         g_unk00ab056c.v000_2);
     }
   } else if (flags & 0x800) {
-    Minicam_AddCommand(MINICAM_COMMAND_BLEND, blend_time, 0, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_BLEND, blend_time, 0, NULL,
+                       g_unk00ab056c.v000_2);
   } else if (flags & 0x1000) {
-    Minicam_AddCommand(MINICAM_COMMAND_HOLD, hold_time, 0, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_HOLD, hold_time, 0, NULL,
+                       g_unk00ab056c.v000_2);
   }
   if (flags & 0x400) {
     remaining = end_time;
@@ -1987,7 +2261,8 @@ void GameCameraMakeMiniCut3(i32 flags, f32 distance, i32 pitch, i32 yaw,
     if (remaining < 0.0f) {
       remaining = 0.0f;
     }
-    Minicam_AddCommand(MINICAM_COMMAND_END_TIME, remaining, 0, NULL, v000);
+    Minicam_AddCommand(MINICAM_COMMAND_END_TIME, remaining, 0, NULL,
+                       g_unk00ab056c.v000_2);
     ObstacleCamBlendOutTime = blend_out_time;
   }
 }

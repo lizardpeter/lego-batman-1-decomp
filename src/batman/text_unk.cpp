@@ -2,30 +2,42 @@
 
 #include "text_unk_api.h"
 
+#include "../gameapi/cheats_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/unk_00648950_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/nusound/nusound_types.h"
 #include "batman_types.h"
+#include "text_unk_vars.h"
+#include "unk_005bd720_vars.h"
 #include "windowoptions_unk.h"
 #include <stdio.h>
 #include <string.h>
 
 #include "../gameapi/gamepads_unk_api.h"
-#include "../gameapi/saveload_unk_api.h"
+#include "../gameapi/gamemenuall_api.h"
 #include "../gameapi/unk_0062bf50_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_006f3b70_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "levels_unk_api.h"
 #include "pc/d3dCore.h"
 #include "pcsettings.h"
 #include "unk_004dbbc0_api.h"
+
+// GLOBAL: LEGOBATMAN 0x00a96060
+TIMER_s LevelTimer;
+// GLOBAL: LEGOBATMAN 0x00a95fa4
+TIMER_s g_unk00a95fa4;
+// GLOBAL: LEGOBATMAN 0x00a95ff0
+TIMER_s g_unk00a95ff0;
+// GLOBAL: LEGOBATMAN 0x00a96050
+TIMER_s g_unk00a96050;
 
 char **TTab;
 
@@ -162,14 +174,16 @@ char g_unk009be490[260];
 struct FRAME_PAD;
 // GLOBAL: LEGOBATMAN 0x00a97b88
 nupad_s *g_unk00a97b88[2];
-extern char g_unk008511c0[];
 i32 g_unk009be48c;
-extern i32 g_unk00a96070;
+// GLOBAL: LEGOBATMAN 0x00a96070
+i32 g_unk00a96070;
 i32 g_unk009be594;
 i32 g_unk0093546c = 1;
 i32 g_unk009be5a0;
 i32 g_unk009be59c;
-i32 g_unk0093555c = (i32) "GAME.DAT";
+char *g_unk0093555c[7] = {"GAME.DAT",    "HERO1.DAT",    "HERO2.DAT",
+                          "HERO3.DAT",   "VILLAIN1.DAT", "VILLAIN2.DAT",
+                          "VILLAIN3.DAT"};
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 char *g_unk00940ef4 = "null.ico";
@@ -205,13 +219,13 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   InitPadDescriptors((const u16 *)first, NULL, (const u16 *)third, NULL, order);
 
   NuInitHardware(&permbuffer_base, &superbuffer_end, 4, g_unk009be59c, 0x18,
-                 &g_unk0093555c, 7, 6, g_unk0093546c, 7, g_unk009be5a0, 0x19,
+                 g_unk0093555c, 7, 6, g_unk0093546c, 7, g_unk009be5a0, 0x19,
                  "game.dat", 8, &__ImageBase, 0x12, g_unk00a96070 ? 8 : 0, 0x21,
                  0x200, g_unk00a96070 ? 0x100 : 0xe0, 0x1a, 0x602, 0x15, 1, 5,
                  &g_unk009be594, g_unk00a28b4c ? 0x1c : 0xa, 0, 0x640, 0, 0,
                  0xb, 5, 0x1fff, 0xe, (i32 *)Game_NuPad, 0xf,
-                 ((i32 *)Game_NuPad) + 1, 0x2e, g_unk008511c0, 0x2d,
-                 g_unk008511c0, 0x2f,
+                 ((i32 *)Game_NuPad) + 1, 0x2e, "LEGO\xae Batman\x99", 0x2d,
+                 "LEGO\xae Batman\x99", 0x2f,
                  "Warner Bros Interactive Entertainment\\LEGOBatman", 0x30,
                  "Warner Bros. Interactive Entertainment", 0x31, "LEGO Batman",
                  0x35, g_unk009be48c, 0x33, 0, 0x48, 1, 0x49, 1, 0x4b, 1, 0x4d,
@@ -303,12 +317,6 @@ void FUN_004090c0(void) {
   }
 }
 
-extern f32 DAT_00a97cb0;
-extern f32 DAT_00a97cb4;
-extern f32 DAT_00a97cb8;
-extern f32 DAT_00a97cd8;
-extern f32 DAT_00a97cdc;
-extern i32 DAT_00a97cbc;
 void FUN_006f0220(f32 a, f32 b, i32 c, i32 d, i32 e, i32 f, f32 g, f32 h,
                   f32 i);
 
@@ -317,8 +325,8 @@ void Unk_00409130(void) {}
 
 // FUNCTION: LEGOBATMAN 0x00409140
 void FUN_00409140(void) {
-  FUN_006f0220(DAT_00a97cb0, DAT_00a97cb4, DAT_00a97cbc, 0, 0, 1, DAT_00a97cb8,
-               DAT_00a97cd8, DAT_00a97cdc);
+  FUN_006f0220(GameFog.f_10, GameFog.f_14, GameFog.f_1c, 0, 0, 1, GameFog.f_18,
+               GameFog.f_38, GameFog.f_3c);
 }
 
 // FUNCTION: LEGOBATMAN 0x004f9a60
@@ -342,7 +350,7 @@ static i32 Text_MaxStrings_Overall = 0;
 // GLOBAL: LEGOBATMAN 0x00a957f8
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x00a95814
-u32 *Text_StringBits;
+static u32 *Text_StringBits;
 // GLOBAL: LEGOBATMAN 0x00a95818
 void *g_unk00a95818;
 // GLOBAL: LEGOBATMAN 0x00a9581c
@@ -405,7 +413,7 @@ typedef struct vufnt_s VUFNT;
 // GLOBAL: LEGOBATMAN 0x00ad745c
 extern i32 create_qfont3dz;
 // GLOBAL: LEGOBATMAN 0x00a957f0
-VUFNT *app_fnt;
+static VUFNT *app_fnt;
 
 VUFNT *LoadGameFont(char *path, char *name, variptr_u *buf, variptr_u *buf_end,
                     i32 render_plane);
@@ -673,8 +681,6 @@ void NuQFntPrintW(VUFNT *font, u16 *text);
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
 struct EDATA_s;
-// GLOBAL: LEGOBATMAN 0x00ad11c0
-extern EDATA_s *EDataList;
 // GLOBAL: LEGOBATMAN 0x00ad1178
 extern i32 Arcade;
 // GLOBAL: LEGOBATMAN 0x0093f57c
@@ -920,6 +926,8 @@ struct MENU_s {
 };
 
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 void BackupMenu(void);
 
@@ -983,12 +991,6 @@ extern u8 MENUENTRYR;
 extern u8 MENUENTRYG;
 // GLOBAL: LEGOBATMAN 0x0099e3d3
 extern u8 MENUENTRYB;
-// GLOBAL: LEGOBATMAN 0x00ad6971
-extern u8 dme_r;
-// GLOBAL: LEGOBATMAN 0x00ad6972
-extern u8 dme_g;
-// GLOBAL: LEGOBATMAN 0x00ad6970
-extern u8 dme_b;
 // GLOBAL: LEGOBATMAN 0x00ad7358
 extern i32 dme_rgb;
 // GLOBAL: LEGOBATMAN 0x0099e3c4
@@ -1124,7 +1126,7 @@ i32 Text_SelectFont(TextFontView *t) {
 // FUNCTION: LEGOBATMAN 0x0059ef00
 void TextResetState_0059ef00(TextResetView *view) {
   if (view->enabled != 0) {
-    SetUnk00ad7448(((i32)QFont2D));
+    SetUnk00ad7448((i32)QFont2D);
     SetQFont2D();
     TextScaleX = g_unk0095ebcc;
     Unk0099f070 = -1;
@@ -1144,11 +1146,7 @@ void Text_InsertCommasIntoNumber(char *number, char *text, i32 length);
 // GLOBAL: LEGOBATMAN 0x0095eb8c
 i32 Text_Language = 2;
 
-struct TEXTENTRY {
-  i16 *text_id;
-  i16 value;
-  i16 pad;
-};
+#include "text_unk_types.h"
 
 // FUNCTION: LEGOBATMAN 0x0059db20
 void Text_InitTable(TEXTENTRY *entry, i32 first, i32 last) {
@@ -1369,17 +1367,12 @@ f32 g_unk00a9607c;
 extern i32 Paused;
 extern i32 screendump;
 TIMER PauseTimer;
-extern u8 LevelTimer[];
 struct TIMER_s;
 extern TIMER_s JoinInTimer;
 extern i32 CUTSTOPGAME;
 extern i32 g_unk00a97d34;
-extern GameObject_s *Player[8];
-f32 g_unk00a95fa4;
-f32 g_unk00a96050;
 extern i32 BonusWinner;
 TIMER SuperStoryTimer;
-extern i32 ChallengeMode;
 extern TIMER ChallengeTimer;
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
@@ -1387,8 +1380,6 @@ struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
 extern i32 netclient;
 extern f32 DoubleScoreTime;
-extern f32 g_unk00a95ff0;
-extern f32 g_unk00a95ff8;
 extern i32 menu_flash;
 f32 g_unk00a96078;
 extern f32 MainRenderTargetTime;
@@ -1435,7 +1426,7 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
     if (game_time != 0)
       *game_time += FRAMETIME;
     UpdateTimer(&GameTimer);
-    UpdateTimer((TIMER *)LevelTimer);
+    UpdateTimer(&LevelTimer);
     UpdateTimer((TIMER *)(f32 *)&g_unk00a96040);
     UpdateTimer(&JoinInTimer);
     if (CUTSTOPGAME != 0) {
@@ -1443,8 +1434,8 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
     } else {
       if (world->current_level != 0 && (world->current_level->flags & 2) != 0 &&
           g_unk00a97d34 == 0 && (Player[0] != 0 || Player[1] != 0)) {
-        UpdateTimer((TIMER *)&g_unk00a95fa4);
-        UpdateTimer((TIMER *)&g_unk00a96050);
+        UpdateTimer(&g_unk00a95fa4);
+        UpdateTimer(&g_unk00a96050);
         if (BonusWinner == -1)
           UpdateTimer((TIMER *)(f32 *)&g_unk00a95fd0);
         if ((world->current_level->flags & 0x2000) != 0) {
@@ -1480,12 +1471,13 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
       DoubleScoreTime = SeekLinearF(DoubleScoreTime, target, FRAMETIME);
     }
   }
-  UpdateTimer((TIMER *)&g_unk00a95ff0);
-  menu_flash = NuFmod(g_unk00a95ff8, 0.2f) < 0.1f;
+  UpdateTimer(&g_unk00a95ff0);
+  menu_flash = NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.2f) < 0.1f;
   g_unk00a96078 = NuSinApprox(
       (u16)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0));
   g_unk00a9607c =
-      NuSinApprox((u16)(NuFmod(g_unk00a95ff8, 0.5f) * 2.0f * 65536.0));
+      NuSinApprox((u16)(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f) *
+                        2.0f * 65536.0));
   MainRenderTime = SeekLinearF(MainRenderTime, MainRenderTargetTime, FRAMETIME);
   qrand();
 }
@@ -1499,16 +1491,17 @@ typedef struct main_frame_counters_s { // size 0x5
   i8 fourth_frame;                     // 0x4
 } MAINFRAMECOUNTERS;
 
-extern MAINFRAMECOUNTERS MainFrameCounters;
+// GLOBAL: LEGOBATMAN 0x00a96000
+MainFrameCounters_vars MainFrameCounters;
 
 // from saga-pc legoapi/timing.cpp
 // FUNCTION: LEGOBATMAN 0x005a15b0
 void ResetFrameCounters(void) {
-  MainFrameCounters.warmup_frame = 0;
-  MainFrameCounters.every_frame = -1;
-  MainFrameCounters.alternate_frame = -1;
-  MainFrameCounters.third_frame = -1;
-  MainFrameCounters.fourth_frame = -1;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame = 0;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).every_frame = -1;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame = -1;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame = -1;
+  (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame = -1;
 }
 
 i32 do_multiframe_update;
@@ -1517,16 +1510,17 @@ i32 do_multiframe_update;
 // FUNCTION: LEGOBATMAN 0x005a15d0
 void UpdateFrameCounters(void) {
   if (do_multiframe_update != 0) {
-    if (MainFrameCounters.warmup_frame > 0) {
-      MainFrameCounters.every_frame = 1;
-      MainFrameCounters.alternate_frame =
-          (MainFrameCounters.alternate_frame + 1) & 1;
-      if (++MainFrameCounters.third_frame == 3) {
-        MainFrameCounters.third_frame = 0;
+    if ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame > 0) {
+      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).every_frame = 1;
+      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame =
+          ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).alternate_frame + 1) & 1;
+      if (++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame == 3) {
+        (*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame = 0;
       }
-      MainFrameCounters.fourth_frame = (MainFrameCounters.fourth_frame + 1) & 3;
+      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame =
+          ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame + 1) & 3;
     } else {
-      ++MainFrameCounters.warmup_frame;
+      ++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame;
     }
     return;
   }

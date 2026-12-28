@@ -2,7 +2,9 @@
 // NuFmvStreamPCBink::*). Bink is called through function pointers.
 
 #include "../nu2api_types.h"
+#include "../../lib/bink/bink.h"
 #include "../nucore/common.h"
+#include "../nucore/nufile_device.h"
 #include "../nucore/nuthread.h"
 #include "../numath/nuinline_unk.h"
 #include <d3d9.h>
@@ -15,7 +17,7 @@
 #include "../../batman/unk_0051e910_api.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../numath/nuvec4_unk_api.h"
-#include "numtl_unk_api.h"
+#include "nu3d_includes_api.h"
 #include "nutex.h"
 #include "unk_00528e10_api.h"
 #include "unk_00595380_api.h"
@@ -24,60 +26,10 @@
 // FUNCTION: LEGOBATMAN 0x005940b0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-// Bink is imported from binkw32.dll (IAT 0x2a17c6c..0x2a17ca4).
-struct FMVBINK_s;
-extern "C" {
-__declspec(dllimport) void __stdcall BinkSetVolume(FMVBINK_s *bink, u32 track,
-                                                   i32 volume);
-__declspec(dllimport) void __stdcall BinkClose(FMVBINK_s *bink);
-__declspec(dllimport) void __stdcall BinkGetFrameBuffersInfo(FMVBINK_s *bink,
-                                                             void *buffers);
-__declspec(dllimport) void __stdcall BinkRegisterFrameBuffers(FMVBINK_s *bink,
-                                                              void *buffers);
-__declspec(dllimport) void __stdcall BinkPause(FMVBINK_s *bink, i32 pause);
-__declspec(dllimport) void __stdcall BinkGoto(FMVBINK_s *bink, u32 frame,
-                                              i32 flags);
-__declspec(dllimport) i32 __stdcall BinkDoFrame(FMVBINK_s *bink);
-__declspec(dllimport) i32 __stdcall BinkShouldSkip(FMVBINK_s *bink);
-__declspec(dllimport) void __stdcall BinkNextFrame(FMVBINK_s *bink);
-__declspec(dllimport) i32 __stdcall BinkWait(FMVBINK_s *bink);
-__declspec(dllimport) u32 __stdcall BinkGetRects(FMVBINK_s *bink, u32 flags);
-__declspec(dllimport) i32 __stdcall BinkCopyToBuffer(FMVBINK_s *bink,
-                                                     void *dest, i32 pitch,
-                                                     u32 height, u32 x, u32 y,
-                                                     u32 flags);
-__declspec(dllimport)
-i32 __stdcall BinkCopyToBufferRect(FMVBINK_s *bink, void *dest, i32 pitch,
-                                   u32 height, u32 x, u32 y, u32 src_x,
-                                   u32 src_y, u32 src_w, u32 src_h, u32 flags);
-}
-
-// Raw view of the BINK handle.
-struct FMVBINK_s {
-  u32 width;  // 0x00
-  u32 height; // 0x04
-  u32 frames; // 0x08
-  u32 frame;  // 0x0c
-  u8 pad010[0x34 - 0x10];
-  struct {
-    i32 x, y, w, h;
-  } rects[8]; // 0x34, FrameRects
-  u8 pad0b4[0xd0 - 0xb4];
-  u32 num_tracks; // 0xd0
-  u8 pad0d4[0x250 - 0xd4];
-  u32 *track_ids; // 0x250
-};
-
 // Raw view of the material the FMV draws into.
+#include "nu3d_pc_includes_vars.h"
 #include "numtl.h"
 struct NuFmvBuffer;
-// NuFile device (function table; get_path at 0x22c).
-struct NuFileDevice_s {
-  u8 pad00[0x22c];
-  void (*get_path)(NuFileDevice_s *dev, char *out, char const *name, i32 size);
-};
-// GLOBAL: LEGOBATMAN 0x0099f288
-extern NuFileDevice_s *g_unk0099f288; // default file device
 #ifndef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #endif
@@ -89,16 +41,10 @@ __declspec(dllimport) void *__stdcall BinkOpenDirectSound(u32 param);
 __declspec(dllimport) void __stdcall BinkSetSoundTrack(u32 total, u32 *tracks);
 }
 
-extern "C" void PCDeviceReleaseTexture(IDirect3DBaseTexture9 **tex);
-
 extern "C" void NuIsRenderingPossible();
 
 // GLOBAL: LEGOBATMAN 0x0094d3a0
 extern i32 g_unk0094d3a0; // app active
-// GLOBAL: LEGOBATMAN 0x029dcbec
-extern void *g_nutex_029dcbec;
-// GLOBAL: LEGOBATMAN 0x029dcbf0
-extern void *g_nutex_029dcbf0;
 
 // GLOBAL: LEGOBATMAN 0x009d0380
 extern CNuConsole g_nuConsole;
@@ -214,8 +160,8 @@ NuFmvBuffer g_unk00a94670[2];
 
 // FUNCTION: LEGOBATMAN 0x005940d0
 void Unk_005940d0(void) {
-  g_nutex_029dcbec = 0;
-  g_nutex_029dcbf0 = 0;
+  g_curShaders.vertex = 0;
+  g_curShaders.pixel = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x005940e0
@@ -494,8 +440,8 @@ i32 NuFmvStreamPCBink::GetNextFrame() {
   BinkNextFrame(bink);
   NudxInput_Clearflags();
   NuShaderManagerBindShader(0);
-  g_nutex_029dcbec = 0;
-  g_nutex_029dcbf0 = 0;
+  g_curShaders.vertex = 0;
+  g_curShaders.pixel = 0;
   return 1;
 }
 
@@ -570,10 +516,10 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
     tracks[4] = track + 4;
     BinkSetSoundTrack(maxAudioTracks, tracks);
   }
-  NuFileDevice_s *dev = (NuFileDevice_s *)NuFileGetDeviceFromPath((char *)name);
+  NUFILEDEVICE *dev = NuFileGetDeviceFromPath((char *)name);
   if (dev == NULL)
     dev = g_unk0099f288;
-  dev->get_path(dev, path, name, 260);
+  dev->format_name_fn(dev, path, (char *)name, 260);
   u32 open_flags =
       0x4000 | (PCDeviceHardwareVertexProcessingPC >= 4 ? 0x400 : 0);
   bink = BinkOpen(path, open_flags);

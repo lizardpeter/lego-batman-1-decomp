@@ -2,6 +2,7 @@
 
 #include "area_unk_api.h"
 
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
@@ -14,20 +15,19 @@
 #include "../nu2api/numath/nuvec_api.h"
 #include "../nu2api/numusic/numusic_unk.h"
 #include "area_unk.h"
+#include "area_unk_vars.h"
 #include "bolt_unk.h"
+#include "characters_unk_vars.h"
 #include "gameapi_types.h"
 #include <stdio.h>
 
 #include "../batman/levels_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_0041d1c0_api.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
 #include "arcade_unk_api.h"
 #include "characters_unk_api.h"
@@ -37,8 +37,10 @@
 #include "gizturret_unk_api.h"
 #include "lighting_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0062bf50_api.h"
 #include "utilities_unk_api.h"
+#include "timer_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005f6d00
@@ -311,6 +313,7 @@ extern CHARCONTEXTINFO_s *CInfo;
 extern i32 HIGHGAMEOBJECT;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern GameObject_s *Obj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ad1178
@@ -713,12 +716,10 @@ struct Part8380 {
 struct PART_s;
 extern PART_s *Part;
 
-extern u32 PickupFlickerFrame;
-
 // FUNCTION: LEGOBATMAN 0x005f7d00
 i32 PartDraw_Flickerer(PART_s *part) {
   i32 result = 1;
-  if (part->f100 > 0.0f && PickupFlickerFrame % 6 >= 3) {
+  if (part->f100 > 0.0f && ((u32)GameTimer.update_count) % 6 >= 3) {
     u8 b = part->b21a;
     if (b & 0x40) {
       if (((Part8380 *)part)->flags148 & 2) {
@@ -1018,8 +1019,6 @@ struct CHARACTER_MODEL_LAYERS;
 // GLOBAL: LEGOBATMAN 0x0095ea64
 extern i32 (*MakeLayerList)(CHARACTER_MODEL_LAYERS *, i16 *, u32);
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00ad05d8
 extern char ZeroRTL[];
 extern "C" {}
@@ -1083,7 +1082,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 6.0;
-          params = (*(KpPartParams *)&Default_ADDPART);
+          params = (*(KpPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -1100,7 +1099,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 2.0;
-          params = (*(KpPartParams *)&Default_ADDPART);
+          params = (*(KpPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -1116,7 +1115,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 2.0;
-          params = (*(KpPartParams *)&Default_ADDPART);
+          params = (*(KpPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -1145,7 +1144,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           }
           NuMtxMul((numtx_s *)&matrix, (numtx_s *)&joints[joint],
                    (numtx_s *)&obj->world);
-          params = (*(KpPartParams *)&Default_ADDPART);
+          params = (*(KpPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
           params.matrix = &matrix;
           params.velocity = &momentum;
           params.f14 = 0.1f;
@@ -1203,11 +1202,6 @@ AREADATA *Area_FindByName(char *name, i32 *indexDest) {
 
   return 0;
 }
-
-typedef struct AREAFIXUP {
-  char *name;
-  AREADATA **area;
-} AREAFIXUP;
 
 // FUNCTION: LEGOBATMAN 0x005fb0e0
 void Areas_FixUp(AREAFIXUP *fixup) {
@@ -1286,8 +1280,6 @@ struct AreaGCDataView {
 // GLOBAL: LEGOBATMAN 0x00aca45c
 APICHARACTERMODELLIST_s Area_PlayerModelList[9];
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 
 // FUNCTION: LEGOBATMAN 0x005fb300
 static void AddToModelList(APICHARACTERMODELLIST_s *list, i32 *count, i32 max,
@@ -1470,8 +1462,8 @@ i32 Area_FreePlayModelCount;
 i32 g_unk00aca418;
 // GLOBAL: LEGOBATMAN 0x00aca41c
 i32 g_unk00aca41c;
-i32 g_unkaca420; // GLOBAL: LEGOBATMAN 0x00aca420
-i32 g_unk00aca420;
+// GLOBAL: LEGOBATMAN 0x00aca420
+i32 g_unkaca420;
 // GLOBAL: LEGOBATMAN 0x00aca424
 i32 g_unk00aca424;
 // GLOBAL: LEGOBATMAN 0x00aca42c
@@ -1492,7 +1484,7 @@ APICHARACTERMODELLIST_s Area_MissionModelList[49];
 i32 Area_MissionModelCount;
 struct LevelLoad_unk;
 // GLOBAL: LEGOBATMAN 0x00aca210
-extern LevelLoad_unk LevelLoad[];
+Unk_00aca210_s g_unk00aca210;
 // GLOBAL: LEGOBATMAN 0x00aca480
 i32 LevelLoadCount;
 
@@ -1508,7 +1500,7 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
   Area_FreePlayModelList[0].model_id = -1;
   Area_MissionModelCount = 0;
   Area_MissionModelList[0].model_id = -1;
-  ((AreaLevelLoad *)&LevelLoad)[0].level = -1;
+  ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[0].level = -1;
   LevelLoadCount = 0;
 
   if (area != -1) {
@@ -1691,22 +1683,28 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
         continue;
       }
       if (NuStrICmp(fp->word_buf, "story_only") == 0) {
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].story = 1;
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].freeplay = 0;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .story = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .freeplay = 0;
         if (NuFParGetWord(fp) == 0) {
           continue;
         }
         goto found_word;
       }
       if (NuStrICmp(fp->word_buf, "freeplay_only") == 0) {
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].story = 0;
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].freeplay = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .story = 0;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .freeplay = 1;
         if (NuFParGetWord(fp) == 0) {
           continue;
         }
       } else {
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].story = 1;
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].freeplay = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .story = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .freeplay = 1;
       }
     found_word:
       Level_FindByName(fp->word_buf, &level_index);
@@ -1714,18 +1712,25 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
         continue;
       }
       for (index = 0; index < LevelLoadCount; ++index) {
-        if (((AreaLevelLoad *)&LevelLoad)[index].level == level_index &&
-            ((AreaLevelLoad *)&LevelLoad)[index].story ==
-                ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].story &&
-            ((AreaLevelLoad *)&LevelLoad)[index].freeplay ==
-                ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].freeplay) {
+        if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].level ==
+                level_index &&
+            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].story ==
+                ((AreaLevelLoad *)((
+                    LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+                    .story &&
+            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index]
+                    .freeplay ==
+                ((AreaLevelLoad *)((
+                    LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+                    .freeplay) {
           break;
         }
       }
       if (index != LevelLoadCount) {
         continue;
       }
-      ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].level = (i16)level_index;
+      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+          .level = (i16)level_index;
       if (NuFParGetWord(fp) == 0) {
         continue;
       }
@@ -1733,18 +1738,23 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
       if (level_index == -1 || LDataList[level_index].area_index != area) {
         continue;
       }
-      ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].first = (i16)level_index;
-      ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].second = -1;
+      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+          .first = (i16)level_index;
+      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+          .second = -1;
       if (NuFParGetWord(fp) != 0) {
         Level_FindByName(fp->word_buf, &level_index);
         if (level_index != -1 && LDataList[level_index].area_index == area) {
-          ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].second =
-              (i16)level_index;
+          ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+              .second = (i16)level_index;
         }
       }
-      if (((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].second == -1) {
-        ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].second =
-            ((AreaLevelLoad *)&LevelLoad)[LevelLoadCount].first;
+      if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+              .second == -1) {
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .second =
+            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+                .first;
       }
       ++LevelLoadCount;
     } else if (area != -1 && NuStrICmp(fp->word_buf, "music") == 0) {
@@ -2087,7 +2097,6 @@ struct AreaMenuView5fc600 {
   i32 f68;
 };
 extern i32 g_unk009629c4;
-extern i32 ChallengeMode;
 struct MISSIONSYS_s;
 extern MISSIONSYS_s *MissionSys;
 extern LEVELDATA *LDataList;
@@ -2169,9 +2178,9 @@ extern i32 menu_flash;
 // GLOBAL: LEGOBATMAN 0x00ad7314
 extern f32 menu_pulsate;
 // GLOBAL: LEGOBATMAN 0x00ad7351
-extern u8 g_unk00ad7351;
+extern u8 MENUENTRYR;
 // GLOBAL: LEGOBATMAN 0x00ad7355
-extern u8 g_unk00ad7355;
+extern u8 MENUFLASH0R;
 // GLOBAL: LEGOBATMAN 0x00ad7356
 extern u8 MENUFLASH1G;
 // GLOBAL: LEGOBATMAN 0x0099e3c4
@@ -2183,11 +2192,11 @@ extern u8 MENUENTRYG;
 // GLOBAL: LEGOBATMAN 0x0099e3d3
 extern u8 MENUENTRYB;
 // GLOBAL: LEGOBATMAN 0x0099e3d7
-extern u8 g_unk0099e3d7;
+extern u8 MENUFLASH0G;
 // GLOBAL: LEGOBATMAN 0x0099e3d8
 extern u8 MENUFLASH0B;
 // GLOBAL: LEGOBATMAN 0x0099e3d9
-extern u8 g_unk0099e3d9;
+extern u8 MENUFLASH1R;
 // GLOBAL: LEGOBATMAN 0x0099e3da
 extern u8 MENUFLASH1B;
 void Text3DEx(char *text, f32 x, f32 y, f32 z, f32 sx, f32 sy, f32 sz,
@@ -2250,24 +2259,24 @@ static void DrawGoToArea(MENU_s *menu, i32 filtered) {
       if (menu->selected_column - (i32)menu->first_column == col &&
           menu->selected_row - (i32)menu->first_row == row) {
         if (menu_flash != 0) {
-          red = g_unk00ad7355;
-          green = g_unk0099e3d7;
+          red = MENUFLASH0R;
+          green = MENUFLASH0G;
           blue = MENUFLASH0B;
         } else {
-          red = g_unk0099e3d9;
+          red = MENUFLASH1R;
           green = MENUFLASH1G;
           blue = MENUFLASH1B;
         }
         if (menu_pulsate > 0.0f) {
-          red = (i32)(g_unk00ad7355 * (f64)menu_pulsate +
-                      g_unk0099e3d9 * (1.0 - menu_pulsate));
-          green = (i32)(g_unk0099e3d7 * (f64)menu_pulsate +
+          red = (i32)(MENUFLASH0R * (f64)menu_pulsate +
+                      MENUFLASH1R * (1.0 - menu_pulsate));
+          green = (i32)(MENUFLASH0G * (f64)menu_pulsate +
                         MENUFLASH1G * (1.0 - menu_pulsate));
           blue = (i32)(MENUFLASH0B * (f64)menu_pulsate +
                        MENUFLASH1B * (1.0 - menu_pulsate));
         }
       } else {
-        red = g_unk00ad7351;
+        red = MENUENTRYR;
         green = MENUENTRYG;
         blue = MENUENTRYB;
       }

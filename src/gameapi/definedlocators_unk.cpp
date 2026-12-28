@@ -6,10 +6,11 @@
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "characters_unk_vars.h"
+#include "charconfig_unk_vars.h"
 #include "gameapi_types.h"
 
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "characters_unk_api.h"
 #include "utilities_unk_api.h"
 
@@ -39,7 +40,6 @@ struct GCDataView {
 };
 
 struct GAMECHARACTERDATA_s;
-extern GAMECHARACTERDATA_s *GCDataList;
 
 // FUNCTION: LEGOBATMAN 0x006208d0
 char *GCData_FindName(char *name) {

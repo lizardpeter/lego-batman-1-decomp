@@ -4,8 +4,8 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 
 // FUNCTION: LEGOBATMAN 0x00631d30
 static f32 NuFabs(f32 f);

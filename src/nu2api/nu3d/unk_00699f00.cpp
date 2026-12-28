@@ -75,7 +75,7 @@ void StringBuffer::append(i32 v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00699fb0
-void StringBuffer::SetLength(i32 n) {
+inline void StringBuffer::SetLength(i32 n) {
   if (cap < n) {
     Resize(n);
   }
@@ -482,8 +482,6 @@ ShaderBuilderGen::ShaderBuilderGen(VirtualStackAllocator &memory, int lang)
   debug_directory[0] = 0;
 }
 
-extern const char s_ShaderBuilderDebug[];
-
 extern "C" char *strncpy(char *, const char *, unsigned);
 
 // FUNCTION: LEGOBATMAN 0x0069a6b0
@@ -526,7 +524,7 @@ void ShaderBuilderGen::buildShaderCode(const ShaderMtlDescFilter *filter,
   in->execute(graph, 0);
   temp4 = graph;
   in->execute(temp4, 0);
-  in->addSymbol(s_ShaderBuilderDebug, 0, false);
+  in->addSymbol("_SHADERBUILDER_DEBUG", 0, false);
   if (vs2 != 0) {
     vs2->len = 0;
     interpretor.output_stage = 0;

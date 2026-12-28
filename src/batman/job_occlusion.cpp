@@ -4,7 +4,7 @@
 #include "job_occlusion_api.h"
 
 #include "../nu2api/nucore/numem_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nustreamprocess/nustreamprocess.h"
 #pragma optimize("", off)
 #pragma inline_depth(0)
@@ -328,13 +328,3 @@ void job_occlusion(_NuStreamProcessArgument **job, u32) {
 #pragma optimize("", on)
 // FUNCTION: LEGOBATMAN 0x0073c8fa
 void Unk_0073c8fa() {}
-
-// Empty, and variadic as its callers show; one of them uses the result.
-#pragma warning(push)
-#pragma warning(disable : 4716) // must return a value
-// FUNCTION: LEGOBATMAN 0x007958e0
-i32 Unk_007958e0(...) {}
-#pragma warning(pop)
-
-// FUNCTION: LEGOBATMAN 0x007958f0
-void Unk_007958f0() {}

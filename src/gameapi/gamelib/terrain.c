@@ -7,14 +7,16 @@
 // (0x557ef0) are called from 0x557f90..0x5737c0 and 0x56b1c0..0x582450, so
 // the object runs from ~0x557d00 to past 0x582450: crc, sfx, debris and edpp
 // code share it (as on the Mac, where PlatSkin*, Ter*, debris*, sfx* and
-// edpp* statics are one object's). Those parts still live in crc_unk.cpp,
-// sfx_unk.cpp, game_deb_unk.cpp and edtoolsall_plain_unk.cpp; the header
-// static copies are annotated in crc_unk.cpp. Exe order inside the terrain part
+// edpp* statics are one object's). Those parts still live in gameliball.cpp,
+// gameliball.cpp, game_deb_unk.cpp and edtoolsall_plain_unk.cpp; the header
+// static copies are annotated in gameliball.cpp. Exe order inside the terrain part
 // does not follow saga's file order; the Mac's local order mostly does.
 
 #include "terrain_api.h"
 
+#include "../gameliball_vars.h"
 #include "../../nu2api/nucore/common.h"
+#include "../../nu2api/nu3d/nucamera.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/numtx_inline_unk.h"
 #include "../../nu2api/numath/nutrig_unk.h"
@@ -25,8 +27,8 @@
 
 #include "../../nu2api/nucore/numem_unk_api.h"
 #include "../../nu2api/numath/nuvec4_unk_api.h"
-#include "../../nu2api/numath/nuvec_unk_api.h"
-#include "../../nu2api/numusic/sfx_unk_api.h"
+#include "../../nu2api/numath/numath_includes_api.h"
+#include "../gameliball_api.h"
 
 // saga's tertype, 0x64 bytes.
 typedef struct tertype {
@@ -155,13 +157,6 @@ typedef struct TERRAIN_GROUP {
   i16 field_0x32;
   f32 radius; // 0x34
 } TERRAIN_GROUP;
-
-typedef struct numtx_s {
-  f32 m00, m01, m02, m03;
-  f32 m10, m11, m12, m13;
-  f32 m20, m21, m22, m23;
-  f32 m30, m31, m32, m33;
-} NUMTX;
 
 typedef struct TERRAIN_PLATFORM {
   NUMTX previous_matrix;
@@ -516,9 +511,9 @@ static TERRAIN_TRACK_SLOT *CurTrackInfo;
 // GLOBAL: LEGOBATMAN 0x009e953c
 static TERRAIN_AXIS_FREEDOM_SHAPE *TerrShape;
 // GLOBAL: LEGOBATMAN 0x009f7a58
-NUMTX tertempmat;
+static NUMTX tertempmat;
 // GLOBAL: LEGOBATMAN 0x009e956c
-NUVEC4 tertempvec4;
+static NUVEC4 tertempvec4;
 // GLOBAL: LEGOBATMAN 0x0095df9c
 static char *errstr[] = {"ERR_UNKNOWN",   "ERR_NOTERR", "ERR_MAXTERLIST",
                          "ERR_MAXTERR",   "ERR_INOUT",  "ERR_PLATSKINMAX",
@@ -1476,8 +1471,6 @@ void TerrSetPlatScanDist(f32 dist) { TerrPlatScanDist = dist; }
 
 // GLOBAL: LEGOBATMAN 0x009e8950
 i32 cntrots;
-// GLOBAL: LEGOBATMAN 0x029f3d20
-NUMTX CameraMtx;
 
 static f32 NuFabsX(f32 f) {
   f32 rv;
@@ -1519,66 +1512,66 @@ void TerrainPlatformNewUpdate(void) {
   if (CurTerr == NULL) {
     return;
   }
-  min_x = -TerrPlatScanDist * CameraMtx.m00 * 0.25 -
-          CameraMtx.m20 * TerrPlatScanDist * 0.25;
-  max_x = -TerrPlatScanDist * CameraMtx.m00 * 0.25 -
-          CameraMtx.m20 * TerrPlatScanDist * 0.25;
-  min_z = -TerrPlatScanDist * CameraMtx.m02 * 0.25 -
-          CameraMtx.m22 * TerrPlatScanDist * 0.25;
-  max_z = -TerrPlatScanDist * CameraMtx.m02 * 0.25 -
-          CameraMtx.m22 * TerrPlatScanDist * 0.25;
-  x = CameraMtx.m20 * TerrPlatScanDist -
-      CameraMtx.m00 * TerrPlatScanDist * (f64)0.35f;
+  min_x = -TerrPlatScanDist * global_camera.mtx.m00 * 0.25 -
+          global_camera.mtx.m20 * TerrPlatScanDist * 0.25;
+  max_x = -TerrPlatScanDist * global_camera.mtx.m00 * 0.25 -
+          global_camera.mtx.m20 * TerrPlatScanDist * 0.25;
+  min_z = -TerrPlatScanDist * global_camera.mtx.m02 * 0.25 -
+          global_camera.mtx.m22 * TerrPlatScanDist * 0.25;
+  max_z = -TerrPlatScanDist * global_camera.mtx.m02 * 0.25 -
+          global_camera.mtx.m22 * TerrPlatScanDist * 0.25;
+  x = global_camera.mtx.m20 * TerrPlatScanDist -
+      global_camera.mtx.m00 * TerrPlatScanDist * (f64)0.35f;
   if (x < min_x) {
     min_x = x;
   }
   if (max_x < x) {
     max_x = x;
   }
-  x = CameraMtx.m22 * TerrPlatScanDist -
-      CameraMtx.m02 * TerrPlatScanDist * (f64)0.35f;
+  x = global_camera.mtx.m22 * TerrPlatScanDist -
+      global_camera.mtx.m02 * TerrPlatScanDist * (f64)0.35f;
   if (x < min_z) {
     min_z = x;
   }
   if (max_z < x) {
     max_z = x;
   }
-  x = CameraMtx.m20 * TerrPlatScanDist +
-      CameraMtx.m00 * TerrPlatScanDist * (f64)0.35f;
+  x = global_camera.mtx.m20 * TerrPlatScanDist +
+      global_camera.mtx.m00 * TerrPlatScanDist * (f64)0.35f;
   if (x < min_x) {
     min_x = x;
   }
   if (max_x < x) {
     max_x = x;
   }
-  x = CameraMtx.m22 * TerrPlatScanDist +
-      CameraMtx.m02 * TerrPlatScanDist * (f64)0.35f;
+  x = global_camera.mtx.m22 * TerrPlatScanDist +
+      global_camera.mtx.m02 * TerrPlatScanDist * (f64)0.35f;
   if (x < min_z) {
     min_z = x;
   }
   if (max_z < x) {
     max_z = x;
   }
-  x = CameraMtx.m00 * TerrPlatScanDist * 0.25 -
-      CameraMtx.m20 * TerrPlatScanDist * 0.25;
+  x = global_camera.mtx.m00 * TerrPlatScanDist * 0.25 -
+      global_camera.mtx.m20 * TerrPlatScanDist * 0.25;
   if (x < min_x) {
     min_x = x;
   }
   if (max_x < x) {
     max_x = x;
   }
-  x = CameraMtx.m02 * TerrPlatScanDist * 0.25 -
-      CameraMtx.m22 * TerrPlatScanDist * 0.25;
+  x = global_camera.mtx.m02 * TerrPlatScanDist * 0.25 -
+      global_camera.mtx.m22 * TerrPlatScanDist * 0.25;
   if (x < min_z) {
     min_z = x;
   }
   if (max_z < x) {
     max_z = x;
   }
-  min_x += CameraMtx.m30 - 1.0f;
-  max_x += CameraMtx.m30 + 1.0f;
-  min_z += CameraMtx.m32 - 1.0f;
-  max_z += CameraMtx.m32 + 1.0f;
+  min_x += global_camera.mtx.m30 - 1.0f;
+  max_x += global_camera.mtx.m30 + 1.0f;
+  min_z += global_camera.mtx.m32 - 1.0f;
+  max_z += global_camera.mtx.m32 + 1.0f;
   CurTerr->platform_query_min_x = min_x;
   CurTerr->platform_query_max_x = max_x;
   CurTerr->platform_query_min_z = min_z;
@@ -2349,7 +2342,8 @@ NUVEC *TerrainSkin(NUVEC *result, PLATSKININFO *info, NUVEC *position,
   return result;
 }
 
-extern i32 SkinFlipTab[8];
+// GLOBAL: LEGOBATMAN 0x0095df7c
+i32 SkinFlipTab[8] = {0, 1, 2, 3, 0, 2, 1, 3};
 
 // FUNCTION: LEGOBATMAN 0x00566b60
 void SkinPlatform(TERRAIN_GROUP *group, TERRAIN_SKIN_STREAM *output,
@@ -9697,9 +9691,9 @@ void TerrShowCamTerr(void) {
   query->collision_radius = 0.1f;
   query->inverse_collision_radius = 10.0f;
   query->collision_radius_sq = 0.1f * 0.1f;
-  query->start_position.x = query->position.x = CameraMtx.m30 - 2.0;
-  query->start_position.y = query->position.y = CameraMtx.m31 - 2.0;
-  query->start_position.z = query->position.z = CameraMtx.m32 - 2.0;
+  query->start_position.x = query->position.x = global_camera.mtx.m30 - 2.0;
+  query->start_position.y = query->position.y = global_camera.mtx.m31 - 2.0;
+  query->start_position.z = query->position.z = global_camera.mtx.m32 - 2.0;
   query->start_movement.x = query->movement.x = 4.0f;
   query->start_movement.y = query->movement.y = 4.0f;
   query->start_movement.z = query->movement.z = 4.0f;
@@ -10203,8 +10197,6 @@ typedef struct TerrSndGroup8 {
   i32 pad4;
 } TerrSndGroup8;
 extern TerrSndInfo40 *g_soundInfo;
-extern TerrSndGroup8 g_groups[];
-extern i16 g_groupBuffer[];
 
 // FUNCTION: LEGOBATMAN 0x005796f0
 void TerrainForEachSoundId(i32 *list, void (*cb)(i32)) {
@@ -10225,9 +10217,9 @@ void TerrainForEachSoundId(i32 *list, void (*cb)(i32)) {
       cb(id);
       g = g_soundInfo[id].group;
       if (g != -1) {
-        n = g_groups[g].count;
+        n = ((TerrSndGroup8 *)&g_unk009e81c8)[g].count;
         for (i = 0; i < n; i++) {
-          cb(g_groupBuffer[g_groups[g].start + i]);
+          cb(g_groupBuffer[((TerrSndGroup8 *)&g_unk009e81c8)[g].start + i]);
         }
       }
     }
@@ -10251,8 +10243,606 @@ void TerrainForSoundId(i32 id, void (*cb)(i32)) {
   if (g == -1) {
     return;
   }
-  n = g_groups[g].count;
+  n = ((TerrSndGroup8 *)&g_unk009e81c8)[g].count;
   for (i = 0; i < n; i++) {
-    cb(g_groupBuffer[g_groups[g].start + i]);
+    cb(g_groupBuffer[((TerrSndGroup8 *)&g_unk009e81c8)[g].start + i]);
   }
+}
+
+typedef struct TERRAIN_LAST_IMPACT {
+  NUVEC position;
+  f32 hit_type;
+} TERRAIN_LAST_IMPACT;
+
+// GLOBAL: LEGOBATMAN 0x00a0f7d0
+TERRAIN_LAST_IMPACT TerrLastImpact;
+// GLOBAL: LEGOBATMAN 0x009e9530
+i16 TerrImpact;
+// GLOBAL: LEGOBATMAN 0x009e81b8
+NUVEC TerrImpactPos;
+// GLOBAL: LEGOBATMAN 0x00a0fa10
+extern NUVEC TerrImpactNormal;
+
+typedef union TERR_FLOAT_BITS {
+  f32 value;
+  u32 bits;
+} TERR_FLOAT_BITS;
+
+#define TERR_FABS_STORE(destination, source)                                   \
+  do {                                                                         \
+    TERR_FLOAT_BITS storage;                                                   \
+    u32 bits;                                                                  \
+    storage.value = (source);                                                  \
+    bits = storage.bits;                                                       \
+    bits &= 0x7fffffff;                                                        \
+    storage.bits = bits;                                                       \
+    (destination) = storage.value;                                             \
+  } while (0)
+
+// FUNCTION: LEGOBATMAN 0x00581dd0
+void *terraininit(i32 level_num, void *buffer, void *buffer_end, i32 options,
+                  char *path, void *scene, i32 group) {
+  return TerrainInitEx(level_num, buffer, buffer_end, options, path, scene,
+                       group, 0x1000, 0xc00, 0x100);
+}
+
+// FUNCTION: LEGOBATMAN 0x00581e10
+void TerrainPlatformOldUpdate(void) {
+  i32 i;
+  i32 j;
+  if (CurTerr == NULL) {
+    return;
+  }
+  curPickInst = 0;
+  for (i = 0; i < CurTerr->removed_platform_count; ++i) {
+    DeletePlatinst(CurTerr->removed_platforms[i]);
+  }
+  CurTerr->removed_platform_count = 0;
+  curSphereter = 0;
+  for (j = 0; j < CurTerr->max_platforms; ++j) {
+    if (CurTerr->platforms[j].scene_object != NULL) {
+      CurTerr->platforms[j].previous_matrix =
+          *CurTerr->platforms[j].scene_object;
+    }
+  }
+}
+
+// FUNCTION: LEGOBATMAN 0x00581ec0
+i32 PlatformChecks(i32 count, NUVEC *movement) {
+  NUVEC4 points[2];
+  f32 dist;
+  f32 dist2;
+  u8 flags[2];
+  TerrainQuery_s *old_query;
+  TerrainQuery_s *query;
+  i16 *output;
+  i16 *input;
+  f32 tolerance;
+  TERRAIN_GROUP *group;
+  i32 platform_index;
+  f32 platform_z;
+  i32 clear;
+  if (TerI->scan_list == NULL || *(i16 *)TerI->scan_list == 0 ||
+      CurTrackInfo == NULL || CurTrackInfo->platform_contact_state == 0 ||
+      TerConTol == 0.0f) {
+    return count;
+  }
+  old_query = TerI;
+  query = (TerrainQuery_s *)NuScratchAlloc32(sizeof(TerrainQuery_s));
+  TerI = query;
+  output = (i16 *)query->scan_list_storage;
+  input = (i16 *)old_query->scan_list;
+  while (*input > 0) {
+    i32 remaining = output[0] = input[0];
+    output[1] = input[1];
+    output += 2;
+    input += 2;
+    for (; remaining > 0; --remaining) {
+      *output++ = *input++;
+      *output++ = *input++;
+    }
+  }
+  output[0] = 0;
+  output[1] = 0;
+  TerI->collision_radius = old_query->collision_radius;
+  TerI->object_scale = old_query->object_scale;
+  TerI->inverse_object_scale_sq = old_query->inverse_object_scale_sq;
+  TerI->inverse_collision_radius = old_query->inverse_collision_radius;
+  TerI->separation_epsilon = old_query->separation_epsilon;
+  TerI->inverse_object_scale = old_query->inverse_object_scale;
+  TerI->compare_epsilon = old_query->compare_epsilon;
+  TerI->collision_radius_sq = old_query->collision_radius_sq;
+  TerI->object_scale_sq = old_query->object_scale_sq;
+  TerI->platform_position = old_query->position;
+  if (CurTrackInfo != NULL && (CurTrackInfo->flags & 1)) {
+    if (CurTerr->platforms[CurTrackInfo->platform_index].rotating) {
+      f64 height;
+      NuMtxInvRSS(
+          &tertempmat,
+          &CurTerr->platforms[CurTrackInfo->platform_index].previous_matrix);
+      tertempvec4.x =
+          old_query->position.x -
+          CurTerr->platforms[CurTrackInfo->platform_index].previous_matrix.m30;
+      tertempvec4.y =
+          (old_query->position.y - TerI->collision_radius) *
+              TerI->object_scale -
+          CurTerr->platforms[CurTrackInfo->platform_index].previous_matrix.m31;
+      tertempvec4.z =
+          old_query->position.z -
+          CurTerr->platforms[CurTrackInfo->platform_index].previous_matrix.m32;
+      tertempvec4.w = 1.0f;
+      NuVec4MtxTransformVU0(&tertempvec4, &tertempvec4, &tertempmat);
+      NuVec4MtxTransformVU0(
+          &tertempvec4, &tertempvec4,
+          CurTerr->platforms[CurTrackInfo->platform_index].scene_object);
+      TerI->platform_position.x = tertempvec4.x;
+      height = tertempvec4.y * TerI->inverse_object_scale;
+      TerI->platform_position.y = height + TerI->collision_radius;
+      TerI->platform_position.z = tertempvec4.z;
+    } else {
+      TerI->platform_position.x +=
+          CurTerr->platforms[CurTrackInfo->platform_index].scene_object->m30 -
+          CurTerr->platforms[CurTrackInfo->platform_index].previous_matrix.m30;
+      TerI->platform_position.y +=
+          (CurTerr->platforms[CurTrackInfo->platform_index].scene_object->m31 -
+           CurTerr->platforms[CurTrackInfo->platform_index]
+               .previous_matrix.m31) *
+          old_query->inverse_object_scale;
+      TerI->platform_position.z +=
+          CurTerr->platforms[CurTrackInfo->platform_index].scene_object->m32 -
+          CurTerr->platforms[CurTrackInfo->platform_index].previous_matrix.m32;
+    }
+  }
+  TerI->position = TerI->platform_normal = TerI->platform_position;
+  TerI->movement.x = 0.0f;
+  TerI->movement.z = 0.0f;
+  tolerance = TerConTol;
+  TerI->position.y += tolerance;
+  TerI->movement.y = tolerance * -2.0;
+  DerotateMovementVector();
+  dist = TerI->separation_epsilon;
+  TerI->separation_epsilon = 0.0f;
+  HitTerrain();
+  StorePlatImpact();
+  TerI->separation_epsilon = dist;
+  TerrainImpactNorm();
+  TerrainImpactPlatform(flags);
+  if (TerI->hit_type != 0) {
+    ShadNorm = TerI->impact_normal;
+  }
+  TerI->platform_position.y = TerI->position.y - TerI->collision_radius;
+  TerI = old_query;
+  if (query->hit_type == 0) {
+    NuScratchRelease();
+    return count;
+  }
+  if (NuFabs(query->platform_normal.y - query->platform_position.y -
+             TerI->collision_radius) > TerConTol * 0.5) {
+    NuScratchRelease();
+    return count;
+  }
+  if (query->movement_normal.y < 0.707f) {
+    NuScratchRelease();
+    return count;
+  }
+  group = &CurTerr->groups[query->terrain_group_index];
+  platform_index = group->scene_index;
+  if (movement->y > TerConTol * 0.5 &&
+      movement->y >
+          TerConTol * 0.5 +
+              CurTerr->platforms[platform_index].scene_object->m31 -
+              CurTerr->platforms[platform_index].previous_matrix.m31) {
+    NuScratchRelease();
+    return count;
+  }
+  if (query->movement_normal.y >= 0.707f && query->terrain_group_index >= 0 &&
+      group->chunk_type == 1) {
+    CurTerr->platforms[group->scene_index].hit = 1;
+  }
+  TerI->platform_position.x = query->platform_position.x;
+  if (CurTerr->platforms[CurTrackInfo->platform_index].rotating) {
+    TerI->platform_position.y =
+        TerI->collision_radius + query->platform_position.y;
+  } else {
+    TerI->platform_position.y =
+        TerI->collision_radius + query->platform_position.y + (f64)0.0025f;
+  }
+  platform_z = query->platform_position.z;
+  TerI->platform_position.z = platform_z;
+  points[0].x = TerI->platform_position.x - TerI->position.x;
+  points[0].y = TerI->platform_position.y - TerI->position.y;
+  points[0].z = platform_z - TerI->position.z;
+  points[0].w = NuFsqrt(points[0].x * points[0].x + points[0].y * points[0].y +
+                        points[0].z * points[0].z);
+  points[0].x = NuFdiv(points[0].x, points[0].w);
+  points[0].y = NuFdiv(points[0].y, points[0].w);
+  points[0].z = NuFdiv(points[0].z, points[0].w);
+  points[1].x = TerI->position.x;
+  points[1].y = TerI->position.y;
+  points[1].z = TerI->position.z;
+  clear = TerrainPlatformMoveCheck(
+      &TerI->platform_position, &TerI->platform_normal, platform_index, 1, 0);
+  if (TerI->hit_type != 0 && TerI->terrain_group_index >= 0) {
+    TERRAIN_GROUP *hit_group = &CurTerr->groups[TerI->terrain_group_index];
+    if (hit_group->chunk_type == 1) {
+      CurTrackInfo->platform_index = hit_group->scene_index;
+    }
+    if (TerI->platform_normal.y * points[0].y +
+            TerI->platform_normal.x * points[0].x +
+            TerI->platform_normal.z * points[0].z <
+        -(f64)0.7f) {
+      clear = 1;
+    }
+  }
+  --count;
+  if (clear == 0 && count > 0) {
+    dist = (TerI->position.x - points[1].x) * points[0].x +
+           (TerI->position.y - points[1].y) * points[0].y +
+           (TerI->position.z - points[1].z) * points[0].z;
+    if (dist < points[0].w &&
+        FullDeflectTest(&TerI->platform_normal, (NUVEC *)&points[0],
+                        &TerI->platform_position)) {
+      dist2 = points[0].x * TerI->platform_position.x +
+              points[0].y * TerI->platform_position.y +
+              points[0].z * TerI->platform_position.z;
+      if (dist2 > 0.0f) {
+        dist2 = (points[0].w - dist) / dist2;
+        if (dist2 < (f64)0.8f) {
+          TerI->platform_position.x =
+              TerI->platform_position.x * dist2 + TerI->position.x;
+          TerI->platform_position.y =
+              TerI->platform_position.y * dist2 + TerI->position.y;
+          TerI->platform_position.z =
+              TerI->platform_position.z * dist2 + TerI->position.z;
+        }
+      }
+    }
+  } else if (clear != 0) {
+    TerrPoly = query->surface;
+    TerI->position = TerI->platform_position;
+    if (movement->y < 0.0f) {
+      FullDeflect(&ShadNorm, &TerI->movement, &TerI->movement);
+      FullDeflect(&ShadNorm, movement, movement);
+    } else {
+      TerI->movement.y *= (f64)0.75f;
+    }
+    TerI->hit_flags[1] = 1;
+    PlatformConnect((char *)old_query->hit_flags, &old_query->movement,
+                    movement,
+                    CurTerr->groups[query->terrain_group_index].scene_index);
+  }
+  NuScratchRelease();
+  TerI = old_query;
+  return count;
+}
+
+// FUNCTION: LEGOBATMAN 0x005826a0
+i32 AddMSituExtraTerrRot(i32 source_index, NUMTX *matrix, NUMTX *previous,
+                         i32 rotating, TERRSET *source) {
+  TERRSET *terrain;
+  TERRAIN_GROUP *group;
+  i32 index;
+  i32 i;
+
+  if (source == NULL) {
+    return -1;
+  }
+  if (CurTerr == NULL) {
+    CurTerr = source;
+    for (i = 0; i < CurTerr->removed_platform_count; ++i) {
+      DeletePlatinst(CurTerr->removed_platforms[i]);
+    }
+    CurTerr->removed_platform_count = 0;
+    curSphereter = 0;
+  }
+  terrain = CurTerr;
+  if (terrain->group_index_count >= terrain->max_group_indices) {
+    return -1;
+  }
+  if (terrain->group_count >= terrain->max_groups) {
+    return -1;
+  }
+  if (matrix == NULL) {
+    return -1;
+  }
+  if (previous == NULL && rotating) {
+    return -1;
+  }
+  if (source->removed_platform_count >= 32) {
+    return -1;
+  }
+  if (source_index >= source->group_count) {
+    return -1;
+  }
+  index = -1;
+  for (i = 0; i < terrain->max_platforms; ++i) {
+    if (terrain->platforms[i].scene_object == NULL) {
+      index = i;
+      break;
+    }
+  }
+  if (index == -1) {
+    return -1;
+  }
+
+  group = &terrain->groups[terrain->group_count];
+  *group = source->groups[source_index];
+  group->scene_index = index;
+  group->chunk_type = 1;
+  CurTerr->platforms[index].scene_object = matrix;
+  if (rotating) {
+    CurTerr->platforms[index].previous_matrix = *previous;
+    CurTerr->platforms[index].rotating = 1;
+  } else {
+    if (previous != NULL) {
+      CurTerr->platforms[index].previous_matrix.m30 = previous->m30;
+      CurTerr->platforms[index].previous_matrix.m31 = previous->m31;
+      CurTerr->platforms[index].previous_matrix.m32 = previous->m32;
+    } else {
+      CurTerr->platforms[index].previous_matrix.m30 = matrix->m30;
+      CurTerr->platforms[index].previous_matrix.m31 = matrix->m31;
+      CurTerr->platforms[index].previous_matrix.m32 = matrix->m32;
+    }
+    CurTerr->platforms[index].rotating = 0;
+  }
+  group->origin.x = matrix->m30;
+  group->origin.y = matrix->m31;
+  group->origin.z = matrix->m32;
+  CurTerr->platforms[index].terrain_group_index = CurTerr->group_count;
+  CurTerr->platforms[index].scene_object_index = 0;
+  CurTerr->platforms[index].instance_flags = NULL;
+  CurTerr->group_indices[CurTerr->group_index_count] = CurTerr->group_count;
+  CurTerr->group_index_count++;
+  CurTerr->platforms[index].bounce_impulse = 0.0f;
+  CurTerr->platforms[index].bounce_offset = 0.0f;
+  CurTerr->platforms[index].bounce_velocity = 0.0f;
+  CurTerr->platforms[index].bounce_damping = 0.0f;
+  CurTerr->platforms[index].bounce_spring = 0.0f;
+  CurTerr->platforms[index].hit = 0;
+  if (CurTerr->active_platform_count < 96) {
+    CurTerr->active_platform_groups[CurTerr->active_platform_count] =
+        CurTerr->group_count;
+    CurTerr->active_platform_count++;
+  }
+  CurTerr->group_count++;
+  CurTerr->cells[256].group_count++;
+  CurTerr->removed_platforms[CurTerr->removed_platform_count] = index;
+  CurTerr->removed_platform_count++;
+  return index;
+}
+
+// FUNCTION: LEGOBATMAN 0x005829c0
+void NewTerrainScaleYMask(NUVEC *position, NUVEC *movement, u8 *hit_flags,
+                          i32 object_index, f32 radius, f32 collision_radius,
+                          f32 object_scale, i32 embedded_retry, i32 scan_flags,
+                          i32 terrain_mask) {
+  u8 *info;
+  f32 inverse;
+  i32 resolved;
+  i32 scan_count;
+  info = TerrPolyInfo.material;
+  info[0] = 0;
+  info[1] = 0;
+  info[2] = 0;
+  info[3] = 0;
+  TerrImpact = 0;
+  plathitid = -1;
+  TerrPolyObj = -1;
+  TerrPoly = 0;
+  TerrWallInfo = 0;
+  PlatCrush = 0;
+  terrhitflags = 0;
+  castnum = -1;
+
+  if (CurTerr == NULL) {
+    TerImpactData = 0;
+    return;
+  }
+
+  TerrLastImpact.hit_type = 0.0f;
+  CurTrackInfo = ScanTerrId(hit_flags);
+  TerrOverRideScan = 0;
+
+  TerI = (TerrainQuery_s *)NuScratchAlloc32(sizeof(TerrainQuery_s));
+  TerI->object_scale = object_scale;
+  TerI->object_scale_sq = object_scale * object_scale;
+  inverse = NuFdiv(1.0f, object_scale);
+  TerI->inverse_object_scale = inverse;
+  TerI->inverse_object_scale_sq = inverse * inverse;
+  TerI->collision_radius = collision_radius;
+  inverse = NuFdiv(1.0f, collision_radius);
+  TerI->inverse_collision_radius = inverse;
+  TerI->collision_radius_sq = collision_radius * collision_radius;
+
+  TerI->start_position.x = TerI->position.x = position->x;
+  TerI->start_position.y = TerI->position.y =
+      collision_radius * object_scale + position->y;
+  TerI->start_position.z = TerI->position.z = position->z;
+  TerI->start_movement.x = TerI->movement.x = movement->x;
+  TerI->start_movement.y = TerI->movement.y = movement->y;
+  TerI->start_movement.z = TerI->movement.z = movement->z;
+  TerI->flags &= ~1u;
+  TerI->radius = radius;
+  TerI->separation_epsilon = 0.005f;
+  TerI->object_index = (i16)object_index;
+  TerI->hit_flags = hit_flags;
+  TerI->compare_epsilon = 0.000005f;
+  TerI->scan_result = 0;
+  castnum = -1;
+  if (scan_flags != 0) {
+    scan_flags = 0x40;
+  } else {
+    scan_flags = 0;
+  }
+  ScanTerrain(1, terrain_mask, scan_flags);
+
+  if (hit_flags[1] != 0) {
+    f32 absolute_x;
+    TERR_FABS_STORE(absolute_x, movement->x);
+    if (absolute_x < radius) {
+      f32 absolute_y;
+      TERR_FABS_STORE(absolute_y, movement->y);
+      if (absolute_y < radius) {
+        f32 absolute_z;
+        TERR_FABS_STORE(absolute_z, movement->z);
+        if (absolute_z < radius && platinrange == 0) {
+          NuScratchRelease();
+          terrhitflags |= 2;
+          ShadNorm.x = 0.0f;
+          ShadNorm.y = 1.0f;
+          ShadNorm.z = 0.0f;
+          TerrShapeAdjCnt = 0;
+          TerImpactData = 0;
+          return;
+        }
+      }
+    }
+  }
+
+  TerI->position.y = (TerI->inverse_object_scale * TerI->position.y);
+  TerI->movement.y = (TerI->inverse_object_scale * TerI->movement.y);
+  hit_flags[0] = 0;
+  hit_flags[1] = 0;
+
+  scan_count = PlatformChecks(6, movement);
+  do {
+    DerotateMovementVector();
+    HitTerrain();
+    TerrainImpactNorm();
+    StorePlatImpact();
+
+    resolved = 0;
+    if (TerI->hit_type > 16 && TerI->terrain_group_index != -1 &&
+        CurTerr->groups[TerI->terrain_group_index].chunk_type == 1) {
+      NUVEC before;
+      i32 embedded;
+      --scan_count;
+      NewTerrStoreAnyInfo();
+      before = TerI->position;
+      embedded = TerrainPlatformEmbedded(movement);
+      if (embedded == 0 &&
+          (before.x != TerI->position.x || before.y != TerI->position.y ||
+           before.z != TerI->position.z)) {
+        resolved = 1;
+      }
+    }
+
+    if (resolved == 0) {
+      --scan_count;
+      if (TerI->hit_type != 0 && TerI->terrain_group_index >= 0) {
+        TERRAIN_SHAPE *surface;
+        f32 wall_limit;
+        ShadNorm = TerI->impact_normal;
+        surface = TerI->surface;
+        if (surface != NULL) {
+          wall_limit = (surface->normals[0].y * TerI->movement_normal.y) +
+                       (surface->normals[0].x * TerI->movement_normal.x) +
+                       (surface->normals[0].z * TerI->movement_normal.z);
+        } else {
+          wall_limit = 0.707f;
+        }
+
+        if (CurTerr->groups[TerI->terrain_group_index].chunk_type == 1) {
+          wall_limit = (TerI->hit_type & 15) > 1 && (f64)0.95f > wall_limit
+                           ? 0.98f
+                           : 0.707f;
+        } else {
+          wall_limit = TerI->shape_adjusted != 0 ? 1.1f : -1.1f;
+        }
+
+        if (wallover != 0.0f) {
+          wall_limit = wallover;
+        }
+        if ((TerI->hit_type & 15) != 1) {
+          wall_limit = 0.707f;
+        }
+        if (surface != NULL && TerI->terrain_group_index >= 0 &&
+            (surface->normal_flags & 0x7c) == 4) {
+          TerI->position.x += TerI->movement_normal.x * (f64)0.001f;
+          TerI->position.z += TerI->movement_normal.z * (f64)0.001f;
+          wall_limit = 1.1f;
+        }
+
+        if (TerI->impact_normal.y >= wall_limit &&
+            CurTerr->groups[TerI->terrain_group_index].chunk_type == 1) {
+          CurTerr
+              ->platforms[CurTerr->groups[TerI->terrain_group_index]
+                              .scene_index]
+              .hit = 1;
+        }
+      }
+
+      if (TerrShapeAdjCnt != 0) {
+        if (TerrShapeSideStep(position, movement, hit_flags) != 0) {
+          TerrainImpact(position, movement, hit_flags);
+        }
+      } else {
+        TerrainImpact(position, movement, hit_flags);
+      }
+
+      TerrLastImpact.position.x =
+          TerI->position.x - (TerI->movement_normal.x * TerI->collision_radius);
+      TerrLastImpact.position.y =
+          (TerI->position.y -
+           (TerI->movement_normal.y * TerI->collision_radius)) *
+          TerI->object_scale;
+      TerrLastImpact.position.z =
+          TerI->position.z - (TerI->movement_normal.z * TerI->collision_radius);
+      TerrLastImpact.hit_type = (f32)(i32)TerI->hit_type;
+    }
+
+    if (TerI->hit_type != 0) {
+      TerrImpact = TerI->surface == NULL ? 2 : 1;
+      TerrImpactPos.x =
+          TerI->position.x - (TerI->movement_normal.x * TerI->collision_radius);
+      TerrImpactPos.y = (TerI->position.y -
+                         (TerI->movement_normal.y * TerI->collision_radius)) *
+                        TerI->object_scale;
+      TerrImpactPos.z =
+          TerI->position.z - (TerI->movement_normal.z * TerI->collision_radius);
+      TerrImpactNormal = TerI->impact_normal;
+    }
+  } while (TerI->hit_type != 0 && scan_count > 0 &&
+           (TerI->movement_normal.y * TerI->movement_normal.y) +
+                   (TerI->movement_normal.x * TerI->movement_normal.x) +
+                   (TerI->movement_normal.z * TerI->movement_normal.z) <=
+               1.5);
+
+  if (TerI->hit_type != 0) {
+    position->x = TerI->position.x;
+    position->y = (TerI->position.y * TerI->object_scale) -
+                  (TerI->collision_radius * TerI->object_scale);
+    position->z = TerI->position.z;
+  } else if (scan_count > 3 && hit_flags[0] == 0 && hit_flags[1] == 0 &&
+             embedded_retry != 0) {
+    TerI->position.x = position->x;
+    TerI->position.y = (TerI->inverse_object_scale * position->y) +
+                       TerI->collision_radius + (f64)0.003f;
+    TerI->position.z = position->z;
+    TerI->movement.x = 0.0f;
+    TerI->movement.y = -0.007f;
+    TerI->movement.z = 0.0f;
+    DerotateMovementVector();
+    HitTerrain();
+    if (TerI->hit_type != 0 && (TerI->terrain_group_index < 0 ||
+                                (TerI->surface->normal_flags & 0x7c) != 4)) {
+      TerrainImpactNorm();
+      ShadNorm = TerI->impact_normal;
+      TerI->start_movement.x = movement->x;
+      TerI->start_movement.y = movement->y;
+      TerI->start_movement.z = movement->z;
+      TerrainImpact(position, movement, hit_flags);
+      position->x = TerI->position.x;
+      position->y = (TerI->position.y * TerI->object_scale) -
+                    (TerI->collision_radius * TerI->object_scale);
+      position->z = TerI->position.z;
+      movement->x = TerI->start_movement.x;
+      movement->y = TerI->start_movement.y;
+      movement->z = TerI->start_movement.z;
+    }
+  }
+
+  NuScratchRelease();
+  TerrShapeAdjCnt = 0;
+  TerImpactData = 0;
 }

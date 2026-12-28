@@ -17,21 +17,23 @@
 #include "../../nu2api/nu3d/nutex.h"
 #include "../../nu2api/numath/nuinline_unk.h"
 #include "../../nu2api/numath/numtx_inline_unk.h"
+#include "../../nu2api/numath/numath_includes_vars.h"
 #include "../../nu2api/numath/nutrig_unk.h"
 #include "../batman_types.h"
 #include "../windowoptions_unk.h"
 #include <d3d9.h>
 
-#include "../../nu2api/nu3d/nurndrstat_android_unk_api.h"
+#include "../../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../../nu2api/nu3d/pc/effectsurface.h"
-#include "../../nu2api/nu3d/pc/nutex_pc_api.h"
 #include "../../nu2api/nu3d/unk_00528e10_api.h"
-#include "../../nu2api/nu3d/unk_006f3b70_api.h"
 #include "../../nu2api/nucore/numem_unk_api.h"
-#include "../../nu2api/numath/nuvec_unk_api.h"
+#include "../../nu2api/numath/numath_includes_api.h"
 #include "../cnuconsole_unk_api.h"
 #include "../pcsettings.h"
 #include "d3dCore.h"
+#include "../../lib/nvapi/nvapi.h"
+#include "d3dCore_vars.h"
+#include "../../nu2api/nucore/nuapi_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x009d08d0
 extern CD3DCore d3dCore;
@@ -439,8 +441,6 @@ struct Unk_0052a270_s {
 // FUNCTION: LEGOBATMAN 0x0052a270
 void Unk_0052a270_s::Set(u8 v) { value = v; }
 
-extern i32 g_unk00adf658;
-
 // FUNCTION: LEGOBATMAN 0x0052a280
 void CD3DCore::ApplyAspectMode(i32 mode) {
   g_PCSettings.SetWidescreen(mode);
@@ -449,7 +449,7 @@ void CD3DCore::ApplyAspectMode(i32 mode) {
   if (v == 3) {
     v = nominal_aspect2;
   }
-  g_unk00adf658 = v;
+  nuapi.video_aspect = v;
 }
 
 struct Unk_0052a2c0_s {
@@ -601,7 +601,7 @@ CD3DCore::CD3DCore() {
 }
 
 // GLOBAL: LEGOBATMAN 0x0094e040
-extern u32 PCGraphicsMultisampleTypes[5];
+u32 PCGraphicsMultisampleTypes[5] = {0, 2, 4, 8, 16};
 
 typedef struct GRAPHICS_DISPLAY_MODE { // size 0x10
   u32 width;                           // 0x0
@@ -841,7 +841,9 @@ bool CD3DCore::SupportsMultisample(i32 type) {
   return multisample_tested && quality[type] != -1;
 }
 
-extern i32 g_unk02996110;
+struct RndrTexState006ec890;
+// GLOBAL: LEGOBATMAN 0x02996110
+extern RndrTexState006ec890 *g_rndr_tex_state_cur;
 struct RndrTexState006ec890;
 extern RndrTexState006ec890 *g_rndr_tex_state_last;
 extern i32 g_unk009a1960;
@@ -953,7 +955,7 @@ void CD3DCore::FUN_0052ada0() {
 
 // FUNCTION: LEGOBATMAN 0x0052af60
 void CD3DCore::FUN_0052af60() {
-  g_unk02996110 = 0;
+  g_rndr_tex_state_cur = 0;
   (*(i32 *)&g_rndr_tex_state_last) = -1;
   g_unk009a1960 = -1;
   device->BeginScene();
@@ -965,15 +967,6 @@ void CD3DCore::FUN_0052af60() {
 
 // FUNCTION: LEGOBATMAN 0x0052afb0
 i32 CD3DCore::FUN_0052afb0() { return device->EndScene(); }
-
-extern "C" void PCDeviceSetVertexDeclaration(IDirect3DVertexDeclaration9 *decl);
-extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
-                                        u32 stride);
-extern "C" void PCDeviceSetIndices(void *indices);
-extern "C" void PCDeviceDrawIndexedPrimitive(i32 type, i32 base_vertex,
-                                             u32 minimum_vertex,
-                                             u32 vertex_count, u32 start_index,
-                                             u32 primitive_count);
 
 // FUNCTION: LEGOBATMAN 0x0052afc0
 void CD3DCore::SetDepthSurfaceFrom(PC_EFFECT_SURFACE *holder) {
@@ -1052,8 +1045,6 @@ void CD3DCore::FUN_0052b1c0() {
   target_surfaces[2] = surface;
 }
 
-extern "C" void PCDeviceDrawPrimitive(D3DPRIMITIVETYPE type, u32 start,
-                                      u32 count);
 void Unk_006ea580(i32 *width, i32 *height);
 
 // FUNCTION: LEGOBATMAN 0x0052b200
@@ -1083,12 +1074,10 @@ void CD3DCore::FUN_0052b200() {
 void CD3DCore::DrawGrid() {
   PCDeviceSetVertexDeclaration(position_uv_declaration);
   PCDeviceSetStreamSource(0, grid_vertex_buffer, 0, 0x18);
-  PCDeviceSetIndices(grid_index_buffer);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)grid_index_buffer);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, grid_vertex_count, 0,
                                grid_triangle_count);
 }
-
-extern "C" void PCDeviceSetFVFPc(DWORD fvf);
 
 // FUNCTION: LEGOBATMAN 0x0052b2f0
 void CD3DCore::FUN_0052b2f0(char flag) {
@@ -1097,7 +1086,7 @@ void CD3DCore::FUN_0052b2f0(char flag) {
     PCDeviceSetRenderState(8, 2);
   }
   PCDeviceSetStreamSource(0, vb6a8, 0, 0xc);
-  PCDeviceSetIndices(ib6ac);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)ib6ac);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, f6d4, 0, f6d8);
   if (flag) {
     PCDeviceSetRenderState(8, 3);
@@ -1111,7 +1100,7 @@ void CD3DCore::FUN_0052b370(char flag) {
     PCDeviceSetRenderState(8, 2);
   }
   PCDeviceSetStreamSource(0, vb6b0, 0, 0xc);
-  PCDeviceSetIndices(ib6b4);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)ib6b4);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, f6dc, 0, f6e0);
   if (flag) {
     PCDeviceSetRenderState(8, 3);
@@ -1125,7 +1114,7 @@ void CD3DCore::FUN_0052b3f0(char flag) {
     PCDeviceSetRenderState(8, 2);
   }
   PCDeviceSetStreamSource(0, vb6a0, 0, 0xc);
-  PCDeviceSetIndices(ib6a4);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)ib6a4);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, f6cc, 0, f6d0);
   if (flag) {
     PCDeviceSetRenderState(8, 3);
@@ -1200,7 +1189,7 @@ void CD3DCore::FUN_0052b470(f32 *mtx, f32 fov, f32 width, f32 depth,
   }
   PCDeviceSetFVFPc(0x4002);
   PCDeviceSetStreamSource(0, *(void **)((u8 *)this + 0x6b8), 0, 0x10);
-  PCDeviceSetIndices(ib6ac);
+  PCDeviceSetIndices((IDirect3DIndexBuffer9 *)ib6ac);
   PCDeviceDrawIndexedPrimitive(4, 0, 0, 8, 0, 0xc);
 }
 
@@ -1505,15 +1494,6 @@ bool CD3DCore::HaveVideoChangesPending() {
            requested_target_count == target_count);
 }
 
-i32 FUN_0053249a();
-void FUN_0053251a(i32 code, char *msg);
-i32 FUN_00532526(i32 handle, u32 *info);
-i32 FUN_0053253e(u32 *buf, u32 *out);
-i32 FUN_00532538(u32 *buf, u32 *out);
-i32 FUN_00532688(void *dev, u32 *a);
-i32 FUN_0053267c(void *dev, u32 *b);
-i32 FUN_00532682(void *dev, i32 v);
-
 struct Unk52bec0Info {
   u32 ver;
   u32 drvVersion;
@@ -1534,54 +1514,54 @@ u32 CD3DCore::FUN_0052bec0() {
   u32 x;
   u32 y;
   u32 r;
-  r = FUN_0053249a();
+  r = NvAPI_Initialize();
   if (r != 0) {
-    FUN_0053251a(r, msg);
+    NvAPI_GetErrorMessage(r, msg);
     return 1;
   }
   memset(&info.drvVersion, 0, 0x88);
   info.ver = 0x1008c;
-  r = FUN_00532526(0, (u32 *)&info);
+  r = NvAPI_GetDisplayDriverVersion(NULL, &info);
   if (r != 0) {
-    FUN_0053251a(r, msg);
+    NvAPI_GetErrorMessage(r, msg);
     return 1;
   }
-  r = FUN_0053253e(buf1, &y);
+  r = NvAPI_EnumLogicalGPUs(buf1, &y);
   if (r != 0) {
-    FUN_0053251a(r, msg);
+    NvAPI_GetErrorMessage(r, msg);
     return 1;
   }
-  r = FUN_00532538(buf2, &x);
+  r = NvAPI_EnumPhysicalGPUs(buf2, &x);
   if (r != 0) {
-    FUN_0053251a(r, msg);
+    NvAPI_GetErrorMessage(r, msg);
     return 1;
   }
   if (y < x) {
     u32 a[4] = {0};
     u32 b[3] = {0};
     a[0] = 0x10010;
-    r = FUN_00532688(device, a);
+    r = NvAPI_Unka8f2daa6(device, a);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
     b[0] = 0x1000c;
-    r = FUN_0053267c(device, b);
+    r = NvAPI_Unk694bff4d(device, b);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
-    r = FUN_00532682(device, 1);
+    r = NvAPI_Unkbfdc062c(device, 1);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
     a[0] = 0x10010;
-    r = FUN_00532688(device, a);
+    r = NvAPI_Unka8f2daa6(device, a);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
     b[0] = 0x1000c;
-    r = FUN_0053267c(device, b);
+    r = NvAPI_Unk694bff4d(device, b);
     if (r != 0) {
-      FUN_0053251a(r, msg);
+      NvAPI_GetErrorMessage(r, msg);
     }
     if (b[1] == 1) {
       return x;
@@ -1616,13 +1596,11 @@ void CD3DCore::PreInitialize() {
   aspect2 = ratio;
 }
 
-extern void FUN_005328b6();
-
 // FUNCTION: LEGOBATMAN 0x0052c160
 void CD3DCore::FUN_0052c160() {
   char *p = (char *)this;
   if (*(i32 *)(p + 0x5d4) == 0x10de)
-    FUN_005328b6();
+    NvAPI_Unk8e91d6f1();
   if (*(void **)(p + 0x61c) != 0) {
     operator delete(*(void **)(p + 0x61c));
     *(void **)(p + 0x61c) = 0;
@@ -1716,12 +1694,6 @@ struct Unk_VtObj2;
 i32 FUN_00531520(Unk_VtObj *o);
 void FUN_00531530(i32 a, i32 b, i32 c, i32 d, Unk_VtObj2 *o);
 i32 FUN_00531560(Unk_VtObj *o);
-extern "C" void PCDeviceCreateVertexBuffer(u32 size, u32 usage,
-                                           u32 vertex_format, i32 pool,
-                                           void **resource);
-extern "C" void PCDeviceCreateIndexBuffer(u32 size, u32 usage, i32 format,
-                                          i32 pool, void **resource,
-                                          HANDLE *shared_handle);
 
 struct Unk52c230Vec3 {
   f32 x, y, z;
@@ -1731,9 +1703,19 @@ struct Unk52c230Vec4 {
   f32 w;
 };
 // GLOBAL: LEGOBATMAN 0x0094e200
-extern Unk52c230Vec4 g_unk0094e200[8];
+Unk_0094e200_s g_unk0094e200 = {
+    {0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 128, 63,
+     0, 0, 0, 191, 0, 0, 0, 63,  0, 0, 0, 191, 0, 0, 128, 63,
+     0, 0, 0, 63,  0, 0, 0, 63,  0, 0, 0, 191, 0, 0, 128, 63,
+     0, 0, 0, 63,  0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 128, 63,
+     0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 0, 63,  0, 0, 128, 63,
+     0, 0, 0, 191, 0, 0, 0, 63,  0, 0, 0, 63,  0, 0, 128, 63,
+     0, 0, 0, 63,  0, 0, 0, 63,  0, 0, 0, 63,  0, 0, 128, 63,
+     0, 0, 0, 63,  0, 0, 0, 191, 0, 0, 0, 63,  0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x00866a80
-extern u16 g_unk00866a80[36];
+extern const u16 g_unk00866a80[36] = {0, 1, 2, 2, 3, 0, 3, 2, 6, 6, 7, 3,
+                                      7, 6, 5, 5, 4, 7, 4, 5, 1, 1, 0, 4,
+                                      1, 5, 6, 6, 2, 1, 4, 0, 3, 3, 7, 4};
 
 #define D3DC_RELP(r)                                                           \
   if (*(r) != 0) {                                                             \
@@ -2005,7 +1987,7 @@ void CD3DCore::FUN_0052c230() {
     FUN_005314f0(0, *(u32 *)(p + 0x6d4) * 12, (i32)&ptr, 0,
                  *(Unk_VtObj2 **)(p + 0x6a8));
     {
-      Unk52c230Vec4 *src = g_unk0094e200;
+      Unk52c230Vec4 *src = ((Unk52c230Vec4 *)&g_unk0094e200);
       Unk52c230Vec3 *vtx = (Unk52c230Vec3 *)ptr;
       for (i = 0; i < 8; i++) {
         vtx[i] = src[i].v;
@@ -2156,9 +2138,7 @@ void CD3DCore::FUN_0052d240(struct nueffecttex_s *texture) {
 }
 
 extern HWND g_hwnd_0ad31c4;
-extern i32(__stdcall *g_unk02a17b80)(HWND, i32, i32, i32);
 void FUN_00533400();
-extern "C" i32 PCDeviceTestCooperativeLevel();
 
 // GLOBAL: LEGOBATMAN 0x0094d3a0
 extern i32 g_unk0094d3a0;
@@ -2168,11 +2148,6 @@ void (*g_unk009d596c)(D3DPRESENT_PARAMETERS *parameters);
 void FUN_00529c90(int mode);
 u32 FUN_00532460(void);
 void NuVideoSetBrightnessPS(void);
-extern "C" void PCDeviceEvictManagedResources();
-extern "C" void PCDeviceClear(u32 count, const RECT *rectangles, u32 flags,
-                              u32 colour, f32 depth, u32 stencil);
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
-extern "C" void PCDeviceSetSoftwareVertexProcessing(BOOL software);
 
 // CD3DCore as BuildDeviceFromResolution uses it.
 
@@ -2432,7 +2407,7 @@ void CD3DCore::BuildDeviceFromResolution(i32 reposition) {
   if (g_PCSettings.widescreen != 3) {
     aspect_mode = g_PCSettings.widescreen;
   }
-  g_unk00adf658 = aspect_mode;
+  nuapi.video_aspect = aspect_mode;
   if (s->pp.Windowed != 0) {
     s->current_mode =
         FindNearestMode(s->pp.BackBufferWidth, s->pp.BackBufferHeight,
@@ -2612,9 +2587,9 @@ void CD3DCore::FUN_0052e170(const RECT *a, const RECT *b, HWND c,
     } else {
       Unk_00529dd0();
       if (hr != (i32)0x88760827) {
-        g_unk02a17b80(g_hwnd_0ad31c4, 0x10, 0, 0);
+        SendMessageA((HWND)g_hwnd_0ad31c4, WM_CLOSE, 0, 0);
       } else {
-        g_unk02a17b80(g_hwnd_0ad31c4, 0x10, 0, 0);
+        SendMessageA((HWND)g_hwnd_0ad31c4, WM_CLOSE, 0, 0);
       }
     }
   }
@@ -2642,13 +2617,10 @@ void CD3DCore::FUN_0052e230() {
   if (v == 3) {
     v = nominal_aspect2;
   }
-  g_unk00adf658 = v;
+  nuapi.video_aspect = v;
   BuildDeviceFromResolution(1);
 }
 
-extern "C" void
-PCDeviceCreateVertexDeclaration(const D3DVERTEXELEMENT9 *elements,
-                                IDirect3DVertexDeclaration9 **decl);
 // GLOBAL: LEGOBATMAN 0x0094dff0
 D3DVERTEXELEMENT9 g_unk0094dff0[6] = {{0, 0, 3},       {0, 16, 1, 0, 5},
                                       {255, 0, 17},    {0, 0, 1, 0, 9},

@@ -11,7 +11,7 @@
 
 #include "../gameapi/techno_unk_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "aiconditions_unk_api.h"
 #include "gizforce_unk_api.h"
 #include "unk_005a63c0_api.h"
@@ -332,6 +332,7 @@ struct TechnoViewWorld;
 struct TechnoViewTech;
 i32 Lever_BeingPulled(LEVER_s *lever);
 
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;

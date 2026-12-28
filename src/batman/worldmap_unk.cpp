@@ -1,5 +1,6 @@
 // batman/worldmap_unk.cpp: WorldMap (Mac WorldMap::*); file name unproven.
 
+#include "../gameapi/characters_unk_vars.h"
 #include "../nu2api/nu3d/numtl.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
@@ -14,13 +15,12 @@
 
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/supercounter_unk_api.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "aiconditions_unk_api.h"
 #include "hub_unk_api.h"
 #include "levels_unk_api.h"
+#include "worldmap_unk_vars.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00518430
@@ -82,19 +82,20 @@ struct WMCDATA_s {
 
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x0096067c
 extern i32 PlayerID[2];
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x009c5870
 extern i32 g_unk009c5870;
 struct HUBEPISODEINFO_s;
 // GLOBAL: LEGOBATMAN 0x00acb6c8
 extern HUBEPISODEINFO_s *g_unk00acb6c8;
 // GLOBAL: LEGOBATMAN 0x00945e54
-extern char *g_unk00945e54[]; // per-episode cutscene names
+char *g_unk00945e54[7] = {"batmobile",  "batboat",    "batwing",
+                          "twofacevan", "penguinsub", "jokercopter"};
 
 i32 GetMenuID();
 i32 MenuHasParentWithId(i32 id);
@@ -189,7 +190,9 @@ const WorldMapLocation *WorldMapBase::GetLocationAt(i32 index) const {
 // FUNCTION: LEGOBATMAN 0x005185b0
 i32 WorldMapBase::GetLocationCount() const { return info.location_count; }
 
-extern VuVec g_unk00945ec0;
+// GLOBAL: LEGOBATMAN 0x00945ec0
+Unk_00945ec0_s g_unk00945ec0 = {
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 
 // FUNCTION: LEGOBATMAN 0x005185c0
 i32 WorldMapBase::GetCurrentLocationId() const { return info.current_location; }
@@ -297,7 +300,7 @@ void WorldMap::UpdateSelectedLocationInfo(f32 dt) {
 
 // FUNCTION: LEGOBATMAN 0x0051a0e0
 VuVec FUN_0051a0e0(const VuVec &v, f32 s) {
-  VuVec r = g_unk00945ec0;
+  VuVec r = (*(VuVec *)&g_unk00945ec0);
   f32 q = v.y / v.x;
   f32 t = 1.0f + q * q * s * s;
   f32 u = t / (s * s);
@@ -315,9 +318,11 @@ f32 g_unk00945f28 = 0.08f;
 // GLOBAL: LEGOBATMAN 0x0085f90c
 extern const f32 g_unk0085f90c = 0.12f;
 // GLOBAL: LEGOBATMAN 0x00945e70
-extern VuVec g_unk00945e70;
+Unk_00945e70_s g_unk00945e70 = {
+    {0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x00945e80
-extern VuVec g_unk00945e80;
+Unk_00945e80_s g_unk00945e80 = {
+    {0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x00945f2c
 f32 g_unk00945f2c = 0.001f;
 // GLOBAL: LEGOBATMAN 0x00945f30
@@ -340,8 +345,8 @@ static __forceinline u32 MtlColour(numtl_s *mtl, u8 r, u8 g, u8 b, u8 a,
 // FUNCTION: LEGOBATMAN 0x0051a1e0
 void WorldMap::RenderMinikitInfo(const VuVec &pos, i32 count, f32 alpha) {
   static f32 width = g_unk0085f90c;
-  const VuVec &right = g_unk00945e70;
-  const VuVec &up = g_unk00945e80;
+  const VuVec &right = (*(VuVec *)&g_unk00945e70);
+  const VuVec &up = (*(VuVec *)&g_unk00945e80);
   u8 a = (u8)(alpha * 128.0);
   f32 size = (f32)(g_unk00945f28 / (f64)GetDisplayAspectRatio());
   f32 step = (width - size) / 5.0f;
@@ -398,16 +403,18 @@ void WorldMap ::RenderRedBrickInfo(const VuVec &pos, i32 alt, f32 alpha) {
   }
 }
 
-extern VuVec g_unk00945f10;
+// GLOBAL: LEGOBATMAN 0x00945f10
+Unk_00945f10_s g_unk00945f10 = {
+    {0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63}};
 
 // FUNCTION: LEGOBATMAN 0x0051af00
 void WorldMap::RenderFadeLayer() {
   VuVec pos;
   if (!(f9a8 < 0.001f)) {
     numtl_s *mtl = white_noise_mtl;
-    pos.x = (f32)(g_unk00945f10.x * 0.5);
-    pos.y = (f32)(g_unk00945f10.y * 0.5);
-    pos.z = (f32)(g_unk00945f10.z * 0.5);
+    pos.x = (f32)((*(VuVec *)&g_unk00945f10).x * 0.5);
+    pos.y = (f32)((*(VuVec *)&g_unk00945f10).y * 0.5);
+    pos.z = (f32)((*(VuVec *)&g_unk00945f10).z * 0.5);
     u8 al = (u8)(f9a8 * 128.0);
     u32 color = MtlColour(mtl, 0, 0, 0, al, 0.0);
     numtl_s *m2 = white_noise_mtl;
@@ -822,13 +829,15 @@ void WorldMap::RenderSelectedLocationInfo() {
   u32 color = MakeColour32(0xff, 0xff, 0xff, glow, mtl974, 0);
   f32 k = height * 0.5f / NuFabs(d.y);
   VuVec end = ref - d * k;
-  RenderLine(p, end, line, color, mtl974, 0, &g_unk00945e70);
+  RenderLine(p, end, line, color, mtl974, 0, &(*(VuVec *)&g_unk00945e70));
   depth -= 0.05f;
   RenderRectangle(ref, width, height, color, mtl974, depth);
   depth += 0.05f;
   depth += 0.05f;
-  VuVec half = g_unk00945e70 * width + g_unk00945e80 * height;
-  half -= (g_unk00945e70 + g_unk00945e80) * (line * 2.0f);
+  VuVec half =
+      (*(VuVec *)&g_unk00945e70) * width + (*(VuVec *)&g_unk00945e80) * height;
+  half -=
+      ((*(VuVec *)&g_unk00945e70) + (*(VuVec *)&g_unk00945e80)) * (line * 2.0f);
   half.x = half.x / GetDisplayAspectRatio();
   VuVec v[4];
   v[0] = ref - half * 0.5f;
@@ -892,9 +901,10 @@ extern GAMESAVE_s *Game_;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0085fb04
-extern i32 g_unk0085fb04[3];
+extern const i32 g_unk0085fb04[3] = {0, 10000, -10000};
 // GLOBAL: LEGOBATMAN 0x00945f64
-extern char *g_unk00945f64[];
+char *g_unk00945f64[7] = {"dummychar_1", "dummychar_3", "dummychar_5",
+                          "dummychar_1", "dummychar_2", "dummychar_3"};
 i32 Episode_CountOpenAreas(i32 episode, i32 filter);
 
 // FUNCTION: LEGOBATMAN 0x0051b540

@@ -5,7 +5,8 @@
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/nu3d/nucamera.h"
 
 // FUNCTION: LEGOBATMAN 0x0067c070
 static f32 NuSinApprox(i32 angle);
@@ -100,9 +101,6 @@ struct NuWSpecial {
   void *display_special; // 0x08
 };
 NuWGrp *g_nuWindCur;
-extern f32 g_nuWindCamX;
-extern f32 g_nuWindCamY;
-extern f32 g_nuWindCamZ;
 
 struct NuWSrc {
   void *scene;
@@ -247,12 +245,12 @@ void NuWindUpdateArray(NuWVec **positions) {
   any_interaction = 0;
   for (index = 0; index < g_nuWindCount; ++index, ++group) {
     if (group->in_use != 0) {
-      if (((group->center.x - g_nuWindCamX) *
-           (group->center.x - g_nuWindCamX)) +
-              ((group->center.y - g_nuWindCamY) *
-               (group->center.y - g_nuWindCamY)) +
-              ((group->center.z - g_nuWindCamZ) *
-               (group->center.z - g_nuWindCamZ)) <
+      if (((group->center.x - global_camera.mtx.m30) *
+           (group->center.x - global_camera.mtx.m30)) +
+              ((group->center.y - global_camera.mtx.m31) *
+               (group->center.y - global_camera.mtx.m31)) +
+              ((group->center.z - global_camera.mtx.m32) *
+               (group->center.z - global_camera.mtx.m32)) <
           group->extended_radius_squared) {
         group->visible = 1;
         if (group->drawn != 0 && group->value20 > 0.0f) {
@@ -478,10 +476,12 @@ void NuWindDraw(void) {
         saved_m23 = matrix->m23;
         saved_m33 = matrix->m33;
         matrix->m33 = 1.0f;
-        distance_squared =
-            (matrix->m30 - g_nuWindCamX) * (matrix->m30 - g_nuWindCamX) +
-            (matrix->m31 - g_nuWindCamY) * (matrix->m31 - g_nuWindCamY) +
-            (matrix->m32 - g_nuWindCamZ) * (matrix->m32 - g_nuWindCamZ);
+        distance_squared = (matrix->m30 - global_camera.mtx.m30) *
+                               (matrix->m30 - global_camera.mtx.m30) +
+                           (matrix->m31 - global_camera.mtx.m31) *
+                               (matrix->m31 - global_camera.mtx.m31) +
+                           (matrix->m32 - global_camera.mtx.m32) *
+                               (matrix->m32 - global_camera.mtx.m32);
         if (distance_squared < far_squared) {
           if (near_squared > distance_squared) {
             matrix->m23 = 0.0f;

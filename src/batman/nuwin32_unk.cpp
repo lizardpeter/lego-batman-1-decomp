@@ -12,6 +12,7 @@
 // needs windows.h first
 #include "../nu2api/numath/nuinline_unk.h"
 #include "batman_types.h"
+#include "nuwin32_unk_vars.h"
 #include "windowoptions_unk.h"
 #include <shellapi.h>
 
@@ -76,9 +77,10 @@ struct Unk_00525e80_s {
 void Unk_00525e80_s::Set(u8 v) { value = v; }
 
 // FUNCTION: LEGOBATMAN 0x00525e90
-extern char PcFrameStats[0x48];
+// GLOBAL: LEGOBATMAN 0x009d1054
+PcFrameStats_vars PcFrameStats;
 extern "C" void PcFrameStatsReset(void) {
-  memset(&PcFrameStats, 0, sizeof(PcFrameStats));
+  memset(&PcFrameStats.f_0, 0, sizeof(PcFrameStats.f_0));
 }
 
 // GLOBAL: LEGOBATMAN 0x009d10d0
@@ -88,16 +90,6 @@ i32 PCDeviceHardwareVertexProcessingPC;
 // GLOBAL: LEGOBATMAN 0x009d10c8
 bool g_unk009d10c8;
 
-// PcWindowOptions.forceshadermodel (the struct is declared further down).
-
-class CNuConsole {
-public:
-  void ExitNow(char *fmt, ...);
-};
-struct CNuConsole;
-struct CNuConsole;
-struct CNuConsole;
-struct CNuConsole;
 extern CNuConsole g_nuConsole;
 
 // from saga-pc nu2api/input_runtime.cpp (PcConfigureInputGraphicsCaps)
@@ -231,7 +223,6 @@ extern "C" i32 FUN_00525eb0(void) {
   }
   return 1;
 }
-extern "C" i32 PCDeviceShowCursor(i32 show);
 struct HINSTANCE__;
 extern HINSTANCE__ *g_unk00ad31c0;
 struct HWND__;
@@ -276,7 +267,7 @@ extern "C" void NuWin32SetDFS(i32 index) {
 i32 g_nuWin32Unk009d1354; // launched from Media Center
 
 // GLOBAL: LEGOBATMAN 0x02a1a000
-extern HWND g_nuPCWindow;
+HWND g_nuPCWindow;
 // GLOBAL: LEGOBATMAN 0x00ad31c4
 extern HWND g_hwnd_0ad31c4;
 
@@ -285,13 +276,11 @@ typedef struct nudathdr_s NUDATHDR;
 
 extern NUDATHDR *StartupDatList[7];
 
-extern PC_WINDOW_OPTIONS PcWindowOptions;
-
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legoapi/startup_dats.c
 // FUNCTION: LEGOBATMAN 0x00526260
 void StartupDats_SelectFirst(void) {
-  if (PcWindowOptions.usehires != 0 && StartupDatCount > 0 &&
+  if (g_PCSettings.use_hires && StartupDatCount > 0 &&
       StartupDatList[0] != NULL) {
     NuDatSet(StartupDatList[0]);
   }
@@ -301,7 +290,7 @@ void StartupDats_SelectFirst(void) {
 // from saga-pc legoapi/startup_dats.c
 // FUNCTION: LEGOBATMAN 0x00526290
 void StartupDats_SelectSecond(void) {
-  if (PcWindowOptions.usehires != 0 && StartupDatCount > 0 &&
+  if (g_PCSettings.use_hires && StartupDatCount > 0 &&
       StartupDatList[0] != NULL) {
     NuDatSet(StartupDatList[1]);
   }
@@ -359,8 +348,8 @@ void NuWindowsSetConfigValue(i32 index, i32 value) {
   NuWindowsConfigValues[index] = value;
 }
 
-extern "C" void *NuHwParameter33;
-void *NuHwParameter33;
+// GLOBAL: LEGOBATMAN 0x009d136c
+extern "C" void *NuHwParameter33 = 0;
 
 extern i32 g_unk0094d3b0;
 char g_unk009d1490[264];
@@ -522,8 +511,6 @@ i32 Unk_00527af0(void) { return 1; }
 // FUNCTION: LEGOBATMAN 0x00527b00
 void SetSaveFolderParam(i32 v) { g_unk0094d3a4 = v; }
 
-i32 g_unk009d136c;
-
 // FUNCTION: LEGOBATMAN 0x00527b50
 void FUN_00527b50(void *src) {
   if (src)
@@ -531,7 +518,7 @@ void FUN_00527b50(void *src) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00527b70
-void SetUnk009d136c(i32 v) { g_unk009d136c = v; }
+void SetUnk009d136c(i32 v) { NuHwParameter33 = (void *)v; }
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/save_folder.cpp
@@ -562,19 +549,14 @@ extern "C" void PcRegisterSaveFolder(i32 a, i32 b, i32 c, i32 d) {
   g_unk009d1350 = 1;
 }
 
-extern "C" i32 PCDeviceShowCursor(i32 show);
 extern i32 g_unk0094d3a0;
 struct HICON__;
-extern HICON__ *g_unk009d1170;
-i32 g_unk009d1370;
-extern i32(__stdcall *g_unk02a17ba4)(i32);
-extern i32(__stdcall *g_unk02a17bb4)(void *);
-
 // GLOBAL: LEGOBATMAN 0x009d1154
-extern u8 g_pcWindowClass[];
+g_pcWindowClass_vars g_pcWindowClass;
+i32 g_unk009d1370;
 
 // FUNCTION: LEGOBATMAN 0x00527b90
-u8 *Unk_00527b90(void) { return g_pcWindowClass; }
+u8 *Unk_00527b90(void) { return g_pcWindowClass.f_0; }
 
 // FUNCTION: LEGOBATMAN 0x00527ba0
 void Unk_00527ba0(i32 value) { g_unk009d1370 = value; }
@@ -595,25 +577,23 @@ void Unk_00527bb0(i32 value) { g_unk009d1330 = value; }
 void NuPCShowWinCursor(i32 show) {
   g_unk009d1370 = show;
   if (show == 1) {
-    g_unk02a17bb4(((void *)g_unk009d1170));
+    SetCursor((HCURSOR)g_pcWindowClass.f_1c);
     if (g_unk0094d3a0 != 0) {
       PCDeviceShowCursor(1);
       return;
     }
-    i32(__stdcall * sc)(i32) = g_unk02a17ba4;
-    if (sc(1) <= 0) {
-      while (sc(1) <= 0) {
+    if (ShowCursor(1) <= 0) {
+      while (ShowCursor(1) <= 0) {
       }
     }
   } else {
-    g_unk02a17bb4(NULL);
+    SetCursor((HCURSOR)NULL);
     if (g_unk0094d3a0 != 0) {
       PCDeviceShowCursor(0);
       return;
     }
-    i32(__stdcall * sc)(i32) = g_unk02a17ba4;
-    if (sc(0) > 0) {
-      while (sc(0) > 0) {
+    if (ShowCursor(0) > 0) {
+      while (ShowCursor(0) > 0) {
       }
     }
   }
@@ -651,7 +631,6 @@ u32 g_pcScreenSaverEnabled;
 extern u32 g_unk0094d3c0;
 // GLOBAL: LEGOBATMAN 0x0094d3c4
 extern u32 g_unk0094d3c4;
-extern "C" i32 PCDeviceSetCursorPosition(i32 x, i32 y);
 
 // Moves the system and device cursors to a position given as screen fractions.
 // FUNCTION: LEGOBATMAN 0x00527c80

@@ -21,8 +21,10 @@ follows `lizardpeter/black-ops-2-decomp` where the two methods agree; the differ
 | `src/` | The original source, faithful to the byte. `nu2api/` is TT's engine, `gameapi/` the shared game layer, `batman/` the game, `lib/` libogg and libvorbis |
 | `analysis/LEGOBatman/` | `functions.tsv` (address, size, status, name, file), `link-gap.tsv` (what a link still lacks), `values.tsv` (evidence for variables' starting values) and `strings.tsv` (the strings they point at) |
 | `analysis/LEGOBatmanDemo/` | Where the 2008 demo keeps our functions and the target's variables (`docs/demo.md`) |
+| `records/unmatched.tsv` | The functions that don't match yet, and what differs (`brain/fn/` has what was tried) |
 | `records/bugs.tsv` | Anything in the original worth fixing or improving: the enhanced build's queue |
 | `brain/` | What has been learned about the compiler (`brain/vc8/`), and notes on the hard functions (`brain/fn/`) |
+| `docs/linking.md` | The exe built from `src/`, and the mistakes in data that matching bytes don't show |
 | `docs/matching-agents.md` | Upstream's guide to matching a function: read it before working on one |
 | `tools/` | Upstream's matching tools (most are in the submodule `tools/decomp-tools`), plus `later.py`, `status.py`, `link_gap.py`, `variables.py`, `demo_map.py` and `fetch_originals.py` |
 
@@ -44,9 +46,10 @@ git submodule update --init tools/decomp-tools  # once: the tools that the TT Ga
 make vc8                             # once: the compilers and the DirectX SDK, hash-checked
 python3 tools/manifest.py verify -s  # every function against the hashes of the original; no exe needed
 python3 tools/variables.py           # before it, after giving a variable a value: needs GOG's exe and the demo (docs/demo.md)
-python3 tools/link_gap.py            # after it: what a link still lacks
+python3 tools/link_gap.py            # after it: what a link still lacks (nothing)
+python3 tools/link.py                # the exe itself (docs/linking.md); needs the original for its resources
 python3 tools/status.py              # functions.tsv and STATUS.md
-python3 tools/progress.py --complete # fails if a game function is missing or a stub
+python3 tools/progress.py --complete # fails if a function is missing, or a stub that records/unmatched.tsv doesn't list
 ```
 
 The first checks the Steam build and the GOG build (`LB1_GOG`), each against its own hashes. It also checks what each call and data reference points at, and the order of the functions in each file. One file

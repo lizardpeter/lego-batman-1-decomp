@@ -7,7 +7,8 @@
 
 #include "../nucore/nupad_gen_api.h"
 #include "../nufile/nufpar_com_unk_api.h"
-#include "nuspecial_unk_api.h"
+#include "nu3d_includes_api.h"
+#include "../nucore/nuapi_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00594d70
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -37,7 +38,6 @@ f32 g_unk00a946a4;
 static f32 *g_unk00a946a8;
 f32 *g_unk00a946ac;
 i32 g_unk00a946b0;
-extern f32 g_unk00adf664;
 
 struct SubParser00594dc0 {
   char pad0[0x90c];
@@ -117,7 +117,7 @@ void FUN_00594f50(f32 dt) {
   }
   Unk_00711090(g_unk00a946b0);
   if (dt <= 0.0f) {
-    switch ((i32)g_unk00adf664) {
+    switch ((i32)nuapi.fps) {
     case 25:
     case 50:
       g_unk00a946a4 = (f32)(g_unk00a946a4 + (f64)0.04f);

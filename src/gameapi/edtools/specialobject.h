@@ -1,7 +1,7 @@
 #pragma once
 
 // An editor object that is a scene's special (RTTI .?AVSpecialObject@@, vtable
-// 0x90b064). Include it after Placeable, of which unk_0079e2d0.cpp has a copy.
+// 0x90b064). Include it after Placeable, which is in edtools_types.h.
 
 #include "../../nu2api/nu3d/nuspecial.h"
 

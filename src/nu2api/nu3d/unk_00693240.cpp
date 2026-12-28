@@ -37,29 +37,29 @@ public:
 // eight words.
 
 // FUNCTION: LEGOBATMAN 0x00693240
-bool PC_SHADER_MATERIAL_FILTER::HasVertexRaw() {
+inline bool PC_SHADER_MATERIAL_FILTER::HasVertexRaw() {
   return (desc->flags >> 18) & 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x00693250
-bool PC_SHADER_MATERIAL_FILTER::HasVertexSkin() {
+inline bool PC_SHADER_MATERIAL_FILTER::HasVertexSkin() {
   u32 f = desc->flags;
   return (f & 0x30000) != 0 && (f & 0x400000) == 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00693270
-bool PC_SHADER_MATERIAL_FILTER::HasVertexSkinAlt() {
+inline bool PC_SHADER_MATERIAL_FILTER::HasVertexSkinAlt() {
   u32 f = desc->flags;
   return (f & 0x30000) != 0 && (f & 0x400000) != 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00693290
-bool PC_SHADER_MATERIAL_FILTER::HasVertexGroup() {
+inline bool PC_SHADER_MATERIAL_FILTER::HasVertexGroup() {
   return (desc->flags >> 19) & 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x006932a0
-bool PC_SHADER_MATERIAL_FILTER::HasWaterCoefAmplitude() {
+inline bool PC_SHADER_MATERIAL_FILTER::HasWaterCoefAmplitude() {
   return (desc->flags >> 24) & 1;
 }
 
@@ -85,7 +85,7 @@ struct Unk006932f0Obj {
 i32 Unk006932f0Obj::Unk006932f0() const { return byte10 == 0; }
 
 // FUNCTION: LEGOBATMAN 0x00693300
-bool PC_SHADER_MATERIAL_FILTER::HasVertexPlant() {
+inline bool PC_SHADER_MATERIAL_FILTER::HasVertexPlant() {
   return (desc->flags >> 25) & 1;
 }
 
@@ -249,4 +249,12 @@ bool LayerCheck::Check(i32 idx) {
     }
   }
   return false;
+}
+
+// The copies of these inline members are in this file; what uses them here is
+// not known.
+bool Unk_InlineUser_00693240(PC_SHADER_MATERIAL_FILTER *filter) {
+  return filter->HasVertexRaw() || filter->HasVertexSkin() ||
+         filter->HasVertexSkinAlt() || filter->HasVertexGroup() ||
+         filter->HasWaterCoefAmplitude() || filter->HasVertexPlant();
 }

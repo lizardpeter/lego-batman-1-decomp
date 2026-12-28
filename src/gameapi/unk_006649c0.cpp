@@ -8,6 +8,7 @@
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/nusound/nusound_api.h"
 #include "anim_unk.h"
@@ -15,17 +16,17 @@
 
 #include "../batman/move_unk_api.h"
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_0062bf50_api.h"
+#include "utilities_unk_vars.h"
 
 struct WORLDINFO;
 
@@ -62,8 +63,6 @@ struct GameObject_s;
 void SuperCarry_PickUpBlowUp(GameObject_s *obj);
 void Hint_SetComplete(i32 id);
 
-// GLOBAL: LEGOBATMAN 0x00851130
-extern const f64 g_unk00851130;
 // GLOBAL: LEGOBATMAN 0x00ab0648
 extern u8 g_unk00ab0648;
 struct nuvec_s;
@@ -159,6 +158,8 @@ i32 FUN_00664d00(char *o) {
   return 0;
 }
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 void GameCam_HitJudder(void);
 
@@ -198,9 +199,6 @@ void FUN_00664e00(char *o) {
   GizmoBlowupAddDefaultExplosionDebris((nuvec_s *)pos);
 }
 
-extern u32 g_unk00ab056c;
-extern u32 g_unk00ab0570;
-extern u32 g_unk00ab0574;
 void FUN_00643d10(char *obj, f32 *out, f32 offset);
 
 // FUNCTION: LEGOBATMAN 0x00664f90
@@ -213,9 +211,9 @@ void FUN_00664f90(char *o, f32 *m) {
   f32 t;
   u32 *src;
   f32 w;
-  vec[0] = g_unk00ab056c;
-  vec[1] = g_unk00ab0570;
-  vec[2] = g_unk00ab0574;
+  vec[0] = g_unk00ab056c.f_0_2;
+  vec[1] = g_unk00ab056c.f_4;
+  vec[2] = g_unk00ab056c.f_8;
   u32 *q = (u32 *)(*(char **)(o + 0x9bc) + 0x30);
   posb[0] = q[0];
   posb[1] = q[1];
@@ -251,8 +249,6 @@ struct Unk00665120Part {
   u32 w[0x36];
 };
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00967cf4
 f32 g_unk00967cf4 = 5.5f;
 // GLOBAL: LEGOBATMAN 0x00967cf8
@@ -282,7 +278,7 @@ void FUN_00665120(char *o) {
   }
   GameCam_HitJudder();
   FUN_00664f90(o, m);
-  part = (*(Unk00665120Part *)&Default_ADDPART);
+  part = (*(Unk00665120Part *)&(*(ADDPART_s *)&g_unk0095e070));
   part.w[0] = (u32)m;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11e) = (i8)g_unk00967d08;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11f) = (i8)(NuRandFloat() * g_unk00967d00);
@@ -293,8 +289,8 @@ void FUN_00665120(char *o) {
     vel[2] = -NuSinApprox(*(u16 *)(o + 0x58) + 0x4000) * g_unk00967cf8;
     vel[1] = g_unk00967cf4;
   } else {
-    MakeThrowVector(vel, &m[12], (f32 *)(o + 0x94c), (f32 *)&g_unk00ab056c,
-                    g_unk00967cf8, g_unk00967cfc);
+    MakeThrowVector(vel, &m[12], (f32 *)(o + 0x94c),
+                    (f32 *)&g_unk00ab056c.f_0_2, g_unk00967cf8, g_unk00967cfc);
   }
   part.w[2] = (u32)vel;
   part.w[9] = *(u32 *)(*(char **)(o + 0x9bc) + 0xb0) + 0x30;

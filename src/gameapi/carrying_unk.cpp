@@ -2,9 +2,12 @@
 
 #include "carrying_unk_api.h"
 
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nutrig.h"
+#include "carrying_unk_vars.h"
+#include "characters_unk_vars.h"
 #include "gameapi_types.h"
 #include "gamemsg_unk.h"
 #include "gameobject_unk.h"
@@ -15,12 +18,9 @@
 #include "../batman/move_unk_api.h"
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_005be5b0_api.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "gamelib/terrain_api.h"
@@ -29,7 +29,7 @@
 #include "gizmoblowups_unk_api.h"
 #include "lighting_unk_api.h"
 #include "playeritems_unk_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_00629750_api.h"
@@ -40,9 +40,6 @@
 
 // GLOBAL: LEGOBATMAN 0x00aca428
 i32 g_unk00aca428;
-
-// GLOBAL: LEGOBATMAN 0x00a95ff0
-f32 g_unk00a95ff0;
 
 // GLOBAL: LEGOBATMAN 0x009604fc
 extern i32 LEGOCONTEXT_SUPERCARRY;
@@ -70,17 +67,6 @@ struct Unk645490Obj {
   char pad2[0x9e4 - 0x9dc];
   u32 f9e4;
 };
-struct Unk00642b70Slot {
-  u8 active;
-  u8 b1;
-  char pad2[2];
-  f32 f4;
-  void *p[2];
-  i32 f10;
-  char pad14[0xc];
-};
-extern char g_unk00ad1080[];
-#define g_slots ((Unk00642b70Slot *)g_unk00ad1080)
 
 // Stand-in for 0x00642b70 (lives in unk_00642690.cpp): gives SuperCarry_Release
 // its register convention.
@@ -88,12 +74,12 @@ static i32 FUN_00642b70(void *key) {
   i32 i;
   i32 which;
   for (i = 0; i < 1; i++) {
-    if (g_slots[i].active) {
-      if (g_slots[i].p[0] == key) {
+    if (g_unk00ad1080[i].active) {
+      if (g_unk00ad1080[i].carriers[0] == key) {
         which = 0;
         goto found;
       }
-      if (g_slots[i].p[1] == key) {
+      if (g_unk00ad1080[i].carriers[1] == key) {
         which = 1;
         goto found;
       }
@@ -101,12 +87,12 @@ static i32 FUN_00642b70(void *key) {
   }
   return 0;
 found:
-  g_slots[i].p[which] = 0;
-  g_slots[i].b1 = 0;
-  if (g_slots[i].p[which == 0] == 0) {
-    g_slots[i].active = 0;
-    g_slots[i].f4 = 0.0f;
-    g_slots[i].f10 = 0;
+  g_unk00ad1080[i].carriers[which] = 0;
+  g_unk00ad1080[i].f_1 = 0;
+  if (g_unk00ad1080[i].carriers[which == 0] == 0) {
+    g_unk00ad1080[i].active = 0;
+    g_unk00ad1080[i].f_4 = 0.0f;
+    g_unk00ad1080[i].object = 0;
   }
   return 1;
 }
@@ -183,8 +169,6 @@ struct MiniKitCharData_s {
 };
 
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x00966804
 char *minikit_direction_names[6] = {"NegX", "PosX", "NegY",
                                     "PosY", "NegZ", "PosZ"};
@@ -341,15 +325,6 @@ struct Unk006458d0Techno {
 };
 
 // The carry slot of unk_00642690.cpp (g_unk00ad1080).
-struct Unk00ad1080 {
-  u8 active;
-  u8 b1;
-  u8 pad2[2];
-  f32 f4;
-  GameObject_s *p[2];
-  i32 f10;
-  nuvec_s v14;
-};
 
 // GLOBAL: LEGOBATMAN 0x00966720
 extern i32 g_unk00966720;
@@ -389,7 +364,7 @@ void FUN_006458d0(GameObject_s *obj) {
           (obj->b9d9 == 5 && !(obj->flags9e4 & 0x40))))
       return;
   }
-  Unk00ad1080 *slot = SuperCarry_FindCoopCarryByObj(obj);
+  SUPERCARRYSLOT *slot = SuperCarry_FindCoopCarryByObj(obj);
   numtx_s mtx;
   nuvec_s off;
   nuvec_s v;
@@ -397,27 +372,28 @@ void FUN_006458d0(GameObject_s *obj) {
     FUN_00643aa0((char *)obj, &mtx, &off);
     if (slot != 0) {
       nuvec_s pos;
-      GameObject_s *other = slot->p[0] != obj ? slot->p[0] : slot->p[1];
+      GameObject_s *other =
+          slot->carriers[0] != obj ? slot->carriers[0] : slot->carriers[1];
       NuVecSub(&v, (nuvec_s *)((char *)obj + 0xc08),
                (nuvec_s *)((char *)obj + 0xbc8));
       NuVecScale(&v, &v, 0.5f);
       NuVecAdd(&v, (nuvec_s *)((char *)obj + 0xbc8), &v);
-      if (slot->b1 == 0) {
+      if (slot->f_1 == 0) {
         pos.y = v.y;
-        f32 len = slot->f4 + (f64)0.1f;
+        f32 len = slot->f_4 + (f64)0.1f;
         f32 c = NuSinApprox(obj->u246 + 0x4000);
         f32 s = NuSinApprox(obj->u246);
         pos.x = 0.0f * c + v.x + len * s;
         pos.z = len * c + v.z - 0.0f * s;
         pos.y = GameShadow(0, &pos, g_unk009ca98c, 0);
-        slot->v14 = pos;
+        slot->position = pos;
       } else {
         NuVecSub(&pos, (nuvec_s *)((char *)other + 0xc08),
                  (nuvec_s *)((char *)other + 0xbc8));
         NuVecScale(&pos, &pos, 0.5f);
         NuVecAdd(&pos, (nuvec_s *)((char *)other + 0xbc8), &pos);
       }
-      f32 ratio = (v.y - pos.y) / slot->f4;
+      f32 ratio = (v.y - pos.y) / slot->f_4;
       g_unk00966750 = (i16)NuASin(ratio);
       off.y -= (v.y - pos.y) * 0.5;
       NuMtxRotateX(&mtx, g_unk00966750);
@@ -475,7 +451,7 @@ void FUN_006458d0(GameObject_s *obj) {
         (nuhspecial_s *)(((Unk006458d0Techno *)obj->techno)->type + 0x30),
         &mtx);
   } else if (slot != 0) {
-    if ((slot->b1 != 0 && slot->p[0] == obj) || slot->b1 == 0) {
+    if ((slot->f_1 != 0 && slot->carriers[0] == obj) || slot->f_1 == 0) {
       char *data = *(char **)((char *)obj->p54 + 0x24);
       DrawObjectOnCharacter(
           WORLD, obj, -1,
@@ -556,8 +532,6 @@ f32 g_unk00966730 = 2.5f; // boss lock-off range
 f32 g_unk00966744 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x00966748
 f32 g_unk00966748 = 0.5f;
-// GLOBAL: LEGOBATMAN 0x009696f0
-extern Unk642e40Mtx g_unk009696f0;
 // GLOBAL: LEGOBATMAN 0x009cb0d4
 extern i32 g_unk009cb0d4; // objopponent_ignoreaiopponent
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -576,6 +550,8 @@ i32 g_unk00ad10b0; // bashing allowed
 i32 g_unk00ad10b4; // jumping allowed
 // GLOBAL: LEGOBATMAN 0x00ad10bc
 i32 g_unk00ad10bc;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 void Hint_SetComplete(i32 id);
@@ -635,7 +611,7 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
       NuMtxSetRotationY((numtx_s *)inner, rot);
       *(u16 *)(inner + 0xf6) = rot;
     } else {
-      *(Unk642e40Mtx *)inner = g_unk009696f0;
+      *(NUMTX *)inner = numtx_identity;
     }
     NuMtxTranslate((numtx_s *)inner, (nuvec_s *)pos);
     *(u32 *)(inner + 0xa0) = (*(u32 *)(inner + 0xa0) & 0x9fffffff) | 0x800000;
@@ -1343,8 +1319,6 @@ struct MiniKitCollection00647430 {
   u16 count; // 0x06
 };
 struct GAMECHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
 // GLOBAL: LEGOBATMAN 0x00ad10cc
 i32 g_unk00ad10cc;
 union variptr_u;
@@ -1512,7 +1486,6 @@ extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
                        f32 y_scale, f32 z_scale, u32 alignment, u8 red,
                        u8 green, u8 blue);
 float NuFmod(float a, float b);
-extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x009631bc
 i32 g_unk009631bc = -1;
 i32 g_unk009631c0 = -1;
@@ -1562,16 +1535,19 @@ void DrawMiniKitCount(f32 time, f32 scale, i32 amount, i32 total) {
       u16 angle;
       u16 roll;
       if (i == 0) {
-        angle = (u16)(i32)(NuFmod(g_unk00a95ff0, 4.0f) * 0.25 * 65536.0);
+        angle = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 *
+                           65536.0);
         pitch = (u16)(i32)(NuSinApprox(angle * 2) * 1820.0);
         roll = 0;
       } else {
         angle = 0;
         pitch = 0;
         if (i == 1) {
-          roll = (u16)(i32)(NuFmod(g_unk00a95ff0, 15.0f) / 15.0 * -65536.0);
+          roll = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 15.0f) / 15.0 *
+                            -65536.0);
         } else {
-          roll = (u16)(i32)(NuFmod(g_unk00a95ff0, 15.0f) / 15.0 * 65536.0);
+          roll = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 15.0f) / 15.0 *
+                            65536.0);
         }
       }
       factor = g_unk0096682c * scale;
@@ -1644,14 +1620,14 @@ void FUN_00647c10(Unk00647c10Msg *msg, NUVEC *pos, f32 scale) {
   if (id != -1 && WORLD->lev_objs[id].active != 0) {
     DrawPanel3DObjectNoAlpha(
         pos->x, pos->y, pos->z, scale, scale, scale, 0, 0,
-        (u16)(i32)(NuFmod(g_unk00a95ff0, 15.0f) / 15.0 * -65536.0),
+        (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 15.0f) / 15.0 * -65536.0),
         &WORLD->lev_objs[id].special, 2);
   }
   id = g_unk009631c8;
   if (id != -1 && WORLD->lev_objs[id].active != 0) {
     DrawPanel3DObjectNoAlpha(
         pos->x, pos->y, pos->z, scale, scale, scale, 0, 0,
-        (u16)(i32)(NuFmod(g_unk00a95ff0, 15.0f) / 15.0 * 65536.0),
+        (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 15.0f) / 15.0 * 65536.0),
         &WORLD->lev_objs[id].special, 2);
   }
 }
@@ -1689,7 +1665,8 @@ void FUN_00647eb0(void) {
   Unk00647eb0Msg *msgs[0x80];
   i32 n = FindGameMsgs(5, 0, 0, -1, 0, (GAMEMESSAGE_s **)msgs);
   for (i32 i = 0; i < n; i++) {
-    msgs[i]->fe2 = (u16)(i32)(NuFmod(g_unk00a95ff0, 4.0f) * 0.25 * 65536.0);
+    msgs[i]->fe2 =
+        (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
     msgs[i]->ffa = 0;
   }
 }
@@ -1717,7 +1694,8 @@ extern AREASAVE_s *Game_AreaSave;
 struct PICKUPLEVELLIST_s;
 extern PICKUPLEVELLIST_s *g_unk00aca8fc;
 struct SC_MINI;
-extern SC_MINI g_unk00ad10e0[];
+// GLOBAL: LEGOBATMAN 0x00ad10e0
+Unk_00ad10e0_s g_unk00ad10e0;
 
 // FUNCTION: LEGOBATMAN 0x00647f80
 void FUN_00647f80(i32 idx) {
@@ -1726,11 +1704,11 @@ void FUN_00647f80(i32 idx) {
     for (i32 i = 0; i < g_unk00aca428; i++) {
       if (((Unk00647f80Save *)Game_AreaSave)[idx].count5 < 10)
         ((Unk00647f80Save *)Game_AreaSave)[idx].count5++;
-      i32 k = ((Unk00647f80Rec *)&g_unk00ad10e0)[i].idx;
+      i32 k = ((Unk00647f80Rec *)((SC_MINI *)&g_unk00ad10e0))[i].idx;
       if (((Unk00647f80Entry *)g_unk00aca8fc)[k].n < 10) {
         NuStrCpy(((Unk00647f80Entry *)g_unk00aca8fc)[k].names +
                      ((Unk00647f80Entry *)g_unk00aca8fc)[k].n * 8,
-                 ((Unk00647f80Rec *)&g_unk00ad10e0)[i].name);
+                 ((Unk00647f80Rec *)((SC_MINI *)&g_unk00ad10e0))[i].name);
         ((Unk00647f80Entry *)g_unk00aca8fc)[k].n++;
       }
     }

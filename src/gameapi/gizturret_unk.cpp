@@ -19,14 +19,11 @@
 #include <string.h>
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "gameliball_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "bolts_unk_api.h"
 #include "edtools/edfile_unk_api.h"
@@ -132,7 +129,7 @@ struct GAMEANIMSYS_s;
 struct GAMEANIMSET_s;
 
 // GLOBAL: LEGOBATMAN 0x00ad1fec
-char GizTurret_OutputNameBuf[288];
+char GizTurret_OutputNameBuf[0x20];
 
 typedef struct TURRETANIMOBJ_s {
   struct TURRETANIMOBJ_s *next; // 0x00
@@ -705,8 +702,9 @@ extern i32 MiniCutCam;
 extern u16 temp_xrot;
 // GLOBAL: LEGOBATMAN 0x00ab0568
 extern u16 temp_yrot;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
-extern TurretCandidate *player;
+extern GameObject_s *player;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
@@ -999,16 +997,22 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
             }
             if (turret->sfx126 != -1) {
               nuvec_s *position = (nuvec_s *)&reference->m30;
-              if (player != NULL) {
+              if (((TurretCandidate *)player) != NULL) {
                 bool nearby = WORLD->area != NULL && (WORLD->area->flags & 1);
                 if (!nearby) {
-                  f32 delta_x = position->x - player->collision_position.x;
-                  f32 delta_y = position->y - player->collision_position.y;
-                  f32 delta_z = position->z - player->collision_position.z;
+                  f32 delta_x =
+                      position->x -
+                      ((TurretCandidate *)player)->collision_position.x;
+                  f32 delta_y =
+                      position->y -
+                      ((TurretCandidate *)player)->collision_position.y;
+                  f32 delta_z =
+                      position->z -
+                      ((TurretCandidate *)player)->collision_position.z;
                   nearby = delta_x * delta_x + delta_y * delta_y +
                                    delta_z * delta_z <
                                9.0f &&
-                           player->model_draw_result != 0;
+                           ((TurretCandidate *)player)->model_draw_result != 0;
                   if (!nearby && ((TurretCandidate *)player2) != NULL) {
                     f32 delta_x =
                         position->x -
@@ -1572,6 +1576,8 @@ struct Unk661d60Player {
 void Hint_SetComplete(i32 id);
 extern nuvec_s v010;
 extern i32 g_unk00960d98;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x00661d60

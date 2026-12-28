@@ -2,6 +2,7 @@
 // original file with unk_0060ce80.cpp: 0x0060f640 calls the NuSinApprox copy at
 // 0x0060d030.
 
+#include "../gameapi/screen_unk_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 
@@ -10,11 +11,7 @@ static f32 NuSinApprox(i32 angle);
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 i32 GetMenuID();
-struct Unk60f560Entry {
-  i32 *key;
-  u32 mask;
-  u16 idx;
-};
+#include "unk_0060f560_types.h"
 struct Unk60f560Obj {
   char pad0[0x12c];
   char *f12c;
@@ -68,7 +65,6 @@ f32 g_unk00aca890;
 struct LEVELDATA_s;
 LEVELDATA_s *TITLES_LDATA;
 LEVELDATA_s *CREDITS_LDATA;
-extern f32 FadeSysFade;
 f32 g_unk00963450 = -0.745f;
 f32 g_unk00963454 = 0.5f;
 f32 g_unk00963458 = 1.0f;
@@ -88,8 +84,8 @@ void FUN_0060f640(void) {
       char *text = FUN_0060f560((Unk60f560Obj *)WORLD);
       if (text != 0) {
         f32 s = NuSinApprox((i32)(g_unk00aca890 * 16384.0));
-        if (FadeSysFade > 0.0f) {
-          s = (f32)((1.0 - (FadeSysFade - 0.0)) * s);
+        if (g_unk00a97d6c.FadeSysFade > 0.0f) {
+          s = (f32)((1.0 - (g_unk00a97d6c.FadeSysFade - 0.0)) * s);
         }
         u8 alpha = (u8)(s * 64.0);
         SmartTextEx(text, 0.0f, g_unk00963450, 1.0f,

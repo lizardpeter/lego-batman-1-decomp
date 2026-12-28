@@ -110,3 +110,11 @@ typedef struct LEVELDATA_s {
   f32 slide_speed;                 // 0x148
   f32 lateral_slide_speed;         // 0x14c
 } LEVELDATA;
+
+typedef void (*LEVELFIXUPFN)(void);
+
+typedef struct LEVELFIXUP {
+  char *name;
+  LEVELDATA **level;
+  LEVELFIXUPFN fns[10]; // 0x08
+} LEVELFIXUP;

@@ -4,9 +4,9 @@
 #include "../nu2api/nucore/common.h"
 
 struct GameObject_s;
-struct Unk00ad1080;
+struct SUPERCARRYSLOT;
 
-Unk00ad1080 *SuperCarry_FindCoopCarryByObj(GameObject_s *key);
+SUPERCARRYSLOT *SuperCarry_FindCoopCarryByObj(GameObject_s *key);
 u32 FUN_00642c00(char *obj, void *special, u16 target, f32 *out, f32 *out2,
                  i16 *rot, f32 *size);
 i32 SuperCarry_BlowUp(i32 key, i32 arg);

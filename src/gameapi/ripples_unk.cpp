@@ -14,21 +14,34 @@
 #include <stddef.h>
 
 #include "../batman/unk_004395a0_api.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
 #include "terrain_unk_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
+#include "timer_unk.h"
 
+void RE_texture_name(NUFPAR *parser);
+void RE_effect_type(NUFPAR *parser);
+void RE_start_colour(NUFPAR *parser);
+void RE_end_colour(NUFPAR *parser);
+void RE_life(NUFPAR *parser);
+void RE_start_radius(NUFPAR *parser);
+void RE_end_radius(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00967130
-extern u8 RippleEffect_ConfigKeywords[];
+static nufpcomjmp_s RippleEffect_ConfigKeywords[8] = {
+    {"texture_name", (void (*)(NUFPAR *))RE_texture_name},
+    {"effect_type", (void (*)(NUFPAR *))RE_effect_type},
+    {"start_colour", (void (*)(NUFPAR *))RE_start_colour},
+    {"end_colour", (void (*)(NUFPAR *))RE_end_colour},
+    {"life", (void (*)(NUFPAR *))RE_life},
+    {"start_radius", (void (*)(NUFPAR *))RE_start_radius},
+    {"end_radius", (void (*)(NUFPAR *))RE_end_radius}};
 // GLOBAL: LEGOBATMAN 0x00ad1bec
-WORLDINFO_s *RE_worldinfo;
+static WORLDINFO_s *RE_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00ad1bf0
-RIPPLEEFFECT_s *RE_rippleeffect;
+static RIPPLEEFFECT_s *RE_rippleeffect;
 
 // FUNCTION: LEGOBATMAN 0x00655b50
 void RE_texture_name(NUFPAR *parser) {
@@ -62,7 +75,7 @@ void RippleEffects_Configure(WORLDINFO_s *world, char *config) {
   world->buf104.addr = (world->buf104.addr + 3) & ~3;
   world->ripple_effects = (RIPPLEEFFECT_s *)world->buf104.addr;
   RIPPLEEFFECT_s *effect = world->ripple_effects;
-  NuFParPushCom(parser, (nufpcomjmp_s *)RippleEffect_ConfigKeywords);
+  NuFParPushCom(parser, RippleEffect_ConfigKeywords);
   i32 active = 0;
   while (NuFParGetLine(parser)) {
     NuFParGetWord(parser);
@@ -379,12 +392,11 @@ void UpdateRippleSet(RIPPLE_SET *set) {
   RippleEraseCount = 0;
 }
 
-extern u32 PickupFlickerFrame;
 extern "C" void DrawRipple(RIPPLE_NODE *node);
 
 // FUNCTION: LEGOBATMAN 0x006565d0
 void DrawRippleSet(RIPPLE_SET *set) {
-  if (PickupFlickerFrame >= 3) {
+  if (((u32)GameTimer.update_count) >= 3) {
     if (set != NULL) {
       RIPPLE_NODE *node = set->newest;
       for (i32 i = 0; i < set->active_count; i++) {
@@ -466,9 +478,6 @@ void RE_effect_type(NUFPAR *parser) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern NUVEC v000;
-
 // Takes the oldest node back when the pool is full.
 static __forceinline RIPPLE_NODE *RippleTakeNode(RIPPLE_SET *set) {
   RIPPLE_NODE *node = RippleAllocNode(set);
@@ -510,7 +519,7 @@ void AddRipple(RIPPLE_SET *set, NUMTX *matrix, f32 size, f32 growth,
   if (velocity != NULL) {
     node->velocity = *velocity;
   } else {
-    node->velocity = v000;
+    node->velocity = (*(NUVEC *)&g_unk00ab056c);
   }
 }
 
@@ -588,8 +597,14 @@ void LMC_AddCutSceneStrike(NUFPAR *parser) {
   }
 }
 
+void Unk_00657110(void);
+struct ParserView;
+void ParseHiddenSpecial(ParserView *parser);
 // GLOBAL: LEGOBATMAN 0x00967218
-extern u8 Lightning_ConfigKeywords[];
+static nufpcomjmp_s Lightning_ConfigKeywords[4] = {
+    {"set_automate", (void (*)(NUFPAR *))Unk_00657110},
+    {"add_special", (void (*)(NUFPAR *))ParseHiddenSpecial},
+    {"add_cutscene_strike", (void (*)(NUFPAR *))LMC_AddCutSceneStrike}};
 
 struct LightningMtlView {
   char pad0[0x3dc];
@@ -616,7 +631,7 @@ void LightningManager::Lightning_Configure(WORLDINFO_s *world, char *buffer) {
   if (LM_OF(world) == NULL) {
     NUFPAR *parser = NuFParCreateMem("lightning", buffer, 0xffff);
     if (parser != NULL) {
-      NuFParPushCom(parser, (nufpcomjmp_s *)Lightning_ConfigKeywords);
+      NuFParPushCom(parser, Lightning_ConfigKeywords);
       while (NuFParGetLine(parser)) {
         if (NuFParGetWord(parser)) {
           if (NuStrICmp(parser->word_buf, "lightning_start") == 0) {

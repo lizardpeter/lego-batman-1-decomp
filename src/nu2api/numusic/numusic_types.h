@@ -1,5 +1,6 @@
 #pragma once
 
+#include "../../gameapi/gameliball_vars.h"
 #include "../nucore/common.h"
 #include "../numath/nuvec.h"
 
@@ -37,5 +38,4 @@ extern f32 globaltime;
 extern f32 panelglobaltime;
 extern i16 *freedebkeys;
 extern i32 freedebkeyptr;
-extern i32 maxdebkeys;
 extern int g_nuSoundInitialised;

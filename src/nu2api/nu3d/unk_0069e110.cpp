@@ -6,6 +6,7 @@
 #include "../numath/nuinline_unk.h"
 #include "../numath/nutrig_unk.h"
 #include "graphbuilder.h"
+#include "shaderparsernodes.h"
 #include "nu3d_types.h"
 #include "shader_alloc_unk.h"
 #include <memory>
@@ -14,6 +15,7 @@
 #include <xmemory>
 
 #include "../nucore/nupad_gen_api.h"
+#include "shader_lexical.h"
 
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
@@ -59,20 +61,7 @@ struct Unk_0069dc80_s {
 // FUNCTION: LEGOBATMAN 0x0069dc80
 i32 Unk_0069dc80_s::Get() { return value; }
 
-// std::string's buffer pointer, two out-of-line copies (StdString below).
-struct Unk_0069dc90_s {
-  u32 proxy;
-  union {
-    char buf[16];
-    char *ptr;
-  } u;
-  u32 size;
-  u32 cap; // 0x18
-  char *Myptr();
-};
-
-// FUNCTION: LEGOBATMAN 0x0069dc90
-char *Unk_0069dc90_s::Myptr() { return cap >= 16 ? u.ptr : u.buf; }
+// SYNTHETIC: LEGOBATMAN 0x0069dc90 std::basic_string<char, std::char_traits<char>>::_Myptr(void) const
 
 struct Unk_0069dca0_s {
   Unk_0069dca0_s *Get(i32 a);
@@ -250,11 +239,12 @@ typedef struct Unk_0069e050_s {
 // FUNCTION: LEGOBATMAN 0x0069e050
 i32 Unk_0069e050(Unk_0069e050_t *p) { return p->value; }
 
+// A vector of something else: the parser's own copy is 0x0069f2c0.
+struct Unk_0069e060Elem;
 // FUNCTION: LEGOBATMAN 0x0069e060
-template ShaderParserInclude **stdext::_Unchecked_move_backward<
-    ShaderParserInclude **, ShaderParserInclude **>(ShaderParserInclude **,
-                                                    ShaderParserInclude **,
-                                                    ShaderParserInclude **);
+template Unk_0069e060Elem **
+stdext::_Unchecked_move_backward<Unk_0069e060Elem **, Unk_0069e060Elem **>(
+    Unk_0069e060Elem **, Unk_0069e060Elem **, Unk_0069e060Elem **);
 
 // FUNCTION: LEGOBATMAN 0x0069e090
 i32 Unk_0069e090(i32 a) { return a; }
@@ -292,38 +282,6 @@ extern "C" bool ShaderConditionHigherPrecedence(const char *left,
                                                 const char *right) {
   return ShaderConditionPrecedence(left) > ShaderConditionPrecedence(right);
 }
-
-// MSVC8 std::string layout (SSO buffer of 16).
-struct StdString {
-  u32 proxy;
-  union {
-    char buf[16];
-    char *ptr;
-  } u;
-  u32 size;
-  u32 cap;
-
-  ~StdString();
-  StdString(const char *s);
-  StdString(const StdString &s);
-  StdString &assign(const char *s, u32 n);
-  StdString &FUN_006a0190(const StdString &s, u32 off, u32 n);
-  void FUN_0069f110(u32 n, u32 keep);
-
-  // Inlined xstring helpers of FUN_0069f110.
-  char *Myptr() { return cap >= 16 ? u.ptr : u.buf; }
-  static void Assign(char &left, const char &right) { left = right; }
-  void Eos(u32 n) { Assign(Myptr()[size = n], char()); }
-  StdString &assign(const char *s);
-  char *FUN_0069dbf0();
-  void Tidy(bool built, u32 newsize = 0) {
-    if (built && cap >= 16) {
-      operator delete(u.ptr);
-    }
-    cap = 15;
-    Eos(newsize);
-  }
-};
 
 void operator delete(void *p);
 
@@ -448,17 +406,6 @@ struct ShaderIterPostInc {
   ShaderIterPostInc PostInc(int);
 };
 
-struct ShaderParseNode {
-  u32 w0, w1, w2, w3, w4;
-};
-struct ShaderParsePool {
-  char pad0[4];
-  u32 cur;
-};
-struct ShaderParseBig;
-struct ShaderParseStr;
-struct PreNode;
-
 // FUNCTION: LEGOBATMAN 0x0069e550
 i32 Unk_0069e550(void) { return -2; }
 
@@ -496,152 +443,49 @@ std::_Uninitialized_copy<Unk_0069e640Elem **, Unk_0069e640Elem **,
     std::allocator<Unk_0069e640Elem *> &);
 
 // FUNCTION: LEGOBATMAN 0x0069e920
-void GraphBuilder::PushNode(u32 arg) {
+void GraphBuilder::PushNode(OpNode *condition) {
   FlushText();
-  link = (u32 *)((char *)stack[branch_count - 1] + 0xc);
-  ShaderParsePool *p = pool;
-  u32 a = (p->cur + 3) & ~3u;
-  p->cur = a + 0x14;
-  ShaderParseNode *n;
-  if (a) {
-    n = (ShaderParseNode *)a;
-    n->w0 = 0;
-    n->w1 = 0;
-    n->w2 = 0;
-    n->w3 = 0;
-    n->w4 = arg;
-  } else {
-    n = 0;
-  }
-  if (link == 0) {
-    first = n;
-    link = (u32 *)((char *)n + 4);
-  } else {
-    *link = (u32)n;
-    link = (u32 *)((char *)n + 4);
-  }
-  stack[branch_count] = n;
-  branch_count += 1;
-  link = (u32 *)((char *)n + 8);
+  tail = &branches[branch_count - 1]->if_false;
+  ShaderParserBranchNode *node = new (arena) ShaderParserBranchNode(condition);
+  AppendNodeHook(node);
+  branches[branch_count++] = node;
+  tail = &node->if_true;
 }
 
 // FUNCTION: LEGOBATMAN 0x0069e860
-void GraphBuilder::PushNode2(u32 arg) {
+void GraphBuilder::PushNode2(OpNode *condition) {
   FlushText();
-  ShaderParsePool *p = pool;
-  u32 a = (p->cur + 3) & ~3u;
-  p->cur = a + 0x14;
-  ShaderParseNode *n;
-  if (a) {
-    n = (ShaderParseNode *)a;
-    n->w0 = 0;
-    n->w1 = 0;
-    n->w2 = 0;
-    n->w3 = 0;
-    n->w4 = arg;
-  } else {
-    n = 0;
-  }
-  if (link == 0) {
-    first = n;
-    link = (u32 *)((char *)n + 4);
-  } else {
-    *link = (u32)n;
-    link = (u32 *)((char *)n + 4);
-  }
-  stack[branch_count] = n;
-  branch_count += 1;
-  stack2[depth2] = n;
-  depth2 += 1;
-  link = (u32 *)((char *)n + 8);
+  ShaderParserBranchNode *node = new (arena) ShaderParserBranchNode(condition);
+  AppendNodeHook(node);
+  branches[branch_count++] = node;
+  scopes[depth2++] = node;
+  tail = &node->if_true;
 }
 
 struct VirtualStackAllocator;
 char *ShaderCloneArenaString(const char *source, VirtualStackAllocator *arena);
-struct ShaderParseStr {
-  u32 w0, w1;
-  char *a;
-  char *b;
-};
-
 // FUNCTION: LEGOBATMAN 0x0069e740
-void GraphBuilder::PushStr(const char *s1, const char *s2) {
+void GraphBuilder::PushStr(const char *name, const char *value) {
   FlushText();
-  char *a = ShaderCloneArenaString(s1, (VirtualStackAllocator *)pool);
-  char *b;
-  if (s2) {
-    b = ShaderCloneArenaString(s2, (VirtualStackAllocator *)pool);
-  } else {
-    b = 0;
-  }
-  ShaderParsePool *p = pool;
-  u32 x = (p->cur + 3) & ~3u;
-  p->cur = x + 0x10;
-  ShaderParseStr *n;
-  if (x) {
-    n = (ShaderParseStr *)x;
-    n->w0 = 1;
-    n->w1 = 0;
-    n->a = a;
-    n->b = b;
-  } else {
-    n = 0;
-  }
-  if (link == 0) {
-    first_114 = n;
-    link = (u32 *)((char *)n + 4);
-  } else {
-    *link = (u32)n;
-    link = (u32 *)((char *)n + 4);
-  }
+  char *arena_name = ShaderCloneArenaString(name, arena);
+  char *arena_value =
+      value != NULL ? ShaderCloneArenaString(value, arena) : NULL;
+  AppendNodeHook(new (arena) ShaderParserMacroNode(arena_name, arena_value));
 }
 
-struct ShaderParseBig {
-  u32 w0, w1, w2, w3, w4;
-  char *s1;
-  u32 w6;
-  char *s2;
-  u32 w8, w9;
-};
-
 // FUNCTION: LEGOBATMAN 0x0069eb40
-void GraphBuilder::PushBig(u32 a1, u32 a2, u32 a3, const char *s1, u32 a5,
-                           const char *s2, u32 a7, u32 a8) {
+void GraphBuilder::PushBig(u32 flags, u32 type, u32 array_count,
+                           const char *name, u32 semantic,
+                           const char *custom_semantic, u32 vertex_register,
+                           u32 pixel_register) {
   FlushText();
-  char *a;
-  a = ShaderCloneArenaString(s1, (VirtualStackAllocator *)pool);
-  char *b;
-  if (s2) {
-    b = ShaderCloneArenaString(s2, (VirtualStackAllocator *)pool);
-  } else {
-    b = 0;
-  }
-  ShaderParsePool *p = pool;
-  u32 x = (p->cur + 3) & ~3u;
-  p->cur = x + 0x28;
-  ShaderParseBig *n;
-  if (x) {
-    n = (ShaderParseBig *)x;
-    n->w2 = a1;
-    n->w3 = a2;
-    n->w4 = a3;
-    n->w6 = a5;
-    n->s2 = b;
-    n->w0 = 3;
-    n->w1 = 0;
-    n->s1 = a;
-    n->w8 = a7;
-    n->w9 = a8;
-  } else {
-    n = 0;
-  }
-  if (link == 0) {
-    first_114_ShaderParseBig = n;
-    link = (u32 *)((char *)n + 4);
-  } else {
-    *link = (u32)n;
-    link = (u32 *)((char *)n + 4);
-  }
+  char *arena_name = ShaderCloneArenaString(name, arena);
+  char *arena_semantic = custom_semantic != NULL
+                             ? ShaderCloneArenaString(custom_semantic, arena)
+                             : NULL;
+  AppendNodeHook(new (arena) ShaderParserDeclaration(
+      flags, type, array_count, arena_name, semantic, arena_semantic,
+      vertex_register, pixel_register));
 }
 
 // FUNCTION: LEGOBATMAN 0x0069ef60
@@ -710,37 +554,7 @@ template char *std::_Traits_helper::move_s<std::char_traits<char>>(
 
 extern "C" int __cdecl memmove_s(void *, unsigned int, const void *,
                                  unsigned int);
-extern void Unk0076a091_Xran();
-
-struct Unk0069f030String {
-  char pad0[4];
-  union {
-    char buf[16];
-    char *ptr;
-  } u;
-  u32 size;
-  u32 res;
-  char *Myptr() { return res >= 16 ? u.ptr : u.buf; }
-  Unk0069f030String &erase(u32 pos, u32 n);
-};
-
-// FUNCTION: LEGOBATMAN 0x0069f030
-Unk0069f030String &Unk0069f030String::erase(u32 pos, u32 n) {
-  if (size < pos) {
-    Unk0076a091_Xran();
-  }
-  u32 rem = size - pos;
-  if (rem < n) {
-    n = rem;
-  }
-  if (n > 0) {
-    memmove_s(Myptr() + pos, res - pos, Myptr() + pos + n, rem - n);
-    u32 newsize = size - n;
-    size = newsize;
-    Myptr()[newsize] = 0;
-  }
-  return *this;
-}
+// SYNTHETIC: LEGOBATMAN 0x0069f030 std::basic_string::erase
 
 // FUNCTION: LEGOBATMAN 0x0069f0c0
 void __stdcall Unk_0069f0c0(i32 a, i32 b) {}
@@ -754,33 +568,8 @@ std::_Vector_iterator<ShaderParserInclude *,
     const;
 
 // FUNCTION: LEGOBATMAN 0x0069f110
-void StdString::FUN_0069f110(u32 n, u32 keep) {
-  u32 newres = n | 15;
-  if (newres > 0xfffffffe) {
-    newres = n;
-  } else if (newres / 3 < cap / 2 && cap <= 0xfffffffe - cap / 2) {
-    newres = cap / 2 + cap;
-  }
-  char *p = 0;
-  try {
-    p = std::_Allocate<char>(newres + 1, 0);
-  } catch (...) {
-    newres = n;
-    try {
-      p = std::_Allocate<char>(newres + 1, 0);
-    } catch (...) {
-      Tidy(true);
-      throw;
-    }
-  }
-  if (keep > 0) {
-    memcpy_s(p, newres + 1, Myptr(), keep);
-  }
-  Tidy(true);
-  u.ptr = p;
-  cap = newres;
-  Eos(keep);
-}
+template void std::basic_string<char, std::char_traits<char>,
+                                std::allocator<char>>::_Copy(size_t, size_t);
 
 struct Unk_0069f260Elem;
 
@@ -790,36 +579,21 @@ stdext::unchecked_copy<Unk_0069f260Elem **, Unk_0069f260Elem **>(
     Unk_0069f260Elem **, Unk_0069f260Elem **, Unk_0069f260Elem **);
 
 // FUNCTION: LEGOBATMAN 0x0069f2a0
-void FUN_0069f2a0(u32 *first, u32 *last, const u32 *value) {
-  while (first != last) {
-    *first = *value;
-    ++first;
-  }
-}
+template void std::fill<ShaderParserInclude **, ShaderParserInclude *>(
+    ShaderParserInclude **, ShaderParserInclude **,
+    ShaderParserInclude *const &);
 
 extern "C" int __cdecl memmove_s(void *, unsigned int, const void *,
                                  unsigned int);
 
 // FUNCTION: LEGOBATMAN 0x0069f2c0
-int *CopyBackwardInts(int *first, int *last, int *dest_end) {
-  int count = last - first;
-  int *dest = dest_end - count;
-  if (count > 0) {
-    memmove_s(dest, count * 4, first, count * 4);
-  }
-  return dest;
-}
+template ShaderParserInclude **stdext::_Unchecked_move_backward<
+    ShaderParserInclude **, ShaderParserInclude **>(ShaderParserInclude **,
+                                                    ShaderParserInclude **,
+                                                    ShaderParserInclude **);
 
 // name is a pairing hint (saga-pc-guess): verify
-// FUNCTION: LEGOBATMAN 0x0069fe30
-StdString::~StdString() {
-  if (cap >= 16) {
-    operator delete(u.ptr);
-  }
-  cap = 15;
-  size = 0;
-  u.buf[0] = 0;
-}
+// SYNTHETIC: LEGOBATMAN 0x0069fe30 std::basic_string::~basic_string
 
 struct ShaderVecIter {
   void *container;
@@ -916,37 +690,6 @@ template bool
 std::basic_string<char, std::char_traits<char>, std::allocator<char>>::_Grow(
     unsigned int, bool);
 
-struct ExcBase070 {
-  char pad4[8];
-  ExcBase070();
-  ExcBase070(const ExcBase070 &);
-  virtual ~ExcBase070();
-};
-
-// The std::string member of std::logic_error.
-struct Str070 {
-  u32 proxy;
-  union {
-    char buf[0x10];
-    char *ptr;
-  } u;
-  i32 size;
-  u32 cap;
-  ~Str070() {
-    if (cap >= 16) {
-      operator delete(u.ptr);
-    }
-    cap = 15;
-    size = 0;
-    u.buf[0] = 0;
-  }
-};
-
-struct LogicError070 : ExcBase070 {
-  Str070 msg;
-  ~LogicError070();
-};
-
 // FUNCTION: LEGOBATMAN 0x006a0010
 void Unk_006a0010(u32 *first, u32 count, const u32 *value) {
   u32 n = count;
@@ -964,8 +707,7 @@ stdext::checked_uninitialized_copy<ShaderParserInclude **,
     ShaderParserInclude **, ShaderParserInclude **, ShaderParserInclude **,
     std::allocator<ShaderParserInclude *> &);
 
-// FUNCTION: LEGOBATMAN 0x006a0070
-LogicError070::~LogicError070() {}
+// SYNTHETIC: LEGOBATMAN 0x006a0070 std::length_error::~length_error
 
 struct Unk_006a00b0_s {
   u32 proxy;
@@ -981,37 +723,13 @@ struct Unk_006a00b0_s {
 // FUNCTION: LEGOBATMAN 0x006a00b0
 char *Unk_006a00b0_s::Myptr() { return cap >= 16 ? u.ptr : u.buf; }
 
-// FUNCTION: LEGOBATMAN 0x006a00c0
-extern "C" const char *__fastcall logic_error_what(void *this_,
-                                                   int /*unused*/) {
-  struct LogicError {
-    char pad0[0x10];    // offset 0x0 to 0xf
-    char storage[0x10]; // offset 0x10 to 0x1f
-    char pad1[0x4];     // offset 0x20 to 0x23
-    u32 capacity;       // offset 0x24
-  };
-  LogicError *self = (LogicError *)this_;
-  if (self->capacity >= 0x10u) {
-    return *(const char *const *)&self->storage[0];
-  }
-  return self->storage;
-}
+// SYNTHETIC: LEGOBATMAN 0x006a00c0 std::logic_error::what
 
-// SYNTHETIC: LEGOBATMAN 0x006a00d0 LogicErrorLike::`scalar deleting destructor'
+// SYNTHETIC: LEGOBATMAN 0x006a00d0 std::logic_error::`scalar deleting destructor'
 
 extern "C" void ShaderLexicalClassesInit(void);
 
 void operator delete[](void *p) throw();
-
-struct ShaderParserInclude {
-  char *name;        // 0x0
-  StringBuffer text; // 0x4
-
-  ShaderParserInclude(char *owned_name, i32 size)
-      : name(owned_name), text(size, true) {}
-  ~ShaderParserInclude();
-  ShaderParserInclude *Destroy(u32 flags);
-};
 
 struct ShaderLexicalReader {
   bool Next(StringBuffer *input, i32 *cursor, ShaderLexicalSlice *slice);
@@ -1037,27 +755,12 @@ ShaderParserInclude *ShaderParserInclude::Destroy(u32 flags) {
 
 #include <string.h>
 
-// std::vector<ShaderParserInclude *> helpers (MSVC8 <vector>); the vector
-// object is only `this`, unused.
-struct ShaderParserIncludeVector {
-  ShaderParserInclude **Ufill(ShaderParserInclude **first, u32 count,
-                              ShaderParserInclude *const *value);
-  ShaderParserInclude **Ucopy(ShaderParserInclude *const *first,
-                              ShaderParserInclude *const *last,
-                              ShaderParserInclude **dest);
-};
-
-struct PreNode {
-  int pad0;
-  PreNode *next;
-};
 struct VirtualStackAllocator;
 
 // FUNCTION: LEGOBATMAN 0x0069e900
 void GraphBuilder::BeginElse() {
   FlushText();
-  *(char **)((char *)this + 0x118) =
-      ((char **)((char *)this + 0x130))[*(i32 *)((char *)this + 0x2c4)] + 0xc;
+  tail = &branches[branch_count - 1]->if_false;
 }
 
 // FUNCTION: LEGOBATMAN 0x0069e9c0
@@ -1071,62 +774,16 @@ void GraphBuilder::EndIf() {
   --depth2;
 }
 
-struct ShaderParserTextNode {
-  int type;
-  PreNode *next;
-  u8 flag;
-};
-
 // FUNCTION: LEGOBATMAN 0x0069ea40
 void GraphBuilder::AddFlagNode(u8 flag) {
   FlushText();
-  VirtualStackAllocator *a = arena;
-  int p = ((int)a->cursor + 3) & ~3;
-  a->cursor = (u8 *)(p + 0xc);
-  ShaderParserTextNode *n;
-  if (p != 0) {
-    n = (ShaderParserTextNode *)p;
-    n->type = 5;
-    n->next = NULL;
-    n->flag = flag;
-  } else {
-    n = NULL;
-  }
-  if (tail == NULL) {
-    head = (PreNode *)n;
-  } else {
-    *tail = (PreNode *)n;
-  }
-  tail = &((PreNode *)n)->next;
+  AppendNodeHook(new (arena) ShaderParserToggle(flag));
 }
-
-struct ShaderParserValueNode {
-  int type;
-  PreNode *next;
-  int value;
-};
 
 // FUNCTION: LEGOBATMAN 0x0069ec10
 void GraphBuilder::AddValueNode(int value) {
   FlushText();
-  VirtualStackAllocator *a = arena;
-  int p = ((int)a->cursor + 3) & ~3;
-  a->cursor = (u8 *)(p + 0xc);
-  ShaderParserValueNode *n;
-  if (p != 0) {
-    n = (ShaderParserValueNode *)p;
-    n->type = 6;
-    n->next = NULL;
-    n->value = value;
-  } else {
-    n = NULL;
-  }
-  if (tail == NULL) {
-    head = (PreNode *)n;
-  } else {
-    *tail = (PreNode *)n;
-  }
-  tail = &((PreNode *)n)->next;
+  AppendNodeHook(new (arena) ShaderParserEmit(value));
 }
 
 struct CharClassBits {
@@ -1134,45 +791,23 @@ struct CharClassBits {
   u8 b1 : 1;
   u8 rest : 6;
 };
-extern CharClassBits g_charClassTable[];
-
-struct OpNode { // size 0xc
-  OpNode *left;
-  OpNode *right;
-  char *token;
-
-  OpNode(char *token, OpNode *left, OpNode *right)
-      : left(left), right(right), token(token) {}
-  OpNode *AppendOperand(OpNode *operand) {
-    if (left != NULL) {
-      if (right != NULL) {
-        return NULL;
-      }
-      right = operand;
-      return operand;
-    }
-    left = operand;
-    return operand;
-  }
-};
 
 inline i32 ShaderLexicalReader::IsSpecialToken(const char *token) {
-  return (g_charClassTable[(u8)token[0]].rest & 1) != 0 ||
+  return (((CharClassBits *)ShaderLexicalClasses)[(u8)token[0]].rest & 1) !=
+             0 ||
          strcmp(token, "defined") == 0;
 }
 
 // from saga-pc nu2api/shader_lexical.cpp
 // FUNCTION: LEGOBATMAN 0x0069ec80
-u32 GraphBuilder::ParseExpression(StringBuffer *input, i32 *cursor) {
+OpNode *GraphBuilder::ParseExpression(StringBuffer *input, i32 *cursor) {
   OpNode *stack[100];
   i32 count = 0;
   OpNode *current = NULL;
   ShaderLexicalSlice slice(NULL, 0);
   while (((ShaderLexicalReader *)lexical_state)->Next(input, cursor, &slice)) {
     char *token = slice.ArenaCopy(arena);
-    void *memory = (void *)(((u32)arena->cursor + 3) & ~3);
-    arena->cursor = (u8 *)memory + sizeof(OpNode);
-    OpNode *node = new (memory) OpNode(token, NULL, NULL);
+    OpNode *node = new (arena) OpNode(token, NULL, NULL);
     if (current == NULL) {
       current = node;
     } else if (strcmp(token, "(") == 0) {
@@ -1232,73 +867,23 @@ u32 GraphBuilder::ParseExpression(StringBuffer *input, i32 *cursor) {
       current = current->AppendOperand(node);
     }
   }
-  return (u32)stack[0];
+  return stack[0];
 }
 
 char *ShaderCloneArenaString(const char *source, VirtualStackAllocator *arena);
 
-struct ShaderParserStrNode {
-  int type;
-  PreNode *next;
-  char *text;
-};
-
 // FUNCTION: LEGOBATMAN 0x0069e7e0
 void GraphBuilder::AddTextNode(const char *text) {
   FlushText();
-  char *s = ShaderCloneArenaString(text, arena);
-  VirtualStackAllocator *a = arena;
-  int p = ((int)a->cursor + 3) & ~3;
-  a->cursor = (u8 *)(p + 0xc);
-  ShaderParserStrNode *n;
-  if (p != 0) {
-    n = (ShaderParserStrNode *)p;
-    n->type = 2;
-    n->next = NULL;
-    n->text = s;
-  } else {
-    n = NULL;
-  }
-  if (tail == NULL) {
-    head = (PreNode *)n;
-  } else {
-    *tail = (PreNode *)n;
-  }
-  tail = &((PreNode *)n)->next;
+  char *name = ShaderCloneArenaString(text, arena);
+  AppendNodeHook(new (arena) ShaderParserUndefNode(name));
 }
 
-struct ShaderParserCmdNode {
-  int type;
-  PreNode *next;
-  int a;
-  int b;
-  char *text;
-};
-
 // FUNCTION: LEGOBATMAN 0x0069eab0
-void GraphBuilder::AddCmdNode(int a, int b, const char *text) {
+void GraphBuilder::AddCmdNode(int flags, int alias_depth, const char *text) {
   FlushText();
-  char *s = ShaderCloneArenaString(text, arena);
-  VirtualStackAllocator *v = arena;
-  int p = ((int)v->cursor + 3) & ~3;
-  v->cursor = (u8 *)(p + 0x14);
-  ShaderParserCmdNode *n;
-  if (p != 0) {
-    n = (ShaderParserCmdNode *)p;
-    n->type = 4;
-    n->next = NULL;
-    n->a = a;
-    n->b = b;
-    n->text = s;
-  } else {
-    n = NULL;
-  }
-  if (tail == NULL) {
-    head = (PreNode *)n;
-  } else {
-    *tail = (PreNode *)n;
-  }
-  tail = &((PreNode *)n)->next;
+  char *name = ShaderCloneArenaString(text, arena);
+  AppendNodeHook(new (arena) ShaderParserReference(flags, alias_depth, name));
 }
 
 extern "C" u32 ShaderDeclarationFlags(u8 shared, u8 vertex, u8 pixel);
@@ -1619,63 +1204,16 @@ void GraphBuilder::processPragma(StringBuffer *input, i32 *cursor) {
   }
 }
 
-struct ShaderParserBlobNode {
-  int type;
-  PreNode *next;
-  char *data;
-  int size;
-};
-
 // FUNCTION: LEGOBATMAN 0x0069e2e0
 void GraphBuilder::FlushText() {
-  int n = *(int *)((char *)this + 0x128);
-  if (n > 0) {
-    VirtualStackAllocator *v = arena;
-    char *data = (char *)v->cursor;
-    v->cursor += n;
-    memcpy(data, *(void **)((char *)this + 0x124), n);
-    v = arena;
-    int p = ((int)v->cursor + 3) & ~3;
-    v->cursor = (u8 *)(p + 0x10);
-    ShaderParserBlobNode *node;
-    if (p != 0) {
-      node = (ShaderParserBlobNode *)p;
-      node->type = 7;
-      node->next = NULL;
-      node->data = data;
-      node->size = n;
-    } else {
-      node = NULL;
-    }
-    if (tail == NULL) {
-      head = (PreNode *)node;
-    } else {
-      *tail = (PreNode *)node;
-    }
-    tail = &((PreNode *)node)->next;
-    *(int *)((char *)this + 0x128) = 0;
+  int count = alloc124.len;
+  if (count > 0) {
+    char *bytes = (char *)arena->cursor;
+    arena->cursor += count;
+    memcpy(bytes, alloc124.data, count);
+    AppendNodeHook(new (arena) ShaderParserTextNode(bytes, count));
+    alloc124.len = 0;
   }
-}
-
-bool GraphBuilder::ReadLine(const StringBuffer *text, i32 *position,
-                            StringBuffer *line) {
-  if (*position >= text->len) {
-    return false;
-  }
-  const char *c = text->data + *position;
-  const char *end = text->data + text->len;
-  i32 count = 0;
-  while (c < end) {
-    ++count;
-    if (*c == '\n') {
-      break;
-    }
-    ++c;
-  }
-  const char *source = text->data;
-  line->append(source + *position, count);
-  *position += count;
-  return true;
 }
 
 static bool ShaderLineIsDirective(StringBuffer *line, i32 *position) {
@@ -1768,65 +1306,10 @@ void ShaderVecClear::clear() {
 }
 
 extern "C" int memcpy_s(void *, u32, const void *, u32);
-void __cdecl FUN_0076a052(void);
 
-// FUNCTION: LEGOBATMAN 0x006a0190
-StdString &StdString::FUN_006a0190(const StdString &s, u32 off, u32 n) {
-  if (s.size < off) {
-    Unk0076a091_Xran();
-  }
-  u32 cnt = s.size - off;
-  if (n < cnt) {
-    cnt = n;
-  }
-  if (this == &s) {
-    ((Unk0069f030String *)this)->erase(cnt + off, (u32)-1);
-    ((Unk0069f030String *)this)->erase(0, off);
-    return *this;
-  }
-  if (cnt > 0xfffffffe) {
-    FUN_0076a052();
-  }
-  if (cap < cnt) {
-    FUN_0069f110(cnt, size);
-  } else if (cnt == 0) {
-    size = cnt;
-    (cap >= 16 ? u.ptr : u.buf)[0] = 0;
-    return *this;
-  }
-  if (cnt > 0) {
-    memcpy_s(cap >= 16 ? u.ptr : u.buf, cap,
-             (s.cap >= 16 ? s.u.ptr : s.u.buf) + off, cnt);
-    size = cnt;
-    (cap >= 16 ? u.ptr : u.buf)[cnt] = 0;
-  }
-  return *this;
-}
+// SYNTHETIC: LEGOBATMAN 0x006a0190 std::basic_string::assign(const std::basic_string &, unsigned int, unsigned int)
 
-// FUNCTION: LEGOBATMAN 0x006a0270
-StdString &StdString::assign(const char *s, u32 n) {
-  if (!(s < (cap >= 16 ? u.ptr : u.buf)) &&
-      (cap >= 16 ? u.ptr : u.buf) + size > s) {
-    char *p = cap >= 16 ? u.ptr : u.buf;
-    return FUN_006a0190(*this, s - p, n);
-  }
-  if (n > 0xfffffffe) {
-    FUN_0076a052();
-  }
-  if (cap < n) {
-    FUN_0069f110(n, size);
-  } else if (n == 0) {
-    size = 0;
-    (cap >= 16 ? u.ptr : u.buf)[0] = 0;
-    return *this;
-  }
-  if (n > 0) {
-    memcpy_s(cap >= 16 ? u.ptr : u.buf, cap, s, n);
-    size = n;
-    (cap >= 16 ? u.ptr : u.buf)[n] = 0;
-  }
-  return *this;
-}
+// SYNTHETIC: LEGOBATMAN 0x006a0270 std::basic_string::assign(const char *, unsigned int)
 
 // FUNCTION: LEGOBATMAN 0x006a0340
 void Unk_006a0340(u32 *first, u32 count, const u32 *value) {
@@ -1847,39 +1330,13 @@ void GraphBuilder::ClearIncludes() {
   includes.clear();
 }
 
-// FUNCTION: LEGOBATMAN 0x006a0470
-StdString::StdString(const StdString &s) {
-  Tidy(false);
-  FUN_006a0190(s, 0, (u32)-1);
-}
+// SYNTHETIC: LEGOBATMAN 0x006a0470 std::basic_string::basic_string(const std::basic_string &)
 
-// FUNCTION: LEGOBATMAN 0x006a04a0
-ShaderParserInclude **
-ShaderParserIncludeVector::Ufill(ShaderParserInclude **first, u32 count,
-                                 ShaderParserInclude *const *value) {
-  u32 n = count;
-  ShaderParserInclude **ptr = first;
-  for (; n > 0; --n, ++ptr) {
-    *ptr = *value;
-  }
-  return first + count;
-}
+// SYNTHETIC: LEGOBATMAN 0x006a04a0 std::vector::_Ufill
 
-// FUNCTION: LEGOBATMAN 0x006a04d0
-StdString &StdString::assign(const char *s) { return assign(s, strlen(s)); }
+// SYNTHETIC: LEGOBATMAN 0x006a04d0 std::basic_string::assign(const char *)
 
-// FUNCTION: LEGOBATMAN 0x006a0370
-ShaderParserInclude **
-ShaderParserIncludeVector::Ucopy(ShaderParserInclude *const *first,
-                                 ShaderParserInclude *const *last,
-                                 ShaderParserInclude **dest) {
-  i32 count = last - first;
-  ShaderParserInclude **end = dest + count;
-  if (count != 0) {
-    memmove_s(dest, count * sizeof(*first), first, count * sizeof(*first));
-  }
-  return end;
-}
+// SYNTHETIC: LEGOBATMAN 0x006a0370 std::vector::_Umove
 
 #include <stdlib.h>
 
@@ -1902,8 +1359,7 @@ bool ShaderParserIncludeConstIterator::operator<(
   return ptr < other.ptr;
 }
 
-// FUNCTION: LEGOBATMAN 0x0069dbf0
-char *StdString::FUN_0069dbf0() { return Myptr(); }
+// SYNTHETIC: LEGOBATMAN 0x0069dbf0 std::basic_string<char, std::char_traits<char>>::_Myptr(void)
 
 // FUNCTION: LEGOBATMAN 0x0069dc00
 template unsigned int std::vector<ShaderParserInclude *>::capacity() const;
@@ -1947,208 +1403,32 @@ struct ExceptionBase0 {
   virtual ~ExceptionBase0();
 };
 
-struct LogicErrorLike : ExcBase070 {
-  std::string msg;
-  LogicErrorLike(const void *what);
-  virtual ~LogicErrorLike();
-  LogicErrorLike(const LogicErrorLike &o);
-  LogicErrorLike *Destroy(i32 flags);
-};
+// SYNTHETIC: LEGOBATMAN 0x006a0500 std::logic_error::logic_error(const std::basic_string &)
 
-// std::logic_error: `what` is the std::string it copies.
-// FUNCTION: LEGOBATMAN 0x006a0500
-LogicErrorLike::LogicErrorLike(const void *what)
-    : msg(*(const std::string *)what) {}
+// SYNTHETIC: LEGOBATMAN 0x006a0570 std::length_error::length_error(const std::basic_string &)
 
-struct LengthErrorLike : LogicErrorLike {
-  // FUNCTION: LEGOBATMAN 0x006a0570
-  LengthErrorLike(const void *what) : LogicErrorLike(what) {}
-  virtual ~LengthErrorLike();
-  LengthErrorLike(const LengthErrorLike &o);
-};
-
-// FUNCTION: LEGOBATMAN 0x006a0590
-LogicErrorLike::~LogicErrorLike() {}
-
-// FUNCTION: LEGOBATMAN 0x006a05d0
-LogicErrorLike *LogicErrorLike::Destroy(i32 flags) {
-  this->LogicErrorLike::~LogicErrorLike();
-  if (flags & 1) {
-    operator delete(this);
-  }
-  return this;
-}
+// SYNTHETIC: LEGOBATMAN 0x006a0590 std::logic_error::~logic_error
+// SYNTHETIC: LEGOBATMAN 0x006a05d0 std::length_error::`scalar deleting destructor'
 
 // FUNCTION: LEGOBATMAN 0x006a0620
 GraphBuilder::~GraphBuilder() { ClearIncludes(); }
 
-// FUNCTION: LEGOBATMAN 0x006a06a0
-StdString::StdString(const char *s) {
-  Tidy(false);
-  assign(s);
-}
-
-struct PtrVecIter {
-  void *container;
-  int **ptr;
-};
-
-struct PtrVecPushBack {
-  int pad0;
-  int **first;
-  int **last;
-  int **end_cap;
-  PtrVecIter insert(PtrVecIter where, int *const &val);
-  void push_back(int *const &val);
-  u32 Size() const { return first == 0 ? 0 : (u32)(last - first); }
-  u32 Capacity() const { return first == 0 ? 0 : (u32)(end_cap - first); }
-  PtrVecIter End() {
-    int **l = last;
-    if (first > l) {
-      _invalid_parameter_noinfo();
-    }
-    PtrVecIter w;
-    w.container = this;
-    w.ptr = l;
-    return w;
-  }
-};
-
-struct StrTmpView {
-  u32 proxy;
-  char buf[16];
-  u32 size;
-  u32 cap;
-  void assign(const char *s, u32 n);
-  ~StrTmpView();
-  StrTmpView(const char *p, u32 n) {
-    cap = 15;
-    size = 0;
-    buf[0] = 0;
-    assign(p, n);
-  }
-  const void *self() const { return this; }
-};
+// SYNTHETIC: LEGOBATMAN 0x006a06a0 std::basic_string::basic_string(const char *)
 
 // FUNCTION: LEGOBATMAN 0x006a06e0
-void ThrowVectorTooLong() {
-  throw LengthErrorLike(StrTmpView("vector<T> too long", 0x12).self());
-}
+template void std::vector<ShaderParserInclude *>::_Xlen();
 
-// FUNCTION: LEGOBATMAN 0x006a0760
-LogicErrorLike::LogicErrorLike(const LogicErrorLike &o)
-    : ExcBase070(o), msg(o.msg) {}
+// SYNTHETIC: LEGOBATMAN 0x006a0760 std::logic_error::logic_error(const std::logic_error &)
 
-// FUNCTION: LEGOBATMAN 0x006a07e0
-LengthErrorLike::LengthErrorLike(const LengthErrorLike &o)
-    : LogicErrorLike(o) {}
-
-struct PtrVecInsert;
-
-// MSVC8 <vector>'s checked iterator, as insert inlines it.
-struct PtrVecIt {
-  const PtrVecInsert *cont;
-  int **ptr;
-  PtrVecIt() {}
-  PtrVecIt(int **p, const PtrVecInsert *v);
-  PtrVecIt &operator+=(i32 off);
-  PtrVecIt operator+(i32 off) const {
-    PtrVecIt tmp = *this;
-    return tmp += off;
-  }
-  i32 operator-(const PtrVecIt &right) const {
-    if (!(cont != 0 && cont == right.cont)) {
-      _invalid_parameter_noinfo();
-    }
-    return ptr - right.ptr;
-  }
-};
-
-struct PtrVecInsert {
-  char pad0[4];
-  int **first;
-  int **last;
-  int **end;
-  void InsertN(PtrVecIt where, u32 count, int *const &val);
-  PtrVecIt insert(PtrVecIt where, int *const &val);
-  u32 size() const { return first == 0 ? 0 : last - first; }
-  PtrVecIt begin() { return PtrVecIt(first, this); }
-};
-
-inline PtrVecIt::PtrVecIt(int **p, const PtrVecInsert *v) : cont(v), ptr(p) {
-  if (!(v == 0 || (v->first <= p && p <= v->last))) {
-    _invalid_parameter_noinfo();
-  }
-}
-
-inline PtrVecIt &PtrVecIt::operator+=(i32 off) {
-  if (!(cont != 0)) {
-    _invalid_parameter_noinfo();
-  }
-  if (!(ptr + off <= cont->last && ptr + off >= cont->first)) {
-    _invalid_parameter_noinfo();
-  }
-  ptr += off;
-  return *this;
-}
+// SYNTHETIC: LEGOBATMAN 0x006a07e0 std::length_error::length_error(const std::length_error &)
 
 // FUNCTION: LEGOBATMAN 0x006a0800
 template bool std::vector<ShaderParserInclude *>::_Buy(unsigned int);
 
 // FUNCTION: LEGOBATMAN 0x006a0850
-void PtrVecInsert::InsertN(PtrVecIt where, u32 count, int *const &val) {
-  ShaderParserIncludeVector *self = (ShaderParserIncludeVector *)this;
-  ShaderParserInclude *tmp = (ShaderParserInclude *)val;
-  u32 cap = first == 0 ? 0 : (u32)(end - first);
-  if (count != 0) {
-    if (0x3fffffff - (first == 0 ? 0 : (u32)(last - first)) < count) {
-      ThrowVectorTooLong();
-    }
-    if (cap < (first == 0 ? 0 : (u32)(last - first)) + count) {
-      u32 half = cap >> 1;
-      if (0x3fffffff - half < cap) {
-        cap = 0;
-      } else {
-        cap = cap + half;
-      }
-      if (cap < (first == 0 ? 0 : (u32)(last - first)) + count) {
-        cap = (first == 0 ? 0 : (u32)(last - first)) + count;
-      }
-      ShaderParserInclude **nb = std::_Allocate<ShaderParserInclude *>(cap, 0);
-      ShaderParserInclude **p = self->Ucopy(
-          (ShaderParserInclude **)first, (ShaderParserInclude **)where.ptr, nb);
-      p = self->Ufill(p, count, &tmp);
-      self->Ucopy((ShaderParserInclude **)where.ptr,
-                  (ShaderParserInclude **)last, p);
-      u32 sz = (first == 0 ? 0 : (u32)(last - first)) + count;
-      if (first != 0) {
-        operator delete(first);
-      }
-      end = (int **)(nb + cap);
-      last = (int **)(nb + sz);
-      first = (int **)nb;
-    } else {
-      int **l = last;
-      int **w = (int **)where.ptr;
-      u32 bytes = count * 4;
-      if ((u32)(l - w) < count) {
-        self->Ucopy((ShaderParserInclude **)w, (ShaderParserInclude **)l,
-                    (ShaderParserInclude **)w + count);
-        self->Ufill((ShaderParserInclude **)last, count - (u32)(last - w),
-                    &tmp);
-        last += count;
-        FUN_0069f2a0((u32 *)w, (u32 *)(last - count), (const u32 *)&tmp);
-      } else {
-        int **m = l - count;
-        last = (int **)self->Ucopy((ShaderParserInclude **)m,
-                                   (ShaderParserInclude **)l,
-                                   (ShaderParserInclude **)l);
-        CopyBackwardInts((int *)w, (int *)m, (int *)l);
-        FUN_0069f2a0((u32 *)w, (u32 *)((char *)w + bytes), (const u32 *)&tmp);
-      }
-    }
-  }
-}
+template void std::vector<ShaderParserInclude *>::_Insert_n(
+    std::vector<ShaderParserInclude *>::iterator, size_t,
+    ShaderParserInclude *const &);
 
 struct Unk_006a0a10_s {
   u8 unk_00[0x4];
@@ -2165,12 +1445,7 @@ Unk_006a0a10_s::Unk_006a0a10_s() {
   field_0c = 0;
 }
 
-// FUNCTION: LEGOBATMAN 0x006a0a20
-PtrVecIt PtrVecInsert::insert(PtrVecIt where, int *const &val) {
-  u32 off = size() == 0 ? 0 : where - begin();
-  InsertN(where, (u32)1, val);
-  return (begin() + off);
-}
+// SYNTHETIC: LEGOBATMAN 0x006a0a20 std::vector::insert
 
 // FUNCTION: LEGOBATMAN 0x006a0ab0
 GraphBuilder::GraphBuilder()
@@ -2187,34 +1462,10 @@ GraphBuilder::GraphBuilder()
 }
 
 // FUNCTION: LEGOBATMAN 0x006a0b70
-void PtrVecPushBack::push_back(int *const &val) {
-  if (Size() < Capacity()) {
-    int **p = last;
-    *p = val;
-    last = p + 1;
-  } else {
-    insert(End(), val);
-  }
-}
+template void
+std::vector<ShaderParserInclude *>::push_back(ShaderParserInclude *const &);
 
 // The original sees this body here: `cursor`'s slot is free after the calls.
-bool GraphBuilder::NextIncludeDirectory(const char *paths, i32 *cursor,
-                                        char *directory) {
-  if (*cursor >= (i32)strlen(paths)) {
-    return false;
-  }
-  paths += *cursor;
-  while (*paths != 0 && *paths != ';') {
-    *directory++ = *paths++;
-    ++*cursor;
-  }
-  *directory = 0;
-  if (*paths == ';') {
-    ++*cursor;
-  }
-  return true;
-}
-
 // from saga-pc nu2api/shader_parser.cpp
 // FUNCTION: LEGOBATMAN 0x006a0be0
 StringBuffer *GraphBuilder::LoadInclude(const char *name) {

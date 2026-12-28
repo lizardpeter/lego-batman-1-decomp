@@ -18,12 +18,9 @@
 #include "../batman/powerup_unk_api.h"
 #include "../batman/unk_004db8b0_api.h"
 #include "../batman/unk_005e4dd0_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
@@ -32,6 +29,7 @@
 #include "gizmoblowups_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_00584780_api.h"
+#include "unk_00584780_vars.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_00603a30_api.h"
 #include "unk_0062bf50_api.h"
@@ -72,6 +70,7 @@ void Unk_InlineUser_005caa40(f32 *v, f32 a, i32 i) {
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "utilities_unk_vars.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -153,6 +152,8 @@ struct Byte71View {
   char v;
 };
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 struct Unk005cab70Table {
@@ -344,7 +345,6 @@ void FUN_005caf40(Unk5caf40Obj *self, void *o) {
   }
 }
 
-extern nuvec_s v000;
 extern WORLDINFO_s *WORLD;
 // Build-it anim pieces: the object list of a GIZBUILDIT_s's anim set.
 struct BuildItAnimData {
@@ -512,7 +512,7 @@ void GizGetBuildItPlayerPos(GameObject_s *player, nuvec_s *position,
       ++batch_count;
       ++end;
     }
-    total = v000;
+    total = g_unk00ab056c.v000_2;
     for (; index < end; ++index) {
       data = BUILDIT_DATA(player, index);
       NuVecAdd(&total, &total, (nuvec_s *)&data->start_mtx.m30);
@@ -546,8 +546,8 @@ void GizGetBuildItPlayerPos(GameObject_s *player, nuvec_s *position,
 void GizBuildItPushAwayFromStart(GameObject_s *player, GIZBUILDIT_s *buildit) {
   BuildItAnimData *data;
   BuildItPiece *object;
-  nuvec_s maximum = v000;
-  nuvec_s minimum = v000;
+  nuvec_s maximum = g_unk00ab056c.v000_2;
+  nuvec_s minimum = g_unk00ab056c.v000_2;
   nuvec_s start_position;
   nuvec_s centre;
   nuvec_s radius_centre;
@@ -647,7 +647,7 @@ void GizBuildItPushAwayFromEnd(GameObject_s *player) {
   buildit = ((GIZBUILDITSYS *)WORLD->giz_buildit_sys)->buildits;
   for (i = 0; i < ((GIZBUILDITSYS *)WORLD->giz_buildit_sys)->count;
        ++i, ++buildit) {
-    centre = v000;
+    centre = g_unk00ab056c.v000_2;
     if ((buildit->flags76 & 8) == 0 || !buildit->visible ||
         buildit->built_object_count <= 0) {
       continue;
@@ -1076,8 +1076,6 @@ struct KPPart {
   f32 time_remaining;
 };
 struct ADDPART_s;
-extern ADDPART_s Default_ADDPART;
-extern nuvec_s v000;
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x005cc940
@@ -1087,7 +1085,7 @@ void GizBuildIt_KillParts(GIZBUILDIT_s *buildit) {
   if (buildit == NULL) {
     return;
   }
-  velocity = v000;
+  velocity = g_unk00ab056c.v000_2;
   if (buildit->parts == NULL) {
     return;
   }
@@ -1095,7 +1093,7 @@ void GizBuildIt_KillParts(GIZBUILDIT_s *buildit) {
   while (object != NULL) {
     KPPart *part;
     numtx_s matrix;
-    KPAddPart params = (*(KPAddPart *)&Default_ADDPART);
+    KPAddPart params = (*(KPAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
     KPAnimData *data = object->data;
     matrix = data->end_mtx;
     params.matrix = &matrix;
@@ -1280,7 +1278,6 @@ struct Unk5ccee0Obj {
   u8 pad74[0x7e - 0x74];
   u16 flags;
 };
-extern f32 g_unk008510d4;
 
 // FUNCTION: LEGOBATMAN 0x005ccee0
 void GizBuildIt_SetToStart(Unk5ccee0Obj *obj, i32 a, i32 b) {

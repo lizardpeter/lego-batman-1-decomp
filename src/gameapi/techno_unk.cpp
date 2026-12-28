@@ -8,10 +8,12 @@
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gameapi_types.h"
 #include "gameobject_unk.h"
 #include "gizmo_unk.h"
+#include "terrsurface.h"
 #include "timer_unk.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,17 +21,12 @@
 #include "../batman/players_unk_api.h"
 #include "../batman/unk_005be5b0_api.h"
 #include "../batman/unk_005e4dd0_api.h"
-#include "../nu2api/nu3d/nucamera_gen_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/pc/nutex_pc_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "gamepads_unk_api.h"
@@ -281,6 +278,7 @@ u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 void *AddPulseGameMsg(void *position, f32 intensity);
 // GLOBAL: LEGOBATMAN 0x0095ff24
 extern i32 obstacle_gizmotype_id;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
@@ -458,6 +456,7 @@ static void NuVec4NormInline(f32 *out, f32 *v);
 
 // GLOBAL: LEGOBATMAN 0x00960558
 extern i32 LEGOCONTEXT_TECHNO;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -489,7 +488,7 @@ i32 Techno_FindOperator(void *target, Unk_GameObject112c **pad,
 
 struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00a984c0
-numtl_s *GrappleMtls[4];
+static numtl_s *GrappleMtls[4];
 
 struct Unk5a9830Inner {
   char pad0[0xa0];
@@ -638,7 +637,7 @@ typedef struct GRAPPLE_s {
   struct GIZMO_s *gizmo;           // 0x198
 } GRAPPLE;
 
-u8 g_unk00a984b8[8];
+i32 g_unk00a984b8;
 struct Unk5a9ab0Tech {
   u8 pad0[0x1dc];
   f32 f1dc;
@@ -764,7 +763,7 @@ void *FUN_005a9ab0(Unk5a9b80Obj *obj, void *pos, Unk5a9ab0Tech *t,
   found = 0;
   if (t) {
     d = t->f1dc;
-    if (!t->b24d && *(i32 *)g_unk00a984b8 == 0) {
+    if (!t->b24d && g_unk00a984b8 == 0) {
       d = d + d;
     }
     d = d + 0.25;
@@ -1105,7 +1104,7 @@ static void Grapple_Reset(GRAPPLE *grapple, nuvec_s *offset) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0095fc14
-nuvec_s GrapplePointOffset = {0.0f, -0.023f, 0.169f};
+static nuvec_s GrapplePointOffset = {0.0f, -0.023f, 0.169f};
 // GLOBAL: LEGOBATMAN 0x00a97e48
 extern GRAPPLE DynamicGrapple[4];
 
@@ -1146,9 +1145,6 @@ GRAPPLE *DynamicGrapple_FindByName(char *name) {
 i32 g_unk009631ec = -1;
 // GLOBAL: LEGOBATMAN 0x009cabf4
 extern i32 editor_active;
-struct Unk005c2250TerLayer;
-// GLOBAL: LEGOBATMAN 0x0096274c
-extern Unk005c2250TerLayer g_unk0096274c[];
 extern "C" f32 EShadY;
 extern "C" i32 EShadowInfo(void);
 struct nuvtx_tc1_s {
@@ -1202,7 +1198,7 @@ static void Grapples_DrawList(char *world, GRAPPLE *g, i32 count) {
             if (pos.y != 2000000.0) {
               i32 layer = EShadowInfo();
               if (EShadY == 2000000.0 || (u32)layer > 0x10 ||
-                  (((u32(*)[7]) & g_unk0096274c)[layer][0] & 1) == 0) {
+                  (TerLayer[layer].flags & 1) == 0) {
                 pos.y = pos.y + 0.004999999888241291;
                 u32 xr;
                 u32 zr;
@@ -1321,9 +1317,9 @@ u32 g_unk0095fc2c = 0xffffffff;
 f32 g_unk0095fd00 = 0.20000002f;
 // GLOBAL: LEGOBATMAN 0x009631c0
 extern i32 g_unk009631c0;
-struct USEFULMTL_s;
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
-USEFULMTL_s *SolidMtl3D;
+extern numtl_s *SolidMtl3D;
 // GLOBAL: LEGOBATMAN 0x00961974
 i16 g_unk00961974 = -1;
 i32 FUN_0073c990(f32 v);

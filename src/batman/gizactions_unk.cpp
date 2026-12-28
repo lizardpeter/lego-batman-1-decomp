@@ -4,9 +4,12 @@
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gameanim_unk.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/gizflow_unk_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
+#include "../gameapi/unk_00584780_vars.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nuvec_api.h"
@@ -28,7 +31,7 @@
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/hubareainfo_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/supercounter_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
@@ -39,15 +42,10 @@
 #include "../gameapi/unk_0066ddd0_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/gamelib/unk_0067e270_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "aiconditions_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "gizforce_unk_api.h"
@@ -57,6 +55,7 @@
 #include "powerup_unk_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_004efef0_api.h"
+#include "../gameapi/timer_unk.h"
 
 struct GIZFLOW_s;
 struct FLOWBOX_s;
@@ -71,7 +70,6 @@ extern i32 obstacle_gizmotype_id;
 void GizObstacle_JumpToEnd(GIZOBSTACLE_s *obstacle);
 void GizObstacle_JumpToStart(GIZOBSTACLE_s *obstacle);
 
-extern nuvec_s v000;
 extern WORLDINFO_s *WORLD;
 
 // from saga-pc legogame/gizactions.cpp
@@ -83,7 +81,7 @@ void GizAction_SetAIState(GIZFLOW_s *unused0, FLOWBOX_s *unused1, char **params,
   f32 range_squared = 0.0f;
   i32 type_count = 0;
   i32 matching_type = 0;
-  nuvec_s origin = v000;
+  nuvec_s origin = g_unk00ab056c.v000_2;
   GameObject_s *named_object = NULL;
   char *state_name = NULL;
   i32 types[10];
@@ -455,11 +453,114 @@ void GizActions_PlayRadio(GIZFLOW_s *flow, FLOWBOX_s *box, char **args,
 #include "worldinfo_unk.h"
 #include <stddef.h>
 
-struct GIZACTIONDEFN_s;
 void SetGizActionDefs(GIZACTIONDEFN_s *defs);
-extern GIZACTIONDEFN_s g_gizActionDefs;
+void GizAction_SetVisibility(void *a, void *b, char **args, i32 count);
+void GizAction_SetGizmoVisibility(void **sys, void *b, char **args, i32 count);
+void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
+                                   i32 count);
+void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count);
+void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count);
+struct List00482180;
+void GizAction_TurnOnFlowBox(List00482180 *list, void *b, char **args,
+                             i32 count);
+void GizAction_ActivateEffect(void *flow, void *box, char **params, i32 count);
+void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
+                                  i32 count);
+void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params, i32 count);
+void GizAction_SetAIMessage(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                            int count);
+void GizActions_ChangeObstTriggerType(void **flow, void *box, char **params,
+                                      i32 count);
+void GizActions_PlayCutscene(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                             i32 count);
+void GizActions_StopCutscene(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                             i32 count);
+void GizActions_HitBlowup(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                          int count);
+void GizActions_ActivateBelt(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                             int count);
+void GizActions_EnableSock(GIZFLOW_s *unused0, FLOWBOX_s *unused1,
+                           char **params, i32 count);
+void GizActions_ActivateGrabber(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                                int count);
+void GizActions_CanTakeOver(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                            int count);
+void GizActions_CanReleaseTakeOver(GIZFLOW_s *flow, FLOWBOX_s *box,
+                                   char **params, int count);
+void GizActions_SetRailSpecial(void *flow, void *box, char **params, i32 count);
+void GizActions_PlaySfx(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                        i32 count);
+void GizActions_PlaySfxInit(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                            i32 count);
+void GizActions_SetSuperCounter(GIZFLOW_s *flow, FLOWBOX_s *box, char **params,
+                                int count);
+void GizActions_GetNextSignalSuit(void *flow, void *box, char **params,
+                                  i32 count);
+void GizActions_ActivateEpisodeLevelSelect(GIZFLOW_s *flow, FLOWBOX_s *box,
+                                           char **params, i32 count);
+void GizActions_HubSwitchHeroVillain(GIZFLOW_s *flow, FLOWBOX_s *box,
+                                     char **params, i32 count);
+void GizActions_SetRTL(void *flow, void *box, char **params, i32 count);
+struct Flow00482300;
+void GizAction_ForceBoxReProcess(Flow00482300 *flow, void *box, char **params,
+                                 i32 count);
+// GLOBAL: LEGOBATMAN 0x0093dd78
+GIZACTIONDEFN_s g_gizActionDefs[38] = {
+    {"SetVisibility",
+     (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **, i32))GizAction_SetVisibility},
+    {"SetGizmoVisibility", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
+                                     i32))GizAction_SetGizmoVisibility},
+    {"SetPickupVisibility", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
+                                      i32))GizAction_SetPickupVisibility},
+    {"ActivateGizmo",
+     (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **, i32))GizAction_ActivateGizmo},
+    {"ActivateChar",
+     (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **, i32))GizAction_ActivateChar},
+    {"TurnOnFlowBox",
+     (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **, i32))GizAction_TurnOnFlowBox},
+    {"ActivateEffect", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
+                                 i32))GizAction_ActivateEffect},
+    {"ActivatePartEffect", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
+                                     i32))GizAction_ActivatePartEffect},
+    {"ChangeTechnoTarget", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
+                                     i32))GizAction_ChangeTechnoTgt},
+    {"SetAIMessage", GizAction_SetAIMessage},
+    {"SetAIState", GizAction_SetAIState},
+    {"CompleteLevel", GizActions_CompleteLevel},
+    {"GoToNewLevel", GizActions_GoToNewLevel},
+    {"GoThroughDoor", GizActions_GoThroughDoor},
+    {"PlayObstacle", GizActions_PlayObstacle},
+    {"PlaySpecial", GizActions_PlaySpecial},
+    {"PlayForce", GizActions_PlayForce},
+    {"ChangeObstTriggerType", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
+                                        i32))GizActions_ChangeObstTriggerType},
+    {"PlayRadio", GizActions_PlayRadio},
+    {"PlayCutscene", GizActions_PlayCutscene},
+    {"StopCutscene", GizActions_StopCutscene},
+    {"HitBlowup", GizActions_HitBlowup},
+    {"ActivateBelt", GizActions_ActivateBelt},
+    {"EnableSock", GizActions_EnableSock},
+    {"ActivateGrabber", GizActions_ActivateGrabber},
+    {"canTakeOver", GizActions_CanTakeOver},
+    {"canReleaseTakeOver", GizActions_CanReleaseTakeOver},
+    {"SetRailSpecial", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
+                                 i32))GizActions_SetRailSpecial},
+    {"PlaySfx", GizActions_PlaySfx, GizActions_PlaySfxInit},
+    {"SetObstacleLooping", GizActions_SetObstacleLooping},
+    {"PlayOverlay", GizActions_PlayOverlay},
+    {"SetSuperCounter", GizActions_SetSuperCounter},
+    {"GetNextSignalSuit", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
+                                    i32))GizActions_GetNextSignalSuit},
+    {"ActivateEpisodeLevelSelect", GizActions_ActivateEpisodeLevelSelect},
+    {"HubSwitchHeroVillain", GizActions_HubSwitchHeroVillain},
+    {"SetRTL",
+     (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **, i32))GizActions_SetRTL},
+    {"ForceBoxReProcess", (void (*)(GIZFLOW_s *, FLOWBOX_s *, char **,
+                                    i32))GizAction_ForceBoxReProcess}};
 
 struct Unk00487280Player;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 struct Unk483f20ItemTable {
   char pad0[4];
@@ -766,7 +867,7 @@ void GizActions_SetRTL(void *flow, void *box, char **params, i32 count) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00485130
-void SetGizActionDefsDefault(void) { SetGizActionDefs(&g_gizActionDefs); }
+void SetGizActionDefsDefault(void) { SetGizActionDefs(g_gizActionDefs); }
 
 // FUNCTION: LEGOBATMAN 0x00485140
 void Unk_00485140(void) {}
@@ -860,10 +961,6 @@ struct GIZFORCESYS_s {
   GfGroup groups[8];  // 0x18
 };
 
-typedef struct nufpcomjmp_s {
-  char *fn_name;
-  void (*fn)(NUFPAR *parser);
-} NUFPCOMJMP;
 // GLOBAL: LEGOBATMAN 0x0093e14c
 extern NUFPCOMJMP GizForceSFX_ConfigKeywords[];
 
@@ -1184,8 +1281,6 @@ struct Giz004875b0 {
 struct PART_s;
 
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -1325,7 +1420,5 @@ struct Unk489c60Pool {
 
 // GLOBAL: LEGOBATMAN 0x009c71c0
 extern Unk489c60Target g_unk009c71c0[];
-// GLOBAL: LEGOBATMAN 0x00a9606c
-extern i32 g_unk00a9606c;
 
 extern "C" i32 TerrainPlatId(void);

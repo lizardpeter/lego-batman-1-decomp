@@ -7,7 +7,9 @@
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gizmo_unk.h"
+#include "../gameapi/terrsurface.h"
 #include "../gameapi/timer_unk.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nurand.h"
@@ -18,11 +20,9 @@
 #include "../gameapi/gamelib/terrain_api.h"
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "aiconditions_unk_api.h"
 #include "players_unk_api.h"
 
@@ -902,10 +902,6 @@ struct PushBlockAnim {
   f32 saved_tfactor; // 0x54
 };
 
-// GLOBAL: LEGOBATMAN 0x009623c8
-extern TERRSURFACE_s TerSurface[32];
-// GLOBAL: LEGOBATMAN 0x00962748
-extern TERRSURFACE_s TerLayer[17];
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x00960d9c
@@ -1080,7 +1076,7 @@ void PushBlocks_Update(void *world_ptr, void *unused, f32 dt) {
         i8 type = p->terrain_info[0];
         if (type == p->terrain_info[1] && type == p->terrain_info[2] &&
             type == p->terrain_info[3]) {
-          f32 rate = TerSurface[type].f0 * g_unk00962f98;
+          f32 rate = TerSurface[type].movement_scale * g_unk00962f98;
           p->target_velocity.x = SeekValF(p->target_velocity.x, 0.0f, rate);
           p->target_velocity.z = SeekValF(p->target_velocity.z, 0.0f, rate);
         } else {
@@ -1444,6 +1440,7 @@ NearBoxEnt *FUN_0060b890(NearBoxWorld *world, nuvec_s *position, f32 range) {
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00961930
 i16 g_unk00961930 = -1;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -1596,9 +1593,6 @@ void Push_ClearProgress(void *world, void *progress_ptr) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
-
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x0060bde0
@@ -1627,7 +1621,7 @@ void Push_StoreProgress(void *world_ptr, void *unused, void *progress_ptr) {
       progress->pos[0][i] =
           *(nuvec_s *)&NuSpecialGetInstanceMtx(&pb->special)->m30;
     else
-      progress->pos[0][i] = v000;
+      progress->pos[0][i] = g_unk00ab056c.v000_2;
     for (j = 0; j < pb->num_parts; j++) {
       nuhspecial_s *sp = &pb->parts[j];
       if (sp != NULL) {
@@ -1635,7 +1629,7 @@ void Push_StoreProgress(void *world_ptr, void *unused, void *progress_ptr) {
           progress->pos[j + 1][i] =
               *(nuvec_s *)&NuSpecialGetInstanceMtx(sp)->m30;
         else
-          progress->pos[j + 1][i] = v000;
+          progress->pos[j + 1][i] = g_unk00ab056c.v000_2;
       }
     }
     progress->a0[i] = pb->complete;
@@ -2047,8 +2041,8 @@ void FUN_0060c770(Unk60c770World *opaque, void *progress) {
       }
     }
     centre = *block->position;
-    block->velocity = v000;
-    block->target_velocity = v000;
+    block->velocity = g_unk00ab056c.v000_2;
+    block->target_velocity = g_unk00ab056c.v000_2;
     block->snap_origin = centre;
     f32 left = PushblocksFabs(block->bounds.min.x) + g_unk0096307c;
     f32 right = PushblocksFabs(block->bounds.max.x) + g_unk0096307c;

@@ -7,9 +7,12 @@
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gameanim_unk.h"
 #include "../gameapi/gameapi_types.h"
+#include "../gameapi/gizflow_unk_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
+#include "../gameapi/unk_00584780_vars.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nuvec_api.h"
@@ -31,7 +34,7 @@
 #include "../gameapi/gizturret_unk_api.h"
 #include "../gameapi/hubareainfo_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/supercounter_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_00584780_api.h"
@@ -42,15 +45,10 @@
 #include "../gameapi/unk_0066ddd0_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/gamelib/unk_0067e270_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "aiconditions_unk_api.h"
 #include "gameobjects_unk_api.h"
 #include "levels_unk_api.h"
@@ -59,6 +57,7 @@
 #include "powerup_unk_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_004efef0_api.h"
+#include "../gameapi/timer_unk.h"
 
 struct GIZFLOW_s;
 struct FLOWBOX_s;
@@ -73,7 +72,6 @@ extern i32 obstacle_gizmotype_id;
 void GizObstacle_JumpToEnd(GIZOBSTACLE_s *obstacle);
 void GizObstacle_JumpToStart(GIZOBSTACLE_s *obstacle);
 
-extern nuvec_s v000;
 extern WORLDINFO_s *WORLD;
 
 struct LEVELDATA_s483510 {
@@ -111,11 +109,12 @@ struct GIZFORCEV {
 #include "worldinfo_unk.h"
 #include <stddef.h>
 
-struct GIZACTIONDEFN_s;
 void SetGizActionDefs(GIZACTIONDEFN_s *defs);
-extern GIZACTIONDEFN_s g_gizActionDefs;
+extern GIZACTIONDEFN_s g_gizActionDefs[];
 
 struct Unk00487280Player;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 struct Unk483f20ItemTable {
   char pad0[4];
@@ -246,19 +245,22 @@ struct GIZFORCESYS_s {
   GfGroup groups[8];  // 0x18
 };
 
-typedef struct nufpcomjmp_s {
-  char *fn_name;
-  void (*fn)(NUFPAR *parser);
-} NUFPCOMJMP;
-
 // GLOBAL: LEGOBATMAN 0x0093e148
-i32 GizForceSFX_load_version = 99999;
+static i32 GizForceSFX_load_version = 99999;
 // GLOBAL: LEGOBATMAN 0x009c6f3c
-WORLDINFO_s *GizForceSFX_worldinfo;
+static WORLDINFO_s *GizForceSFX_worldinfo;
 // GLOBAL: LEGOBATMAN 0x009c6f38
-GIZFORCE_s *GizForceSFX_force;
+static GIZFORCE_s *GizForceSFX_force;
+void GizForceSFX_forcename(NUFPAR *parser);
+void GizForceSFX_processsfx(NUFPAR *parser);
+void GizForceSFX_completesfx(NUFPAR *parser);
+void GizForceSFX_returnsfx(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x0093e14c
-extern NUFPCOMJMP GizForceSFX_ConfigKeywords[];
+NUFPCOMJMP GizForceSFX_ConfigKeywords[5] = {
+    {"forcename", (void (*)(NUFPAR *))GizForceSFX_forcename},
+    {"processsfx", (void (*)(NUFPAR *))GizForceSFX_processsfx},
+    {"completesfx", (void (*)(NUFPAR *))GizForceSFX_completesfx},
+    {"returnsfx", (void (*)(NUFPAR *))GizForceSFX_returnsfx}};
 
 void NuFParPopCom(NUFPAR *parser);
 
@@ -752,7 +754,7 @@ static void ForceResetSingle(WORLDINFO_s *world, GIZFORCE_s *force) {
       world->scn140 != NULL
           ? NuPortalWhichRoom((NUGSCN_s *)world->scn140, &force->v10)
           : -1;
-  GameAnimSet_SetOffset(force->anim_set, &v000);
+  GameAnimSet_SetOffset(force->anim_set, &g_unk00ab056c.v000_2);
   FUN_00486d20(force, 2);
   GameAnimSet_EvaluateState(force->anim_set);
 }
@@ -883,7 +885,7 @@ static void ForceGroupPop(GfForce *force) {
       force->group->height -= GizForce_GetHeight((Unk004870b0Obj *)top);
     }
     force->flags &= ~0x20;
-    GameAnimSet_SetOffset(force->anim_set, &v000);
+    GameAnimSet_SetOffset(force->anim_set, &g_unk00ab056c.v000_2);
   }
 }
 
@@ -1057,8 +1059,6 @@ i32 GizForce_GameObjUsingForce(Unk487630View *o, GIZFORCE_s *p) {
 struct PART_s;
 
 struct ADDPART_s;
-// GLOBAL: LEGOBATMAN 0x0095e070
-extern ADDPART_s Default_ADDPART;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -1097,9 +1097,10 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
     return NULL;
   nuvec_s velocity;
   MakeThrowVector((f32 *)&velocity, (f32 *)((u8 *)matrix + 0x30),
-                  (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80), (f32 *)&v000,
-                  speed, gravity);
-  GizForceAddPart params = (*(GizForceAddPart *)&Default_ADDPART);
+                  (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80),
+                  (f32 *)&g_unk00ab056c.v000_2, speed, gravity);
+  GizForceAddPart params =
+      (*(GizForceAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   params.f14 = params.f18 = 0.15f;
   params.gravity = gravity;
   params.time_step = FRAMETIME;
@@ -2156,9 +2157,7 @@ struct Unk489c60Pool {
 };
 
 // GLOBAL: LEGOBATMAN 0x009c71c0
-Unk489c60Target g_unk009c71c0[470];
-// GLOBAL: LEGOBATMAN 0x00a9606c
-extern i32 g_unk00a9606c;
+Unk489c60Target g_unk009c71c0[461];
 
 extern "C" i32 TerrainPlatId(void);
 
@@ -2277,7 +2276,7 @@ i32 FUN_00489c60(GIZFORCESYS_s *system, GameObject_s *game_object) {
       }
     }
     if (oldest != NULL) {
-      object->los->queried_at[oldest->index] = g_unk00a9606c;
+      object->los->queried_at[oldest->index] = LevelTimer.update_count;
       if (oldest->force->flags74 & 0x800) {
         object->los->clear_bits[oldest->index >> 5] &=
             ~(1u << (oldest->index & 31));

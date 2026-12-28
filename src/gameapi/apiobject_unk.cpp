@@ -14,22 +14,21 @@
 #include "ai/aisys_unk.h"
 #include "anim_unk.h"
 #include "apiobject_load.h"
+#include "apiobject_unk_vars.h"
 #include "gameapi_types.h"
 #include <stddef.h>
 #include <string.h>
 
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/unk_00595380_api.h"
-#include "../nu2api/nu3d/unk_006f3b70_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "gamelib/terrain_api.h"
-#include "sfx_unk_api.h"
+#include "gameliball_api.h"
+#include "gameliball_vars.h"
 
 struct CHARACTERANIM_s {
   char *name;       // 0x00
@@ -104,7 +103,7 @@ struct APICHARACTERSYS_s {
 
 struct APICHARSYS_s;
 // GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
+APICHARSYS_s *apicharsys;
 
 extern "C" f32 NuAnimEndFrame(void *animation_data);
 
@@ -1094,9 +1093,6 @@ void AddVariableShotDebrisEffectMtx3(i32 effect, nuvec_s *position,
                                      nuvec_s *momentum, i32 count,
                                      numtx_s *orientation, numtx_s *matrix);
 
-// GLOBAL: LEGOBATMAN 0x00ad3b60
-extern nuvec_s nuvec_zero;
-
 // FUNCTION: LEGOBATMAN 0x00598130
 i32 AddGameDebrisMtx(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
                      i32 count, numtx_s *matrix) {
@@ -1645,9 +1641,9 @@ static void *FUN_00598f60(char *name, i32 *block, i32 flag, i32 tag,
 i32 (*RedirectAnimFn)(char *dir, void *list, CHARACTERANIM_s *animation,
                       char *path);
 // GLOBAL: LEGOBATMAN 0x00a94758
-void *RedirectAnimList;
+static void *RedirectAnimList;
 // GLOBAL: LEGOBATMAN 0x0095ea68
-char RedirectAnimDir[72] = "chars\\commonanims\\";
+static char RedirectAnimDir[72] = "chars\\commonanims\\";
 
 // FUNCTION: LEGOBATMAN 0x00599030
 void APIObjectRegisterAnimRedirect(i32 (*callback)(char *dir, void *list,
@@ -1690,7 +1686,6 @@ struct Unk5990d0Tab {
   void **c;
 };
 i32 g_unk00a9475c;
-extern char DAT_00869030[];
 
 // FUNCTION: LEGOBATMAN 0x005990d0
 static void FUN_005990d0(i32 *block, char *str, Unk5990d0Tab *tab,
@@ -1713,13 +1708,13 @@ go:
   if (tab->a[e->idx] != 0 || tab->b[e->idx] != 0 || tab->c[e->idx] != 0)
     return;
   if (f & 4) {
-    NuStrCpy(buf, DAT_00869030);
+    NuStrCpy(buf, "chars\\commonanims\\");
     NuStrCat(buf, e->name);
     NuStrCat(buf, str);
     tab->b[e->idx] = FUN_00598f60(buf, block, flag, tag, 0);
   }
   if (e->flags & 8) {
-    NuStrCpy(buf, DAT_00869030);
+    NuStrCpy(buf, "chars\\commonanims\\");
     NuStrCat(buf, e->name);
     NuStrCat(buf, str2);
     tab->c[e->idx] = FUN_00598f60(buf, block, flag, tag, 1);
@@ -2882,10 +2877,7 @@ extern "C" f32 *AnimPlaying(ANIMPACKET_s *packet, i32 animation, i32 target,
   return 0;
 }
 
-struct ACTIONINFO_s {
-  char *name; // 0x00
-  u32 flags;  // 0x04
-};
+#include "apiobject_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00a94780
 ACTIONINFO_s *APIActionInfo;
@@ -3473,11 +3465,6 @@ extern "C" i32 InModelList(APICHARACTERMODELLIST_s *list, i32 id,
     *out_index = -1;
   return 0;
 }
-
-struct EXTRAACTIONDATA_s {
-  char *name; // 0x00
-  i32 action; // 0x04
-};
 
 // GLOBAL: LEGOBATMAN 0x00a94784
 static EXTRAACTIONDATA_s *APIExtraActionData = 0;

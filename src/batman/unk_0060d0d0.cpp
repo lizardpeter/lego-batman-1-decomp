@@ -7,7 +7,6 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 #include "unk_0060ce80_api.h"
 
 // FUNCTION: LEGOBATMAN 0x0060d0d0
@@ -23,8 +22,8 @@ nufpcomjmp_s *g_unk_00aca8cc;
 // GLOBAL: LEGOBATMAN 0x00aca8d0
 i32 g_unk_00aca8d0;
 // FUNCTION: LEGOBATMAN 0x0060d0f0
-void Unk_SetPair_0060d0f0(i32 a, i32 b) {
-  (*(i32 *)&g_unk_00aca8cc) = a;
+void Unk_SetPair_0060d0f0(nufpcomjmp_s *keywords, i32 b) {
+  g_unk_00aca8cc = keywords;
   g_unk_00aca8d0 = b;
 }
 

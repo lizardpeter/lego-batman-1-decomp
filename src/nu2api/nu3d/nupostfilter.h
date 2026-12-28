@@ -1,5 +1,7 @@
 #pragma once
 
+#include "nu3d_pc_includes_vars.h"
+
 // The post filters. Names, hierarchy and slots are from the RTTI and vtables;
 // saga-pc has the generic halves in nupostfilter_generic.cpp. The original
 // builds all of this as one unit (nu3d_includes.cpp), where a constructor or
@@ -17,11 +19,6 @@ struct NuFramebuffer;
 struct NuProxyAttachment;
 struct DeferredLight7082f0;
 struct Set00739780;
-
-struct nushaderprogram_s {
-  void *vertex; // 0x00
-  void *pixel;  // 0x04
-};
 
 struct NuPostFilterGen {
   NuPostFilterGen();
@@ -75,7 +72,7 @@ struct NuBloomParameters { // only the fields used
 };
 
 struct NU_POST_DOF_PARAMETERS {
-  u32 unk0;
+  i32 enabled;       // 0x00
   f32 strength;      // 0x04
   f32 near_distance; // 0x08
   f32 far_distance;  // 0x0c

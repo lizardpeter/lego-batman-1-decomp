@@ -11,14 +11,10 @@
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuinline_unk.h"
 
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
 #include "utilities_unk_api.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -78,7 +74,7 @@ static TRAFFICANIM_s *parse_trafficanim;
 // GLOBAL: LEGOBATMAN 0x00ad1c10
 static TRAFFICANIM_s reference_trafficanim;
 // GLOBAL: LEGOBATMAN 0x00ad1d50
-TRAFFICWORLD_s *parse_worldinfo;
+static TRAFFICWORLD_s *parse_worldinfo;
 
 // FUNCTION: LEGOBATMAN 0x00658e60
 void TrafficAnim_yoffset(NUFPAR *parser) {
@@ -101,9 +97,20 @@ struct TRAFFICSCENE_s {
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x009674d8
-extern u8 TrafficAnim_ConfigKeywords[];
+static nufpcomjmp_s TrafficAnim_ConfigKeywords[2] = {
+    {"yoffset", (void (*)(NUFPAR *))TrafficAnim_yoffset}};
+void Traffic_animobj(NUFPAR *parser);
+void Traffic_frame_interval(NUFPAR *parser);
+void Traffic_rand_interval(NUFPAR *parser);
+void Traffic_tfactor(NUFPAR *parser);
+void Traffic_vehicle(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x009674e8
-extern u8 g_unk009674e8[]; // the keywords of the whole system
+nufpcomjmp_s g_unk009674e8[6] = {
+    {"animobj", (void (*)(NUFPAR *))Traffic_animobj},
+    {"frame_interval", (void (*)(NUFPAR *))Traffic_frame_interval},
+    {"rand_interval", (void (*)(NUFPAR *))Traffic_rand_interval},
+    {"tfactor", (void (*)(NUFPAR *))Traffic_tfactor},
+    {"vehicle", (void (*)(NUFPAR *))Traffic_vehicle}};
 
 // FUNCTION: LEGOBATMAN 0x00658e80
 // The parse globals are file statics (Mac: local bss); as externs the count
@@ -129,7 +136,7 @@ void Traffic_animobj(NUFPAR *parser) {
         ((TRAFFICSCENE_s *)animation->special.scene)
             ->instance_animation_data[instance_animation->anim_ix];
     parse_trafficanim = animation;
-    NuFParPushCom(parser, (nufpcomjmp_s *)TrafficAnim_ConfigKeywords);
+    NuFParPushCom(parser, TrafficAnim_ConfigKeywords);
     while (NuFParGetWord(parser) != 0)
       NuFParInterpretWord(parser);
     NuFParPopCom(parser);
@@ -235,7 +242,7 @@ void TrafficAnimSys_Configure(TWorldView *world, char *config) {
   parse_worldinfo = (TRAFFICWORLD_s *)world;
   parse_trafficanimsys = sys;
   memset(&reference_trafficanim, 0, sizeof(reference_trafficanim));
-  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk009674e8);
+  NuFParPushCom(parser, g_unk009674e8);
   parsing = 0;
   while (NuFParGetLine(parser) != 0) {
     if (NuFParGetWord(parser) == 0) {

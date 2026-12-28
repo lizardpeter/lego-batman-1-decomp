@@ -3,9 +3,11 @@
 
 #include "unk_006334f0_api.h"
 
+#include "../batman/unk_005bd720_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nurand.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -16,10 +18,9 @@
 
 #include "../batman/players_unk_api.h"
 #include "../batman/powerup_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
 #include "edtools/edfile_unk_api.h"
@@ -28,6 +29,7 @@
 #include "terrain_unk_api.h"
 #include "unk_0062bf50_api.h"
 #include "utilities_unk_api.h"
+#include "utilities_unk_vars.h"
 
 struct MISSIONDATA;
 
@@ -103,11 +105,21 @@ typedef struct GIZMOPICKUPPROGRESS_s {
 } GIZMOPICKUPPROGRESS;
 
 // GLOBAL: LEGOBATMAN 0x00965300
-char *GizmoPickup_OutputName = "Collected";
+static char *GizmoPickup_OutputName = "Collected";
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 
-struct GIZMOPICKUPSYS_s;
+struct GIZMOPICKUPTYPE_s;
+extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
+// GLOBAL: LEGOBATMAN 0x0093e5a0
+extern u8 CoinTab[4];
+// Made-up name.
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0093e5a4
+static GIZMOPICKUPSYS_s GizmoPickupSys_Default = {
+    g_unk0093e348, CoinTab, 10, 4, 4, 2, 6, 3};
+// GLOBAL: LEGOBATMAN 0x009652e4
+GIZMOPICKUPSYS_s *GizmoPickupSys = &GizmoPickupSys_Default;
 
 // FUNCTION: LEGOBATMAN 0x006338b0
 void Unk_006338b0(GIZMOPICKUPSYS_s *value) { GizmoPickupSys = value; }
@@ -144,8 +156,9 @@ i32 FUN_006338d0(PickV *o) {
 }
 
 struct GameObject_s;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Player[];
+extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
 // GLOBAL: LEGOBATMAN 0x00aca574
@@ -154,16 +167,12 @@ extern i32 VehicleArea;
 extern i32 g_unk00aca57c;
 // GLOBAL: LEGOBATMAN 0x009652cc
 f32 AreaPickupScale = 1.0f;
-// GLOBAL: LEGOBATMAN 0x00ab084c
-extern i32 ChallengeMode;
 // GLOBAL: LEGOBATMAN 0x00ab0848
 extern f32 DrawBuildUpTime;
 // GLOBAL: LEGOBATMAN 0x009652c8
 f32 g_unk009652c8 = 1.0f;
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00acd9ac
 i32 (*g_unk00acd9ac)(void);
 // GLOBAL: LEGOBATMAN 0x00acd9b0
@@ -172,14 +181,8 @@ void (*g_unk00acd9b0)(i32 coins, u8 *counts);
 void (*g_unk00acd9b4)(u8 *counts, nuvec_s *direction, nuvec_s *position,
                       f32 speed, f32 lifetime, f32 scale);
 
-struct PickupValue00633910 {
-  i16 icon;
-  u16 score;
-  char pad4[0x3c - 4];
-};
-struct StatusMiniKitRow64;
-// GLOBAL: LEGOBATMAN 0x0093e358
-extern StatusMiniKitRow64 g_unk0093e358[];
+// GLOBAL: LEGOBATMAN 0x0093e348
+extern GIZMOPICKUPTYPE_s g_unk0093e348[10];
 
 i32 Arcade_GetMode(u32 *flags);
 void PlaySfx(char *name, nuvec_s *position);
@@ -251,7 +254,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
       i32 score;
       do {
         type = g_unk00acd9ac();
-        score = ((PickupValue00633910 *)&g_unk0093e358)[type].score;
+        score = g_unk0093e348[type].score;
       } while (remaining - score < 0);
       ++counts[type];
       remaining -= score;
@@ -282,7 +285,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
   }
   for (i32 i = 0; i < hearts; i++) {
     if (to_panel) {
-      velocity = v000;
+      velocity = g_unk00ab056c.v000_2;
     } else {
       MakePartVector(&velocity, direction, speed);
     }
@@ -320,19 +323,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
 
 void EnableShadowMapRendering(i32 enable);
 void ResetShadowMapRendering(void);
-struct GIZMOPICKUPSYS_s {
-  GIZMOPICKUPTYPE_s *types; // 0x00
-  u8 pad4[0x8 - 0x4];
-  u16 count; // 0x08
-  u8 pada;
-  i8 type_b; // 0x0b
-  i8 type_c; // 0x0c
-  i8 type_d; // 0x0d
-  i8 type_e; // 0x0e
-};
-
 // GLOBAL: LEGOBATMAN 0x009652e4
-extern GIZMOPICKUPSYS_s *GizmoPickupSys;
 
 // FUNCTION: LEGOBATMAN 0x00633e40
 static i32 FindPickupTypeIndex(u8 type_code) {
@@ -380,18 +371,6 @@ struct Unk633ef0Bits {
   u16 drawn : 1;
   u16 rest : 11;
 };
-struct Unk633ef0Type { // GIZMOPICKUPTYPE_s
-  u8 pad0[0xe];
-  u8 flags;           // 0x0e
-  u8 disabled;        // 0x0f
-  i16 first_model_id; // 0x10
-  u8 pad12[2];
-  f32 shadow_radius_x; // 0x14
-  u8 pad18[0x2e - 0x18];
-  i16 overlay_model_id;  // 0x2e
-  i16 overlay_model_id2; // 0x30
-  u8 pad32[0x3c - 0x32];
-};
 struct Unk633ef0Level {
   u8 pad0[0xa9];
   u8 intensity; // 0xa9
@@ -406,7 +385,7 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
                          i32 count) {
   i32 index;
   i32 model_index;
-  Unk633ef0Type *type;
+  GIZMOPICKUPTYPE_s *type;
   f32 matrix[16];
   nuvec_s shadow_position;
   nuvec_s scale;
@@ -438,11 +417,11 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
       continue;
     }
     if ((pickup->state & 0x40) && GizmoPickupSys->type_c != -1) {
-      type = &((Unk633ef0Type *)GizmoPickupSys->types)[GizmoPickupSys->type_c];
+      type = &GizmoPickupSys->types[GizmoPickupSys->type_c];
     } else if ((pickup->state & 0x100) && GizmoPickupSys->type_e != -1) {
-      type = &((Unk633ef0Type *)GizmoPickupSys->types)[GizmoPickupSys->type_e];
+      type = &GizmoPickupSys->types[GizmoPickupSys->type_e];
     } else {
-      type = &((Unk633ef0Type *)GizmoPickupSys->types)[pickup->type_index];
+      type = &GizmoPickupSys->types[pickup->type_index];
     }
     if (type->disabled != 0) {
       continue;
@@ -453,7 +432,7 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
     if (distance_squared > maximum_distance_squared) {
       continue;
     }
-    model_index = type->first_model_id + pickup->b16;
+    model_index = type->model_id + pickup->b16;
     if (world->lev_objs[model_index].active != 0) {
       if (type->flags & 1) {
         PickupSetRotationX(matrix,
@@ -514,7 +493,7 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
       shadow_position.z = pickup->position.z;
       factor = 1.0f - distance_squared / shadow_distance_squared;
       FUN_007328a0(
-          (nuvec_s *)&shadow_position, type->shadow_radius_x,
+          (nuvec_s *)&shadow_position, type->f14,
           (i32)(factor * ((Unk633ef0Level *)world->current_level)->intensity),
           pickup->rot_x, 0, pickup->rot_z);
     }
@@ -804,8 +783,6 @@ struct PICKUPLEVELLIST_s {
 extern f32 g_unk009ca98c;
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
-// GLOBAL: LEGOBATMAN 0x00ab0898
-extern i32 SuperStory;
 // GLOBAL: LEGOBATMAN 0x00aca8fc
 PICKUPLEVELLIST_s *g_unk00aca8fc;
 // GLOBAL: LEGOBATMAN 0x00aca594

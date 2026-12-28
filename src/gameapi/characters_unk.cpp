@@ -1,6 +1,9 @@
 // gameapi/characters_unk.cpp: placed by tools/new.py; file name unproven.
 
 #include "characters_unk_api.h"
+#include "apiobject_unk_vars.h"
+#include "characters_unk_vars.h"
+#include "charconfig_unk_vars.h"
 #include "customiser.h"
 
 #include "../nu2api/nucore/common.h"
@@ -14,11 +17,8 @@
 #include <string.h>
 
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nuvp_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "cutscene_unk_api.h"
 #include "terrain_unk_api.h"
@@ -67,13 +67,13 @@ typedef struct GCDATA_s {
 
 struct GAMECHARACTERDATA_s;
 // GLOBAL: LEGOBATMAN 0x00acb82c
-extern GAMECHARACTERDATA_s *GCDataList;
+GAMECHARACTERDATA_s *GCDataList;
 
 // GLOBAL: LEGOBATMAN 0x00acb820
 i32 CHARCOUNT;
 
 // GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA *CDataList;
+CHARACTERDATA_s *CDataList;
 
 u32 *g_unk00acb840;
 
@@ -231,7 +231,6 @@ struct CharSysView {
   char *chars;
 };
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 
 // FUNCTION: LEGOBATMAN 0x0061f430
 void CharScenes_AreaLoad(u8 *list, VARIPTR *buf, VARIPTR buf_end) {
@@ -309,7 +308,7 @@ void CharScenes_AreaDump() {
 // GLOBAL: LEGOBATMAN 0x00acb810
 static NUGSCN **IconScene;
 // GLOBAL: LEGOBATMAN 0x00963c58
-char IconPath[64] = "stuff\\icons\\";
+static char IconPath[64] = "stuff\\icons\\";
 
 // from saga legoapi/menus/screens/gamemenuall.cpp
 // FUNCTION: LEGOBATMAN 0x0061f630
@@ -626,9 +625,7 @@ i32 Ability_InModelList(APICHARACTERMODELLIST_s *list, u32 ability,
   return 0;
 }
 
-typedef struct CHARVARIANT_s {
-  char *name;
-} CHARVARIANT;
+#include "characters_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00acb848
 CHARVARIANT *CharVariants;
@@ -653,12 +650,6 @@ i32 CharVariant_Find(char *name) {
   }
   return -1;
 }
-
-typedef struct EXTRAMODEL_s {
-  i16 *required; // 0x00, needs this model loaded
-  i32 type;      // 0x04, or any model of this movement type
-  i16 *list;     // 0x08
-} EXTRAMODEL;
 
 // Inlined into ExtraModels_MakeList, emitted all the same.
 // FUNCTION: LEGOBATMAN 0x0061ff90

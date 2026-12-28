@@ -19,7 +19,9 @@
 #include "../../../nu2api/numath/nuplane.h"
 #include "../../../nu2api/numath/nurand.h"
 #include "../../../nu2api/numath/nutrig.h"
+#include "../../../nu2api/numath/numath_includes_vars.h"
 #include "../../../nu2api/numath/nutrig_unk.h"
+#include "../../apiobject_unk_vars.h"
 #include "../../gameapi_types.h"
 #include "../ai_types.h"
 #include "../aisys_alloc.h"
@@ -31,27 +33,22 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../../../nu2api/nu3d/nucamera_gen_api.h"
-#include "../../../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../../../nu2api/nu3d/nutexanm_gen_api.h"
+#include "../../../nu2api/nu3d/nu3d_includes_api.h"
 #include "../../../nu2api/nu3d/unk_0069e110_api.h"
-#include "../../../nu2api/nu3d/unk_00734e80_api.h"
 #include "../../../nu2api/nucore/nulist_unk_api.h"
 #include "../../../nu2api/nucore/numem_unk_api.h"
 #include "../../../nu2api/nucore/nupad_gen_api.h"
 #include "../../../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../../../nu2api/nufile/nufpar_unk_api.h"
-#include "../../../nu2api/numath/numaths_unk_api.h"
-#include "../../../nu2api/numath/nutrig_gen_api.h"
-#include "../../../nu2api/numath/nuvec_unk_api.h"
+#include "../../../nu2api/numath/numath_includes_api.h"
 #include "../../apiobject_unk_api.h"
 #include "../../gamelib/terrain_api.h"
+#include "../../../batman/unk_0040d270_api.h"
+#include "../../../batman/sockpar_unk_api.h"
+#include "../../../batman/unk_00430b90_api.h"
+#include "../../../batman/unk_004fbc90_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad68ec
 u8 (*g_unk00ad68ec)(char *name);
-
-// GLOBAL: LEGOBATMAN 0x00ad4524
-i32 g_unk00ad4524;
 
 // GLOBAL: LEGOBATMAN 0x00ad4514
 i32 condition_has_no_goto;
@@ -89,7 +86,7 @@ static f32 NuFdiv(f32 a, f32 b);
 // FUNCTION: LEGOBATMAN 0x006a1130
 static i32 NuAngSubInline(i32 a, i32 b);
 // FUNCTION: LEGOBATMAN 0x006a1150
-static f32 NuFsign(f32 f);
+static f32 NuFsignInline(f32 f);
 // FUNCTION: LEGOBATMAN 0x006a1180
 static i16 NuASin(f32 sin);
 // FUNCTION: LEGOBATMAN 0x006a12c0
@@ -115,26 +112,474 @@ static f32 NuVecDotInline(f32 *a, f32 *b);
 // FUNCTION: LEGOBATMAN 0x006a1470
 static f32 NuVecMagSqrInline(f32 *v);
 
-typedef struct AIACTIONENTRY_s {
-  void *func;    // 0x0
-  u8 pad[5];     // 0x4
-  u8 registered; // 0x9
-  u16 id;        // 0xa
-} AIACTIONENTRY;
+#include "AIBugPit_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad4504
 AIACTIONENTRY *g_unk00ad4504;
-extern AIACTIONENTRY ai_builtin_actions[];
+i32 Action_Idle(AISYS_s *sys, AISCRIPTPROCESS_s *processor, AIPACKET_s *packet,
+                char **params, i32 param_count, i32 is_first_time, f32 elapsed);
+i32 Action_SetState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_ResetTimer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 is_first_time, f32 time);
+i32 Action_RetreatFromNearestOpponent(AISYS_s *sys,
+                                      AISCRIPTPROCESS_s *processor,
+                                      AIPACKET_s *packet, char **params,
+                                      i32 param_count, i32 first_time,
+                                      f32 elapsed);
+i32 Action_RetreatFromOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                               AIPACKET_s *packet, char **params,
+                               i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_MoveAwayFromPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                              AIPACKET_s *packet, char **params,
+                              i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_MoveAwayFromPlayer2(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                               AIPACKET_s *packet, char **params,
+                               i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_SetCircleDirection(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **params,
+                              i32 param_count, i32 first_time, f32 time);
+i32 Action_Circle(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                  AIPACKET_s *packet, char **params, i32 param_count,
+                  i32 first_time, f32 elapsed);
+i32 Action_CircleOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 first_time, f32 elapsed);
+i32 Action_CirclePlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 first_time, f32 elapsed);
+i32 Action_FollowPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 first_time, f32 elapsed);
+i32 Action_MoveAwayFromOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                                AIPACKET_s *packet, char **params,
+                                i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_FollowOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 first_time, f32 elapsed);
+i32 Action_FacePlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 elapsed);
+i32 Action_FaceOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 first_time, f32 elapsed);
+i32 Action_FaceLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                       AIPACKET_s *packet, char **params, i32 param_count,
+                       i32 first_time, f32 elapsed);
+i32 Action_IgnoreWallSplines(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_CheckWallSplines(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_NoTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_FlatTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_ShadowTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_DontUseShadowTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char **args, int argc,
+                                int flags, f32 time);
+i32 Action_DontPush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_CanSeeBehind(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_RequiresLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_SetFullPathSearch(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_SetViewDistance(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_SetMaxViewHeight(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_SetMinViewHeight(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_SetHearDistance(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_SetMoveRadius(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_GoToNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                    AIPACKET_s *packet, char **params, i32 param_count,
+                    i32 first_time, f32 elapsed);
+i32 Action_GoToNodeRandom(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 first_time, f32 elapsed);
+i32 Action_GoToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 elapsed);
+i32 Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                       AIPACKET_s *packet, char **params, i32 param_count,
+                       i32 is_first_time, f32 elapsed);
+i32 Action_SetLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 elapsed);
+i32 Action_SetRespawnLocator(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                             AIPACKET_s *packet, char **params, i32 param_count,
+                             i32 first_time, f32 elapsed);
+i32 Action_FollowPath(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 elapsed);
+i32 Action_MoveAwayFromNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                            AIPACKET_s *packet, char **params, i32 param_count,
+                            i32 first_time, f32 elapsed);
+i32 Action_OverrideAnimation(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_BlockPath(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                     AIPACKET_s *packet, char **params, i32 param_count,
+                     i32 first_time, f32 elapsed);
+i32 Action_PathConnectionObstacle(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                                  AIPACKET_s *packet, char **params,
+                                  i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_PathConnectionMaxLength(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                                   AIPACKET_s *packet, char **params,
+                                   i32 param_count, i32 first_time,
+                                   f32 elapsed);
+i32 Action_NoLosCheck(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_ResetToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_SetInterrupt(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 is_first_time, f32 dt);
+i32 Action_ClearInterrupt(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 is_first_time, f32 dt);
+i32 Action_SetIgnoreAntinodes(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_NoShadows(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_SetParam(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                    AIPACKET_s *packet, char **params, i32 param_count,
+                    i32 first_time, f32 elapsed);
+i32 Action_SetReturnToState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_ReturnToState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_NotifyStateChange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_If(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+              char **args, int argc, int flags, f32 time);
+i32 Action_Else(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                char **args, int argc, int flags, f32 time);
+i32 Action_ElseIf(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                  char **args, int argc, int flags, f32 time);
+i32 Action_AndIf(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                 char **args, int argc, int flags, f32 time);
+i32 Action_OrIf(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                char **args, int argc, int flags, f32 time);
+i32 Action_EndIf(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                 char **args, int argc, int flags, f32 time);
+// GLOBAL: LEGOBATMAN 0x0099df98
+AIACTIONENTRY ai_builtin_actions[61] = {
+    {"Idle", Action_Idle},
+    {"SetState", Action_SetState},
+    {"ResetTimer", Action_ResetTimer},
+    {"RetreatFromNearestOpponent", Action_RetreatFromNearestOpponent},
+    {"RetreatFromOpponent", Action_RetreatFromOpponent},
+    {"MoveAwayFromPlayer", Action_MoveAwayFromPlayer},
+    {"MoveAwayFromPlayer2", Action_MoveAwayFromPlayer2},
+    {"SetCircleDirection", Action_SetCircleDirection},
+    {"Circle", Action_Circle},
+    {"CircleOpponent", Action_CircleOpponent},
+    {"CirclePlayer", Action_CirclePlayer},
+    {"FollowPlayer", Action_FollowPlayer},
+    {"MoveAwayFromOpponent", Action_MoveAwayFromOpponent},
+    {"FollowOpponent", Action_FollowOpponent},
+    {"FacePlayer", Action_FacePlayer},
+    {"FaceOpponent", Action_FaceOpponent},
+    {"FaceLocator", Action_FaceLocator},
+    {"IgnoreWallSplines", Action_IgnoreWallSplines},
+    {"CheckWallSplines", Action_CheckWallSplines},
+    {"NoTerrain", Action_NoTerrain},
+    {"FlatTerrain", Action_FlatTerrain},
+    {"ShadowTerrain", Action_ShadowTerrain},
+    {"DontUseShadowTerrain", Action_DontUseShadowTerrain},
+    {"DontPush", Action_DontPush},
+    {"CanSeeBehind", Action_CanSeeBehind},
+    {"RequiresLOS", Action_RequiresLOS},
+    {"SetFullPathSearch", Action_SetFullPathSearch},
+    {"SetViewDistance", Action_SetViewDistance},
+    {"SetMaxViewHeight", Action_SetMaxViewHeight},
+    {"SetMinViewHeight", Action_SetMinViewHeight},
+    {"SetHearDistance", Action_SetHearDistance},
+    {"SetMoveRadius", Action_SetMoveRadius},
+    {"GoToNode", Action_GoToNode},
+    {"GoToNodeRandom", Action_GoToNodeRandom},
+    {"GoToOrigin", Action_GoToOrigin},
+    {"GoToLocator", Action_GoToLocator},
+    {"SetLocator", Action_SetLocator},
+    {"SetRespawnLocator", Action_SetRespawnLocator},
+    {"FollowPath", Action_FollowPath},
+    {"MoveAwayFromNode", Action_MoveAwayFromNode},
+    {"OverrideAnimation", Action_OverrideAnimation},
+    {"BlockPath", Action_BlockPath},
+    {"PathConnectionObstacle", Action_PathConnectionObstacle},
+    {"PathConnectionMaxLength", Action_PathConnectionMaxLength},
+    {"NoLosCheck", Action_NoLosCheck},
+    {"ResetToOrigin", Action_ResetToOrigin},
+    {"SetInterrupt", Action_SetInterrupt},
+    {"ClearInterrupt", Action_ClearInterrupt},
+    {"SetIgnoreAntinodes", Action_SetIgnoreAntinodes},
+    {"NoShadows", Action_NoShadows},
+    {"SetParam", Action_SetParam},
+    {"SetReturnToState", Action_SetReturnToState},
+    {"ReturnToState", Action_ReturnToState},
+    {"NotifyStateChange", Action_NotifyStateChange},
+    {"If", Action_If},
+    {"Else", Action_Else},
+    {"ElseIf", Action_ElseIf},
+    {"AndIf", Action_AndIf},
+    {"OrIf", Action_OrIf},
+    {"EndIf", Action_EndIf}};
 
-typedef struct AICONDITIONENTRY_s {
-  char *name; // 0x0
-  u8 pad[8];  // 0x4
-} AICONDITIONENTRY;
+#include "AIBugPit_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad4500
 AICONDITIONENTRY *ai_script_conditions;
+f32 Condition_AlwaysTrue(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+void *Condition_AlwaysTrueInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_LocatorRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+void *Condition_LocatorRangeInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_LocatorRangeXZ(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_LocatorRangeY(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Timer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Random(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_GotLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_GotLocatorSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_CurrentLocatorIs(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *argument);
+void *Condition_CurrentLocatorIsInit(AISYS_s *sys, char *arg,
+                                     AISCRIPT_s *script);
+f32 Condition_InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+void *Condition_InTriggerAreaInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_PlayerRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Player2Range(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+struct Unk6a3880Sys;
+struct Unk6a3880Obj;
+f32 AIUnk_DistToObjPos(Unk6a3880Sys *sys, void *unused, Unk6a3880Obj *obj);
+f32 AIUnk_DistXZToObjPos(Unk6a3880Sys *sys, void *unused, Unk6a3880Obj *obj);
+struct AIUnk6a3a20Sys;
+struct AIUnk6a3a20Obj;
+f32 AIUnk_IsIndexCurrent(AIUnk6a3a20Sys *sys, void *unused, AIUnk6a3a20Obj *obj,
+                         void *unused2, i32 value);
+void *Condition_InLevelNodeInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+struct AIUnk6a3ad0Sys;
+f32 AIUnk_IsIndexCurrentPlayer(AIUnk6a3ad0Sys *sys, void *unused, void *unused1,
+                               void *unused2, i32 value);
+void *Condition_PlayerInLevelNodeInit(AISYS_s *sys, char *arg,
+                                      AISCRIPT_s *script);
+f32 AIUnk_IsIndexCurrentEither(AIUnk6a3ad0Sys *sys, void *unused, void *unused1,
+                               void *unused2, i32 value);
+f32 Condition_NodeRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+void *Condition_LevelNodeRangeInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_GotTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Player1InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str,
+                                   void *argument);
+void *Condition_PlayerInTriggerAreaInit(AISYS_s *sys, char *arg,
+                                        AISCRIPT_s *script);
+f32 Condition_Player2InTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str,
+                                   void *argument);
+struct AiMaskCtx;
+struct AiSlotSrc;
+struct AiSlot;
+f32 Condition_EitherPlayerInTriggerArea(AiMaskCtx *ctx, AiSlotSrc *src, int a2,
+                                        int a3, AiSlot *slot);
+f32 Condition_BaddyInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+void *Condition_BaddyInTriggerAreaInit(AISYS_s *sys, char *arg,
+                                       AISCRIPT_s *script);
+f32 Condition_GoodyInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+void *Condition_GoodyInTriggerAreaInit(AISYS_s *sys, char *arg,
+                                       AISCRIPT_s *script);
+f32 Condition_OpponentInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str,
+                                    void *argument);
+void *Condition_OpponentInTriggerAreaInit(AISYS_s *sys, char *arg,
+                                          AISCRIPT_s *script);
+f32 Condition_GotOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 FUN_006a3e20(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                 char *str, void *argument);
+f32 Condition_OpponentOnSamePath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_NearestOpponentRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str,
+                                   void *argument);
+f32 Condition_YawToOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentBelow(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OriginRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OriginRangeXZ(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_PlayerToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *argument);
+void *Condition_OpponentToLocatorInit(AISYS_s *sys, char *arg,
+                                      AISCRIPT_s *script);
+f32 Condition_OpponentToLocatorXZ(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char *str,
+                                  void *argument);
+f32 Condition_OpponentToLocatorY(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+struct AIUnk6a4260Sys;
+struct AIUnk6a4260Packet;
+struct AIUnk6a4260Obj;
+f32 AIUnk_DistToTarget(AIUnk6a4260Sys *sys, AIUnk6a4260Packet *packet,
+                       i32 enabled, void *unused, AIUnk6a4260Obj *target);
+void *Condition_PlayerToLocatorInit(AISYS_s *sys, char *arg,
+                                    AISCRIPT_s *script);
+struct Unk6a42c0Sys;
+struct Unk6a42c0Packet;
+struct Unk6a42c0Target;
+f32 AIUnk_DistToTargets(Unk6a42c0Sys *sys, Unk6a42c0Packet *packet, i32 enabled,
+                        void *unused, Unk6a42c0Target *target);
+f32 Condition_OnPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_PlayerOnPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentOnPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_TimeOffPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_PathBlocked(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_InterruptID(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_IAm(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                  char *str, void *argument);
+void *Condition_IAmInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_StuckTime(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Param(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char *str, void *argument);
 // GLOBAL: LEGOBATMAN 0x0099dd28
-extern AICONDITIONENTRY ai_builtin_conditions[];
+AICONDITIONENTRY ai_builtin_conditions[52] = {
+    {"PreviousResult"},
+    {"AlwaysTrue", Condition_AlwaysTrue, Condition_AlwaysTrueInit},
+    {"LocatorRange", Condition_LocatorRange, Condition_LocatorRangeInit},
+    {"LocatorRangeXZ", Condition_LocatorRangeXZ, Condition_LocatorRangeInit},
+    {"LocatorRangeY", Condition_LocatorRangeY, Condition_LocatorRangeInit},
+    {"Timer", Condition_Timer},
+    {"Random", Condition_Random},
+    {"GotLocator", Condition_GotLocator},
+    {"GotLocatorSet", Condition_GotLocatorSet},
+    {"CurrentLocatorIs", Condition_CurrentLocatorIs,
+     Condition_CurrentLocatorIsInit},
+    {"InTriggerArea", Condition_InTriggerArea, Condition_InTriggerAreaInit},
+    {"PlayerRange", Condition_PlayerRange},
+    {"Player2Range", Condition_Player2Range},
+    {"NearestPlayerRange", (f32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *,
+                                   char *, void *))AIUnk_DistToObjPos},
+    {"NearestPlayerXZRange", (f32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *,
+                                     char *, void *))AIUnk_DistXZToObjPos},
+    {"InLevelNode",
+     (f32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *,
+             void *))AIUnk_IsIndexCurrent,
+     Condition_InLevelNodeInit},
+    {"PlayerInLevelNode",
+     (f32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *,
+             void *))AIUnk_IsIndexCurrentPlayer,
+     Condition_PlayerInLevelNodeInit},
+    {"EitherPlayerInLevelNode",
+     (f32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *,
+             void *))AIUnk_IsIndexCurrentEither,
+     Condition_PlayerInLevelNodeInit},
+    {"NodeRange", Condition_NodeRange, Condition_LevelNodeRangeInit},
+    {"GotTriggerArea", Condition_GotTriggerArea},
+    {"PlayerInTriggerArea", Condition_Player1InTriggerArea,
+     Condition_PlayerInTriggerAreaInit},
+    {"Player2InTriggerArea", Condition_Player2InTriggerArea,
+     Condition_PlayerInTriggerAreaInit},
+    {"EitherPlayerInTriggerArea",
+     (f32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *,
+             void *))Condition_EitherPlayerInTriggerArea,
+     Condition_PlayerInTriggerAreaInit},
+    {"BaddyInTriggerArea", Condition_BaddyInTriggerArea,
+     Condition_BaddyInTriggerAreaInit},
+    {"GoodyInTriggerArea", Condition_GoodyInTriggerArea,
+     Condition_GoodyInTriggerAreaInit},
+    {"OpponentInTriggerArea", Condition_OpponentInTriggerArea,
+     Condition_OpponentInTriggerAreaInit},
+    {"GotOpponent", Condition_GotOpponent},
+    {"OpponentIsAThreat", FUN_006a3e20},
+    {"OpponentOnSamePath", Condition_OpponentOnSamePath},
+    {"OpponentRange", Condition_OpponentRange},
+    {"NearestOpponentRange", Condition_NearestOpponentRange},
+    {"YawToOpponent", Condition_YawToOpponent},
+    {"OpponentBelow", Condition_OpponentBelow},
+    {"OriginRange", Condition_OriginRange},
+    {"OriginRangeXZ", Condition_OriginRangeXZ},
+    {"OpponentToOrigin", Condition_OpponentToOrigin},
+    {"PlayerToOrigin", Condition_PlayerToOrigin},
+    {"OpponentToLocator", Condition_OpponentToLocator,
+     Condition_OpponentToLocatorInit},
+    {"OpponentToLocatorXZ", Condition_OpponentToLocatorXZ,
+     Condition_OpponentToLocatorInit},
+    {"OpponentToLocatorY", Condition_OpponentToLocatorY,
+     Condition_OpponentToLocatorInit},
+    {"PlayerToLocator",
+     (f32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *,
+             void *))AIUnk_DistToTarget,
+     Condition_PlayerToLocatorInit},
+    {"NearestPlayerToLocator",
+     (f32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char *,
+             void *))AIUnk_DistToTargets,
+     Condition_PlayerToLocatorInit},
+    {"OnPath", Condition_OnPath},
+    {"PlayerOnPath", Condition_PlayerOnPath},
+    {"OpponentOnPath", Condition_OpponentOnPath},
+    {"TimeOffPath", Condition_TimeOffPath},
+    {"PathBlocked", Condition_PathBlocked},
+    {"InterruptID", Condition_InterruptID},
+    {"IAm", Condition_IAm, Condition_IAmInit},
+    {"StuckTime", Condition_StuckTime},
+    {"Param", Condition_Param}};
 struct __declspec(align(16)) AiVecXZ {
   f32 x, y, z;
 };
@@ -246,14 +691,14 @@ static AIACTIONENTRY *AIActionFind(char *name) {
   a = g_unk00ad4504;
   if (a != NULL) {
     char *n;
-    while ((n = (char *)a->func) != NULL) {
+    while ((n = a->name) != NULL) {
       if (NuStrICmp(name, n) == 0)
         return a;
       a++;
     }
   }
-  for (a = ai_builtin_actions; a->func != NULL; a++) {
-    if (NuStrICmp(name, (char *)a->func) == 0)
+  for (a = ai_builtin_actions; a->name != NULL; a++) {
+    if (NuStrICmp(name, a->name) == 0)
       return a;
   }
   return NULL;
@@ -266,12 +711,12 @@ void RegisterAIScriptActions(AIACTIONENTRY *actions) {
 
   i = 0;
   g_unk00ad4504 = actions;
-  for (a = actions; a->func != NULL; a++, i++) {
+  for (a = actions; a->name != NULL; a++, i++) {
     a->registered = 1;
     a->id = (u16)i;
   }
   i = 0;
-  for (a = ai_builtin_actions; a->func != NULL; a++, i++) {
+  for (a = ai_builtin_actions; a->name != NULL; a++, i++) {
     a->registered = 0;
     a->id = (u16)i;
   }
@@ -413,9 +858,9 @@ struct AISCRIPTCONST_s {
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad43c0
-AISCRIPTCONST_s aiscript_const[8];
+static AISCRIPTCONST_s aiscript_const[8];
 // GLOBAL: LEGOBATMAN 0x00ad4520
-i32 aiscript_const_curr;
+static i32 aiscript_const_curr;
 
 i32 NuFParGetInt(NUFPAR *parser);
 
@@ -424,9 +869,9 @@ static VARIPTR *load_buff = 0;
 // GLOBAL: LEGOBATMAN 0x00ad44f4
 static VARIPTR *load_endbuff = 0;
 // GLOBAL: LEGOBATMAN 0x00ad44f8
-AISCRIPT *load_aiscript;
+static AISCRIPT *load_aiscript;
 // GLOBAL: LEGOBATMAN 0x00ad450c
-NULISTHDR *load_conditionshdr;
+static NULISTHDR *load_conditionshdr;
 
 typedef i32 nurdpgetvarfn(char *expr, f32 *float_out, i32 *int_out);
 f32 NuRDPFVar(char *input, nurdpgetvarfn *get_var_fn);
@@ -731,7 +1176,7 @@ static NUFPAR *AIScriptOpenParser(void *pak, char *filename, char *path,
         AIDebugUnk006a10a0(filename);
       }
       if (file == 0 && ai_onlyusepackfile != 0) {
-        if (g_unk00ad4524 == 1) {
+        if (g_scriptErrorLevel == 1) {
           AIDebugUnk006a10b0(filename);
         } else {
           AIDebugUnk006a10a0(filename);
@@ -749,12 +1194,18 @@ static NUFPAR *AIScriptOpenParser(void *pak, char *filename, char *path,
 
 void NuFParPopCom(NUFPAR *parser);
 extern "C" void NuListInsert(NULISTHDR *list, NULISTLNK *node);
+void xConditions(struct nufpar_s *parser);
+void xActions(struct nufpar_s *parser);
+void xRefScript(struct nufpar_s *parser);
 // GLOBAL: LEGOBATMAN 0x0099dcb8
-extern char g_unk0099dcb8[];
+nufpcomjmp_s g_unk0099dcb8[5] = {{"CONDITIONS", xConditions},
+                                 {"ACTIONS", xActions},
+                                 {"REFERENCESCRIPT", xRefScript},
+                                 {"}", xEndState}};
 // GLOBAL: LEGOBATMAN 0x00ad4508
 NULISTHDR *g_unk00ad4508;
 // GLOBAL: LEGOBATMAN 0x00ad4510
-NULISTHDR *g_unk00ad4510;
+extern NULISTHDR *load_actionshdr;
 
 // keyword "STATE" in table 0x0099dce0
 // FUNCTION: LEGOBATMAN 0x006a22e0
@@ -785,18 +1236,18 @@ void xState(NUFPAR *parser) {
     NuListAppend(&load_aiscript->states, &g_unk00ad44fc->list_node);
   }
 
-  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk0099dcb8);
+  NuFParPushCom(parser, g_unk0099dcb8);
   while (NuFParGetLine(parser) != 0) {
     NuFParGetWord(parser);
     load_conditionshdr = &g_unk00ad44fc->conditions;
-    g_unk00ad4510 = &g_unk00ad44fc->actions;
+    load_actionshdr = &g_unk00ad44fc->actions;
     NuFParInterpretWord(parser);
   }
   NuFParPopCom(parser);
   g_unk00ad4508 = NULL;
   g_unk00ad44fc = NULL;
   load_conditionshdr = NULL;
-  g_unk00ad4510 = NULL;
+  load_actionshdr = NULL;
 }
 
 // keyword "PARAM" in table 0x0099dce0
@@ -825,7 +1276,19 @@ void xConst(NUFPAR *parser) {
   aiscript_const_curr++;
 }
 
-extern char g_unk0099dce0[];
+void xConditionMacro(struct nufpar_s *parser);
+void xActionMacro(struct nufpar_s *parser);
+void xDeriveFromScript(NUFPAR *parser);
+void xInclude(struct nufpar_s *parser);
+// GLOBAL: LEGOBATMAN 0x0099dce0
+nufpcomjmp_s g_unk0099dce0[9] = {{"STATE", xState},
+                                 {"PARAM", xParam},
+                                 {"CONST", xConst},
+                                 {"CONDITIONMACRO", xConditionMacro},
+                                 {"ACTIONMACRO", xActionMacro},
+                                 {"REFERENCESCRIPT", xRefScript},
+                                 {"DERIVEFROMSCRIPT", xDeriveFromScript},
+                                 {"INCLUDE", xInclude}};
 
 // FUNCTION: LEGOBATMAN 0x006a2540
 static void AIScriptLoadBody(VARIPTR *buff, NUFPAR *parser, VARIPTR *endbuff,
@@ -838,7 +1301,7 @@ static void AIScriptLoadBody(VARIPTR *buff, NUFPAR *parser, VARIPTR *endbuff,
   load_endbuff = endbuff;
   load_aiscript = script;
   aiscript_const_curr = 0;
-  NuFParPushCom(parser, (nufpcomjmp_s *)g_unk0099dce0);
+  NuFParPushCom(parser, g_unk0099dce0);
   if (NuFParGetLine(parser) != 0) {
     cur = (char *)script + 0x44;
     do {
@@ -1331,9 +1794,9 @@ f32 AIParamToFloat(AISCRIPTPROCESS *processor, char *param) {
 typedef i32 nurdpgetvarfn(char *expr, f32 *float_out, i32 *int_out);
 
 // GLOBAL: LEGOBATMAN 0x00ad4540
-AISCRIPTPROCESS *AiEvalExpressionProcessor;
+static AISCRIPTPROCESS *AiEvalExpressionProcessor;
 // GLOBAL: LEGOBATMAN 0x00ad453c
-AIPACKET_s *AiEvalExpressionPacket;
+static AIPACKET_s *AiEvalExpressionPacket;
 
 i32 AiEvalExpressionNameLoopup(char *expr, f32 *float_out, i32 *int_out);
 f32 NuRDPFVar(char *input, nurdpgetvarfn *get_var_fn);
@@ -1419,9 +1882,6 @@ struct APICHARSYS_s {
   u8 pad0[8];
   u16 model_id_capacity; // 0x08
 };
-
-// GLOBAL: LEGOBATMAN 0x00a94740
-extern APICHARSYS_s *apicharsys;
 
 struct OverrideAnimPacket_s {
   u8 pad0[0x126];
@@ -3695,6 +4155,7 @@ static AIPATHSYS_s *AISysLoadPaths(VARIPTR *cursor, i32 version,
   return system;
 }
 
+// GLOBAL: LEGOBATMAN 0x00ad52d0
 AIANTINODE dynamic_antinodes[64];
 
 struct Slot006a7200 {
@@ -3780,10 +4241,10 @@ f32 NuAtan2(f32 x, f32 y);
 i32 NuAngAdd(i32 a, i32 b);
 
 // GLOBAL: LEGOBATMAN 0x0099e298
-extern i32 AiLevelPathName;
+char *AiLevelPathName = "";
 
 // FUNCTION: LEGOBATMAN 0x006a7430
-void Unk_006a7430(i32 value) { AiLevelPathName = value; }
+void Unk_006a7430(char *path) { AiLevelPathName = path; }
 
 // FUNCTION: LEGOBATMAN 0x006a7440
 void FUN_006a7440(AISYS_s *system, APIOBJECT_s *player_1,
@@ -3812,6 +4273,7 @@ void FUN_006a7440(AISYS_s *system, APIOBJECT_s *player_1,
     i32 antinode_count = system->antinode_count;
     antinode = index < antinode_count
                    ? &system->antinodes[index]
+                   // GLOBAL: LEGOBATMAN 0x00ad52d0
                    : &dynamic_antinodes[index - antinode_count];
     if (antinode->has_special == 0) {
       continue;
@@ -5019,7 +5481,7 @@ void AISysRegisterPathCnxType(char *name, char *short_name, u32 connection_flag,
 void Unk_InlineUser_aistate_unk(f32 *v, f32 a, i32 i) {
   v[2] = NuFabs(a);
   v[3] = NuFdiv(a, v[4]);
-  v[5] = NuFsign(a);
+  v[5] = NuFsignInline(a);
   v[0] = NuSinApprox(i);
   v[1] = NuCosApprox(i);
   NuVec4Copy(v + 4, v);
@@ -6421,7 +6883,6 @@ f32 NuVecXZDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
 f32 NuVecDot(nuvec_s *a, nuvec_s *b);
 // GLOBAL: LEGOBATMAN 0x0099e294
 extern f32 ai_moveradius;
-void NuSpecialClear(nuhspecial_s *special);
 void AIScriptProcess(AISYS_s *system, APIOBJECT_s *object, AIPACKET_s *packet,
                      AISCRIPTPROCESS_s *processor, f32 elapsed);
 
@@ -8393,7 +8854,9 @@ extern "C" void AILocatorSet_AssignRandomLocator(AISYS_s *obj_,
   }
 }
 
-extern i32 g_unk00871b64[];
+// GLOBAL: LEGOBATMAN 0x00871b64
+extern const i32 g_unk00871b64[5] = {-65536, -16711936, -16711681, -65281,
+                                     -256};
 
 // FUNCTION: LEGOBATMAN 0x006af7e0
 i32 FUN_006af7e0(i32 index) { return g_unk00871b64[index]; }
@@ -9901,9 +10364,9 @@ void AIScriptOpenPakFileParse(AISCRIPT_s **script, void *pak, char *name,
                               char *path, VARIPTR *buf, VARIPTR *buf_end);
 
 // GLOBAL: LEGOBATMAN 0x00ad4518
-char *load_path;
+static char *load_path;
 // GLOBAL: LEGOBATMAN 0x00ad451c
-void *load_pakfile;
+static void *load_pakfile;
 
 struct XMacro {
   NULISTLNK list_node;
@@ -9917,7 +10380,6 @@ struct XCondScript {
   char macros[1];
 };
 i32 g_unk00ad99dcb4 = 1;
-extern char g_emptystr[];
 
 struct Unk6b2800Rec {
   i32 f0;
@@ -10109,22 +10571,22 @@ void xConditions(struct nufpar_s *parser) {
         }
         if (macro == 0) {
           if (g_scriptErrorLevel == 1) {
-            AIDebugUnk006a10b0(
-                parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+            AIDebugUnk006a10b0(parser->word_buf,
+                               ((XCondScript *)load_aiscript)->f8,
+                               g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           } else {
-            AIDebugUnk006a10a0(
-                parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+            AIDebugUnk006a10a0(parser->word_buf,
+                               ((XCondScript *)load_aiscript)->f8,
+                               g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           }
         }
       } else if (NuStrChr(parser->word_buf, '{') == 0) {
         if (g_scriptErrorLevel == 1) {
           AIDebugUnk006a10c0(((XCondScript *)load_aiscript)->f8,
-                             g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                             g_unk00ad44fc ? g_unk00ad44fc->name : "?");
         } else {
           AIDebugUnk006a10a0(((XCondScript *)load_aiscript)->f8,
-                             g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+                             g_unk00ad44fc ? g_unk00ad44fc->name : "?");
         }
       }
     }
@@ -10168,13 +10630,13 @@ void xActions(struct nufpar_s *parser) {
         }
         if (macro == 0) {
           if (g_scriptErrorLevel == 1) {
-            AIDebugUnk006a10b0(
-                parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+            AIDebugUnk006a10b0(parser->word_buf,
+                               ((XCondScript *)load_aiscript)->f8,
+                               g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           } else {
-            AIDebugUnk006a10a0(
-                parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+            AIDebugUnk006a10a0(parser->word_buf,
+                               ((XCondScript *)load_aiscript)->f8,
+                               g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           }
         }
       } else {
@@ -10212,13 +10674,13 @@ void xActions(struct nufpar_s *parser) {
           }
         } else if (NuStrChr(parser->word_buf, '{') == 0) {
           if (g_scriptErrorLevel == 1) {
-            AIDebugUnk006a10b0(
-                parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+            AIDebugUnk006a10b0(parser->word_buf,
+                               ((XCondScript *)load_aiscript)->f8,
+                               g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           } else {
-            AIDebugUnk006a10a0(
-                parser->word_buf, ((XCondScript *)load_aiscript)->f8,
-                g_unk00ad44fc ? g_unk00ad44fc->name : g_emptystr);
+            AIDebugUnk006a10a0(parser->word_buf,
+                               ((XCondScript *)load_aiscript)->f8,
+                               g_unk00ad44fc ? g_unk00ad44fc->name : "?");
           }
         }
       }
@@ -10366,10 +10828,6 @@ void xRefScript(struct nufpar_s *parser) {
     *load_buff = saved_buffer;
   }
 }
-
-extern char g_unk0099dce0[];
-// GLOBAL: LEGOBATMAN 0x00ad4520
-extern i32 aiscript_const_curr;
 
 // FUNCTION: LEGOBATMAN 0x006b3020
 void AIScriptOpenPakFileParse(AISCRIPT_s **script_ref, void *pak,

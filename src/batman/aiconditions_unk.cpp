@@ -4,12 +4,18 @@
 #include "aiconditions_unk_api.h"
 
 #include "../gameapi/ai/ai_types.h"
+#include "../gameapi/ai/aisys/AIBugPit_types.h"
 #include "../gameapi/ai/aisys_alloc.h"
 #include "../gameapi/ai/aisys_unk.h"
+#include "../gameapi/apiobject_unk_vars.h"
 #include "../gameapi/area_unk.h"
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/gizobstacle_unk.h"
+#include "../gameapi/screen_unk_vars.h"
+#include "../gameapi/unk_00629750_types.h"
+#include "../gameapi/utilities_unk_vars.h"
 #include "../nu2api/nucore/nulist.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/nucore/nustring.h"
@@ -18,7 +24,10 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "aiconditions_unk_vars.h"
 #include "batman_types.h"
+#include "unk_004e26d0_vars.h"
+#include "unk_005bd720_vars.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
@@ -46,16 +55,12 @@
 #include "../gameapi/unk_00663840_api.h"
 #include "../gameapi/utilities_unk_api.h"
 #include "../nu2api/gamelib/unk_0067e270_api.h"
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nulist_unk_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/numaths_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "gizforce_unk_api.h"
 #include "hub_unk_api.h"
 #include "move_unk_api.h"
@@ -226,11 +231,15 @@ f32 g_alertConstA = 10.0f;
 f32 g_alertConstB = 2.0f;
 nuvec_s g_unk009c5fc8;
 extern AiAlertObj *g_alertObjA;
-extern f32 g_unk009c5ffc;
-extern nuvec_s g_alertPosB;
+// GLOBAL: LEGOBATMAN 0x009c5ffc
+f32 g_unk009c5ffc;
+// GLOBAL: LEGOBATMAN 0x009c5fd4
+nuvec_s g_alertPosB;
 struct AiAlertObj;
-extern AiAlertObj *g_unk009c6000;
-extern f32 g_unk009c6004;
+// GLOBAL: LEGOBATMAN 0x009c6000
+AiAlertObj *g_unk009c6000;
+// GLOBAL: LEGOBATMAN 0x009c6004
+f32 g_unk009c6004;
 
 struct Unk443cf0Obj {
   struct Inner {
@@ -267,7 +276,8 @@ struct Unk443cf0World {
     u64 mask;
   } *f29d0;
 };
-extern i32 party_under_cover;
+// GLOBAL: LEGOBATMAN 0x009c5fe4
+i32 party_under_cover;
 extern f32 g_unk00850fb4;
 
 // The name the helpers below are recorded with; elsewhere it is WORLD.
@@ -299,7 +309,8 @@ i32 FUN_00443cf0(Unk443cf0Obj *a, Unk443cf0Obj *b, f32 dist, u64 mask, f32 dx,
   return 0;
 }
 
-extern AiAlertObj *g_unk009c5ff8;
+// GLOBAL: LEGOBATMAN 0x009c5ff8
+AiAlertObj *g_unk009c5ff8;
 
 // FUNCTION: LEGOBATMAN 0x00443e60
 void AlertSurroundingCreatures(AiAlertObj *obj, nuvec_s *pos, int flag) {
@@ -339,8 +350,12 @@ struct AiSelectWorld {
 };
 #define AI_SELECT_WORLD ((AiSelectWorld *)WORLD)
 extern f32 FRAMETIME;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 extern GameObject_s *player2;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern i16 id_DRAGBOMBGROUND;
 extern i16 id_DRAGBOMBAIR;
@@ -348,16 +363,18 @@ extern i16 id_DRAGBOMBWATER;
 // GLOBAL: LEGOBATMAN 0x009364b0
 extern i16 id_DRAGBOMBLAND;
 // GLOBAL: LEGOBATMAN 0x009364b4
-extern i16 id_DRAGBOMBBONUS2;
+extern i16 id_DRAGBOMBSPACE;
 // GLOBAL: LEGOBATMAN 0x00936494
 extern i16 g_unk00936494;
 // GLOBAL: LEGOBATMAN 0x0093b0a4
 f32 g_unk0093b0a4 = 0.5f; // OpponentSelectionHysteresis
 // GLOBAL: LEGOBATMAN 0x009c5ff0
-extern i32 (*g_unk009c5ff0)(AiAlertObj *object);
+i32 (*g_unk009c5ff0)(AiAlertObj *object);
 i32 nbaddies_can_see_players;
+// GLOBAL: LEGOBATMAN 0x009c5b58
+u8 aicreature_sets_alive[16];
 // GLOBAL: LEGOBATMAN 0x009c5b54
-extern i32 g_unk009c5b54;
+i32 g_unk009c5b54;
 // GLOBAL: LEGOBATMAN 0x009c5b4c
 i32 g_unk009c5b4c;
 
@@ -542,7 +559,7 @@ void FUN_00443f20(AiSelectSys *system, i32 count, AiAlertObj **objects,
                      goody->owner->id == id_DRAGBOMBAIR ||
                      goody->owner->id == id_DRAGBOMBWATER ||
                      goody->owner->id == id_DRAGBOMBLAND ||
-                     goody->owner->id == id_DRAGBOMBBONUS2) {
+                     goody->owner->id == id_DRAGBOMBSPACE) {
             baddy_object->excluded_opponents |= (u64)1 << goody->object_id;
           } else if (baddy_object->id == g_unk00936494) {
             goody->owner->excluded_opponents |= (u64)1 << goody->object_id;
@@ -775,12 +792,14 @@ struct Ai445230Obj {
   Ai445230Data *disguise; // 0x1574
   u8 pad1578[0x1648 - 0x1578];
 };
-extern struct Unk449f70Obj *g_unk00ab364c;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab364c
+extern GameObject_s *Obj;
 extern i32 HIGHGAMEOBJECT;
-extern GameObject_s *Player[8];
 extern i32 FreePlay;
 extern i32 g_unk00936e34;
-extern i32 party_cant_be_under_cover;
+// GLOBAL: LEGOBATMAN 0x009c5fe8
+i32 party_cant_be_under_cover;
 
 static __forceinline u32 AiBaddieFlags(Ai445230Data *data) {
   if (data != NULL) {
@@ -816,7 +835,7 @@ void FUN_00445230(i32 check_hostility) {
   Ai445230Obj *party[64];
   Ai445230Obj **baddie_cursor = baddies;
   Ai445230Obj **party_cursor = party;
-  Ai445230Obj *object = (Ai445230Obj *)g_unk00ab364c;
+  Ai445230Obj *object = (Ai445230Obj *)Obj;
   i32 count = HIGHGAMEOBJECT;
   i32 i;
   i32 j;
@@ -851,7 +870,7 @@ void FUN_00445230(i32 check_hostility) {
       baddies[i]->awareness &= ~((u64)1 << party[j]->object_id);
     }
   }
-  object = (Ai445230Obj *)g_unk00ab364c;
+  object = (Ai445230Obj *)Obj;
   for (i = 0; i < HIGHGAMEOBJECT; ++i, ++object) {
     if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0 ||
         object->dead != 0) {
@@ -1474,7 +1493,6 @@ struct Unk4467c0World {
   Unk4467c0Sub *sub;
 };
 struct Unk449f70Obj;
-extern struct Unk449f70Obj *g_unk00ab364c;
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
@@ -1482,7 +1500,7 @@ extern WORLDINFO_s *WORLD;
 static void GameAIUpdateArea(Unk4467c0Area *area) {
   i32 idx = area - ((Unk4467c0World *)WORLD)->sub->areas;
   area->flags &= 0xf8;
-  Unk4467c0Obj *o = (Unk4467c0Obj *)g_unk00ab364c;
+  Unk4467c0Obj *o = (Unk4467c0Obj *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if ((o->f1fc & 1) && (o->f1fc & 0x1000)) {
       if (o->b257 != 0 && !(o->f1544 > 0.0f) && !(o->f1fc & 0x80)) {
@@ -1645,10 +1663,9 @@ struct CharSysNameView {
   CharNameView *chars;   // 0x20
 };
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 
 // GLOBAL: LEGOBATMAN 0x0093afb8
-extern char *g_unk0093afb8[];
+char *g_unk0093afb8[4] = {"Batman", "Robin", "Glide_Pack"};
 
 // FUNCTION: LEGOBATMAN 0x00446d50
 char FindStoryCharByName(char *name) {
@@ -1788,7 +1805,6 @@ extern "C" i32 LevelCharacterGlobalID(u8 index) {
 }
 
 struct GameObject_s;
-extern GameObject_s *Player[8];
 
 struct UnkPlayerSlotView {
   u8 pad0[0x1416];
@@ -1946,7 +1962,6 @@ struct GameObject_s;
 struct nuvec_s;
 extern "C++" i32 StartBigJump(GameObject_s *, nuvec_s *, i32, f32, f32, i32,
                               i32);
-extern u32 g_ab056c;
 extern u32 g_ab0570;
 extern u32 g_ab0574;
 
@@ -1966,15 +1981,13 @@ i32 FUN_00447990(char *ai) {
       }
       *(nuvec_s *)(ai + 0x8c) = *(nuvec_s *)(ai + 0x1cc);
       *(nuvec_s *)(ai + 0x5c) = *(nuvec_s *)(ai + 0x1cc);
-      *(nuvec_s *)(ai + 0x68) = *(nuvec_s *)&g_ab056c;
+      *(nuvec_s *)(ai + 0x68) = *(nuvec_s *)&g_unk00ab056c.f_0;
       ResetPlayerMoves((GameObject_s *)(*(void **)ai));
       *(f32 *)(ai + 0x1d8) = 0.0f;
     }
   }
   return 0;
 }
-
-extern nuvec_s v000;
 
 // FUNCTION: LEGOBATMAN 0x00447b20
 static i32 AIBigJumpToDestination(char *ai, nuvec_s *destination) {
@@ -1987,7 +2000,7 @@ static i32 AIBigJumpToDestination(char *ai, nuvec_s *destination) {
     } else {
       *(nuvec_s *)(ai + 0x8c) = *destination;
       *(nuvec_s *)(ai + 0x5c) = *destination;
-      *(nuvec_s *)(ai + 0x68) = v000;
+      *(nuvec_s *)(ai + 0x68) = g_unk00ab056c.v000_2;
       ResetPlayerMoves((GameObject_s *)(*(void **)ai));
       *(f32 *)(ai + 0x1d8) = 0.0f;
     }
@@ -2021,7 +2034,7 @@ struct Unk447c70Obj {
 // FUNCTION: LEGOBATMAN 0x00447c70
 void *FUN_00447c70(u8 id) {
   if (id < HIGHGAMEOBJECT) {
-    Unk447c70Obj *object = &((Unk447c70Obj *)g_unk00ab364c)[id];
+    Unk447c70Obj *object = &((Unk447c70Obj *)Obj)[id];
     u32 flags = object->flags;
     if ((flags & 1) == 0) {
       return NULL;
@@ -2067,18 +2080,2023 @@ struct GameObject_s;
 struct AISYS_s;
 GameObject_s *GetNamedAPIObject(AISYS_s *, char *);
 i32 GameAIActionParseSpeed(char *, u8 *);
-struct AIACTIONENTRY_s;
-struct AICONDITIONENTRY_s;
-struct SECURITYDOORTYPE_s;
-extern AIACTIONENTRY_s g_unk0093bb98[];
-extern AICONDITIONENTRY_s g_unk0093b148[];
-extern SECURITYDOORTYPE_s g_unk00937be0[];
+struct AIPACKET_s;
+i32 Action_Activate(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_DeActivate(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_GoToLevelPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_SetPath(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_GoToOriginalPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_SnapToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **params, i32 param_count,
+                         i32 first_time, f32 dt);
+i32 Batman_Action_SetLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **params, i32 param_count,
+                             i32 first_time, f32 dt);
+i32 Action_SetLocatorSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_SnapToOrigin(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_BigJumpToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **params, i32 param_count,
+                            i32 first_time, f32 dt);
+i32 Action_BigJump(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_SetDoomedEscapeLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char **args, int argc,
+                                  int flags, f32 time);
+i32 Action_SnapToPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_SnapToSockPosition(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **params, i32 count,
+                              i32 first_time, f32 elapsed);
+i32 Action_ContextSetAnimation(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char **args, int argc,
+                               int flags, f32 time);
+i32 Action_AnimTimeRandom(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_CanOpenDoors(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_CanShootOffScreen(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_OnlyActiveWhenTakenOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char **args, int argc,
+                                   int flags, f32 time);
+i32 Action_KeepWeaponOut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_SnapWeaponOut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_ResetContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_PrefersPlayers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_SetBoltsDontGetDeflectedBack(AISYS_s *sys,
+                                        AISCRIPTPROCESS_s *process,
+                                        AIPACKET_s *packet, char **args,
+                                        int argc, int flags, f32 time);
+i32 Action_CanShootObstructions(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char **args, int argc,
+                                int flags, f32 time);
+i32 Action_UseBigJumpToJump(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_SetTaggable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_CatchUpForbidden(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_CannotDropIn(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_CanAttack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_NotWithParty(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_TakeDamage(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 dt);
+i32 Action_TagCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_CanHitForceObjects(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_AlwaysBackFlip(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_PlayerSpeederHack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_SetAnimSpeedMul(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **params, i32 count,
+                           i32 first, f32 dt);
+i32 Action_SetSide(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                   AIPACKET_s *packet, char **params, i32 param_4, i32 param_5,
+                   f32 param_6);
+i32 Action_SetStateArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 first_time, f32 dt);
+i32 Action_SetOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_AttackOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                          AIPACKET_s *packet, char **params, i32 param_4,
+                          i32 param_5, f32 param_6);
+i32 Action_ShootAtOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                           AIPACKET_s *packet, char **params, i32 param_4,
+                           i32 param_5, f32 param_6);
+i32 Action_EngageObject(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                        AIPACKET_s *packet, char **params, i32 param_4,
+                        i32 param_5, f32 param_6);
+i32 Action_GrabVictim(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_EatVictim(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_ReleaseVictim(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_CanDefend(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_DontAimAt(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_CanUseWeapon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_SetBoss(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_UpdateSockPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_UseForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **params, i32 count, i32 first,
+                    f32 dt);
+i32 Action_TriggerBlowUp(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_ForcePush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_ZapOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_DeflectPlayersPart(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_Kill(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                char **args, int argc, int flags, f32 time);
+i32 Action_Explode(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_SetScriptState(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_SetAIOverrideControl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char **args, int argc,
+                                int flags, f32 time);
+i32 Action_SetLastSafePathPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_SetDontMove(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_DontSetStoppedFlag(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_PressSpecialButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_PressTagButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_PressActionButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_UseWeapon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_SetIgnorePlayerItemsTargetting(AISYS_s *sys,
+                                          AISCRIPTPROCESS_s *process,
+                                          AIPACKET_s *packet, char **args,
+                                          int argc, int flags, f32 time);
+i32 Action_SetInvulnerable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Batman_Action_DontPush(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_DontAvoidCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_PressJumpButton(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_AddToSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_SetSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_SetControlSystem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_SetZeroAcceleration(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char **args, int argc,
+                               int flags, f32 time);
+i32 Action_FollowDirection(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **params, i32 param_count,
+                           i32 first_time, f32 dt);
+i32 Action_BreakFormation(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_FormationMove(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **params, i32 param_count,
+                           i32 first_time, f32 elapsed);
+i32 Action_SelectRandomSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_CreateSplineCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char **args, int argc,
+                                 int flags, f32 time);
+i32 Action_Launch(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                  char **args, int argc, int flags, f32 time);
+i32 Action_SetCurrentSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_SetRunSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_SetWalkSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_SetMaxYRotSeek(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_SetHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **params, i32 param_count,
+                        i32 first_time, f32 dt);
+i32 Action_SetShieldHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_SetMessage(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 dt);
+i32 Action_CopyMessage(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_SetScriptParam(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_AddPart(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_AddPartDebris(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **params, i32 param_count,
+                         i32 first_time, f32 dt);
+i32 Action_AddExplosion(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_LaunchGuidedMissile(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                               AIPACKET_s *packet, char **params, int count,
+                               int first_time, f32 elapsed);
+i32 Action_SetHoverPhase(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_UseCurrentSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_SetMaxMovementRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char **args, int argc,
+                               int flags, f32 time);
+i32 Action_SetDefaultMovementRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char **args, int argc,
+                                   int flags, f32 time);
+i32 Action_SetGravityHeight(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_ApplyGravity(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_ConveyorOverride(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_IgnoreShoveSystem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_CannotBeSeen(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_CannotBeForcedBack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_CanTurn(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_NoIdleSpeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_SetVisibility(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_SpecialObjSetPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_EnableSock(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_AddDebris(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_JudderGameCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_CameraShake(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_ResetGameCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_PlayCutScene(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_SetLevelPath(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_ImmuneToKillTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char **args, int argc,
+                               int flags, f32 time);
+i32 Action_ImmuneToBolts(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_Respawnable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_SetPathCnxFlag(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_SetHint(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_SetHintComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_CancelHint(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_CycleCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_CnxController(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                         AIPACKET_s *packet, char **params, i32 param_count,
+                         i32 first_time, f32 dt);
+i32 Action_CnxHelper(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **params, i32 param_count,
+                     i32 first_time, f32 dt);
+i32 Action_SetLoopingSfx(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_PlaySfx(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_CameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **params, i32 param_count,
+                     i32 first_time, f32 elapsed);
+i32 Action_DynamicCameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **params, i32 param_count,
+                            i32 first_time, f32 elapsed);
+i32 Action_DynamicCameraCut_AddSubtitle(AISYS_s *sys,
+                                        AISCRIPTPROCESS_s *process,
+                                        AIPACKET_s *packet, char **args,
+                                        int argc, int flags, f32 time);
+i32 Action_EndCameraCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_DontRaycastLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_SetForceBack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_FaceCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_FaceCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_SpinOnSpot(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Batman_Action_FaceLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_FollowCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_GameFollowPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor_,
+                            AIPACKET_s *packet_, char **params, i32 count,
+                            i32 first_time, f32 elapsed);
+i32 Action_MoveForward(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                       AIPACKET_s *packet, char **params, i32 count,
+                       i32 first_time, f32 elapsed);
+i32 Action_SetFormationCommander(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char **args, int argc,
+                                 int flags, f32 time);
+i32 Action_RemoveThrownForceObjects(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char **args, int argc,
+                                    int flags, f32 time);
+i32 Action_AlwaysTriggerObstacle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char **args, int argc,
+                                 int flags, f32 time);
+i32 Action_CanTriggerObstacle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_StopObstacleLooping(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char **args, int argc,
+                               int flags, f32 time);
+i32 Action_PlayGizObstacle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_PlayGizSpecial(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_SetObstacleToEnd(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 FUN_00469d80(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet);
+i32 Action_UseTriggerSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_PullLever(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_UsePanel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_UseTechno(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **args, int argc, int flags,
+                     f32 time);
+i32 Action_UseGrapple(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_UseLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_PickUpItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_ReleaseLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_AssignLocatorInSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_GetLocatorFromSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **params, i32 param_count,
+                             i32 first_time, f32 unused6);
+i32 Action_MoveAwayFromLastAttacker(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char **args, int argc,
+                                    int flags, f32 time);
+i32 Action_ProbeDroid(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
+                      AIPACKET_s *packet, char **params, i32 param_count,
+                      i32 first_time, f32 delta);
+i32 Action_AlertCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_SetLastAttacker(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_LinkTurretToController(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char **args, int argc,
+                                  int flags, f32 time);
+i32 Action_TakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_ReleaseTakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_RegisterTakeOverObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char **args, int argc,
+                                  int flags, f32 time);
+i32 Action_SetTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **params, i32 param_count,
+                             i32 first_time, f32 dt);
+i32 Action_ClearTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char **args, int argc,
+                               int flags, f32 time);
+i32 Action_AddGameMsgCount(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_AddMiscPickups(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_CanBeCarried(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_CanBeTargettedByCable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char **args, int argc,
+                                 int flags, f32 time);
+i32 Action_IgnoreLastSafePathPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char **args, int argc,
+                                 int flags, f32 time);
+i32 Action_AwkwardShapeOverride(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char **args, int argc,
+                                int flags, f32 time);
+i32 Action_IgnoreSlideTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_SplineFollowTerrain(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char **args, int argc,
+                               int flags, f32 time);
+i32 Action_SetLayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_CreateRider(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **params, i32 param_count,
+                       i32 first_time, f32 dt);
+i32 Action_CreateCoupled(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_AddTorpedoPacket(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_RestockTorpedos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_ThrowDetonator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 first_time, f32 dt);
+i32 Action_SetScaleOverride(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **params, i32 num_params,
+                            i32 first_time, f32 elapsed);
+i32 Action_DisableNarrowSocks(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_UseTimeBasedUpdate(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_ForceLightning(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **params, i32 param_count,
+                          i32 first_time, f32 dt);
+i32 Action_WalkBackwards(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_AddScriptProcessor(AISYS_s *system, AISCRIPTPROCESS_s *processor,
+                              AIPACKET_s *packet, char **params, i32 count,
+                              i32 first_time, f32 elapsed);
+i32 Action_SetUseOneAtOnce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_SetAO_MaxAttackers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_SetAO_AttackersPerRow(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char **args, int argc,
+                                 int flags, f32 time);
+i32 Action_SetAO_RowDist(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_SetAO_InitRowDist(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_SetTechnoComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_LetGoOfBalloon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_DrawBossHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_CompleteLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_GoToNewLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_CircleLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_GizmoActivate(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_GizmoSetVisibility(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_TurnOnPickup(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_CanHelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char **args, int argc,
+                               int flags, f32 time);
+i32 Action_IgnoreTriggerSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_CanCollideWithObjects(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char **args, int argc,
+                                 int flags, f32 time);
+i32 Action_SetShootOpponents(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char **args, int argc,
+                             int flags, f32 time);
+i32 Action_PartyCanBeUnderCover(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char **args, int argc,
+                                int flags, f32 time);
+i32 Action_IgnoreTurnAroundSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char **args, int argc,
+                                  int flags, f32 time);
+i32 Action_CanMoveWhenDeactivated(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char **args, int argc,
+                                  int flags, f32 time);
+i32 Action_ProcessScriptWhenDeactivated(AISYS_s *sys,
+                                        AISCRIPTPROCESS_s *process,
+                                        AIPACKET_s *packet, char **args,
+                                        int argc, int flags, f32 time);
+i32 Action_DontAttack(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char **args, int argc, int flags,
+                      f32 time);
+i32 Action_CanPullLevers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_DontTargetOthersOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char **args, int argc,
+                                    int flags, f32 time);
+i32 Action_AttachToDynamicGrapple(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char **args, int argc,
+                                  int flags, f32 time);
+i32 Action_SetDeflectBolts(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_AddItem(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_TagHint(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int first_time, f32 time);
+i32 Action_StunOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_MoveNode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_SetCanBeMindControlled(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char **args, int argc,
+                                  int flags, f32 time);
+i32 Action_ThrowItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char **params, i32 param_count,
+                     i32 first_time, f32 dt);
+i32 Action_SetGenericGoon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_DropCurrentItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_SetWoozy(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_ForceDropSuperCarryItems(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char **args, int argc,
+                                    int flags, f32 time);
+i32 Action_AIScriptAnimContextReset(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char **args, int argc,
+                                    int flags, f32 time);
+i32 Action_CreateRailCreature(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_ResetContextAIAnimation(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char **args, int argc,
+                                   int flags, f32 time);
+i32 Action_BlowupSuperCarryItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char **args, int argc,
+                                int flags, f32 time);
+i32 Action_SetCapability(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_CanUseSupercarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_IgnorePhobia(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_SetFlockAntinodeActive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char **args, int argc,
+                                  int flags, f32 time);
+i32 Action_AttachNodeToPlatform(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char **args, int argc,
+                                int flags, f32 time);
+i32 Action_PlayerItemIgnoreLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char **args, int argc,
+                               int flags, f32 time);
+i32 Action_NoFightingZone(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_SetHeadlights(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_AllowFightingInMiniCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char **args, int argc,
+                                  int flags, f32 time);
+i32 Action_SetDontDrawNumFrames(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char **args, int argc,
+                                int flags, f32 time);
+i32 Action_DisableWhip(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_TurnToFaceOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_PlayOverlay(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char **args, int argc, int flags,
+                       f32 time);
+i32 Action_GetOutRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Action_GetInRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_CoupleVehicles(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Action_UncoupleVehicles(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+struct Unk00501c60State;
+struct Unk00501c60Obj;
+i32 Action_JokerCopter_CathC(void *sys, Unk00501c60State *s,
+                             Unk00501c60Obj *obj, char **params, i32 count,
+                             i32 init);
+i32 Action_SetBallooning(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_ChangeTechnoTgt(void *unused0, void *unused1, void *unused2,
+                           char **params, i32 count);
+i32 Action_SetFlickerTime(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+i32 Batman_Action_GoToLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **params,
+                              i32 param_count, i32 first_time, f32 elapsed);
+i32 Action_ChangeSpecialRoute(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char **args, int argc,
+                              int flags, f32 time);
+i32 Action_SetSuperCounter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char **args, int argc, int flags,
+                           f32 time);
+i32 Action_ZipDown(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char **args, int argc, int flags, f32 time);
+i32 Action_EngageBlowup(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 Action_EngageLocator(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_FireSeed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char **args, int argc, int flags,
+                    f32 time);
+i32 Action_StartSpecialMove(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char **args, int argc,
+                            int flags, f32 time);
+i32 Unk00475500(i32 a, i32 b, AIPACKET_s *packet);
+i32 Action_AlwaysDrawBossHitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char **args, int argc,
+                                   int flags, f32 time);
+i32 Action_MakeTargetableByTorps(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char **args, int argc,
+                                 int flags, f32 time);
+i32 Unk00471d90(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                char **args, int argc, int flags, f32 time);
+i32 Action_ActivateDoor(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char **args, int argc, int flags,
+                        f32 time);
+i32 FUN_004758e0(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                 char **args, int argc, int flags, f32 time);
+i32 Action_GoThroughDoor(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char **args, int argc, int flags,
+                         f32 time);
+i32 Action_UpdatePathInfo(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char **args, int argc, int flags,
+                          f32 time);
+// GLOBAL: LEGOBATMAN 0x0093bb98
+AIACTIONENTRY_s g_unk0093bb98[273] = {
+    {"Activate", Action_Activate, 1},
+    {"DeActivate", Action_DeActivate, 1},
+    {"GoToLevelPath", Action_GoToLevelPath},
+    {"SetPath", Action_SetPath},
+    {"GoToOriginalPath", Action_GoToOriginalPath},
+    {"SnapToLocator", Action_SnapToLocator, 1},
+    {"SetLocator", Batman_Action_SetLocator, 1},
+    {"SetLocatorSet", Action_SetLocatorSet},
+    {"SnapToOrigin", Action_SnapToOrigin, 1},
+    {"BigJumpToLocator", Action_BigJumpToLocator},
+    {"BigJump", Action_BigJump},
+    {"SetDoomedEscapeLocator", Action_SetDoomedEscapeLocator},
+    {"SnapToPosition", Action_SnapToPosition, 1},
+    {"SnapToSockPosition", Action_SnapToSockPosition, 1},
+    {"ContextSetAnimation", Action_ContextSetAnimation},
+    {"AnimTimeRandom", Action_AnimTimeRandom},
+    {"CanOpenDoors", Action_CanOpenDoors},
+    {"CanShootOffScreen", Action_CanShootOffScreen},
+    {"OnlyActiveWhenTakenOver", Action_OnlyActiveWhenTakenOver},
+    {"KeepWeaponOut", Action_KeepWeaponOut},
+    {"SnapWeaponOut", Action_SnapWeaponOut, 1},
+    {"ResetContext", Action_ResetContext},
+    {"PrefersPlayers", Action_PrefersPlayers},
+    {"SetBoltsDontGetDeflectedBack", Action_SetBoltsDontGetDeflectedBack},
+    {"CanShootObstructions", Action_CanShootObstructions},
+    {"UseBigJumpToJump", Action_UseBigJumpToJump},
+    {"SetTaggable", Action_SetTaggable, 1},
+    {"CatchUpForbidden", Action_CatchUpForbidden},
+    {"CannotDropIn", Action_CannotDropIn, 1},
+    {"CanAttack", Action_CanAttack},
+    {"NotWithParty", Action_NotWithParty, 1},
+    {"TakeDamage", Action_TakeDamage},
+    {"TagCharacter", Action_TagCharacter, 1},
+    {"CanHitForceObjects", Action_CanHitForceObjects},
+    {"AlwaysBackFlip", Action_AlwaysBackFlip},
+    {"PlayerSpeederHack", Action_PlayerSpeederHack},
+    {"SetAnimSpeedMul", Action_SetAnimSpeedMul},
+    {"SetSide", Action_SetSide, 1},
+    {"SetStateArea", Action_SetStateArea},
+    {"SetOpponent", Action_SetOpponent},
+    {"AttackOpponent", Action_AttackOpponent},
+    {"EngageOpponent", Action_EngageOpponent},
+    {"ShootAtOpponent", Action_ShootAtOpponent},
+    {"EngageObject", Action_EngageObject},
+    {"GrabVictim", Action_GrabVictim},
+    {"EatVictim", Action_EatVictim},
+    {"ReleaseVictim", Action_ReleaseVictim},
+    {"CanDefend", Action_CanDefend},
+    {"DontAimAt", Action_DontAimAt},
+    {"CanUseWeapon", Action_CanUseWeapon},
+    {"SetBoss", Action_SetBoss},
+    {"UpdateSockPos", Action_UpdateSockPos},
+    {"UseForce", Action_UseForce},
+    {"TriggerBlowUp", Action_TriggerBlowUp},
+    {"ForcePush", Action_ForcePush},
+    {"ZapOpponent", Action_ZapOpponent},
+    {"DeflectPlayersPart", Action_DeflectPlayersPart},
+    {"Kill", Action_Kill, 1},
+    {"Explode", Action_Explode},
+    {"SetScriptState", Action_SetScriptState},
+    {"SetAIOverrideControl", Action_SetAIOverrideControl},
+    {"SetLastSafePathPos", Action_SetLastSafePathPos},
+    {"SetDontMove", Action_SetDontMove},
+    {"DontSetStoppedFlag", Action_DontSetStoppedFlag},
+    {"PressSpecialButton", Action_PressSpecialButton},
+    {"PressTagButton", Action_PressTagButton},
+    {"PressActionButton", Action_PressActionButton},
+    {"UseWeapon", Action_UseWeapon},
+    {"SetIgnorePlayerItemsTargetting", Action_SetIgnorePlayerItemsTargetting},
+    {"SetInvulnerable", Action_SetInvulnerable},
+    {"DontPush", Batman_Action_DontPush},
+    {"DontAvoidCharacter", Action_DontAvoidCharacter},
+    {"PressJumpButton", Action_PressJumpButton},
+    {"AddToSet", Action_AddToSet},
+    {"SetSpline", Action_SetSpline},
+    {"SetControlSystem", Action_SetControlSystem},
+    {"SetZeroAcceleration", Action_SetZeroAcceleration},
+    {"FollowDirection", Action_FollowDirection},
+    {"BreakFormation", Action_BreakFormation},
+    {"FormationMove", Action_FormationMove},
+    {"CreateCreatures", Action_CreateCreatures},
+    {"SelectRandomSpline", Action_SelectRandomSpline},
+    {"CreateSplineCreatures", Action_CreateSplineCreatures},
+    {"Launch", Action_Launch},
+    {"SetCurrentSpeed", Action_SetCurrentSpeed},
+    {"SetRunSpeed", Action_SetRunSpeed},
+    {"SetWalkSpeed", Action_SetWalkSpeed},
+    {"SetMaxYRotSeek", Action_SetMaxYRotSeek},
+    {"SetHitPoints", Action_SetHitPoints, 1},
+    {"SetShieldHitPoints", Action_SetShieldHitPoints, 1},
+    {"SetMessage", Action_SetMessage, 1},
+    {"CopyMessage", Action_CopyMessage},
+    {"SetScriptParam", Action_SetScriptParam},
+    {"AddPart", Action_AddPart},
+    {"AddPartDebris", Action_AddPartDebris},
+    {"AddExplosion", Action_AddExplosion},
+    {"LaunchGuidedMissile", Action_LaunchGuidedMissile},
+    {"SetHoverPhase", Action_SetHoverPhase},
+    {"UseCurrentSpeed", Action_UseCurrentSpeed},
+    {"SetMaxMovementRange", Action_SetMaxMovementRange},
+    {"SetDefaultMovementRange", Action_SetDefaultMovementRange},
+    {"SetGravityHeight", Action_SetGravityHeight},
+    {"ApplyGravity", Action_ApplyGravity},
+    {"ConveyorOverride", Action_ConveyorOverride},
+    {"IgnoreShoveSystem", Action_IgnoreShoveSystem},
+    {"CannotBeSeen", Action_CannotBeSeen},
+    {"CannotBeForcedBack", Action_CannotBeForcedBack},
+    {"CanTurn", Action_CanTurn},
+    {"NoIdleSpeed", Action_NoIdleSpeed},
+    {"SetVisibility", Action_SetVisibility, 1},
+    {"SpecialObjSetPos", Action_SpecialObjSetPos, 1},
+    {"EnableSock", Action_EnableSock, 1},
+    {"AddDebris", Action_AddDebris},
+    {"JudderGameCamera", Action_JudderGameCamera},
+    {"CameraShake", Action_CameraShake},
+    {"ResetGameCamera", Action_ResetGameCamera, 1},
+    {"PlayCutScene", Action_PlayCutScene, 1},
+    {"SetLevelPath", Action_SetLevelPath},
+    {"ImmuneToKillTerrain", Action_ImmuneToKillTerrain},
+    {"ImmuneToBolts", Action_ImmuneToBolts},
+    {"Respawnable", Action_Respawnable},
+    {"SetPathCnxFlag", Action_SetPathCnxFlag, 1},
+    {"SetHint", Action_SetHint},
+    {"SetHintComplete", Action_SetHintComplete},
+    {"CancelHint", Action_CancelHint},
+    {"CycleCharacter", Action_CycleCharacter},
+    {"CnxController", Action_CnxController},
+    {"CnxHelper", Action_CnxHelper},
+    {"SetLoopingSfx", Action_SetLoopingSfx},
+    {"PlaySfx", Action_PlaySfx},
+    {"CameraCut", Action_CameraCut, 1},
+    {"DynamicCameraCut", Action_DynamicCameraCut, 1},
+    {"DynamicCameraCut_AddSubtitle", Action_DynamicCameraCut_AddSubtitle},
+    {"EndCameraCut", Action_EndCameraCut, 1},
+    {"DontRaycastLOS", Action_DontRaycastLOS},
+    {"SetForceBack", Action_SetForceBack, 1},
+    {"FaceCamera", Action_FaceCamera},
+    {"FaceCharacter", Action_FaceCharacter},
+    {"SpinOnSpot", Action_SpinOnSpot},
+    {"FaceLocator", Batman_Action_FaceLocator},
+    {"FollowCharacter", Action_FollowCharacter},
+    {"FollowPlayer", Action_GameFollowPlayer},
+    {"MoveForward", Action_MoveForward},
+    {"SetFormationCommander", Action_SetFormationCommander},
+    {"RemoveThrownForceObjects", Action_RemoveThrownForceObjects},
+    {"AlwaysTriggerObstacle", Action_AlwaysTriggerObstacle},
+    {"CanTriggerObstacle", Action_CanTriggerObstacle},
+    {"StopObstacleLooping", Action_StopObstacleLooping},
+    {"PlayGizObstacle", Action_PlayGizObstacle, 1},
+    {"PlayObstacle", Action_PlayGizObstacle, 1},
+    {"PlayGizSpecial", Action_PlayGizSpecial, 1},
+    {"SetObstacleToEnd", Action_SetObstacleToEnd, 1},
+    {"HelpWithTriggers", Action_HelpWithTriggers},
+    {"HelpWithCarry", (i32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char **,
+                              i32, i32, f32))FUN_00469d80},
+    {"UseTriggerSet", Action_UseTriggerSet},
+    {"PullLever", Action_PullLever},
+    {"UsePanel", Action_UsePanel},
+    {"UseTechno", Action_UseTechno},
+    {"UseGrapple", Action_UseGrapple},
+    {"UseLedge", Action_UseLedge},
+    {"PickUpItem", Action_PickUpItem},
+    {"ReleaseLocator", Action_ReleaseLocator},
+    {"AssignLocator", Action_AssignLocatorInSet},
+    {"GetLocatorFromSet", Action_GetLocatorFromSet},
+    {"MoveAwayFromLastAttacker", Action_MoveAwayFromLastAttacker},
+    {"ProbeDroid", Action_ProbeDroid},
+    {"AlertCreatures", Action_AlertCreatures},
+    {"SetLastAttacker", Action_SetLastAttacker},
+    {"LinkTurretToController", Action_LinkTurretToController},
+    {"TakeOver", Action_TakeOver, 1},
+    {"ReleaseTakeOver", Action_ReleaseTakeOver, 1},
+    {"RegisterTakeOverObject", Action_RegisterTakeOverObject},
+    {"SetTakeOverTarget", Action_SetTakeOverTarget},
+    {"ClearTakeOverTarget", Action_ClearTakeOverTarget},
+    {"AddGameMsgCount", Action_AddGameMsgCount, 1},
+    {"AddMiscPickups", Action_AddMiscPickups},
+    {"CanBeCarried", Action_CanBeCarried, 1},
+    {"CanBeTargettedByCable", Action_CanBeTargettedByCable, 1},
+    {"IgnoreLastSafePathPos", Action_IgnoreLastSafePathPos},
+    {"AwkwardShapeOverride", Action_AwkwardShapeOverride},
+    {"IgnoreSlideTerrain", Action_IgnoreSlideTerrain},
+    {"SplineFollowTerrain", Action_SplineFollowTerrain},
+    {"SetLayer", Action_SetLayer},
+    {"CreateRider", Action_CreateRider},
+    {"CreateCoupled", Action_CreateCoupled},
+    {"AddTorpedoPacket", Action_AddTorpedoPacket, 1},
+    {"RestockTorpedos", Action_RestockTorpedos},
+    {"ThrowDetonator", Action_ThrowDetonator},
+    {"SetScaleOverride", Action_SetScaleOverride},
+    {"DisableNarrowSocks", Action_DisableNarrowSocks, 1},
+    {"UseTimeBasedUpdate", Action_UseTimeBasedUpdate},
+    {"ForceLightning", Action_ForceLightning},
+    {"WalkBackwards", Action_WalkBackwards},
+    {"AddScriptProcessor", Action_AddScriptProcessor},
+    {"SetUseOneAtOnce", Action_SetUseOneAtOnce},
+    {"SetAO_MaxAttackers", Action_SetAO_MaxAttackers},
+    {"SetAO_AttackersPerRow", Action_SetAO_AttackersPerRow},
+    {"SetAO_RowDist", Action_SetAO_RowDist},
+    {"SetAO_InitRowDist", Action_SetAO_InitRowDist},
+    {"SetTechnoComplete", Action_SetTechnoComplete},
+    {"LetGoOfBalloon", Action_LetGoOfBalloon},
+    {"DrawBossHitPoints", Action_DrawBossHitPoints, 1},
+    {"CompleteLevel", Action_CompleteLevel, 1},
+    {"GoToNewLevel", Action_GoToNewLevel},
+    {"CircleLocator", Action_CircleLocator},
+    {"GizmoActivate", Action_GizmoActivate},
+    {"GizmoSetVisibility", Action_GizmoSetVisibility},
+    {"TurnOnPickup", Action_TurnOnPickup},
+    {"CanHelpWithTriggers", Action_CanHelpWithTriggers},
+    {"IgnoreTriggerSet", Action_IgnoreTriggerSet},
+    {"CanCollideWithObjects", Action_CanCollideWithObjects},
+    {"SetShootOpponents", Action_SetShootOpponents},
+    {"PartyCanBeUnderCover", Action_PartyCanBeUnderCover},
+    {"IgnoreTurnAroundSpline", Action_IgnoreTurnAroundSpline},
+    {"CanMoveWhenDeactivated", Action_CanMoveWhenDeactivated},
+    {"ProcessScriptWhenDeactivated", Action_ProcessScriptWhenDeactivated},
+    {"DontAttack", Action_DontAttack},
+    {"CanPullLevers", Action_CanPullLevers},
+    {"DontTargetOthersOpponent", Action_DontTargetOthersOpponent},
+    {"AttachToDynamicGrapple", Action_AttachToDynamicGrapple},
+    {"SetDeflectBolts", Action_SetDeflectBolts},
+    {"AddItem", Action_AddItem},
+    {"TagHint", Action_TagHint},
+    {"StunOpponent", Action_StunOpponent},
+    {"MoveNode", Action_MoveNode},
+    {"SetCanBeMindControlled", Action_SetCanBeMindControlled},
+    {"ThrowItem", Action_ThrowItem},
+    {"SetGenericGoon", Action_SetGenericGoon},
+    {"DropCurrentItem", Action_DropCurrentItem},
+    {"SetWoozy", Action_SetWoozy},
+    {"ForceDropSuperCarryItems", Action_ForceDropSuperCarryItems},
+    {"AIScriptAnimContextReset", Action_AIScriptAnimContextReset},
+    {"CreateRailCreature", Action_CreateRailCreature},
+    {"ResetContextAIAnimation", Action_ResetContextAIAnimation},
+    {"BlowupSuperCarryItem", Action_BlowupSuperCarryItem},
+    {"SetCapability", Action_SetCapability},
+    {"CanUseSupercarry", Action_CanUseSupercarry},
+    {"IgnorePhobia", Action_IgnorePhobia},
+    {"SetFlockAntinodeActive", Action_SetFlockAntinodeActive},
+    {"AttachNodeToPlatform", Action_AttachNodeToPlatform},
+    {"PlayerItemIgnoreLOS", Action_PlayerItemIgnoreLOS},
+    {"NoFightingZone", Action_NoFightingZone},
+    {"SetHeadlights", Action_SetHeadlights},
+    {"AllowFightingInMiniCut", Action_AllowFightingInMiniCut},
+    {"SetDontDrawNumFrames", Action_SetDontDrawNumFrames},
+    {"DisableWhip", Action_DisableWhip},
+    {"TurnToFaceOpponent", Action_TurnToFaceOpponent},
+    {"PlayOverlay", Action_PlayOverlay},
+    {"GetOutRideObject", Action_GetOutRideObject},
+    {"GetInRideObject", Action_GetInRideObject},
+    {"CoupleVehicles", Action_CoupleVehicles},
+    {"UncoupleVehicles", Action_UncoupleVehicles},
+    {"JokerCopter_CathC",
+     (i32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char **, i32, i32,
+             f32))Action_JokerCopter_CathC},
+    {"SetBallooning", Action_SetBallooning},
+    {"ChangeTechnoTgt", (i32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *, char **,
+                                i32, i32, f32))Action_ChangeTechnoTgt},
+    {"SetFlickerTime", Action_SetFlickerTime},
+    {"GoToLocator", Batman_Action_GoToLocator},
+    {"ChangeSpecialRoute", Action_ChangeSpecialRoute},
+    {"SetSuperCounter", Action_SetSuperCounter},
+    {"ZipDown", Action_ZipDown},
+    {"EngageBlowup", Action_EngageBlowup},
+    {"EngageLocator", Action_EngageLocator},
+    {"FireSeed", Action_FireSeed},
+    {"StartSpecialMove", Action_StartSpecialMove},
+    {"HelpWithCoupledTakeOver", (i32(*)(AISYS *, AISCRIPTPROCESS *, AIPACKET *,
+                                        char **, i32, i32, f32))Unk00475500},
+    {"AlwaysDrawBossHitPoints", Action_AlwaysDrawBossHitPoints},
+    {"MakeTargetableByTorps", Action_MakeTargetableByTorps},
+    {"ThrowBlowUp", Unk00471d90},
+    {"ActivateDoor", Action_ActivateDoor},
+    {"UseFreezeGun", FUN_004758e0},
+    {"GoThroughDoor", Action_GoThroughDoor},
+    {"UpdatePathInfo", Action_UpdatePathInfo}};
+f32 Condition_GlynTest(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char *str, void *data);
+f32 Condition_Debug(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char *str, void *data);
+f32 Condition_Active(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char *str, void *data);
+f32 Condition_GotGun(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                     AIPACKET_s *packet, char *str, void *data);
+f32 Condition_PrefersBrawling(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *data);
+f32 Condition_LocatorExist(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *data);
+f32 Condition_LocatorSetExist(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *data);
+f32 Condition_IsAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char *str, void *argument);
+void *Condition_IsAliveInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_IsOnScreen(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+void *Condition_IsOnScreenInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_OffScreenTimer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+void *Condition_OffScreenTimerInit(AISYS_s *sys, char *name,
+                                   AISCRIPT_s *script);
+f32 Condition_OnObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char *str, void *argument);
+void *Condition_OnObjectInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_OnSameObjectAsPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str,
+                                   void *argument);
+f32 Condition_PlayerOnObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_EitherPlayerOnObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str,
+                                   void *argument);
+f32 Condition_EitherPlayerLocatorRangeXZ(AISYS_s *sys,
+                                         AISCRIPTPROCESS_s *process,
+                                         AIPACKET_s *packet, char *str,
+                                         void *data);
+void *Batman_Condition_LocatorRangeInit(AISYS_s *sys, char *arg,
+                                        AISCRIPT_s *script);
+f32 Condition_OnGround(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_InMud(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_PlayerOnElephantInWater(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                      AIPACKET_s *packet, char *str,
+                                      void *argument);
+void *Condition_RidingElephantInWaterInit(AISYS_s *sys, char *name,
+                                          AISCRIPT_s *script);
+f32 Condition_BeenAlerted(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_PlayerOnGround(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_SpawnCount(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_BehindCamera(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *data);
+f32 Condition_LocatorOnScreen(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_LocatorOnScreenInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_Blocking(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_BeenHit(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char *str, void *argument);
+void *Condition_BeenHitInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_BeenHitByBatarang(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *argument);
+void *Condition_BeenHitByBatarangInit(AISYS_s *sys, char *name,
+                                      AISCRIPT_s *script);
+f32 Condition_BeenHitByWhip(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+void *Condition_BeenHitByWhipInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_HoverPhase(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_HitPoints(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+void *Condition_HitPointsInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_OnDynamicGrapple(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *argument);
+void *Condition_OnDynamicGrappleInit(AISYS_s *sys, char *name,
+                                     AISCRIPT_s *script);
+f32 Condition_OnGrapple(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+void *Condition_OnGrappleInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_EitherPlayerOnLedge(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char *str,
+                                  void *argument);
+void *Condition_EitherPlayerOnLedgeInit(AISYS_s *sys, char *name,
+                                        AISCRIPT_s *script);
+f32 Condition_XPos(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char *str, void *argument);
+void *Condition_XYZPosInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_YPos(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char *str, void *argument);
+f32 Condition_ZPos(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char *str, void *argument);
+f32 Condition_PlayerXPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *data);
+f32 Condition_PlayerYPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *data);
+f32 Condition_PlayerZPos(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *data);
+f32 Condition_CollidingWithOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str,
+                                    void *argument);
+f32 Condition_CollidingWithObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char *str, void *data);
+f32 Condition_Colliding(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *data);
+f32 Condition_ObstacleAtStart(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_ObstacleInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_ObstacleAtEnd(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_ObstaclePlaying(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_ObstaclePlayingInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+void *Condition_GizSpecialInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_ObstacleLockedOpen(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+void *Condition_ObstacleOpenedByPlayerInit(AISYS_s *sys, char *name,
+                                           AISCRIPT_s *script);
+f32 Condition_ObstacleLockedShut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_ForceAtStart(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+void *Condition_ForceInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_ForceAtEnd(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_ObstacleOpenedByPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                     AIPACKET_s *packet, char *str,
+                                     void *argument);
+f32 Condition_ObstacleOpenedByEitherPlayer(AISYS_s *sys,
+                                           AISCRIPTPROCESS_s *process,
+                                           AIPACKET_s *packet, char *str,
+                                           void *argument);
+f32 Condition_NearestPartyRangeToOrigin(AISYS_s *sys,
+                                        AISCRIPTPROCESS_s *process,
+                                        AIPACKET_s *packet, char *str,
+                                        void *data);
+f32 Condition_AnimationFinished(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *argument);
+void *Condition_AnimationFinishedInit(AISYS_s *sys, char *name,
+                                      AISCRIPT_s *script);
+f32 Condition_LeverActive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+void *Condition_LeverActiveInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_EitherPlayerPullingLever(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                       AIPACKET_s *packet, char *str,
+                                       void *argument);
+f32 Condition_EitherPlayerUsingPanel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                     AIPACKET_s *packet, char *str,
+                                     void *argument);
+f32 Condition_EitherPlayerUsingTechno(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                      AIPACKET_s *packet, char *str,
+                                      void *argument);
+f32 Condition_EitherPlayerWearingHelmet(AISYS_s *sys,
+                                        AISCRIPTPROCESS_s *process,
+                                        AIPACKET_s *packet, char *str,
+                                        void *argument);
+f32 Condition_PartyUnderCover(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *data);
+f32 Condition_NumBaddiesThatCanSeePlayers(AISYS_s *sys,
+                                          AISCRIPTPROCESS_s *process,
+                                          AIPACKET_s *packet, char *str,
+                                          void *data);
+f32 Condition_PlayerUsingForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *argument);
+void *Condition_UsingForceInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_EitherPlayerUsingForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                     AIPACKET_s *packet, char *str,
+                                     void *argument);
+f32 Condition_UsingForce(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OnForcePlatform(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_OnForcePlatformInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_PlayerOnForcePlatform(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str,
+                                    void *argument);
+f32 Condition_EitherPlayerOnForcePlatform(AISYS_s *sys,
+                                          AISCRIPTPROCESS_s *process,
+                                          AIPACKET_s *packet, char *str,
+                                          void *argument);
+f32 Condition_ForceBeingUsed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_ForcePushing(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+void *Condition_ForcePushingInit(AISYS_s *system, char *name,
+                                 AISCRIPT_s *script);
+f32 Condition_TurretAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+void *Condition_TurretAliveInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_PlayerDeflectingPart(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str, void *data);
+f32 Condition_ForceComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+void *Condition_ForceCompleteInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_ForceFinished(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_BuildItComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_BuildItCompleteInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_DigComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+void *Condition_DigCompleteInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_BlowupBlownup(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+void *Condition_BlowupInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_BlowupBeenPickedUp(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+void *Condition_BlowupBeenPickedUpInit(AISYS_s *sys, char *name,
+                                       AISCRIPT_s *script);
+f32 Condition_IAmA(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char *str, void *argument);
+void *Condition_IAmAInit(AISYS_s *system, char *name, AISCRIPT_s *script);
+f32 Condition_OpponentIsA(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+void *Condition_OpponentIsAInit(AISYS_s *system, char *name,
+                                AISCRIPT_s *script);
+f32 Condition_OpponentIsAThreat(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_OpponentJustPickedUpWeapon(AISYS_s *sys,
+                                         AISCRIPTPROCESS_s *process,
+                                         AIPACKET_s *packet, char *str,
+                                         void *argument);
+f32 Condition_BeenHitBy(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *data);
+i32 Condition_BeenHitByInit(AISYS_s *sys, char *str, AISCRIPT_s *script);
+f32 Condition_BeenHitByNamedObj(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *data);
+void *Condition_BeenHitByNamedObjInit(AISYS_s *sys, char *name,
+                                      AISCRIPT_s *script);
+f32 Condition_IAmAGoody(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *data);
+f32 Condition_IAmABaddy(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *data);
+f32 Condition_IAmANeutral(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *data);
+f32 Condition_IAmAGoodieBaddie(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *data);
+f32 Condition_IAmAPartyCharacter(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *data);
+f32 Condition_EitherPlayerIs(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+void *Condition_EitherPlayerIsInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_Player1Is(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Player2Is(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_IsSetAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+void *Condition_IsSetAliveInit(AISYS_s *sys, char *arg, AISCRIPT_s *script);
+f32 Condition_NumInSetAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Context(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char *str, void *data);
+f32 Condition_InContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+i32 Condition_InContextInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_EitherPlayerInContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str,
+                                    void *argument);
+f32 Condition_OpponentContext(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_InLayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char *str, void *argument);
+i32 Condition_InLayerInit(AISYS_s *sys, char *str, AISCRIPT_s *script);
+f32 Condition_OpponentInLayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Player2Active(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *data);
+f32 Condition_NumBaddies(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *data);
+void *Condition_NumBaddiesInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_NumForceObjects(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *data);
+void *Condition_NumForceObjectsInit(AISYS_s *system, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_BeenToLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *void_arg);
+void *Condition_BeenToLevelInit(AISYS_s *system, char *arg, AISCRIPT_s *script);
+f32 Condition_LastLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+void *Condition_LastLevelInit(AISYS_s *system, char *name, AISCRIPT_s *script);
+f32 Condition_Message(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char *str, void *argument);
+void *Condition_MessageInit(AISYS_s *system, char *name, AISCRIPT_s *script);
+f32 Condition_ScriptParam(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+void *Condition_ScriptParamInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_CutSceneStarted(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_CutSceneStartedInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_CutSceneFinished(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *argument);
+void *Condition_CutSceneFinishedInit(AISYS_s *sys, char *name,
+                                     AISCRIPT_s *script);
+f32 Condition_CutSceneExists(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+void *Condition_CutSceneExistsInit(AISYS_s *sys, char *name,
+                                   AISCRIPT_s *script);
+f32 Condition_PlayerInSock(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+void *Condition_PlayerInSockInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_CutScenePlaying(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_CutScenePlayingInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_RigidAnimFrame(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+void *Condition_RigidAnimFrameInit(AISYS_s *sys, char *name,
+                                   AISCRIPT_s *script);
+f32 Condition_SockDistanceToPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str, void *data);
+f32 Condition_SockDistanceToOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                     AIPACKET_s *packet, char *str, void *data);
+f32 Condition_SockXDistanceToPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str, void *data);
+f32 Condition_PlayerDistanceAlongSock(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                      AIPACKET_s *packet, char *str,
+                                      void *data);
+f32 Condition_FurthestPlayerDistanceAlongSock(AISYS_s *sys,
+                                              AISCRIPTPROCESS_s *process,
+                                              AIPACKET_s *packet, char *str,
+                                              void *data);
+f32 Condition_FinishedSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *data);
+f32 Condition_CurrentHintId(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *data);
+f32 Condition_HintAvailable(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+void *Condition_HintAvailableInit(AISYS_s *sys, char *argument,
+                                  AISCRIPT_s *script);
+f32 Condition_HintComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Freeplay(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char *str, void *data);
+f32 Condition_MissionMode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *data);
+f32 Condition_MissionWon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *data);
+f32 Condition_ChallengeMode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *data);
+f32 Condition_PSP(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                  char *str, void *data);
+f32 Condition_PS2(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                  char *str, void *data);
+f32 Condition_AIOverrideControl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *argument);
+void *Condition_AIOverrideControlInit(AISYS_s *sys, char *arg,
+                                      AISCRIPT_s *script);
+f32 Condition_BoltsDontGetDeflectedBack(AISYS_s *sys,
+                                        AISCRIPTPROCESS_s *process,
+                                        AIPACKET_s *packet, char *str,
+                                        void *data);
+f32 Condition_CheatProgress(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *data);
+f32 Condition_BigJumpComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *data);
+f32 Condition_RespawnLocatorIs(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *argument);
+void *Condition_RespawnLocatorIsInit(AISYS_s *sys, char *name,
+                                     AISCRIPT_s *script);
+f32 Condition_InMiniCut(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *arg, void *data);
+f32 Condition_MaulShouldRunAway(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *data);
+f32 Condition_DropBackInTimer(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *data);
+f32 Condition_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *data);
+f32 Condition_HelpWithCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *data);
+f32 Condition_EitherPlayerPushingSpinner(AISYS_s *sys,
+                                         AISCRIPTPROCESS_s *process,
+                                         AIPACKET_s *packet, char *str,
+                                         void *argument);
+void *Condition_EitherPlayerPushingSpinnerInit(AISYS_s *sys, char *name,
+                                               AISCRIPT_s *script);
+f32 Condition_CharacterRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+void *Condition_CharacterRangeInit(AISYS_s *sys, char *name,
+                                   AISCRIPT_s *script);
+f32 Condition_BeenSpawned(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *data);
+f32 Condition_LastAttackerRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *data);
+f32 Condition_LastAttackerIsActivePlayer(AISYS_s *sys,
+                                         AISCRIPTPROCESS_s *process,
+                                         AIPACKET_s *packet, char *str,
+                                         void *argument);
+f32 Condition_PartyContainsDroids(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char *str, void *data);
+f32 Condition_CannotReachDestination(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                     AIPACKET_s *packet, char *str, void *data);
+f32 Condition_TakenOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *data);
+void *Condition_TakenOverInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_PlayerTakenOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_HelpWithCoupledTakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                      AIPACKET_s *packet, char *str,
+                                      void *data);
+f32 Condition_Player2TakenOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_EitherPlayerTakenOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str, void *data);
+f32 Condition_BeenTakenOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+void *Condition_BeenTakenOverInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_OnSpeederBike(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *data);
+void *Condition_OnSpeederBikeInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_UnderPlayerControl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+void *Condition_UnderPlayerControlInit(AISYS_s *sys, char *name,
+                                       AISCRIPT_s *script);
+f32 Condition_CharacterExists(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_CharacterExistsInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_CharacterTypeExists(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char *str, void *data);
+void *Condition_CharacterTypeExistsInit(AISYS_s *system, char *name,
+                                        AISCRIPT_s *script);
+f32 Condition_GotLocatorInSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_GotLocatorInSetInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_LocatorIsFirstInSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char *str,
+                                  void *argument);
+f32 Condition_GotOpponentLOS(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *data);
+f32 Condition_EmptyTakeOver(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *name, void *data);
+f32 Condition_HasTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *data);
+f32 Condition_TakeOverRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_TakeOverTargetInTriggerArea(AISYS_s *sys,
+                                          AISCRIPTPROCESS_s *process,
+                                          AIPACKET_s *packet, char *str,
+                                          void *data);
+void *Condition_TakeOverTargetInTriggerAreaInit(AISYS_s *sys, char *name,
+                                                AISCRIPT_s *script);
+f32 Condition_EitherPlayerInMyTriggerArea(AISYS_s *sys,
+                                          AISCRIPTPROCESS_s *process,
+                                          AIPACKET_s *packet, char *str,
+                                          void *data);
+f32 Condition_GotVictim(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_IsVisible(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                        AIPACKET_s *packet, char *str, void *argument);
+void *Condition_IsVisibleInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_MySet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                    AIPACKET_s *packet, char *str, void *data);
+f32 Condition_ScreenWipe(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_IAmPlayer2(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *data);
+f32 Condition_HeadTurnRestricted(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_ShopActive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_Side(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet,
+                   char *str, void *data);
+i32 Condition_SideInit(AISYS_s *sys, char *str, AISCRIPT_s *script);
+f32 Condition_NearestPartyRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                AIPACKET_s *packet, char *str, void *data);
+f32 Condition_NearestPartyXZRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                  AIPACKET_s *packet, char *str, void *data);
+f32 Condition_OpponentToPlayerRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str, void *data);
+f32 Condition_OpponentPathPosRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str, void *data);
+f32 Condition_OpponentRangeY(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *data);
+f32 Condition_GizmoOutput0(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+void *Condition_GizmoOutputInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_GizmoOutput1(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_GizmoOutput2(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_GizmoOutput3(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_GizmoVisibility(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_GizmoVisibilityInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_AngleAboutMyLocatorToPlayer(AISYS_s *sys,
+                                          AISCRIPTPROCESS_s *process,
+                                          AIPACKET_s *packet, char *str,
+                                          void *data);
+i32 Condition_AngleAboutMyLocatorToPlayerInit(AISYS_s *sys, char *str,
+                                              AISCRIPT_s *script);
+f32 Condition_AnimSpeedMul(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *data);
+f32 Condition_PickupBeenTurnedOn(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *argument);
+void *Condition_PickupBeenTurnedOnInit(AISYS_s *sys, char *name,
+                                       AISCRIPT_s *script);
+f32 Condition_FlowBoxComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_FlowBoxCompleteInit(AISYS_s *sys, char *name,
+                                    AISCRIPT_s *script);
+f32 Condition_CanHearRadio(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *data);
+f32 Condition_BeingTowed(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *data);
+f32 Condition_MusicOn(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char *str, void *data);
+f32 Condition_CharacterLoaded(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                              AIPACKET_s *packet, char *str, void *argument);
+void *Condition_CharacterLoadedInit(AISYS_s *sys, char *argument,
+                                    AISCRIPT_s *script);
+f32 Condition_AreaComplete(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+void *Condition_AreaCompleteInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_ShouldAttackOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str, void *data);
+f32 Condition_InSwamp(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char *str, void *data);
+f32 Condition_InSameTriggerAreaAsNearestPlayer(AISYS_s *sys,
+                                               AISCRIPTPROCESS_s *process,
+                                               AIPACKET_s *packet, char *str,
+                                               void *data);
+f32 Condition_NetworkGameOnGoing(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *data);
+f32 Condition_EitherPlayerSuperCarrying(AISYS_s *sys,
+                                        AISCRIPTPROCESS_s *process,
+                                        AIPACKET_s *packet, char *str,
+                                        void *data);
+void *Condition_EitherPlayerSuperCarryingInit(AISYS_s *sys, char *name,
+                                              AISCRIPT_s *script);
+f32 Condition_IsContextAnimationFinished(AISYS_s *sys,
+                                         AISCRIPTPROCESS_s *process,
+                                         AIPACKET_s *packet, char *str,
+                                         void *data);
+f32 Condition_ContextAnimationFrame(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str, void *data);
+f32 Condition_OnRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *data);
+f32 Condition_AnyPartyOnRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str, void *data);
+f32 Condition_NumberOfActiveSwords(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str, void *data);
+f32 Condition_IsCarryingPlayerItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str, void *data);
+void *Condition_IsCarryingPlayerItemInit(AISYS_s *sys, char *name,
+                                         AISCRIPT_s *script);
+f32 Condition_AnyPartyInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str, void *data);
+void *Condition_AnyPartyInTriggerAreaInit(AISYS_s *sys, char *name,
+                                          AISCRIPT_s *script);
+f32 Condition_AllPartyInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str, void *data);
+void *Condition_AllPartyInTriggerAreaInit(AISYS_s *sys, char *name,
+                                          AISCRIPT_s *script);
+f32 Condition_IAmWoozy(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                       AIPACKET_s *packet, char *str, void *data);
+f32 Condition_ImAGirl(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                      AIPACKET_s *packet, char *str, void *data);
+f32 Condition_CanGetToNode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *data);
+void *Condition_CanGetToNodeInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_PlayerCanGetToNode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *data);
+f32 Condition_GotCnxCapability(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *data);
+void *Condition_GotCnxCapabilityInit(AISYS_s *sys, char *name,
+                                     AISCRIPT_s *script);
+f32 Condition_CheckCoupled(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_HasAbility(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *data);
+f32 Condition_AlertRange(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                         AIPACKET_s *packet, char *str, void *data);
+f32 Condition_LocatorSetIs(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                           AIPACKET_s *packet, char *str, void *data);
+void *Condition_LocatorSetIsInit(AISYS_s *sys, char *name, AISCRIPT_s *script);
+f32 Condition_MindControlled(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_GoopVehicle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                          AIPACKET_s *packet, char *str, void *argument);
+f32 Condition_NotTaggableSet(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                             AIPACKET_s *packet, char *str, void *argument);
+void *Condition_NotTaggableSetInit(AISYS_s *sys, char *name,
+                                   AISCRIPT_s *script);
+f32 Condition_OpponentInSpecialMove(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                    AIPACKET_s *packet, char *str, void *data);
+f32 Condition_IAmInSpecialMove(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                               AIPACKET_s *packet, char *str, void *data);
+f32 Condition_OpponentAngle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                            AIPACKET_s *packet, char *str, void *data);
+f32 Condition_OpponentIsAVehicle(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                 AIPACKET_s *packet, char *str, void *data);
+f32 Condition_NeutralInTriggerArea(AISYS_s *sys, AISCRIPTPROCESS_s *process,
+                                   AIPACKET_s *packet, char *str, void *data);
+void *Condition_NeutralInTriggerAreaInit(AISYS_s *sys, char *name,
+                                         AISCRIPT_s *script);
+// GLOBAL: LEGOBATMAN 0x0093b148
+AICONDITIONENTRY_s g_unk0093b148[220] = {
+    {"GlynTest", Condition_GlynTest},
+    {"Debug", Condition_Debug},
+    {"Active", Condition_Active},
+    {"GotGun", Condition_GotGun},
+    {"PrefersBrawling", Condition_PrefersBrawling},
+    {"LocatorExist", Condition_LocatorExist},
+    {"LocatorSetExist", Condition_LocatorSetExist},
+    {"IsAlive", Condition_IsAlive, Condition_IsAliveInit},
+    {"IsOnScreen", Condition_IsOnScreen, Condition_IsOnScreenInit},
+    {"OffScreenTimer", Condition_OffScreenTimer, Condition_OffScreenTimerInit},
+    {"OnObject", Condition_OnObject, Condition_OnObjectInit},
+    {"OnSameObjectAsPlayer", Condition_OnSameObjectAsPlayer},
+    {"PlayerOnObject", Condition_PlayerOnObject, Condition_OnObjectInit},
+    {"EitherPlayerOnObject", Condition_EitherPlayerOnObject,
+     Condition_OnObjectInit},
+    {"EitherPlayerLocatorRangeXZ", Condition_EitherPlayerLocatorRangeXZ,
+     Batman_Condition_LocatorRangeInit},
+    {"OnGround", Condition_OnGround},
+    {"InMud", Condition_InMud},
+    {"RidingElephantInWater", Condition_PlayerOnElephantInWater,
+     Condition_RidingElephantInWaterInit},
+    {"BeenAlerted", Condition_BeenAlerted},
+    {"PlayerOnGround", Condition_PlayerOnGround},
+    {"SpawnCount", Condition_SpawnCount},
+    {"BehindCamera", Condition_BehindCamera},
+    {"LocatorOnScreen", Condition_LocatorOnScreen,
+     Condition_LocatorOnScreenInit},
+    {"Blocking", Condition_Blocking},
+    {"BeenHit", Condition_BeenHit, Condition_BeenHitInit},
+    {"BeenHitByBatarang", Condition_BeenHitByBatarang,
+     Condition_BeenHitByBatarangInit},
+    {"BeenHitByWhip", Condition_BeenHitByWhip, Condition_BeenHitByWhipInit},
+    {"HoverPhase", Condition_HoverPhase},
+    {"HitPoints", Condition_HitPoints, Condition_HitPointsInit},
+    {"OnDynamicGrapple", Condition_OnDynamicGrapple,
+     Condition_OnDynamicGrappleInit},
+    {"OnGrapple", Condition_OnGrapple, Condition_OnGrappleInit},
+    {"EitherPlayerOnLedge", Condition_EitherPlayerOnLedge,
+     Condition_EitherPlayerOnLedgeInit},
+    {"XPos", Condition_XPos, Condition_XYZPosInit},
+    {"YPos", Condition_YPos, Condition_XYZPosInit},
+    {"ZPos", Condition_ZPos, Condition_XYZPosInit},
+    {"PlayerXPos", Condition_PlayerXPos},
+    {"PlayerYPos", Condition_PlayerYPos},
+    {"PlayerZPos", Condition_PlayerZPos},
+    {"CollidingWithOpponent", Condition_CollidingWithOpponent},
+    {"CollidingWithObject", Condition_CollidingWithObject},
+    {"Colliding", Condition_Colliding},
+    {"ObstacleAtStart", Condition_ObstacleAtStart, Condition_ObstacleInit},
+    {"ObstacleAtEnd", Condition_ObstacleAtEnd, Condition_ObstacleInit},
+    {"ObstaclePlaying", Condition_ObstaclePlaying,
+     Condition_ObstaclePlayingInit},
+    {"SpecialAtStart", Condition_ObstacleAtStart, Condition_GizSpecialInit},
+    {"SpecialAtEnd", Condition_ObstacleAtEnd, Condition_GizSpecialInit},
+    {"ObstacleLockedOpen", Condition_ObstacleLockedOpen,
+     Condition_ObstacleOpenedByPlayerInit},
+    {"ObstacleLockedShut", Condition_ObstacleLockedShut,
+     Condition_ObstacleOpenedByPlayerInit},
+    {"ForceAtStart", Condition_ForceAtStart, Condition_ForceInit},
+    {"ForceAtEnd", Condition_ForceAtEnd, Condition_ForceInit},
+    {"ObstacleOpenedByPlayer", Condition_ObstacleOpenedByPlayer,
+     Condition_ObstacleOpenedByPlayerInit},
+    {"ObstacleOpenedByEitherPlayer", Condition_ObstacleOpenedByEitherPlayer,
+     Condition_ObstacleOpenedByPlayerInit},
+    {"NearestPartyRangeToOrigin", Condition_NearestPartyRangeToOrigin},
+    {"AnimationFinished", Condition_AnimationFinished,
+     Condition_AnimationFinishedInit},
+    {"LeverActive", Condition_LeverActive, Condition_LeverActiveInit},
+    {"EitherPlayerPullingLever", Condition_EitherPlayerPullingLever},
+    {"EitherPlayerUsingPanel", Condition_EitherPlayerUsingPanel},
+    {"EitherPlayerUsingTechno", Condition_EitherPlayerUsingTechno},
+    {"EitherPlayerWearingHelmet", Condition_EitherPlayerWearingHelmet},
+    {"PartyUnderCover", Condition_PartyUnderCover},
+    {"NumBaddiesThatCanSeePlayers", Condition_NumBaddiesThatCanSeePlayers},
+    {"PlayerUsingForce", Condition_PlayerUsingForce, Condition_UsingForceInit},
+    {"EitherPlayerUsingForce", Condition_EitherPlayerUsingForce,
+     Condition_UsingForceInit},
+    {"UsingForce", Condition_UsingForce, Condition_UsingForceInit},
+    {"OnForcePlatform", Condition_OnForcePlatform,
+     Condition_OnForcePlatformInit},
+    {"PlayerOnForcePlatform", Condition_PlayerOnForcePlatform,
+     Condition_OnForcePlatformInit},
+    {"EitherPlayerOnForcePlatform", Condition_EitherPlayerOnForcePlatform,
+     Condition_OnForcePlatformInit},
+    {"ForceBeingUsed", Condition_ForceBeingUsed, Condition_UsingForceInit},
+    {"ForcePushing", Condition_ForcePushing, Condition_ForcePushingInit},
+    {"TurretAlive", Condition_TurretAlive, Condition_TurretAliveInit},
+    {"PlayerDeflectingPart", Condition_PlayerDeflectingPart},
+    {"ForceComplete", Condition_ForceComplete, Condition_ForceCompleteInit},
+    {"ForceFinished", Condition_ForceFinished, Condition_ForceCompleteInit},
+    {"BuildItComplete", Condition_BuildItComplete,
+     Condition_BuildItCompleteInit},
+    {"DigComplete", Condition_DigComplete, Condition_DigCompleteInit},
+    {"BlowupBlownup", Condition_BlowupBlownup, Condition_BlowupInit},
+    {"BlowupBeenPickedUp", Condition_BlowupBeenPickedUp,
+     Condition_BlowupBeenPickedUpInit},
+    {"IAmA", Condition_IAmA, Condition_IAmAInit},
+    {"OpponentIsA", Condition_OpponentIsA, Condition_OpponentIsAInit},
+    {"OpponentIsAThreat", Condition_OpponentIsAThreat},
+    {"OpponentJustPickedUpWeapon", Condition_OpponentJustPickedUpWeapon},
+    {"BeenHitBy", Condition_BeenHitBy,
+     (void *(*)(AISYS *, char *, AISCRIPT *))Condition_BeenHitByInit},
+    {"BeenHitByNamedObj", Condition_BeenHitByNamedObj,
+     Condition_BeenHitByNamedObjInit},
+    {"IAmAGoody", Condition_IAmAGoody},
+    {"IAmABaddy", Condition_IAmABaddy},
+    {"IAmANeutral", Condition_IAmANeutral},
+    {"IAmAGoodyBaddy", Condition_IAmAGoodieBaddie},
+    {"IAmAPartyCharacter", Condition_IAmAPartyCharacter},
+    {"EitherPlayerIs", Condition_EitherPlayerIs, Condition_EitherPlayerIsInit},
+    {"Player1Is", Condition_Player1Is, Condition_EitherPlayerIsInit},
+    {"Player2Is", Condition_Player2Is, Condition_EitherPlayerIsInit},
+    {"IsSetAlive", Condition_IsSetAlive, Condition_IsSetAliveInit},
+    {"NumInSetAlive", Condition_NumInSetAlive, Condition_IsSetAliveInit},
+    {"Context", Condition_Context},
+    {"InContext", Condition_InContext,
+     (void *(*)(AISYS *, char *, AISCRIPT *))Condition_InContextInit},
+    {"EitherPlayerInContext", Condition_EitherPlayerInContext,
+     (void *(*)(AISYS *, char *, AISCRIPT *))Condition_InContextInit},
+    {"OpponentContext", Condition_OpponentContext,
+     (void *(*)(AISYS *, char *, AISCRIPT *))Condition_InContextInit},
+    {"InLayer", Condition_InLayer,
+     (void *(*)(AISYS *, char *, AISCRIPT *))Condition_InLayerInit},
+    {"OpponentInLayer", Condition_OpponentInLayer,
+     (void *(*)(AISYS *, char *, AISCRIPT *))Condition_InLayerInit},
+    {"Player2Active", Condition_Player2Active},
+    {"NumBaddies", Condition_NumBaddies, Condition_NumBaddiesInit},
+    {"NumForceObjects", Condition_NumForceObjects,
+     Condition_NumForceObjectsInit},
+    {"BeenToLevel", Condition_BeenToLevel, Condition_BeenToLevelInit},
+    {"LastLevel", Condition_LastLevel, Condition_LastLevelInit},
+    {"Message", Condition_Message, Condition_MessageInit},
+    {"ScriptParam", Condition_ScriptParam, Condition_ScriptParamInit},
+    {"CutSceneStarted", Condition_CutSceneStarted,
+     Condition_CutSceneStartedInit},
+    {"CutSceneFinished", Condition_CutSceneFinished,
+     Condition_CutSceneFinishedInit},
+    {"CutSceneExists", Condition_CutSceneExists, Condition_CutSceneExistsInit},
+    {"PlayerInSock", Condition_PlayerInSock, Condition_PlayerInSockInit},
+    {"CutScenePlaying", Condition_CutScenePlaying,
+     Condition_CutScenePlayingInit},
+    {"RigidAnimFrame", Condition_RigidAnimFrame, Condition_RigidAnimFrameInit},
+    {"SockDistanceToPlayer", Condition_SockDistanceToPlayer},
+    {"SockDistanceToOpponent", Condition_SockDistanceToOpponent},
+    {"SockXDistanceToPlayer", Condition_SockXDistanceToPlayer},
+    {"PlayerDistanceAlongSock", Condition_PlayerDistanceAlongSock},
+    {"FurthestPlayerDistanceAlongSock",
+     Condition_FurthestPlayerDistanceAlongSock},
+    {"FinishedSpline", Condition_FinishedSpline},
+    {"CurrentHintId", Condition_CurrentHintId},
+    {"HintAvailable", Condition_HintAvailable, Condition_HintAvailableInit},
+    {"HintComplete", Condition_HintComplete, Condition_HintAvailableInit},
+    {"Freeplay", Condition_Freeplay},
+    {"MissionMode", Condition_MissionMode},
+    {"MissionWon", Condition_MissionWon},
+    {"ChallengeMode", Condition_ChallengeMode},
+    {"PSP", Condition_PSP},
+    {"PS2", Condition_PS2},
+    {"AIOverrideControl", Condition_AIOverrideControl,
+     Condition_AIOverrideControlInit},
+    {"BoltsDontGetDeflectedBack", Condition_BoltsDontGetDeflectedBack},
+    {"CheatProgress", Condition_CheatProgress},
+    {"BigJumpComplete", Condition_BigJumpComplete},
+    {"RespawnLocatorIs", Condition_RespawnLocatorIs,
+     Condition_RespawnLocatorIsInit},
+    {"InMiniCut", Condition_InMiniCut},
+    {"MaulShouldRunAway", Condition_MaulShouldRunAway},
+    {"DropBackInTimer", Condition_DropBackInTimer},
+    {"HelpWithTriggers", Condition_HelpWithTriggers},
+    {"HelpWithCarry", Condition_HelpWithCarry},
+    {"EitherPlayerPushingSpinner", Condition_EitherPlayerPushingSpinner,
+     Condition_EitherPlayerPushingSpinnerInit},
+    {"CharacterRange", Condition_CharacterRange, Condition_CharacterRangeInit},
+    {"BeenSpawned", Condition_BeenSpawned},
+    {"LastAttackerRange", Condition_LastAttackerRange},
+    {"LastAttackerIsActivePlayer", Condition_LastAttackerIsActivePlayer},
+    {"PartyContainsDroids", Condition_PartyContainsDroids},
+    {"CannotReachDestination", Condition_CannotReachDestination},
+    {"TakenOver", Condition_TakenOver, Condition_TakenOverInit},
+    {"PlayerTakenOver", Condition_PlayerTakenOver},
+    {"HelpWithCoupledTakeOver", Condition_HelpWithCoupledTakeOver},
+    {"Player2TakenOver", Condition_Player2TakenOver},
+    {"EitherPlayerTakenOver", Condition_EitherPlayerTakenOver},
+    {"BeenTakenOver", Condition_BeenTakenOver, Condition_BeenTakenOverInit},
+    {"OnSpeederBike", Condition_OnSpeederBike, Condition_OnSpeederBikeInit},
+    {"UnderPlayerControl", Condition_UnderPlayerControl,
+     Condition_UnderPlayerControlInit},
+    {"CharacterExists", Condition_CharacterExists,
+     Condition_CharacterExistsInit},
+    {"CharacterTypeExists", Condition_CharacterTypeExists,
+     Condition_CharacterTypeExistsInit},
+    {"GotLocatorInSet", Condition_GotLocatorInSet,
+     Condition_GotLocatorInSetInit},
+    {"LocatorIsFirstInSet", Condition_LocatorIsFirstInSet},
+    {"GotOpponentLOS", Condition_GotOpponentLOS},
+    {"EmptyTakeOver", Condition_EmptyTakeOver},
+    {"HasTakeOverTarget", Condition_HasTakeOverTarget},
+    {"TakeOverRange", Condition_TakeOverRange},
+    {"TakeOverTargetInTriggerArea", Condition_TakeOverTargetInTriggerArea,
+     Condition_TakeOverTargetInTriggerAreaInit},
+    {"EitherPlayerInMyTriggerArea", Condition_EitherPlayerInMyTriggerArea},
+    {"GotVictim", Condition_GotVictim},
+    {"IsVisible", Condition_IsVisible, Condition_IsVisibleInit},
+    {"MySet", Condition_MySet},
+    {"ScreenWipe", Condition_ScreenWipe},
+    {"IAmPlayer2", Condition_IAmPlayer2},
+    {"HeadTurnRestricted", Condition_HeadTurnRestricted},
+    {"ShopActive", Condition_ShopActive},
+    {"Side", Condition_Side,
+     (void *(*)(AISYS *, char *, AISCRIPT *))Condition_SideInit},
+    {"NearestPartyRange", Condition_NearestPartyRange},
+    {"NearestPartyXZRange", Condition_NearestPartyXZRange},
+    {"OpponentToPlayerRange", Condition_OpponentToPlayerRange},
+    {"OpponentPathPosRange", Condition_OpponentPathPosRange},
+    {"OpponentRangeY", Condition_OpponentRangeY},
+    {"GizmoOutput0", Condition_GizmoOutput0, Condition_GizmoOutputInit},
+    {"GizmoOutput1", Condition_GizmoOutput1, Condition_GizmoOutputInit},
+    {"GizmoOutput2", Condition_GizmoOutput2, Condition_GizmoOutputInit},
+    {"GizmoOutput3", Condition_GizmoOutput3, Condition_GizmoOutputInit},
+    {"GizmoVisibility", Condition_GizmoVisibility,
+     Condition_GizmoVisibilityInit},
+    {"AngleAboutMyLocatorToPlayer", Condition_AngleAboutMyLocatorToPlayer,
+     (void *(*)(AISYS *, char *,
+                AISCRIPT *))Condition_AngleAboutMyLocatorToPlayerInit},
+    {"AnimSpeedMul", Condition_AnimSpeedMul},
+    {"PickupBeenTurnedOn", Condition_PickupBeenTurnedOn,
+     Condition_PickupBeenTurnedOnInit},
+    {"FlowBoxComplete", Condition_FlowBoxComplete,
+     Condition_FlowBoxCompleteInit},
+    {"CanHearRadio", Condition_CanHearRadio},
+    {"BeingTowed", Condition_BeingTowed},
+    {"MusicOn", Condition_MusicOn},
+    {"CharacterLoaded", Condition_CharacterLoaded,
+     Condition_CharacterLoadedInit},
+    {"AreaComplete", Condition_AreaComplete, Condition_AreaCompleteInit},
+    {"ShouldAttackOpponent", Condition_ShouldAttackOpponent},
+    {"InSwamp", Condition_InSwamp},
+    {"InSameTriggerAreaAsNearestPlayer",
+     Condition_InSameTriggerAreaAsNearestPlayer},
+    {"NetworkGameOnGoing", Condition_NetworkGameOnGoing},
+    {"EitherPlayerSuperCarrying", Condition_EitherPlayerSuperCarrying,
+     Condition_EitherPlayerSuperCarryingInit},
+    {"IsContextAnimationFinished", Condition_IsContextAnimationFinished},
+    {"ContextAnimationFrame", Condition_ContextAnimationFrame},
+    {"OnRideObject", Condition_OnRideObject},
+    {"AnyPartyOnRideObject", Condition_AnyPartyOnRideObject},
+    {"NumberOfActiveSwords", Condition_NumberOfActiveSwords},
+    {"IsCarryingPlayerItem", Condition_IsCarryingPlayerItem,
+     Condition_IsCarryingPlayerItemInit},
+    {"AnyPartyInTriggerArea", Condition_AnyPartyInTriggerArea,
+     Condition_AnyPartyInTriggerAreaInit},
+    {"AllPartyInTriggerArea", Condition_AllPartyInTriggerArea,
+     Condition_AllPartyInTriggerAreaInit},
+    {"IAmWoozy", Condition_IAmWoozy},
+    {"ImAGirl", Condition_ImAGirl},
+    {"CanGetToNode", Condition_CanGetToNode, Condition_CanGetToNodeInit},
+    {"PlayerCanGetToNode", Condition_PlayerCanGetToNode,
+     Condition_CanGetToNodeInit},
+    {"GotCnxCapability", Condition_GotCnxCapability,
+     Condition_GotCnxCapabilityInit},
+    {"CheckCoupled", Condition_CheckCoupled},
+    {"HasAbility", Condition_HasAbility},
+    {"AlertRange", Condition_AlertRange},
+    {"LocatorSetIs", Condition_LocatorSetIs, Condition_LocatorSetIsInit},
+    {"MindControlled", Condition_MindControlled},
+    {"GoopVehicle", Condition_GoopVehicle},
+    {"NotTaggableSet", Condition_NotTaggableSet, Condition_NotTaggableSetInit},
+    {"OpponentInSpecialMove", Condition_OpponentInSpecialMove},
+    {"IAmInSpecialMove", Condition_IAmInSpecialMove},
+    {"OpponentAngle", Condition_OpponentAngle},
+    {"OpponentIsAVehicle", Condition_OpponentIsAVehicle},
+    {"NeutralInTriggerArea", Condition_NeutralInTriggerArea,
+     Condition_NeutralInTriggerAreaInit}};
+struct Unk433910Obj;
+u32 Unk_00433910(void *context, Unk433910Obj *obj, u32 flags);
+struct Unk433b50Obj;
+void FUN_00433970(Unk433b50Obj *obj, NUVEC *position);
+void FUN_00433b50(Unk433b50Obj *obj, NUVEC *position);
+// GLOBAL: LEGOBATMAN 0x00937be0
+SECURITYDOORTYPE_s g_unk00937be0[3] = {
+    {"NoDoor",
+     1,
+     0,
+     {56, -1, 58, -1, 57, -1, -1, -1, -1, -1},
+     0.15f,
+     0.0f,
+     0.05f,
+     {0.0f},
+     -0.2f,
+     0.1f,
+     0,
+     0,
+     "Umbrella_Open",
+     "Umbrella_Close",
+     -1,
+     {0},
+     65535,
+     Unk_00433910,
+     (void (*)(Unk433b50Obj *, NUVEC *))FUN_00433970},
+    {"LoveHearts",
+     1,
+     0,
+     {56, -1, 59, -1, 60, -1, -1, -1, -1, -1},
+     0.15f,
+     0.0f,
+     0.05f,
+     {0.0f},
+     -0.2f,
+     0.1f,
+     0,
+     0,
+     "Umbrella_Open",
+     "Umbrella_Close",
+     -1,
+     {0},
+     65535,
+     0,
+     (void (*)(Unk433b50Obj *, NUVEC *))FUN_00433b50}};
 void *g_unk00ad6948;
-void *g_unk00ad694c;
+// GLOBAL: LEGOBATMAN 0x00ad694c
+extern i32 (*g_unk00ad694c)(i32 type, char *name);
 extern f32 default_path_heighttol;
 extern u8 AiLoadActivationDifficulty;
-u8 g_unk00ad52cc;
-u8 g_unk00ad52cd;
+// GLOBAL: LEGOBATMAN 0x00ad52cc
+extern i8 AiLoadMinimumRespawnCount;
+// GLOBAL: LEGOBATMAN 0x00ad52cd
+extern u8 AiLoadMaximumRespawnCount;
 extern f32 AiLoadMinimumRespawnTime;
 extern f32 AiLoadMaximumRespawnTime;
 void RegisterAIScriptActions(AIACTIONENTRY_s *);
@@ -2136,13 +4154,13 @@ void FUN_00447d00() {
   SetUnk00ad6960((i32)FUN_00447740);
   if (g_unk00962144 != 0) {
     g_unk00ad6948 = (void *)FUN_00447180;
-    g_unk00ad694c = (void *)FindCharItemByName;
+    g_unk00ad694c = (i32(*)(i32, char *))FindCharItemByName;
   }
   default_path_heighttol = 0.2f;
   AiLoadActivationDifficulty = 1;
-  g_unk00ad52cc = 0;
+  AiLoadMinimumRespawnCount = 0;
   AiLoadMinimumRespawnTime = 0.0f;
-  g_unk00ad52cd = 0;
+  AiLoadMaximumRespawnCount = 0;
   AiLoadMaximumRespawnTime = 0.0f;
   SetScriptErrorLevel(1);
   (*(i32 *)&g_unkac74ec) = 0;
@@ -2375,7 +4393,9 @@ struct Unk4483e0Anim {
   u8 pad0[0x5c];
   u16 index;
 };
-float g_unk009c5b50[1];
+f32 fakeanimendframe[1];
+// GLOBAL: LEGOBATMAN 0x009c5fe0
+f32 fakeanimframe[1];
 
 // FUNCTION: LEGOBATMAN 0x004483e0
 void FUN_004483e0(char *o, i32 first, i32 last) {
@@ -2417,7 +4437,7 @@ void FUN_004483e0(char *o, i32 first, i32 last) {
     }
     break;
   case 5:
-    n = (i32)g_unk009c5b50[*(i32 *)(o + 0xc)];
+    n = (i32)fakeanimendframe[*(i32 *)(o + 0xc)];
     if (n > 0x400) {
       n = 0x400;
     }
@@ -2494,7 +4514,6 @@ struct Ai448540Obstacle {
 struct GIZMOSYS_s;
 struct GIZMO_s;
 struct Giz004875b0;
-extern float g_unk009c5fe0[];
 
 // Updates which path connections the controllers have opened (saga-pc
 // AIPathCnxControlSysUpdate).
@@ -2593,11 +4612,11 @@ void FUN_00448540(Ai447fb0System *system) {
       }
       break;
     case 5:
-      end = (i32)g_unk009c5b50[controller->fake_animation_id];
+      end = (i32)fakeanimendframe[controller->fake_animation_id];
       if (end > 1024) {
         end = 1024;
       }
-      frame = (i32)g_unk009c5fe0[controller->fake_animation_id];
+      frame = (i32)fakeanimframe[controller->fake_animation_id];
       if (frame < 1) {
         frame = 1;
       } else if (frame > end) {
@@ -2723,11 +4742,12 @@ struct Unk448a10Ent {
 struct Unk448a10Row {
   Unk448a10Ent ents[17];
 };
-extern Unk448a10Row g_unk009c5b68[9];
+// GLOBAL: LEGOBATMAN 0x009c5b68
+Unk448a10Row g_unk009c5b68[8];
+// GLOBAL: LEGOBATMAN 0x0093af7c
 static i32 AtOnce_attackersPerRow = 32;
 f32 g_unk0093af80 = 0.75f;
 f32 g_unk0093af84 = 0.75f;
-i32 g_unk0093af7c = 32;
 
 // FUNCTION: LEGOBATMAN 0x00448a10
 f32 oneAtOnce_GetHoldRange(GameObject_s *owner_) {
@@ -2775,6 +4795,7 @@ void oneAtOnce_SetAttackersPerRow(i32 attackers) {
   if (attackers < 0) {
     attackers = 0;
   }
+  // GLOBAL: LEGOBATMAN 0x0093af7c
   AtOnce_attackersPerRow = attackers;
 }
 
@@ -2835,12 +4856,10 @@ struct Unk449f70Obj {
   char pad3c9[0x1648 - 0x3c9];
 };
 
-extern Unk449f70Obj *g_unk00ab364c;
-
 // FUNCTION: LEGOBATMAN 0x00449f70
 i32 FUN_00449f70() {
   i32 sum = 0;
-  Unk449f70Obj *o = g_unk00ab364c;
+  Unk449f70Obj *o = (Unk449f70Obj *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if ((o->f1fc & 1) && (o->f1f8 & 0x400) && o->f3c8 != 0xff &&
         (o->mid->inner->f13c & 0x40) == 0) {
@@ -2985,11 +5004,6 @@ struct GetNamedAISys_s {
   GetNamedAICreature_s *creatures; // 0x224
 };
 
-// GLOBAL: LEGOBATMAN 0x00ab3980
-extern GameObject_s *player;
-// GLOBAL: LEGOBATMAN 0x00ab3960
-extern GameObject_s *Player[8];
-
 extern "C" int sprintf(char *buf, const char *fmt, ...);
 
 static __forceinline GameObject_s *
@@ -3076,7 +5090,7 @@ typedef struct AIPROCESSORGIZMO_s {
 } AIPROCESSORGIZMO;
 
 // GLOBAL: LEGOBATMAN 0x0093b0a8
-extern char AIProcessor_OutputName[];
+char AIProcessor_OutputName[88] = "Processing";
 
 // FUNCTION: LEGOBATMAN 0x00448bc0
 void oneAtOnce_MaintainArray(void) {
@@ -3093,7 +5107,7 @@ void oneAtOnce_MaintainArray(void) {
   f32 distance;
 
   for (index = 0; index < HIGHGAMEOBJECT; ++index) {
-    object = &((Unk448a10Obj *)g_unk00ab364c)[index];
+    object = &((Unk448a10Obj *)Obj)[index];
     if (object == NULL || (object->flags_1fc & 1) == 0 ||
         (object->flags_1fc & 0x1000) == 0 || object->opponent == NULL ||
         (object->flags_1416 & 1) == 0) {
@@ -3361,21 +5375,17 @@ extern i16 id_DRAGBOMBAIR;
 extern i16 id_DRAGBOMBWATER;
 // GLOBAL: LEGOBATMAN 0x00ab3790
 extern nuvec_s plr_lastpos;
-// GLOBAL: LEGOBATMAN 0x00ab056c
-extern nuvec_s v000;
 // GLOBAL: LEGOBATMAN 0x00963654
 extern i32 Door_NextSock;
 extern "C++" i32 Arcade_GetMode(u32 *flags);
 // GLOBAL: LEGOBATMAN 0x009cac1c
 extern i32 g_unk009cac1c;
 extern i16 id_DRAGBOMBLAND;
-extern i16 id_DRAGBOMBBONUS2;
 // GLOBAL: LEGOBATMAN 0x009693f0
 extern i32 complexsockposition_forcesock;
 // GLOBAL: LEGOBATMAN 0x009c5a58
 extern i32 g_unk009c5a58;
 // GLOBAL: LEGOBATMAN 0x009c5b57
-extern u8 g_unk009c5b57[17];
 
 extern "C++" GameObject_s *FUN_0042d1c0(u32 idx, void *arg);
 extern "C++" void FUN_005f52c0(GameObject_s *obj, i32 current);
@@ -3431,7 +5441,7 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
   if (g_unk009cac1c != 0 &&
       (model != id_DRAGBOMBGROUND || model != id_DRAGBOMBAIR ||
        model != id_DRAGBOMBWATER || model != id_DRAGBOMBLAND ||
-       model != id_DRAGBOMBBONUS2)) {
+       model != id_DRAGBOMBSPACE)) {
     return NULL;
   }
   if (Arcade_GetMode(NULL) == 0 || (u32)model > 0x147 ||
@@ -3554,7 +5564,7 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
     object->initial_position = object->collision_position;
     plr_lastpos = object->collision_position;
     object->start_position = object->collision_position;
-    object->velocity = v000;
+    object->velocity = g_unk00ab056c.v000_2;
     GetTopBot(obj);
     GameObjectDimensions(obj);
     ResetRumble((struct RUMBLE_PACKET_RESOURCE *)(object->pad112c + 0x40));
@@ -3642,7 +5652,7 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
     object->last_safe_position = object->ai_update_position = object->position;
     if ((u32)(creature_set - 1) <= 15) {
       object->creature_set = (u8)creature_set;
-      ++g_unk009c5b57[creature_set];
+      ++aicreature_sets_alive[creature_set - 1];
     }
     object->dynamic_light_id = rtlDynamicAlloc();
     if (object->dynamic_light_id != -1) {
@@ -4105,21 +6115,21 @@ extern i32 GAMEPAD_SPECIAL; // special button
 // GLOBAL: LEGOBATMAN 0x0095f73c
 extern i32 GAMEPAD_TOGGLERIGHT; // toggle-right pad bit
 // GLOBAL: LEGOBATMAN 0x009c5fa8
-extern f32 party_follow_offsets[8];
+f32 party_follow_offsets[8];
 // GLOBAL: LEGOBATMAN 0x009c5fec
-extern i32 ai_fighting;
+i32 ai_fighting;
 // GLOBAL: LEGOBATMAN 0x009c5ff4
-i32 WALKSTEALTH;
+static i32 WALKSTEALTH;
 // GLOBAL: LEGOBATMAN 0x009c6008
-f32 timetogetlos;
+static f32 timetogetlos;
 // GLOBAL: LEGOBATMAN 0x009c600c
 extern f32 drop_back_in_timer;
 // GLOBAL: LEGOBATMAN 0x009c6010
-i32 active_neutral_count;
+static i32 active_neutral_count;
 // GLOBAL: LEGOBATMAN 0x009c6014
-i32 test_new_interaction;
+static i32 test_new_interaction;
 // GLOBAL: LEGOBATMAN 0x009c6018
-i32 debug_ignore_players;
+static i32 debug_ignore_players;
 // GLOBAL: LEGOBATMAN 0x00ad68e4
 i32 active_goody_count;
 // GLOBAL: LEGOBATMAN 0x00ad68e8
@@ -4246,7 +6256,7 @@ void FUN_00449ff0(void) {
   FUN_006a7440((AISYS_s *)GAME_AI_WORLD->ai_sys, (APIOBJECT_s *)first_player,
                (APIOBJECT_s *)second_player);
 
-  object = (GameAIObj *)g_unk00ab364c;
+  object = (GameAIObj *)Obj;
   for (index = 0; index < HIGHGAMEOBJECT; ++object, ++index) {
     if (!((object->flags_1fc & 0x1000) != 0 && object->dead == 0)) {
       continue;
@@ -4386,7 +6396,7 @@ void FUN_00449ff0(void) {
       follow_offset += GameAiPartyFollowSpacing;
     }
   }
-  object = (GameAIObj *)g_unk00ab364c;
+  object = (GameAIObj *)Obj;
   for (index = 0; index < HIGHGAMEOBJECT; ++index, ++object) {
     object->active_trigger_set = NULL;
     if ((object->flags_1fc & 1) == 0 || (object->flags_1fc & 0x1000) == 0 ||
@@ -4586,7 +6596,7 @@ void FUN_00449ff0(void) {
           }
           object->start_position = position;
           object->position = object->start_position;
-          object->velocity = v000;
+          object->velocity = g_unk00ab056c.v000_2;
           object->movement_angle = ((GameAIObj *)player)->movement_angle;
           ResetPlayerMoves((GameObject_s *)object);
           object->respawn_timer = 0.0f;
@@ -5029,7 +7039,7 @@ i32 FUN_0044c150(GameObject_s *object, TeleportNodeView *node, i32 tightrope,
   object->v80 = object->ai_owner->position;
   plr_lastpos = object->v80;
   object->v8c = object->v80;
-  object->velocity = v000;
+  object->velocity = g_unk00ab056c.v000_2;
   InitSurfaceInfo(object);
   SetObjOnSurface((GameObject_s *)object, 0);
   object->f15d4 = 0.0f;
@@ -5050,61 +7060,6 @@ GameObject_s *GetNamedGameObject(AISYS_s *sys, char *name) {
     return api->obj;
   return 0;
 }
-
-// FUNCTION: LEGOBATMAN 0x0044c960
-static i32 PartyMemberInWay(GameObject_s *object, GameObject_s *opponent) {
-  nuvec_s difference;
-  nuvec_s direction;
-  f32 target_distance;
-  f32 length;
-  f32 inverse;
-  f32 radius;
-  f32 radius_squared;
-  i32 index;
-  GameObject_s *member;
-  if ((object->flags1f8 & 5) != 0) {
-    return 0;
-  }
-  target_distance = NuVecDistSqr(&opponent->v80, &object->v80, &difference);
-  length = NuFsqrt(target_distance);
-  inverse = NuFdiv(1.0f, length);
-  NuVecScale(&direction, &difference, inverse);
-  for (index = 0; index < 8; index++) {
-    member = Player[index];
-    if (member == NULL || (member->flags1fc & 1) == 0 ||
-        (member->flags1fc & 0x1000) == 0 || member == object ||
-        member == opponent) {
-      continue;
-    }
-    if (NuVecDistSqr(&object->v80, &member->v80, &difference) <
-        target_distance) {
-      member = Player[index];
-      radius = (f32)(member->radius + 0.125);
-      radius_squared = radius * radius;
-      if (LineIntersectSphere(&object->v80, &direction, &member->v80,
-                              radius_squared, NULL) != 0) {
-        return 1;
-      }
-    }
-  }
-  return 0;
-}
-// Keeps PartyMemberInWay alive and static until its callers (0x00459330,
-// 0x00459fb0) are in this file.
-i32 Unk_InlineUser_0044c960(GameObject_s *a, GameObject_s *b, GameObject_s *c) {
-  return PartyMemberInWay(a, b) + PartyMemberInWay(a, c);
-}
-
-struct Unk44cf80A {
-  char pad0[0x10];
-  char f10;
-  char pad11[3];
-  u8 *f14;
-};
-struct Unk44cf80B {
-  char pad0[0x234];
-  char *f234;
-};
 
 i32 NuCameraClipTestSphere(nuvec_s *pos, f32 radius, numtx_s *mtx);
 
@@ -5177,92 +7132,6 @@ AILOCATOR *LocalGetRandomLocator(AILOCATOR **locators, i32 count,
     locators[selected] = NULL;
   }
   return result;
-}
-
-// FUNCTION: LEGOBATMAN 0x0044cd40
-static AILOCATOR *LocalGetNearestLocator(AILOCATOR **locators, i32 count,
-                                         f32 clip_radius, nuvec_s *position,
-                                         f32 max_distance, i32 outside_camera,
-                                         f32 max_delta_y, f32 min_delta_y) {
-  f32 nearest_distance;
-  i32 candidates[64];
-  i32 candidate_count;
-  i32 i;
-  i32 nearest;
-  AILOCATOR *result;
-  nuvec_s delta;
-  f32 distance;
-  nearest = -1;
-  candidate_count = 0;
-  result = NULL;
-  if (max_distance == 1000000000.0f) {
-    nearest_distance = 1000000000.0f;
-  } else {
-    nearest_distance = max_distance * max_distance;
-  }
-  if (count > 64) {
-    count = 64;
-  }
-  for (i = 0; i < count; ++i) {
-    if (locators[i] != NULL) {
-      if (outside_camera != 0) {
-        if (NuCameraClipTestSphere(&locators[i]->position, 0.0f,
-                                   &numtx_identity) == 0) {
-          candidates[candidate_count++] = i;
-        }
-      } else if (clip_radius > 0.0f) {
-        if (NuCameraClipTestSphere(&locators[i]->position, clip_radius,
-                                   &numtx_identity) != 0) {
-          candidates[candidate_count++] = i;
-        }
-      } else {
-        candidates[candidate_count++] = i;
-      }
-    }
-  }
-  if (candidate_count != 0) {
-    for (i = 0; i < candidate_count; ++i) {
-      distance =
-          NuVecDistSqr(position, &locators[candidates[i]]->position, &delta);
-      if ((min_delta_y == 1000000000.0f || !(delta.y < min_delta_y)) &&
-          (max_delta_y == 1000000000.0f || !(delta.y > max_delta_y)) &&
-          distance < nearest_distance) {
-        nearest_distance = distance;
-        nearest = i;
-      }
-    }
-    if (nearest != -1) {
-      result = locators[candidates[nearest]];
-      locators[candidates[nearest]] = NULL;
-    }
-  }
-  return result;
-}
-// Keeps LocalGetNearestLocator alive and static until its caller (0x00475e40)
-// is in this file.
-AILOCATOR *Unk_InlineUser_0044cd40(AILOCATOR **l, i32 n, f32 r, nuvec_s *p,
-                                   f32 d, i32 o, f32 hi, f32 lo) {
-  AILOCATOR *a = LocalGetNearestLocator(l, n, r, p, d, o, hi, lo);
-  if (a == NULL) {
-    a = LocalGetNearestLocator(l, n, r, p, d, o, hi, lo);
-  }
-  return a;
-}
-
-// FUNCTION: LEGOBATMAN 0x0044cf80
-static __declspec(noinline) char *__fastcall Unk44cf80(Unk44cf80A *a,
-                                                       Unk44cf80B *b) {
-  char *result = 0;
-  if (a && a->f10) {
-    u32 i = *a->f14;
-    result = b->f234 + i * 0x44;
-  }
-  return result;
-}
-
-// Keeps Unk44cf80 alive and static until its caller (0x476cfe) is in this file.
-char *Unk_InlineUser_0044cf80(Unk44cf80A *a, Unk44cf80B *b) {
-  return Unk44cf80(a, b);
 }
 
 // FUNCTION: LEGOBATMAN 0x0044da30
@@ -5641,9 +7510,6 @@ void *Condition_IsSetAliveInit(AISYS_s *sys, char *arg, AISCRIPT_s *script) {
   }
   return NULL;
 }
-
-// GLOBAL: LEGOBATMAN 0x009c5b58
-extern u8 aicreature_sets_alive[16];
 
 // FUNCTION: LEGOBATMAN 0x0044f570
 f32 Condition_IsSetAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -6533,13 +8399,10 @@ f32 Condition_AnyPartyOnRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-// GLOBAL: LEGOBATMAN 0x009ccafd
-extern u8 g_unk009ccafd;
-
 // FUNCTION: LEGOBATMAN 0x00452930
 f32 Condition_NumberOfActiveSwords(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                    AIPACKET_s *packet, char *str, void *data) {
-  return g_unk009ccafd;
+  return g_unk009ccafc.f_1;
 }
 
 // FUNCTION: LEGOBATMAN 0x00452950
@@ -6832,9 +8695,8 @@ void *Condition_BeenToLevelInit(AISYS_s *system, char *arg,
   return (void *)-1;
 }
 
-struct LEVELPROGRESS_s;
 // GLOBAL: LEGOBATMAN 0x009ca958
-extern LEVELPROGRESS_s *LevelProgressData;
+extern LEVELPROGRESS *LevelProgressData;
 
 // FUNCTION: LEGOBATMAN 0x0044fe20
 f32 Condition_BeenToLevel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
@@ -7183,9 +9045,6 @@ f32 Condition_MissionWon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-// GLOBAL: LEGOBATMAN 0x00ab084c
-extern i32 ChallengeMode;
-
 // FUNCTION: LEGOBATMAN 0x00450710
 f32 Condition_ChallengeMode(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *data) {
@@ -7427,8 +9286,6 @@ struct CDATA48_s {
 };
 
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x00acb820
 extern i32 CHARCOUNT;
 
@@ -8237,13 +10094,10 @@ f32 Condition_ShopActive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-// GLOBAL: LEGOBATMAN 0x00a97d70
-extern f32 FadeSysFade;
-
 // FUNCTION: LEGOBATMAN 0x004518f0
 f32 Condition_ScreenWipe(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char *str, void *argument) {
-  if (FadeSysFade > 0.0f)
+  if (g_unk00a97d6c.FadeSysFade > 0.0f)
     return 1.0f;
   return 0.0f;
 }
@@ -8686,8 +10540,6 @@ f32 Condition_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-extern GameObject_s *Player[8];
-
 // FUNCTION: LEGOBATMAN 0x00450a50
 f32 Condition_HelpWithCarry(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                             AIPACKET_s *packet, char *str, void *data) {
@@ -8965,8 +10817,6 @@ f32 Condition_GotGun(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 0.0f;
 }
 
-i32 AIPathCnxTypeFromName(char *name);
-
 // FUNCTION: LEGOBATMAN 0x004530b0
 i32 Action_SetTakeOverTarget(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                              AIPACKET_s *packet, char **params, i32 param_count,
@@ -9150,14 +11000,6 @@ i32 Action_ThrowItem(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     }
   }
   return 1;
-}
-
-// FUNCTION: LEGOBATMAN 0x00475e20
-void *Condition_GotCnxCapabilityInit(AISYS_s *sys, char *name,
-                                     AISCRIPT_s *script) {
-  if (name != NULL)
-    return (void *)AIPathCnxTypeFromName(name);
-  return NULL;
 }
 
 // Keeps the header-static copies above alive until their real callers are

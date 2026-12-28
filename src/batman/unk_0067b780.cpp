@@ -10,9 +10,9 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../gameapi/gamelib/terrain_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "../nu2api/nu3d/nucamera.h"
 
 // FUNCTION: LEGOBATMAN 0x0067b780
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -163,9 +163,6 @@ struct FadeSpecial {
 };
 i32 NuFadeObjEnabled = 1;
 FadeGrpView *NuFadeObjCurGrp;
-extern f32 FadeCamX;
-extern f32 g_nuWindCamY;
-extern f32 g_nuWindCamZ;
 
 struct FadeDispSpecial {
   u8 pad[0xc0];
@@ -197,16 +194,15 @@ struct FadeGrpFull {
   f32 fade_range;
 };
 
-extern "C" f32 ShadNorm;
-extern f32 g_unk009f7a48;
-extern f32 g_unk009f7a4c;
+// GLOBAL: LEGOBATMAN 0x009f7a44
+extern "C" nuvec_s ShadNorm;
 
 // FUNCTION: LEGOBATMAN 0x0067b920
 f32 *FUN_0067b920(f32 *out, void *pos) {
   out[1] = NewShadow((nuvec_s *)pos, 0.0f, 5.0f, 0);
-  out[0] = (f32)NuAtan2D(g_unk009f7a4c, g_unk009f7a48);
-  out[2] = -(f32)NuAtan2D(ShadNorm, NuFsqrt(g_unk009f7a4c * g_unk009f7a4c +
-                                            g_unk009f7a48 * g_unk009f7a48));
+  out[0] = (f32)NuAtan2D(ShadNorm.z, ShadNorm.y);
+  out[2] = -(f32)NuAtan2D(
+      ShadNorm.x, NuFsqrt(ShadNorm.z * ShadNorm.z + ShadNorm.y * ShadNorm.y));
   return out;
 }
 
@@ -215,9 +211,9 @@ void FUN_0067b9c0(f32 *m) {
   f32 *pos = m + 12;
   m[13] = NewShadow((nuvec_s *)pos, 0.0f, 5.0f, 0);
   f32 rot[4];
-  rot[0] = (f32)NuAtan2D(g_unk009f7a4c, g_unk009f7a48);
-  rot[2] = -(f32)NuAtan2D(ShadNorm, NuFsqrt(g_unk009f7a4c * g_unk009f7a4c +
-                                            g_unk009f7a48 * g_unk009f7a48));
+  rot[0] = (f32)NuAtan2D(ShadNorm.z, ShadNorm.y);
+  rot[2] = -(f32)NuAtan2D(
+      ShadNorm.x, NuFsqrt(ShadNorm.z * ShadNorm.z + ShadNorm.y * ShadNorm.y));
   f32 saved[4];
   saved[0] = pos[0];
   saved[1] = m[13];
@@ -326,9 +322,12 @@ extern "C" void NuFadeObjUpdateArray(nuvec_s **positions) {
   terrain = TerrainGetCur();
   for (g = 0; g < NuFadeMaxGroupsPC; ++g, ++group) {
     if (group->active) {
-      if ((group->cx - FadeCamX) * (group->cx - FadeCamX) +
-              (group->cy - g_nuWindCamY) * (group->cy - g_nuWindCamY) +
-              (group->cz - g_nuWindCamZ) * (group->cz - g_nuWindCamZ) <
+      if ((group->cx - global_camera.mtx.m30) *
+                  (group->cx - global_camera.mtx.m30) +
+              (group->cy - global_camera.mtx.m31) *
+                  (group->cy - global_camera.mtx.m31) +
+              (group->cz - global_camera.mtx.m32) *
+                  (group->cz - global_camera.mtx.m32) <
           group->cull_distance_squared) {
         group->in_range = 1;
         if (group->flags) {
@@ -406,10 +405,12 @@ void NuFadeObjDraw(void) {
         continue;
       }
       for (i = 0; i < group->count; ++i, ++matrix) {
-        distance_squared =
-            (matrix->m30 - FadeCamX) * (matrix->m30 - FadeCamX) +
-            (matrix->m31 - g_nuWindCamY) * (matrix->m31 - g_nuWindCamY) +
-            (matrix->m32 - g_nuWindCamZ) * (matrix->m32 - g_nuWindCamZ);
+        distance_squared = (matrix->m30 - global_camera.mtx.m30) *
+                               (matrix->m30 - global_camera.mtx.m30) +
+                           (matrix->m31 - global_camera.mtx.m31) *
+                               (matrix->m31 - global_camera.mtx.m31) +
+                           (matrix->m32 - global_camera.mtx.m32) *
+                               (matrix->m32 - global_camera.mtx.m32);
         if (distance_squared < far_squared) {
           if (distance_squared < near_squared) {
             matrix->m23 = 0.0f;

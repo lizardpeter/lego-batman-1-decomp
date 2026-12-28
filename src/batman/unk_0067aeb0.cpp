@@ -12,6 +12,7 @@
 #include "../nu2api/nu3d/unk_00528e10_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/pc/nufile_pc_api.h"
+#include "unk_0067aeb0_vars.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad342c
 i32 saveload_savepresent;
@@ -30,7 +31,8 @@ void Unk_InlineUser_0067aeb0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include <stdio.h>
 
-extern i32 saveload_slotcode[6];
+// GLOBAL: LEGOBATMAN 0x00ad31d0
+i32 saveload_slotcode[6];
 
 // Defined here: PCSaveSlot only matches when the array is not extern.
 // GLOBAL: LEGOBATMAN 0x00ad33f0
@@ -190,8 +192,6 @@ i32 saveloadCheckSlotsUsed(void) {
 
 #include <windows.h>
 
-static i32 statuswait;
-
 static u32 savetimer;
 
 i32 saveloadLoadSlot(i32 slot, void *buffer, i32 size);
@@ -320,8 +320,8 @@ void saveloadASLoad(i32 slot, void *buffer, i32 size) {
 // from saga-pc nu2api/socksysall.c
 // FUNCTION: LEGOBATMAN 0x0067b680
 void saveloadASCallEachFrame(void) {
-  if (statuswait != 0 && (i32)(GetTickCount() - savetimer) > 1000) {
-    statuswait = 0;
+  if (SaveloadPending != 0 && (i32)(GetTickCount() - savetimer) > 1000) {
+    SaveloadPending = 0;
     saveload_getinfo();
     saveload_status = 1;
   }

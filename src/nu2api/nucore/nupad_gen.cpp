@@ -4,11 +4,13 @@
 
 #include "nupad_gen_api.h"
 
+#include "../nu3d/nu3d_includes_vars.h"
 #include "../nufile/nufpar.h"
 #include "../nufile/nupsfile.h"
 #include "../numath/nufloat.h"
 #include "nuapi_unk.h"
 #include "nufile.h"
+#include "nufile_device.h"
 #include "numem.h"
 #include "nupad.h"
 #include "nustring.h"
@@ -22,12 +24,9 @@
 #include "../../batman/nuwin32_unk_api.h"
 #include "../../batman/pc/windows_api.h"
 #include "../../batman/unk_0051e910_api.h"
-#include "../nu3d/numoviegrab_gen_api.h"
-#include "../nu3d/nutexanm_gen_api.h"
+#include "../nu3d/nu3d_includes_api.h"
 #include "../nufile/nufpar_com_unk_api.h"
 #include "../nufile/pc/nufile_ps_unk_api.h"
-#include "../nulgt_unk_api.h"
-#include "../nuportal_unk_api.h"
 #include "bgproc_unk_api.h"
 #include "numem_unk_api.h"
 #include "nutime_unk_api.h"
@@ -602,7 +601,7 @@ typedef struct nustringbank_s {
 } NUSTRINGBANK;
 
 // GLOBAL: LEGOBATMAN 0x00b03900
-NUSTRINGBANK StringBank[3];
+static NUSTRINGBANK StringBank[3];
 // GLOBAL: LEGOBATMAN 0x0099f30c
 NUWCHAR *NuBlankString = (NUWCHAR *)" ";
 
@@ -885,7 +884,7 @@ NuFileUnk0afa0a8 g_nuFileUnk0afa0a8[20];
 // GLOBAL: LEGOBATMAN 0x00ae3f80
 NuFileUnk0ae3f80 g_nuFileUnk0ae3f80[20];
 // GLOBAL: LEGOBATMAN 0x00b00878
-NuFileUnk0b00878 g_nuFileUnk0b00878[1];
+NuFileUnk0b00878 g_nuFileUnk0b00878[0x100];
 // GLOBAL: LEGOBATMAN 0x00b038a4
 int g_nuFileUnk0b038a4;
 
@@ -933,27 +932,9 @@ void NuFileUnk006d9400(int id) {
   g_nuFileUnk0afa0a8[id - 0x400].i10 = 0;
 }
 
-struct NUFILEDEVICE {
-  int id;      // 0x0
-  int unit_id; // 0x4
-  unsigned char pad8[0x10 - 0x8];
-  char separator; // 0x10
-  unsigned char pad11[0x34 - 0x11];
-  char name[16];      // 0x34
-  int match_len;      // 0x44
-  int name_len;       // 0x48
-  char root[0x20];    // 0x4c
-  char desc[0x40];    // 0x6c
-  char app_dir[0x80]; // 0xac (saga cur_dir)
-  char sys_dir[0x80]; // 0x12c
-  char dll_dir[0x80]; // 0x1ac
-  int (*format_name_fn)(NUFILEDEVICE *device, char *dst, char *path,
-                        int size);             // 0x22c
-  int (*interrogate_fn)(NUFILEDEVICE *device); // 0x230
-};
-struct NuFileDevice_s;
+extern NUFILEDEVICE nudir_default_device_Default;
 // GLOBAL: LEGOBATMAN 0x0099f288
-extern NuFileDevice_s *g_unk0099f288;
+NUFILEDEVICE *g_unk0099f288 = &nudir_default_device_Default;
 
 // GLOBAL: LEGOBATMAN 0x00af6528
 NUFILEDEVICE devices[16];
@@ -996,7 +977,7 @@ extern "C" int NuFileGetLastError(void) { return nufile_lasterror; }
 // FUNCTION: LEGOBATMAN 0x006d2cd0
 NUFILEDEVICE *NuFileFindDevice(int id, int unit) {
   if (id == -3)
-    return ((NUFILEDEVICE *)g_unk0099f288);
+    return g_unk0099f288;
   if (id == 1 || id == 3)
     id = 2;
   for (int index = 0; index < numdevices; ++index) {
@@ -1045,31 +1026,24 @@ void DebugHandler(void) { printf("Waiting for restart...\n"); }
 int NuFileGetMediaMode(void) { return 0; }
 
 // FUNCTION: LEGOBATMAN 0x006d2e40
-NUFILEDEVICE *NuFileGetCurrentDevice(void) {
-  return ((NUFILEDEVICE *)g_unk0099f288);
-}
+NUFILEDEVICE *NuFileGetCurrentDevice(void) { return g_unk0099f288; }
 
 // FUNCTION: LEGOBATMAN 0x006d2e50
-void NuFileSetCurrentDevice(NUFILEDEVICE *device) {
-  (*(NUFILEDEVICE **)&g_unk0099f288) = device;
-}
+void NuFileSetCurrentDevice(NUFILEDEVICE *device) { g_unk0099f288 = device; }
 
 // FUNCTION: LEGOBATMAN 0x006d2e60
 int NuFileGetCurrentPath(char *dest) {
-  return ((NUFILEDEVICE *)g_unk0099f288)
-      ->format_name_fn(((NUFILEDEVICE *)g_unk0099f288), dest, "", 0x7fff);
+  return g_unk0099f288->format_name_fn(g_unk0099f288, dest, "", 0x7fff);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d2e90
 int NuFileGetCurrentSysPath(char *dest) {
-  return ((NUFILEDEVICE *)g_unk0099f288)
-      ->format_name_fn(((NUFILEDEVICE *)g_unk0099f288), dest, "", 0x7fff);
+  return g_unk0099f288->format_name_fn(g_unk0099f288, dest, "", 0x7fff);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d2ec0
 extern "C" int NuFileFormatName(char *dest, char *name, int capacity) {
-  return ((NUFILEDEVICE *)g_unk0099f288)
-      ->format_name_fn(((NUFILEDEVICE *)g_unk0099f288), dest, name, capacity);
+  return g_unk0099f288->format_name_fn(g_unk0099f288, dest, name, capacity);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d2ef0
@@ -1090,13 +1064,12 @@ void NuFileSetCurrentSysDirectory(char *path) {
   char *dest;
   char *separator = "\\";
   if (*path != '\0') {
-    NuStrCpy(((NUFILEDEVICE *)g_unk0099f288)->sys_dir, path);
-    NuStrCat(((NUFILEDEVICE *)g_unk0099f288)->sys_dir, separator);
+    NuStrCpy(g_unk0099f288->sys_dir, path);
+    NuStrCat(g_unk0099f288->sys_dir, separator);
   } else {
-    NuStrCpy(((NUFILEDEVICE *)g_unk0099f288)->sys_dir, "sys");
+    NuStrCpy(g_unk0099f288->sys_dir, "sys");
     source = iop_image_name + 5;
-    dest = ((NUFILEDEVICE *)g_unk0099f288)->sys_dir +
-           strlen(((NUFILEDEVICE *)g_unk0099f288)->sys_dir);
+    dest = g_unk0099f288->sys_dir + strlen(g_unk0099f288->sys_dir);
     while (*source != '.') {
       *dest = *source;
       ++dest;
@@ -1105,26 +1078,24 @@ void NuFileSetCurrentSysDirectory(char *path) {
     *dest++ = '\\';
     *dest = '\0';
   }
-  NuFileUpCase(((NUFILEDEVICE *)g_unk0099f288),
-               ((NUFILEDEVICE *)g_unk0099f288)->sys_dir);
+  NuFileUpCase(g_unk0099f288, g_unk0099f288->sys_dir);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d9290
 void NuFileGetCurrentDllPath(char *dest) {
-  NuStrCpy(dest, ((NUFILEDEVICE *)g_unk0099f288)->root);
-  NuStrCat(dest, ((NUFILEDEVICE *)g_unk0099f288)->dll_dir);
-  NuFileUpCase(((NUFILEDEVICE *)g_unk0099f288),
-               dest + NuStrLen(((NUFILEDEVICE *)g_unk0099f288)->root));
+  NuStrCpy(dest, g_unk0099f288->root);
+  NuStrCat(dest, g_unk0099f288->dll_dir);
+  NuFileUpCase(g_unk0099f288, dest + NuStrLen(g_unk0099f288->root));
 }
 
 // FUNCTION: LEGOBATMAN 0x006d9320
 void NuFileSetCurrentDllDirectory(char *path) {
   char *separator = "\\";
   if (*path != '\0') {
-    NuStrCpy(((NUFILEDEVICE *)g_unk0099f288)->dll_dir, path);
-    NuStrCat(((NUFILEDEVICE *)g_unk0099f288)->dll_dir, separator);
+    NuStrCpy(g_unk0099f288->dll_dir, path);
+    NuStrCat(g_unk0099f288->dll_dir, separator);
   } else {
-    ((NUFILEDEVICE *)g_unk0099f288)->dll_dir[0] = '\0';
+    g_unk0099f288->dll_dir[0] = '\0';
   }
 }
 
@@ -1213,19 +1184,16 @@ void FixFilenamePath(char *path) {
 // FUNCTION: LEGOBATMAN 0x006d9060
 NUFILEDEVICE *AddDevice(NUFILEDEVICE *device) {
   devices[numdevices] = *device;
-  NuStrCpy(devices[numdevices].app_dir,
-           ((NUFILEDEVICE *)g_unk0099f288)->app_dir);
-  NuStrCpy(devices[numdevices].sys_dir,
-           ((NUFILEDEVICE *)g_unk0099f288)->sys_dir);
-  NuStrCpy(devices[numdevices].dll_dir,
-           ((NUFILEDEVICE *)g_unk0099f288)->dll_dir);
+  NuStrCpy(devices[numdevices].app_dir, g_unk0099f288->app_dir);
+  NuStrCpy(devices[numdevices].sys_dir, g_unk0099f288->sys_dir);
+  NuStrCpy(devices[numdevices].dll_dir, g_unk0099f288->dll_dir);
   ++numdevices;
   return &devices[numdevices - 1];
 }
 
 // FUNCTION: LEGOBATMAN 0x006d9130
 extern "C" void NuFileGetAppDirectory(char *dest) {
-  NuStrCpy(dest, ((NUFILEDEVICE *)g_unk0099f288)->app_dir);
+  NuStrCpy(dest, g_unk0099f288->app_dir);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d9160
@@ -1233,13 +1201,13 @@ extern "C" void NuFileSetAppDirectory(char *path) {
   int length;
   char separator[2] = "\\";
   if (*path != '\0') {
-    length = NuStrCpy(((NUFILEDEVICE *)g_unk0099f288)->app_dir, path);
+    length = NuStrCpy(g_unk0099f288->app_dir, path);
     if (length != 0 && path[length - 1] != '\\' && path[length - 1] != '/') {
-      separator[0] = ((NUFILEDEVICE *)g_unk0099f288)->separator;
-      NuStrCat(((NUFILEDEVICE *)g_unk0099f288)->app_dir, separator);
+      separator[0] = g_unk0099f288->separator;
+      NuStrCat(g_unk0099f288->app_dir, separator);
     }
   } else {
-    ((NUFILEDEVICE *)g_unk0099f288)->app_dir[0] = '\0';
+    g_unk0099f288->app_dir[0] = '\0';
   }
 }
 
@@ -2182,7 +2150,7 @@ __int64 NuDatFileSeek(int file, __int64 offset, int whence) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad7640
-int file_criticalsection;
+static int file_criticalsection;
 // GLOBAL: LEGOBATMAN 0x00b00854
 static volatile NuFileUnk0ae3f80 *unpack_file_info;
 // GLOBAL: LEGOBATMAN 0x00af90b4
@@ -2193,11 +2161,11 @@ static volatile __int64 unpack_file_pos;
 static int decode_buffer_left;
 // Buffer sizes unknown (saga's 0x40000 would overlap neighbouring globals).
 // GLOBAL: LEGOBATMAN 0x00ae4558
-static char decode_buffer[0x10000];
+static char decode_buffer[0x8000];
 // GLOBAL: LEGOBATMAN 0x00ae434c
 static int decode_buffer_pos;
 // GLOBAL: LEGOBATMAN 0x00ad7648
-static char read_buffer[0xc000];
+static char read_buffer[0x8000];
 // GLOBAL: LEGOBATMAN 0x00af886c
 static volatile int read_buffer_size;
 // GLOBAL: LEGOBATMAN 0x00afa23c
@@ -2813,7 +2781,7 @@ static void NuFreeFPar(NUFPAR *parser) { parser->file_buf = NULL; }
 extern "C" void NuFParClose(NUFPAR *parser) { NuFreeFPar(parser); }
 
 // Static: NuFParGetWordW keeps line_pos in a register across the store. So
-// nufile/nufpar_unk.cpp (extern old_line_pos) belongs in this TU.
+// nufile/nupad_gen.cpp (extern old_line_pos) belongs in this TU.
 // GLOBAL: LEGOBATMAN 0x00ae4344
 static int old_line_pos;
 
@@ -3116,7 +3084,7 @@ int NuFileOpenDF(char *filepath, int mode, NUDATHDR *header, int quiet) {
       if (file_handle != 0)
         return file_handle;
     }
-    device = ((NUFILEDEVICE *)g_unk0099f288);
+    device = g_unk0099f288;
   }
 
   device->format_name_fn(device, buf, filepath, 0x100);
@@ -3643,9 +3611,6 @@ static __forceinline __int64 NuDatFileSeekStart(int file, __int64 offset) {
   return info->i10;
 }
 
-// GLOBAL: LEGOBATMAN 0x00b03898
-int g_nuDatUnk0b03898;
-
 // FUNCTION: LEGOBATMAN 0x006deec0
 NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
   char name[256];
@@ -3666,11 +3631,11 @@ NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
       while (NuFileStatus(file) != 0) {
       }
     }
-    if (g_nuDatUnk0b03898 != 0)
-      NuFileSeek(file, g_nuDatUnk0b03898, 0);
+    if (datsys_offset != 0)
+      NuFileSeek(file, datsys_offset, 0);
     while (NuFileRead(file, read_buf, 8) < 0) {
       Unk_006d24d0();
-      while (NuFileSeekStart(file, g_nuDatUnk0b03898) < 0)
+      while (NuFileSeekStart(file, datsys_offset) < 0)
         Unk_006d24d0();
     }
     if (mode == 3) {
@@ -3680,16 +3645,14 @@ NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
     offset = read_buf[0];
     if (offset < 0)
       offset *= -0x100;
-    offset += g_nuDatUnk0b03898;
+    offset += datsys_offset;
     while (NuFileSeekStart(file, offset) < 0)
       Unk_006d24d0();
     if (mode == 3) {
       while (NuFileStatus(file) != 0) {
       }
     }
-    ((NUFILEDEVICE *)g_unk0099f288)
-        ->format_name_fn(((NUFILEDEVICE *)g_unk0099f288), name, filepath,
-                         0x100);
+    g_unk0099f288->format_name_fn(g_unk0099f288, name, filepath, 0x100);
     len = (NuStrLen(name) + 0x10) & ~0xf;
     size = read_buf[1] + len + sizeof(NUDATHDR);
     if (buf != NULL) {
@@ -3813,8 +3776,6 @@ class InstSurfSlots {
 public:
   void Reset();
 };
-// GLOBAL: LEGOBATMAN 0x029e6380
-extern InstSurfSlots nuspecial_shadow_manager;
 
 // GLOBAL: LEGOBATMAN 0x0099f2a8
 static f32 g_configMsgTime = 6.0f;
@@ -3924,7 +3885,7 @@ f32 NuFrameEnd(void) {
   if (nu2api_paused == 0.0f)
     nuapi.unk4c += nuapi.frametime;
   NuScreenDump();
-  nuspecial_shadow_manager.Reset();
+  (*(InstSurfSlots *)&g_unk029e6380).Reset();
   return nuapi.frametime;
 }
 
@@ -4244,7 +4205,7 @@ typedef struct _nugenericpad_s {
 // GLOBAL: LEGOBATMAN 0x00b038c9
 extern char UseCorrectDeadZoning;
 // GLOBAL: LEGOBATMAN 0x0099f2ac
-float ramp_rate = 0.1f;
+static float ramp_rate = 0.1f;
 
 // FUNCTION: LEGOBATMAN 0x006d55b0
 static void DeadZoneValueXYProper(int *x_value, int *y_value, int deadzone) {
@@ -4493,7 +4454,7 @@ void NuPadMapPortToPS2Port(int pad, int port) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0099f2e0
-short PlayerLastPort[4] = {-1, -1, -1, -1};
+short PlayerLastPort[8] = {-1, -1, -1, -1, -1, -1, -1, -1};
 
 // FUNCTION: LEGOBATMAN 0x006d5d00
 extern "C" void NuPadMapPlayerToPort(int player, int port) {
@@ -8423,3 +8384,255 @@ int Unk006de9e0(int file, void *buf, int size, int offset) {
 
 // GLOBAL: LEGOBATMAN 0x0099f290
 char *rdp_multichar_tokens = (char *)&rdp_default_multichar_tokens;
+
+// nu2api/nufile/nupad_gen.cpp: placed by tools/new.py; file name unproven.
+
+#include "nufile.h"
+#include "nustring.h"
+#include "../nufile/nufpar.h"
+
+typedef u16 NUWCHAR16;
+
+// NuFParGetWord (0x006da8d0) is in nucore/nupad_gen.cpp.
+
+// FUNCTION: LEGOBATMAN 0x006daa40
+extern "C" f32 NuFParGetFloat(NUFPAR *parser) {
+  char buf[64];
+
+  NuFParGetWord(parser);
+  if (parser->is_utf16) {
+    NuUnicodeToAscii(buf, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    char *dst = buf;
+    char *src = parser->word_buf;
+    if (src != 0) {
+      while (*src != '\0') {
+        *dst++ = *src++;
+      }
+    }
+    *dst = '\0';
+  }
+
+  if (buf[0] != '\0') {
+    return NuAToF(buf);
+  } else {
+    return 0.0f;
+  }
+}
+
+// FUNCTION: LEGOBATMAN 0x006daae0
+void NuFParGetOptionalFloat(NUFPAR *parser, f32 *value) {
+  char buf[64];
+
+  NuFParGetWord(parser);
+  if (parser->is_utf16) {
+    NuUnicodeToAscii(buf, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    char *dst = buf;
+    char *src = parser->word_buf;
+    if (src != 0) {
+      while (*src != '\0') {
+        *dst++ = *src++;
+      }
+    }
+    *dst = '\0';
+  }
+  if (value != 0 && buf[0] != '\0') {
+    *value = NuAToF(buf);
+    if (*value == 0.0f)
+      parser->line_pos = old_line_pos;
+  }
+}
+
+// FUNCTION: LEGOBATMAN 0x006daba0
+void NuFParGetOptionalFloat2(NUFPAR *parser, f32 *value) {
+  NuFParGetWord(parser);
+  if (value != 0 && parser->word_buf[0] >= '0' && parser->word_buf[0] <= '9')
+    *value = NuAToF(parser->word_buf);
+  else
+    parser->line_pos = old_line_pos;
+}
+
+// FUNCTION: LEGOBATMAN 0x006dabf0
+void NuFParGetOptionalInt(NUFPAR *parser, i32 *value) {
+  char buf[64];
+
+  NuFParGetWord(parser);
+  if (parser->is_utf16) {
+    NuUnicodeToAscii(buf, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    char *dst = buf;
+    char *src = parser->word_buf;
+    if (src != 0) {
+      while (*src != '\0') {
+        *dst++ = *src++;
+      }
+    }
+    *dst = '\0';
+  }
+  if (value != 0 && buf[0] != '\0') {
+    *value = NuAToI(buf);
+    if (*value == 0)
+      parser->line_pos = old_line_pos;
+  }
+}
+
+typedef i32 NUFILE;
+
+i32 NuHexStringToI(char *string);
+
+// FUNCTION: LEGOBATMAN 0x006dd060
+extern "C" i32 NuFParGetInt(NUFPAR *parser) {
+  char buf[64];
+
+  NuFParGetWord(parser);
+  if (parser->is_utf16) {
+    NuUnicodeToAscii(buf, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    char *dst = buf;
+    char *src = parser->word_buf;
+    if (src != 0) {
+      while (*src != '\0') {
+        *dst++ = *src++;
+      }
+    }
+    *dst = '\0';
+  }
+
+  if (buf[0] != '\0') {
+    if (buf[0] == '$') {
+      return NuHexStringToI(buf + 1);
+    } else if (buf[0] == '0' && (buf[1] == 'x' || buf[1] == 'X')) {
+      return NuHexStringToI(buf + 2);
+    } else {
+      return NuAToI(buf);
+    }
+  } else {
+    return 0;
+  }
+}
+
+typedef void nufpcomfn(NUFPAR *parser);
+
+// NuStrCpy (nucore/nupad_gen.cpp), which the original inlines here.
+static __forceinline i32 NuStrCpyInline(char *dst, const char *src) {
+  char *dst_start = dst;
+
+  if (src != 0) {
+    while (*src != '\0') {
+      *dst = *src;
+      dst++;
+      src++;
+    }
+  }
+
+  *dst = '\0';
+  return dst - dst_start;
+}
+
+// GLOBAL: LEGOBATMAN 0x00b038c0
+extern nufpcomfn *fnInterpreterError;
+
+// FUNCTION: LEGOBATMAN 0x006dd2d0
+extern "C" i32 NuFParInterpretWord(NUFPAR *parser) {
+  char buffer[64];
+  i32 index;
+  NUFPCOMJMP *commands;
+
+  if (parser->is_utf16 != 0) {
+    NuUnicodeToAscii(buffer, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    NuStrCpyInline(buffer, parser->word_buf);
+  }
+  if (buffer[0] == '\0') {
+    return 0;
+  }
+  if (buffer[0] == ';') {
+    return 0;
+  }
+
+  if (parser->command_pos >= 0) {
+    commands = (NUFPCOMJMP *)parser->jump_ctx[parser->command_pos];
+    for (index = 0; commands[index].fn_name != 0; index++) {
+      if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+        commands[index].fn(parser);
+        return 1;
+      }
+    }
+    if (parser->jump_ctx2[parser->command_pos] != 0) {
+      commands = (NUFPCOMJMP *)parser->jump_ctx2[parser->command_pos];
+      for (index = 0; commands[index].fn_name != 0; index++) {
+        if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+          commands[index].fn(parser);
+          return 1;
+        }
+      }
+    }
+  }
+
+  if (fnInterpreterError != 0) {
+    fnInterpreterError(parser);
+  }
+  return 0;
+}
+
+// FUNCTION: LEGOBATMAN 0x006dd430
+i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx) {
+  char buffer[64];
+  i32 index;
+  NUFPCOMJUMP *commands;
+
+  if (parser->is_utf16 != 0) {
+    NuUnicodeToAscii(buffer, (NUWCHAR16 *)parser->word_buf);
+  } else {
+    NuStrCpyInline(buffer, parser->word_buf);
+  }
+  if (buffer[0] == '\0') {
+    return 0;
+  }
+  if (buffer[0] == ';') {
+    return 0;
+  }
+
+  if (parser->command_pos >= 0) {
+    commands = parser->jump_ctx[parser->command_pos];
+    for (index = 0; commands[index].fn_name != 0; index++) {
+      if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+        commands[index].fn(parser, ctx);
+        return 1;
+      }
+    }
+    if (parser->jump_ctx2[parser->command_pos] != 0) {
+      commands = parser->jump_ctx2[parser->command_pos];
+      for (index = 0; commands[index].fn_name != 0; index++) {
+        if (NuStrICmp(commands[index].fn_name, buffer) == 0) {
+          commands[index].fn(parser, ctx);
+          return 1;
+        }
+      }
+    }
+  }
+
+  if (fnInterpreterError != 0) {
+    fnInterpreterError(parser);
+  }
+  return 0;
+}
+
+// FUNCTION: LEGOBATMAN 0x006dfc60
+extern "C" NUFPAR *NuFParCreateMem(char *name, char *buffer, i32 bufferSize) {
+  if (bufferSize != 0 && buffer != 0) {
+    NUFILE file_handle = NuMemFileOpen(buffer, bufferSize, 0);
+    if (file_handle != 0) {
+      NUFPAR *parser = NuFParOpen(file_handle);
+      if (parser != 0) {
+        NuStrCpy(parser->file_name, name);
+        return parser;
+      }
+
+      NuFileClose(file_handle);
+    }
+  }
+
+  return 0;
+}

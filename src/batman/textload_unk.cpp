@@ -7,7 +7,6 @@
 #include "../nu2api/nufile/nufpar.h"
 
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
 
 i32 NuFParGetLineW(NUFPAR *parser);
 i32 NuFParGetWordW(NUFPAR *parser);

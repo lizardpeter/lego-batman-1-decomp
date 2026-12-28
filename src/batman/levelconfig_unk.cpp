@@ -6,7 +6,7 @@
 #include "batman_types.h"
 #include "leveldata_unk.h"
 
-#include "../nu2api/nufile/nufpar_unk_api.h"
+#include "../nu2api/nucore/nupad_gen_api.h"
 
 typedef struct nufpar_s NUFPAR;
 

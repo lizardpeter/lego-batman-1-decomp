@@ -10,12 +10,13 @@
 #include "../gameapi/gamepads_unk_api.h"
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
 #include "aiconditions_unk_api.h"
 #include "unk_00415b90_api.h"
 #include "unk_004395a0_api.h"
+#include "unk_004e26d0_vars.h"
 
 // FUNCTION: LEGOBATMAN 0x004e26d0
 static f32 NuSinApprox(i32 angle);
@@ -33,12 +34,12 @@ void Unk_InlineUser_004e26d0(f32 *v, f32 a, i32 i) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009ccafc
-extern char g_Unk_009ccafc_bytes[2];
+Unk_009ccafc_s g_unk009ccafc;
 
 // FUNCTION: LEGOBATMAN 0x004e27f0
 void Unk_Shift_004e27f0(void) {
-  g_Unk_009ccafc_bytes[0] = g_Unk_009ccafc_bytes[1];
-  g_Unk_009ccafc_bytes[1] = 0;
+  g_unk009ccafc.f_0_2[0] = g_unk009ccafc.f_0_2[1];
+  g_unk009ccafc.f_0_2[1] = 0;
 }
 
 #ifndef NULL
@@ -308,7 +309,7 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
   }
   u64 fl = *(u64 *)(desc + 0x30);
   if ((fl & 0x2000000) != 0) {
-    g_Unk_009ccafc_bytes[1]++;
+    g_unk009ccafc.f_0_2[1]++;
     return;
   }
   if ((fl & 0x80) == 0) {
@@ -356,9 +357,8 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
 // FUNCTION: LEGOBATMAN 0x004e3370
 int Unk_ReturnZero_004e3370() { return 0; }
 
-extern short g_Unk_009ccafc;
 // FUNCTION: LEGOBATMAN 0x004e27e0
-void Unk_ClearShort_004e27e0(void) { g_Unk_009ccafc = 0; }
+void Unk_ClearShort_004e27e0(void) { g_unk009ccafc.f_0 = 0; }
 
 // FUNCTION: LEGOBATMAN 0x004e3380
 i32 Unk_004e3380(void) { return 0; }

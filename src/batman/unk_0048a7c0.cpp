@@ -5,6 +5,8 @@
 
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/gizmo_unk.h"
+#include "../gameapi/gizmoblowups_unk_vars.h"
+#include "../gameapi/unk_005b6c50_vars.h"
 #include "../nu2api/nucore/nustring.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
@@ -17,7 +19,8 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "levels_unk_vars.h"
 #include "move_unk_api.h"
 #include "unk_004ff120_api.h"
 
@@ -272,13 +275,11 @@ void Unk_0048ae60(char *obstacle, i32 on) {
   }
 }
 
-extern void (*g_unk00ab06d8)(void *world, void *obstacle);
 extern void (*g_unk00ab06e4)(void *world, void *obstacle);
 
 void FUN_005d4480(struct FancyView_005d4480 *v, struct nuvec_s *pos, f32 scale);
 extern WORLDINFO_s *WORLD;
 extern f32 AreaPickupScale;
-extern const f32 g_unk00960c94;
 extern i8 g_unk009ce749;
 
 // GLOBAL: LEGOBATMAN 0x0093648c
@@ -291,7 +292,6 @@ extern u16 g_unk009364c4;
 extern u16 g_unk00936548;
 // GLOBAL: LEGOBATMAN 0x009ca128
 struct GIZOBSTACLE_s;
-extern GIZOBSTACLE_s *g_fa0;
 // GLOBAL: LEGOBATMAN 0x009ca854
 extern void *g_unk009ca854;
 struct JObj;
@@ -315,7 +315,7 @@ static i32 Unk_0048aea0(char *obstacle, char *object, u8 *state) {
     return 0;
   }
   if (*(i32 *)(((char *)WORLD) + 0x12c) == ((i32)g_unk009ca854) &&
-      (i32)obstacle == ((i32 *)&g_fa0)[0] && ((i32)g_unk009cf40c) == 0)
+      (i32)obstacle == ((i32 *)&g_fa0.f_0[0])[0] && ((i32)g_unk009cf40c) == 0)
     return 0;
   if (flags & 0x100)
     return *(u16 *)(object + 0x15b0) != g_unk0093648c;
@@ -339,9 +339,9 @@ void Unk0048af80(void *unused, char *obj) {
     f64 scale = *(char **)(((char *)WORLD) + 0x130) != 0
                     ? *(f32 *)(*(char **)(((char *)WORLD) + 0x130) + 0xb8)
                     : AreaPickupScale;
-    char *m = (char *)AddGameMessage(g_unk00936e70, (nuvec_s *)pos,
-                                     scale * g_unk00960c94, 0, 0.0f, 0, 0x7f,
-                                     0xff, 0x10c7, 0.0f);
+    char *m = (char *)AddGameMessage(g_unk00936e6c[1], (nuvec_s *)pos,
+                                     scale * (*(const f32 *)&g_unk00960c94), 0,
+                                     0.0f, 0, 0x7f, 0xff, 0x10c7, 0.0f);
     if (m != 0) {
       *(void **)(m + 0x110) = (void *)FUN_005d4480;
       *(u8 *)(m + 0xf4) = 0;
@@ -357,7 +357,8 @@ void Unk0048af80(void *unused, char *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0048b190
 void InitObstacleCallbacks(void) {
-  g_unk00ab06d8 = (void (*)(void *, void *))Unk_0048aea0;
+  (*(void (**)(void *world, void *obstacle)) & g_unk00ab06d8) =
+      (void (*)(void *, void *))Unk_0048aea0;
   g_unk00ab06e4 = (void (*)(void *, void *))Unk0048af80;
 }
 

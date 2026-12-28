@@ -28,6 +28,8 @@ void Unk_InlineUser_005a2950(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 
 #include "gamepads_unk.h"
+// GLOBAL: LEGOBATMAN 0x00a96388
+GAMEPAD_s GamePad[64];
 
 // from saga-pc legoapi/gamepads.cpp
 // FUNCTION: LEGOBATMAN 0x005a2a40
@@ -76,6 +78,8 @@ struct PlayerObj005a2b30 {
   GAMEPAD_s *pad;
 };
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 extern f32 FRAMETIME;
 f32 g_unk00a97b9c[2];

@@ -7,10 +7,9 @@
 #include "../nu2api/numath/nutrig_unk.h"
 
 #include "../nu2api/nu3d/numtl.h"
-#include "../nu2api/nu3d/numtl_unk_api.h"
-#include "../nu2api/nu3d/pc/nutex_pc_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 
 // FUNCTION: LEGOBATMAN 0x005d77c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -37,16 +36,18 @@ struct Unk5d83f0B {
   char pad8[0xe0];
 };
 struct Unk5d83f0A;
-extern Unk5d83f0A *g_unk00ac6f68_u;
 // GLOBAL: LEGOBATMAN 0x00ac6f60
 Unk5d83f0A *g_unk00ac6f60;
 struct Unk5d7ee0Node;
 // GLOBAL: LEGOBATMAN 0x00ac6f64
 static Unk5d7ee0Node *g_unk00ac6f64 = 0;
+// GLOBAL: LEGOBATMAN 0x00ac6f50
 static Unk5d83f0B *g_unk00ac6f50;
 static int g_unk00ac6f58;
 // GLOBAL: LEGOBATMAN 0x00ac6f5c
 static Unk5d83f0B *g_unk00ac6f5c;
+// GLOBAL: LEGOBATMAN 0x00ac6f68
+static Unk5d83f0A *g_unk00ac6f68;
 
 struct Unk5d7ee0Child {
   Unk5d7ee0Child *next;
@@ -424,7 +425,7 @@ void DrawStreaks(void) {
 // FUNCTION: LEGOBATMAN 0x005d83f0
 void FUN_005d83f0(void) {
   Unk5d83f0B *b;
-  Unk5d83f0A *a = g_unk00ac6f68_u;
+  Unk5d83f0A *a = g_unk00ac6f68;
   int i;
   for (i = 0; i < 32; i++) {
     a[i].next = &a[i + 1];
@@ -448,14 +449,12 @@ void FUN_005d83f0(void) {
 }
 
 struct Unk5d83f0A;
-extern Unk5d83f0A *g_unk00ac6f68_u;
-extern u32 g_unk00ac6f50_u;
 
 // FUNCTION: LEGOBATMAN 0x005d8480
 void FUN_005d8480(u32 *cursor, void *tex, char *path) {
-  g_unk00ac6f50_u = (*cursor + 3) & 0xfffffffc;
-  (*(u32 *)&g_unk00ac6f68_u) = (g_unk00ac6f50_u + 0x7403) & 0xfffffffc;
-  *cursor = ((u32)g_unk00ac6f68_u) + 0x400;
+  g_unk00ac6f50 = (Unk5d83f0B *)((*cursor + 3) & 0xfffffffc);
+  g_unk00ac6f68 = (Unk5d83f0A *)(((u32)g_unk00ac6f50 + 0x7403) & 0xfffffffc);
+  *cursor = ((u32)g_unk00ac6f68) + 0x400;
   g_unk00ac6f6c = NuMtlCreate3D(1);
   g_unk00ac6f6c->attribs.word &= 0xfffffcff;
   g_unk00ac6f6c->attribs.word &= 0xfffff3ff;

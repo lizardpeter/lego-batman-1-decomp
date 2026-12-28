@@ -19,13 +19,11 @@
 #include "../batman/players_unk_api.h"
 #include "../batman/powerup_unk_api.h"
 #include "../batman/unk_004db8b0_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nufile/nufpar_com_unk_api.h"
-#include "../nu2api/nufile/nufpar_unk_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
+#include "gameliball_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
@@ -34,7 +32,6 @@
 #include "gamepads_unk_api.h"
 #include "gizmoblowups_unk_api.h"
 #include "playeritems_unk_api.h"
-#include "sfx_unk_api.h"
 #include "terrain_unk_api.h"
 #include "unk_005cf5c0_api.h"
 #include "unk_00603a30_api.h"
@@ -42,6 +39,7 @@
 #include "unk_006334f0_api.h"
 #include "unk_0066ddd0_api.h"
 #include "utilities_unk_api.h"
+#include "timer_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0063ae60
@@ -66,11 +64,6 @@ void Unk_0063af50(Unk0063af50Obj *obj) {
     memset(obj->fb90, 0, 0x630);
   }
 }
-
-typedef struct nufpcomjmp_s {
-  char *fn_name;
-  void (*fn)(NUFPAR *parser);
-} NUFPCOMJMP;
 
 struct GIZDIG_s {
   char name[0x10];  // 0x00
@@ -126,13 +119,21 @@ struct GIZDIGSYS_s {
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x009656e0
-i32 GizDigSFX_load_version = 99999;
+static i32 GizDigSFX_load_version = 99999;
 // GLOBAL: LEGOBATMAN 0x00aced24
-WORLDINFO_s *GizDigSFX_worldinfo;
+static WORLDINFO_s *GizDigSFX_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00aced20
-GIZDIG_s *GizDigSFX_dig;
+static GIZDIG_s *GizDigSFX_dig;
+void GizDigSFX_digname(NUFPAR *parser);
+void GizDigSFX_processsfx(NUFPAR *parser);
+void GizDigSFX_completesfx(NUFPAR *parser);
+void GizDigSFX_returnsfx(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x009656e4
-extern NUFPCOMJMP GizDigSFX_ConfigKeywords[];
+static NUFPCOMJMP GizDigSFX_ConfigKeywords[5] = {
+    {"digname", (void (*)(NUFPAR *))GizDigSFX_digname},
+    {"processsfx", (void (*)(NUFPAR *))GizDigSFX_processsfx},
+    {"completesfx", (void (*)(NUFPAR *))GizDigSFX_completesfx},
+    {"returnsfx", (void (*)(NUFPAR *))GizDigSFX_returnsfx}};
 
 // FUNCTION: LEGOBATMAN 0x0063af70
 static GIZDIG_s *GizDigFindByNameUnk0063af70(WORLDINFO_s *world, char *name) {
@@ -554,6 +555,8 @@ struct Unk0063b970Player {
 };
 
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0063b970
@@ -649,6 +652,7 @@ f32 g_unk009657c0 = 5.0f;
 f32 g_unk009657c4 = 25.0f;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
@@ -1294,8 +1298,6 @@ extern f32 FRAMETIME;
 f32 g_unk0096570c = 1.5f;
 // GLOBAL: LEGOBATMAN 0x009656d4
 f32 g_unk009656d4 = 2.0f;
-// GLOBAL: LEGOBATMAN 0x009656d8
-i32 g_unk009656d8 = -1;
 // GLOBAL: LEGOBATMAN 0x00966638
 i32 g_unk00966638 = -1;
 // GLOBAL: LEGOBATMAN 0x009622f4
@@ -1585,8 +1587,6 @@ struct Unk0063d1f0Target {
 
 // GLOBAL: LEGOBATMAN 0x00acedd8
 Unk0063d1f0Target g_unk00acedd8[384];
-// GLOBAL: LEGOBATMAN 0x00a9606c
-i32 g_unk00a9606c;
 
 extern "C" i32 TerrainPlatId(void);
 
@@ -1676,7 +1676,7 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
       }
     }
     if (oldest != NULL) {
-      object->los->queried_at[oldest->index] = g_unk00a9606c;
+      object->los->queried_at[oldest->index] = LevelTimer.update_count;
       if (oldest->dig->flags58 & 0x800) {
         object->los->clear_bits[oldest->index >> 5] &=
             ~(1u << (oldest->index & 31));

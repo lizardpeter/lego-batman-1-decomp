@@ -2,26 +2,29 @@
 #include "unk_0058b6d0_api.h"
 
 #include "../nu2api/nu3d/nu3d_types.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_vars.h"
 #include "../nu2api/nucore/numem.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numtx_identity.h"
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "edtools/edref_unk.h"
+#include "edtools/edlevelall_vars.h"
 #include "gameapi_types.h"
 #include <stdio.h>
 
 #include "../nu2api/gamelib/listman_gen_api.h"
-#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/pc/NuMovieGrab_PC_api.h"
-#include "../nu2api/nu3d/unk_00702160_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/nuportal_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "edtools/edfile_unk_api.h"
 #include "rtlhelper.h"
 #include "unk_00584780_api.h"
+#include "../nu2api/nucore/nuapi_unk.h"
+#include "../nu2api/nu3d/nucamera.h"
 
 // GLOBAL: LEGOBATMAN 0x0095e390
 RTLHelper theRTLHelper;
@@ -73,26 +76,11 @@ static void NuVecAddInline(f32 *out, f32 *a, f32 *b);
 // FUNCTION: LEGOBATMAN 0x00589030
 static void NuVecScaleInline(f32 *dst, f32 *src, f32 s);
 #include "../nu2api/numath/nuvec.h"
+#include "unk_0058b6d0_vars.h"
 void FUN_006eb080(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3,
                   nuvec_s *a4, nuvec_s *a5);
-// GLOBAL: LEGOBATMAN 0x029f1b4c
-extern nuvec_s g_credits_v;
-// GLOBAL: LEGOBATMAN 0x029f1b58
-extern nuvec_s g_unk029f1b58;
-// GLOBAL: LEGOBATMAN 0x029f1b64
-extern nuvec_s g_unk029f1b64;
-// GLOBAL: LEGOBATMAN 0x029f1b70
-extern nuvec_s g_unk029f1b70;
-// GLOBAL: LEGOBATMAN 0x029f1b7c
-extern nuvec_s g_unk029f1b7c;
-// GLOBAL: LEGOBATMAN 0x029f1b88
-extern nuvec_s g_unk029f1b88;
-// GLOBAL: LEGOBATMAN 0x029f1b94
-extern nuvec_s g_unk029f1b94;
-// GLOBAL: LEGOBATMAN 0x029f1ba0
-extern nuvec_s g_unk029f1ba0;
-// GLOBAL: LEGOBATMAN 0x029f1bac
-extern nuvec_s g_unk029f1bac;
+// GLOBAL: LEGOBATMAN 0x029f1b40
+PCGlobalLightingState_vars PCGlobalLightingState;
 // GLOBAL: LEGOBATMAN 0x029f1bb8
 nuvec_s g_unk029f1bb8;
 // GLOBAL: LEGOBATMAN 0x029f1bc4
@@ -103,21 +91,21 @@ nuvec_s g_unk029f1bd0;
 // FUNCTION: LEGOBATMAN 0x00588d90
 static void FUN_00588d90(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
                          nuvec_s *q4, nuvec_s *q5) {
-  g_credits_v = *q0;
-  g_unk029f1b58 = *q2;
-  g_unk029f1b64 = *q4;
-  g_unk029f1b70 = *q1;
-  g_unk029f1b7c = *q3;
-  g_unk029f1b88 = *q5;
+  PCGlobalLightingState.credits_v_2 = *q0;
+  PCGlobalLightingState.f_18 = *q2;
+  PCGlobalLightingState.f_24 = *q4;
+  PCGlobalLightingState.f_30 = *q1;
+  PCGlobalLightingState.f_3c = *q3;
+  PCGlobalLightingState.f_48 = *q5;
   NuRndrSetDirectionalLightsPS(q0, q1, q2, q3, q4, q5);
 }
 
 // FUNCTION: LEGOBATMAN 0x00588e50
 static void FUN_00588e50(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
                          nuvec_s *q4, nuvec_s *q5) {
-  g_unk029f1b94 = *q0;
-  g_unk029f1ba0 = *q2;
-  g_unk029f1bac = *q4;
+  PCGlobalLightingState.f_54 = *q0;
+  PCGlobalLightingState.f_60 = *q2;
+  PCGlobalLightingState.f_6c = *q4;
   g_unk029f1bb8 = *q1;
   g_unk029f1bc4 = *q3;
   g_unk029f1bd0 = *q5;
@@ -127,12 +115,9 @@ static void FUN_00588e50(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec4.h"
 
-// GLOBAL: LEGOBATMAN 0x029f1b40
-extern nuvec_s PCGlobalLightingState;
-
 // FUNCTION: LEGOBATMAN 0x00588f10
 static __declspec(noinline) i32 FUN_00588f10(nuvec_s *colour) {
-  PCGlobalLightingState = *colour;
+  PCGlobalLightingState.f_0 = *colour;
   return NuRndrSetAmbientLightPS((NUVEC *)colour);
 }
 
@@ -182,9 +167,9 @@ struct nulsthdr_s;
 struct nulnkhdr_s;
 
 // GLOBAL: LEGOBATMAN 0x00a37468
-struct nulsthdr_s *rtl_dynamic_pool;
+static struct nulsthdr_s *rtl_dynamic_pool;
 // GLOBAL: LEGOBATMAN 0x00a3746c
-int rtl_dynamic_max;
+static int rtl_dynamic_max;
 // GLOBAL: LEGOBATMAN 0x00a37470
 static int rtl_dynamic_cnt = 0;
 
@@ -635,8 +620,6 @@ void EdRefRTL::SetMemberData(void *object, i32 requested_type, void *data, i32,
   }
 }
 
-struct EdRegistry;
-extern EdRegistry theRegistry;
 struct EdRegistry {
   u32 *AddTable1cEntry(u32 a, u32 *prev, u32 b, char *name);
   void DestroyObject(struct EdClassInterface *a, void *b, i32 c, i32 d);
@@ -647,9 +630,8 @@ struct EdClass {
 
 // FUNCTION: LEGOBATMAN 0x00589920
 void __fastcall FUN_00589920(u32 *prev) {
-  EdClass *table =
-      (EdClass *)((EdRegistry *)&theRegistry)
-          ->AddTable1cEntry((u32) "Light", prev, 0x8400000, "_rtl");
+  EdClass *table = (EdClass *)theRegistry.AddTable1cEntry((u32) "Light", prev,
+                                                          0x8400000, "_rtl");
   table->AddType(
       new EdRefRTL("String", "Name", 0x80000002, 0x40, 0x10000002, 0));
   table->AddType(new EdRef("Char", "LEDFile", 0x80, 0, 0x10000100, 0, 0));
@@ -762,8 +744,6 @@ void *RTLHelper::GetNextObject(void *object) {
   }
   return 0;
 }
-
-extern EdRegistry theRegistry;
 
 // FUNCTION: LEGOBATMAN 0x0058a390
 void RTLHelper::ClearLevel(i32 pi) {
@@ -904,7 +884,7 @@ void EdRefFog::SetMemberData(void *object, i32 requested_type, void *data, i32,
 
 // FUNCTION: LEGOBATMAN 0x0058a880
 void __fastcall FUN_0058a880(u32 *prev) {
-  EdClass *table = (EdClass *)((EdRegistry *)&theRegistry)
+  EdClass *table = (EdClass *)(&theRegistry)
                        ->AddTable1cEntry((u32) "Fog", prev, 0x8400000, "_rtl");
   table->AddType(
       new EdRefFog("String", "Name", 0x80000002, 0x40, 0x10000002, 0));
@@ -1605,10 +1585,17 @@ RTL_FOG_MIGRATION *fogAlloc(void) {
 
 i32 modifier_cnt = 1;
 
-extern char **modifier_names;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0095e254
+char *modifier_names_Default = "default";
+// GLOBAL: LEGOBATMAN 0x0095e25c
+char **modifier_names = (char **)&modifier_names_Default;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x0095e250
+float modifiers_Default = 1.0f;
 // GLOBAL: LEGOBATMAN 0x0095e258
-extern f32 *modifiers;
+f32 *modifiers = (f32 *)&modifiers_Default;
 
 typedef struct RTL_DATA {                  // size 0x2ec
   struct RTL_LIGHT *directional_lights[3]; // 0x000
@@ -2084,7 +2071,9 @@ char *g_unk0095e268[16] = {"ID 0",  "ID 1",  "ID 2",  "ID 3", "ID 4",  "ID 5",
                            "ID 6",  "ID 7",  "ID 8",  "ID 9", "ID 10", "ID 11",
                            "ID 12", "ID 13", "ID 14", "ID 15"};
 // GLOBAL: LEGOBATMAN 0x0095e2a8
-extern char *g_unk0095e2a8[16];
+char *g_unk0095e2a8[16] = {"NO ID", "ID 1",  "ID 2",  "ID 3", "ID 4",  "ID 5",
+                           "ID 6",  "ID 7",  "ID 8",  "ID 9", "ID 10", "ID 11",
+                           "ID 12", "ID 13", "ID 14", "ID 15"};
 
 // from saga-pc gameapi/rtl.cpp
 // FUNCTION: LEGOBATMAN 0x0058b070
@@ -2136,18 +2125,15 @@ f32 rtltimer1adv = 2500.0f;
 
 static __inline void NuVecClear(NUVEC *v) { v->x = v->y = v->z = 0.0f; }
 
-extern "C" i32 dat_029f1b40;
-extern "C" i32 dat_029f1b44;
-extern "C" i32 dat_029f1b48;
 // FUNCTION: LEGOBATMAN 0x0058c440
 void FUN_0058c440(char *obj) {
   FUN_00588d90((nuvec_s *)(obj + 0xd4), (nuvec_s *)(obj + 0xb0),
                (nuvec_s *)(obj + 0xe0), (nuvec_s *)(obj + 0xbc),
                (nuvec_s *)(obj + 0xec), (nuvec_s *)(obj + 0xc8));
   i32 *amb = (i32 *)(obj + 0xf8);
-  dat_029f1b40 = amb[0];
-  dat_029f1b44 = amb[1];
-  dat_029f1b48 = amb[2];
+  PCGlobalLightingState.f_0_2 = amb[0];
+  PCGlobalLightingState.f_4 = amb[1];
+  PCGlobalLightingState.f_8 = amb[2];
   NuRndrSetAmbientLightPS((NUVEC *)amb);
 }
 
@@ -2165,12 +2151,8 @@ void FUN_0058c4f0(char *obj) {
   }
 }
 
-// GLOBAL: LEGOBATMAN 0x029f3d20
-extern "C" NUMTX CameraMtx;
 // GLOBAL: LEGOBATMAN 0x00969604
 extern NUVEC g_unk00969604;
-// GLOBAL: LEGOBATMAN 0x00ad3b80
-extern NUVEC4 g_unk00ad3b80;
 
 // FUNCTION: LEGOBATMAN 0x0058c560
 static void rtlCalcLights(NUVEC *position, NUMTX *rotation, f32 scale,
@@ -2232,7 +2214,7 @@ static void rtlCalcLights(NUVEC *position, NUMTX *rotation, f32 scale,
                      &lighting_data->direction[slot],
                      lighting_data->directional_lights[slot]->yaw);
         NuVecMtxRotate(&lighting_data->direction[slot],
-                       &lighting_data->direction[slot], &CameraMtx);
+                       &lighting_data->direction[slot], &global_camera.mtx);
         lighting_data->directional_strengths[slot] = 1.0f;
         break;
       }
@@ -2288,7 +2270,7 @@ static void rtlCalcLights(NUVEC *position, NUMTX *rotation, f32 scale,
       }
     } else {
       lighting_data->point_colours[slot] = zero;
-      lighting_data->point_positions[slot] = g_unk00ad3b80;
+      lighting_data->point_positions[slot] = (*(NUVEC4 *)&g_unk00ad3b80);
     }
     if (rotation != NULL) {
       NuVecMtxTransform((NUVEC *)&lighting_data->point_positions[slot],
@@ -2326,8 +2308,8 @@ static void rtlCalcLights(NUVEC *position, NUMTX *rotation, f32 scale,
       }
     } else {
       lighting_data->spot_colours[slot] = zero;
-      lighting_data->spot_positions[slot] = g_unk00ad3b80;
-      lighting_data->spot_directions[slot] = g_unk00ad3b80;
+      lighting_data->spot_positions[slot] = (*(NUVEC4 *)&g_unk00ad3b80);
+      lighting_data->spot_directions[slot] = (*(NUVEC4 *)&g_unk00ad3b80);
     }
     if (rotation != NULL) {
       NuVecMtxTransform((NUVEC *)&lighting_data->spot_positions[slot],
@@ -2443,7 +2425,6 @@ struct RtlSrchView {
   f32 f2d8;
   u32 pad5[(0x2ec - 0x2dc) / 4];
 };
-extern char DAT_0086841c[];
 static void FUN_0058cc00(RTL_SET *set, RTL_DATA *data, NUVEC *position,
                          NUMTX *view, NUMTX *projection, i32 identity,
                          i32 spots, i32 mode);
@@ -2809,7 +2790,7 @@ static void FUN_0058dad0(RtlSrchView *data) {
 extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
                                  void *e, f32 f, i32 g) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, (i32)DAT_0086841c);
+  NuTimeBarSlotBegin(0, 6, (i32) "RTL srch");
   if (p == 0) {
     p = &buf;
     rtlResetEx((char *)p, 1);
@@ -2836,7 +2817,7 @@ extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
 void FUN_0058dde0(void *a, RtlSrchView *p, NUMTX *d, NUMTX *e, void *mtx,
                   void *identity, f32 scale, i32 h) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, (i32)DAT_0086841c);
+  NuTimeBarSlotBegin(0, 6, (i32) "RTL srch");
   if (p == 0) {
     p = &buf;
     rtlResetEx((char *)p, 1);
@@ -2873,12 +2854,6 @@ struct Unk58df00View {
   nuvec_s axes[3]; // 0xd4
   nuvec_s tail;    // 0xf8
 };
-// GLOBAL: LEGOBATMAN 0x00adf700
-extern f32 g_unkadf700;
-// GLOBAL: LEGOBATMAN 0x00adf704
-extern f32 g_unkadf704;
-// GLOBAL: LEGOBATMAN 0x00adf708
-extern f32 g_unkadf708;
 
 // FUNCTION: LEGOBATMAN 0x0058df00
 i32 FUN_0058df00(void *a, Unk58df00View *p, void *obj, void *v) {
@@ -2937,9 +2912,9 @@ i32 FUN_0058df00(void *a, Unk58df00View *p, void *obj, void *v) {
       p->axes[2].x = axes[2].x;
       p->axes[2].y = axes[2].y;
       p->axes[2].z = axes[2].z;
-      p->tail.x = g_unkadf700;
-      p->tail.y = g_unkadf704;
-      p->tail.z = g_unkadf708;
+      p->tail.x = nuapi.unkb8[0];
+      p->tail.y = nuapi.unkb8[1];
+      p->tail.z = nuapi.unkb8[2];
     }
   }
   return hit;
@@ -3463,8 +3438,6 @@ extern "C" BURN_SET *edrtlBurnoutLoad(char *filename, VARIPTR *buffer,
 // FUNCTION: LEGOBATMAN 0x0058f040
 i32 Unk_0058f040(void) { return 0; }
 
-extern f32 g_unk00969630[16];
-
 struct Unk0058f050 {
   f32 m[16];
   void CopyFromGlobal();
@@ -3472,10 +3445,14 @@ struct Unk0058f050 {
 };
 
 // FUNCTION: LEGOBATMAN 0x0058f050
-void Unk0058f050::CopyFromGlobal() { NuMtxCopyInline(m, g_unk00969630); }
+void Unk0058f050::CopyFromGlobal() {
+  NuMtxCopyInline(m, (f32 *)&vumtx_identity);
+}
 
 // FUNCTION: LEGOBATMAN 0x0058f060
-void Unk0058f050::CopyFromGlobal2() { NuMtxCopyInline(m, g_unk00969630); }
+void Unk0058f050::CopyFromGlobal2() {
+  NuMtxCopyInline(m, (f32 *)&vumtx_identity);
+}
 
 // SYNTHETIC: LEGOBATMAN 0x0058f070 RTLHelper::`scalar deleting destructor'
 

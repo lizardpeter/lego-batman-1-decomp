@@ -3,6 +3,8 @@
 
 #include "unk_004efef0_api.h"
 
+#include "../gameapi/apiobject_unk_vars.h"
+#include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/gizmo_unk.h"
 #include "../gameapi/timer_unk.h"
 #include "../nu2api/nucore/nustring.h"
@@ -20,11 +22,10 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nu3d/nurndrstat_android_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_pc_includes_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "players_unk_api.h"
 #include "unk_004db8b0_api.h"
 
@@ -267,7 +268,6 @@ struct Unk4f0c80Sig {
   char pad1[0x76 - 0x5c];
   u8 b76;
 };
-extern u32 PickupFlickerFrame;
 extern const f32 g_unk0085d324;
 extern const f32 g_unk0085d328;
 
@@ -408,6 +408,8 @@ struct Unk4f0a70Object {
   i16 id;
 };
 
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 char *Unk_FindItemByIds(i32 id);
 
@@ -465,7 +467,7 @@ void FUN_004f0c80(Unk4f0c80Sig *s) {
   f32 dy = ((Unk4f0c80Cam *)GameCam)->y - s->y;
   f32 dz = ((Unk4f0c80Cam *)GameCam)->z - s->z;
   f32 d = NuFsqrt(dx * dx + dy * dy + dz * dz);
-  if (PickupFlickerFrame > 0) {
+  if (((u32)GameTimer.update_count) > 0) {
     if (d > 5.5f) {
       s->b76 = 3;
     } else if (d > 2.75f) {
@@ -501,7 +503,6 @@ struct SignalCharSys {
   i16 *model_ids;
 };
 struct APICHARSYS_s;
-extern APICHARSYS_s *apicharsys;
 struct SignalAnimView {
   char pad0[0xae];
   i16 char_index;
@@ -714,8 +715,6 @@ struct Unk4f1550Anim {
 };
 struct MINIANIMPACKET_s;
 struct CHARACTERDATA_s;
-// GLOBAL: LEGOBATMAN 0x00acb81c
-extern CHARACTERDATA_s *CDataList;
 // GLOBAL: LEGOBATMAN 0x009363d4
 extern i16 g_unk009363d4;
 // GLOBAL: LEGOBATMAN 0x009364e4

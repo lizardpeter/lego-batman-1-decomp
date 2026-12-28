@@ -12,10 +12,9 @@
 
 #include "../batman/aiconditions_unk_api.h"
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/numath/nutrig_gen_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "apiobject_unk_api.h"
 #include "area_unk_api.h"
@@ -29,6 +28,7 @@
 #include "terrain_unk_api.h"
 #include "unk_005b6c50_api.h"
 #include "unk_005cf5c0_api.h"
+#include "unk_00605640_vars.h"
 #include "unk_0062bf50_api.h"
 #include "unk_00642690_api.h"
 #include "utilities_unk_api.h"
@@ -80,11 +80,20 @@ typedef struct WHIPPER_s {
 } WHIPPER;
 
 typedef struct WHIPPERSTATE_s {
-  u8 pad0[4];
-  f32 f4; // 0x04
-  f32 f8; // 0x08
-  u8 pad0c[0x28 - 0xc];
+  i16 f0;
+  i16 f2;
+  f32 f4;
+  f32 f8;
+  f32 fc;
+  f32 f10;
+  f32 f14;
+  f32 f18;
+  f32 f1c;
+  f32 f20;
+  f32 f24;
   i16 sfx; // 0x28
+  i16 f2a;
+  i16 f2c;
 } WHIPPERSTATE;
 
 typedef struct WHIPPERPROGRESS_s {
@@ -93,14 +102,21 @@ typedef struct WHIPPERPROGRESS_s {
   u32 whipped[1]; // 0x08
 } WHIPPERPROGRESS;
 
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00962e74
+WHIPPERSTATE_s Whipper_State_Default = {-1,     -1,   0.0f, 0.0f,  0.0f,
+                                        -0.21f, 1.0f, 0.0f, -1.0f, 0.0f,
+                                        0.25f,  -1,   -1,   -1};
 // GLOBAL: LEGOBATMAN 0x00962ea4
-extern WHIPPERSTATE *Whipper_State;
+WHIPPERSTATE *Whipper_State = (WHIPPERSTATE *)&Whipper_State_Default;
 // GLOBAL: LEGOBATMAN 0x00962ea8
-extern char *Whipper_OutputNames[];
+char *Whipper_OutputNames[1] = {"Done"};
 // GLOBAL: LEGOBATMAN 0x00960534
-extern i32 g_unk00960534; // the whip special move
+extern i32 g_960534;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
 void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
@@ -275,10 +291,10 @@ void Whippers_EarlyUpdate(void *world_ptr, void *unused, f32 dt) {
       continue;
     }
     whipper->in_use = 0;
-    if (g_unk00960534 != -1) {
+    if (g_960534 != -1) {
       for (i32 j = 0; j < 8; j++) {
         GameObject_s *obj = Player[j];
-        if (obj != NULL && obj->b9db == g_unk00960534 &&
+        if (obj != NULL && obj->b9db == g_960534 &&
             (obj->b9e1 == 7 || obj->b9e1 == 8) &&
             (WHIPPER *)obj->techno == whipper) {
           whipper->in_use = 1;
@@ -606,11 +622,23 @@ extern i32 g_unk00960dec;
 void Hint_SetComplete(i32 id);
 
 extern i16 *g_unk00962eb0;
-extern i16 *g_unk00962eb4;
-extern i16 *g_unk00962eb8;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x009619f8
+short g_unk00962eb4_Default = -1;
+// GLOBAL: LEGOBATMAN 0x00962eb4
+i16 *g_unk00962eb4 = (i16 *)&g_unk00962eb4_Default;
+// Made-up name.
+// GLOBAL: LEGOBATMAN 0x00961a00
+short g_unk00962eb8_Default = -1;
+// GLOBAL: LEGOBATMAN 0x00962eb8
+i16 *g_unk00962eb8 = (i16 *)&g_unk00962eb8_Default;
 extern i16 *g_unk00962ebc;
-extern i16 *g_unk00962ec0;
-extern i16 *g_unk00962ec4;
+extern i16 g_unk009619fc;
+// GLOBAL: LEGOBATMAN 0x00962ec0
+i16 *g_unk00962ec0 = (i16 *)&g_unk009619fc;
+extern i16 g_unk00961a04;
+// GLOBAL: LEGOBATMAN 0x00962ec4
+i16 *g_unk00962ec4 = (i16 *)&g_unk00961a04;
 struct PickSub00606430 {
   char pad0[0xc];
   i32 *tbl;
@@ -1025,8 +1053,8 @@ struct WhipObjView0 {
 // FUNCTION: LEGOBATMAN 0x00606d20
 void FUN_00606d20(GameObject_s *o_) {
   WhipObjView0 *o = (WhipObjView0 *)o_;
-  if (g_unk00960534 != -1) {
-    if (o->f9db == g_unk00960534 && o->f9e1 == 6 && o->f9bc != 0) {
+  if (g_960534 != -1) {
+    if (o->f9db == g_960534 && o->f9e1 == 6 && o->f9bc != 0) {
       FUN_00643ec0((char *)o, 2);
       o->f9db = -1;
     }
@@ -1084,8 +1112,8 @@ struct WhipObjView {
 
 // FUNCTION: LEGOBATMAN 0x00606e60
 i32 WhipObjCheck(WhipObjView *o) {
-  if (g_unk00960534 != -1 && o->f9db == g_unk00960534 && o->f9e1 == 2 &&
-      o->f9a8 == 0 && o->f9bc == 0) {
+  if (g_960534 != -1 && o->f9db == g_960534 && o->f9e1 == 2 && o->f9a8 == 0 &&
+      o->f9bc == 0) {
     return 1;
   }
   return 0;
@@ -1110,7 +1138,7 @@ struct Unk00606ea0Obj {
 // FUNCTION: LEGOBATMAN 0x00606ea0
 Unk00606ea0Inner *Unk_00606ea0(Unk00606ea0Obj *obj, i32 *out) {
   Unk00606ea0Inner *in;
-  if (g_unk00960534 != -1 && obj->b9db == g_unk00960534 &&
+  if (g_960534 != -1 && obj->b9db == g_960534 &&
       (obj->b9e1 == 7 || obj->b9e1 == 8) && (in = obj->inner9bc) != NULL &&
       (obj->b9e4 & 8) == 0) {
     if (out != NULL && obj->b9e1 == 8) {
@@ -1484,13 +1512,13 @@ void SetWeaponIn(GameObject_s *object);
 // target.
 // FUNCTION: LEGOBATMAN 0x006073a0
 void FUN_006073a0(GameObject_s *object, i32 mode) {
-  if (g_unk00960534 == -1) {
+  if (g_960534 == -1) {
     return;
   }
   f32 size;
   WhipPad *pad = WHIP(object)->pad;
   u32 pressed = pad->buttons_pressed & ((u32)GAMEPAD_SPECIAL);
-  if (WHIP(object)->context == g_unk00960534) {
+  if (WHIP(object)->context == g_960534) {
     i32 hit = 0;
     if (mode != 0) {
       return;
@@ -1663,7 +1691,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         if (WHIP(object)->stage == 7) {
           if (g_unk00961a30 != -1 &&
               WHIP(object)->model->tbl[g_unk00961a30] != 0) {
-            WHIP(object)->context = (i8)g_unk00960534;
+            WHIP(object)->context = (i8)g_960534;
             WHIP(object)->anim = g_unk00961a30;
             WHIP(object)->duration = AnimDuration(
                 WHIP(object)->character, WHIP(object)->anim, 0.0f, 0.0f, 1);
@@ -1676,7 +1704,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         } else if (WHIP(object)->stage == 8) {
           if (g_unk00961a3c != -1 &&
               WHIP(object)->model->tbl[g_unk00961a3c] != 0) {
-            WHIP(object)->context = (i8)g_unk00960534;
+            WHIP(object)->context = (i8)g_960534;
             WHIP(object)->anim = g_unk00961a3c;
             WHIP(object)->duration = AnimDuration(
                 WHIP(object)->character, WHIP(object)->anim, 0.0f, 0.0f, 1);
@@ -2054,7 +2082,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
     if (kind != -1) {
       AlertSurroundingCreatures((AiAlertObj *)object,
                                 &WHIP(object)->collision_position, 1);
-      WHIP(object)->context = (i8)g_unk00960534;
+      WHIP(object)->context = (i8)g_960534;
       if (anim == g_unk009619f0) {
         WHIP(object)->anim = FUN_00606430((PickView00606430 *)object, anim);
       } else {

@@ -14,12 +14,9 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "../nu2api/nu3d/nuanim_gen_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
-#include "../nu2api/nu3d/unk_00734e80_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
-#include "../nu2api/nuportal_unk_api.h"
 #include "rtlhelper.h"
 #include "thing.h"
 #include "unk_0058b6d0_api.h"
@@ -110,7 +107,6 @@ struct FreeNode00590df0 {
   FreeNode00590df0 *next;
   u32 size;
 };
-extern char g_unk00868040[];
 
 // FUNCTION: LEGOBATMAN 0x00590ca0
 i32 GMemPool::Overflow(char *ptr, i32 n) {
@@ -215,8 +211,8 @@ char *GMemPool::FUN_00590df0(i32 n) {
     tail = 0;
   }
   if (cur != 0) {
-    NuMemCpy((char *)cur + Bit(), g_unk00868040, Bit());
-    NuMemCpy((char *)cur - Bit2() + size, g_unk00868040, Bit());
+    NuMemCpy((char *)cur + Bit(), "BAADFOODBAADFOOD", Bit());
+    NuMemCpy((char *)cur - Bit2() + size, "BAADFOODBAADFOOD", Bit());
     return (char *)cur + Bit() + Bit2();
   }
   return 0;
@@ -902,7 +898,7 @@ ThingManager::ThingManager() {
 }
 
 // FUNCTION: LEGOBATMAN 0x005913a0
-ThingManager::~ThingManager() {}
+inline ThingManager::~ThingManager() {}
 
 // SYNTHETIC: LEGOBATMAN 0x005913b0 ThingManager::`scalar deleting destructor'
 
@@ -1334,14 +1330,12 @@ ParseNode *ParseNode::AddNode(ParseNodeSource *a) {
   return n;
 }
 
-extern const char g_Unk00851479[];
-
 // FUNCTION: LEGOBATMAN 0x00592870
 ParseNode::ParseNode(ParseNodeSource *p) {
   head = 0;
   tail = 0;
   count = 0;
-  Unk005925a0Str tmp(g_Unk00851479);
+  Unk005925a0Str tmp("");
   ((Unk00591bc0Obj *)&name)->Copy((Unk00591bc0Obj *)&tmp);
   source = p;
   if (p && !g_Unk00a93ff0) {

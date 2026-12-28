@@ -8,7 +8,9 @@
 #include "nufile_ps_unk_api.h"
 
 #include "../../nucore/common.h"
+#include "../../nucore/nufile_device.h"
 #include "../../nucore/nustring.h"
+#include "../../nucore/pc/nufile_pc_vars.h"
 #include "../nupsfile.h"
 #include <windows.h>
 
@@ -30,23 +32,11 @@ void NuFileInitEarly(void) {
 // FUNCTION: LEGOBATMAN 0x006e3070
 int NuFileExists(char *name) { return NuFileExistQuiet(name); }
 
-// saga NUFILE_DEVICE
-struct nudev_s {
-  u8 pad00[0xc];
-  i32 present;       // 0x0c
-  u8 pad10[0x24];    // 0x10
-  char name[16];     // 0x34
-  u8 pad44[8];       // 0x44
-  char root[32];     // 0x4c
-  char desc[64];     // 0x6c
-  char cur_dir[128]; // 0xac
-};
-
 char *NuStrStr(char *haystack, const char *needle);
 int NuStrNICmp(const char *a, const char *b, int n);
 
 // FUNCTION: LEGOBATMAN 0x006e3080
-i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
+i32 DEV_FormatName(NUFILEDEVICE *device, char *formatted_name, char *path,
                    i32 buf_size) {
   char buf[512];
   i32 device_name_len;
@@ -61,16 +51,16 @@ i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
       NuStrCpy(buf, path);
     } else {
       NuStrCpy(buf, device->root);
-      NuStrCat(buf, device->cur_dir);
+      NuStrCat(buf, device->app_dir);
       NuStrCat(buf, subpath);
     }
   } else {
     NuStrCpy(buf, device->root);
-    NuStrCat(buf, device->cur_dir);
+    NuStrCat(buf, device->app_dir);
     NuStrCat(buf, path);
   }
-  NuFileUpCase((NUFILEDEVICE *)device, buf + NuStrLen(device->root));
-  NuFileReldirFix((NUFILEDEVICE *)device, buf);
+  NuFileUpCase(device, buf + NuStrLen(device->root));
+  NuFileReldirFix(device, buf);
   if (NuStrLen(buf) < buf_size) {
     NuStrCpy(formatted_name, buf);
     return 1;
@@ -79,19 +69,19 @@ i32 DEV_FormatName(nudev_s *device, char *formatted_name, char *path,
 }
 
 // FUNCTION: LEGOBATMAN 0x006e31d0
-i32 DEVCDDVDROM_Interrogate(nudev_s *dev) {
+i32 DEVCDDVDROM_Interrogate(NUFILEDEVICE *dev) {
   dev->present = 1;
   return 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e31e0
-i32 DEVHOST_Interrogate(nudev_s *dev) {
+i32 DEVHOST_Interrogate(NUFILEDEVICE *dev) {
   dev->present = 1;
   return 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e31f0
-i32 DEVMEMORYCARD_Interrogate(nudev_s *dev) {
+i32 DEVMEMORYCARD_Interrogate(NUFILEDEVICE *dev) {
   dev->present = 1;
   return 1;
 }
@@ -102,14 +92,11 @@ void NuFileSetBadGameDisc(void) {}
 // FUNCTION: LEGOBATMAN 0x006e3210
 i32 NuFileCheckBadGameDiscStatus(void) { return 0; }
 
-// GLOBAL: LEGOBATMAN 0x0099f6f0
-extern HANDLE g_nuPSFileHandles[64];
-
 // FUNCTION: LEGOBATMAN 0x006e3220
 i32 getpointer(void) {
   i32 i;
   for (i = 0; i < 64; i++) {
-    if (g_nuPSFileHandles[i] == INVALID_HANDLE_VALUE)
+    if (((HANDLE *)&g_nuPSFileHandles)[i] == INVALID_HANDLE_VALUE)
       return i;
   }
   return -1;
@@ -117,22 +104,22 @@ i32 getpointer(void) {
 
 // FUNCTION: LEGOBATMAN 0x006e3240
 i32 NuPSFileClose(i32 fh) {
-  BOOL ok = CloseHandle(g_nuPSFileHandles[fh]);
-  g_nuPSFileHandles[fh] = INVALID_HANDLE_VALUE;
+  BOOL ok = CloseHandle(((HANDLE *)&g_nuPSFileHandles)[fh]);
+  ((HANDLE *)&g_nuPSFileHandles)[fh] = INVALID_HANDLE_VALUE;
   return ok == FALSE;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e3270
 i32 NuPSFileRead(i32 fh, void *buf, i32 size) {
   DWORD read = 0;
-  ReadFile(g_nuPSFileHandles[fh], buf, size, &read, NULL);
+  ReadFile(((HANDLE *)&g_nuPSFileHandles)[fh], buf, size, &read, NULL);
   return read;
 }
 
 // FUNCTION: LEGOBATMAN 0x006e32b0
 i32 NuPSFileWrite(i32 fh, void *buf, i32 size) {
   DWORD written = 0;
-  if (WriteFile(g_nuPSFileHandles[fh], buf, size, &written, NULL))
+  if (WriteFile(((HANDLE *)&g_nuPSFileHandles)[fh], buf, size, &written, NULL))
     return written;
   return 0;
 }
@@ -156,7 +143,7 @@ __int64 NuPSFileLSeek(i32 fh, __int64 offset, i32 whence) {
   }
   pos.QuadPart = 0;
   dist.QuadPart = offset;
-  if (SetFilePointerEx(g_nuPSFileHandles[fh], dist, &pos, method))
+  if (SetFilePointerEx(((HANDLE *)&g_nuPSFileHandles)[fh], dist, &pos, method))
     return pos.QuadPart;
   return -1;
 }

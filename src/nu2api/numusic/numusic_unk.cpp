@@ -4,6 +4,7 @@
 
 #include "numusic_unk_api.h"
 
+#include "../../batman/pc/nusound_vars.h"
 #include "../nu2api_types.h"
 #include "../nucore/common.h"
 #include "../nucore/numem.h"
@@ -20,8 +21,7 @@
 #include <string.h>
 
 #include "../../batman/pc/nusound_api.h"
-#include "../nu3d/nuanim_gen_api.h"
-#include "../nu3d/nuspecial_unk_api.h"
+#include "../nu3d/nu3d_includes_api.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
 
@@ -86,7 +86,7 @@ NuMusic::NuMusic() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00536300
-void Unk_00536300(void) {}
+NuMusic::~NuMusic() {}
 
 // from saga-pc nu2api/nusound_music.cpp
 // FUNCTION: LEGOBATMAN 0x00536310
@@ -645,7 +645,18 @@ void NuMusic::BuildSoundTable(VARIPTR *cursor, VARIPTR end) {
 
 // The top-level command table (NUFPCOMJMP).
 // GLOBAL: LEGOBATMAN 0x0094ec30
-extern u8 top_jmp_tab[];
+nufpcomjump_s top_jmp_tab[11] = {
+    {"ALBUM", (void (*)(NUFPAR *, void *))NuMusic::xsAlbum},
+    {"ACTION", (void (*)(NUFPAR *, void *))NuMusic::xsAction},
+    {"QUIET", (void (*)(NUFPAR *, void *))NuMusic::xsQuiet},
+    {"OVERLAY", (void (*)(NUFPAR *, void *))NuMusic::xsOverlay},
+    {"SIGNATURE", (void (*)(NUFPAR *, void *))NuMusic::xsSignature},
+    {"CUTSCENE", (void (*)(NUFPAR *, void *))NuMusic::xsCutscene},
+    {"NOMUSIC", (void (*)(NUFPAR *, void *))NuMusic::xsNoMusicC},
+    {"GLOBALATTENUATION",
+     (void (*)(NUFPAR *, void *))NuMusic::xsGlobalAttenuation},
+    {"PATH", (void (*)(NUFPAR *, void *))NuMusic::xsPath},
+    {"STRICT", (void (*)(NUFPAR *, void *))NuMusic::xsStrict}};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nusound_music.cpp
@@ -823,7 +834,6 @@ void NuMusic::SetClassVolume(u32 class_mask, f32 volume) {
 }
 
 typedef struct vufnt_s VUFNT;
-#include "../nu3d/unk_00734e80_api.h"
 
 extern "C" {
 // GLOBAL: LEGOBATMAN 0x0094eb94
@@ -930,9 +940,6 @@ struct PC_SOUND_INIT_CONFIG {
   i32 option_24;
 };
 
-// GLOBAL: LEGOBATMAN 0x009e7bd8
-extern NUVEC nusound_special_positions[5];
-
 // FUNCTION: LEGOBATMAN 0x00537950
 int NuSoundInitV(VARIPTR *cursor, VARIPTR end, int device_parameter, int token,
                  ...) {
@@ -943,9 +950,9 @@ int NuSoundInitV(VARIPTR *cursor, VARIPTR end, int device_parameter, int token,
     return 1;
   }
   for (i = 0; i < 5; ++i) {
-    nusound_special_positions[i].x = FLT_MAX;
-    nusound_special_positions[i].y = FLT_MAX;
-    nusound_special_positions[i].z = FLT_MAX;
+    g_unk009e7bd8.nusound_special_positions[i].x = FLT_MAX;
+    g_unk009e7bd8.nusound_special_positions[i].y = FLT_MAX;
+    g_unk009e7bd8.nusound_special_positions[i].z = FLT_MAX;
   }
   config.cursor = (i32)cursor;
   config.end = end.addr;
@@ -1317,9 +1324,8 @@ void __fastcall NuMusic_Process_005380f0(NuMusic *music, f32 delta) {
       i32 stream_status = NuSoundGetStateUnk(voice->stream_index * 2);
       if (voice->status == NUMUSIC_VOICE_PLAYING && voice->fade_rate != 0.0f) {
         voice->gain += voice->fade_rate * delta;
-        voice->gain = MIN(1.0f, voice->gain) < g_unk00851130
-                          ? 0.0f
-                          : MIN(1.0f, voice->gain);
+        voice->gain =
+            0.0 > MIN(1.0f, voice->gain) ? 0.0f : MIN(1.0f, voice->gain);
         if (voice->gain == 0.0f) {
           voice->fade_rate = 0.0f;
           if ((voice->flags_word & 1) != 0) {
@@ -1650,7 +1656,22 @@ void NuMusic::xAttenuation(NUFPAR *parser) {
 }
 
 // track keyword table
-extern u8 track_jmp_tab[];
+// GLOBAL: LEGOBATMAN 0x0094ebb8
+nufpcomjump_s track_jmp_tab[15] = {
+    {"IDENT", (void (*)(NUFPAR *, void *))NuMusic::xsIdent},
+    {"ID", (void (*)(NUFPAR *, void *))NuMusic::xsIdent},
+    {"IDENT", (void (*)(NUFPAR *, void *))NuMusic::xsIdent},
+    {"INDEX", (void (*)(NUFPAR *, void *))NuMusic::xsIndex},
+    {"IX", (void (*)(NUFPAR *, void *))NuMusic::xsIndex},
+    {"NOMUSIC", (void (*)(NUFPAR *, void *))NuMusic::xsNoMusic},
+    {"STARTPOINT", (void (*)(NUFPAR *, void *))NuMusic::xsIndex},
+    {"NODUCK", (void (*)(NUFPAR *, void *))NuMusic::xsNoDuck},
+    {"DUCK", (void (*)(NUFPAR *, void *))NuMusic::xsDuck},
+    {"LOOPING", (void (*)(NUFPAR *, void *))NuMusic::xsLooping},
+    {"LOOP", (void (*)(NUFPAR *, void *))NuMusic::xsLooping},
+    {"NONLOOPING", (void (*)(NUFPAR *, void *))NuMusic::xsNonLooping},
+    {"NOLOOP", (void (*)(NUFPAR *, void *))NuMusic::xsNonLooping},
+    {"ATTENUATION", (void (*)(NUFPAR *, void *))NuMusic::xsAttenuation}};
 
 // FUNCTION: LEGOBATMAN 0x00538c90
 void NuMusic::ParseTrack(i32 track_class, NUFPAR *parser) {

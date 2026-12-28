@@ -11,7 +11,7 @@
 #include "../gameapi/techno_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
 #include "../gameapi/unk_005caa40_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
 #include "gameobjects_unk_api.h"
@@ -304,9 +304,12 @@ void GizAction_ActivateGizmo(void **sys, void *b, char **args, i32 count) {
   }
 }
 
-i32 g_unk00960a3c = -1;
+// GLOBAL: LEGOBATMAN 0x00960a3c
+extern i32 buildit_gizmotype_id;
 extern i32 dig_gizmotype_id;
 struct GameObject_s;
+struct GameObject_s;
+// GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 void *ActivateCharacter(char *name, void *pos, i32 has_roty, i32 roty);
 i32 FUN_0073c990(f32 v);
@@ -331,8 +334,8 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
       activate = 0;
     } else if ((value = NuStrIStr(params[i], "buildit=")) != 0) {
       value += NuStrLen("buildit=");
-      void **gizmo =
-          (void **)GizmoFindByName((GIZMOSYS_s *)*flow, g_unk00960a3c, value);
+      void **gizmo = (void **)GizmoFindByName((GIZMOSYS_s *)*flow,
+                                              buildit_gizmotype_id, value);
       if (gizmo != 0 && *gizmo != 0)
         buildit = (char *)*gizmo;
     } else if ((value = NuStrIStr(params[i], "mechanic=")) != 0) {

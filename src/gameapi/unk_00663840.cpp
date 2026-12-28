@@ -5,15 +5,16 @@
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/numath/numath_includes_vars.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "gamemsg_unk.h"
 #include "timer_unk.h"
 
 #include "../batman/players_unk_api.h"
-#include "../nu2api/nu3d/nuspecial_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "ai/aisys/AIBugPit_api.h"
 #include "apiobject_unk_api.h"
 #include "gamemessages_unk_api.h"
@@ -51,8 +52,6 @@ void FUN_00663910(void) { memset(lbl_00ad2198, 0, 0xe0); }
 
 struct nuhspecial_s;
 int NuStrCmp(const char *a, const char *b);
-// GLOBAL: LEGOBATMAN 0x00851479
-extern const char g_str00851479[];
 
 struct Unk663930Elem {
   char pad0[4];
@@ -113,7 +112,7 @@ void Unk_00663930(Unk663930Ref *key, Unk663930Ref *other, const char *name,
       T[i].off = *off;
       T[i].rangeSqr = range * range;
       Unk663930Scene *scene = T[i].key->scene;
-      if (NuStrCmp(name, g_str00851479) != 0) {
+      if (NuStrCmp(name, "") != 0) {
         for (i32 j = 0; j < scene->count; j++) {
           if (NuSpecialExistsFn((nuhspecial_s *)scene->elems[j].special) &&
               NuStrCmp(
@@ -479,6 +478,7 @@ struct Unk663fb0Obj {
 f32 g_unk00ad2278[2];
 // GLOBAL: LEGOBATMAN 0x00ad2280
 i32 g_unk00ad2280;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;

@@ -2,10 +2,12 @@
 
 #include "cable_unk_api.h"
 
-#include "../gameapi/sfx_unk.h"
+#include "../gameapi/gameliball.h"
+#include "../gameapi/terrsurface.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "move_unk_vars.h"
 #include "worldinfo_unk.h"
 #include <math.h>
 #include <string.h>
@@ -14,15 +16,13 @@
 #include "../gameapi/cheats_unk_api.h"
 #include "../gameapi/gamelib/terrain_api.h"
 #include "../gameapi/gamepads_unk_api.h"
-#include "../gameapi/sfx_unk_api.h"
+#include "../gameapi/gameliball_api.h"
 #include "../gameapi/unk_005b6c50_api.h"
 #include "../gameapi/utilities_unk_api.h"
-#include "../nu2api/nulgt_unk_api.h"
+#include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/numath/nufloat_unk_api.h"
-#include "../nu2api/numath/nuvec_unk_api.h"
-#include "../nu2api/numusic/sfx_unk_api.h"
+#include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nusound/nusound3_include_unk_api.h"
-#include "../nu2api/nuvp_unk_api.h"
 #include "unk_004395a0_api.h"
 
 // GLOBAL: LEGOBATMAN 0x00936040
@@ -55,10 +55,12 @@ struct CABLE_s {
   u8 pad4[1];
 };
 
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x00ab3984
 extern GameObject_s *player2;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
 
@@ -332,8 +334,6 @@ extern i16 g_unk00936470;
 extern u16 g_unk009364fc;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
-// GLOBAL: LEGOBATMAN 0x009623cc
-extern u32 ClimbTypes[][7];
 // GLOBAL: LEGOBATMAN 0x009ca8c0
 extern void *g_unk009ca8c0;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -484,7 +484,7 @@ void UpdateCables(void) {
                   (cable->source->context == 0x70 ||
                    (cable->target->surface >= 0 &&
                     cable->target->surface < 32 &&
-                    (ClimbTypes[cable->target->surface][0] & 0x200)))) {
+                    (TerSurface[cable->target->surface].flags & 0x200)))) {
                 return;
               }
               release = 1;
@@ -744,9 +744,9 @@ i32 g_unk009c57e4;
 struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00aca5b0
 extern numtl_s *g_unk00aca5b0;
-struct USEFULMTL_s;
+struct numtl_s;
 // GLOBAL: LEGOBATMAN 0x00ab05a8
-extern USEFULMTL_s *SolidMtl3D;
+extern numtl_s *SolidMtl3D;
 void FUN_005ffa50(nuvec_s *a, nuvec_s *b, f32 amount, void *material, f32 t,
                   f32 g, f32 spacing, f32 scale);
 
@@ -939,10 +939,8 @@ extern CHARCONTEXTINFO_s *CInfo;
 // GLOBAL: LEGOBATMAN 0x00936e34
 extern i32 g_unk00936e34;
 // GLOBAL: LEGOBATMAN 0x009c5a04
-extern i32 g_unk009c5a04;
+extern i32 g_9c5a04;
 struct AREADATA_s;
-// GLOBAL: LEGOBATMAN 0x009ca8d8
-extern AREADATA_s *g_unk009ca8d8;
 // GLOBAL: LEGOBATMAN 0x009364c4
 extern u16 g_unk009364c4;
 struct GravityLevel;
@@ -974,7 +972,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
     if (((CableContextInfo *)CInfo)[context].flags & 0x8000) {
       continue;
     }
-    if (g_unk009c5a04 != 0) {
+    if (g_9c5a04 != 0) {
       if (context == 0x3b || context == 0x17 || context == 0x41 ||
           context == 0x3d) {
         continue;

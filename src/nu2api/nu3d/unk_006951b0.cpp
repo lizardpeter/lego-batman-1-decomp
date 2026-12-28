@@ -8,15 +8,18 @@
 #include "../numath/nuvec4_state.h"
 #include "nutex.h"
 #include "shader_alloc_unk.h"
+#include "shader_uniforms.h"
 #include "shaderbuilder.h"
+#include "unk_006951b0_vars.h"
 #include "unk_0069c950_api.h"
 #include <stddef.h>
 
 #include "../../batman/pc/d3dCore.h"
 #include "../numath/nuvec4_unk_api.h"
-#include "../numath/nuvec_unk_api.h"
-#include "numtl_unk_api.h"
+#include "../numath/numath_includes_api.h"
+#include "nu3d_includes_api.h"
 #include "unk_00694a00_api.h"
+#include "../../batman/cnuconsole_unk_api.h"
 
 // FUNCTION: LEGOBATMAN 0x006951b0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -33,7 +36,8 @@ public:
   static u32 hashInverse(const unsigned char *, i32);
 };
 
-extern u32 CRC16TablePC[256];
+// GLOBAL: LEGOBATMAN 0x00ad3c30
+u32 CRC16TablePC[256];
 
 // SYNTHETIC: LEGOBATMAN 0x006951d0 HLSLShaderBuilder::`scalar deleting destructor'
 
@@ -89,9 +93,11 @@ static void ClearKey(u32 *key) { *key = 0; }
 
 static bool KeysEqual(const u32 *a, const u32 *b) { return *a == *b; }
 
-// The uber shader source and its length.
+// The source text of the shaders that are built while the game runs.
 // GLOBAL: LEGOBATMAN 0x0096a100
-extern char g_unk0096a100[];
+char g_unk0096a100[0x3088c] = {
+#include "shaders/0096a100.h"
+};
 // GLOBAL: LEGOBATMAN 0x009d10c4
 extern i32 PCDeviceHardwareVertexProcessingPC;
 extern bool g_unk009d10c8;
@@ -231,33 +237,19 @@ void ShaderManagerHLSL::BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
                            compiler->interpretor.version);
 }
 
-struct Unk6954e0Ent {
-  char pad0[8];
-  i32 count;
-  i32 kind;
-  u32 flags;
-  u32 reg;
-  i32 mode;
-  char data[0x40];
-};
-extern Unk6954e0Ent g_unk0099af10[];
-extern "C" void PCDeviceSetVertexShaderConstantsF(u32 reg, const f32 *data,
-                                                  u32 count);
-extern "C" void PCDeviceSetPixelShaderConstantsF(u32 reg, const f32 *data,
-                                                 u32 count);
-
 // FUNCTION: LEGOBATMAN 0x006954e0
 void Unk695430Mgr::FUN_006954e0(u32 idx, f32 *data) {
-  Unk6954e0Ent *uniform = &g_unk0099af10[idx];
+  ShaderUniformRecord *uniform = &ShaderUniformRecords[idx];
   if (*(i32 *)(dev + 0xc70) != 4) {
-    if (uniform->mode != 0 || FUN_006930a0() == NULL) {
-      if (uniform->count <= 4) {
-        memcpy(uniform->data, data, uniform->count * 16);
+    if (uniform->binding_scope != 0 || FUN_006930a0() == NULL) {
+      if (uniform->value_count <= 4) {
+        memcpy(uniform->values, data, uniform->value_count * 16);
       } else {
         FUN_006930a0();
       }
     }
-    if ((uniform->mode == 0 || uniform->mode == 2) && FUN_006930a0() != NULL) {
+    if ((uniform->binding_scope == 0 || uniform->binding_scope == 2) &&
+        FUN_006930a0() != NULL) {
       char *bound = FUN_006930a0();
       if (*(i16 *)(bound + idx * 12 + 0x1c) >= 0) {
         ShaderParamSetValuesByIndex((ShaderParamTableView *)FUN_006930a0(), idx,
@@ -268,39 +260,43 @@ void Unk695430Mgr::FUN_006954e0(u32 idx, f32 *data) {
   }
   f32 transposed[16];
   const f32 *submitted;
-  if (uniform->kind == 4) {
+  if (uniform->register_count == 4) {
     NuMtxTranspose((numtx_s *)transposed, (numtx_s *)data);
     submitted = transposed;
   } else {
     submitted = data;
   }
-  switch (uniform->flags & 3) {
+  switch (uniform->stage_mask & 3) {
   case 3:
-    PCDeviceSetVertexShaderConstantsF(uniform->reg, submitted, uniform->count);
-    PCDeviceSetPixelShaderConstantsF(uniform->reg, submitted, uniform->count);
+    PCDeviceSetVertexShaderConstantsF(uniform->register_index, submitted,
+                                      uniform->value_count);
+    PCDeviceSetPixelShaderConstantsF(uniform->register_index, submitted,
+                                     uniform->value_count);
     break;
   case 2:
-    PCDeviceSetPixelShaderConstantsF(uniform->reg, submitted, uniform->count);
+    PCDeviceSetPixelShaderConstantsF(uniform->register_index, submitted,
+                                     uniform->value_count);
     break;
   case 1:
-    PCDeviceSetVertexShaderConstantsF(uniform->reg, submitted, uniform->count);
+    PCDeviceSetVertexShaderConstantsF(uniform->register_index, submitted,
+                                      uniform->value_count);
     break;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00695610
 void Unk695430Mgr::FUN_00695610(u32 idx, u32 off, f32 *data) {
-  Unk6954e0Ent *e = &g_unk0099af10[idx];
+  ShaderUniformRecord *e = &ShaderUniformRecords[idx];
   f32 tmp[16];
   if (*(i32 *)(dev + 0xc70) != 4) {
-    if (e->mode != 0 || FUN_006930a0() == 0) {
-      if (e->count <= 4) {
-        memcpy(e->data, data, e->count << 4);
+    if (e->binding_scope != 0 || FUN_006930a0() == 0) {
+      if (e->value_count <= 4) {
+        memcpy(e->values, data, e->value_count << 4);
       } else {
         FUN_006930a0();
       }
     }
-    if (e->mode == 0 || e->mode == 2) {
+    if (e->binding_scope == 0 || e->binding_scope == 2) {
       if (FUN_006930a0() != 0 &&
           *(i16 *)(FUN_006930a0() + idx * 12 + 0x1c) >= 0) {
         ShaderParamSetValuesByIndex((ShaderParamTableView *)FUN_006930a0(), idx,
@@ -310,39 +306,43 @@ void Unk695430Mgr::FUN_00695610(u32 idx, u32 off, f32 *data) {
     return;
   }
   f32 *src;
-  if (e->kind == 4) {
+  if (e->register_count == 4) {
     NuMtxTranspose((numtx_s *)tmp, (numtx_s *)data);
     src = tmp;
   } else {
     src = data;
   }
-  switch (e->flags & 3) {
+  switch (e->stage_mask & 3) {
   case 1:
-    PCDeviceSetVertexShaderConstantsF(e->reg + off, src, e->kind);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + off, src,
+                                      e->register_count);
     break;
   case 2:
-    PCDeviceSetPixelShaderConstantsF(e->reg + off, src, e->kind);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + off, src,
+                                     e->register_count);
     break;
   case 3:
-    PCDeviceSetVertexShaderConstantsF(e->reg + off, src, e->kind);
-    PCDeviceSetPixelShaderConstantsF(e->reg + off, src, e->kind);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + off, src,
+                                      e->register_count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + off, src,
+                                     e->register_count);
     break;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00695760
 void Unk695430Mgr::FUN_00695760(u32 idx, u32 first, i32 count, f32 *data) {
-  Unk6954e0Ent *e = &g_unk0099af10[idx];
+  ShaderUniformRecord *e = &ShaderUniformRecords[idx];
   f32 tmp[16][16];
   if (*(i32 *)(dev + 0xc70) != 4) {
-    if (e->mode != 0 || FUN_006930a0() == 0) {
-      if (e->count <= 4) {
-        memcpy(e->data, data, e->count << 4);
+    if (e->binding_scope != 0 || FUN_006930a0() == 0) {
+      if (e->value_count <= 4) {
+        memcpy(e->values, data, e->value_count << 4);
       } else {
         FUN_006930a0();
       }
     }
-    if (e->mode == 0 || e->mode == 2) {
+    if (e->binding_scope == 0 || e->binding_scope == 2) {
       if (FUN_006930a0() != 0 &&
           *(i16 *)(FUN_006930a0() + idx * 12 + 0x1c) >= 0) {
         ShaderParamSetValuesByIndex((ShaderParamTableView *)FUN_006930a0(), idx,
@@ -352,7 +352,7 @@ void Unk695430Mgr::FUN_00695760(u32 idx, u32 first, i32 count, f32 *data) {
     return;
   }
   f32 *src;
-  if (e->kind == 4) {
+  if (e->register_count == 4) {
     f32 *matrices = data;
     for (i32 i = 0; i < count; i++) {
       NuMtxTranspose((numtx_s *)tmp[i], (numtx_s *)matrices);
@@ -363,32 +363,36 @@ void Unk695430Mgr::FUN_00695760(u32 idx, u32 first, i32 count, f32 *data) {
   } else {
     src = data;
   }
-  switch (e->flags & 3) {
+  switch (e->stage_mask & 3) {
   case 1:
-    PCDeviceSetVertexShaderConstantsF(e->reg + first, src, e->kind * count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + first, src,
+                                      e->register_count * count);
     break;
   case 2:
-    PCDeviceSetPixelShaderConstantsF(e->reg + first, src, e->kind * count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + first, src,
+                                     e->register_count * count);
     break;
   case 3:
-    PCDeviceSetVertexShaderConstantsF(e->reg + first, src, e->kind * count);
-    PCDeviceSetPixelShaderConstantsF(e->reg + first, src, e->kind * count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + first, src,
+                                      e->register_count * count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + first, src,
+                                     e->register_count * count);
     break;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00695920
 void Unk695430Mgr::FUN_00695920(u32 idx, u32 first, i32 count, f32 *data) {
-  Unk6954e0Ent *e = &g_unk0099af10[idx];
+  ShaderUniformRecord *e = &ShaderUniformRecords[idx];
   if (*(i32 *)(dev + 0xc70) != 4) {
-    if (e->mode != 0 || FUN_006930a0() == 0) {
-      if (e->count <= 4) {
-        memcpy(e->data, data, e->count << 4);
+    if (e->binding_scope != 0 || FUN_006930a0() == 0) {
+      if (e->value_count <= 4) {
+        memcpy(e->values, data, e->value_count << 4);
       } else {
         FUN_006930a0();
       }
     }
-    if (e->mode == 0 || e->mode == 2) {
+    if (e->binding_scope == 0 || e->binding_scope == 2) {
       if (FUN_006930a0() != 0 &&
           *(i16 *)(FUN_006930a0() + idx * 12 + 0x1c) >= 0) {
         FUN_00694740((ShaderParamTableView *)FUN_006930a0(), idx, first, count,
@@ -397,16 +401,20 @@ void Unk695430Mgr::FUN_00695920(u32 idx, u32 first, i32 count, f32 *data) {
     }
     return;
   }
-  switch (e->flags & 3) {
+  switch (e->stage_mask & 3) {
   case 1:
-    PCDeviceSetVertexShaderConstantsF(e->reg + first, data, e->kind * count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + first, data,
+                                      e->register_count * count);
     break;
   case 2:
-    PCDeviceSetPixelShaderConstantsF(e->reg + first, data, e->kind * count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + first, data,
+                                     e->register_count * count);
     break;
   case 3:
-    PCDeviceSetVertexShaderConstantsF(e->reg + first, data, e->kind * count);
-    PCDeviceSetPixelShaderConstantsF(e->reg + first, data, e->kind * count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + first, data,
+                                      e->register_count * count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + first, data,
+                                     e->register_count * count);
     break;
   }
 }
@@ -562,16 +570,6 @@ void NuShaderObjectBaseCreate(NUSHADEROBJECTBASE *shader);
 void NuShaderObjectBaseInit(NUSHADEROBJECTBASE *shader, const u32 *key,
                             i32 index);
 
-struct ShaderUniformRecord {
-  const char *vertex_name;   // 0x00
-  const char *fragment_name; // 0x04
-  u32 pad08[2];
-  u32 stage_mask;     // 0x10
-  i32 register_index; // 0x14
-  i32 binding_scope;  // 0x18
-  u8 pad1c[0x5c - 0x1c];
-};
-extern ShaderUniformRecord ShaderUniformRecords[118];
 extern "C" PC_SHADER_PARAMETER_LOCAL *
 PCShaderAllocateParameter(PC_SHADER_PARAMETER_LOCAL *base, i32 index);
 
@@ -605,8 +603,6 @@ struct ID3DXConstantTable {
   virtual const char *__stdcall GetConstantByName(const char *parent,
                                                   const char *name);
 };
-
-extern "C" void PCDeviceSetSamplerState(u32 stage, i32 state, u32 value);
 
 struct Unk_00695c80_s {
   u8 unk_00[0x8];

@@ -8,6 +8,7 @@
 
 #include "../../../batman/pcsettings.h"
 #include "../nutime_unk_api.h"
+#include "nufile_pc_vars.h"
 
 typedef struct nutime_s {
   u32 low;
@@ -23,8 +24,6 @@ extern "C" unsigned int NuTimeGetTime(void) {
 
 // GLOBAL: LEGOBATMAN 0x00b05498
 LARGE_INTEGER g_nuTimeStart;
-// GLOBAL: LEGOBATMAN 0x00b039b0
-extern LARGE_INTEGER g_nuTimeFrequency;
 
 // Ticks since NuTimeInitPS, wrapping past the 63-bit limit.
 // FUNCTION: LEGOBATMAN 0x006e3b80
@@ -42,8 +41,9 @@ extern "C" void NuTimeGetTicksPS(u32 *low, u32 *high) {
 
 // FUNCTION: LEGOBATMAN 0x006e3bf0
 void NuTimeGetTicksPerSecondPS(u32 *low, u32 *high) {
-  *low = (u32)g_nuTimeFrequency.QuadPart;
-  *high = (u32)(g_nuTimeFrequency.QuadPart >> 32);
+  *low = (u32)(*(LARGE_INTEGER *)((u8 *)&g_unk00b03970 + 0x40)).QuadPart;
+  *high =
+      (u32)((*(LARGE_INTEGER *)((u8 *)&g_unk00b03970 + 0x40)).QuadPart >> 32);
 }
 
 // Samples the counter pinned to CPU 0, then restores the affinity.
@@ -55,7 +55,7 @@ void NuTimeInitPS(void) {
     process_mask = 1;
   SetProcessAffinityMask(GetCurrentProcess(), 1);
   QueryPerformanceCounter(&g_nuTimeStart);
-  QueryPerformanceFrequency(&g_nuTimeFrequency);
+  QueryPerformanceFrequency(&(*(LARGE_INTEGER *)((u8 *)&g_unk00b03970 + 0x40)));
   SetProcessAffinityMask(GetCurrentProcess(), process_mask);
 }
 
