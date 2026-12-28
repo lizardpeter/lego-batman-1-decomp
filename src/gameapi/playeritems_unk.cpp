@@ -3605,8 +3605,8 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
     while (n != 0) {
       NULISTLNK *next = NuListGetNext(&ob->list, n);
       PLAYERITEM_s *it = (PLAYERITEM_s *)n;
-      if ((it->flags25 & 1) == 0 && ((t->flags ^ it->type_8__->flags) & 0x400) == 0) {
-        if (it->type_8__->flags & 1)
+      if ((it->flags25 & 1) == 0 && ((t->flags ^ it->type->flags) & 0x400) == 0) {
+        if (it->type->flags & 1)
           PlayerItems_DropItem(obj, (PLAYERITEM_s *)n, 0, 0);
         else
           PlayerItems_DropItem(obj, (PLAYERITEM_s *)n, 1, 0);
@@ -3620,7 +3620,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
     memset(it, 0, 40);
     NuListAppend(&ob->list, (NULISTLNK *)it);
     it->flags |= 1;
-    it->type_8__ = t;
+    it->type = t;
     FUN_005edb90((Unk5edb90Id *)&it->fc, (WORLDINFO_s *)WORLD,
                  (char *)blowup);
     it->b24 = t->ffa;
@@ -3630,7 +3630,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
       if (f > 0.0f)
         it->f20 = f;
       else
-        it->f20 = it->type_8__->f40;
+        it->f20 = it->type->f40;
     }
     if (((held != 0 || current != 0) &&
          Unk_005f3f00(o, (u8 *)it, current, 0) != 0) ||
@@ -3638,7 +3638,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
       if (it->anim_14 != 0)
         it->f1c = it->anim_14->f1c;
       FUN_005f13d0((GameObject_s *)obj);
-      if ((it->type_8__->flags & 0x8000) != 0 && it->type_8__->wf8 != -1) {
+      if ((it->type->flags & 0x8000) != 0 && it->type->wf8 != -1) {
         if (*(i16 *)(o + 0xb54) != -1) {
           DeletePlatinst(*(i16 *)(o + 0xb54));
           *(i16 *)(o + 0xb54) = -1;
@@ -3651,7 +3651,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
           idx = ob->f54_54____->f24->f208;
         if (idx != -1 && ob->f50_50__->f14[idx] != 0) {
           *(i16 *)(o + 0xb54) =
-              NewPlatPickupInst(o + idx * 0x40 + 0xb98, it->type_8__->wf8);
+              NewPlatPickupInst(o + idx * 0x40 + 0xb98, it->type->wf8);
           if (*(i16 *)(o + 0xb54) != -1) {
             PlatInstRotate(*(i16 *)(o + 0xb54), 1);
             o[0xb57] = 1;
@@ -4551,7 +4551,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
             }
           }
         }
-        if (item != NULL && (item->type_8->flags & 7)) {
+        if (item != NULL && (item->type->flags & 7)) {
           PIOBJ(obj)->fb84 = 5.0f;
         }
         if (PIOBJ(obj)->f98c <= 0.0f) {
@@ -4577,10 +4577,10 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
       frame = AnimPlaying((ANIMPACKET_s *)PIOBJ(obj)->packet,
                           PIOBJ(obj)->s9d0, 1, 0);
       PLAYERITEM_s *item = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
-      if (item != NULL && item->type_8 != NULL && item->p14 != NULL) {
+      if (item != NULL && item->type != NULL && item->p14 != NULL) {
         f32 t;
         from = item->p14->f1c;
-        to = item->type_8->bfd ? item->type_8->holstered_scale : 0.0f;
+        to = item->type->bfd ? item->type->holstered_scale : 0.0f;
         if (start >= 1.0f && end >= 1.0f && end > start) {
           if (frame != NULL) {
             t = (*frame - start) / (end - start);
@@ -4620,10 +4620,10 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
       frame = AnimPlaying((ANIMPACKET_s *)PIOBJ(obj)->packet,
                           PIOBJ(obj)->s9d0, 1, 0);
       PLAYERITEM_s *item = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
-      if (item != NULL && item->type_8 != NULL) {
+      if (item != NULL && item->type != NULL) {
         f32 t;
-        from = item->type_8->bfd ? item->type_8->holstered_scale : 0.0f;
-        to = item->type_8->f5c.f1c;
+        from = item->type->bfd ? item->type->holstered_scale : 0.0f;
+        to = item->type->f5c.f1c;
         if (start >= 1.0f && end >= 1.0f && end > start) {
           if (frame != NULL) {
             t = (*frame - start) / (end - start);
@@ -4645,15 +4645,15 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           PIOBJ(obj)->f98c <= 0.0f) {
         item = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
         if (item != NULL && (item->flags & 1) &&
-            item->p14 != &item->type_8->f5c) {
+            item->p14 != &item->type->f5c) {
           FUN_005f3420((u8 *)obj, (u8 *)item, 2);
           ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->f18 =
-              ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type_8->f38;
+              ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type->f38;
           if (PIOBJ(obj)->b9e1_9e1) {
             PIOBJ(obj)->pb20 = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
           }
           ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->p14 =
-              &((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type_8->f5c;
+              &((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type->f5c;
         }
         if (PIOBJ(obj)->f98c <= 0.0f) {
           PIOBJ(obj)->context_id = -1;
@@ -4675,7 +4675,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           if (plug->plugged == 0) {
             PLAYERITEM_s *item = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
             PIItemId id = item->id;
-            u32 flags = PlayerItems_CombineFlags((Unk5edb70A *)item->type_8,
+            u32 flags = PlayerItems_CombineFlags((Unk5edb70A *)item->type,
                                                  (PIItemId *)&id);
             PlayerItems_RemoveItem(obj, (PLAYERITEM_s *)item, 0);
             PIOBJ(obj)->grapple = NULL;
@@ -4707,7 +4707,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                 !(PIOBJ(obj)->collision_max.y < blowup->bounds_min.y) &&
                 !(PIOBJ(obj)->collision_min.y > blowup->bounds_max.y)) {
               if (GizmoBlowupBlowup((GIZMOBLOWUP_s *)blowup, 1, 1, 1, 0, 1)) {
-                u16 sfx = ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type_8->hit_sfx;
+                u16 sfx = ((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type->hit_sfx;
                 if (sfx != 0xffff) {
                   GameAudio_PlaySfxById((i16)sfx,
                                         &PIOBJ(obj)->v80, 0, 0);
@@ -4720,7 +4720,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                                            PUNCHGAP)) {
             ObjHitObj(obj, PIOBJ(obj)->targets.opponent, 1,
                       ObjHitObj_Flags(obj) | 0x2000, 0, 1);
-            if (((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type_8->flags & 8) {
+            if (((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type->flags & 8) {
               if ((*(void (**)(PLAYERITEMTYPE_s *, Unk5f2ad0Obj *, i32)) &
                    g_unk00aca004) != NULL) {
                 numtx_s hand;
@@ -4728,7 +4728,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                              (PLAYERITEM_s *)PIOBJ(obj)->grapple, &hand);
                 (*(void (**)(PLAYERITEMTYPE_s *, Unk5f2ad0Obj *, i32)) &
                  g_unk00aca004)(
-                    (PLAYERITEMTYPE_s *)((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type_8,
+                    (PLAYERITEMTYPE_s *)((PLAYERITEM_s *)PIOBJ(obj)->grapple)->type,
                     (Unk5f2ad0Obj *)&hand, (i32)obj);
               }
               PlayerItem_ReleaseBlowup(&((PLAYERITEM_s *)PIOBJ(obj)->grapple)->id.flags,
@@ -4762,8 +4762,8 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           FUN_005f3160(obj, (PLAYERITEM_s *)PIOBJ(obj)->grapple);
           PLAYERITEM_s *item = ((PLAYERITEM_s *)PIOBJ(obj)->grapple);
           if (item->flags25 & 1) {
-            if (item->type_8->index < 0x40) {
-              PIOBJ(obj)->ub48 |= (u64)1 << item->type_8->index;
+            if (item->type->index < 0x40) {
+              PIOBJ(obj)->ub48 |= (u64)1 << item->type->index;
             }
             FUN_005f3b10((u8 *)obj, (u8 *)item, 0);
           } else {
@@ -4841,7 +4841,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                    item != NULL; item = (PLAYERITEM_s *)NuListGetNext(
                                      &PIOBJ(obj)->list, &item->link)) {
                 if (plug->plug_flags &
-                    PlayerItems_CombineFlags((Unk5edb70A *)item->type_8,
+                    PlayerItems_CombineFlags((Unk5edb70A *)item->type,
                                              (PIItemId *)&item->id)) {
                   if (Unk_005f3f00((u8 *)obj, (u8 *)item, 1, 1)) {
                     PIOBJ(obj)->context_id = (*(u8 *)&g_unk00960550);
@@ -4900,9 +4900,9 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
             PIOBJ(obj)->targets = targets;
             PIOBJ(obj)->b9d9 = 3;
             PIOBJ(obj)->grapple = item;
-            if (item->type_8 != NULL && item->type_8->swing_anim != 0xffff &&
-                PIOBJ(obj)->model->model_data_b[(i16)item->type_8->swing_anim] != NULL) {
-              PIOBJ(obj)->s9d0 = item->type_8->swing_anim;
+            if (item->type != NULL && item->type->swing_anim != 0xffff &&
+                PIOBJ(obj)->model->model_data_b[(i16)item->type->swing_anim] != NULL) {
+              PIOBJ(obj)->s9d0 = item->type->swing_anim;
             } else {
               // The original assigns it twice.
               PIOBJ(obj)->s9d0 = LEGOACT_SUPERCARRY_BASH;
@@ -4977,15 +4977,15 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
             return;
           }
           if (item != NULL &&
-              !(item->type_8->index < 0x40 &&
-                (((u64)1 << item->type_8->index) & PIOBJ(obj)->ub48))) {
+              !(item->type->index < 0x40 &&
+                (((u64)1 << item->type->index) & PIOBJ(obj)->ub48))) {
             PIOBJ(obj)->context_id = (*(u8 *)&g_unk00960550);
             PIOBJ(obj)->flags9e4 &= ~0x20000;
             PIOBJ(obj)->b9d9 = 2;
             PIOBJ(obj)->grapple = item;
-            if (item->type_8 != NULL && item->type_8->throw_anim != 0xffff &&
-                PIOBJ(obj)->model->model_data_b[(i16)item->type_8->throw_anim] != NULL) {
-              PIOBJ(obj)->s9d0 = item->type_8->throw_anim;
+            if (item->type != NULL && item->type->throw_anim != 0xffff &&
+                PIOBJ(obj)->model->model_data_b[(i16)item->type->throw_anim] != NULL) {
+              PIOBJ(obj)->s9d0 = item->type->throw_anim;
             } else {
               PIOBJ(obj)->s9d0 = g_unk00961ad8;
             }
@@ -5044,10 +5044,10 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
            item = (PLAYERITEM_s *)NuListGetNext(&PIOBJ(obj)->list, &item->link)) {
         if (item->b26 == 2) {
           if (held == NULL ||
-              ((held->type_8->flags & 1) && !(item->type_8->flags & 1))) {
+              ((held->type->flags & 1) && !(item->type->flags & 1))) {
             held = item;
           }
-        } else if (item->b26 == 0 && !(item->type_8->flags & 1)) {
+        } else if (item->b26 == 0 && !(item->type->flags & 1)) {
           if (stowed == NULL || ((stowed->flags25 & 1) && (item->flags25 & 1))) {
             stowed = item;
           }

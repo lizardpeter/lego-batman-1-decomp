@@ -13518,8 +13518,8 @@ i32 Action_GoToNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       node = (AIPATHNODE_s *)processor->action_data_3;
       if (node != NULL && node->connection_count != 0) {
         AIPATH_s *path = (AIPATH_s *)packet->path_info.path;
-        node_index = node - path->nodes_7c__;
-        GTN_PATHINFO(processor)->path_0 = path;
+        node_index = node - path->nodes;
+        GTN_PATHINFO(processor)->path = path;
         GTN_PATHINFO(processor)->connection_4 = node->connections_34[0];
         if (GTN_PATHINFO(processor)->connection_4->node_indices[0] ==
             node_index) {
@@ -13608,8 +13608,8 @@ i32 Action_GoToNodeRandom(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       node = (AIPATHNODE_s *)processor->action_data_3;
       if (node != NULL && node->connection_count != 0) {
         AIPATH_s *path = (AIPATH_s *)packet->path_info.path;
-        node_index = node - path->nodes_7c__;
-        GTN_PATHINFO(processor)->path_0 = path;
+        node_index = node - path->nodes;
+        GTN_PATHINFO(processor)->path = path;
         GTN_PATHINFO(processor)->connection_4 = node->connections_34[0];
         if (GTN_PATHINFO(processor)->connection_4->node_indices[0] ==
             node_index) {
@@ -14835,7 +14835,7 @@ i32 Action_MoveAwayFromNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     processor->action_data_3 = node;
     if (node == NULL || node->connection_count == 0)
       return 1;
-    i32 node_index = node - ((AIPATH_s *)packet->path_info.path)->nodes_7c__;
+    i32 node_index = node - ((AIPATH_s *)packet->path_info.path)->nodes;
     AISysCharacterSetPath(packet, packet->path_info.path);
     GTN_PATHINFO(processor)->connection_4 = node->connections_34[0];
     if (GTN_PATHINFO(processor)->connection_4->node_indices[0] == node_index)

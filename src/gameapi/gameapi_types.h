@@ -354,9 +354,7 @@ struct PLAYERITEM_s {
   };
   union {
     PLAYERITEMTYPE_s *type; // 0x8
-    PLAYERITEMTYPE_s *type_8; // 0x8
     Unk5f3720Type *type_8_; // 0x8
-    PLAYERITEMTYPE_s *type_8__; // 0x8
   };
   union {
     nuvec_s pos; // 0xc

@@ -1039,7 +1039,7 @@ void Unk_00494f30(void) {
       g_unk009c90a0 = 0.0f;
       for (player = 0; player < 2; ++player) {
         g_unk009c9174[player] = InCollectList_Index(
-            HubFreePlayModel.f_0[player], (COLLECTID *)collection->list_0__,
+            HubFreePlayModel.f_0[player], (COLLECTID *)collection->list,
             collection->count_y);
         if (g_unk009c9174[player] == -1) {
           g_unk009c9174[player] = player;
@@ -1111,7 +1111,7 @@ void Unk_00494f30(void) {
                   index -= columns;
                 }
               }
-            } while (collection->list_0__[index].id == HubFreePlayModel.f_0[other]);
+            } while (collection->list[index].id == HubFreePlayModel.f_0[other]);
           } else if (down) {
             do {
               index += columns;
@@ -1121,7 +1121,7 @@ void Unk_00494f30(void) {
                 }
                 index -= rows * columns;
               }
-            } while (collection->list_0__[index].id == HubFreePlayModel.f_0[other]);
+            } while (collection->list[index].id == HubFreePlayModel.f_0[other]);
           } else if (left) {
             do {
               i32 column = index % columns - 1;
@@ -1132,7 +1132,7 @@ void Unk_00494f30(void) {
               if (index >= count) {
                 index = count - 1;
               }
-            } while (collection->list_0__[index].id == HubFreePlayModel.f_0[other]);
+            } while (collection->list[index].id == HubFreePlayModel.f_0[other]);
           } else if (right) {
             do {
               i32 column = index % columns + 1;
@@ -1144,7 +1144,7 @@ void Unk_00494f30(void) {
               if (index >= count) {
                 index = start;
               }
-            } while (collection->list_0__[index].id == HubFreePlayModel.f_0[other]);
+            } while (collection->list[index].id == HubFreePlayModel.f_0[other]);
           }
         }
         ++active;
@@ -1162,7 +1162,7 @@ void Unk_00494f30(void) {
           case 0:
             if (g_unk009c96b8[player] <= 0.0f &&
                 g_unk009c911c.f_0[player] == 0) {
-              const i32 model = collection->list_0__[g_unk009c9174[player]].id;
+              const i32 model = collection->list[g_unk009c9174[player]].id;
               if (Collection_Got(model) != 0) {
                 g_unk009c911c.f_0[player] = 1;
                 g_unk009c96b8[player] = g_unk0093f584;
@@ -1200,7 +1200,7 @@ void Unk_00494f30(void) {
         }
         if (index != previous) {
           g_unk009c9174[player] = index;
-          HubFreePlayModel.f_0[player] = collection->list_0__[index].id;
+          HubFreePlayModel.f_0[player] = collection->list[index].id;
           GameAudio_PlaySfx(0x42, NULL, 0, 0);
           g_unk009c9104[player] = 0.0f;
         }

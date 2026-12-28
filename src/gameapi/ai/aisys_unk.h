@@ -160,7 +160,6 @@ struct AIPATH_s {                   // size 0xa8
     AIPATHNODE_s *nodes; // 0x7c
     u8 *nodes_7c; // 0x7c, stride 0x5c
     GoOrigNode_s *nodes_7c_; // 0x7c
-    AIPATHNODE_s *nodes_7c__; // 0x7c
   };
   union {
     AIPATHCNX_s *connections; // 0x80
@@ -214,7 +213,6 @@ struct FaiRoute;
 typedef struct AIPATHINFO_s {
   union {
     AIPATH_s *path; // 0x0
-    AIPATH_s *path_0; // 0x0
     FaiRoute *path_0_; // 0x0
   };
   union {
