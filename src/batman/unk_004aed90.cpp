@@ -424,7 +424,7 @@ extern AREADATA_s *ADataList;
 extern i32 g_unk00acb6c0;
 int Ret6_004f6850();
 // GLOBAL: LEGOBATMAN 0x009441a4
-i32 (*g_unk009441a4)(void) = (i32 (*)())Ret6_004f6850;
+i32 (*g_unk009441a4)(void) = (i32(*)())Ret6_004f6850;
 
 void UpdateFrameCounters(void);
 void PortalDoors_Update(WORLDINFO_s *world);
@@ -670,12 +670,8 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
     if (CUTSTOPGAME == 0 && MiniCutCam == 0 && g_unk00acb788 == 0) {
       if (GameMenu[GameMenuLevel].menu != -1) {
         if (MenuAutosaveBusyCheck() == 0 &&
-            MenuInfo
-                    [GameMenu[GameMenuLevel].menu]
-                        .id != 1 &&
-            MenuInfo
-                    [GameMenu[GameMenuLevel].menu]
-                        .id != 4) {
+            MenuInfo[GameMenu[GameMenuLevel].menu].id != 1 &&
+            MenuInfo[GameMenu[GameMenuLevel].menu].id != 4) {
           NewMenuBatte(0x3f3, 0, -1);
         } else {
           memcard_autosavedisabled = 0;
@@ -704,8 +700,7 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
   packet.controller_count = 2;
   ((GameThings004afd60 *)g_sfxThingManager)->ProcessThings(&packet);
   if (g_unk00a28b4c == 0) {
-    if (Paused != 0 &&
-        GameMenu[GameMenuLevel].menu == 4) {
+    if (Paused != 0 && GameMenu[GameMenuLevel].menu == 4) {
       Unk_00535a80((*(Options004aee90 *)&TempOptions).dolby_surround, 0);
     } else {
       Unk_00535a80(((GameSave004aee90 *)Game_)->options.dolby_surround, 0);
@@ -713,11 +708,13 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
     NuSound3Update();
     UpdateLevelSfx((WORLDINFO_s *)world, Paused);
     Unk_00535b90(((GameSave004aee90 *)Game_)->options.rumble[0] != 0 &&
-                         ((Object004aee90 **)Player)[0] != 0 && ((Object004aee90 **)Player)[0]->active
+                         ((Object004aee90 **)Player)[0] != 0 &&
+                         ((Object004aee90 **)Player)[0]->active
                      ? ((Object004aee90 **)Player)[0]->pad->bound_pad
                      : 0,
                  ((GameSave004aee90 *)Game_)->options.rumble[1] != 0 &&
-                         ((Object004aee90 **)Player)[1] != 0 && ((Object004aee90 **)Player)[1]->active
+                         ((Object004aee90 **)Player)[1] != 0 &&
+                         ((Object004aee90 **)Player)[1]->active
                      ? ((Object004aee90 **)Player)[1]->pad->bound_pad
                      : 0);
     Unk_00535b80(FRAMETIME);
@@ -1140,7 +1137,43 @@ void FUN_004b5b60(MENU *menu);
 void MenuE3DrawConfirmReset(MENU *menu);
 void FUN_004b5d20(MENU *menu);
 // GLOBAL: LEGOBATMAN 0x00941090
-MENUFNINFO_s g_unk00941090[28] = {{0, (MENUFN)Unk_004b3c50, FUN_004b3d60, FUN_004b3c60, 0, -1, -1}, {1, MenuEnterNewGame, FUN_004b32d0, FUN_004b2f10, 0, -1, -1, 0, 1}, {2, 0, FUN_004b40f0, FUN_004b3e80, 0, -1, -1}, {3, 0, MenuDrawPauseRestart, FUN_004b42e0, 0, -1, -1}, {4, (MENUFN)FUN_004b22b0, MenuDrawOptions, FUN_004b2300, (MENUFN)Unk_004b2a00, 0, 0, 0, 1, 1}, {5, 0, MenuDrawExtras, (MENUFN)Unk_005ceeb0}, {6, 0, FUN_004b46c0, FUN_004b4480, 0, -1, -1}, {7, 0, MenuDrawSelectLanguage, FUN_004b34d0}, {8, MenuInitMissions, MenuDrawMissions, MenuUpdateMissions, 0, -1, -1}, {9, 0, MenuDrawEndMission, MenuUpdateEndMission, 0, -1, -1}, {10, 0, MenuDrawEndChallenge, MenuUpdateEndChallenge, 0, -1, -1}, {11, 0, Arcade_DrawEndMenu, Unk_00494350, 0, -1, -1}, {12, (MENUFN)FUN_00610110, (MENUFN)FUN_00612340, (MENUFN)FUN_00614400, 0, -1, -1}, {13, 0, FUN_004b4c50, FUN_004b4a70, 0, -1, -1}, {14, 0, MenuDrawMiniKit, (MENUFN)Unk_004b4db0, 0, -1, -1}, {15, 0, FUN_004b54b0, Unk_004b4dc0, 0, -1, -1}, {16, (MENUFN)Unk_00499220, (MENUFN)Unk_00499250, (MENUFN)Unk_004a1e10, 0, -1, -1}, {17, (MENUFN)Unk_00499850, (MENUFN)FUN_004a2150, (MENUFN)Unk_004a33d0, 0, -1, -1}, {18, (MENUFN)Unk_00499860, (MENUFN)FUN_004a2170, (MENUFN)Unk_004a33e0, 0, -1, -1}, {19, (MENUFN)Unk_004998c0, (MENUFN)FUN_004a2190, (MENUFN)Unk_004998d0, 0, -1, -1}, {20, 0, 0, Credits_UpdateMenu, 0, -1, -1}, {21, 0, MenuDrawBonusWin, FUN_004b5790, 0, -1, -1}, {22, 0, MenuDrawBonusComplete, FUN_004b58c0, 0, -1, -1}, {23, FUN_004b3a40, (MENUFN)Unk_004b3a70, MenuUpdateControlSetup, (MENUFN)Unk_004b3c40}, {24, (MENUFN)MenuPlayBonusSfx, (MENUFN)Unk_004b3a70, FUN_004b3be0, (MENUFN)Unk_004b3c40}, {25, 0, FUN_004b5a70, FUN_004b59c0, 0, -1, -1}, {26, 0, FUN_004b5c70, FUN_004b5b60, 0, -1, -1}, {27, 0, MenuE3DrawConfirmReset, FUN_004b5d20, 0, -1, -1}};
+MENUFNINFO_s g_unk00941090[28] = {
+    {0, (MENUFN)Unk_004b3c50, FUN_004b3d60, FUN_004b3c60, 0, -1, -1},
+    {1, MenuEnterNewGame, FUN_004b32d0, FUN_004b2f10, 0, -1, -1, 0, 1},
+    {2, 0, FUN_004b40f0, FUN_004b3e80, 0, -1, -1},
+    {3, 0, MenuDrawPauseRestart, FUN_004b42e0, 0, -1, -1},
+    {4, (MENUFN)FUN_004b22b0, MenuDrawOptions, FUN_004b2300,
+     (MENUFN)Unk_004b2a00, 0, 0, 0, 1, 1},
+    {5, 0, MenuDrawExtras, (MENUFN)Unk_005ceeb0},
+    {6, 0, FUN_004b46c0, FUN_004b4480, 0, -1, -1},
+    {7, 0, MenuDrawSelectLanguage, FUN_004b34d0},
+    {8, MenuInitMissions, MenuDrawMissions, MenuUpdateMissions, 0, -1, -1},
+    {9, 0, MenuDrawEndMission, MenuUpdateEndMission, 0, -1, -1},
+    {10, 0, MenuDrawEndChallenge, MenuUpdateEndChallenge, 0, -1, -1},
+    {11, 0, Arcade_DrawEndMenu, Unk_00494350, 0, -1, -1},
+    {12, (MENUFN)FUN_00610110, (MENUFN)FUN_00612340, (MENUFN)FUN_00614400, 0,
+     -1, -1},
+    {13, 0, FUN_004b4c50, FUN_004b4a70, 0, -1, -1},
+    {14, 0, MenuDrawMiniKit, (MENUFN)Unk_004b4db0, 0, -1, -1},
+    {15, 0, FUN_004b54b0, Unk_004b4dc0, 0, -1, -1},
+    {16, (MENUFN)Unk_00499220, (MENUFN)Unk_00499250, (MENUFN)Unk_004a1e10, 0,
+     -1, -1},
+    {17, (MENUFN)Unk_00499850, (MENUFN)FUN_004a2150, (MENUFN)Unk_004a33d0, 0,
+     -1, -1},
+    {18, (MENUFN)Unk_00499860, (MENUFN)FUN_004a2170, (MENUFN)Unk_004a33e0, 0,
+     -1, -1},
+    {19, (MENUFN)Unk_004998c0, (MENUFN)FUN_004a2190, (MENUFN)Unk_004998d0, 0,
+     -1, -1},
+    {20, 0, 0, Credits_UpdateMenu, 0, -1, -1},
+    {21, 0, MenuDrawBonusWin, FUN_004b5790, 0, -1, -1},
+    {22, 0, MenuDrawBonusComplete, FUN_004b58c0, 0, -1, -1},
+    {23, FUN_004b3a40, (MENUFN)Unk_004b3a70, MenuUpdateControlSetup,
+     (MENUFN)Unk_004b3c40},
+    {24, (MENUFN)MenuPlayBonusSfx, (MENUFN)Unk_004b3a70, FUN_004b3be0,
+     (MENUFN)Unk_004b3c40},
+    {25, 0, FUN_004b5a70, FUN_004b59c0, 0, -1, -1},
+    {26, 0, FUN_004b5c70, FUN_004b5b60, 0, -1, -1},
+    {27, 0, MenuE3DrawConfirmReset, FUN_004b5d20, 0, -1, -1}};
 // GLOBAL: LEGOBATMAN 0x0095eb94
 extern i32 LANGUAGECOUNT;
 // GLOBAL: LEGOBATMAN 0x00944cd0
@@ -1702,8 +1735,8 @@ i32 Batte_main(i32 argc, char **argv) {
       while (((NewMode == 0 && ((LevelData004afd60 *)NewLData) == 0) ||
               (*(FadeSystem *)&g_unk00a97d6c).fade < 1.0f ||
               ((FadeInfo004b01d0 *)g_unk009cabec)->busy != 0 ||
-              (g_unk00ab39d0.f_c != -1 && (reset_load != 0 || g_unk00ab39d0.f_0 != 0) &&
-               NewMode == 0) ||
+              (g_unk00ab39d0.f_c != -1 &&
+               (reset_load != 0 || g_unk00ab39d0.f_0 != 0) && NewMode == 0) ||
               (g_unk00963c54 != -1 && NewMode == 0)) &&
              (CutScenes_BGLoadManager(), NuProcessSystemEvents() != 0)) {
         NuIsRenderingPossible();
@@ -1716,7 +1749,8 @@ i32 Batte_main(i32 argc, char **argv) {
                       : ((GameSave004aee90 *)Game_)->options.widescreen);
         saved_frametime = FRAMETIME;
         g_unk00ab0944 = 0;
-        if ((g_unk00ab39d0.f_c == -1 || g_unk00acafd0 == 0) && screendump == 0) {
+        if ((g_unk00ab39d0.f_c == -1 || g_unk00acafd0 == 0) &&
+            screendump == 0) {
           if (ChallengeMode == 1 && g_unk00aca438 >= 10 &&
               (((World004afd60 *)WORLD)->current_level->flags & 0x1000000) ==
                   0 &&
@@ -1739,7 +1773,8 @@ i32 Batte_main(i32 argc, char **argv) {
         Unk_005a0e20();
         NuFrameBegin();
         if (g_unk0094d3a0 != 0) {
-          if (g_unk00a97d34 == 0 || (*(FadeSystem *)&g_unk00a97d6c).pending_type == 1) {
+          if (g_unk00a97d34 == 0 ||
+              (*(FadeSystem *)&g_unk00a97d6c).pending_type == 1) {
             if (MainRenderTime > 0.0f) {
               NuMainRenderWorld((World004afd60 *)WORLD);
             } else {
@@ -1882,7 +1917,8 @@ i32 Batte_main(i32 argc, char **argv) {
       if (((LevelData004afd60 *)NewLData) !=
               ((LevelData004afd60 *)STATUS_LDATA) &&
           (*(StatusPacket004b01d0 *)&g_unk00ad18a8).status_flags != 0) {
-        ((void (*)(StatusPacket004b01d0 *))Unk_006506b0)(&(*(StatusPacket004b01d0 *)&g_unk00ad18a8));
+        ((void (*)(StatusPacket004b01d0 *))Unk_006506b0)(
+            &(*(StatusPacket004b01d0 *)&g_unk00ad18a8));
       }
     }
     if (netclient != 0) {
@@ -1945,8 +1981,10 @@ i32 Batte_main(i32 argc, char **argv) {
               ((LevelData004afd60 *)CREDITS_LDATA)))) {
       for (i = 0; i < 8; ++i) {
         if (i < 2) {
-          PlayerList[i] = (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_models[i];
-          PlayerProgress[i].active = (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_active[i];
+          PlayerList[i] =
+              (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_models[i];
+          PlayerProgress[i].active =
+              (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_active[i];
         } else {
           PlayerList[i] = -1;
           PlayerProgress[i].active = 0;
@@ -1969,8 +2007,9 @@ i32 Batte_main(i32 argc, char **argv) {
           ((LevelData004afd60 *)LastLData) ==
               ((LevelData004afd60 *)CREDITS_LDATA) &&
           (*(StatusPacket004b01d0 *)&g_unk00ad18a8).status_flags != 0) {
-        RememberPlayerIDs(1, (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_models[0],
-                          (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_models[1]);
+        RememberPlayerIDs(
+            1, (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_models[0],
+            (*(StatusPacket004b01d0 *)&g_unk00ad18a8).player_models[1]);
       }
       Hub_MakeModelList(
           (AREADATA_s *)&((AreaData004aee90 *)ADataList)[g_unk009629c4]);

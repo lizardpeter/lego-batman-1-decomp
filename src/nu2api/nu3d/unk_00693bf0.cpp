@@ -266,7 +266,6 @@ void FUN_00694070(u32 *key, nushadermtldesc_s const *desc,
 // FUNCTION: LEGOBATMAN 0x006940b0
 i32 PC_SHADER_PARAMETER_LOCAL::IsBound() { return register_index >= 0; }
 
-
 // FUNCTION: LEGOBATMAN 0x006940c0
 void PC_SHADER_PARAMETER_LOCAL::SetValues(i32 first_element, i32 count,
                                           const f32 *values) {

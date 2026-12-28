@@ -255,9 +255,9 @@ void FUN_0065bb40(void *vp) {
       if (Player[0] != 0 && (Player[0]->flags1fc & 0x80) && Player[1] != 0 &&
           (Player[1]->flags1fc & 0x80))
         msg.b4f = (other->b24c ? 2 : 8) | 4;
-      msg.red = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[other->b24c][0];
-      msg.green = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[other->b24c][1];
-      msg.blue = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[other->b24c][2];
+      msg.red = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[other->b24c][0];
+      msg.green = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[other->b24c][1];
+      msg.blue = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[other->b24c][2];
       msg.alpha =
           (u8)(i32)(NuSinApprox(
                         (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,

@@ -1093,7 +1093,6 @@ void AddVariableShotDebrisEffectMtx3(i32 effect, nuvec_s *position,
                                      nuvec_s *momentum, i32 count,
                                      numtx_s *orientation, numtx_s *matrix);
 
-
 // FUNCTION: LEGOBATMAN 0x00598130
 i32 AddGameDebrisMtx(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
                      i32 count, numtx_s *matrix) {
@@ -3466,7 +3465,6 @@ extern "C" i32 InModelList(APICHARACTERMODELLIST_s *list, i32 id,
     *out_index = -1;
   return 0;
 }
-
 
 // GLOBAL: LEGOBATMAN 0x00a94784
 static EXTRAACTIONDATA_s *APIExtraActionData = 0;

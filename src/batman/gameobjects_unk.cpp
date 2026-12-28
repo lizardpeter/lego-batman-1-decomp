@@ -874,7 +874,6 @@ void Unk_InlineUser_004a4040(Obj_004a4040 *o, Obj_004a4040 *p) {
   FUN_004a4040(0, p);
 }
 
-
 struct Script004a40f0 {
   u8 pad0[0xb4];
   u8 creature_set; // 0xb4

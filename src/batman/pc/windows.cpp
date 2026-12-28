@@ -483,7 +483,6 @@ extern "C" i32 PcPlatformPolicy(u8 report_error) {
 
 // batman/pc/windows.cpp (leaked __FILE__ ".\windows.cpp", anchor 0x00527d60).
 
-
 #include "../../nu2api/nucore/common.h"
 #include "../../nu2api/nu3d/nu3d_includes_vars.h"
 #include "../cd3dinput.h"
@@ -963,7 +962,8 @@ LRESULT CALLBACK FUN_00528060(HWND hwnd, UINT msg, WPARAM wparam,
                               LPARAM lparam) {
   for (i32 i = 0; i < g_pcWindowCallbackCount; i++) {
     i32 handled = 0;
-    i32 r = ((PcWindowCallback *)&g_unk009d10e8)[i](hwnd, msg, wparam, lparam, &handled);
+    i32 r = ((PcWindowCallback *)&g_unk009d10e8)[i](hwnd, msg, wparam, lparam,
+                                                    &handled);
     if (handled != 0) {
       return r;
     }
@@ -1065,7 +1065,8 @@ i32 g_unk0094d3a4 = (i32) "TitleNotSet";
 i32 NuPCCreateWindow(HINSTANCE instance, i32 show, i32 icon_resource) {
   HICON icon = LoadIconA(instance, MAKEINTRESOURCEA(icon_resource));
   memset(&g_pcWindowMessage, 0, sizeof(g_pcWindowMessage));
-  (*(WNDCLASSEXA *)&g_pcWindowClass).cbSize = sizeof((*(WNDCLASSEXA *)&g_pcWindowClass));
+  (*(WNDCLASSEXA *)&g_pcWindowClass).cbSize =
+      sizeof((*(WNDCLASSEXA *)&g_pcWindowClass));
   (*(WNDCLASSEXA *)&g_pcWindowClass).style = CS_HREDRAW | CS_VREDRAW;
   (*(WNDCLASSEXA *)&g_pcWindowClass).lpfnWndProc = FUN_00528060;
   (*(WNDCLASSEXA *)&g_pcWindowClass).cbClsExtra = 0;
@@ -1073,7 +1074,8 @@ i32 NuPCCreateWindow(HINSTANCE instance, i32 show, i32 icon_resource) {
   (*(WNDCLASSEXA *)&g_pcWindowClass).hInstance = instance;
   (*(WNDCLASSEXA *)&g_pcWindowClass).hIcon = icon;
   (*(WNDCLASSEXA *)&g_pcWindowClass).hIconSm = icon;
-  (*(WNDCLASSEXA *)&g_pcWindowClass).hCursor = LoadCursorA(0, (const char *)IDC_ARROW);
+  (*(WNDCLASSEXA *)&g_pcWindowClass).hCursor =
+      LoadCursorA(0, (const char *)IDC_ARROW);
   (*(WNDCLASSEXA *)&g_pcWindowClass).hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
   (*(WNDCLASSEXA *)&g_pcWindowClass).lpszMenuName = 0;
   (*(WNDCLASSEXA *)&g_pcWindowClass).lpszClassName = "TTalesWindow";

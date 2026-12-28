@@ -30,7 +30,6 @@ struct Unk_005934a0_s {
 // FUNCTION: LEGOBATMAN 0x005934a0
 void Unk_005934a0_s::Clear() { flag = 0; }
 
-
 // FUNCTION: LEGOBATMAN 0x005934b0
 static __declspec(noinline) void Unk_005934b0(u32 ms) { Sleep((DWORD)ms); }
 

@@ -212,9 +212,24 @@ i32 BackdropIsCurrentPlatform(NUFPAR *parser) {
 
 void NuFParPopCom(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x009673a8
-nufpcomjmp_s g_unk009673a8[13] = {{"obj", (void (*)(NUFPAR *))Backdrop_piece}, {"velx", (void (*)(NUFPAR *))Backdrop_velx}, {"vely", (void (*)(NUFPAR *))Backdrop_vely}, {"velz", (void (*)(NUFPAR *))Backdrop_velz}, {"startposx", (void (*)(NUFPAR *))Backdrop_posx}, {"startposy", (void (*)(NUFPAR *))Backdrop_posy}, {"startposz", (void (*)(NUFPAR *))Backdrop_posz}, {"useBB", (void (*)(NUFPAR *))Backdrop_useBB}, {"sizex", (void (*)(NUFPAR *))Backdrop_sizex}, {"sizey", (void (*)(NUFPAR *))Backdrop_sizey}, {"sizez", (void (*)(NUFPAR *))Backdrop_sizez}, {"deletedist", (void (*)(NUFPAR *))Backdrop_deletedist}};
+nufpcomjmp_s g_unk009673a8[13] = {
+    {"obj", (void (*)(NUFPAR *))Backdrop_piece},
+    {"velx", (void (*)(NUFPAR *))Backdrop_velx},
+    {"vely", (void (*)(NUFPAR *))Backdrop_vely},
+    {"velz", (void (*)(NUFPAR *))Backdrop_velz},
+    {"startposx", (void (*)(NUFPAR *))Backdrop_posx},
+    {"startposy", (void (*)(NUFPAR *))Backdrop_posy},
+    {"startposz", (void (*)(NUFPAR *))Backdrop_posz},
+    {"useBB", (void (*)(NUFPAR *))Backdrop_useBB},
+    {"sizex", (void (*)(NUFPAR *))Backdrop_sizex},
+    {"sizey", (void (*)(NUFPAR *))Backdrop_sizey},
+    {"sizez", (void (*)(NUFPAR *))Backdrop_sizez},
+    {"deletedist", (void (*)(NUFPAR *))Backdrop_deletedist}};
 // GLOBAL: LEGOBATMAN 0x00967410
-nufpcomjmp_s g_unk00967410[4] = {{"obj", (void (*)(NUFPAR *))Backdrop_piece2}, {"followed_by", (void (*)(NUFPAR *))Backdrop_followed_by}, {"preceeded_by", (void (*)(NUFPAR *))Backdrop_preceeded_by}};
+nufpcomjmp_s g_unk00967410[4] = {
+    {"obj", (void (*)(NUFPAR *))Backdrop_piece2},
+    {"followed_by", (void (*)(NUFPAR *))Backdrop_followed_by},
+    {"preceeded_by", (void (*)(NUFPAR *))Backdrop_preceeded_by}};
 
 // FUNCTION: LEGOBATMAN 0x00658260
 void BackdropSys_Configure(BDWORLD_s *world, char *config) {

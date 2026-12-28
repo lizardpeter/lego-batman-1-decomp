@@ -5,7 +5,7 @@
 
 #include "../nucore/common.h"
 
-typedef struct nuwind_s { // size 0x78
+typedef struct nuwind_s {      // size 0x78
   i32 texture_ids[8];          // 0x00
   i32 texture_ids2[8];         // 0x20
   u8 unk40[0x48 - 0x40];       // 0x40

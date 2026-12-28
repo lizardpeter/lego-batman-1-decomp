@@ -1636,9 +1636,13 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
             if (attacker && (attacker->flags1fc & 0x80) &&
                 (target->flags1f8 & 1) &&
                 !(target->p54->model_flags & 0x80000) && (flags & 4)) {
-              FUN_00431ac0((Unk431ac0Ctr *)&(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty), g_unk00936e3c);
+              FUN_00431ac0(
+                  (Unk431ac0Ctr *)&(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty),
+                  g_unk00936e3c);
             } else if ((target->flags1fc & 0x80) && (flags & 2)) {
-              FUN_00431ac0((Unk431ac0Ctr *)&(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty), g_unk00936e40);
+              FUN_00431ac0(
+                  (Unk431ac0Ctr *)&(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty),
+                  g_unk00936e40);
             }
             result = 2;
           }
@@ -2325,7 +2329,8 @@ struct JObj;
 extern JObj *g_unk009cf40c;
 typedef i8 DifficultyRow[4];
 // GLOBAL: LEGOBATMAN 0x00936e54
-DifficultyRow g_unk00936e54[5] = {{0, 0, 0, 0}, {1, 0, 0, 0}, {1, 1, 0, 0}, {1, 1, 1, 0}, {1, 1, 1, 1}};
+DifficultyRow g_unk00936e54[5] = {
+    {0, 0, 0, 0}, {1, 0, 0, 0}, {1, 1, 0, 0}, {1, 1, 1, 0}, {1, 1, 1, 1}};
 // GLOBAL: LEGOBATMAN 0x00936e68
 DifficultyRow *g_unk00936e68 = g_unk00936e54;
 struct CHEAT_s;
@@ -2819,7 +2824,8 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     FUN_0041eb50(UGO_GAME(object));
     Doors_Check(world, UGO_GAME(object));
     UgoScale(object);
-    if (object->b1fc_7 && g_unk00a97d6c.FadeSysFade == 0.0f && FUN_004de700((char *)object))
+    if (object->b1fc_7 && g_unk00a97d6c.FadeSysFade == 0.0f &&
+        FUN_004de700((char *)object))
       g_unk009cca68 |= 1 << object->player_index;
     UpdateCoinPacket(object->coin_packet, object->b1fc_7, object->player_index);
     if (object->b1fc_7 && object->dead == 0 && UgoCanCollect(object))
@@ -2962,9 +2968,9 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     message.scale = 0.666f;
     message.text = g_unk00936e6c[1];
     message.position = &position;
-    message.red = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[i][0];
-    message.green = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[i][1];
-    message.blue = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[i][2];
+    message.red = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[i][0];
+    message.green = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[i][1];
+    message.blue = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[i][2];
     u16 phase = (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) *
                            2.0 * 65536.0);
     message.alpha = (u8)(i32)(NuSinApprox(phase) * 48.0 + 80.0);
@@ -3106,7 +3112,6 @@ i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by) {
   }
   return 0;
 }
-
 
 typedef struct MISSIONSYS_s MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
@@ -4116,7 +4121,7 @@ nuvec_s *Player_StartPos(GameObject_s *obj) {
   }
   index %= 8;
   return PlayerStart.f_0[index].pos != 0 ? PlayerStart.f_0[index].pos
-                                     : PlayerStart.f_0[0].pos;
+                                         : PlayerStart.f_0[0].pos;
 }
 
 struct CHARACTERDATA_s {
@@ -4126,7 +4131,6 @@ struct CHARACTERDATA_s {
   i16 icon_special; // 0x16
   u8 pad18[0x48 - 0x18];
 };
-
 
 struct Unk00a94740Entry {
   u8 pad0[0xc];
@@ -4593,7 +4597,8 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   if ((world->area != NULL && (world->area->flags7c & 0x40) &&
        Customiser_GetSlotState_00610300(0) != 2 &&
        Customiser_GetSlotState_00610300(1) != 2) ||
-      g_unk00a97d6c.FadeSysFade != 0.0f || (CInfo[object->b9db].flags & 0x100) != 0 ||
+      g_unk00a97d6c.FadeSysFade != 0.0f ||
+      (CInfo[object->b9db].flags & 0x100) != 0 ||
       FUN_00631c30((Unk631c30Obj *)object) != 0 || object->p1158 != NULL ||
       (object->p54->p24->flags148 & 0x20000000) != 0 || FreePlay == 0) {
     return;
@@ -4979,7 +4984,6 @@ typedef struct GAMECHARACTERDATA_s {
   u8 pad22c[0x240 - 0x22c];
 } GCDATA;
 
-
 i32 InStory(void);
 
 // FUNCTION: LEGOBATMAN 0x005c2ed0
@@ -5126,9 +5130,9 @@ void LoseHP_EndDelay(GAMEMESSAGE_s *message) {
 // Mac: struct HEARTPOS (0x18 bytes: the heart LoseHitPoints sends flying).
 typedef struct HEARTPOS_s {
   NUVEC position; // 0x00
-  f32 scale; // 0x0c
-  f32 alpha; // 0x10
-  i32 index; // 0x14, into WORLD->lev_objs
+  f32 scale;      // 0x0c
+  f32 alpha;      // 0x10
+  i32 index;      // 0x14, into WORLD->lev_objs
 } HEARTPOS;
 
 // GLOBAL: LEGOBATMAN 0x00960c98

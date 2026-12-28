@@ -98,7 +98,7 @@ i32 g_unk00964b04 = -1;
 
 // FUNCTION: LEGOBATMAN 0x00629810
 void SecurityDoorType_SetTable(SECURITYDOORTYPE *types) {
-// GLOBAL: LEGOBATMAN 0x00acd774
+  // GLOBAL: LEGOBATMAN 0x00acd774
   SecurityDoorTypes = types;
   g_unk00964b04 = -1;
   if (types != 0) {
@@ -529,8 +529,8 @@ static void FUN_00629fa0(char *o) {
       }
     }
   }
-  if ((*(u8 *)(*(i8 *)(o + 0x1ba) * 0x8c + 0x44 +
-                (char *)SecurityDoorTypes) & 1) &&
+  if ((*(u8 *)(*(i8 *)(o + 0x1ba) * 0x8c + 0x44 + (char *)SecurityDoorTypes) &
+       1) &&
       (*(u16 *)(o + 0x16c) & 0x400)) {
     ResetMiniAnimPacket((MINIANIMPACKET_s *)(o + 0x194), g_unk00961b04);
   } else {

@@ -69,8 +69,8 @@ typedef struct Unk_029f2b30_s { // size 0x25c
 // GLOBAL: LEGOBATMAN 0x029f2b30
 extern Unk_029f2b30_s g_unk029f2b30;
 
-// Variables of nu3d_includes.cpp that other files use or that are one object. Names
-// of the form f_<offset> are made up.
+// Variables of nu3d_includes.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
 
 typedef struct Unk_029e6960_s { // size 0x71c0
   u8 pad_0[0x71c0];
@@ -158,10 +158,8 @@ struct DynList732a40 {
   DynItem732a40 *dynamic_geometry; // 0x18
 };
 
-
 // Variables of nu3d_includes.cpp that other files use or that are one object.
 // Names of the form f_<offset> are made up.
-
 
 typedef struct global_reflect_vars { // size 0x84
   u8 pad_0[0x84];
@@ -201,8 +199,8 @@ extern i32 g_unk029f4004;
 // GLOBAL: LEGOBATMAN 0x009a7214
 extern i32 PCPortalsEnabled;
 
-// Variables of nu3d_includes.cpp that other files use or that are one object. Names
-// of the form f_<offset> are made up.
+// Variables of nu3d_includes.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
 
 typedef struct Unk_009a7220_s { // size 0x40
   u8 pad_0[0x40];
@@ -210,12 +208,11 @@ typedef struct Unk_009a7220_s { // size 0x40
 // GLOBAL: LEGOBATMAN 0x009a7220
 extern Unk_009a7220_s g_unk009a7220;
 
-// Variables of nu3d_includes.cpp that other files use or that are one object. Names
-// of the form f_<offset> are made up.
+// Variables of nu3d_includes.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
 
 // GLOBAL: LEGOBATMAN 0x00b0bab8
 extern i32 NuPrimCoordSystemStack[16];
-
 
 typedef struct Unk_029ee7f0_s { // size 0x50
   i32 f_0;                      // 0x0
@@ -253,32 +250,32 @@ typedef struct Unk_029f441c_s { // size 0x90
 struct Unk007213d0;
 struct numtl_s;
 struct nudisplaysortnode_s;
-// What saga calls NUDISPLAYLISTMANAGER: the scenes to draw, and the materials that
-// were made or deleted since the last frame.
-typedef struct Unk_029f4018_s {   // size 0x518
-  i32 PCDisplaySceneList;         // 0x000
-  Unk007213d0 *f_4[256];          // 0x004
-  Unk_029f441c_s f_404;           // 0x404
-  i32 new_material_count;         // 0x494
-  numtl_s **new_materials;        // 0x498
-  u32 deleted_material_count;     // 0x49c
+// What saga calls NUDISPLAYLISTMANAGER: the scenes to draw, and the materials
+// that were made or deleted since the last frame.
+typedef struct Unk_029f4018_s {     // size 0x518
+  i32 PCDisplaySceneList;           // 0x000
+  Unk007213d0 *f_4[256];            // 0x004
+  Unk_029f441c_s f_404;             // 0x404
+  i32 new_material_count;           // 0x494
+  numtl_s **new_materials;          // 0x498
+  u32 deleted_material_count;       // 0x49c
   Unk71fe90Obj **deleted_materials; // 0x4a0
-  u8 *material_used;              // 0x4a4
-  int default_sort_flags;         // 0x4a8
-  u32 material_buffer;            // 0x4ac
-  u32 material_buffer_end;        // 0x4b0
-  u8 *material_buffers_used;      // 0x4b4
-  Unk_029f44d0_s f_4b8;           // 0x4b8
-  char f_4fc[20];                 // 0x4fc
-  i32 sort_count;                 // 0x510
-  nudisplaysortnode_s *sort_list; // 0x514
+  u8 *material_used;                // 0x4a4
+  int default_sort_flags;           // 0x4a8
+  u32 material_buffer;              // 0x4ac
+  u32 material_buffer_end;          // 0x4b0
+  u8 *material_buffers_used;        // 0x4b4
+  Unk_029f44d0_s f_4b8;             // 0x4b8
+  char f_4fc[20];                   // 0x4fc
+  i32 sort_count;                   // 0x510
+  nudisplaysortnode_s *sort_list;   // 0x514
 } Unk_029f4018_s;
 // GLOBAL: LEGOBATMAN 0x029f4018
 extern Unk_029f4018_s g_unk029f4018;
 
 // The camera's clip planes, as six tables: the two sets of side planes at 0 and
-// 16, the near and far ones at 32, and the first two's absolute values at 52 and
-// 68.
+// 16, the near and far ones at 32, and the first two's absolute values at 52
+// and 68.
 // GLOBAL: LEGOBATMAN 0x029e3c70
 extern f32 g_unk029e3c70[84];
 

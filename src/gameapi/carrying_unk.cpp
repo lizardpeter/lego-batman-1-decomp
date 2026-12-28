@@ -41,7 +41,6 @@
 // GLOBAL: LEGOBATMAN 0x00aca428
 i32 g_unk00aca428;
 
-
 // GLOBAL: LEGOBATMAN 0x009604fc
 extern i32 LEGOCONTEXT_SUPERCARRY;
 
@@ -373,7 +372,8 @@ void FUN_006458d0(GameObject_s *obj) {
     FUN_00643aa0((char *)obj, &mtx, &off);
     if (slot != 0) {
       nuvec_s pos;
-      GameObject_s *other = slot->carriers[0] != obj ? slot->carriers[0] : slot->carriers[1];
+      GameObject_s *other =
+          slot->carriers[0] != obj ? slot->carriers[0] : slot->carriers[1];
       NuVecSub(&v, (nuvec_s *)((char *)obj + 0xc08),
                (nuvec_s *)((char *)obj + 0xbc8));
       NuVecScale(&v, &v, 0.5f);
@@ -1535,16 +1535,19 @@ void DrawMiniKitCount(f32 time, f32 scale, i32 amount, i32 total) {
       u16 angle;
       u16 roll;
       if (i == 0) {
-        angle = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
+        angle = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 *
+                           65536.0);
         pitch = (u16)(i32)(NuSinApprox(angle * 2) * 1820.0);
         roll = 0;
       } else {
         angle = 0;
         pitch = 0;
         if (i == 1) {
-          roll = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 15.0f) / 15.0 * -65536.0);
+          roll = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 15.0f) / 15.0 *
+                            -65536.0);
         } else {
-          roll = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 15.0f) / 15.0 * 65536.0);
+          roll = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 15.0f) / 15.0 *
+                            65536.0);
         }
       }
       factor = g_unk0096682c * scale;
@@ -1662,7 +1665,8 @@ void FUN_00647eb0(void) {
   Unk00647eb0Msg *msgs[0x80];
   i32 n = FindGameMsgs(5, 0, 0, -1, 0, (GAMEMESSAGE_s **)msgs);
   for (i32 i = 0; i < n; i++) {
-    msgs[i]->fe2 = (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
+    msgs[i]->fe2 =
+        (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
     msgs[i]->ffa = 0;
   }
 }

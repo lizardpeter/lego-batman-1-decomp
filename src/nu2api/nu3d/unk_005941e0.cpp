@@ -41,7 +41,6 @@ __declspec(dllimport) void *__stdcall BinkOpenDirectSound(u32 param);
 __declspec(dllimport) void __stdcall BinkSetSoundTrack(u32 total, u32 *tracks);
 }
 
-
 extern "C" void NuIsRenderingPossible();
 
 // GLOBAL: LEGOBATMAN 0x0094d3a0

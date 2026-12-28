@@ -641,7 +641,6 @@ float edanimPlayerAnimDistance(i32 parameter_index) {
 
 extern i32 edanim_nearest;
 
-
 extern NUVEC edanim_cam_pos;
 
 // from saga-pc gameapi/gameliball.cpp

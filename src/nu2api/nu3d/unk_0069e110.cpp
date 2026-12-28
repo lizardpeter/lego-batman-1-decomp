@@ -406,7 +406,6 @@ struct ShaderIterPostInc {
   ShaderIterPostInc PostInc(int);
 };
 
-
 // FUNCTION: LEGOBATMAN 0x0069e550
 i32 Unk_0069e550(void) { return -2; }
 
@@ -469,7 +468,8 @@ char *ShaderCloneArenaString(const char *source, VirtualStackAllocator *arena);
 void GraphBuilder::PushStr(const char *name, const char *value) {
   FlushText();
   char *arena_name = ShaderCloneArenaString(name, arena);
-  char *arena_value = value != NULL ? ShaderCloneArenaString(value, arena) : NULL;
+  char *arena_value =
+      value != NULL ? ShaderCloneArenaString(value, arena) : NULL;
   AppendNodeHook(new (arena) ShaderParserMacroNode(arena_name, arena_value));
 }
 
@@ -731,7 +731,6 @@ extern "C" void ShaderLexicalClassesInit(void);
 
 void operator delete[](void *p) throw();
 
-
 struct ShaderLexicalReader {
   bool Next(StringBuffer *input, i32 *cursor, ShaderLexicalSlice *slice);
   i32 IsSpecialToken(const char *token);
@@ -794,7 +793,8 @@ struct CharClassBits {
 };
 
 inline i32 ShaderLexicalReader::IsSpecialToken(const char *token) {
-  return (((CharClassBits *)ShaderLexicalClasses)[(u8)token[0]].rest & 1) != 0 ||
+  return (((CharClassBits *)ShaderLexicalClasses)[(u8)token[0]].rest & 1) !=
+             0 ||
          strcmp(token, "defined") == 0;
 }
 

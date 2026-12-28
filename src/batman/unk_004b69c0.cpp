@@ -197,7 +197,8 @@ void MenuUpdateMissions(MENU *menu) {
         start = 1;
       } else if (HubFreePlayModel.selected[player] == 0) {
         HubFreePlayModel.selected[player] = 1;
-        if (HubFreePlayModel.selected[0] != 0 && HubFreePlayModel.selected[1] != 0) {
+        if (HubFreePlayModel.selected[0] != 0 &&
+            HubFreePlayModel.selected[1] != 0) {
           start = 1;
         } else {
           GameAudio_PlaySfx(0x43, 0, 0, 0);
@@ -211,7 +212,8 @@ void MenuUpdateMissions(MENU *menu) {
         HubFreePlayModel.selected[player] = 0;
         GameAudio_PlaySfx(0x44, 0, 0, 0);
       }
-    } else if (HubFreePlayModel.selected[0] == 0 && HubFreePlayModel.selected[1] == 0) {
+    } else if (HubFreePlayModel.selected[0] == 0 &&
+               HubFreePlayModel.selected[1] == 0) {
       if ((pad->left_pressed & GAMEPAD_DLEFT) != 0 ||
           (pad->buttons_pressed & GAMEPAD_DLEFT) != 0) {
         left = 1;
@@ -436,9 +438,9 @@ void MenuDrawMissions(MENU *menu) {
     back0 = back1 = g_unk009cd878;
     status0 = status1 = g_unk009cda70;
   }
-  DrawPlayerIconPrompts(HubFreePlayModel.active[0], select0, 1.0f, -1, back0, -1,
-                        status0, HubFreePlayModel.active[1], select1, 1.0f, -1,
-                        back1, -1, status1);
+  DrawPlayerIconPrompts(HubFreePlayModel.active[0], select0, 1.0f, -1, back0,
+                        -1, status0, HubFreePlayModel.active[1], select1, 1.0f,
+                        -1, back1, -1, status1);
 }
 
 typedef struct MENU_s {

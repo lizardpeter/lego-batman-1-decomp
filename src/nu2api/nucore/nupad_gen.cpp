@@ -1026,31 +1026,24 @@ void DebugHandler(void) { printf("Waiting for restart...\n"); }
 int NuFileGetMediaMode(void) { return 0; }
 
 // FUNCTION: LEGOBATMAN 0x006d2e40
-NUFILEDEVICE *NuFileGetCurrentDevice(void) {
-  return g_unk0099f288;
-}
+NUFILEDEVICE *NuFileGetCurrentDevice(void) { return g_unk0099f288; }
 
 // FUNCTION: LEGOBATMAN 0x006d2e50
-void NuFileSetCurrentDevice(NUFILEDEVICE *device) {
-  g_unk0099f288 = device;
-}
+void NuFileSetCurrentDevice(NUFILEDEVICE *device) { g_unk0099f288 = device; }
 
 // FUNCTION: LEGOBATMAN 0x006d2e60
 int NuFileGetCurrentPath(char *dest) {
-  return g_unk0099f288
-      ->format_name_fn(g_unk0099f288, dest, "", 0x7fff);
+  return g_unk0099f288->format_name_fn(g_unk0099f288, dest, "", 0x7fff);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d2e90
 int NuFileGetCurrentSysPath(char *dest) {
-  return g_unk0099f288
-      ->format_name_fn(g_unk0099f288, dest, "", 0x7fff);
+  return g_unk0099f288->format_name_fn(g_unk0099f288, dest, "", 0x7fff);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d2ec0
 extern "C" int NuFileFormatName(char *dest, char *name, int capacity) {
-  return g_unk0099f288
-      ->format_name_fn(g_unk0099f288, dest, name, capacity);
+  return g_unk0099f288->format_name_fn(g_unk0099f288, dest, name, capacity);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d2ef0
@@ -1076,8 +1069,7 @@ void NuFileSetCurrentSysDirectory(char *path) {
   } else {
     NuStrCpy(g_unk0099f288->sys_dir, "sys");
     source = iop_image_name + 5;
-    dest = g_unk0099f288->sys_dir +
-           strlen(g_unk0099f288->sys_dir);
+    dest = g_unk0099f288->sys_dir + strlen(g_unk0099f288->sys_dir);
     while (*source != '.') {
       *dest = *source;
       ++dest;
@@ -1086,16 +1078,14 @@ void NuFileSetCurrentSysDirectory(char *path) {
     *dest++ = '\\';
     *dest = '\0';
   }
-  NuFileUpCase(g_unk0099f288,
-               g_unk0099f288->sys_dir);
+  NuFileUpCase(g_unk0099f288, g_unk0099f288->sys_dir);
 }
 
 // FUNCTION: LEGOBATMAN 0x006d9290
 void NuFileGetCurrentDllPath(char *dest) {
   NuStrCpy(dest, g_unk0099f288->root);
   NuStrCat(dest, g_unk0099f288->dll_dir);
-  NuFileUpCase(g_unk0099f288,
-               dest + NuStrLen(g_unk0099f288->root));
+  NuFileUpCase(g_unk0099f288, dest + NuStrLen(g_unk0099f288->root));
 }
 
 // FUNCTION: LEGOBATMAN 0x006d9320
@@ -1194,12 +1184,9 @@ void FixFilenamePath(char *path) {
 // FUNCTION: LEGOBATMAN 0x006d9060
 NUFILEDEVICE *AddDevice(NUFILEDEVICE *device) {
   devices[numdevices] = *device;
-  NuStrCpy(devices[numdevices].app_dir,
-           g_unk0099f288->app_dir);
-  NuStrCpy(devices[numdevices].sys_dir,
-           g_unk0099f288->sys_dir);
-  NuStrCpy(devices[numdevices].dll_dir,
-           g_unk0099f288->dll_dir);
+  NuStrCpy(devices[numdevices].app_dir, g_unk0099f288->app_dir);
+  NuStrCpy(devices[numdevices].sys_dir, g_unk0099f288->sys_dir);
+  NuStrCpy(devices[numdevices].dll_dir, g_unk0099f288->dll_dir);
   ++numdevices;
   return &devices[numdevices - 1];
 }
@@ -3624,7 +3611,6 @@ static __forceinline __int64 NuDatFileSeekStart(int file, __int64 offset) {
   return info->i10;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006deec0
 NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
   char name[256];
@@ -3666,9 +3652,7 @@ NUDATHDR *NuDatOpenEx(char *filepath, VARIPTR *buf, int *size_out, short mode) {
       while (NuFileStatus(file) != 0) {
       }
     }
-    g_unk0099f288
-        ->format_name_fn(g_unk0099f288, name, filepath,
-                         0x100);
+    g_unk0099f288->format_name_fn(g_unk0099f288, name, filepath, 0x100);
     len = (NuStrLen(name) + 0x10) & ~0xf;
     size = read_buf[1] + len + sizeof(NUDATHDR);
     if (buf != NULL) {
@@ -8403,11 +8387,9 @@ char *rdp_multichar_tokens = (char *)&rdp_default_multichar_tokens;
 
 // nu2api/nufile/nupad_gen.cpp: placed by tools/new.py; file name unproven.
 
-
 #include "nufile.h"
 #include "nustring.h"
 #include "../nufile/nufpar.h"
-
 
 typedef u16 NUWCHAR16;
 
@@ -8437,7 +8419,6 @@ extern "C" f32 NuFParGetFloat(NUFPAR *parser) {
     return 0.0f;
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x006daae0
 void NuFParGetOptionalFloat(NUFPAR *parser, f32 *value) {
@@ -8497,7 +8478,6 @@ void NuFParGetOptionalInt(NUFPAR *parser, i32 *value) {
 }
 
 typedef i32 NUFILE;
-
 
 i32 NuHexStringToI(char *string);
 

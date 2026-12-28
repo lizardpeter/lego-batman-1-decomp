@@ -140,11 +140,13 @@ void SlumsB_Init(WORLDINFO_s *world_) {
   Unk50c100World *world = (Unk50c100World *)world_;
   char buf[32];
   if (((Unk0050db90Tgt *)g_unk009ca264.f_0_2) == 0) {
-    (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) = (Unk0050db90Tgt *)CheckGizAIMessage(
-        (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "DiscoComplete", 0);
+    (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) =
+        (Unk0050db90Tgt *)CheckGizAIMessage(
+            (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "DiscoComplete", 0);
   }
   if (((Unk0050db90Tgt *)g_unk009ca264.f_0_2) != 0 &&
-      *(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) != 1.0f) {
+      *(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) !=
+          1.0f) {
     memset(&g_9ceff8 + 0, 0, 0x3e8);
   }
   g_unk009cf3bc.f_10 = 0;
@@ -209,12 +211,12 @@ void SlumsB_Init(WORLDINFO_s *world_) {
                 "discorm_wall_on", 1);
   NuSpecialFind((nugscn_s *)world->scene, (nuhspecial_s *)&g_9cef40,
                 "discorm_wall_off", 1);
-  LevBuildIt[0] = (GIZBUILDIT_s *)
-      FUN_005cab70((Unk005cab70Obj *)world, "build_discoball");
-  LevBuildIt[1] = (GIZBUILDIT_s *)
-      FUN_005cab70((Unk005cab70Obj *)world, "build_column1");
-  LevBuildIt[2] = (GIZBUILDIT_s *)
-      FUN_005cab70((Unk005cab70Obj *)world, "build_column2");
+  LevBuildIt[0] =
+      (GIZBUILDIT_s *)FUN_005cab70((Unk005cab70Obj *)world, "build_discoball");
+  LevBuildIt[1] =
+      (GIZBUILDIT_s *)FUN_005cab70((Unk005cab70Obj *)world, "build_column1");
+  LevBuildIt[2] =
+      (GIZBUILDIT_s *)FUN_005cab70((Unk005cab70Obj *)world, "build_column2");
   i32 i;
   for (i = 0; i < 3; i++) {
     sprintf(buf, "disco_on_spin%d", i + 3);
@@ -222,8 +224,8 @@ void SlumsB_Init(WORLDINFO_s *world_) {
                   1);
     if (netclient == 0) {
       sprintf(buf, "disco_off%d", i + 1);
-      g_9cf3ec[i] =
-          GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys, force_gizmotype_id, buf);
+      g_9cf3ec[i] = GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys,
+                                    force_gizmotype_id, buf);
     }
   }
   g_9cedb8 = 0;
@@ -272,11 +274,13 @@ void SlumsB_Reset(WORLDINFO_s *world_) {
   Unk50c100World *world = (Unk50c100World *)world_;
   i32 i;
   if (((Unk0050db90Tgt *)g_unk009ca264.f_0_2) == 0) {
-    (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) = (Unk0050db90Tgt *)CheckGizAIMessage(
-        (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "DiscoComplete", 0);
+    (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) =
+        (Unk0050db90Tgt *)CheckGizAIMessage(
+            (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "DiscoComplete", 0);
   }
   if (((Unk0050db90Tgt *)g_unk009ca264.f_0_2) != 0 &&
-      *(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) == 1.0f) {
+      *(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) ==
+          1.0f) {
     return;
   }
   memset(g_unk009cf3bc.f_0, 0, 16);
@@ -479,18 +483,22 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
     for (i = 0; i < (*(Unk009cf3bc *)&g_unk009cf3bc).count; i++) {
       (*(Unk009cf3bc *)&g_unk009cf3bc).tile[i] = 4;
     }
-    (*(Unk009cf3bc *)&g_unk009cf3bc).timer = (*(Unk009cf3bc *)&g_unk009cf3bc).timer + FRAMETIME;
+    (*(Unk009cf3bc *)&g_unk009cf3bc).timer =
+        (*(Unk009cf3bc *)&g_unk009cf3bc).timer + FRAMETIME;
     break;
   case 1:
     tile = -1;
     for (i = 0; i < 2; i++) {
-      i32 old = (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]];
-      (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] = 1;
+      i32 old = (*(Unk009cf3bc *)&g_unk009cf3bc)
+                    .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]];
+      (*(Unk009cf3bc *)&g_unk009cf3bc)
+          .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] = 1;
       on[i] = 0;
       if ((u8)(*(Unk009cf3bc *)&g_unk009cf3bc).select[0] != 0xff &&
           (u8)(*(Unk009cf3bc *)&g_unk009cf3bc).select[1] != 0xff) {
         pos = NuSpecialGetPos(
-            (nuhspecial_s *)&g_9ceffc[1][(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]]);
+            (nuhspecial_s
+                 *)&g_9ceffc[1][(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]]);
       }
       for (i32 j = 0; j < 8; j++) {
         GameObject_s *obj = Player[j];
@@ -502,7 +510,8 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
           f32 dist = dx * dx + dy * dy + dz * dz;
           if (dist < g_unk00945830 * g_unk00945830) {
             on[i] = 1;
-            (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] = 2;
+            (*(Unk009cf3bc *)&g_unk009cf3bc)
+                .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] = 2;
             if (obj == player) {
               tile = (*(Unk009cf3bc *)&g_unk009cf3bc).select[i];
             }
@@ -510,21 +519,28 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
           }
         }
       }
-      if (old != (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] &&
-          (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] == 2) {
+      if (old != (*(Unk009cf3bc *)&g_unk009cf3bc)
+                     .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] &&
+          (*(Unk009cf3bc *)&g_unk009cf3bc)
+                  .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[i]] == 2) {
         g_unk009cf402 |= 1 << (*(Unk009cf3bc *)&g_unk009cf3bc).select[i];
       }
     }
     if (on[0] != 0 && on[1] != 0) {
       (*(Unk009cf3bc *)&g_unk009cf3bc).timer = 0.0f;
-      (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[0]] = 3;
-      (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[1]] = 3;
+      (*(Unk009cf3bc *)&g_unk009cf3bc)
+          .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[0]] = 3;
+      (*(Unk009cf3bc *)&g_unk009cf3bc)
+          .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[1]] = 3;
       (*(Unk009cf3bc *)&g_unk009cf3bc).select[0] = PickNextDiscoTile(0, -1);
       (*(Unk009cf3bc *)&g_unk009cf3bc).select[1] =
           PickNextDiscoTile(0, (*(Unk009cf3bc *)&g_unk009cf3bc).select[0]);
-      if ((*(Unk009cf3bc *)&g_unk009cf3bc).select[0] != -1 && (*(Unk009cf3bc *)&g_unk009cf3bc).select[1] != -1) {
-        (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[0]] = 1;
-        (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[1]] = 1;
+      if ((*(Unk009cf3bc *)&g_unk009cf3bc).select[0] != -1 &&
+          (*(Unk009cf3bc *)&g_unk009cf3bc).select[1] != -1) {
+        (*(Unk009cf3bc *)&g_unk009cf3bc)
+            .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[0]] = 1;
+        (*(Unk009cf3bc *)&g_unk009cf3bc)
+            .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[1]] = 1;
       } else {
         (*(Unk009cf3bc *)&g_unk009cf3bc).state = 2;
         for (i = 0; i < (*(Unk009cf3bc *)&g_unk009cf3bc).count; i++) {
@@ -533,7 +549,8 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
       }
       break;
     }
-    (*(Unk009cf3bc *)&g_unk009cf3bc).timer = (*(Unk009cf3bc *)&g_unk009cf3bc).timer + FRAMETIME;
+    (*(Unk009cf3bc *)&g_unk009cf3bc).timer =
+        (*(Unk009cf3bc *)&g_unk009cf3bc).timer + FRAMETIME;
     if ((*(Unk009cf3bc *)&g_unk009cf3bc).timer > g_unk0094582c) {
       (*(Unk009cf3bc *)&g_unk009cf3bc).timer = 0.0f;
       for (i = 0; i < 2; i++) {
@@ -550,15 +567,15 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
       }
       if (other != 0) {
         if (tile == (*(Unk009cf3bc *)&g_unk009cf3bc).select[0]) {
-          SetGizAIMessageValue((GIZAIMESSAGESYS_s *)((void *)gizaimessagesys),
-                               "NextDiscoTile",
-                               (f32)((*(Unk009cf3bc *)&g_unk009cf3bc).select[1] + 1),
-                               (GIZAIMESSAGE_s *)g_unk009cf3d8);
+          SetGizAIMessageValue(
+              (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "NextDiscoTile",
+              (f32)((*(Unk009cf3bc *)&g_unk009cf3bc).select[1] + 1),
+              (GIZAIMESSAGE_s *)g_unk009cf3d8);
         } else if (tile == (*(Unk009cf3bc *)&g_unk009cf3bc).select[1]) {
-          SetGizAIMessageValue((GIZAIMESSAGESYS_s *)((void *)gizaimessagesys),
-                               "NextDiscoTile",
-                               (f32)((*(Unk009cf3bc *)&g_unk009cf3bc).select[0] + 1),
-                               (GIZAIMESSAGE_s *)g_unk009cf3d8);
+          SetGizAIMessageValue(
+              (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "NextDiscoTile",
+              (f32)((*(Unk009cf3bc *)&g_unk009cf3bc).select[0] + 1),
+              (GIZAIMESSAGE_s *)g_unk009cf3d8);
         }
       }
     }
@@ -581,8 +598,10 @@ void FUN_0050cc30(WORLDINFO_s *world_) {
             PickNextDiscoTile(0, (*(Unk009cf3bc *)&g_unk009cf3bc).select[0]);
         if ((*(Unk009cf3bc *)&g_unk009cf3bc).select[0] != -1 &&
             (*(Unk009cf3bc *)&g_unk009cf3bc).select[1] != -1) {
-          (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[0]] = 1;
-          (*(Unk009cf3bc *)&g_unk009cf3bc).tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[1]] = 1;
+          (*(Unk009cf3bc *)&g_unk009cf3bc)
+              .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[0]] = 1;
+          (*(Unk009cf3bc *)&g_unk009cf3bc)
+              .tile[(*(Unk009cf3bc *)&g_unk009cf3bc).select[1]] = 1;
         }
       }
     }
@@ -682,51 +701,60 @@ void SlumsD_Update(WORLDINFO_s *world_) {
         (AISYS_s *)world->aiSys, "killermoth_BOSS");
   }
   if (((Unk0050db90Tgt *)g_unk009ca264.f_0_2) == 0) {
-    (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) = (Unk0050db90Tgt *)CheckGizAIMessage(
-        (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "BossPhase", 0);
+    (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) =
+        (Unk0050db90Tgt *)CheckGizAIMessage(
+            (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "BossPhase", 0);
   }
   if (((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] == 0) {
-    ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] = (Unk0050d450Area *)AISysFindArea(
-        (AISYS_s *)world->aiSys, "AREA_HOVERHACK");
+    ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] =
+        (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->aiSys,
+                                         "AREA_HOVERHACK");
   }
   if (((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] == 0) {
-    ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] = (Unk0050d450Area *)AISysFindArea(
-        (AISYS_s *)world->aiSys, "AREA_HOVERHACKR");
+    ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] =
+        (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->aiSys,
+                                         "AREA_HOVERHACKR");
   }
   if (((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2] == 0) {
-    ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2] = (Unk0050d450Area *)AISysFindArea(
-        (AISYS_s *)world->aiSys, "AREA_HOVERHACKL");
+    ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2] =
+        (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->aiSys,
+                                         "AREA_HOVERHACKL");
   }
-  Unk0050d450Msg *msg = (Unk0050d450Msg *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2);
+  Unk0050d450Msg *msg =
+      (Unk0050d450Msg *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2);
   if (msg != 0 && msg->f28 == 2.0f) {
     Unk0050d450Boss *boss = (Unk0050d450Boss *)g_unk009c9fd0.f_0_4;
-    if (boss != 0 && ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] != 0 &&
-        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0]->f38 != 0 &&
+    if (boss != 0 &&
+        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] != 0 &&
+        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0]->f38 !=
+            0 &&
         ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] != 0 &&
-        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1]->f38 != 0 &&
+        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1]->f38 !=
+            0 &&
         ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2] != 0 &&
-        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2]->f38 != 0) {
+        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2]->f38 !=
+            0) {
       __int64 mask = boss->mask;
       g_unk009cf408 = 0;
-      if (mask &
-          (1 << (i32)((Unk0050d450Slot *)((
-                          Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] -
-                      (Unk0050d450Slot *)((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0]
-                          ->f38->f244))) {
+      if (mask & (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
+                                 *(Unk508840Entry **)g_unk009ca160))[0] -
+                             (Unk0050d450Slot *)((Unk0050d450Area **)&(
+                                 *(Unk508840Entry **)g_unk009ca160))[0]
+                                 ->f38->f244))) {
         g_unk009cf408 = 1;
       }
-      if (mask &
-          (1 << (i32)((Unk0050d450Slot *)((
-                          Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] -
-                      (Unk0050d450Slot *)((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1]
-                          ->f38->f244))) {
+      if (mask & (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
+                                 *(Unk508840Entry **)g_unk009ca160))[1] -
+                             (Unk0050d450Slot *)((Unk0050d450Area **)&(
+                                 *(Unk508840Entry **)g_unk009ca160))[1]
+                                 ->f38->f244))) {
         g_unk009cf408 = 1;
       }
-      if (mask &
-          (1 << (i32)((Unk0050d450Slot *)((
-                          Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2] -
-                      (Unk0050d450Slot *)((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2]
-                          ->f38->f244))) {
+      if (mask & (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
+                                 *(Unk508840Entry **)g_unk009ca160))[2] -
+                             (Unk0050d450Slot *)((Unk0050d450Area **)&(
+                                 *(Unk508840Entry **)g_unk009ca160))[2]
+                                 ->f38->f244))) {
         g_unk009cf408 = 1;
       }
     }
@@ -769,8 +797,9 @@ AILOCATOR_s *AIPathFindLocator(AISYS_s *aisys, char *name);
 
 // FUNCTION: LEGOBATMAN 0x0050d6b0
 void ChemicalWorks_A_Reset(WORLDINFO_s *world_) {
-  (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) = (Unk0050db90Tgt *)CheckGizAIMessage(
-      (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "GoopCount", 0);
+  (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) =
+      (Unk0050db90Tgt *)CheckGizAIMessage(
+          (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "GoopCount", 0);
   i32 idx = ((Unk0050d6b0CharSys *)apicharsys)->remap[g_unk00936544];
   if (idx != -1) {
     Unk0050d6b0Model *model = &((Unk0050d6b0CharSys *)apicharsys)->models[idx];
@@ -779,19 +808,20 @@ void ChemicalWorks_A_Reset(WORLDINFO_s *world_) {
     }
   }
   Unk50c100World *world = (Unk50c100World *)world_;
-  (*(void **)&g_unk009ca180.f_0_2) = GizmoFindByName((GIZMOSYS_s *)world->gizmo_sys,
-                                               pickup_gizmotype_id, "m_pup1");
+  (*(void **)&g_unk009ca180.f_0_2) = GizmoFindByName(
+      (GIZMOSYS_s *)world->gizmo_sys, pickup_gizmotype_id, "m_pup1");
   (*(void **)&g_unk009ca180.f_4) = GizmoFindByName(
       (GIZMOSYS_s *)world->gizmo_sys, minicut_gizmotype_id, "Mini_StationOpe");
   g_fa0.f_0[0] = (GIZOBSTACLE_s *)(GizObstacle_FindByName(
       (GIZOBSTACLESYS_s *)world->obstacle_sys, "obst_GoopStatio"));
-  g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject((AISYS_s *)world->ai_sys,
-                                                       "Char_Hove");
+  g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject(
+      (AISYS_s *)world->ai_sys, "Char_Hove");
   ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] =
       (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->ai_sys, "Goop_Right");
   ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] =
       (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->ai_sys, "Goop_Left");
-  (*(AILOCATOR_s **)g_unk009ca2dc) = AIPathFindLocator((AISYS_s *)world->ai_sys, "Gunker_snap");
+  (*(AILOCATOR_s **)g_unk009ca2dc) =
+      AIPathFindLocator((AISYS_s *)world->ai_sys, "Gunker_snap");
 }
 
 struct Unk0050d800PathPos {
@@ -811,28 +841,35 @@ struct Unk5f8e80View;
 void ChemicalWorks_A_Update(WORLDINFO_s *world_) {
   Unk50c100World *world = (Unk50c100World *)world_;
   GameObject_s *&hover = *(GameObject_s **)&g_unk009c9fd0.f_0_4;
-  Unk0050d800Locator *&snap = *(Unk0050d800Locator **)&(*(AILOCATOR_s **)g_unk009ca2dc);
+  Unk0050d800Locator *&snap =
+      *(Unk0050d800Locator **)&(*(AILOCATOR_s **)g_unk009ca2dc);
   if (hover == 0) {
     hover = (GameObject_s *)GetNamedGameObject((AISYS_s *)world->ai_sys,
                                                "char_hove");
   }
-  if (hover != 0 && ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] != 0 &&
-      ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] != 0 && snap != 0 &&
+  if (hover != 0 &&
+      ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] != 0 &&
+      ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] != 0 &&
+      snap != 0 &&
       (hover->area_mask &
-       (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] -
-                   (Unk0050d450Slot *)((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0]
+       (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
+                       *(Unk508840Entry **)g_unk009ca160))[0] -
+                   (Unk0050d450Slot *)((Unk0050d450Area **)&(
+                       *(Unk508840Entry **)g_unk009ca160))[0]
                        ->f38->f244)))) {
     if ((Player[0] != 0 &&
          (Player[0]->area_mask &
-          (1 << (i32)((Unk0050d450Slot *)((
-                          Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] -
-                      (Unk0050d450Slot *)((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1]
+          (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
+                          *(Unk508840Entry **)g_unk009ca160))[1] -
+                      (Unk0050d450Slot *)((Unk0050d450Area **)&(
+                          *(Unk508840Entry **)g_unk009ca160))[1]
                           ->f38->f244)))) ||
         (Player[1] != 0 &&
          (Player[1]->area_mask &
-          (1 << (i32)((Unk0050d450Slot *)((
-                          Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] -
-                      (Unk0050d450Slot *)((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1]
+          (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
+                          *(Unk508840Entry **)g_unk009ca160))[1] -
+                      (Unk0050d450Slot *)((Unk0050d450Area **)&(
+                          *(Unk508840Entry **)g_unk009ca160))[1]
                           ->f38->f244))))) {
       hover->position = snap->position;
       *(nuvec_s *)((char *)hover + 0x3dc) = hover->position;
@@ -1047,8 +1084,9 @@ extern const nuvec_s g_unk0085eb1c = {0.0f, -0.45f, 0.0f};
 
 // FUNCTION: LEGOBATMAN 0x0050df70
 void ChemicalWorks_C_Reset(WORLDINFO_s *world) {
-  (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) = (Unk0050db90Tgt *)CheckGizAIMessage(
-      (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "BossPhase", 0);
+  (*(Unk0050db90Tgt **)&g_unk009ca264.f_0_2) =
+      (Unk0050db90Tgt *)CheckGizAIMessage(
+          (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "BossPhase", 0);
   Unk0050df70Gizmo *gizmo = (Unk0050df70Gizmo *)GizmoFindByName(
       world->gizmoSys2b0c, obstacle_gizmotype_id, "Obst_Sliders");
   if (gizmo != 0) {
@@ -1059,12 +1097,9 @@ void ChemicalWorks_C_Reset(WORLDINFO_s *world) {
     }
   }
   LevTime[0] = 0.0f;
-  NuSpecialFind((nugscn_s *)world->scn140, &LevHSpecial[0],
-                "sliders1", 0);
-  NuSpecialFind((nugscn_s *)world->scn140, &LevHSpecial[1],
-                "PaintPipe1", 0);
-  NuSpecialFind((nugscn_s *)WORLD->scn140, &LevHSpecial[2],
-                "Bomb", 0);
+  NuSpecialFind((nugscn_s *)world->scn140, &LevHSpecial[0], "sliders1", 0);
+  NuSpecialFind((nugscn_s *)world->scn140, &LevHSpecial[1], "PaintPipe1", 0);
+  NuSpecialFind((nugscn_s *)WORLD->scn140, &LevHSpecial[2], "Bomb", 0);
   if ((*(u32 *)&g_unk009ca1b0) & 1) {
     g_unk009c9ff0.f_0_2 = NuSpecialGetInstAnim(&LevHSpecial[0]);
   }
@@ -1139,7 +1174,8 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
         (GameObject_s *)GetNamedGameObject(world->aiSys2bf8, "madhatter_1");
   }
   if (hatter != 0 && ((Unk0050db90Tgt *)g_unk009ca264.f_0_2) != 0) {
-    if (*(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) == 3.0f) {
+    if (*(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) ==
+        3.0f) {
       hatter->f11d4 = SeekLinearF(hatter->f11d4, 1.0f, FRAMETIME * 5.0);
       i32 found = -1;
       for (i32 i = 0; found == -1; i++) {
@@ -1170,10 +1206,13 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
       hatter->f11d4 = SeekLinearF(hatter->f11d4, 0.0f, FRAMETIME * 5.0);
     }
   }
-  if (g_fa0.f_0[0] != 0 && ((Unk0050db90Tgt *)g_unk009ca264.f_0_2) != 0 && MiniCutCam == 0) {
+  if (g_fa0.f_0[0] != 0 && ((Unk0050db90Tgt *)g_unk009ca264.f_0_2) != 0 &&
+      MiniCutCam == 0) {
     char near_player = 0;
-    if (*(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) != 2.0f) {
-      if (*(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) != 4.0f) {
+    if (*(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) !=
+        2.0f) {
+      if (*(f32 *)((char *)((Unk0050db90Tgt *)g_unk009ca264.f_0_2) + 0x28) !=
+          4.0f) {
         goto sliders_done;
       }
       if (Player[0] != 0 || Player[1] != 0) {
@@ -1184,7 +1223,8 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
       Unk0050e0d0Set *&set = ((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set;
       if (((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set->playing &&
           GameAnimSet_GetCurrentFrame((GAMEANIMSET_s *)((GAMEANIMSET *)((
-              Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set)))) !=
+              Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])
+                                     ->set)))) !=
               ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set))
                   ->frame) {
         goto sliders_done;
@@ -1200,9 +1240,11 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
         LevTime[0] -= FRAMETIME;
       } else if (LevTime[0] < 0.0f) {
         f32 lo =
-            ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set))->f14;
+            ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set))
+                ->f14;
         f32 hi =
-            ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set))->f10;
+            ((Unk0050e0d0Set *&)(((Unk0050e0d0Obstacle *)g_fa0.f_0[0])->set))
+                ->f10;
         f32 frame;
         if (near_player) {
           numtx_s mtx;
@@ -1295,8 +1337,8 @@ static Unk0050db90Tgt *g_unk009cef9c = 0;
 // FUNCTION: LEGOBATMAN 0x0050e9a0
 void RooftopFlight_A_Reset(WORLDINFO_s *world_) {
   Unk50c100World *world = (Unk50c100World *)world_;
-  g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject((AISYS_s *)world->ai_sys,
-                                                       "JokerCopter");
+  g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject(
+      (AISYS_s *)world->ai_sys, "JokerCopter");
   g_unk009ced78 =
       AIPathFindLocator((AISYS_s *)world->ai_sys, "JokerBombSet1_1");
   g_unk009ced7c =
@@ -1389,8 +1431,8 @@ void RooftopFlight_B_Reset(WORLDINFO_s *world_) {
   FUN_005f8b20((int *)&g_unk009623b4);
   SurfaceMaskOn(&g_unk00aca1f4);
   Unk50c100World *world = (Unk50c100World *)world_;
-  g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject((AISYS_s *)world->ai_sys,
-                                                       "JokerCopter");
+  g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject(
+      (AISYS_s *)world->ai_sys, "JokerCopter");
   g_unk009ced78 =
       AIPathFindLocator((AISYS_s *)world->ai_sys, "JokerBombSet1_1");
   g_unk009ced7c =
@@ -1452,16 +1494,15 @@ void RooftopFlight_B_Update(WORLDINFO_s *world) {
 // FUNCTION: LEGOBATMAN 0x0050f970
 void Unk_0050f970(void) {}
 
-
 // FUNCTION: LEGOBATMAN 0x0050f980
 void RooftopFlight_C_Reset(WORLDINFO_s *world_) {
   FUN_005f8b20((int *)&g_unk009623b4);
   SurfaceMaskOn(&g_unk00aca1f4);
   Unk50c100World *world = (Unk50c100World *)world_;
-  g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject((AISYS_s *)world->ai_sys,
-                                                       "JokerCopter");
-  g_unk009c9fd0.f_4 = (Unk0050db90Obj *)GetNamedGameObject((AISYS_s *)world->ai_sys,
-                                                       "Scareoplane");
+  g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject(
+      (AISYS_s *)world->ai_sys, "JokerCopter");
+  g_unk009c9fd0.f_4 = (Unk0050db90Obj *)GetNamedGameObject(
+      (AISYS_s *)world->ai_sys, "Scareoplane");
   g_unk009ced78 =
       AIPathFindLocator((AISYS_s *)world->ai_sys, "JokerBombSet1_1");
   g_unk009ced7c =

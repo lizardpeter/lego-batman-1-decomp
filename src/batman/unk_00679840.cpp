@@ -53,7 +53,33 @@ static inline VuVec operator*(const VuVec &a, f32 s) {
 // GLOBAL: LEGOBATMAN 0x00ad2af4
 static WorldMapBase *pCurrentLoadDataMap; // Mac: local bss
 // GLOBAL: LEGOBATMAN 0x00968b38
-static nufpcomjmp_s WorldMap_ConfigKeywords[17] = {{"worldmap_start", (void (*)(NUFPAR *))WorldMapBase::parse_worldmap_start}, {"worldmap_end", (void (*)(NUFPAR *))WorldMapBase::parse_worldmap_end}, {"episodeid", (void (*)(NUFPAR *))WorldMapBase::parse_episodeid}, {"specialobjectname", (void (*)(NUFPAR *))WorldMapBase::parse_specialobjectname}, {"levelpath", (void (*)(NUFPAR *))WorldMapBase::parse_levelpath}, {"reversedirection", (void (*)(NUFPAR *))WorldMapBase::parse_reversedirection}, {"mapimagefilename", (void (*)(NUFPAR *))WorldMapBase::parse_mapimagefilename}, {"overlayimagefilename", (void (*)(NUFPAR *))WorldMapBase::parse_overlayimagefilename}, {"mapimageaspectratio", (void (*)(NUFPAR *))WorldMapBase::parse_mapimageaspectratio}, {"zoomplaybackminmax", (void (*)(NUFPAR *))WorldMapBase::parse_zoomplaybackminmax}, {"zoominteractiveminmax", (void (*)(NUFPAR *))WorldMapBase::parse_zoominteractiveminmax}, {"pointerradius", (void (*)(NUFPAR *))WorldMapBase::parse_pointerradius}, {"magnificationfactor", (void (*)(NUFPAR *))WorldMapBase::parse_magnificationfactor}, {"colour_mainline", (void (*)(NUFPAR *))WorldMapBase::parse_colour_mainline}, {"colour_nextlocationnode", (void (*)(NUFPAR *))WorldMapBase::parse_colour_nextlocationnode}, {"location", (void (*)(NUFPAR *))WorldMapBase::parse_location}};
+static nufpcomjmp_s WorldMap_ConfigKeywords[17] = {
+    {"worldmap_start", (void (*)(NUFPAR *))WorldMapBase::parse_worldmap_start},
+    {"worldmap_end", (void (*)(NUFPAR *))WorldMapBase::parse_worldmap_end},
+    {"episodeid", (void (*)(NUFPAR *))WorldMapBase::parse_episodeid},
+    {"specialobjectname",
+     (void (*)(NUFPAR *))WorldMapBase::parse_specialobjectname},
+    {"levelpath", (void (*)(NUFPAR *))WorldMapBase::parse_levelpath},
+    {"reversedirection",
+     (void (*)(NUFPAR *))WorldMapBase::parse_reversedirection},
+    {"mapimagefilename",
+     (void (*)(NUFPAR *))WorldMapBase::parse_mapimagefilename},
+    {"overlayimagefilename",
+     (void (*)(NUFPAR *))WorldMapBase::parse_overlayimagefilename},
+    {"mapimageaspectratio",
+     (void (*)(NUFPAR *))WorldMapBase::parse_mapimageaspectratio},
+    {"zoomplaybackminmax",
+     (void (*)(NUFPAR *))WorldMapBase::parse_zoomplaybackminmax},
+    {"zoominteractiveminmax",
+     (void (*)(NUFPAR *))WorldMapBase::parse_zoominteractiveminmax},
+    {"pointerradius", (void (*)(NUFPAR *))WorldMapBase::parse_pointerradius},
+    {"magnificationfactor",
+     (void (*)(NUFPAR *))WorldMapBase::parse_magnificationfactor},
+    {"colour_mainline",
+     (void (*)(NUFPAR *))WorldMapBase::parse_colour_mainline},
+    {"colour_nextlocationnode",
+     (void (*)(NUFPAR *))WorldMapBase::parse_colour_nextlocationnode},
+    {"location", (void (*)(NUFPAR *))WorldMapBase::parse_location}};
 // GLOBAL: LEGOBATMAN 0x009c5870
 extern i32 g_unk009c5870;
 // GLOBAL: LEGOBATMAN 0x00ab093c
@@ -573,7 +599,8 @@ void WorldMapBase::ZoomFull(f32 duration) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00968c10
-Unk_00968c10_s g_unk00968c10 = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
+Unk_00968c10_s g_unk00968c10 = {
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x00968c60
 extern f32 g_unk00968c60[4];
 

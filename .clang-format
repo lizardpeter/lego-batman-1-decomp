@@ -1,3 +1,5 @@
 BasedOnStyle: LLVM
 # never reflow annotation comments (reccmp style)
 CommentPragmas: '^ (FUNCTION|STUB|SYNTHETIC|GLOBAL):'
+# the order of the includes changes what VC8 makes of a file
+SortIncludes: false

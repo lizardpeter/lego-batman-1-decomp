@@ -341,15 +341,15 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
           } else {
             end.x = end.y = 0.0f;
             end.z = 0.36f * 0.8f;
-            offset.x =
-                (f32)((f64)0.1f -
-                      (f64)NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * (f64)0.2f);
-            offset.y =
-                (f32)((f64)0.1f -
-                      (f64)NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * (f64)0.2f);
-            offset.z =
-                (f32)((f64)0.1f -
-                      (f64)NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * (f64)0.2f);
+            offset.x = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
+                                             *(NURAND_s *)&g_unk0095fd58)) *
+                                             (f64)0.2f);
+            offset.y = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
+                                             *(NURAND_s *)&g_unk0095fd58)) *
+                                             (f64)0.2f);
+            offset.z = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
+                                             *(NURAND_s *)&g_unk0095fd58)) *
+                                             (f64)0.2f);
             NuVecRotateY(&end, &end, obj->facing);
             NuVecAdd(&end, &end, &origin);
             NuVecAdd(&end, &end, &offset);

@@ -35,7 +35,6 @@ typedef struct vufnt_s VUFNT;
 
 void NuQFntMove(VUFNT *font, f32 x, f32 y, f32 z);
 
-
 void Unk_006ecc70(void);
 void NuRndrReleaseVertexBuffer(void);
 
@@ -334,7 +333,8 @@ extern "C" void NudxFw_DrawFrameStats(f32 x, f32 y) {
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "FPS %3.1f", fps);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Scene Gobj drawn %d of %d",
-                   (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs_drawn, (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs);
+                   (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs_drawn,
+                   (*(PC_FRAME_STATS *)&PcFrameStats).scene_gobjs);
   y += line_height;
   PcDrawDebugTextf(0x80008080, x, y, 0x10, "Opaque Geoms drawn %d",
                    (*(PC_FRAME_STATS *)&PcFrameStats).opaque_geoms_drawn);
@@ -385,10 +385,9 @@ struct UnkD3DMatrix {
 extern "C" void PCDeviceSetWorldIdentity(void) {
   static UnkD3DMatrix identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
                                0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)0x100, (const _D3DMATRIX *)&identity);
+  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)0x100,
+                       (const _D3DMATRIX *)&identity);
 }
-
-
 
 // FUNCTION: LEGOBATMAN 0x00529710
 void PCDeviceSetDefaultRenderStates(void) {

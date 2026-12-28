@@ -476,7 +476,6 @@ void GameAntinode_UnregisterAntiNode(void *opaque_system, void *opaque_node) {
 void *GameAntinode_RegisterAntiNode(void *, NUVEC *, f32, f32, f32, u16, i32,
                                     f32);
 
-
 // FUNCTION: LEGOBATMAN 0x0065e2d0
 // from saga-pc legoapi/gameantinode.cpp
 void *GameAntinode_RegisterAntiNode(void *opaque_system, NUVEC *position,

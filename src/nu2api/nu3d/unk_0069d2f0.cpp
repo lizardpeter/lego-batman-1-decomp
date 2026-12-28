@@ -303,8 +303,8 @@ void Unk_InlineUser_ShaderParser(GraphBuilder *builder,
       new (arena) ShaderParserBranchNode(operand->AppendOperand(operand)));
   builder->AppendNodeHook(new (arena) ShaderParserMacroNode(text, text));
   builder->AppendNodeHook(new (arena) ShaderParserUndefNode(text));
-  builder->AppendNodeHook(new (arena) ShaderParserDeclaration(
-      0, 0, 0, text, 0, text, 0, 0));
+  builder->AppendNodeHook(
+      new (arena) ShaderParserDeclaration(0, 0, 0, text, 0, text, 0, 0));
   builder->AppendNodeHook(new (arena) ShaderParserReference(0, 0, text));
   builder->AppendNodeHook(new (arena) ShaderParserEmit(0));
   builder->AppendNodeHook(new (arena) ShaderParserToggle(0));

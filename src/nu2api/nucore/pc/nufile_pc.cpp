@@ -144,13 +144,30 @@ i32 NuSysDirRead(i32 dir, NUSYSDIRENTRY_s *entry) {
 // --- NuFile directory API over NuSysDir
 // ---------------------------------------
 
-
 i32 DEVHOST_Interrogate(NUFILEDEVICE *dev);
 i32 DEV_FormatName(NUFILEDEVICE *device, char *formatted_name, char *path,
                    i32 buf_size);
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x0099f4a0
-NUFILEDEVICE nudir_default_device_Default = {0, 0, 14, 0, '\\', {0}, 1024, {-1, -1, -1}, {0}, "", 4, 6, "", "Host pc filesystem", "", "", "", DEV_FormatName, DEVHOST_Interrogate};
+NUFILEDEVICE nudir_default_device_Default = {0,
+                                             0,
+                                             14,
+                                             0,
+                                             '\\',
+                                             {0},
+                                             1024,
+                                             {-1, -1, -1},
+                                             {0},
+                                             "",
+                                             4,
+                                             6,
+                                             "",
+                                             "Host pc filesystem",
+                                             "",
+                                             "",
+                                             "",
+                                             DEV_FormatName,
+                                             DEVHOST_Interrogate};
 // GLOBAL: LEGOBATMAN 0x0099f6d4
 NUFILEDEVICE *nudir_default_device = &nudir_default_device_Default;
 
@@ -303,15 +320,36 @@ volatile i32 g_nuCritSecCount;
 // volatile like the count: other threads change LockCount between two reads.
 // LockCount of a freshly initialised section.
 // GLOBAL: LEGOBATMAN 0x0099f6f0
-g_nuPSFileHandles_vars g_nuPSFileHandles = {{255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 191, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63}};
+g_nuPSFileHandles_vars g_nuPSFileHandles = {
+    {255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+     255, 0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   128, 63,  0,   0,
+     0,   0,   0,   0,   0,   0,   0,   0,   128, 63,  0,   0,   0,   0,   0,
+     0,   128, 63,  0,   0,   0,   0,   0,   0,   128, 63,  0,   0,   0,   0,
+     0,   0,   0,   0,   0,   0,   128, 63,  0,   0,   128, 63,  0,   0,   0,
+     0,   0,   0,   128, 63,  0,   0,   0,   0,   0,   0,   128, 63,  0,   0,
+     0,   0,   0,   0,   128, 191, 0,   0,   0,   0,   0,   0,   128, 63,  0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   128, 63,
+     0,   0,   128, 63}};
 
 // FUNCTION: LEGOBATMAN 0x006e3950
 i32 NuThreadCreateCriticalSection(void) {
   if (g_nuCritSecCount <= 12) {
     g_nuCritSecCount++;
-    InitializeCriticalSection(
-        (CRITICAL_SECTION *)&((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[g_nuCritSecCount]);
-    (*(LONG *)((u8 *)&g_nuPSFileHandles + 0x84)) = ((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[g_nuCritSecCount].LockCount;
+    InitializeCriticalSection((CRITICAL_SECTION *)&(
+        (volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 +
+                                      0x30))[g_nuCritSecCount]);
+    (*(LONG *)((u8 *)&g_nuPSFileHandles + 0x84)) =
+        ((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 +
+                                       0x30))[g_nuCritSecCount]
+            .LockCount;
     return g_nuCritSecCount;
   }
   return 0;
@@ -323,19 +361,22 @@ void NuThreadDestroyCriticalSection(i32 cs) {}
 // FUNCTION: LEGOBATMAN 0x006e39b0
 void NuThreadCriticalSectionBegin(i32 cs) {
   if (cs >= 1 && cs <= 12)
-    EnterCriticalSection((CRITICAL_SECTION *)&((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]);
+    EnterCriticalSection((CRITICAL_SECTION *)&(
+        (volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]);
 }
 
 // FUNCTION: LEGOBATMAN 0x006e39d0
 void NuThreadCriticalSectionEnd(i32 cs) {
   if (cs >= 1 && cs <= 12)
-    LeaveCriticalSection((CRITICAL_SECTION *)&((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]);
+    LeaveCriticalSection((CRITICAL_SECTION *)&(
+        (volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]);
 }
 
 // FUNCTION: LEGOBATMAN 0x006e39f0
 bool NuIsCriticalSectionLocked(i32 cs) {
   if (cs >= 1 && cs <= 12) {
-    return ((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs].LockCount != (*(LONG *)((u8 *)&g_nuPSFileHandles + 0x84));
+    return ((volatile CRITICAL_SECTION *)((u8 *)&g_unk00b03970 + 0x30))[cs]
+               .LockCount != (*(LONG *)((u8 *)&g_nuPSFileHandles + 0x84));
   }
   return true;
 }

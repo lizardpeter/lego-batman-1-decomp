@@ -5,5 +5,4 @@
 
 struct ShaderUniformRecord;
 
-extern "C" ShaderUniformRecord *
-NuShaderUniformGetByString(const char *name);
+extern "C" ShaderUniformRecord *NuShaderUniformGetByString(const char *name);

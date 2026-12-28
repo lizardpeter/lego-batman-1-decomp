@@ -443,7 +443,8 @@ i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_) {
     if (world->area_index != -1) {
       for (saved = 0; saved < g_unk00aca428; ++saved) {
         if (((SC_MINI *)&g_unk00ad10e0)[saved].level == pickup->level_index &&
-            NuStrICmp(((SC_MINI *)&g_unk00ad10e0)[saved].name, pickup->name) == 0) {
+            NuStrICmp(((SC_MINI *)&g_unk00ad10e0)[saved].name, pickup->name) ==
+                0) {
           return 1;
         }
       }

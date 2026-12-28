@@ -5,7 +5,6 @@
 
 #include "../nu2api/nucore/common.h"
 
-
 typedef struct Unk_00ab39d0_s { // size 0x10
   i32 f_0;                      // 0x0
   f32 f_4;                      // 0x4

@@ -373,8 +373,7 @@ void Players_Init() {
       if (UsePlayerList == 1) {
         list = PlayerList;
         if (PlayerList[0] != -1) {
-          if (((CharSysSpawnView *)apicharsys)
-                  ->char_map[PlayerList[0]] == -1) {
+          if (((CharSysSpawnView *)apicharsys)->char_map[PlayerList[0]] == -1) {
             list = Area_PlayerIDList;
           } else if (PlayerList[1] != -1 &&
                      ((CharSysSpawnView *)apicharsys)
@@ -770,10 +769,12 @@ struct Unk42def0C {
 // FUNCTION: LEGOBATMAN 0x0042dfc0
 i32 GetNumLocalPlayers(void) {
   i32 count = 0;
-  if (((Unk42de40 **)Player)[0] != 0 && (((Unk42def0A *)((Unk42de40 **)Player)[0])->f1fc & 0x80)) {
+  if (((Unk42de40 **)Player)[0] != 0 &&
+      (((Unk42def0A *)((Unk42de40 **)Player)[0])->f1fc & 0x80)) {
     count = 1;
   }
-  if (((Unk42de40 **)Player)[1] != 0 && (((Unk42def0A *)((Unk42de40 **)Player)[1])->f1fc & 0x80)) {
+  if (((Unk42de40 **)Player)[1] != 0 &&
+      (((Unk42def0A *)((Unk42de40 **)Player)[1])->f1fc & 0x80)) {
     count++;
   }
   return count < 0 ? 0 : count;
@@ -825,9 +826,8 @@ i32 FUN_0042e010(Unk0042Obj *object) {
   if (FreePlay != 0 && g_unk00936b74 >= 2 &&
       (VehicleArea == 0 || g_unk00ab0938 == 0) &&
       (Arcade != 0 || g_unk00936b78 != 0) && object->takeover == 0 &&
-      (CInfo[object->context].flags & 0x8000) == 0 &&
-      object->context != 0x2b && object->draw_result == 0 &&
-      (object->tag_flags & 2) == 0) {
+      (CInfo[object->context].flags & 0x8000) == 0 && object->context != 0x2b &&
+      object->draw_result == 0 && (object->tag_flags & 2) == 0) {
     nuvec_s position = ((Unk0042Obj *)player)->last_safe_position;
     if (position.x == ((Unk0042Obj *)player)->position.x &&
         position.y == ((Unk0042Obj *)player)->position.y &&

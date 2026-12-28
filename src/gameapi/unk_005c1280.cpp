@@ -210,8 +210,9 @@ void Players_InitPositions(WORLDINFO_s *world) {
   }
   for (index = 0; index < 8; ++index) {
     PLAYER_POSITION_SOCK position;
-    ComplexSockPosition((SOCKSYS_s *)world->sock_sys, PlayerStart.f_0[index].pos,
-                        -1, -1, (SOCKPOSITION_s *)position.sock);
+    ComplexSockPosition((SOCKSYS_s *)world->sock_sys,
+                        PlayerStart.f_0[index].pos, -1, -1,
+                        (SOCKPOSITION_s *)position.sock);
     *(PLAYER_SOCK_START *)PlayerStart.f_0[index].pad_0x4 = position.start;
   }
   if (world->area != NULL && (world->area->flags & 0x40) != 0) {

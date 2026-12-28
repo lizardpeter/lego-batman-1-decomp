@@ -1,7 +1,7 @@
 #pragma once
 
-// Variables of nu3d_pc_includes.cpp that other files use or that are one object. Names
-// of the form f_<offset> are made up.
+// Variables of nu3d_pc_includes.cpp that other files use or that are one
+// object. Names of the form f_<offset> are made up.
 
 #include "../nucore/common.h"
 
@@ -139,7 +139,6 @@ typedef struct Unk_029dcc34_s { // size 0xc
 // GLOBAL: LEGOBATMAN 0x029dcc34
 extern Unk_029dcc34_s g_unk029dcc34;
 
-
 typedef struct Unk_00b0bb00_s { // size 0x520
   u8 pad_0[0x520];
 } Unk_00b0bb00_s;
@@ -156,8 +155,8 @@ typedef struct RenderPostViewportPrefix_vars { // size 0x40
 // GLOBAL: LEGOBATMAN 0x009a19e8
 extern RenderPostViewportPrefix_vars RenderPostViewportPrefix;
 
-// Variables of nu3d_pc_includes.cpp that other files use or that are one object.
-// Names of the form f_<offset> are made up.
+// Variables of nu3d_pc_includes.cpp that other files use or that are one
+// object. Names of the form f_<offset> are made up.
 
 #include "../nu2api_types.h"
 
@@ -217,6 +216,5 @@ extern f32 ClipOutcodeMinusOne[4];
 // GLOBAL: LEGOBATMAN 0x009a20a0
 extern f32 ClipFarLimits[4];
 
-// Variables of nu3d_pc_includes.cpp that other files use or that are one object.
-// Names of the form f_<offset> are made up.
-
+// Variables of nu3d_pc_includes.cpp that other files use or that are one
+// object. Names of the form f_<offset> are made up.

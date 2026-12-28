@@ -5,7 +5,6 @@
 
 #include "../nu2api/nucore/common.h"
 
-
 // GLOBAL: LEGOBATMAN 0x00a96070
 extern i32 g_unk00a96070;
 

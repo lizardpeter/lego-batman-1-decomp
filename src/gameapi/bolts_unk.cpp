@@ -900,9 +900,20 @@ struct BTVec_s;
 struct BOLTTYPE_s;
 void FUN_005e95a0(Unk5e95a0 *obj, nuvec_s *positions, i32 mode);
 void Bolt_GetShootOrigin_Default(BTObject_s *object, BTVec_s *position);
-u16 Bolt_GetShootDirection_Default(BTObject_s *object, nuvec_s *direction, BOLTTYPE_s *type);
+u16 Bolt_GetShootDirection_Default(BTObject_s *object, nuvec_s *direction,
+                                   BOLTTYPE_s *type);
 // GLOBAL: LEGOBATMAN 0x00962070
-static BTSys_s BoltSys_Default = {&GlobalBoltType_Default, NULL, 1, NULL, (void (*)(bolt_s *, NUVEC *, i32, NUVEC *, i32))FUN_005e95a0, (void (*)(BoltObj_s *, NUVEC *))Bolt_GetShootOrigin_Default, (i32 (*)(BoltObj_s *, NUVEC *, BoltTypeKw_s *))Bolt_GetShootDirection_Default, NULL, NULL};
+static BTSys_s BoltSys_Default = {
+    &GlobalBoltType_Default,
+    NULL,
+    1,
+    NULL,
+    (void (*)(bolt_s *, NUVEC *, i32, NUVEC *, i32))FUN_005e95a0,
+    (void (*)(BoltObj_s *, NUVEC *))Bolt_GetShootOrigin_Default,
+    (i32(*)(BoltObj_s *, NUVEC *,
+            BoltTypeKw_s *))Bolt_GetShootDirection_Default,
+    NULL,
+    NULL};
 // GLOBAL: LEGOBATMAN 0x00962094
 BTSys_s *BoltSys = &BoltSys_Default;
 void BT_name(NUFPAR *parser);
@@ -926,7 +937,50 @@ void BT_TargetDeg_Far(NUFPAR *parser);
 void BT_NoOffscreenCull(NUFPAR *parser);
 void BT_flags(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00961f10
-static nufpcomjmp_s BoltType_ConfigKeywords[44] = {{"name", (void (*)(NUFPAR *))BT_name}, {"speed", (void (*)(NUFPAR *))BT_speed}, {"duration", (void (*)(NUFPAR *))BT_duration}, {"radius", (void (*)(NUFPAR *))BT_radius}, {"scale", (void (*)(NUFPAR *))BT_scale}, {"scaletime", (void (*)(NUFPAR *))BT_scaletime}, {"gravity", (void (*)(NUFPAR *))BT_gravity}, {"rand_angle", (void (*)(NUFPAR *))BT_rand_angle}, {"scene", (void (*)(NUFPAR *))BT_sceneconfig}, {"obj", (void (*)(NUFPAR *))BT_obj}, {"ref_obj", (void (*)(NUFPAR *))BT_ref_obj}, {"glow_obj", (void (*)(NUFPAR *))BT_glow_obj}, {"ref_glow_obj", (void (*)(NUFPAR *))BT_ref_glow_obj}, {"shadow_obj", (void (*)(NUFPAR *))BT_shadow_obj}, {"debris_shoot", (void (*)(NUFPAR *))BT_debris_shoot}, {"debris", (void (*)(NUFPAR *))BT_debris_hit}, {"debris_hit", (void (*)(NUFPAR *))BT_debris_hit}, {"debris_moving", (void (*)(NUFPAR *))BT_debris_moving}, {"part_hit", (void (*)(NUFPAR *))BT_part_hit}, {"sfx", (void (*)(NUFPAR *))BT_sfx_shoot}, {"sfx_shoot", (void (*)(NUFPAR *))BT_sfx_shoot}, {"sfx_hit", (void (*)(NUFPAR *))BT_sfx_hit}, {"TargetDist_Near", (void (*)(NUFPAR *))BT_TargetDist_Near}, {"TargetDist_Mid", (void (*)(NUFPAR *))BT_TargetDist_Mid}, {"TargetDeg_Near", (void (*)(NUFPAR *))BT_TargetDeg_Near}, {"TargetDeg_Mid", (void (*)(NUFPAR *))BT_TargetDeg_Mid}, {"TargetDeg_Far", (void (*)(NUFPAR *))BT_TargetDeg_Far}, {"damage", (void (*)(NUFPAR *))BT_damage}, {"nodeflect", (void (*)(NUFPAR *))BT_nodeflect}, {"converge", (void (*)(NUFPAR *))BT_converge}, {"canonlyhitplayers", (void (*)(NUFPAR *))BT_canonlyhitplayers}, {"no_terrain", (void (*)(NUFPAR *))BT_no_terrain}, {"no_collide", (void (*)(NUFPAR *))BT_no_collide}, {"trooper_bolt", (void (*)(NUFPAR *))BT_trooper_bolt}, {"single_debris", (void (*)(NUFPAR *))BT_single_debris}, {"torpedo", (void (*)(NUFPAR *))BT_torpedo}, {"TypeA", (void (*)(NUFPAR *))BT_typea}, {"TypeB", (void (*)(NUFPAR *))BT_typeb}, {"TypeC", (void (*)(NUFPAR *))BT_typec}, {"TypeD", (void (*)(NUFPAR *))BT_typed}, {"No_offscreen_cull", (void (*)(NUFPAR *))BT_NoOffscreenCull}, {"bolt_water", (void (*)(NUFPAR *))BT_bolt_water}, {"flags", (void (*)(NUFPAR *))BT_flags}};
+static nufpcomjmp_s BoltType_ConfigKeywords[44] = {
+    {"name", (void (*)(NUFPAR *))BT_name},
+    {"speed", (void (*)(NUFPAR *))BT_speed},
+    {"duration", (void (*)(NUFPAR *))BT_duration},
+    {"radius", (void (*)(NUFPAR *))BT_radius},
+    {"scale", (void (*)(NUFPAR *))BT_scale},
+    {"scaletime", (void (*)(NUFPAR *))BT_scaletime},
+    {"gravity", (void (*)(NUFPAR *))BT_gravity},
+    {"rand_angle", (void (*)(NUFPAR *))BT_rand_angle},
+    {"scene", (void (*)(NUFPAR *))BT_sceneconfig},
+    {"obj", (void (*)(NUFPAR *))BT_obj},
+    {"ref_obj", (void (*)(NUFPAR *))BT_ref_obj},
+    {"glow_obj", (void (*)(NUFPAR *))BT_glow_obj},
+    {"ref_glow_obj", (void (*)(NUFPAR *))BT_ref_glow_obj},
+    {"shadow_obj", (void (*)(NUFPAR *))BT_shadow_obj},
+    {"debris_shoot", (void (*)(NUFPAR *))BT_debris_shoot},
+    {"debris", (void (*)(NUFPAR *))BT_debris_hit},
+    {"debris_hit", (void (*)(NUFPAR *))BT_debris_hit},
+    {"debris_moving", (void (*)(NUFPAR *))BT_debris_moving},
+    {"part_hit", (void (*)(NUFPAR *))BT_part_hit},
+    {"sfx", (void (*)(NUFPAR *))BT_sfx_shoot},
+    {"sfx_shoot", (void (*)(NUFPAR *))BT_sfx_shoot},
+    {"sfx_hit", (void (*)(NUFPAR *))BT_sfx_hit},
+    {"TargetDist_Near", (void (*)(NUFPAR *))BT_TargetDist_Near},
+    {"TargetDist_Mid", (void (*)(NUFPAR *))BT_TargetDist_Mid},
+    {"TargetDeg_Near", (void (*)(NUFPAR *))BT_TargetDeg_Near},
+    {"TargetDeg_Mid", (void (*)(NUFPAR *))BT_TargetDeg_Mid},
+    {"TargetDeg_Far", (void (*)(NUFPAR *))BT_TargetDeg_Far},
+    {"damage", (void (*)(NUFPAR *))BT_damage},
+    {"nodeflect", (void (*)(NUFPAR *))BT_nodeflect},
+    {"converge", (void (*)(NUFPAR *))BT_converge},
+    {"canonlyhitplayers", (void (*)(NUFPAR *))BT_canonlyhitplayers},
+    {"no_terrain", (void (*)(NUFPAR *))BT_no_terrain},
+    {"no_collide", (void (*)(NUFPAR *))BT_no_collide},
+    {"trooper_bolt", (void (*)(NUFPAR *))BT_trooper_bolt},
+    {"single_debris", (void (*)(NUFPAR *))BT_single_debris},
+    {"torpedo", (void (*)(NUFPAR *))BT_torpedo},
+    {"TypeA", (void (*)(NUFPAR *))BT_typea},
+    {"TypeB", (void (*)(NUFPAR *))BT_typeb},
+    {"TypeC", (void (*)(NUFPAR *))BT_typec},
+    {"TypeD", (void (*)(NUFPAR *))BT_typed},
+    {"No_offscreen_cull", (void (*)(NUFPAR *))BT_NoOffscreenCull},
+    {"bolt_water", (void (*)(NUFPAR *))BT_bolt_water},
+    {"flags", (void (*)(NUFPAR *))BT_flags}};
 
 // FUNCTION: LEGOBATMAN 0x005e8700
 // Adds a bolt type to the first free world slot (inlined on the Mac); type in
@@ -1111,8 +1165,6 @@ void BT_flags(NUFPAR *parser) {
   }
 }
 
-
-
 // Raw view of the per-character runtime data (0x240 bytes).
 struct BTCharData_s {
   u8 pad000[0x1c4];
@@ -1124,7 +1176,6 @@ struct BTCharData_s {
 // GLOBAL: LEGOBATMAN 0x00acb820
 extern i32 CHARCOUNT;
 struct GAMECHARACTERDATA_s;
-
 
 struct BTVec_s {
   i32 x, y, z;

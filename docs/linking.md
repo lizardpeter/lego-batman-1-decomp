@@ -55,6 +55,6 @@ Left:
 
 - finish a level the normal way, with its results screen
 - save, quit and load
-- two players, network play, the shop, the customiser, the arcade
+- two players, the shop, the customiser, the arcade
 - sound (the machine used for the tests has none)
 - the four functions in `records/unmatched.tsv`: they do the same as the original with other instructions

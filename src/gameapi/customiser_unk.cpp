@@ -97,7 +97,6 @@ extern TIMER_s JoinInTimer; // customiser timer
 // GLOBAL: LEGOBATMAN 0x009c59d0
 extern u8 *g_unk009c59d0; // the current character settings (0x78 bytes)
 
-
 struct WORLDINFO_s;
 class Customiser {
 public:
@@ -111,7 +110,6 @@ public:
   static void LoadAll(WORLDINFO_s *world);
   static void Draw3D();
 };
-
 
 i32 g_unk00acacf4;
 
@@ -263,8 +261,10 @@ extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0060fe90
 i32 Customiser_BothPlayersActive(void) {
-  return ((PlayerView00610300 **)Player)[0] != NULL && (((PlayerView00610300 **)Player)[0]->flags_1fc & 0x80) != 0 &&
-         ((PlayerView00610300 **)Player)[1] != NULL && (((PlayerView00610300 **)Player)[1]->flags_1fc & 0x80) != 0;
+  return ((PlayerView00610300 **)Player)[0] != NULL &&
+         (((PlayerView00610300 **)Player)[0]->flags_1fc & 0x80) != 0 &&
+         ((PlayerView00610300 **)Player)[1] != NULL &&
+         (((PlayerView00610300 **)Player)[1]->flags_1fc & 0x80) != 0;
 }
 
 i32 g_unk00963504 = -1;
@@ -463,7 +463,8 @@ i32 Customiser_GetSlotState_00610300(i32 i) {
     PlayerView00610300 *p = ((PlayerView00610300 **)Player)[0];
     CustomiserData *c = g_customiserInternal.data;
     if (p == NULL || p->id != c->ids[i]) {
-      if (((PlayerView00610300 **)Player)[1] == NULL || ((PlayerView00610300 **)Player)[1]->id != c->ids[i]) {
+      if (((PlayerView00610300 **)Player)[1] == NULL ||
+          ((PlayerView00610300 **)Player)[1]->id != c->ids[i]) {
         g_customiserInternal.mode[i] = 0;
       }
     }
@@ -1740,9 +1741,9 @@ void FUN_00612340() {
       side = i;
     }
     alpha = HubFreePlayModel.active[i] != 0 ? 1.0f : MissionDropInAlpha;
-    FUN_0061f8f0(HubFreePlayModel.f_0[i], 0, (i != 0 ? 1 : -1) * ICONX, STATSPOSY,
-                 0.0f, MissionPlayerIconSize, g_unk009631b0, alpha, alpha, 1,
-                 0);
+    FUN_0061f8f0(HubFreePlayModel.f_0[i], 0, (i != 0 ? 1 : -1) * ICONX,
+                 STATSPOSY, 0.0f, MissionPlayerIconSize, g_unk009631b0, alpha,
+                 alpha, 1, 0);
     i32 type = g_customiserInternal.MenuGetCurrentItemType(i);
     cancel[i] &= type != 16;
     action[i] = cancel[i];
@@ -1751,12 +1752,12 @@ void FUN_00612340() {
     select[i] = (Customiser_GetSlotState_00610300(side) == 0) & (type >= 11) &
                 select[i];
   }
-  DrawPlayerIconPrompts(HubFreePlayModel.active[0], select[0] ? g_unk009cd8bc : -1, 1.0f,
-                        action[0] ? g_unk009cdb54 : -1, cancel[0] ? tBACK : -1,
-                        -1, g_unk009cda70, HubFreePlayModel.active[1],
-                        select[1] ? g_unk009cd8bc : -1, 1.0f,
-                        action[1] ? g_unk009cdb54 : -1, cancel[1] ? tBACK : -1,
-                        -1, g_unk009cda70);
+  DrawPlayerIconPrompts(
+      HubFreePlayModel.active[0], select[0] ? g_unk009cd8bc : -1, 1.0f,
+      action[0] ? g_unk009cdb54 : -1, cancel[0] ? tBACK : -1, -1, g_unk009cda70,
+      HubFreePlayModel.active[1], select[1] ? g_unk009cd8bc : -1, 1.0f,
+      action[1] ? g_unk009cdb54 : -1, cancel[1] ? tBACK : -1, -1,
+      g_unk009cda70);
   g_customiserInternal.MenuDrawNames();
 }
 
@@ -2244,8 +2245,10 @@ i32 FUN_00612dd0(void) {
   }
   if (g_customiserInternal.mode[1] == 2)
     g_customiserInternal.fc8[1] = res[1];
-  if (((PlayerView00610300 **)Player)[0] != NULL && (PL00612DD0(0)->f1fc & 0x80) != 0 &&
-      ((PlayerView00610300 **)Player)[1] != NULL && (PL00612DD0(1)->f1fc & 0x80) != 0) {
+  if (((PlayerView00610300 **)Player)[0] != NULL &&
+      (PL00612DD0(0)->f1fc & 0x80) != 0 &&
+      ((PlayerView00610300 **)Player)[1] != NULL &&
+      (PL00612DD0(1)->f1fc & 0x80) != 0) {
     if (res[0] != 0 && res[1] != 0)
       return 1;
   } else if (res[0] != 0 || res[1] != 0) {
@@ -2524,10 +2527,10 @@ void Customiser::Draw3D() {
   } else {
     inMenu = 0;
   }
-  f32 pulse =
-      (f32)(NuSinApprox((i32)(g_unk00a95ff0.time_elapsed * 360.0 * 3.0 * 65536.0 / 360.0)) *
-                0.5 +
-            1.0);
+  f32 pulse = (f32)(NuSinApprox((i32)(g_unk00a95ff0.time_elapsed * 360.0 * 3.0 *
+                                      65536.0 / 360.0)) *
+                        0.5 +
+                    1.0);
   if (g_customiserInternal.data != NULL && g_unk009c5874 == 0 &&
       g_unk00963508 > -1 && world != NULL && world->table != NULL &&
       world->table[g_unk00963508] != NULL && (g_unk00acacf4 & 2)) {
@@ -2630,8 +2633,8 @@ void Customiser::Draw3D() {
                   g_customiserInternal.mtx[i][14]);
         VuVec sum = pos + up;
         NuVec4Copy(&pts[2].x, &sum.x);
-        NuRndrCurve((CurveV4 *)&pts[0].x, 3, 1, 4.0f, 1.0f, g_customiserInternal.solid_mtl, 0,
-                    0.0f);
+        NuRndrCurve((CurveV4 *)&pts[0].x, 3, 1, 4.0f, 1.0f,
+                    g_customiserInternal.solid_mtl, 0, 0.0f);
       }
       for (i32 k = 0; k < 11; k++) {
         i32 joint;
@@ -2765,8 +2768,10 @@ void FUN_00614400(f32 *timer) {
     if (Customiser_GetSlotState_00610300(0) == 2 ||
         Customiser_GetSlotState_00610300(1) == 2) {
       CustomiserFlushMaterials(0);
-      g_customiserInternal.material_buffer = g_customiserInternal.material_buffer_start;
-      FUN_006125f0(0, &g_customiserInternal.material_buffer, g_customiserInternal.material_buffer_end, 3);
+      g_customiserInternal.material_buffer =
+          g_customiserInternal.material_buffer_start;
+      FUN_006125f0(0, &g_customiserInternal.material_buffer,
+                   g_customiserInternal.material_buffer_end, 3);
       g_customiserInternal.reload_state = 1;
     }
   }
@@ -2777,7 +2782,8 @@ void FUN_00614590() {
   void FUN_006125f0(i32 a, void *b, u32 c, i32 d);
   if (g_customiserInternal.reload_state == 1) {
     g_customiserInternal.reload_state = 2;
-    FUN_006125f0(0, &g_customiserInternal.material_buffer, g_customiserInternal.material_buffer_end, 1);
+    FUN_006125f0(0, &g_customiserInternal.material_buffer,
+                 g_customiserInternal.material_buffer_end, 1);
     g_customiserInternal.reload_state = 3;
   }
 }
@@ -2829,7 +2835,8 @@ static __forceinline void Reset00614650(void) {
 void FUN_00614650(CustomiserOwnerView *o) {
   if (g_customiserInternal.reload_state == 1) {
     g_customiserInternal.reload_state = 2;
-    FUN_006125f0(0, &g_customiserInternal.material_buffer, g_customiserInternal.material_buffer_end, 1);
+    FUN_006125f0(0, &g_customiserInternal.material_buffer,
+                 g_customiserInternal.material_buffer_end, 1);
     g_customiserInternal.reload_state = 3;
   }
   if (g_customiserInternal.data != NULL && g_unk009c5874 == 0 &&

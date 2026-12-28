@@ -49,8 +49,8 @@ struct numtx_s;
 void Unk00797cb0(numtx_s *matrix, f32 half_height, f32 radius, f32 top_radius,
                  i32 segments, u32 colour, i32 cap_bottom, i32 cap_top);
 
-// EdMessage and EdTrace of saga, with their bodies compiled out. One caller uses the
-// result.
+// EdMessage and EdTrace of saga, with their bodies compiled out. One caller
+// uses the result.
 #pragma warning(push)
 #pragma warning(disable : 4716) // must return a value
 
@@ -574,19 +574,19 @@ struct EdRegistry { // size 0x60
     EdClass *classes; // 0x1c
     u8 *table_1c;
   };
-  EdNameMapping *mappings;              // 0x20
-  EdObjectNotifier **notifiers;         // 0x24
-  i32 (*create_object_guid)(i32 flags); // 0x28
-  i32 table_14_capacity;                // 0x2c
-  i32 table_14_count;                   // 0x30
-  i32 table_18_cap;                     // 0x34
-  i32 type_count;                       // 0x38
-  i32 table_1c_cap;                     // 0x3c
-  i32 class_count;                      // 0x40
-  i32 mapping_cap;                      // 0x44
-  i32 mapping_count;                    // 0x48
-  i32 notifier_cap;                     // 0x4c
-  i32 notifier_count;                   // 0x50
+  EdNameMapping *mappings;                    // 0x20
+  EdObjectNotifier **notifiers;               // 0x24
+  i32 (*create_object_guid)(i32 flags);       // 0x28
+  i32 table_14_capacity;                      // 0x2c
+  i32 table_14_count;                         // 0x30
+  i32 table_18_cap;                           // 0x34
+  i32 type_count;                             // 0x38
+  i32 table_1c_cap;                           // 0x3c
+  i32 class_count;                            // 0x40
+  i32 mapping_cap;                            // 0x44
+  i32 mapping_count;                          // 0x48
+  i32 notifier_cap;                           // 0x4c
+  i32 notifier_count;                         // 0x50
   CSList<EdDefunctListEntry> defunct_objects; // 0x54
 
   i32 AddTable14Name(char *name);
@@ -2780,7 +2780,6 @@ void *EdRef::GetMemberObject(void *object) {
 // FUNCTION: LEGOBATMAN 0x007994e0
 void __stdcall Unk_007994e0(i32 a, i32 b, i32 c, i32 d) {}
 
-
 static inline EdClass *GetClass(i32 id) {
   if (id >= 0 && id < theRegistry.class_count)
     return &theRegistry.classes[id];
@@ -3090,7 +3089,7 @@ void EdRegistry::NotifyDefunctObject(void *object, EdClass *object_class,
 
 // FUNCTION: LEGOBATMAN 0x00799d60
 inline void EdRegistry::NotifyReviveObject(void *object, EdClass *object_class,
-                                    i32 flags) {
+                                           i32 flags) {
   for (i32 i = 0; i < notifier_count; i++) {
     notifiers[i]->NotifyReviveObject(object, object_class, flags);
   }
@@ -3124,9 +3123,8 @@ i32 g_unk02a12604;
 extern i32 g_unk02a12604;
 
 // FUNCTION: LEGOBATMAN 0x007994f0
-i32 EdRef::GetAttributeData(void *object, i32 attribute,
-                                     i32 requested_type, void *data,
-                                     i32 data_size) {
+i32 EdRef::GetAttributeData(void *object, i32 attribute, i32 requested_type,
+                            void *data, i32 data_size) {
   if (attributes & attribute) {
     if ((attribute & 8) && type_id == g_unk02a12604) {
       __declspec(align(16)) numtx_s matrix;
@@ -3142,9 +3140,8 @@ i32 EdRef::GetAttributeData(void *object, i32 attribute,
 
 // saga: EdRef::SetAttributeData
 // FUNCTION: LEGOBATMAN 0x00799570
-i32 EdRef::SetAttributeData(void *object, i32 attribute,
-                                     i32 requested_type, void *data,
-                                     i32 data_size) {
+i32 EdRef::SetAttributeData(void *object, i32 attribute, i32 requested_type,
+                            void *data, i32 data_size) {
   if (attributes & attribute) {
     if ((attribute & 8) && type_id == g_unk02a12604) {
       __declspec(align(16)) numtx_s matrix;
@@ -5237,7 +5234,8 @@ void Unk_0079c5f0_Mtx::SetIdentity() {
 }
 
 // FUNCTION: LEGOBATMAN 0x0079c600
-inline EdInputStream::EdInputStream(MemoryBuffer *buffer, MemoryBuffer *secondary)
+inline EdInputStream::EdInputStream(MemoryBuffer *buffer,
+                                    MemoryBuffer *secondary)
     : EdStream(buffer, secondary) {
   mode = 1;
 }
@@ -5251,7 +5249,7 @@ inline EdOutputStream::EdOutputStream() { mode = 2; }
 
 // FUNCTION: LEGOBATMAN 0x0079c6a0
 inline EdFileInputStream::EdFileInputStream(MemoryBuffer *buffer,
-                                     MemoryBuffer *secondary)
+                                            MemoryBuffer *secondary)
     : EdInputStream(buffer, secondary) {
   file = 0;
   name_length = 0;
@@ -5274,7 +5272,7 @@ struct __declspec(novtable) Unk_0079c770 : EdRef {
 Unk_0079c770::Unk_0079c770() {}
 
 struct Unk_0079c790_s {
-  void *object;                  // 0x0
+  void *object;         // 0x0
   EdRef *attribute_ref; // 0x4
   i32 GetAttributeData(i32 attribute, i32 requested_type, void *data,
                        i32 data_size);
@@ -5594,7 +5592,7 @@ struct ClassObjectList {
 struct ClassObjectListEntry {
   ClassObjectListEntry *next;     // 0x00
   ClassObjectListEntry *previous; // 0x04
-  ClassObject object; // 0x08
+  ClassObject object;             // 0x08
 };
 
 // FUNCTION: LEGOBATMAN 0x0079ce80
@@ -5911,7 +5909,7 @@ i32 EdRef::GetTypeSize(i32 requested_type, i32 data_size) {
 
 // FUNCTION: LEGOBATMAN 0x0079d600
 inline void EdRef::GetMemberData(void *object, i32 requested_type, void *data,
-                          i32 data_size) {
+                                 i32 data_size) {
   void *member = (u8 *)object + member_offset;
   i32 type_size = GetTypeSize(requested_type, data_size);
   if (member != 0) {
@@ -5984,20 +5982,34 @@ Unk_0079d770_s::Unk_0079d770_s() {
 
 // FUNCTION: LEGOBATMAN 0x0079d780
 void EdRegistry::RegisterBaseTypes() {
-  g_unk02a125d8 = RegisterType("Char", 1, (void (*)(EdStream &, void *, i32, i32))SerialiseChar, 0);
-  g_unk02a125dc = RegisterType("Short", 2, (void (*)(EdStream &, void *, i32, i32))SerialiseShort,
-                               (void (*)())FUN_00799230);
-  g_unk02a125e0 = RegisterType("Int", 4, (void (*)(EdStream &, void *, i32, i32))SerialiseConvertedInt,
-                               (void (*)())Unk007992a0);
-  g_unk02a125e4 = RegisterType("Int64", 8, (void (*)(EdStream &, void *, i32, i32))Unk_0079d2f0, 0);
-  g_unk02a125e8 = RegisterType("Float", 4, (void (*)(EdStream &, void *, i32, i32))Unk_0079d310, 0);
-  g_unk02a125ec = RegisterType("Enum", 4, (void (*)(EdStream &, void *, i32, i32))SerialiseConvertedInt, 0);
-  g_unk02a125f0 = RegisterType("String", -1, (void (*)(EdStream &, void *, i32, i32))SerialiseString, 0);
-  g_unk02a125f4 = RegisterType("Colour3", 12, (void (*)(EdStream &, void *, i32, i32))Unk_00799380, 0);
-  g_unk02a125f8 = RegisterType("NuHSpecial", 12, (void (*)(EdStream &, void *, i32, i32))Unk_007993a0, 0);
-  g_unk02a125fc = RegisterType("Vec3", 12, (void (*)(EdStream &, void *, i32, i32))FUN_00799300, 0);
-  g_unk02a12600 = RegisterType("Vec4", 16, (void (*)(EdStream &, void *, i32, i32))FUN_00799320, 0);
-  g_unk02a12604 = RegisterType("Mtx", 64, (void (*)(EdStream &, void *, i32, i32))FUN_00799340, 0);
+  g_unk02a125d8 = RegisterType(
+      "Char", 1, (void (*)(EdStream &, void *, i32, i32))SerialiseChar, 0);
+  g_unk02a125dc = RegisterType(
+      "Short", 2, (void (*)(EdStream &, void *, i32, i32))SerialiseShort,
+      (void (*)())FUN_00799230);
+  g_unk02a125e0 = RegisterType(
+      "Int", 4, (void (*)(EdStream &, void *, i32, i32))SerialiseConvertedInt,
+      (void (*)())Unk007992a0);
+  g_unk02a125e4 = RegisterType(
+      "Int64", 8, (void (*)(EdStream &, void *, i32, i32))Unk_0079d2f0, 0);
+  g_unk02a125e8 = RegisterType(
+      "Float", 4, (void (*)(EdStream &, void *, i32, i32))Unk_0079d310, 0);
+  g_unk02a125ec = RegisterType(
+      "Enum", 4, (void (*)(EdStream &, void *, i32, i32))SerialiseConvertedInt,
+      0);
+  g_unk02a125f0 = RegisterType(
+      "String", -1, (void (*)(EdStream &, void *, i32, i32))SerialiseString, 0);
+  g_unk02a125f4 = RegisterType(
+      "Colour3", 12, (void (*)(EdStream &, void *, i32, i32))Unk_00799380, 0);
+  g_unk02a125f8 =
+      RegisterType("NuHSpecial", 12,
+                   (void (*)(EdStream &, void *, i32, i32))Unk_007993a0, 0);
+  g_unk02a125fc = RegisterType(
+      "Vec3", 12, (void (*)(EdStream &, void *, i32, i32))FUN_00799300, 0);
+  g_unk02a12600 = RegisterType(
+      "Vec4", 16, (void (*)(EdStream &, void *, i32, i32))FUN_00799320, 0);
+  g_unk02a12604 = RegisterType(
+      "Mtx", 64, (void (*)(EdStream &, void *, i32, i32))FUN_00799340, 0);
   RegisterAlias("NuVec", "Vec3");
   RegisterAlias("VuVec", "Vec4");
   RegisterAlias("NuMtx", "Mtx");
@@ -6548,8 +6560,8 @@ void SceneObjectHelper::LoadLevel(u32 slot) {
     // EdRegistry::NotifyCreateObject, inlined.
     EdClass *registered_class = object_class;
     for (i32 client = 0; client < theRegistry.notifier_count; client++) {
-      theRegistry.notifiers[client]->NotifyCreateObject(object, registered_class,
-                                                     NULL, 0, 0, 0);
+      theRegistry.notifiers[client]->NotifyCreateObject(
+          object, registered_class, NULL, 0, 0, 0);
     }
     unknown_11c[0]++;
   }
@@ -6572,7 +6584,8 @@ void SceneObjectHelper::ClearLevel(i32 index) {
   for (i32 i = 0; i < count; i++) {
     SceneObject *object = ((SceneObject **)slots_1c[index])[i];
     NuSpecialSetAppData(&object->special, 0);
-    theRegistry.NotifyDestroyObject(((SceneObject **)slots_1c[index])[i], object_class, 0, 0);
+    theRegistry.NotifyDestroyObject(((SceneObject **)slots_1c[index])[i],
+                                    object_class, 0, 0);
     if (object != NULL) {
       delete object;
     }
@@ -7276,7 +7289,8 @@ void SplineHelper::ClearLevel(i32 level) {
           while (knot != NULL) {
             SplineKnot *following = knot->next;
             theLevelEditor.destroying_objects = 1;
-            theRegistry.NotifyDestroyObject(knot, theKnotHelper.object_class, 0, 0);
+            theRegistry.NotifyDestroyObject(knot, theKnotHelper.object_class, 0,
+                                            0);
             KnotHelper &helper = theKnotHelper;
             helper.DestroyObject(knot, 0);
             theLevelEditor.destroying_objects = 0;
@@ -7373,7 +7387,8 @@ void SplineHelper::DestroyObject(void *object, i32) {
         while (knot != NULL) {
           SplineKnot *following = knot->next;
           theLevelEditor.destroying_objects = 1;
-          theRegistry.NotifyDestroyObject(knot, theKnotHelper.object_class, 0, 0);
+          theRegistry.NotifyDestroyObject(knot, theKnotHelper.object_class, 0,
+                                          0);
           KnotHelper &helper = theKnotHelper;
           helper.DestroyObject(knot, 0);
           theLevelEditor.destroying_objects = 0;
@@ -7453,8 +7468,7 @@ void KnotHelper::DestroyObject(void *object, i32) {
   delete knot;
   if (spline->knots.count == 0) {
     theLevelEditor.destroying_objects = 1;
-    theRegistry.NotifyDestroyObject(spline, theSplineHelper.object_class, 0,
-                                      0);
+    theRegistry.NotifyDestroyObject(spline, theSplineHelper.object_class, 0, 0);
     SplineHelper &helper = theSplineHelper;
     helper.DestroyObject(spline, 0);
     theLevelEditor.destroying_objects = 0;
@@ -8679,8 +8693,7 @@ void SplineHelper::Initialise() {
   scene_id = g_unk02a12620.object_type_count;
 
   class_index = theRegistry.class_count++;
-  EdClass *knot_class =
-      (EdClass *)&theRegistry.classes[class_index];
+  EdClass *knot_class = (EdClass *)&theRegistry.classes[class_index];
   knot_class->name = "Knot";
   knot_class->object_interface = &theKnotHelper;
   knot_class->flags = 0x18400000;
@@ -8986,7 +8999,8 @@ struct EdObjectClassView {
 static __forceinline void *CreateClassObject(EdObjectClassView *interface_view,
                                              void *source, i32 context) {
   i32 hook_result = 0;
-  if (theRegistry.create_object_guid != NULL && interface_view->object_class != NULL &&
+  if (theRegistry.create_object_guid != NULL &&
+      interface_view->object_class != NULL &&
       (interface_view->object_class->flags & 0x100000) != 0) {
     hook_result = theRegistry.create_object_guid(context);
   }
@@ -9122,7 +9136,8 @@ void EdRegistry::SerialiseObjects(EdStream &stream, EdRegistry *source) {
                 object_class->SerialiseObject(stream, object, source_class,
                                               source);
                 if (object != NULL) {
-                  theRegistry.NotifyCreateObject(object, object_class, NULL, 0, 0, 4);
+                  theRegistry.NotifyCreateObject(object, object_class, NULL, 0,
+                                                 0, 4);
                 }
               }
               if (stream.version > 5) {

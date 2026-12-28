@@ -76,8 +76,8 @@ struct ShaderParserDeclaration : PreNode { // size 0x28
 };
 
 struct ShaderParserInclude { // size 0x14
-  char *name;        // 0x0
-  StringBuffer text; // 0x4
+  char *name;                // 0x0
+  StringBuffer text;         // 0x4
 
   ShaderParserInclude(char *name, i32 size);
   ~ShaderParserInclude();
@@ -86,7 +86,7 @@ struct ShaderParserInclude { // size 0x14
 
 // from saga-pc nu2api/shader_parser.cpp
 inline bool GraphBuilder::ReadLine(const StringBuffer *text, i32 *position,
-                            StringBuffer *line) {
+                                   StringBuffer *line) {
   if (*position >= text->len) {
     return false;
   }
@@ -129,10 +129,11 @@ inline ShaderParserDeclaration::ShaderParserDeclaration(
 
 // from saga-pc nu2api/shader_parser.cpp
 inline ShaderParserReference::ShaderParserReference(u32 flags, i32 alias_depth,
-                                             char *name)
+                                                    char *name)
     : PreNode(4), flags(flags), alias_depth(alias_depth), name(name) {}
 
-inline ShaderParserEmit::ShaderParserEmit(u32 flags) : PreNode(6), flags(flags) {}
+inline ShaderParserEmit::ShaderParserEmit(u32 flags)
+    : PreNode(6), flags(flags) {}
 
 inline ShaderParserToggle::ShaderParserToggle(u8 enabled)
     : PreNode(5), enabled(enabled) {}
@@ -157,7 +158,7 @@ inline void GraphBuilder::AppendNodeHook(PreNode *node) {
 }
 
 inline bool GraphBuilder::NextIncludeDirectory(const char *paths, i32 *cursor,
-                                        char *directory) {
+                                               char *directory) {
   if (*cursor >= (i32)strlen(paths)) {
     return false;
   }

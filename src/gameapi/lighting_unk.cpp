@@ -67,7 +67,6 @@ typedef struct PC_GLOBAL_LIGHTING_STATE { // size 0x78
   i32 specular_intensity_present;         // 0x74
 } PC_GLOBAL_LIGHTING_STATE;
 
-
 static i32 LightingSetAmbientLight(NUVEC *ambient) {
   (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).ambient = *ambient;
   return NuRndrSetAmbientLightPS(ambient);
@@ -77,9 +76,12 @@ static i32 LightingSetAmbientLight(NUVEC *ambient) {
 static void ZeroLightSetupPrivate(NUVEC *direction0, NUVEC *colour0,
                                   NUVEC *direction1, NUVEC *colour1,
                                   NUVEC *direction2, NUVEC *colour2) {
-  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).direction[0] = *direction0;
-  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).direction[1] = *direction1;
-  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).direction[2] = *direction2;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).direction[0] =
+      *direction0;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).direction[1] =
+      *direction1;
+  (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).direction[2] =
+      *direction2;
   (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).intensity[0] = *colour0;
   (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).intensity[1] = *colour1;
   (*(PC_GLOBAL_LIGHTING_STATE *)&PCGlobalLightingState).intensity[2] = *colour2;
@@ -299,11 +301,11 @@ void SetLevelLights(void *set, f32 scale) {
   f32 old_specular = rtlSpecularValue(LevelLightingData.f_0);
   LvlAmbient4 ambient;
   rtlResetEx(LevelLightingData.f_0, 1);
-  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0, (NUVEC *)&global_camera.mtx.m30, 0,
-                   (void *)0x10, 1.0f, 2);
+  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0,
+                   (NUVEC *)&global_camera.mtx.m30, 0, (void *)0x10, 1.0f, 2);
   SetLights_Specular_RTLDATA(LevelLightingData.f_0, scale);
-  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0, (NUVEC *)&global_camera.mtx.m30, 0,
-                   (void *)0x10, 1.0f, 0);
+  rtlApplySetScale(set, (RtlSrchView *)LevelLightingData.f_0,
+                   (NUVEC *)&global_camera.mtx.m30, 0, (void *)0x10, 1.0f, 0);
   if (rtlSpecularValue(LevelLightingData.f_0) == 0.0f) {
     Unk_0058cbc0(LevelLightingData.f_0, old_specular);
   }
@@ -321,7 +323,8 @@ struct nuvec_s;
 nuvec_s PanelLightingColours[3] = {
     {1.0f, 0.5f, 0.5f}, {0.5f, 1.0f, 0.5f}, {0.5f, 0.5f, 1.0f}};
 // GLOBAL: LEGOBATMAN 0x0096580c
-NUVEC g_unk0096580c[3] = {{-1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 1.0f}, {0.0f, 0.0f, -1.0f}};
+NUVEC g_unk0096580c[3] = {
+    {-1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 1.0f}, {0.0f, 0.0f, -1.0f}};
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x00965830
 nuvec_s PanelLightingAmbient = {1.0f, 1.0f, 1.0f};
@@ -391,9 +394,9 @@ void FUN_0063e140(f32 intensity) {
     selected_colours = PanelLightingColours;
     selected_ambient = &PanelLightingAmbient;
   }
-  ZeroLightSetupPrivate(&g_unk0096580c[0], &selected_colours[0], &g_unk0096580c[1],
-                        &selected_colours[1], &g_unk0096580c[2],
-                        &selected_colours[2]);
+  ZeroLightSetupPrivate(&g_unk0096580c[0], &selected_colours[0],
+                        &g_unk0096580c[1], &selected_colours[1],
+                        &g_unk0096580c[2], &selected_colours[2]);
   LightingSetAmbientLight(selected_ambient);
   LightingSetSpecularLight(&g_unk00965854, NULL);
 }
@@ -405,7 +408,6 @@ void FUN_0063e260(void *c, void *b, void *a) {
     rtlApplySetScale(a, (RtlSrchView *)b, c, 0, (void *)-1, 1.0f, 0);
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x0063e2a0
 const char *FUN_0063e2a0(void) { return ""; }
@@ -2146,7 +2148,8 @@ i32 FUN_00644dc0(GameObject_s *obj, f32 speed, u16 target) {
       nuvec_s d;
       if (OF(obj, u8, 0x1fc) & 0x80) {
         dist = NuFabs(NuVecDist((nuvec_s *)((char *)s->carriers[k] + 0x80),
-                                (nuvec_s *)((char *)s->carriers[k == 0] + 0x80), &d));
+                                (nuvec_s *)((char *)s->carriers[k == 0] + 0x80),
+                                &d));
         NuAtan2D(-d.x, -d.z);
         half = OF(OF(OF(obj, void *, 0x54), void *, 0x24), f32, 0xb0) * 0.5f;
         if (speed > 0.0f) {
@@ -2422,22 +2425,22 @@ void FUN_00439fd0(void *view) {
   if ((((CutStop00439fd0 *)g_unk00acb71c) == NULL ||
        (((CutStop00439fd0 *)g_unk00acb71c)->flags & 0x80) == 0) &&
       ((SplashWorldView00439fd0 *)WORLD)->burnset != NULL) {
-    edrtlCalculateBurnoutEx((BURN_SET *)(((SplashWorldView00439fd0 *)WORLD)->burnset),
-                            (BURN_PARAMETERS *)&parameters,
-                            (NUVEC *)&global_camera.mtx.m30, FRAMETIME);
+    edrtlCalculateBurnoutEx(
+        (BURN_SET *)(((SplashWorldView00439fd0 *)WORLD)->burnset),
+        (BURN_PARAMETERS *)&parameters, (NUVEC *)&global_camera.mtx.m30,
+        FRAMETIME);
   }
   if (parameters.intensity > 0.0f) {
     Unk_SetPostBlock(view, (Unk714980Block *)&parameters);
   }
   if ((Players_AveragePos(&average, NULL) != 0 || netclient != 0) &&
       ((u8 *)PCShadowCurrentLight)[4] != 0) {
-    NuRndrSetShadowCoefficient(0,
-                               ((SplashWorldView00439fd0 *)WORLD)->shadow_editor->c0);
-    NuRndrSetShadowCoefficient(1,
-                               ((SplashWorldView00439fd0 *)WORLD)->shadow_editor->c1);
-    NuRndrSetShadowCoefficient(2,
-                               ((SplashWorldView00439fd0 *)WORLD)->shadow_editor->c2);
+    NuRndrSetShadowCoefficient(
+        0, ((SplashWorldView00439fd0 *)WORLD)->shadow_editor->c0);
+    NuRndrSetShadowCoefficient(
+        1, ((SplashWorldView00439fd0 *)WORLD)->shadow_editor->c1);
+    NuRndrSetShadowCoefficient(
+        2, ((SplashWorldView00439fd0 *)WORLD)->shadow_editor->c2);
     UpdateShadowFlag();
   }
 }
-

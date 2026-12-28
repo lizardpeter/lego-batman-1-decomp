@@ -4,9 +4,9 @@
 #include "../nucore/common.h"
 
 struct OpNode {
-  OpNode *left;      // 0x0
-  OpNode *right;     // 0x4
-  char *token; // 0x8
+  OpNode *left;  // 0x0
+  OpNode *right; // 0x4
+  char *token;   // 0x8
 
   OpNode(char *token, OpNode *left, OpNode *right);
   OpNode *AppendOperand(OpNode *operand);

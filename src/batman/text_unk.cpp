@@ -181,7 +181,9 @@ i32 g_unk009be594;
 i32 g_unk0093546c = 1;
 i32 g_unk009be5a0;
 i32 g_unk009be59c;
-char *g_unk0093555c[7] = {"GAME.DAT", "HERO1.DAT", "HERO2.DAT", "HERO3.DAT", "VILLAIN1.DAT", "VILLAIN2.DAT", "VILLAIN3.DAT"};
+char *g_unk0093555c[7] = {"GAME.DAT",    "HERO1.DAT",    "HERO2.DAT",
+                          "HERO3.DAT",   "VILLAIN1.DAT", "VILLAIN2.DAT",
+                          "VILLAIN3.DAT"};
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 char *g_unk00940ef4 = "null.ico";
@@ -1474,7 +1476,8 @@ void FUN_005a1100(GameTimingWorld *world, f32 *game_time) {
   g_unk00a96078 = NuSinApprox(
       (u16)(NuFmod(GameTimer.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0));
   g_unk00a9607c =
-      NuSinApprox((u16)(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f) * 2.0f * 65536.0));
+      NuSinApprox((u16)(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f) *
+                        2.0f * 65536.0));
   MainRenderTime = SeekLinearF(MainRenderTime, MainRenderTargetTime, FRAMETIME);
   qrand();
 }
@@ -1514,7 +1517,8 @@ void UpdateFrameCounters(void) {
       if (++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame == 3) {
         (*(MAINFRAMECOUNTERS *)&MainFrameCounters).third_frame = 0;
       }
-      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame = ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame + 1) & 3;
+      (*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame =
+          ((*(MAINFRAMECOUNTERS *)&MainFrameCounters).fourth_frame + 1) & 3;
     } else {
       ++(*(MAINFRAMECOUNTERS *)&MainFrameCounters).warmup_frame;
     }

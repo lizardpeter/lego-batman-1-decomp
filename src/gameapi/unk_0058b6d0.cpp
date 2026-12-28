@@ -115,7 +115,6 @@ static void FUN_00588e50(nuvec_s *q0, nuvec_s *q1, nuvec_s *q2, nuvec_s *q3,
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec4.h"
 
-
 // FUNCTION: LEGOBATMAN 0x00588f10
 static __declspec(noinline) i32 FUN_00588f10(nuvec_s *colour) {
   PCGlobalLightingState.f_0 = *colour;
@@ -631,8 +630,8 @@ struct EdClass {
 
 // FUNCTION: LEGOBATMAN 0x00589920
 void __fastcall FUN_00589920(u32 *prev) {
-  EdClass *table =
-      (EdClass *)theRegistry.AddTable1cEntry((u32) "Light", prev, 0x8400000, "_rtl");
+  EdClass *table = (EdClass *)theRegistry.AddTable1cEntry((u32) "Light", prev,
+                                                          0x8400000, "_rtl");
   table->AddType(
       new EdRefRTL("String", "Name", 0x80000002, 0x40, 0x10000002, 0));
   table->AddType(new EdRef("Char", "LEDFile", 0x80, 0, 0x10000100, 0, 0));
@@ -745,7 +744,6 @@ void *RTLHelper::GetNextObject(void *object) {
   }
   return 0;
 }
-
 
 // FUNCTION: LEGOBATMAN 0x0058a390
 void RTLHelper::ClearLevel(i32 pi) {
@@ -1589,7 +1587,7 @@ i32 modifier_cnt = 1;
 
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x0095e254
-char * modifier_names_Default = "default";
+char *modifier_names_Default = "default";
 // GLOBAL: LEGOBATMAN 0x0095e25c
 char **modifier_names = (char **)&modifier_names_Default;
 
@@ -2073,7 +2071,9 @@ char *g_unk0095e268[16] = {"ID 0",  "ID 1",  "ID 2",  "ID 3", "ID 4",  "ID 5",
                            "ID 6",  "ID 7",  "ID 8",  "ID 9", "ID 10", "ID 11",
                            "ID 12", "ID 13", "ID 14", "ID 15"};
 // GLOBAL: LEGOBATMAN 0x0095e2a8
-char *g_unk0095e2a8[16] = {"NO ID", "ID 1", "ID 2", "ID 3", "ID 4", "ID 5", "ID 6", "ID 7", "ID 8", "ID 9", "ID 10", "ID 11", "ID 12", "ID 13", "ID 14", "ID 15"};
+char *g_unk0095e2a8[16] = {"NO ID", "ID 1",  "ID 2",  "ID 3", "ID 4",  "ID 5",
+                           "ID 6",  "ID 7",  "ID 8",  "ID 9", "ID 10", "ID 11",
+                           "ID 12", "ID 13", "ID 14", "ID 15"};
 
 // from saga-pc gameapi/rtl.cpp
 // FUNCTION: LEGOBATMAN 0x0058b070
@@ -2790,7 +2790,7 @@ static void FUN_0058dad0(RtlSrchView *data) {
 extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
                                  void *e, f32 f, i32 g) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, (i32)"RTL srch");
+  NuTimeBarSlotBegin(0, 6, (i32) "RTL srch");
   if (p == 0) {
     p = &buf;
     rtlResetEx((char *)p, 1);
@@ -2817,7 +2817,7 @@ extern "C" void rtlApplySetScale(void *a, RtlSrchView *p, void *c, i32 d,
 void FUN_0058dde0(void *a, RtlSrchView *p, NUMTX *d, NUMTX *e, void *mtx,
                   void *identity, f32 scale, i32 h) {
   RtlSrchView buf;
-  NuTimeBarSlotBegin(0, 6, (i32)"RTL srch");
+  NuTimeBarSlotBegin(0, 6, (i32) "RTL srch");
   if (p == 0) {
     p = &buf;
     rtlResetEx((char *)p, 1);
@@ -3438,7 +3438,6 @@ extern "C" BURN_SET *edrtlBurnoutLoad(char *filename, VARIPTR *buffer,
 // FUNCTION: LEGOBATMAN 0x0058f040
 i32 Unk_0058f040(void) { return 0; }
 
-
 struct Unk0058f050 {
   f32 m[16];
   void CopyFromGlobal();
@@ -3446,10 +3445,14 @@ struct Unk0058f050 {
 };
 
 // FUNCTION: LEGOBATMAN 0x0058f050
-void Unk0058f050::CopyFromGlobal() { NuMtxCopyInline(m, (f32 *)&vumtx_identity); }
+void Unk0058f050::CopyFromGlobal() {
+  NuMtxCopyInline(m, (f32 *)&vumtx_identity);
+}
 
 // FUNCTION: LEGOBATMAN 0x0058f060
-void Unk0058f050::CopyFromGlobal2() { NuMtxCopyInline(m, (f32 *)&vumtx_identity); }
+void Unk0058f050::CopyFromGlobal2() {
+  NuMtxCopyInline(m, (f32 *)&vumtx_identity);
+}
 
 // SYNTHETIC: LEGOBATMAN 0x0058f070 RTLHelper::`scalar deleting destructor'
 

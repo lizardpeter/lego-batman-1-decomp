@@ -11,30 +11,30 @@
 struct View50b7f0Cam;
 struct Unk0050b6a0Obj;
 // The state of EvilArctic_C (levels_unk.cpp). Made-up names.
-typedef struct EVILARCTICC_s { // size 0x78
-  void *path;                  // 0x00
-  f32 f_4;                     // 0x04
-  f32 path_count;              // 0x08
-  SPLINEPOS_s position;        // 0x0c
-  nuhspecial_s helispot;       // 0x2c
-  nuhspecial_s helibeam;       // 0x38
-  f32 f_44;                    // 0x44
-  f32 f_48;                    // 0x48
-  View50b7f0Cam *spawn_goons;  // 0x4c
-  f32 speed;                   // 0x50
-  nuhspecial_s dabomb;         // 0x54
-  void **icebreak1;            // 0x60
-  Unk0050b6a0Obj *light;       // 0x64
+typedef struct EVILARCTICC_s {    // size 0x78
+  void *path;                     // 0x00
+  f32 f_4;                        // 0x04
+  f32 path_count;                 // 0x08
+  SPLINEPOS_s position;           // 0x0c
+  nuhspecial_s helispot;          // 0x2c
+  nuhspecial_s helibeam;          // 0x38
+  f32 f_44;                       // 0x44
+  f32 f_48;                       // 0x48
+  View50b7f0Cam *spawn_goons;     // 0x4c
+  f32 speed;                      // 0x50
+  nuhspecial_s dabomb;            // 0x54
+  void **icebreak1;               // 0x60
+  Unk0050b6a0Obj *light;          // 0x64
   Unk0050b6a0Obj *spinner3_light; // 0x68
   Unk0050b6a0Obj *spinner2_light; // 0x6c
-  char *spinner3;              // 0x70
-  char *spinner2;              // 0x74
+  char *spinner3;                 // 0x70
+  char *spinner2;                 // 0x74
 } EVILARCTICC_s;
 // GLOBAL: LEGOBATMAN 0x009cec00
 extern EVILARCTICC_s EvilArcticC;
 
 struct GIZOBSTACLE_s;
-typedef struct g_fa0_vars {   // size 0x20
+typedef struct g_fa0_vars {     // size 0x20
   struct GIZOBSTACLE_s *f_0[8]; // 0x0
 } g_fa0_vars;
 // GLOBAL: LEGOBATMAN 0x009ca128
@@ -56,9 +56,9 @@ extern Unk_009ca180_s g_unk009ca180;
 
 struct GIZMOBLOWUP_s;
 struct Unk5081e0Blowup;
-// The original has eight pointers here, but the loop in levels_unk.cpp reads nine:
-// the last is g_unk009ca25c, a float (records/bugs.tsv). With the ninth here, what
-// it reads doesn't depend on the linker.
+// The original has eight pointers here, but the loop in levels_unk.cpp reads
+// nine: the last is g_unk009ca25c, a float (records/bugs.tsv). With the ninth
+// here, what it reads doesn't depend on the linker.
 typedef struct Unk_009ca23c_s { // size 0x24
   union {
     i32 f_0[8];              // 0x0
@@ -156,7 +156,7 @@ struct GIZTURRET_s;
 struct TORPEDOPACKET_s;
 // A turret that searches with its light. Names of the type and of f_24 are
 // made up.
-struct SEARCHLIGHT { // size 0x28
+struct SEARCHLIGHT {       // size 0x28
   GIZTURRET_s *turret;     // 0x00
   GIZOBSTACLE_s *f_4;      // 0x04
   GIZAIMESSAGE_s *message; // 0x08
@@ -178,7 +178,7 @@ extern SEARCHLIGHT g_unk009cebd8;
 
 // Zeroed as a whole by a level of the engine's earlier game (saga's trenchrun);
 // here the rooftops use it: the copter, the safe it lifts, and its bomb.
-struct TRENCHRUN_s {       // size 0x20
+struct TRENCHRUN_s {        // size 0x20
   GameObject_s *objects[3]; // 0x00
   GameObject_s *copter;     // 0x0c
   GIZMOBLOWUP_s *safe;      // 0x10

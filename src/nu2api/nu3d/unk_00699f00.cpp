@@ -482,7 +482,6 @@ ShaderBuilderGen::ShaderBuilderGen(VirtualStackAllocator &memory, int lang)
   debug_directory[0] = 0;
 }
 
-
 extern "C" char *strncpy(char *, const char *, unsigned);
 
 // FUNCTION: LEGOBATMAN 0x0069a6b0

@@ -85,8 +85,8 @@ typedef struct Unk_009ca0e0_s { // size 0x48
 // GLOBAL: LEGOBATMAN 0x009ca0e0
 extern Unk_009ca0e0_s g_unk009ca0e0;
 
-// The current level's special objects, state and so on: which is which depends on
-// the level. All are cleared by ClearLevData. Names from the Mac symbols.
+// The current level's special objects, state and so on: which is which depends
+// on the level. All are cleared by ClearLevData. Names from the Mac symbols.
 // GLOBAL: LEGOBATMAN 0x009ca300
 extern nuhspecial_s LevHSpecial[88];
 struct GIZBUILDIT_s;
@@ -113,7 +113,6 @@ typedef struct BatcaveLevels_vars { // size 0x18
 } BatcaveLevels_vars;
 // GLOBAL: LEGOBATMAN 0x009ca7a4
 extern BatcaveLevels_vars BatcaveLevels;
-
 
 typedef struct Unk_0093fa28_s { // size 0x28
   u8 pad_0[0x10];

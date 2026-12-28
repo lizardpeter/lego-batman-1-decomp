@@ -1593,7 +1593,6 @@ void Push_ClearProgress(void *world, void *progress_ptr) {
   }
 }
 
-
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 
 // FUNCTION: LEGOBATMAN 0x0060bde0

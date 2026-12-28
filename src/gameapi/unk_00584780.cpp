@@ -1521,7 +1521,6 @@ void AddDebrisEffect(i32 *key, i32 effect, f32 x, f32 y, f32 z);
 void FUN_0057dd70(i32 handle, f32 value);
 extern f32 PARTSCALEUPTIME;
 
-
 // FUNCTION: LEGOBATMAN 0x00585f90
 static __declspec(noinline) void FUN_00585f90(f32 *dst) {
   NuMtxCopyInline(dst, (f32 *)&vumtx_identity);
@@ -1756,7 +1755,22 @@ void FUN_005867a0(void) {
 
 struct ADDPART_s;
 // GLOBAL: LEGOBATMAN 0x0095e070
-Unk_0095e070_s g_unk0095e070 = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 205, 204, 204, 61, 205, 204, 204, 61, 0, 0, 160, 192, 0, 0, 64, 63, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 112, 66, 0, 0, 112, 66, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 128, 63, 255, 255, 255, 255, 255, 255, 255, 255, 0, 36, 244, 73, 0, 0, 0, 0, 255, 255, 255, 255, 0, 36, 244, 73, 137, 136, 136, 60, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
+Unk_0095e070_s g_unk0095e070 = {
+    {0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   0,   0,   0,   205, 204, 204, 61,  205, 204, 204, 61,  0,   0,
+     160, 192, 0,   0,   64,  63,  0,   0,   0,   0,   255, 255, 255, 255, 0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   255, 255, 255, 255, 0,   0,   0,   0,   255, 255, 255, 255, 255,
+     255, 255, 255, 0,   0,   112, 66,  0,   0,   112, 66,  255, 255, 255, 255,
+     255, 255, 255, 255, 255, 255, 255, 255, 0,   0,   128, 63,  255, 255, 255,
+     255, 255, 255, 255, 255, 0,   36,  244, 73,  0,   0,   0,   0,   255, 255,
+     255, 255, 0,   36,  244, 73,  137, 136, 136, 60,  255, 255, 255, 255, 0,
+     0,   0,   0,   0,   0,   128, 63,  0,   0,   128, 63,  0,   0,   128, 63,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     128, 63}};
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 void PlaySfxById(i32 sfx_id, NUVEC *position);
 extern "C" void SetSfxBitOnByIndex(i32 index);
@@ -2079,7 +2093,8 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate,
       if (++count >= 100) {
         break;
       }
-      AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+      AddPartParams params =
+          (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
       NUVEC part_position;
       NUVEC velocity;
       nuhspecial_s special;
@@ -2538,10 +2553,12 @@ void DrawParts(i32 keep_offscreen) {
       PartRuntimeDirectionalLightsPrivate(
           &part->lighting[3], &part->lighting[0], &part->lighting[4],
           &part->lighting[1], &part->lighting[5], &part->lighting[2]);
-      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient = part->lighting[6];
+      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient =
+          part->lighting[6];
       NuRndrSetAmbientLightPS(&part->lighting[6]);
     } else if ((part->active & PART_STATE_LIGHT_SCALE) != 0) {
-      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient = part->lighting[6];
+      (*(PcGlobalLightingState *)&PCGlobalLightingState).ambient =
+          part->lighting[6];
       NuRndrSetAmbientLightPS(&part->lighting[6]);
     }
     part->active &= ~PART_STATE_DRAWN;

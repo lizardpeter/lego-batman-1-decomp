@@ -93,7 +93,6 @@ struct Unk4fff00Obj {
   u8 b83;
 };
 
-
 struct FzItem {
   char pad0[0x28];
   nuvec_s pos;
@@ -478,12 +477,18 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
         world->inner->effects->snow[5] == -1 &&
         world->inner->effects->snow[10] == -1) {
       nuvec_s q;
-      q.x =
-          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->x;
-      q.y =
-          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->y;
-      q.z =
-          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->z;
+      q.x = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->x;
+      q.y = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->y;
+      q.z = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->z;
       AddGameMessage("!!snow!!!", &q, 1.0f, 0, 0.0f, 200, 200, 200, 0x87, 0.0f);
     }
   } else if (type == g_unk009ce74a) {
@@ -508,12 +513,18 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
         world->inner->effects->leaf[5] == -1 &&
         world->inner->effects->leaf[10] == -1) {
       nuvec_s q;
-      q.x =
-          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->x;
-      q.y =
-          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->y;
-      q.z =
-          (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) - 0.5) * 0.15f + pos->z;
+      q.x = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->x;
+      q.y = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->y;
+      q.z = (NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58))) -
+             0.5) *
+                0.15f +
+            pos->z;
       AddGameMessage("!!leaf!!!", &q, 1.0f, 0, 0.0f, 0, 200, 0, 0x87, 0.0f);
     }
   }

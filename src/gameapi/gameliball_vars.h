@@ -1,7 +1,7 @@
 #pragma once
 
-// Variables of gameliball.cpp that other files use or that are one object. Names
-// of the form f_<offset> are made up.
+// Variables of gameliball.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
 
 #include "../nu2api/nucore/common.h"
 
@@ -17,8 +17,8 @@ extern "C"
 // GLOBAL: LEGOBATMAN 0x00a28b3c
 extern i32 g_numGroups;
 
-// Variables of gameliball.cpp that other files use or that are one object. Names
-// of the form f_<offset> are made up.
+// Variables of gameliball.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
 
 // GLOBAL: LEGOBATMAN 0x009e8948
 extern char *g_reverbBufPtr;
@@ -69,16 +69,16 @@ extern Music_vars Music;
 // GLOBAL: LEGOBATMAN 0x0095d914
 extern u32 g_nuSoundSeed;
 
-// Variables of gameliball.cpp that other files use or that are one object. Names
-// of the form f_<offset> are made up.
+// Variables of gameliball.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
 
 #include "../nu2api/numath/nuvec.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad3b60
 extern struct nuvec_s nuvec_zero;
 
-// Variables of gameliball.cpp that other files use or that are one object. Names
-// of the form f_<offset> are made up.
+// Variables of gameliball.cpp that other files use or that are one object.
+// Names of the form f_<offset> are made up.
 
 typedef struct Unk_009e8954_s { // size 0x20
   u8 pad_0[0x20];

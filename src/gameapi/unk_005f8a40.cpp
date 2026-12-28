@@ -26,55 +26,48 @@
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // GLOBAL: LEGOBATMAN 0x009623b8
 TERRSURFACE_s TerSurface[32] = {{"default", 1.0f, 0x0, -1},
-{"kill", 1.0f, 0x41, -1},
-{"reflect", 1.0f, 0x2, -1},
-{"unused1", 1.0f, 0x0, -1},
-{"climb", 1.0f, 0x10000, -1},
-{"magnet", 1.0f, 0x10400, -1},
-{"hack", 1.0f, 0x0, -1},
-{"deflecto", 1.0f, 0x800, -1},
-{"alwaysterrain", 1.0f, 0x0, -1},
-{"trampoline", 1.0f, 0x40000, -1},
-{"misc2", 1.0f, 0x0, -1},
-{"killreflect", 1.0f, 0x43, -1},
-{"spark", 1.0f, 0x10, -1},
-{"hot", 1.0f, 0x60, -1},
-{"misc1", 1.0f, 0x0, -1},
-{"phobiakill", 1.0f, 0x80040, -1},
-{"slippy", 0.1f, 0x440, -1},
-{"pushslippy", 0.2f, 0x20002, -1},
-{"shield", 1.0f, 0x51, -1},
-{"grabber", 1.0f, 0x200, -1},
-{"nowallshuffle", 1.0f, 0x800000, -1},
-{"grabberreflect", 1.0f, 0x202, -1},
-{"unsafe", 1.0f, 0x40, -1},
-{"damage", 1.0f, 0xc0, -1},
-{"misc3", 1.0f, 0x0, -1},
-{"detonator", 1.0f, 0x1040, -1},
-{"endhover", 1.0f, 0x0, -1},
-{"detonatorslippy", 1.0f, 0x1440, -1},
-{"conveyor", 1.0f, 0x100, -1},
-{"unsafeconveyor", 1.0f, 0x140, -1},
-{"spinforwards", 1.0f, 0x40, -1},
-{"spinbackwards", 1.0f, 0x40, -1}};
+                                {"kill", 1.0f, 0x41, -1},
+                                {"reflect", 1.0f, 0x2, -1},
+                                {"unused1", 1.0f, 0x0, -1},
+                                {"climb", 1.0f, 0x10000, -1},
+                                {"magnet", 1.0f, 0x10400, -1},
+                                {"hack", 1.0f, 0x0, -1},
+                                {"deflecto", 1.0f, 0x800, -1},
+                                {"alwaysterrain", 1.0f, 0x0, -1},
+                                {"trampoline", 1.0f, 0x40000, -1},
+                                {"misc2", 1.0f, 0x0, -1},
+                                {"killreflect", 1.0f, 0x43, -1},
+                                {"spark", 1.0f, 0x10, -1},
+                                {"hot", 1.0f, 0x60, -1},
+                                {"misc1", 1.0f, 0x0, -1},
+                                {"phobiakill", 1.0f, 0x80040, -1},
+                                {"slippy", 0.1f, 0x440, -1},
+                                {"pushslippy", 0.2f, 0x20002, -1},
+                                {"shield", 1.0f, 0x51, -1},
+                                {"grabber", 1.0f, 0x200, -1},
+                                {"nowallshuffle", 1.0f, 0x800000, -1},
+                                {"grabberreflect", 1.0f, 0x202, -1},
+                                {"unsafe", 1.0f, 0x40, -1},
+                                {"damage", 1.0f, 0xc0, -1},
+                                {"misc3", 1.0f, 0x0, -1},
+                                {"detonator", 1.0f, 0x1040, -1},
+                                {"endhover", 1.0f, 0x0, -1},
+                                {"detonatorslippy", 1.0f, 0x1440, -1},
+                                {"conveyor", 1.0f, 0x100, -1},
+                                {"unsafeconveyor", 1.0f, 0x140, -1},
+                                {"spinforwards", 1.0f, 0x40, -1},
+                                {"spinbackwards", 1.0f, 0x40, -1}};
 // GLOBAL: LEGOBATMAN 0x00962738
-TERRSURFACE_s TerLayer[17] = {{"default", 1.0f, 0x0, -1},
-{"water", 2.0f, 0x8, -1},
-{"ignoreweapons", 2.0f, 0x0, -1},
-{"kill", 1.0f, 0x1, -1},
-{"snow", 1.0f, 0x0, -1},
-{"upkill", 1.0f, 0x0, -1},
-{"mudkill", 1.0f, 0x1, -1},
-{"hover", 1.0f, 0x0, -1},
-{"push", 1.0f, 0x20000, -1},
-{"swamp", 1.0f, 0x0, -1},
-{"misc1", 1.0f, 0x0, -1},
-{"misc2", 1.0f, 0x0, -1},
-{"misc3", 1.0f, 0x0, -1},
-{"phobia1", 1.0f, 0x100000, -1},
-{"phobia2", 1.0f, 0x200000, -1},
-{"phobia3", 1.0f, 0x400000, -1},
-{"hover2", 1.0f, 0x0, -1}};
+TERRSURFACE_s TerLayer[17] = {
+    {"default", 1.0f, 0x0, -1},       {"water", 2.0f, 0x8, -1},
+    {"ignoreweapons", 2.0f, 0x0, -1}, {"kill", 1.0f, 0x1, -1},
+    {"snow", 1.0f, 0x0, -1},          {"upkill", 1.0f, 0x0, -1},
+    {"mudkill", 1.0f, 0x1, -1},       {"hover", 1.0f, 0x0, -1},
+    {"push", 1.0f, 0x20000, -1},      {"swamp", 1.0f, 0x0, -1},
+    {"misc1", 1.0f, 0x0, -1},         {"misc2", 1.0f, 0x0, -1},
+    {"misc3", 1.0f, 0x0, -1},         {"phobia1", 1.0f, 0x100000, -1},
+    {"phobia2", 1.0f, 0x200000, -1},  {"phobia3", 1.0f, 0x400000, -1},
+    {"hover2", 1.0f, 0x0, -1}};
 
 // FUNCTION: LEGOBATMAN 0x005f8a20
 static f32 NuFabs(f32 f);
@@ -101,7 +94,6 @@ void Unk_InlineUser_unk_005f8a40(f32 *v, f32 a, i32 i) { v[2] = NuFabs(a); }
 // from saga-pc legoapi/surfaces.cpp
 // FUNCTION: LEGOBATMAN 0x005f8b10
 void SurfaceMaskOn(u32 *surface_mask) { *surface_mask = 0x20; }
-
 
 struct Obj005f8fb0 {
   char pad0[0x84];
@@ -382,7 +374,6 @@ struct Unk5f9060View {
   char pad224[0x24f - 0x224];
   char f24f;
 };
-
 
 struct Unk5f9000View {
   char pad0[0x17c];

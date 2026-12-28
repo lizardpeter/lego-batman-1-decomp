@@ -22,13 +22,13 @@ struct GraphBuilder {
   PreNode *head;                               // 0x114
   PreNode **tail;                              // 0x118
   VirtualStackAllocator *arena;                // 0x11c
-  u8 emit_text; // 0x120
+  u8 emit_text;                                // 0x120
   u8 pad121[0x124 - 0x121];
-  StringBuffer alloc124; // 0x124
+  StringBuffer alloc124;                                 // 0x124
   ShaderParserBranchNode *branches[(0x2c4 - 0x134) / 4]; // 0x134
-  i32 branch_count; // 0x2c4
-  ShaderParserBranchNode *scopes[(0x458 - 0x2c8) / 4]; // 0x2c8
-  i32 depth2; // 0x458
+  i32 branch_count;                                      // 0x2c4
+  ShaderParserBranchNode *scopes[(0x458 - 0x2c8) / 4];   // 0x2c8
+  i32 depth2;                                            // 0x458
   void FlushText();
   void PushNode(OpNode *condition);
   void PushNode2(OpNode *condition);

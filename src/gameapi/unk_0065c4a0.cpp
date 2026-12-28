@@ -335,8 +335,7 @@ i32 FUN_0065cad0(char *obj) {
       *(signed char *)(obj + 0x9db) == g_unk00960574) {
     if (*(signed char *)(obj + 0x24f) >= 0) {
       if (*(signed char *)(obj + 0x24f) < 0x11 &&
-          (TerLayer[*(signed char *)(obj + 0x24f)].flags & 8) !=
-              0) {
+          (TerLayer[*(signed char *)(obj + 0x24f)].flags & 8) != 0) {
         v = g_unk00ab056c.v000_2;
         if (g_unk00967808 != 0 && g_unk00967808(obj, &v) != 0) {
           u16 a = (u16)NuAtan2D(v.x, v.z);

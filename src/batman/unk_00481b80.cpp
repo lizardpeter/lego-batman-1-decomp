@@ -334,8 +334,8 @@ void GizAction_ActivateChar(void **flow, void *b, char **params, i32 count) {
       activate = 0;
     } else if ((value = NuStrIStr(params[i], "buildit=")) != 0) {
       value += NuStrLen("buildit=");
-      void **gizmo =
-          (void **)GizmoFindByName((GIZMOSYS_s *)*flow, buildit_gizmotype_id, value);
+      void **gizmo = (void **)GizmoFindByName((GIZMOSYS_s *)*flow,
+                                              buildit_gizmotype_id, value);
       if (gizmo != 0 && *gizmo != 0)
         buildit = (char *)*gizmo;
     } else if ((value = NuStrIStr(params[i], "mechanic=")) != 0) {

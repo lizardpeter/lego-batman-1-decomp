@@ -269,7 +269,31 @@ void Grab_sfx(NUFPAR *parser) {
 void Grab_drop_when_disabled(NUFPAR *parser) { Grab_grabber->flags |= 0x1000; }
 
 // GLOBAL: LEGOBATMAN 0x00962c48
-nufpcomjmp_s g_unk00962c48[25] = {{"radius", (void (*)(NUFPAR *))Grab_radius}, {"speed", (void (*)(NUFPAR *))Grab_speed}, {"rotate", (void (*)(NUFPAR *))Grab_rotate}, {"scale", (void (*)(NUFPAR *))Grab_scale}, {"move_zy", (void (*)(NUFPAR *))Grab_move_zy}, {"move_x", (void (*)(NUFPAR *))Grab_move_x}, {"character", (void (*)(NUFPAR *))Grab_character}, {"invert_x", (void (*)(NUFPAR *))Grab_invert_x}, {"shadow", (void (*)(NUFPAR *))Grab_shadow}, {"min_rot", (void (*)(NUFPAR *))Grab_minrot}, {"max_rot", (void (*)(NUFPAR *))Grab_maxrot}, {"start_ang", (void (*)(NUFPAR *))Grab_start_ang}, {"not_active", (void (*)(NUFPAR *))Grab_not_active}, {"hide_grabber", (void (*)(NUFPAR *))Grab_hide_grabber}, {"can_drop", (void (*)(NUFPAR *))Grab_can_bounce}, {"can_bounce_heavy", (void (*)(NUFPAR *))Grab_can_bounce_heavy}, {"seek_to_plug", (void (*)(NUFPAR *))Grab_seek_to_plug}, {"magnet", (void (*)(NUFPAR *))Grab_magnet}, {"crane", (void (*)(NUFPAR *))Grab_crane}, {"grab_effect", (void (*)(NUFPAR *))Grab_grabeffect}, {"grab_sound_effect", (void (*)(NUFPAR *))Grab_grabsoundeffect}, {"swap_blowup", (void (*)(NUFPAR *))Grab_swapblowup}, {"sfx", (void (*)(NUFPAR *))Grab_sfx}, {"drop_when_disabled", (void (*)(NUFPAR *))Grab_drop_when_disabled}};
+nufpcomjmp_s g_unk00962c48[25] = {
+    {"radius", (void (*)(NUFPAR *))Grab_radius},
+    {"speed", (void (*)(NUFPAR *))Grab_speed},
+    {"rotate", (void (*)(NUFPAR *))Grab_rotate},
+    {"scale", (void (*)(NUFPAR *))Grab_scale},
+    {"move_zy", (void (*)(NUFPAR *))Grab_move_zy},
+    {"move_x", (void (*)(NUFPAR *))Grab_move_x},
+    {"character", (void (*)(NUFPAR *))Grab_character},
+    {"invert_x", (void (*)(NUFPAR *))Grab_invert_x},
+    {"shadow", (void (*)(NUFPAR *))Grab_shadow},
+    {"min_rot", (void (*)(NUFPAR *))Grab_minrot},
+    {"max_rot", (void (*)(NUFPAR *))Grab_maxrot},
+    {"start_ang", (void (*)(NUFPAR *))Grab_start_ang},
+    {"not_active", (void (*)(NUFPAR *))Grab_not_active},
+    {"hide_grabber", (void (*)(NUFPAR *))Grab_hide_grabber},
+    {"can_drop", (void (*)(NUFPAR *))Grab_can_bounce},
+    {"can_bounce_heavy", (void (*)(NUFPAR *))Grab_can_bounce_heavy},
+    {"seek_to_plug", (void (*)(NUFPAR *))Grab_seek_to_plug},
+    {"magnet", (void (*)(NUFPAR *))Grab_magnet},
+    {"crane", (void (*)(NUFPAR *))Grab_crane},
+    {"grab_effect", (void (*)(NUFPAR *))Grab_grabeffect},
+    {"grab_sound_effect", (void (*)(NUFPAR *))Grab_grabsoundeffect},
+    {"swap_blowup", (void (*)(NUFPAR *))Grab_swapblowup},
+    {"sfx", (void (*)(NUFPAR *))Grab_sfx},
+    {"drop_when_disabled", (void (*)(NUFPAR *))Grab_drop_when_disabled}};
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 

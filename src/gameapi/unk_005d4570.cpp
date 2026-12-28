@@ -137,7 +137,6 @@ i32 Hint_isAvailable(i32 id) {
   return 0;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x005d4800
 u32 Hint_isComplete(i32 id) {
   if ((*(i32 *)&hintsys.hints) != 0) {
@@ -168,7 +167,8 @@ extern f32 ICONX; // ICONX
 // GLOBAL: LEGOBATMAN 0x00ad697c
 extern f32 SmartTextLongestWidth;
 // GLOBAL: LEGOBATMAN 0x00960ed8
-u8 g_unk00960ed8[5][3] = {{255}, {0, 255}, {0, 127, 255}, {127, 0, 255}, {255, 255}};
+u8 g_unk00960ed8[5][3] = {
+    {255}, {0, 255}, {0, 127, 255}, {127, 0, 255}, {255, 255}};
 // GLOBAL: LEGOBATMAN 0x009631e0
 i32 g_unk009631e0 = -1;
 // GLOBAL: LEGOBATMAN 0x009631e4
@@ -212,7 +212,9 @@ void DrawHint_005d4840(HINT *hint, i32 max_lines) {
   if (TTab[hint->id] != NULL) {
     Batman_Text_ExpandAllButtonStrings(TTab[hint->id], expanded);
     pulse = NuSinApprox(
-                (u16)(i32)((f64)NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, 0.5f) * 2.0 * 65536.0)) *
+                (u16)(i32)((f64)NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds,
+                                       0.5f) *
+                           2.0 * 65536.0)) *
                 0.5 +
             0.5;
     colour_index = hint->colour_index;
@@ -443,7 +445,8 @@ void Unk_005d5050() {
       if (word >= hintsys.save_word_count) {
         break;
       }
-      e->f16 = (((u32 *)(*(i32 *)&hintsys.save_bits))[word] & (1 << (i % 32))) != 0;
+      e->f16 =
+          (((u32 *)(*(i32 *)&hintsys.save_bits))[word] & (1 << (i % 32))) != 0;
       e++;
       i++;
     }
@@ -541,7 +544,8 @@ int FUN_005d5150(Sel005d5150 *s) {
 
 // FUNCTION: LEGOBATMAN 0x005d51e0
 void Hint_SetHint(Unk5d51e0Hint *h, i32 force, i32 arg3) {
-  if (hintsys.active_hint != NULL && (Unk5d51e0Hint *)hintsys.active_hint == h) {
+  if (hintsys.active_hint != NULL &&
+      (Unk5d51e0Hint *)hintsys.active_hint == h) {
     return;
   }
   if (h != NULL) {

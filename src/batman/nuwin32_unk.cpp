@@ -90,7 +90,6 @@ i32 PCDeviceHardwareVertexProcessingPC;
 // GLOBAL: LEGOBATMAN 0x009d10c8
 bool g_unk009d10c8;
 
-
 extern CNuConsole g_nuConsole;
 
 // from saga-pc nu2api/input_runtime.cpp (PcConfigureInputGraphicsCaps)
@@ -276,7 +275,6 @@ extern HWND g_hwnd_0ad31c4;
 typedef struct nudathdr_s NUDATHDR;
 
 extern NUDATHDR *StartupDatList[7];
-
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc legoapi/startup_dats.c
@@ -513,7 +511,6 @@ i32 Unk_00527af0(void) { return 1; }
 // FUNCTION: LEGOBATMAN 0x00527b00
 void SetSaveFolderParam(i32 v) { g_unk0094d3a4 = v; }
 
-
 // FUNCTION: LEGOBATMAN 0x00527b50
 void FUN_00527b50(void *src) {
   if (src)
@@ -557,7 +554,6 @@ struct HICON__;
 // GLOBAL: LEGOBATMAN 0x009d1154
 g_pcWindowClass_vars g_pcWindowClass;
 i32 g_unk009d1370;
-
 
 // FUNCTION: LEGOBATMAN 0x00527b90
 u8 *Unk_00527b90(void) { return g_pcWindowClass.f_0; }

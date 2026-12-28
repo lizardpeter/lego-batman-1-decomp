@@ -31,7 +31,7 @@ typedef struct HUBAREAINFO_s {
 struct HILEVELDATA_s;
 // 0x3c bytes, terminated by episode -1.
 typedef struct HUBEPISODEINFO_s {
-  i16 episode;    // 0x00
+  i16 episode; // 0x00
   i16 f_2;
   char *gizmo;    // 0x04
   char *special;  // 0x08

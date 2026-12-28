@@ -303,15 +303,17 @@ static void FUN_00485540(GIZBOMBGENSYS *system, GIZBOMBGENPROGRESS *progress) {
       generator->active = (progress->active_masks[word] & mask) != 0;
     }
   }
-  shared_bomb = BombGenerator_PlayerBomb.f_0[0] != NULL &&
-                BombGenerator_PlayerBomb.f_0[0] == BombGenerator_PlayerBomb.f_0[1];
+  shared_bomb =
+      BombGenerator_PlayerBomb.f_0[0] != NULL &&
+      BombGenerator_PlayerBomb.f_0[0] == BombGenerator_PlayerBomb.f_0[1];
   for (index = 0; index < 2; ++index) {
     GameObject_s *player;
     CABLE_s *cable;
     GameObject_s *bomb;
     player = Player[index];
     if (player == NULL || (player->b1fc & 0x80) == 0 ||
-        BombGenerator_PlayerBomb.f_0[index] == NULL || player->cable157c != NULL) {
+        BombGenerator_PlayerBomb.f_0[index] == NULL ||
+        player->cable157c != NULL) {
       continue;
     }
     if (index != 0 && shared_bomb != 0 && Player[0]->cable157c != NULL &&

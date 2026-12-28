@@ -587,7 +587,6 @@ typedef struct cut_load_trigger_instance_s {
   CUT_LOAD_TRIGGER_STATE *states;
 } CUT_LOAD_TRIGGER_INSTANCE;
 
-
 /* cut_script_node_s.type: the cut scene script command each node holds
  * (NuScriptLoadCommands keywords). */
 #define CUTSCRIPT_START 0            /* STARTCUTSCENEINST */
@@ -2638,13 +2637,15 @@ extern "C" void NuGCutCharAnimProcess(CUT_LOAD_CHARACTER *character, f32 frame,
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006cc600
-void Unk_006cc600(i32 value) { NuCutSceneGetHGObj = (LkHier *(*)(LkInstance *, i32))value; }
-
+void Unk_006cc600(i32 value) {
+  NuCutSceneGetHGObj = (LkHier * (*)(LkInstance *, i32)) value;
+}
 
 // FUNCTION: LEGOBATMAN 0x006cc610
-void Unk_006cc610(i32 value) { g_cutsceneCallback_ad758c = (GCutsceneItemCallback)value; }
+void Unk_006cc610(i32 value) {
+  g_cutsceneCallback_ad758c = (GCutsceneItemCallback)value;
+}
 
 // FUNCTION: LEGOBATMAN 0x006cc620
 void GCutsceneSetCallback_ad7590(GCutsceneItemCallback fn) {
@@ -2656,9 +2657,10 @@ void GCutsceneSetCallback_ad7598(GCutsceneCallback fn) {
   g_cutsceneCallback_ad7598 = fn;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006cc640
-void Unk_006cc640(i32 value) { NuCutSceneCharacterRelease = (void (*)(void *, void *))value; }
+void Unk_006cc640(i32 value) {
+  NuCutSceneCharacterRelease = (void (*)(void *, void *))value;
+}
 
 // FUNCTION: LEGOBATMAN 0x006cc650
 void GCutsceneSetCallback_ad759c(GCutsceneCallback fn) {
@@ -2680,9 +2682,10 @@ void GCutsceneSetCallback_ad75a8(GCutsceneCallback fn) {
   g_cutsceneCallback_ad75a8 = fn;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006cc690
-void Unk_006cc690(i32 value) { NuCutSceneCharacterDestroyData = (void (*)(void *, void *))value; }
+void Unk_006cc690(i32 value) {
+  NuCutSceneCharacterDestroyData = (void (*)(void *, void *))value;
+}
 
 struct CutRigid_s;
 struct numtx_s;
@@ -2692,9 +2695,8 @@ void (*g_unk00ad75b0)(CutRigid_s *rigid, numtx_s *matrix);
 // FUNCTION: LEGOBATMAN 0x006cc6a0
 void Unk_006cc6a0(i32 value) { (*(i32 *)&g_unk00ad75b0) = value; }
 
-
 // FUNCTION: LEGOBATMAN 0x006cc6b0
-void Unk_006cc6b0(i32 value) { NuCutSceneRequestSFX = (u16 (*)(char *))value; }
+void Unk_006cc6b0(i32 value) { NuCutSceneRequestSFX = (u16(*)(char *))value; }
 
 // GLOBAL: LEGOBATMAN 0x00ad75bc
 void (*NuCutSceneSFXUpdate)(CUT_LOAD_LOCATOR_SYSTEM *system,
@@ -4727,7 +4729,8 @@ void instNuGCutSceneServiceLoad(void) {
   INSTNUGCUTSCENE *instance;
   CUT_SCENE_LOAD *stream;
 
-  if (CutSceneLoadingInstance == 0 || g_unk00ad75cc != 0 || CutSceneLoadingInstance->scene == 0) {
+  if (CutSceneLoadingInstance == 0 || g_unk00ad75cc != 0 ||
+      CutSceneLoadingInstance->scene == 0) {
     return;
   }
   NuStrCpy(path, CutSceneLoadingInstance->scene->filename);
@@ -4747,12 +4750,14 @@ void instNuGCutSceneServiceLoad(void) {
     return;
   }
   CutSceneLoadingInstance->flags_8c = CutSceneLoadingInstance->flags_8c | 0x80;
-  buffer_end.addr = buffer.addr + CutSceneLoadingInstance->scene->stream_buffer_size;
+  buffer_end.addr =
+      buffer.addr + CutSceneLoadingInstance->scene->stream_buffer_size;
   FUN_006c8d40(path, buffer.void_ptr);
   FUN_006c8d50(path);
   FUN_006ce9a0(path, &buffer, &buffer_end, 1);
   FUN_006c8d50(path);
-  CutSceneLoadingInstance->flags_88 = CutSceneLoadingInstance->flags_88 | 0x8000000;
+  CutSceneLoadingInstance->flags_88 =
+      CutSceneLoadingInstance->flags_88 | 0x8000000;
   if (CutSceneLoadingInstance->stream_index == 0 &&
       (CutSceneLoadingInstance->scene->flags & 8) != 0) {
     instNuGCutSceneSwapBuffers((Unk006c9a80Obj *)CutSceneLoadingInstance, 1);
@@ -4760,11 +4765,13 @@ void instNuGCutSceneServiceLoad(void) {
     if (g_unk0099f174 < 2) {
       copyAnims(CutSceneLoadingInstance->scene, stream);
     } else {
-      CutSceneLoadingInstance->flags_88 = CutSceneLoadingInstance->flags_88 | 0x10000000;
+      CutSceneLoadingInstance->flags_88 =
+          CutSceneLoadingInstance->flags_88 | 0x10000000;
       CutSceneSwapStreamAsset((SwInstance *)CutSceneLoadingInstance);
     }
     CutSceneLoadingInstance->scene->flags &= ~8;
-    CutSceneLoadingInstance->flags_88 = CutSceneLoadingInstance->flags_88 & ~0x8000000;
+    CutSceneLoadingInstance->flags_88 =
+        CutSceneLoadingInstance->flags_88 & ~0x8000000;
     CutSceneLoadingInstance->stream_index = 1;
   }
   CutSceneLoadingInstance->flags_8c = CutSceneLoadingInstance->flags_8c & ~0x80;
@@ -6227,7 +6234,8 @@ void FUN_006d14e0(CutUpdateInst_s *instance, i32 paused, i32 skip,
     } else if (instance->queued_stream_instance != NULL &&
                CutSceneLoadingInstance == NULL &&
                instance->stream_index == instance->saved_scene->last_stream) {
-      CutSceneLoadingInstance = (instnugcutscene_s *)instance->queued_stream_instance;
+      CutSceneLoadingInstance =
+          (instnugcutscene_s *)instance->queued_stream_instance;
       instance->queued_stream_instance = NULL;
     }
   }
@@ -6768,7 +6776,6 @@ const char *FUN_006d24a0(const char *text, i32 character) {
 // FUNCTION: LEGOBATMAN 0x006c9040
 void Unk_006c9040(void) { g_listA_ad74d0 = 0; }
 
-
 // FUNCTION: LEGOBATMAN 0x006c9050
 void Unk_006c9050(CUT_LOCATOR_FUNCTION_ENTRY *functions) {
   g_listA_ad74d0 = 0;
@@ -6777,15 +6784,13 @@ void Unk_006c9050(CUT_LOCATOR_FUNCTION_ENTRY *functions) {
   NuMtxSetIdentity(&(*(numtx_s *)&g_unk00ad75f0));
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006c9090
 void Unk_006c9090(i32 a, i32 b, i32 c, i32 d) {
-  LookupLocatorVfxFn = (i32 (*)(char *))a;
-  TriggerLocatorVfxFn = (i32 (*)(i32, NUMTX *))b;
+  LookupLocatorVfxFn = (i32(*)(char *))a;
+  TriggerLocatorVfxFn = (i32(*)(i32, NUMTX *))b;
   ReleaseLocatorVfxFn = (void (*)(i32))c;
   UpdateLocatorVfxFn = (void (*)(i32, NUMTX *))d;
 }
-
 
 // FUNCTION: LEGOBATMAN 0x006c91b0
 void ListMoveAllToFront(void) {
@@ -6801,10 +6806,8 @@ void ListMoveAllToFront(void) {
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006c91f0
 void Unk_006c91f0(void) { active_cutscene_instances = 0; }
-
 
 struct FlagNodeView {
   FlagNodeView *next;
@@ -6854,7 +6857,6 @@ i32 AnyNodeFlagged(void) {
   return 0;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006c9500
 ActInst *instNuGCutSceneFindActive(char *name) {
   ActInst *instance;
@@ -6867,7 +6869,6 @@ ActInst *instNuGCutSceneFindActive(char *name) {
   Unk_006c8d40(name);
   return NULL;
 }
-
 
 // FUNCTION: LEGOBATMAN 0x006c9540
 i32 Unk_006c9540(CsUserView *a, CsUserView *b) {
@@ -6890,4 +6891,3 @@ Unk006c9570Node *FUN_006c9570(CsUserView *key) {
   }
   return NULL;
 }
-

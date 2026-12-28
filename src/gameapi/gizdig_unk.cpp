@@ -129,7 +129,11 @@ void GizDigSFX_processsfx(NUFPAR *parser);
 void GizDigSFX_completesfx(NUFPAR *parser);
 void GizDigSFX_returnsfx(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x009656e4
-static NUFPCOMJMP GizDigSFX_ConfigKeywords[5] = {{"digname", (void (*)(NUFPAR *))GizDigSFX_digname}, {"processsfx", (void (*)(NUFPAR *))GizDigSFX_processsfx}, {"completesfx", (void (*)(NUFPAR *))GizDigSFX_completesfx}, {"returnsfx", (void (*)(NUFPAR *))GizDigSFX_returnsfx}};
+static NUFPCOMJMP GizDigSFX_ConfigKeywords[5] = {
+    {"digname", (void (*)(NUFPAR *))GizDigSFX_digname},
+    {"processsfx", (void (*)(NUFPAR *))GizDigSFX_processsfx},
+    {"completesfx", (void (*)(NUFPAR *))GizDigSFX_completesfx},
+    {"returnsfx", (void (*)(NUFPAR *))GizDigSFX_returnsfx}};
 
 // FUNCTION: LEGOBATMAN 0x0063af70
 static GIZDIG_s *GizDigFindByNameUnk0063af70(WORLDINFO_s *world, char *name) {

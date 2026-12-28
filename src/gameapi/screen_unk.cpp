@@ -745,9 +745,11 @@ void GameFog_Update(FogWorld_unk *world) {
               blend;
       (*(GameFog_unk *)&GameFog).start =
           GameFogOld.start + (GameFogNew.start - GameFogOld.start) * blend;
-      (*(GameFog_unk *)&GameFog).end = GameFogOld.end + (GameFogNew.end - GameFogOld.end) * blend;
-      (*(GameFog_unk *)&GameFog).density = GameFogOld.density +
-                        (GameFogNew.density - GameFogOld.density) * blend;
+      (*(GameFog_unk *)&GameFog).end =
+          GameFogOld.end + (GameFogNew.end - GameFogOld.end) * blend;
+      (*(GameFog_unk *)&GameFog).density =
+          GameFogOld.density +
+          (GameFogNew.density - GameFogOld.density) * blend;
       (*(GameFog_unk *)&GameFog).low_quality_density =
           GameFogOld.low_quality_density +
           (GameFogNew.low_quality_density - GameFogOld.low_quality_density) *
@@ -776,7 +778,8 @@ void GameFog_Update(FogWorld_unk *world) {
   }
   GameFogSnap = 0;
   (*(GameFog_unk *)&GameFog).colour =
-      ((((u32)(*(GameFog_unk *)&GameFog).colour_channels[0] << 8) + (u32)(*(GameFog_unk *)&GameFog).colour_channels[1]
+      ((((u32)(*(GameFog_unk *)&GameFog).colour_channels[0] << 8) +
+            (u32)(*(GameFog_unk *)&GameFog).colour_channels[1]
         << 8) +
            (u32)(*(GameFog_unk *)&GameFog).colour_channels[2]
        << 8) +

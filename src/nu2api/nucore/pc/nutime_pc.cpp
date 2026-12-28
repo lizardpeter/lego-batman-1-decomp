@@ -42,7 +42,8 @@ extern "C" void NuTimeGetTicksPS(u32 *low, u32 *high) {
 // FUNCTION: LEGOBATMAN 0x006e3bf0
 void NuTimeGetTicksPerSecondPS(u32 *low, u32 *high) {
   *low = (u32)(*(LARGE_INTEGER *)((u8 *)&g_unk00b03970 + 0x40)).QuadPart;
-  *high = (u32)((*(LARGE_INTEGER *)((u8 *)&g_unk00b03970 + 0x40)).QuadPart >> 32);
+  *high =
+      (u32)((*(LARGE_INTEGER *)((u8 *)&g_unk00b03970 + 0x40)).QuadPart >> 32);
 }
 
 // Samples the counter pinned to CPU 0, then restores the affinity.

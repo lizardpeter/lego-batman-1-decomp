@@ -47,7 +47,6 @@ struct HILEVELDATA_s {
 
 #include "hubareainfo_unk_types.h"
 
-
 // GLOBAL: LEGOBATMAN 0x00acb6e4
 HUBAREAINFO *g_unk00acb6e4;
 // GLOBAL: LEGOBATMAN 0x00acb6e8

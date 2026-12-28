@@ -2605,6 +2605,8 @@ ref	gog:4a35f0:??GVuVec@@QBE?AU0@ABU0@@Z	src/batman/job_occlusion.cpp	public: st
 ref	steam:4a35f0:??GVuVec@@QBE?AU0@ABU0@@Z	src/batman/job_occlusion.cpp	public: struct VuVec __thiscall VuVec::operator-(struct VuVec const &) const
 ref	gog:73be70:?JobOccVec3TransformMtx@@YAXPAMPBM1@Z	src/batman/job_occlusion.cpp	void __cdecl JobOccVec3TransformMtx(float *, float const *, float const *)
 ref	steam:73be70:?JobOccVec3TransformMtx@@YAXPAMPBM1@Z	src/batman/job_occlusion.cpp	void __cdecl JobOccVec3TransformMtx(float *, float const *, float const *)
+ref	gog:9cf618:_pCurrentLoadDataShopComputer	src/batman/levels_unk.cpp	_pCurrentLoadDataShopComputer
+ref	steam:9cf618:_pCurrentLoadDataShopComputer	src/batman/levels_unk.cpp	_pCurrentLoadDataShopComputer
 ref	gog:5025a0:?NuSinApprox@@YAMH@Z	src/batman/levels_unk.cpp	float __cdecl NuSinApprox(int)
 ref	gog:512620:?NuSinApprox@@YAMH@Z	src/batman/levels_unk.cpp	float __cdecl NuSinApprox(int)
 ref	gog:514360:?NuSinApprox@@YAMH@Z	src/batman/levels_unk.cpp	float __cdecl NuSinApprox(int)

@@ -1515,9 +1515,8 @@ i32 Action_EngageOpponent(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
             (AIPATHINFO *)&((AIPACKET_s *)opponent->process290)->path_info.path,
             2, retreat_parameter);
         packet->goal_speed_mode = 0;
-      } else if (g_9c5a04 == 0 &&
-                 distance_squared >
-                     (goal_range + aitol) * (goal_range + aitol)) {
+      } else if (g_9c5a04 == 0 && distance_squared > (goal_range + aitol) *
+                                                         (goal_range + aitol)) {
         AIMoveInstruction(
             packet, &((AIPACKET_s *)opponent->process290)->last_path_position,
             stopping_distance,
@@ -2172,8 +2171,9 @@ i32 Action_CreateRailCreature(AISYS_s *sys, AISCRIPTPROCESS_s *process,
       i++;
     } while (i < argc);
     if (driver != -1 && NuSpecialExistsFn(&special)) {
-      GameObject_s *obj = AddDynamicCreature(driver, &g_unk00ab056c.v000_2, 0, name, NULL, NULL,
-                                             0, NULL, NULL, 0, set, NULL);
+      GameObject_s *obj =
+          AddDynamicCreature(driver, &g_unk00ab056c.v000_2, 0, name, NULL, NULL,
+                             0, NULL, NULL, 0, set, NULL);
       i32 idx = RailSys_CreateRailCreature(
           (RailSys00632230 *)*(void **)((u8 *)world + 0x528c), (char *)obj,
           passenger);
@@ -5869,7 +5869,6 @@ i32 Action_DisableNarrowSocks(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   return 1;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x00471c00
 i32 Action_ForceDropSuperCarryItems(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                                     AIPACKET_s *packet, char **args, int argc,
@@ -8908,7 +8907,7 @@ i32 NuStrNCpy(char *dst, const char *src, i32 n);
 
 // FUNCTION: LEGOBATMAN 0x00473810
 i32 Action_ChangeTechnoTgt(void *unused0, void *unused1, void *unused2,
-                              char **params, i32 count) {
+                           char **params, i32 count) {
   void *old_controlled;
   i32 old_complete;
   i32 index;
@@ -10145,7 +10144,6 @@ i32 Action_SelectRandomSpline(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   }
   return 1;
 }
-
 
 // GameObject_s fields that Action_CreateSplineCreatures sets.
 struct SplineCreature_s {
@@ -11980,7 +11978,8 @@ i32 FUN_00469d80(AISYS_s *sys, AISCRIPTPROCESS_s *process, AIPACKET_s *packet) {
           0x2d8) {
         *(u16 *)(obj + 0x5a) = *(u16 *)(other + 0x58) + 0x8000;
       } else {
-        SuperCarry_Start((GameObject_s *)obj, ((GIZMOBLOWUP_s *)carry->object), 0);
+        SuperCarry_Start((GameObject_s *)obj, ((GIZMOBLOWUP_s *)carry->object),
+                         0);
       }
     } else {
       AIMoveInstruction(packet, &carry->position, 0.0f, NULL, 7,

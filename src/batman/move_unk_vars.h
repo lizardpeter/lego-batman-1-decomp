@@ -10,8 +10,6 @@ struct Unk4cd9a0Area;
 // GLOBAL: LEGOBATMAN 0x009ca8d8
 extern AREADATA_s *g_unk009ca8d8;
 
-
-
 typedef struct Unk_00942ed0_s { // size 0x10
   u8 pad_0[0x10];
 } Unk_00942ed0_s;

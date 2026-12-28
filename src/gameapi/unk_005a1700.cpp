@@ -273,16 +273,22 @@ void MakePlayPlanes(PlayCam *camera) {
     corners[i].far_point.z = corners[i].near_point.z + PP_dist * ray.z;
   }
   // Plane order is near, left, right, top, bottom, far.
-  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[1], &corners[0].near_point, &corners[0].far_point,
-                &corners[2].far_point, &corners[2].near_point);
-  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[2], &corners[1].far_point, &corners[1].near_point,
-                &corners[3].near_point, &corners[3].far_point);
-  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[3], &corners[0].near_point, &corners[1].near_point,
-                &corners[1].far_point, &corners[0].far_point);
-  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[4], &corners[2].near_point, &corners[2].far_point,
-                &corners[3].far_point, &corners[3].near_point);
-  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[0], &corners[0].near_point, &corners[2].near_point,
-                &corners[3].near_point, &corners[1].near_point);
-  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[5], &corners[0].far_point, &corners[1].far_point,
-                &corners[3].far_point, &corners[2].far_point);
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[1], &corners[0].near_point,
+                &corners[0].far_point, &corners[2].far_point,
+                &corners[2].near_point);
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[2], &corners[1].far_point,
+                &corners[1].near_point, &corners[3].near_point,
+                &corners[3].far_point);
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[3], &corners[0].near_point,
+                &corners[1].near_point, &corners[1].far_point,
+                &corners[0].far_point);
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[4], &corners[2].near_point,
+                &corners[2].far_point, &corners[3].far_point,
+                &corners[3].near_point);
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[0], &corners[0].near_point,
+                &corners[2].near_point, &corners[3].near_point,
+                &corners[1].near_point);
+  MakePlayPlane(&((KEEP_SCREEN_PLANE *)&PlayPlane)[5], &corners[0].far_point,
+                &corners[1].far_point, &corners[3].far_point,
+                &corners[2].far_point);
 }

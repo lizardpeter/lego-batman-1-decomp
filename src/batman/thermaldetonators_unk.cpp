@@ -335,13 +335,13 @@ void FUN_004fa390(GameObject_s *object) {
   if (!(TAT(object, 0x1fc, u32) & 0x80) && TAT(object, 0x9db, u8) == 0x2e) {
     if (TAT(object, 0x9a8, char *) != NULL) {
       MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
-                      (f32 *)(TAT(object, 0x9a8, char *) + 0x80), (f32 *)&g_unk00ab056c.v000_2,
-                      2.0f, -5.0f);
+                      (f32 *)(TAT(object, 0x9a8, char *) + 0x80),
+                      (f32 *)&g_unk00ab056c.v000_2, 2.0f, -5.0f);
       goto done;
     } else if (TAT(object, 0x9ac, char *) != NULL) {
       MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
-                      (f32 *)(TAT(object, 0x9ac, char *) + 0x58), (f32 *)&g_unk00ab056c.v000_2,
-                      2.0f, -5.0f);
+                      (f32 *)(TAT(object, 0x9ac, char *) + 0x58),
+                      (f32 *)&g_unk00ab056c.v000_2, 2.0f, -5.0f);
       target = TAT(object, 0x9ac, void *);
       goto done;
     }
@@ -454,7 +454,8 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
       if (target != NULL) {
         if (t < 0.0f || (t == 0.0f && mode == 1)) {
           MakeThrowVector((f32 *)&velocity, (f32 *)&matrix.m30,
-                          (f32 *)(target + 0x80), (f32 *)&g_unk00ab056c.v000_2, speed, -7.5f);
+                          (f32 *)(target + 0x80), (f32 *)&g_unk00ab056c.v000_2,
+                          speed, -7.5f);
         } else if (t == 0.0f) {
           velocity.z = -(3.0 * NuSinApprox(TAT(object, 0x5a, u16) + 0x4000) +
                          TAT(object, 0x70, f32));

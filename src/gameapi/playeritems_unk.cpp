@@ -2837,7 +2837,8 @@ struct FLICKER_s {
   f32 current;
 };
 // GLOBAL: LEGOBATMAN 0x0096217c
-FLICKER_s g_unk0096217c[4] = {{0.0f, 0.0f}, {0.25f, 0.25f}, {0.5f, 0.5f}, {0.75f, 0.75f}};
+FLICKER_s g_unk0096217c[4] = {
+    {0.0f, 0.0f}, {0.25f, 0.25f}, {0.5f, 0.5f}, {0.75f, 0.75f}};
 struct NURAND_s;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
@@ -2845,13 +2846,13 @@ f32 SeekLinearF(f32 current, f32 target, f32 step);
 void FUN_005f2a00(f32 step) {
   for (i32 i = 0; i < 4; i++) {
     if (g_unk0096217c[i].target == g_unk0096217c[i].current) {
-      g_unk0096217c[i].target = NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58)));
+      g_unk0096217c[i].target =
+          NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58)));
     }
     g_unk0096217c[i].current =
         SeekLinearF(g_unk0096217c[i].current, g_unk0096217c[i].target, step);
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x005f2a60
 u32 FUN_005f2a60(int idx) {
@@ -5982,16 +5983,14 @@ Unk_WorldInfo5220Entry *GizmoPickups_Collide(WORLDINFO_s *world,
     pickup->state |= 8;
     if (temporary != 0)
       pickup->state &= 0xfffe;
-    i32 type_index =
-        (pickup->state & 0x40) && GizmoPickupSys->type_c != -1
-            ? GizmoPickupSys->type_c
-        : (pickup->state & 0x100) && GizmoPickupSys->type_e != -1
-            ? GizmoPickupSys->type_e
-            : pickup->type_index;
+    i32 type_index = (pickup->state & 0x40) && GizmoPickupSys->type_c != -1
+                         ? GizmoPickupSys->type_c
+                     : (pickup->state & 0x100) && GizmoPickupSys->type_e != -1
+                         ? GizmoPickupSys->type_e
+                         : pickup->type_index;
     // The collection sound name is at +0x08 of the type.
     if (GizmoPickupSys->types[type_index].collect_sfx != 0)
-      PlaySfx(GizmoPickupSys->types[type_index].collect_sfx,
-              &pickup->position);
+      PlaySfx(GizmoPickupSys->types[type_index].collect_sfx, &pickup->position);
     Pk635620Fn fn =
         *(Pk635620Fn *)((u8 *)&GizmoPickupSys->types[type_index] + 0x28);
     if (fn != 0)
@@ -6126,7 +6125,6 @@ void ResetCoinPacket(COINPACKET_s *packet) {
 }
 
 #include "../batman/leveldata_unk.h"
-
 
 // FUNCTION: LEGOBATMAN 0x00635de0
 i32 CoinsGoToMainTotal() {

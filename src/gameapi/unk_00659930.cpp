@@ -259,7 +259,8 @@ i32 FUN_00659cc0(void *a, Unk00659cc0Data *data, void **out) {
   if (dst == 0) {
     dst = (void **)&out;
   }
-  if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) == 0 || (*dst = (*(Unk00659cc0Fn *)&g_unk00ad1d58)(a, data)) != 0) {
+  if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) == 0 ||
+      (*dst = (*(Unk00659cc0Fn *)&g_unk00ad1d58)(a, data)) != 0) {
     if (GizmoGetOutput((GIZMOSYS_s *)((Unk00659cc0World *)WORLD)->gizmoSys,
                        (GIZMO_s *)GizmoFindByData(
                            (GIZMOSYS_s *)((Unk00659cc0World *)WORLD)->gizmoSys,
@@ -566,9 +567,9 @@ i32 FUN_0065a100(Unk65a100Obj *obj, Unk65a100Input *input) {
         if (both) {
           msg.b4f = ((obj->b24c ? 2 : 8) | 4);
         }
-        msg.red = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][0];
-        msg.green = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][1];
-        msg.blue = ((u8(*)[3]) ((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][2];
+        msg.red = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][0];
+        msg.green = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][1];
+        msg.blue = ((u8(*)[3])((Unk62c8e0Rgb *)&g_unk00960694))[obj->b24c][2];
         u8 s =
             (u8)(i32)(NuSinApprox(
                           (u16)(i32)(NuFmod(GameTimer.time_elapsed_mod_seconds,
@@ -1125,7 +1126,8 @@ void PushCode(PushObj *object, i32 allow_push) {
     }
     if (direction == 1.0f) {
       if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
-          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) & 1)) {
+          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
+           1)) {
         if (object->obstacle->anim_set->state == 2) {
           stopped = 1;
         } else {
@@ -1138,7 +1140,8 @@ void PushCode(PushObj *object, i32 allow_push) {
       }
     } else if (direction == -1.0f) {
       if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
-          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) & 2)) {
+          ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
+           2)) {
         if (object->obstacle->anim_set->state == 0) {
           stopped = 1;
         } else {

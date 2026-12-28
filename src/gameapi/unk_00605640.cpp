@@ -104,7 +104,9 @@ typedef struct WHIPPERPROGRESS_s {
 
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00962e74
-WHIPPERSTATE_s Whipper_State_Default = {-1, -1, 0.0f, 0.0f, 0.0f, -0.21f, 1.0f, 0.0f, -1.0f, 0.0f, 0.25f, -1, -1, -1};
+WHIPPERSTATE_s Whipper_State_Default = {-1,     -1,   0.0f, 0.0f,  0.0f,
+                                        -0.21f, 1.0f, 0.0f, -1.0f, 0.0f,
+                                        0.25f,  -1,   -1,   -1};
 // GLOBAL: LEGOBATMAN 0x00962ea4
 WHIPPERSTATE *Whipper_State = (WHIPPERSTATE *)&Whipper_State_Default;
 // GLOBAL: LEGOBATMAN 0x00962ea8
@@ -1110,8 +1112,8 @@ struct WhipObjView {
 
 // FUNCTION: LEGOBATMAN 0x00606e60
 i32 WhipObjCheck(WhipObjView *o) {
-  if (g_960534 != -1 && o->f9db == g_960534 && o->f9e1 == 2 &&
-      o->f9a8 == 0 && o->f9bc == 0) {
+  if (g_960534 != -1 && o->f9db == g_960534 && o->f9e1 == 2 && o->f9a8 == 0 &&
+      o->f9bc == 0) {
     return 1;
   }
   return 0;

@@ -1000,9 +1000,15 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
               if (((TurretCandidate *)player) != NULL) {
                 bool nearby = WORLD->area != NULL && (WORLD->area->flags & 1);
                 if (!nearby) {
-                  f32 delta_x = position->x - ((TurretCandidate *)player)->collision_position.x;
-                  f32 delta_y = position->y - ((TurretCandidate *)player)->collision_position.y;
-                  f32 delta_z = position->z - ((TurretCandidate *)player)->collision_position.z;
+                  f32 delta_x =
+                      position->x -
+                      ((TurretCandidate *)player)->collision_position.x;
+                  f32 delta_y =
+                      position->y -
+                      ((TurretCandidate *)player)->collision_position.y;
+                  f32 delta_z =
+                      position->z -
+                      ((TurretCandidate *)player)->collision_position.z;
                   nearby = delta_x * delta_x + delta_y * delta_y +
                                    delta_z * delta_z <
                                9.0f &&

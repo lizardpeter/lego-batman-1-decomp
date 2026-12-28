@@ -651,7 +651,6 @@ i32 CharVariant_Find(char *name) {
   return -1;
 }
 
-
 // Inlined into ExtraModels_MakeList, emitted all the same.
 // FUNCTION: LEGOBATMAN 0x0061ff90
 static i32 IdInList(i32 id, i16 *list, i32 count) {

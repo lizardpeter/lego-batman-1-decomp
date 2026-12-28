@@ -141,8 +141,10 @@ void NuRainProcess(i32 paused) {
         }
         NuRainWob += 0x2db;
         NuRainTwist += 0x377;
-        NuRainPitch = 0x4000 - NuAtan2D(global_camera.mtx.m11, global_camera.mtx.m21);
-        NuRainYaw = NuAtan2D(-global_camera.mtx.m20, -global_camera.mtx.m22) - 0x8000;
+        NuRainPitch =
+            0x4000 - NuAtan2D(global_camera.mtx.m11, global_camera.mtx.m21);
+        NuRainYaw =
+            NuAtan2D(-global_camera.mtx.m20, -global_camera.mtx.m22) - 0x8000;
         NuRainTilt = NuRainPitch * 15 / 8;
         if (NuRainTilt > 0x4000) {
           NuRainTilt = 0x4000;
@@ -179,13 +181,15 @@ void NuRainProcess(i32 paused) {
           particle->momentum.z =
               NuWindRand() / 131070.0 + NuCosApprox(NuRainPitch) * 3.0 - 0.25;
           particle->position.x =
-              global_camera.mtx.m30 + distance * NuSinApprox(NuRainYaw + angle) -
+              global_camera.mtx.m30 +
+              distance * NuSinApprox(NuRainYaw + angle) -
               NuSinApprox(NuRainYaw) * 2.0 *
                   (NuCosApprox(NuRainTilt) * 0.75 + 0.25) +
               height * particle->momentum.x / particle->momentum.y;
           particle->position.y = global_camera.mtx.m31 + height;
           particle->position.z =
-              global_camera.mtx.m32 + distance * NuCosApprox(NuRainYaw + angle) -
+              global_camera.mtx.m32 +
+              distance * NuCosApprox(NuRainYaw + angle) -
               NuCosApprox(NuRainYaw) * 2.0 *
                   (NuCosApprox(NuRainTilt) * 0.75 + 0.25) +
               height * particle->momentum.z / particle->momentum.y;
@@ -206,7 +210,8 @@ done:
 }
 
 // GLOBAL: LEGOBATMAN 0x00969258
-f32 NuRainUVs[8] = {0.7265625f, 0.171875f, 0.75f, 0.20703125f, 0.75f, 0.171875f, 0.7734375f, 0.0087890625f};
+f32 NuRainUVs[8] = {0.7265625f, 0.171875f, 0.75f,      0.20703125f,
+                    0.75f,      0.171875f, 0.7734375f, 0.0087890625f};
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nurain.c

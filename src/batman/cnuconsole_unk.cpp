@@ -1072,8 +1072,10 @@ extern "C" void PCDeviceSetScissorRect(const RECT *rect) {
 extern "C" void PCDeviceSetStreamSource(u32 stream, void *buffer, u32 offset,
                                         u32 stride) {
   if (PCDeviceStateCacheEnabled != 0) {
-    if (g_unk009d6978.vertex_buffer == buffer && g_unk009d6978.stream_stride == stride &&
-        g_unk009d6978.stream_number == stream && g_unk009d6978.stream_offset == offset) {
+    if (g_unk009d6978.vertex_buffer == buffer &&
+        g_unk009d6978.stream_stride == stride &&
+        g_unk009d6978.stream_number == stream &&
+        g_unk009d6978.stream_offset == offset) {
       return;
     }
     g_unk009d6978.vertex_buffer = buffer;
@@ -1206,7 +1208,6 @@ extern "C" void PCDeviceGetGammaRamp(D3DGAMMARAMP *ramp) {
   IDirect3DDevice9 *device = d3dCore.device;
   device->GetGammaRamp(0, ramp);
 }
-
 
 // GLOBAL: LEGOBATMAN 0x0094e324
 extern "C" u8 PCDeviceStateCacheEnabled = 1;

@@ -192,7 +192,6 @@ i32 saveloadCheckSlotsUsed(void) {
 
 #include <windows.h>
 
-
 static u32 savetimer;
 
 i32 saveloadLoadSlot(i32 slot, void *buffer, i32 size);

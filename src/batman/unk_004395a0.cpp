@@ -275,7 +275,10 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   }
   choice = qrand() * (1.0f / 65535.0f) * 100.0f;
   if (choice < 50.0f) {
-    coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 1000.0f) / 100) * 100;
+    coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+                   1000.0f) /
+             100) *
+            100;
     if (coins < 100) {
       coins = 100;
     }
@@ -288,9 +291,12 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   }
   choice -= 50.0f;
   if (choice < 50.0f) {
-    count = 1 - (i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * -3.0f);
+    count = 1 - (i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+                      -3.0f);
     for (i = 0; i < count; ++i) {
-      u16 angle = (u16)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 65536.0f);
+      u16 angle =
+          (u16)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+                65536.0f);
       BLOWUPOBJ_s *object = (BLOWUPOBJ_s *)AddDynamicCreature(
           model, &blowup->mid_position, angle, script, NULL, NULL, 1, NULL,
           NULL, 0, -1, NULL);
@@ -299,8 +305,10 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
         object->collision_scale = 0.0f;
         object->origin_scale = 0.0f * object->character_data->model_scale;
       } else {
-        coins =
-            ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 1000.0f) / 100) * 100;
+        coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+                       1000.0f) /
+                 100) *
+                100;
         if (coins < 100) {
           coins = 100;
         }
@@ -317,7 +325,10 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   if (choice < 0.0f) {
     return;
   }
-  coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 1000.0f) / 100) * 100;
+  coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+                 1000.0f) /
+           100) *
+          100;
   if (coins < 100) {
     coins = 100;
   }
@@ -361,7 +372,8 @@ void GameBlowUpBlownUpFn_Batman(GIZMOBLOWUP_s *blowup) {
     if (area != 0 && netclient == 0 &&
         ((((i32)g_unk009ca8e4) != 0 && area == ((i32)g_unk009ca8e4)) ||
          (g_unk009ca904 != 0 && area == g_unk009ca904)) &&
-        aicreature_sets_alive[15] < 5 && (f64)qrand() * (f64)(1.0f / 65535.0f) < 16384.0) {
+        aicreature_sets_alive[15] < 5 &&
+        (f64)qrand() * (f64)(1.0f / 65535.0f) < 16384.0) {
       char *name = NuSpecialGetName(
           (nuhspecial_s *)(*(char **)((char *)blowup + 0xb0) + 0x30));
       if (name != 0 && NuStrIStr(name, "bin") != 0) {
@@ -558,7 +570,14 @@ extern short g_unk00936578_Default_9363ec;
 extern i16 g_unk00936438;
 extern i16 g_unk0093643c;
 // GLOBAL: LEGOBATMAN 0x00936eb0
-EXTRAMODEL_s g_unk00936eb0[7] = {{(i16 *)&g_unk009363bc, -1, (i16 *)&g_unk009363d4}, {(i16 *)&g_unk009364e8, -1, (i16 *)&g_unk009363d4}, {0, 12, (i16 *)&g_unk00936404}, {(i16 *)&g_unk00936578_Default_9363ec, -1, (i16 *)&g_unk00936404}, {(i16 *)&g_unk00936438, -1, (i16 *)&g_unk0093643c}, {(i16 *)&g_unk00936438, -1, (i16 *)&g_unk00936408}, {0, -1}};
+EXTRAMODEL_s g_unk00936eb0[7] = {
+    {(i16 *)&g_unk009363bc, -1, (i16 *)&g_unk009363d4},
+    {(i16 *)&g_unk009364e8, -1, (i16 *)&g_unk009363d4},
+    {0, 12, (i16 *)&g_unk00936404},
+    {(i16 *)&g_unk00936578_Default_9363ec, -1, (i16 *)&g_unk00936404},
+    {(i16 *)&g_unk00936438, -1, (i16 *)&g_unk0093643c},
+    {(i16 *)&g_unk00936438, -1, (i16 *)&g_unk00936408},
+    {0, -1}};
 // Text ids. The names are the Mac symbols'; the PC has them in the same order.
 // GLOBAL: LEGOBATMAN 0x009cd9d8
 i16 tCHEAT_EXTRATOGGLE;
@@ -778,7 +797,10 @@ CHEAT_s Cheat[72] = {
     {0},
 };
 // GLOBAL: LEGOBATMAN 0x009375cc
-ZIPUPSTATE g_unk009375cc = {61, 63, 65, 0xffff, 0xffff, 0xffff, {0.0f, -0.1143f, -0.0859f}, 0.8896f, 0.0f, 1.9884f, 0.0f, 1.439f, 0.84f, {1}, -1};
+ZIPUPSTATE g_unk009375cc = {
+    61,      63,   65,      0xffff, 0xffff, 0xffff, {0.0f, -0.1143f, -0.0859f},
+    0.8896f, 0.0f, 1.9884f, 0.0f,   1.439f, 0.84f,  {1},
+    -1};
 // GLOBAL: LEGOBATMAN 0x00937604
 u16 g_unk00937604 = 46;
 extern i16 id_BAT;
@@ -791,9 +813,18 @@ extern i16 g_unk00936420;
 // GLOBAL: LEGOBATMAN 0x009363c8
 short g_unk00937bbc_Default_9363c8 = -1;
 // GLOBAL: LEGOBATMAN 0x00937bbc
-i16 *g_unk00937bbc[8] = {(short *)&id_BAT, (short *)&g_unk00936418, (short *)&g_unk009363b4, (short *)&g_unk009363b8, (short *)&g_unk00937bbc_Default_9363c8, (short *)&g_unk00936410, (short *)&g_unk00936420};
+i16 *g_unk00937bbc[8] = {(short *)&id_BAT,
+                         (short *)&g_unk00936418,
+                         (short *)&g_unk009363b4,
+                         (short *)&g_unk009363b8,
+                         (short *)&g_unk00937bbc_Default_9363c8,
+                         (short *)&g_unk00936410,
+                         (short *)&g_unk00936420};
 // GLOBAL: LEGOBATMAN 0x00937d84
-Unk60f560Entry g_unk00937d84[5] = {{(i32 *)&BatcaveLevels, 4, 562}, {(i32 *)&BatcaveLevels, 8, 365}, {(i32 *)&BatcaveLevels, 16, 365}, {(i32 *)&BatcaveLevels, 32, 365}};
+Unk60f560Entry g_unk00937d84[5] = {{(i32 *)&BatcaveLevels, 4, 562},
+                                   {(i32 *)&BatcaveLevels, 8, 365},
+                                   {(i32 *)&BatcaveLevels, 16, 365},
+                                   {(i32 *)&BatcaveLevels, 32, 365}};
 // GLOBAL: LEGOBATMAN 0x0093f57c
 extern i32 Arcade_TextCrawlID;
 // GLOBAL: LEGOBATMAN 0x0093f580
@@ -1934,7 +1965,62 @@ extern AREADATA_s *g_unk00940990_Default_9ca908;
 struct CableWorldInner;
 extern CableWorldInner *g_unk009ca900;
 // GLOBAL: LEGOBATMAN 0x00937928
-Unk004e59a0Ent g_unk00937928[55] = {{860, 0, -1}, {861, 0, -1}, {862, 0, -1}, {863, 0, -1, 0, 1000}, {864, 0, -1, 0, 2000}, {865, 0, -1, 0, 3000}, {866, 0, -1, 0, 4000}, {867, 0, -1, 0, 5000}, {868, 0, -1, 0, 6000}, {869, 0, -1, 0, 7000}, {870, 0, -1, 0, 8000}, {871, 0, -1, 0, 9000}, {872, 0, -1, 0, 10000}, {873, 1, -1, (void *)&g_unk009ca904, 11000}, {874, 1, -1, (void *)&g_unk00940990_Default_9ca908, 12000}, {875, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 13000}, {876, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 14000}, {877, 1, -1, (void *)&g_unk009ca900, 15000}, {878, 1, -1, (void *)&g_unk009ca904, 16000}, {879, 1, -1, (void *)&g_unk00940990_Default_9ca908, 17000}, {880, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 18000}, {881, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 19000}, {882, 1, -1, (void *)&g_unk009ca900, 20000}, {883, 1, -1, (void *)&g_unk009ca904, 21000}, {884, 1, -1, (void *)&g_unk00940990_Default_9ca908, 22000}, {885, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 23000}, {886, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 24000}, {887, 1, -1, (void *)&g_unk009ca900, 25000}, {888, 1, -1, (void *)&g_unk009ca904, 26000}, {889, 1, -1, (void *)&g_unk00940990_Default_9ca908, 27000}, {890, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 28000}, {891, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 29000}, {892, 1, -1, (void *)&g_unk009ca900, 30000}, {893, 1, -1, (void *)&g_unk009ca904, 31000}, {894, 1, -1, (void *)&g_unk00940990_Default_9ca908, 32000}, {895, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 33000}, {896, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 34000}, {897, 1, -1, (void *)&g_unk009ca900, 35000}, {898, 1, -1, (void *)&g_unk009ca904, 36000}, {899, 1, -1, (void *)&g_unk00940990_Default_9ca908, 37000}, {900, 1, -1, (void *)&g_unk00940990_Default_9ca908, 38000}, {901, 1, -1, (void *)&g_unk00940990_Default_9ca908, 39000}, {902, 1, -1, (void *)&g_unk00940990_Default_9ca908, 40000}, {903, 3, -1, 0, 41000}, {904, 3, -1, 0, 42000}, {905, 3, -1, 0, 43000}, {906, 3, -1, 0, 44000}, {907, 3, -1, 0, 45000}, {908, 3, -1, 0, 46000}, {909, 3, -1, 0, 47000}, {910, 3, -1, 0, 48000}, {911, 3, -1, 0, 49000}, {912, 3, -1, 0, 50000}, {913, 4, -1, 0, 0xee6b2800}, {-1}};
+Unk004e59a0Ent g_unk00937928[55] = {
+    {860, 0, -1},
+    {861, 0, -1},
+    {862, 0, -1},
+    {863, 0, -1, 0, 1000},
+    {864, 0, -1, 0, 2000},
+    {865, 0, -1, 0, 3000},
+    {866, 0, -1, 0, 4000},
+    {867, 0, -1, 0, 5000},
+    {868, 0, -1, 0, 6000},
+    {869, 0, -1, 0, 7000},
+    {870, 0, -1, 0, 8000},
+    {871, 0, -1, 0, 9000},
+    {872, 0, -1, 0, 10000},
+    {873, 1, -1, (void *)&g_unk009ca904, 11000},
+    {874, 1, -1, (void *)&g_unk00940990_Default_9ca908, 12000},
+    {875, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 13000},
+    {876, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 14000},
+    {877, 1, -1, (void *)&g_unk009ca900, 15000},
+    {878, 1, -1, (void *)&g_unk009ca904, 16000},
+    {879, 1, -1, (void *)&g_unk00940990_Default_9ca908, 17000},
+    {880, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 18000},
+    {881, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 19000},
+    {882, 1, -1, (void *)&g_unk009ca900, 20000},
+    {883, 1, -1, (void *)&g_unk009ca904, 21000},
+    {884, 1, -1, (void *)&g_unk00940990_Default_9ca908, 22000},
+    {885, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 23000},
+    {886, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 24000},
+    {887, 1, -1, (void *)&g_unk009ca900, 25000},
+    {888, 1, -1, (void *)&g_unk009ca904, 26000},
+    {889, 1, -1, (void *)&g_unk00940990_Default_9ca908, 27000},
+    {890, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 28000},
+    {891, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 29000},
+    {892, 1, -1, (void *)&g_unk009ca900, 30000},
+    {893, 1, -1, (void *)&g_unk009ca904, 31000},
+    {894, 1, -1, (void *)&g_unk00940990_Default_9ca908, 32000},
+    {895, 1, -1, (void *)&g_unk00940990_Default_9ca8f8, 33000},
+    {896, 1, -1, (void *)&g_unk00940990_Default_9ca8fc, 34000},
+    {897, 1, -1, (void *)&g_unk009ca900, 35000},
+    {898, 1, -1, (void *)&g_unk009ca904, 36000},
+    {899, 1, -1, (void *)&g_unk00940990_Default_9ca908, 37000},
+    {900, 1, -1, (void *)&g_unk00940990_Default_9ca908, 38000},
+    {901, 1, -1, (void *)&g_unk00940990_Default_9ca908, 39000},
+    {902, 1, -1, (void *)&g_unk00940990_Default_9ca908, 40000},
+    {903, 3, -1, 0, 41000},
+    {904, 3, -1, 0, 42000},
+    {905, 3, -1, 0, 43000},
+    {906, 3, -1, 0, 44000},
+    {907, 3, -1, 0, 45000},
+    {908, 3, -1, 0, 46000},
+    {909, 3, -1, 0, 47000},
+    {910, 3, -1, 0, 48000},
+    {911, 3, -1, 0, 49000},
+    {912, 3, -1, 0, 50000},
+    {913, 4, -1, 0, 0xee6b2800},
+    {-1}};
 void LC_BL_max_tightropes(NUFPAR *parser);
 void LC_BL_max_signals(NUFPAR *parser);
 void LC_BL_max_levers(NUFPAR *parser);
@@ -1991,7 +2077,62 @@ void LC_BL_wind_size(NUFPAR *parser);
 void LC_BL_slide_speed(NUFPAR *parser);
 void LC_BL_lateral_slide_speed(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x0093faa8
-nufpcomjmp_s g_unk0093faa8[56] = {{"max_tightropes", LC_BL_max_tightropes}, {"max_signals", LC_BL_max_signals}, {"max_levers", LC_BL_max_levers}, {"max_technos", LC_BL_max_technos}, {"max_zipups", LC_BL_max_zipups}, {"max_grapples", LC_BL_max_grapples}, {"max_obstacles", LC_BL_max_obstacles}, {"max_obstacle_objects", LC_BL_max_obstacle_objects}, {"maxdig", LC_BL_maxdig}, {"maxdig_objects", LC_BL_maxdig_objects}, {"max_turrets", LC_BL_max_turrets}, {"max_buildits", LC_BL_max_buildits}, {"max_buildit_objects", LC_BL_max_buildit_objects}, {"max_spinneranim_objs", LC_BL_max_spinneranim_objs}, {"max_shards", LC_BL_max_shards}, {"max_spinners", LC_BL_max_spinners}, {"max_minicuts", LC_BL_max_minicuts}, {"max_minicut_stages", LC_BL_max_minicutParts}, {"maxgizmoblowuptypes", LC_BL_max_gizmoblowuptypes}, {"maxgizmoblowups", LC_BL_max_gizmoblowups}, {"max_climb_objects", LC_BL_max_climb_objects}, {"max_attractos", LC_BL_max_attractos}, {"max_timers", LC_BL_max_timers}, {"max_ledges", LC_BL_max_ledges}, {"max_securitydoors", LC_BL_max_securitydoors}, {"max_tubes", LC_BL_max_tubes}, {"max_pickups", LC_BL_max_pickups}, {"max_gameantinodes", LC_BL_max_gameantinodes}, {"max_gizpanels", LC_BL_max_gizpanels}, {"max_force", LC_BL_max_force}, {"max_force_objects", LC_BL_max_force_objects}, {"max_pushblocks", LC_BL_max_pushblocks}, {"max_pushblock_endpos", LC_BL_max_pushblock_endpos}, {"max_gizspecials", LC_BL_max_gizspecials}, {"max_doors", LC_BL_max_doors}, {"max_teleports", LC_BL_max_teleports}, {"max_puzzles", LC_BL_max_puzzles}, {"max_gizrandoms", LC_BL_max_gizrandoms}, {"max_torpmachines", LC_BL_max_torpmachines}, {"max_plugs", LC_BL_max_plugs}, {"max_bombgen_objects", LC_BL_max_bombgen_objects}, {"max_bombgens", LC_BL_max_bombgens}, {"max_railcreatures", LC_BL_max_railcreatures}, {"max_whippers", LC_BL_max_whippers}, {"max_flocks", LC_BL_max_flocks}, {"max_flock_creatures", LC_BL_max_flock_creatures}, {"max_flock_antinodes", LC_BL_max_flock_antinodes}, {"max_dynamic_flocks", LC_BL_max_dynamic_flocks}, {"max_dynamic_flock_creatures", LC_BL_max_dynamic_flock_creatures}, {"max_dynamic_flock_antinodes", LC_BL_max_dynamic_flock_antinodes}, {"flock_extras", LC_BL_flock_extras}, {"windspeed", LC_BL_wind_speed}, {"windsize", LC_BL_wind_size}, {"slide_speed", LC_BL_slide_speed}, {"lateral_slide_speed", LC_BL_lateral_slide_speed}};
+nufpcomjmp_s g_unk0093faa8[56] = {
+    {"max_tightropes", LC_BL_max_tightropes},
+    {"max_signals", LC_BL_max_signals},
+    {"max_levers", LC_BL_max_levers},
+    {"max_technos", LC_BL_max_technos},
+    {"max_zipups", LC_BL_max_zipups},
+    {"max_grapples", LC_BL_max_grapples},
+    {"max_obstacles", LC_BL_max_obstacles},
+    {"max_obstacle_objects", LC_BL_max_obstacle_objects},
+    {"maxdig", LC_BL_maxdig},
+    {"maxdig_objects", LC_BL_maxdig_objects},
+    {"max_turrets", LC_BL_max_turrets},
+    {"max_buildits", LC_BL_max_buildits},
+    {"max_buildit_objects", LC_BL_max_buildit_objects},
+    {"max_spinneranim_objs", LC_BL_max_spinneranim_objs},
+    {"max_shards", LC_BL_max_shards},
+    {"max_spinners", LC_BL_max_spinners},
+    {"max_minicuts", LC_BL_max_minicuts},
+    {"max_minicut_stages", LC_BL_max_minicutParts},
+    {"maxgizmoblowuptypes", LC_BL_max_gizmoblowuptypes},
+    {"maxgizmoblowups", LC_BL_max_gizmoblowups},
+    {"max_climb_objects", LC_BL_max_climb_objects},
+    {"max_attractos", LC_BL_max_attractos},
+    {"max_timers", LC_BL_max_timers},
+    {"max_ledges", LC_BL_max_ledges},
+    {"max_securitydoors", LC_BL_max_securitydoors},
+    {"max_tubes", LC_BL_max_tubes},
+    {"max_pickups", LC_BL_max_pickups},
+    {"max_gameantinodes", LC_BL_max_gameantinodes},
+    {"max_gizpanels", LC_BL_max_gizpanels},
+    {"max_force", LC_BL_max_force},
+    {"max_force_objects", LC_BL_max_force_objects},
+    {"max_pushblocks", LC_BL_max_pushblocks},
+    {"max_pushblock_endpos", LC_BL_max_pushblock_endpos},
+    {"max_gizspecials", LC_BL_max_gizspecials},
+    {"max_doors", LC_BL_max_doors},
+    {"max_teleports", LC_BL_max_teleports},
+    {"max_puzzles", LC_BL_max_puzzles},
+    {"max_gizrandoms", LC_BL_max_gizrandoms},
+    {"max_torpmachines", LC_BL_max_torpmachines},
+    {"max_plugs", LC_BL_max_plugs},
+    {"max_bombgen_objects", LC_BL_max_bombgen_objects},
+    {"max_bombgens", LC_BL_max_bombgens},
+    {"max_railcreatures", LC_BL_max_railcreatures},
+    {"max_whippers", LC_BL_max_whippers},
+    {"max_flocks", LC_BL_max_flocks},
+    {"max_flock_creatures", LC_BL_max_flock_creatures},
+    {"max_flock_antinodes", LC_BL_max_flock_antinodes},
+    {"max_dynamic_flocks", LC_BL_max_dynamic_flocks},
+    {"max_dynamic_flock_creatures", LC_BL_max_dynamic_flock_creatures},
+    {"max_dynamic_flock_antinodes", LC_BL_max_dynamic_flock_antinodes},
+    {"flock_extras", LC_BL_flock_extras},
+    {"windspeed", LC_BL_wind_speed},
+    {"windsize", LC_BL_wind_size},
+    {"slide_speed", LC_BL_slide_speed},
+    {"lateral_slide_speed", LC_BL_lateral_slide_speed}};
 // GLOBAL: LEGOBATMAN 0x009ca9a0
 extern nufpcomjmp_s g_unk009ca9a0[1];
 extern short g_unk009443b8_Default_9cd9ac;
@@ -2005,16 +2146,191 @@ extern short g_unk009443b8_Default_9cd9c8;
 extern short g_unk009443b8_Default_9cd9cc;
 extern short g_unk009443b8_Default_9cd9d0;
 // GLOBAL: LEGOBATMAN 0x00937608
-SUITTYPE g_unk00937608[10] = {{"batman", "batgirl", "batman", 0, (i16 *)&g_unk009443b8_Default_9cd9ac, 0, {98, 98}, -1, {0x100919, 0x100919, 0x100919, 0x100919}, 0x110008, {0x100900, 0x100900, 0x100900, 0x100900}}, {"batman", "batgirl", "batman_heat", "heat", (i16 *)&g_unk009443b8_Default_9cd9b0, 1, {98, 105}, -1, {0x40448c, 0x40448c, 0x40448c, 0x40448c}, 0x480008, {0x404400, 0x404400, 0x404400, 0x404400}}, {"batman", "batgirl", "batman_glide", "glide", (i16 *)&g_unk009443b8_Default_9cd9b4, 770, {98, 97}, -1, {0x100819, 0x100819, 0x100819, 0x100819}, 0x110008, {0x100800, 0x100800, 0x100800, 0x100800}, 0, 4}, {"batman", "batgirl", "batman_demolition", "demolition", (i16 *)&g_unk009443b8_Default_9cd9b8, 772, {98, 99}, -1, {0x80a029, 0x80a029, 0x80a029, 0x80a029}, 0x828008, {0x80a000, 0x80a000, 0x80a000, 0x80a000}}, {"batman", "batgirl", "batman_sonar", "sonar", (i16 *)&g_unk009443b8_Default_9cd9bc, 8, {98, 104}, -1, {0x20124a, 0x20124a, 0x20124a, 0x20124a}, 0x240008, {0x201200, 0x201200, 0x201200, 0x201200}}, {"robin", "nightwing", "robin", 0, (i16 *)&g_unk009443b8_Default_9cd9c0, 0, {114, 114}, -1, {0x200399, 0x200399, 0x200399, 0x200399}, 0x20018, {0x2002a0, 0x2002a0, 0x2002a0, 0x2002a0}}, {"robin", "nightwing", "robin_water", "scuba", (i16 *)&g_unk009443b8_Default_9cd9c4, 272, {114, 119}, -1, {0x404589, 0x404589, 0x404589, 0x404589}, 0x44008, {0x404420, 0x404420, 0x404420, 0x404420}}, {"robin", "nightwing", "robin_technology", "techno", (i16 *)&g_unk009443b8_Default_9cd9c8, 288, {114, 116}, -1, {37273, 37273, 37273, 37273}, 0x108018, {36896, 36896, 36896, 36896}}, {"robin", "nightwing", "robin_magnet", "magno", (i16 *)&g_unk009443b8_Default_9cd9cc, 64, {114, 109}, -1, {10649, 10649, 10649, 10649}, 0x82018, {10272, 10272, 10272, 10272}, 0, 0x200000}, {"robin", "nightwing", "robin_attract", "attracto", (i16 *)&g_unk009443b8_Default_9cd9d0, 384, {114, 100}, -1, {0x10399, 0x10399, 0x10399, 0x10399}, 0x30018, {0x10220, 0x10220, 0x10220, 0x10220}}};
+SUITTYPE g_unk00937608[10] = {{"batman",
+                               "batgirl",
+                               "batman",
+                               0,
+                               (i16 *)&g_unk009443b8_Default_9cd9ac,
+                               0,
+                               {98, 98},
+                               -1,
+                               {0x100919, 0x100919, 0x100919, 0x100919},
+                               0x110008,
+                               {0x100900, 0x100900, 0x100900, 0x100900}},
+                              {"batman",
+                               "batgirl",
+                               "batman_heat",
+                               "heat",
+                               (i16 *)&g_unk009443b8_Default_9cd9b0,
+                               1,
+                               {98, 105},
+                               -1,
+                               {0x40448c, 0x40448c, 0x40448c, 0x40448c},
+                               0x480008,
+                               {0x404400, 0x404400, 0x404400, 0x404400}},
+                              {"batman",
+                               "batgirl",
+                               "batman_glide",
+                               "glide",
+                               (i16 *)&g_unk009443b8_Default_9cd9b4,
+                               770,
+                               {98, 97},
+                               -1,
+                               {0x100819, 0x100819, 0x100819, 0x100819},
+                               0x110008,
+                               {0x100800, 0x100800, 0x100800, 0x100800},
+                               0,
+                               4},
+                              {"batman",
+                               "batgirl",
+                               "batman_demolition",
+                               "demolition",
+                               (i16 *)&g_unk009443b8_Default_9cd9b8,
+                               772,
+                               {98, 99},
+                               -1,
+                               {0x80a029, 0x80a029, 0x80a029, 0x80a029},
+                               0x828008,
+                               {0x80a000, 0x80a000, 0x80a000, 0x80a000}},
+                              {"batman",
+                               "batgirl",
+                               "batman_sonar",
+                               "sonar",
+                               (i16 *)&g_unk009443b8_Default_9cd9bc,
+                               8,
+                               {98, 104},
+                               -1,
+                               {0x20124a, 0x20124a, 0x20124a, 0x20124a},
+                               0x240008,
+                               {0x201200, 0x201200, 0x201200, 0x201200}},
+                              {"robin",
+                               "nightwing",
+                               "robin",
+                               0,
+                               (i16 *)&g_unk009443b8_Default_9cd9c0,
+                               0,
+                               {114, 114},
+                               -1,
+                               {0x200399, 0x200399, 0x200399, 0x200399},
+                               0x20018,
+                               {0x2002a0, 0x2002a0, 0x2002a0, 0x2002a0}},
+                              {"robin",
+                               "nightwing",
+                               "robin_water",
+                               "scuba",
+                               (i16 *)&g_unk009443b8_Default_9cd9c4,
+                               272,
+                               {114, 119},
+                               -1,
+                               {0x404589, 0x404589, 0x404589, 0x404589},
+                               0x44008,
+                               {0x404420, 0x404420, 0x404420, 0x404420}},
+                              {"robin",
+                               "nightwing",
+                               "robin_technology",
+                               "techno",
+                               (i16 *)&g_unk009443b8_Default_9cd9c8,
+                               288,
+                               {114, 116},
+                               -1,
+                               {37273, 37273, 37273, 37273},
+                               0x108018,
+                               {36896, 36896, 36896, 36896}},
+                              {"robin",
+                               "nightwing",
+                               "robin_magnet",
+                               "magno",
+                               (i16 *)&g_unk009443b8_Default_9cd9cc,
+                               64,
+                               {114, 109},
+                               -1,
+                               {10649, 10649, 10649, 10649},
+                               0x82018,
+                               {10272, 10272, 10272, 10272},
+                               0,
+                               0x200000},
+                              {"robin",
+                               "nightwing",
+                               "robin_attract",
+                               "attracto",
+                               (i16 *)&g_unk009443b8_Default_9cd9d0,
+                               384,
+                               {114, 100},
+                               -1,
+                               {0x10399, 0x10399, 0x10399, 0x10399},
+                               0x30018,
+                               {0x10220, 0x10220, 0x10220, 0x10220}}};
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x009373d0
-Unk5a64b0Entry g_unk009373cc_List_9373d0[3] = {{"Default", {0, 0, 0, 0, 0, 0, 0, 0, -51, -52, 76, 62, -103, 0, 3, 0, -1, -1, -1, -1, 63, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, -15, -12, -54, 61, 0, 0, 0, 0, -65, 14, -100, 61, 30, 0, 0, 0, 0, 0, 0, 0, -15, -12, -54, -67, 0, 0, 0, 0, -65, 14, -100, 61}}, {"MindControl", {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 108, 0, -127, 0, -1, -1, -1, -1, 63, 0, 0, 0, -12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -20, 81, 56, 62, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102, 102, 102, 63, 0, 0, 0, 0, -1, -1}}, {0}};
+Unk5a64b0Entry g_unk009373cc_List_9373d0[3] = {
+    {"Default",
+     {0,   0,  0,    0,  0,  0,   0,  0,    -51, -52, 76, 62, -103, 0,   3,
+      0,   -1, -1,   -1, -1, 63,  0,  0,    0,   28,  0,  0,  0,    0,   0,
+      0,   0,  0,    0,  0,  0,   0,  0,    0,   0,   0,  0,  0,    0,   -1,
+      -1,  0,  0,    0,  0,  0,   0,  0,    0,   0,   0,  0,  0,    0,   0,
+      0,   0,  0,    0,  -1, -1,  0,  0,    0,   0,   0,  0,  0,    0,   0,
+      0,   0,  0,    0,  0,  0,   0,  0,    0,   -1,  -1, 0,  0,    0,   0,
+      0,   0,  0,    0,  0,  0,   0,  0,    0,   0,   0,  0,  0,    0,   29,
+      0,   0,  0,    0,  0,  0,   0,  -15,  -12, -54, 61, 0,  0,    0,   0,
+      -65, 14, -100, 61, 30, 0,   0,  0,    0,   0,   0,  0,  -15,  -12, -54,
+      -67, 0,  0,    0,  0,  -65, 14, -100, 61}},
+    {"MindControl",
+     {0,  0,  0,  0,  0,   0,   0,   0,  0,   0, 0, 63, 108, 0,  -127, 0,
+      -1, -1, -1, -1, 63,  0,   0,   0,  -12, 0, 0, 0,  0,   0,  0,    0,
+      0,  0,  0,  0,  -20, 81,  56,  62, 0,   0, 0, 0,  -1,  -1, 0,    0,
+      0,  0,  0,  0,  0,   0,   0,   0,  0,   0, 0, 0,  0,   0,  0,    0,
+      -1, -1, 0,  0,  0,   0,   0,   0,  0,   0, 0, 0,  0,   0,  0,    0,
+      0,  0,  0,  0,  -1,  -1,  0,   0,  0,   0, 0, 0,  0,   0,  0,    0,
+      0,  0,  0,  0,  0,   0,   0,   0,  -11, 0, 0, 0,  0,   0,  0,    0,
+      0,  0,  0,  0,  102, 102, 102, 63, 0,   0, 0, 0,  -1,  -1}},
+    {0}};
 // GLOBAL: LEGOBATMAN 0x009373cc
 Unk5a64b0Block g_unk009373cc[1] = {{g_unk009373cc_List_9373d0}};
 // GLOBAL: LEGOBATMAN 0x0093ea80
-HUBAREAINFO g_unk0093ea80[33] = {{"gothamstreets", "h1_1", 0, 0, "mini_01", {0}, 1.0f, 1}, {"factory", "h1_2", 0, 0, "mini_02", {0}, 1.0f, 1}, {"streetschase", "h1_3", 0, 0, "mini_03", {0}, 1.0f, 1}, {"botanicgardens", "h1_4", 0, 0, "mini_04", {0}, 1.0f, 1}, {"fortblox", "h1_5", 0, 0, "mini_05", {0}, 1.0f, 1}, {"rooftops", "h2_1", 0, 0, "mini_06", {0}, 1.0f, 1}, {"theharbour", "h2_2", 0, 0, "mini_07", {0}, 1.0f, 1}, {"sewers", "h2_3", 0, 0, "mini_08", {0}, 1.0f, 1}, {"zoo", "h2_4", 0, 0, "mini_09", {0}, 1.0f, 1}, {"arctic", "h2_5", 0, 0, "mini_10", {0}, 1.0f, 1}, {"chemicalworks", "h3_1", 0, 0, "mini_11", {0}, 1.0f, 1}, {"fairground", "h3_2", 0, 0, "mini_12", {0}, 1.0f, 1}, {"rooftopflight", "h3_3", 0, 0, "mini_13", {0}, 1.0f, 1}, {"slums", "h3_4", 0, 0, "mini_14", {0}, 1.0f, 1}, {"cathedral", "h3_5", 0, 0, "mini_15", {0}, 1.0f, 1}, {"evilstreets", "v1_1", 0, 0, "mini_16", {0}, 1.0f, 1}, {"evilicecream", "v1_2", 0, 0, "mini_17", {0}, 1.0f, 1}, {"botanicvillain", "v1_3", 0, 0, "mini_18", {0}, 1.0f, 1}, {"waynevillain", "v1_4", 0, 0, "mini_19", {0}, 1.0f, 1}, {"fortbloxvillain", "v1_5", 0, 0, "mini_20", {0}, 1.0f, 1}, {"evil_docks", "v2_1", 0, 0, "mini_21", {0}, 1.0f, 1}, {"roofbottoms", "v2_2", 0, 0, "mini_22", {0}, 1.0f, 1}, {"evilharbour", "v2_3", 0, 0, "mini_23", {0}, 1.0f, 1}, {"nastysewers", "v2_4", 0, 0, "mini_24", {0}, 1.0f, 1}, {"evilarctic", "v2_5", 0, 0, "mini_25", {0}, 1.0f, 1}, {"fairgroundbad", "v3_1", 0, 0, "mini_26", {0}, 1.0f, 1}, {"flight", "v3_2", 0, 0, "mini_27", {0}, 1.0f, 1}, {"gallery", "v3_3", 0, 0, "mini_28", {0}, 1.0f, 1}, {"evilslums", "v3_4", 0, 0, "mini_29", {0}, 1.0f, 1}, {"evilcathedral", "v3_5", 0, 0, "mini_30", {0}, 1.0f, 1}, {"WayneManor", "herobonus", 0, 0, "super_01", {0}, 1.0f, 1}, {"ArkhamAsylum", "villainbonus", 0, 0, "super_02", {0}, 1.0f, 1}};
+HUBAREAINFO g_unk0093ea80[33] = {
+    {"gothamstreets", "h1_1", 0, 0, "mini_01", {0}, 1.0f, 1},
+    {"factory", "h1_2", 0, 0, "mini_02", {0}, 1.0f, 1},
+    {"streetschase", "h1_3", 0, 0, "mini_03", {0}, 1.0f, 1},
+    {"botanicgardens", "h1_4", 0, 0, "mini_04", {0}, 1.0f, 1},
+    {"fortblox", "h1_5", 0, 0, "mini_05", {0}, 1.0f, 1},
+    {"rooftops", "h2_1", 0, 0, "mini_06", {0}, 1.0f, 1},
+    {"theharbour", "h2_2", 0, 0, "mini_07", {0}, 1.0f, 1},
+    {"sewers", "h2_3", 0, 0, "mini_08", {0}, 1.0f, 1},
+    {"zoo", "h2_4", 0, 0, "mini_09", {0}, 1.0f, 1},
+    {"arctic", "h2_5", 0, 0, "mini_10", {0}, 1.0f, 1},
+    {"chemicalworks", "h3_1", 0, 0, "mini_11", {0}, 1.0f, 1},
+    {"fairground", "h3_2", 0, 0, "mini_12", {0}, 1.0f, 1},
+    {"rooftopflight", "h3_3", 0, 0, "mini_13", {0}, 1.0f, 1},
+    {"slums", "h3_4", 0, 0, "mini_14", {0}, 1.0f, 1},
+    {"cathedral", "h3_5", 0, 0, "mini_15", {0}, 1.0f, 1},
+    {"evilstreets", "v1_1", 0, 0, "mini_16", {0}, 1.0f, 1},
+    {"evilicecream", "v1_2", 0, 0, "mini_17", {0}, 1.0f, 1},
+    {"botanicvillain", "v1_3", 0, 0, "mini_18", {0}, 1.0f, 1},
+    {"waynevillain", "v1_4", 0, 0, "mini_19", {0}, 1.0f, 1},
+    {"fortbloxvillain", "v1_5", 0, 0, "mini_20", {0}, 1.0f, 1},
+    {"evil_docks", "v2_1", 0, 0, "mini_21", {0}, 1.0f, 1},
+    {"roofbottoms", "v2_2", 0, 0, "mini_22", {0}, 1.0f, 1},
+    {"evilharbour", "v2_3", 0, 0, "mini_23", {0}, 1.0f, 1},
+    {"nastysewers", "v2_4", 0, 0, "mini_24", {0}, 1.0f, 1},
+    {"evilarctic", "v2_5", 0, 0, "mini_25", {0}, 1.0f, 1},
+    {"fairgroundbad", "v3_1", 0, 0, "mini_26", {0}, 1.0f, 1},
+    {"flight", "v3_2", 0, 0, "mini_27", {0}, 1.0f, 1},
+    {"gallery", "v3_3", 0, 0, "mini_28", {0}, 1.0f, 1},
+    {"evilslums", "v3_4", 0, 0, "mini_29", {0}, 1.0f, 1},
+    {"evilcathedral", "v3_5", 0, 0, "mini_30", {0}, 1.0f, 1},
+    {"WayneManor", "herobonus", 0, 0, "super_01", {0}, 1.0f, 1},
+    {"ArkhamAsylum", "villainbonus", 0, 0, "super_02", {0}, 1.0f, 1}};
 // GLOBAL: LEGOBATMAN 0x0093f2c0
-HUBEPISODEINFO g_unk0093f2c0[9] = {{0, 1, "DE_1", "lock_1_on", "herolevselect1_on", "level_cam1"}, {1, 1, "DE_2", "lock_2_on", "herolevselect2_on", "level_cam2"}, {2, 1, "DE_3", "lock_3_on", "herolevselect3_on", "level_cam3"}, {3, 1, "DE_4", "lock_4_on", "villevselect1_on", "level_cam4"}, {4, 1, "DE_5", "lock_5_on", "villevselect2_on", "level_cam5"}, {5, 1, "DE_6", "lock_6_on", "villevselect3_on", "level_cam6"}, {102, 1, "DE_7", "lock_7_on", 0, 0, {1}}, {100, 2, "stats", 0, 0, 0, {1}}, {-1}};
+HUBEPISODEINFO g_unk0093f2c0[9] = {
+    {0, 1, "DE_1", "lock_1_on", "herolevselect1_on", "level_cam1"},
+    {1, 1, "DE_2", "lock_2_on", "herolevselect2_on", "level_cam2"},
+    {2, 1, "DE_3", "lock_3_on", "herolevselect3_on", "level_cam3"},
+    {3, 1, "DE_4", "lock_4_on", "villevselect1_on", "level_cam4"},
+    {4, 1, "DE_5", "lock_5_on", "villevselect2_on", "level_cam5"},
+    {5, 1, "DE_6", "lock_6_on", "villevselect3_on", "level_cam6"},
+    {102, 1, "DE_7", "lock_7_on", 0, 0, {1}},
+    {100, 2, "stats", 0, 0, 0, {1}},
+    {-1}};
 struct Unk0040c390Obj;
 void Unk_004335f0(Unk0040c390Obj *obj, u32 *out);
 // Made-up name.
@@ -2025,13 +2341,18 @@ SHARDSYS_s g_unk009375c0 = {(i16 *)&g_unk009375c0_List, Unk_004335f0};
 extern i8 g_unk009ce749;
 extern i8 g_unk009ce74a;
 // GLOBAL: LEGOBATMAN 0x009450e4
-TRANSFORM_TYPE_s g_unk009450e4[3] = {{"Transform_Freeze", (u8 *)&g_unk009ce749}, {"Transform_Plant", (u8 *)&g_unk009ce74a}};
+TRANSFORM_TYPE_s g_unk009450e4[3] = {{"Transform_Freeze", (u8 *)&g_unk009ce749},
+                                     {"Transform_Plant", (u8 *)&g_unk009ce74a}};
 extern i8 g_unk009ce590;
 extern i8 g_unk009ce591;
 extern i8 g_unk009ce592;
 extern i8 g_unk009ce593;
 // GLOBAL: LEGOBATMAN 0x00944fd4
-TORPEDO_TYPE_s g_unk00944fd4[5] = {{"Torpedo - Batwing", (u8 *)&g_unk009ce590}, {"Torpedo - Robin Jetski", (u8 *)&g_unk009ce591}, {"Torpedo - Penguin U-Boat", (u8 *)&g_unk009ce592}, {"Torpedo - Scarecrow Plane", (u8 *)&g_unk009ce593}};
+TORPEDO_TYPE_s g_unk00944fd4[5] = {
+    {"Torpedo - Batwing", (u8 *)&g_unk009ce590},
+    {"Torpedo - Robin Jetski", (u8 *)&g_unk009ce591},
+    {"Torpedo - Penguin U-Boat", (u8 *)&g_unk009ce592},
+    {"Torpedo - Scarecrow Plane", (u8 *)&g_unk009ce593}};
 
 // from saga-pc legogame/game.cpp
 // FUNCTION: LEGOBATMAN 0x004375e0

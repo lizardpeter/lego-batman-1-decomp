@@ -261,15 +261,15 @@ typedef struct HINT { // size 0x1c
 } HINT;
 
 typedef struct HINTSYS { // size 0x1c
-  HINT *hints;         // 0x00
-  HINT *active_hint;   // 0x04
-  u8 unknownc;         // 0x08
-  u8 state;            // 0x09
-  u8 unknowne[2];      // 0x0a
-  u32 *save_bits;      // 0x0c
-  i32 save_word_count; // 0x10
-  f32 display_elapsed; // 0x14
-  f32 alpha;           // 0x18
+  HINT *hints;           // 0x00
+  HINT *active_hint;     // 0x04
+  u8 unknownc;           // 0x08
+  u8 state;              // 0x09
+  u8 unknowne[2];        // 0x0a
+  u32 *save_bits;        // 0x0c
+  i32 save_word_count;   // 0x10
+  f32 display_elapsed;   // 0x14
+  f32 alpha;             // 0x18
 } HINTSYS;
 
 struct PLAYERITEM_s {
@@ -291,11 +291,10 @@ typedef struct PLAYERSTARTENTRY_s {
 
 struct Unk0040c390Obj;
 typedef struct SHARDSYS_s {
-  i16 *list; // 0x00, -1 terminated
+  i16 *list;                                              // 0x00, -1 terminated
   void (*colour)(struct Unk0040c390Obj *shard, u32 *out); // 0x04
-  i32 count; // 0x08
+  i32 count;                                              // 0x08
 } SHARDSYS;
-
 
 struct Unk5e7600Ent {
   i32 a;

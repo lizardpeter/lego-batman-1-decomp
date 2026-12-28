@@ -43,7 +43,6 @@ int g_nuSoundUnk009e6e18;
 int g_unk0094eabc = 2;
 i32 PCStereoChannel1B = 3;
 
-
 void *g_unk009e6e20;
 
 #include <math.h>
@@ -155,7 +154,9 @@ i32 Unk_00533d70_s::Get() { return value; }
 void Unk_00533d80(void *mtx) { g_unk009e6e20 = mtx; }
 
 // FUNCTION: LEGOBATMAN 0x00533d90
-void *FUN_00533d90(void) { return g_unk009e6e20 ? g_unk009e6e20 : ((char *)&global_camera.mtx); }
+void *FUN_00533d90(void) {
+  return g_unk009e6e20 ? g_unk009e6e20 : ((char *)&global_camera.mtx);
+}
 
 struct Unk533e40If {
   virtual long __stdcall QueryInterface(const void *iid, void **out);
@@ -174,7 +175,6 @@ struct Unk533e40Obj {
   void FreeSlot(int i);
 };
 char g_unk009e6db4[24];
-
 
 // SYNTHETIC: LEGOBATMAN 0x00533da0 UnkNuSoundObj::`scalar deleting destructor'
 
@@ -345,11 +345,11 @@ struct UnkNuSoundMgr {
     };
   };
   union {
-    Unk533e40Slot *slots; // 0xd0c
-    char *tab;            // 0xd0c
+    Unk533e40Slot *slots;        // 0xd0c
+    char *tab;                   // 0xd0c
     UnkNuSoundChannel *channels; // 0xd0c
   };
-  int count; // 0xd10
+  int count;            // 0xd10
   unsigned char reverb; // 0xd14
   u8 padd15[0xd18 - 0xd15];
   Unk5346b0If *dev; // 0xd18
@@ -406,7 +406,8 @@ void Unk533eb0Mgr::FUN_00533eb0(int a, unsigned char b, unsigned char c) {
       fmt.cb = 0;
       buf->SetFormat(&fmt);
     }
-    buf->QueryInterface(&IID_IDirectSound3DListener, (void **)&g_nuSoundUnk009e6e1c);
+    buf->QueryInterface(&IID_IDirectSound3DListener,
+                        (void **)&g_nuSoundUnk009e6e1c);
     NuDSound3DListener *&l = (NuDSound3DListener *&)g_nuSoundUnk009e6e1c;
     if (l) {
       l->SetPosition(0.0f, 0.0f, 0.0f, 1);
@@ -1475,8 +1476,7 @@ void NuSoundPlay3dLoopSfx(const float *pos, int chan, int vol, int p4, int p5,
     table_index = v;
     if (table_index > 0x3fff)
       table_index = 0;
-    g_nuSoundMgr
-        .FUN_005347c0(h, 1, g_nuSoundVolumeTable[table_index], p5);
+    g_nuSoundMgr.FUN_005347c0(h, 1, g_nuSoundVolumeTable[table_index], p5);
     g_unk009e6df8++;
   } else {
     g_nuSoundMgr.FUN_00534ac0(h, (float *)&local, 0);

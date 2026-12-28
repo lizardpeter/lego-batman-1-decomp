@@ -30,7 +30,14 @@ void RE_life(NUFPAR *parser);
 void RE_start_radius(NUFPAR *parser);
 void RE_end_radius(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x00967130
-static nufpcomjmp_s RippleEffect_ConfigKeywords[8] = {{"texture_name", (void (*)(NUFPAR *))RE_texture_name}, {"effect_type", (void (*)(NUFPAR *))RE_effect_type}, {"start_colour", (void (*)(NUFPAR *))RE_start_colour}, {"end_colour", (void (*)(NUFPAR *))RE_end_colour}, {"life", (void (*)(NUFPAR *))RE_life}, {"start_radius", (void (*)(NUFPAR *))RE_start_radius}, {"end_radius", (void (*)(NUFPAR *))RE_end_radius}};
+static nufpcomjmp_s RippleEffect_ConfigKeywords[8] = {
+    {"texture_name", (void (*)(NUFPAR *))RE_texture_name},
+    {"effect_type", (void (*)(NUFPAR *))RE_effect_type},
+    {"start_colour", (void (*)(NUFPAR *))RE_start_colour},
+    {"end_colour", (void (*)(NUFPAR *))RE_end_colour},
+    {"life", (void (*)(NUFPAR *))RE_life},
+    {"start_radius", (void (*)(NUFPAR *))RE_start_radius},
+    {"end_radius", (void (*)(NUFPAR *))RE_end_radius}};
 // GLOBAL: LEGOBATMAN 0x00ad1bec
 static WORLDINFO_s *RE_worldinfo;
 // GLOBAL: LEGOBATMAN 0x00ad1bf0
@@ -471,7 +478,6 @@ void RE_effect_type(NUFPAR *parser) {
   }
 }
 
-
 // Takes the oldest node back when the pool is full.
 static __forceinline RIPPLE_NODE *RippleTakeNode(RIPPLE_SET *set) {
   RIPPLE_NODE *node = RippleAllocNode(set);
@@ -595,7 +601,10 @@ void Unk_00657110(void);
 struct ParserView;
 void ParseHiddenSpecial(ParserView *parser);
 // GLOBAL: LEGOBATMAN 0x00967218
-static nufpcomjmp_s Lightning_ConfigKeywords[4] = {{"set_automate", (void (*)(NUFPAR *))Unk_00657110}, {"add_special", (void (*)(NUFPAR *))ParseHiddenSpecial}, {"add_cutscene_strike", (void (*)(NUFPAR *))LMC_AddCutSceneStrike}};
+static nufpcomjmp_s Lightning_ConfigKeywords[4] = {
+    {"set_automate", (void (*)(NUFPAR *))Unk_00657110},
+    {"add_special", (void (*)(NUFPAR *))ParseHiddenSpecial},
+    {"add_cutscene_strike", (void (*)(NUFPAR *))LMC_AddCutSceneStrike}};
 
 struct LightningMtlView {
   char pad0[0x3dc];

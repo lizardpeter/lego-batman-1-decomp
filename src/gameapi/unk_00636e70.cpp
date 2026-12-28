@@ -143,7 +143,6 @@ struct Unk00637080Obj {
   u32 flags1418;
 };
 
-
 // FUNCTION: LEGOBATMAN 0x00637080
 static i32 Unk_00637080(Unk00637080Obj *o) {
   if (!(o->flags1418 & 0x100)) {

@@ -376,8 +376,9 @@ struct GameObject_s {
   f32 f1274; // 0x1274
   f32 f1278; // 0x1278, > 0 grants every Player_Has* power
   u8 pad14a[0x128c - 0x127c];
-  nuvec_s reset_velocity;      // 0x128c, SnapCreaturePos: g_unk00ab056c.v000, then velocity
-  i32 dynamic_light_id;        // 0x1298
+  nuvec_s reset_velocity; // 0x128c, SnapCreaturePos: g_unk00ab056c.v000, then
+                          // velocity
+  i32 dynamic_light_id;   // 0x1298
   GameObjectLight_s lights[2]; // 0x129c
   u8 pad14a2[0x12fc - 0x12f4];
   i16 s12fc; // 0x12fc
@@ -659,9 +660,9 @@ struct PART_s {
   f32 radius_e4; // 0xe4
   u8 pade8[0xfc - 0xe8];
   f32 scale_time; // 0xfc
-  f32 f100; // 0x100, ThermalDetonator: beep while in (0, 1)
+  f32 f100;       // 0x100, ThermalDetonator: beep while in (0, 1)
   u8 pad104[0x10c - 0x104];
-  u32 flags10c; // 0x10c, KillPart: 0x20000 = owns debris
+  u32 flags10c;     // 0x10c, KillPart: 0x20000 = owns debris
   i32 pickup_data;  // 0x110
   i32 pickup_flags; // 0x114
   u8 pad118[0x13e - 0x118];
@@ -696,10 +697,10 @@ struct PART_s {
   i8 force_player_mask; // 0x216
   i8 hostility;         // 0x217
   u8 pad218;            // 0x218
-  u8 surface219; // 0x219, terrain surface hit (0x1c = kill)
-  u8 state21a;   // 0x21a
+  u8 surface219;        // 0x219, terrain surface hit (0x1c = kill)
+  u8 state21a;          // 0x21a
   u8 pad21b[0x228 - 0x21b];
-  i32 force_flags; // 0x228
+  i32 force_flags;       // 0x228
   f32 reflection_height; // 0x22c
   u8 pad230[0x250 - 0x230];
 };

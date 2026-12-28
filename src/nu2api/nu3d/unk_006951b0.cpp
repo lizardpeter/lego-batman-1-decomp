@@ -237,7 +237,6 @@ void ShaderManagerHLSL::BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
                            compiler->interpretor.version);
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006954e0
 void Unk695430Mgr::FUN_006954e0(u32 idx, f32 *data) {
   ShaderUniformRecord *uniform = &ShaderUniformRecords[idx];
@@ -249,7 +248,8 @@ void Unk695430Mgr::FUN_006954e0(u32 idx, f32 *data) {
         FUN_006930a0();
       }
     }
-    if ((uniform->binding_scope == 0 || uniform->binding_scope == 2) && FUN_006930a0() != NULL) {
+    if ((uniform->binding_scope == 0 || uniform->binding_scope == 2) &&
+        FUN_006930a0() != NULL) {
       char *bound = FUN_006930a0();
       if (*(i16 *)(bound + idx * 12 + 0x1c) >= 0) {
         ShaderParamSetValuesByIndex((ShaderParamTableView *)FUN_006930a0(), idx,
@@ -268,14 +268,18 @@ void Unk695430Mgr::FUN_006954e0(u32 idx, f32 *data) {
   }
   switch (uniform->stage_mask & 3) {
   case 3:
-    PCDeviceSetVertexShaderConstantsF(uniform->register_index, submitted, uniform->value_count);
-    PCDeviceSetPixelShaderConstantsF(uniform->register_index, submitted, uniform->value_count);
+    PCDeviceSetVertexShaderConstantsF(uniform->register_index, submitted,
+                                      uniform->value_count);
+    PCDeviceSetPixelShaderConstantsF(uniform->register_index, submitted,
+                                     uniform->value_count);
     break;
   case 2:
-    PCDeviceSetPixelShaderConstantsF(uniform->register_index, submitted, uniform->value_count);
+    PCDeviceSetPixelShaderConstantsF(uniform->register_index, submitted,
+                                     uniform->value_count);
     break;
   case 1:
-    PCDeviceSetVertexShaderConstantsF(uniform->register_index, submitted, uniform->value_count);
+    PCDeviceSetVertexShaderConstantsF(uniform->register_index, submitted,
+                                      uniform->value_count);
     break;
   }
 }
@@ -310,14 +314,18 @@ void Unk695430Mgr::FUN_00695610(u32 idx, u32 off, f32 *data) {
   }
   switch (e->stage_mask & 3) {
   case 1:
-    PCDeviceSetVertexShaderConstantsF(e->register_index + off, src, e->register_count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + off, src,
+                                      e->register_count);
     break;
   case 2:
-    PCDeviceSetPixelShaderConstantsF(e->register_index + off, src, e->register_count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + off, src,
+                                     e->register_count);
     break;
   case 3:
-    PCDeviceSetVertexShaderConstantsF(e->register_index + off, src, e->register_count);
-    PCDeviceSetPixelShaderConstantsF(e->register_index + off, src, e->register_count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + off, src,
+                                      e->register_count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + off, src,
+                                     e->register_count);
     break;
   }
 }
@@ -357,14 +365,18 @@ void Unk695430Mgr::FUN_00695760(u32 idx, u32 first, i32 count, f32 *data) {
   }
   switch (e->stage_mask & 3) {
   case 1:
-    PCDeviceSetVertexShaderConstantsF(e->register_index + first, src, e->register_count * count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + first, src,
+                                      e->register_count * count);
     break;
   case 2:
-    PCDeviceSetPixelShaderConstantsF(e->register_index + first, src, e->register_count * count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + first, src,
+                                     e->register_count * count);
     break;
   case 3:
-    PCDeviceSetVertexShaderConstantsF(e->register_index + first, src, e->register_count * count);
-    PCDeviceSetPixelShaderConstantsF(e->register_index + first, src, e->register_count * count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + first, src,
+                                      e->register_count * count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + first, src,
+                                     e->register_count * count);
     break;
   }
 }
@@ -391,14 +403,18 @@ void Unk695430Mgr::FUN_00695920(u32 idx, u32 first, i32 count, f32 *data) {
   }
   switch (e->stage_mask & 3) {
   case 1:
-    PCDeviceSetVertexShaderConstantsF(e->register_index + first, data, e->register_count * count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + first, data,
+                                      e->register_count * count);
     break;
   case 2:
-    PCDeviceSetPixelShaderConstantsF(e->register_index + first, data, e->register_count * count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + first, data,
+                                     e->register_count * count);
     break;
   case 3:
-    PCDeviceSetVertexShaderConstantsF(e->register_index + first, data, e->register_count * count);
-    PCDeviceSetPixelShaderConstantsF(e->register_index + first, data, e->register_count * count);
+    PCDeviceSetVertexShaderConstantsF(e->register_index + first, data,
+                                      e->register_count * count);
+    PCDeviceSetPixelShaderConstantsF(e->register_index + first, data,
+                                     e->register_count * count);
     break;
   }
 }
@@ -587,7 +603,6 @@ struct ID3DXConstantTable {
   virtual const char *__stdcall GetConstantByName(const char *parent,
                                                   const char *name);
 };
-
 
 struct Unk_00695c80_s {
   u8 unk_00[0x8];

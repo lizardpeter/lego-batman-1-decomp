@@ -523,7 +523,6 @@ void *operator new(size_t size, VirtualStackAllocator &allocator,
 // SYNTHETIC: LEGOBATMAN 0x00692a90 operator delete
 void operator delete(void *, VirtualStackAllocator &, i32) {}
 
-
 struct Unk00692c00Obj {
   void Unk00692c00();
   char pad[0x5a4];

@@ -109,7 +109,6 @@ struct GIZFORCEV {
 #include "worldinfo_unk.h"
 #include <stddef.h>
 
-
 void SetGizActionDefs(GIZACTIONDEFN_s *defs);
 extern GIZACTIONDEFN_s g_gizActionDefs[];
 
@@ -257,7 +256,11 @@ void GizForceSFX_processsfx(NUFPAR *parser);
 void GizForceSFX_completesfx(NUFPAR *parser);
 void GizForceSFX_returnsfx(NUFPAR *parser);
 // GLOBAL: LEGOBATMAN 0x0093e14c
-NUFPCOMJMP GizForceSFX_ConfigKeywords[5] = {{"forcename", (void (*)(NUFPAR *))GizForceSFX_forcename}, {"processsfx", (void (*)(NUFPAR *))GizForceSFX_processsfx}, {"completesfx", (void (*)(NUFPAR *))GizForceSFX_completesfx}, {"returnsfx", (void (*)(NUFPAR *))GizForceSFX_returnsfx}};
+NUFPCOMJMP GizForceSFX_ConfigKeywords[5] = {
+    {"forcename", (void (*)(NUFPAR *))GizForceSFX_forcename},
+    {"processsfx", (void (*)(NUFPAR *))GizForceSFX_processsfx},
+    {"completesfx", (void (*)(NUFPAR *))GizForceSFX_completesfx},
+    {"returnsfx", (void (*)(NUFPAR *))GizForceSFX_returnsfx}};
 
 void NuFParPopCom(NUFPAR *parser);
 
@@ -1094,9 +1097,10 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
     return NULL;
   nuvec_s velocity;
   MakeThrowVector((f32 *)&velocity, (f32 *)((u8 *)matrix + 0x30),
-                  (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80), (f32 *)&g_unk00ab056c.v000_2,
-                  speed, gravity);
-  GizForceAddPart params = (*(GizForceAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
+                  (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80),
+                  (f32 *)&g_unk00ab056c.v000_2, speed, gravity);
+  GizForceAddPart params =
+      (*(GizForceAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
   params.f14 = params.f18 = 0.15f;
   params.gravity = gravity;
   params.time_step = FRAMETIME;

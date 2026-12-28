@@ -1020,7 +1020,6 @@ i32 LineIntersectCircle(NUVEC *origin, NUVEC *direction, NUVEC *center,
 
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
 
-
 // from saga-pc legoapi/utilities.cpp
 // FUNCTION: LEGOBATMAN 0x005b0170
 void MoveSplinePosition(SPLINEPOS_s *position, f32 distance) {
@@ -2302,7 +2301,6 @@ u8 StreakTimeCharFromFloat(f32 time) {
 
 // FUNCTION: LEGOBATMAN 0x005b2b90
 f32 StreakTimeFloatFromChar(u8 time) { return time * 0.0078125f; }
-
 
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;

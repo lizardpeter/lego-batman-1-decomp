@@ -32,7 +32,6 @@ void NuFileInitEarly(void) {
 // FUNCTION: LEGOBATMAN 0x006e3070
 int NuFileExists(char *name) { return NuFileExistQuiet(name); }
 
-
 char *NuStrStr(char *haystack, const char *needle);
 int NuStrNICmp(const char *a, const char *b, int n);
 
@@ -92,7 +91,6 @@ void NuFileSetBadGameDisc(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006e3210
 i32 NuFileCheckBadGameDiscStatus(void) { return 0; }
-
 
 // FUNCTION: LEGOBATMAN 0x006e3220
 i32 getpointer(void) {

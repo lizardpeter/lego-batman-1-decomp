@@ -109,8 +109,7 @@ SUPERCARRYSLOT *Unk_00642ac0(void *p) {
   if (!p)
     return 0;
   for (i32 i = 0; i < 1; i++) {
-    if (g_unk00ad1080[i].active &&
-        g_unk00ad1080[i].object == p)
+    if (g_unk00ad1080[i].active && g_unk00ad1080[i].object == p)
       return &g_unk00ad1080[i];
   }
   return 0;
@@ -125,22 +124,19 @@ SUPERCARRYSLOT *Unk_00642b40() {
   return 0;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x00642b00
 SUPERCARRYSLOT *SuperCarry_FindCoopCarryByObj(GameObject_s *key) {
   if (!key)
     return 0;
   for (i32 i = 0; i < 1; i++) {
-    if (g_unk00ad1080[i].active &&
-        (g_unk00ad1080[i].carriers[0] == key ||
-         g_unk00ad1080[i].carriers[1] == key))
+    if (g_unk00ad1080[i].active && (g_unk00ad1080[i].carriers[0] == key ||
+                                    g_unk00ad1080[i].carriers[1] == key))
       return &g_unk00ad1080[i];
   }
   return 0;
 }
 
 i32 (*CanSuperCarryFn)(char *);
-
 
 // FUNCTION: LEGOBATMAN 0x00642b70
 static i32 FUN_00642b70(void *key) {

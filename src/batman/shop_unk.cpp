@@ -1279,11 +1279,13 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
       return 0;
     }
     g_unk00acb6c0 = (Hub_CheckPlayerFlag((WORLDINFO_s *)world) != 0) + 1;
-    p = ((char *)Player[0]) ? ((char *)Player[0]) + 0x5c : (char *)g_unk00943dd0;
+    p = ((char *)Player[0]) ? ((char *)Player[0]) + 0x5c
+                            : (char *)g_unk00943dd0;
     ((u32 *)&g_unk00acb6f0[0])[0] = ((u32 *)p)[0];
     ((u32 *)&g_unk00acb6f0[0])[1] = ((u32 *)p)[1];
     ((u32 *)&g_unk00acb6f0[0])[2] = ((u32 *)p)[2];
-    p = ((char *)((JObj *)Player[1])) ? ((char *)((JObj *)Player[1])) + 0x5c : (char *)g_unk00943dd0;
+    p = ((char *)((JObj *)Player[1])) ? ((char *)((JObj *)Player[1])) + 0x5c
+                                      : (char *)g_unk00943dd0;
     ((u32 *)&g_unk00acb6f0[1])[0] = ((u32 *)p)[0];
     ((u32 *)&g_unk00acb6f0[1])[1] = ((u32 *)p)[1];
     ((u32 *)&g_unk00acb6f0[1])[2] = ((u32 *)p)[2];
@@ -3432,11 +3434,9 @@ void FUN_004eebe0(void) {
     for (i = 0; i < 6; i++) {
       f32 f;
       nuvec_s pos;
-      if (g_unk00943d74[i] <= 'Z' &&
-          g_unk00943d74[i] >= 'A') {
+      if (g_unk00943d74[i] <= 'Z' && g_unk00943d74[i] >= 'A') {
         idx[i] = g_unk00943d74[i] - 'A';
-      } else if (g_unk00943d74[i] <= '9' &&
-                 g_unk00943d74[i] >= '0') {
+      } else if (g_unk00943d74[i] <= '9' && g_unk00943d74[i] >= '0') {
         idx[i] = g_unk00943d74[i] - 0x16;
       } else {
         idx[i] = 0;
@@ -3798,9 +3798,9 @@ void FUN_004efca0(void) {
     select = g_unk009cd8bc;
   }
   if (select != -1 || back != -1) {
-    DrawPlayerIconPrompts(HubFreePlayModel.active[0], select, alpha, -1, back, -1,
-                          g_unk009cda70, HubFreePlayModel.active[1], select, alpha, -1,
-                          back, -1, g_unk009cda70);
+    DrawPlayerIconPrompts(HubFreePlayModel.active[0], select, alpha, -1, back,
+                          -1, g_unk009cda70, HubFreePlayModel.active[1], select,
+                          alpha, -1, back, -1, g_unk009cda70);
   }
 }
 

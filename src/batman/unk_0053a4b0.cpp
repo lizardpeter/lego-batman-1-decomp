@@ -111,13 +111,11 @@ public:
 };
 #pragma pack(pop)
 
-
 struct Ptr64Holder {
   char pad0[0x64];
   void *p;
   void Release();
 };
-
 
 struct SqSoundBuffer;
 
@@ -220,7 +218,6 @@ struct Unk539420 {
   i32 head;
   i32 Pop(i32 *out);
 };
-
 
 // GLOBAL: LEGOBATMAN 0x008a6ad4
 extern "C" const GUID IID_IDirectSoundBuffer8;
@@ -403,7 +400,8 @@ i32 SoundQueue::CreateBuffer(const SqFormat *format) {
     SqSoundBuffer *buffer = NULL;
     volume_sink = NULL;
     if (factory->CreateSoundBuffer(&descriptor, &buffer, NULL) >= 0) {
-      if (buffer->QueryInterface(&IID_IDirectSoundBuffer8, (void **)&volume_sink) >= 0) {
+      if (buffer->QueryInterface(&IID_IDirectSoundBuffer8,
+                                 (void **)&volume_sink) >= 0) {
         volume_sink->SetVolume(requested_volume);
         applied_volume;
         requested_volume;
@@ -645,7 +643,6 @@ void UnkNuSoundObj::Unlock() {
   }
 }
 
-
 struct Unk539ac0 {
   char pad0[0x5c];
   void *f5c;
@@ -742,7 +739,6 @@ void UnkNuSoundObj::Shutdown() {
 }
 
 // Debug log, compiled out except for its arguments.
-
 
 // FUNCTION: LEGOBATMAN 0x00539c00
 u32 SoundQueue::FUN_00539c00() {
@@ -882,7 +878,8 @@ u32 SoundQueue::FUN_00539c00() {
             if (timer_id != 0) {
               timeKillEvent(timer_id);
             }
-            timer_id = timeSetEvent(500, 100, (LPTIMECALLBACK)wait_events[0], 0, 0x21);
+            timer_id =
+                timeSetEvent(500, 100, (LPTIMECALLBACK)wait_events[0], 0, 0x21);
           }
           break;
         case 6:
@@ -1046,7 +1043,8 @@ SoundQueue::SoundQueue(SqSound *factory_value, i32 mode) {
   InitializeCriticalSection((CRITICAL_SECTION *)operation_lock);
   InitializeCriticalSection((CRITICAL_SECTION *)volume_lock);
   if (factory_value->CreateSoundBuffer(&descriptor, &temporary, NULL) >= 0) {
-    if (temporary->QueryInterface(&IID_IDirectSoundBuffer8, (void **)&volume_sink) >= 0) {
+    if (temporary->QueryInterface(&IID_IDirectSoundBuffer8,
+                                  (void **)&volume_sink) >= 0) {
       wait_events[0] = (i32)CreateEventA(NULL, FALSE, FALSE, NULL);
       wait_events[1] = (i32)CreateEventA(NULL, TRUE, FALSE, NULL);
       if (wait_events[0] != -1 && wait_events[1] != -1) {

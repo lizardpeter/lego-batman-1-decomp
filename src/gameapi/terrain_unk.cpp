@@ -56,7 +56,6 @@ typedef struct AREADATA_s {
   unsigned char pad8f[0xbc - 0x8f];
 } AREADATA;
 
-
 struct CutSceneRecord_unk {
   u32 pad0;
   void *instance;
@@ -474,15 +473,17 @@ void LevelStreaming_DrawDebugDestination(WorldView005c9920 *world) {
       idx = FUN_005c8410((WORLDINFO *)world);
       if (idx != -1) {
         NuSPrintf(buf, "''%s''", (char *)LDataList + idx * 0x150 + 0x40);
-        Text3D(buf,
-               (f32)NuSinApprox((u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 0.479f) /
-                                           (f64)0.479f * 65536.0)) *
-                   (f64)0.035f,
-               NuSinApprox((u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 0.43f) /
-                                      (f64)0.43f * 65536.0)) *
-                       (f64)0.035f -
-                   STATSPOSY,
-               1.0f, 0.3f, 0.3f, 0.3f, 0, 0xff, 0xff, 0xff);
+        Text3D(
+            buf,
+            (f32)NuSinApprox(
+                (u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 0.479f) /
+                           (f64)0.479f * 65536.0)) *
+                (f64)0.035f,
+            NuSinApprox((u16)(i32)(NuFmod(g_unk00a95ff0.time_elapsed, 0.43f) /
+                                   (f64)0.43f * 65536.0)) *
+                    (f64)0.035f -
+                STATSPOSY,
+            1.0f, 0.3f, 0.3f, 0.3f, 0, 0xff, 0xff, 0xff);
       }
     }
   }
@@ -893,9 +894,7 @@ i32 FUN_005c9620(WORLDINFO *world, i32 level_index) {
   }
   WorldInfo_Dump(world);
   if (g_unk009cae34 != 0) {
-    WORLDINFO *other = world == &WorldInfo[0]
-                           ? &WorldInfo[1]
-                           : &WorldInfo[0];
+    WORLDINFO *other = world == &WorldInfo[0] ? &WorldInfo[1] : &WorldInfo[0];
     if (other->loaded != 0 && other->level_idx == level_index) {
       WorldInfo_Dump(other);
     }
@@ -974,8 +973,10 @@ void FUN_005c9860(i32) {
   } else {
     LWORLD = &WorldInfo[0];
   }
-  if (FUN_005c9620(LWORLD, (*(StreamState00ab39d0 *)&g_unk00ab39d0).target) != 0) {
-    (*(StreamState00ab39d0 *)&g_unk00ab39d0).current = (*(StreamState00ab39d0 *)&g_unk00ab39d0).target;
+  if (FUN_005c9620(LWORLD, (*(StreamState00ab39d0 *)&g_unk00ab39d0).target) !=
+      0) {
+    (*(StreamState00ab39d0 *)&g_unk00ab39d0).current =
+        (*(StreamState00ab39d0 *)&g_unk00ab39d0).target;
     WorldInfo_Load(LWORLD);
   }
   (*(StreamState00ab39d0 *)&g_unk00ab39d0).current = -1;
@@ -1021,8 +1022,8 @@ void FUN_005c9920(WorldView005c9920 *w) {
   if (g_unk00ab39e4 == 0) {
     g_unk0096089c = FUN_005c8410((WORLDINFO *)w);
   }
-  if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).current == -1 && bgGetProcActive() == 0 &&
-      g_unk0096089c != -1 &&
+  if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).current == -1 &&
+      bgGetProcActive() == 0 && g_unk0096089c != -1 &&
       g_unk0096089c != WorldInfo_OtherLevel((WORLDINFO *)w) &&
       ((LDataView005c9920 *)LDataList)[g_unk0096089c].area == w->unk124) {
     (*(StreamState00ab39d0 *)&g_unk00ab39d0).timer = 0.0f;
@@ -1032,8 +1033,9 @@ void FUN_005c9920(WorldView005c9920 *w) {
     bgPostRequest((void *)FUN_005c9860, NULL, NULL, NULL);
     return;
   }
-  if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).current != -1 && bgGetProcActive() != 0 &&
-      g_unk0096089c != -1 && g_unk0096089c != (*(StreamState00ab39d0 *)&g_unk00ab39d0).current &&
+  if ((*(StreamState00ab39d0 *)&g_unk00ab39d0).current != -1 &&
+      bgGetProcActive() != 0 && g_unk0096089c != -1 &&
+      g_unk0096089c != (*(StreamState00ab39d0 *)&g_unk00ab39d0).current &&
       ((LDataView005c9920 *)LDataList)[g_unk0096089c].area == w->unk124) {
     Unk_00719d90Set(1);
     (*(StreamState00ab39d0 *)&g_unk00ab39d0).abort = 1;

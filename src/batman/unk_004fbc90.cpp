@@ -603,7 +603,8 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
           continue;
         }
       } else {
-        if (p == ((Unk004fcca0Obj **)Player)[0] || p == ((Unk004fcca0Obj **)Player)[1] ||
+        if (p == ((Unk004fcca0Obj **)Player)[0] ||
+            p == ((Unk004fcca0Obj **)Player)[1] ||
             (((CInfoEntry *)CInfo)[p->f9db].f8 & 0x8000) != 0 ||
             !(p->f54->f24[0x144] & 0x20) ||
             (p->f15b0 == g_unk009364c4 && !(p->f1310 & 0x20000000))) {
@@ -651,7 +652,6 @@ void *Unk_004fcca0(Unk004fcca0World *world, nuvec_s *pos, f32 radius,
   }
   return 0;
 }
-
 
 void FUN_006858d0(numtx_s *m, i32 angle, NUVEC *axis);
 
@@ -1460,9 +1460,8 @@ void TorpedoCode(Unk004fe0c0Obj *obj, i32 fire, f32 fire_cooldown) {
     if (position != NULL) {
       f64 scale = WORLD->area != 0 ? *(f32 *)((char *)WORLD->area + 0xb8)
                                    : AreaPickupScale;
-      void *message =
-          AddGameMessage("X", position, scale * g_unk00960ce8, 0,
-                         0.0f, 0xff, 0, 0xff, 0x10c7, 0.0f);
+      void *message = AddGameMessage("X", position, scale * g_unk00960ce8, 0,
+                                     0.0f, 0xff, 0, 0xff, 0x10c7, 0.0f);
       if (message != NULL) {
         ((char *)message)[0x102] = 4;
         *(void **)((char *)message + 0x110) = (void *)FUN_005d4220;

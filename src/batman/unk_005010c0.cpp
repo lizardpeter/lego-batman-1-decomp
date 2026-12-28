@@ -118,8 +118,7 @@ void Unk_005010f0_s::Set(u8 v) { value = v; }
 // FUNCTION: LEGOBATMAN 0x00501100
 void FUN_00501100(World00501100 *world) {
   memset(&g_unk009ce750, 0, sizeof(g_unk009ce750));
-  NuSpecialFind((nugscn_s *)world->scn140, &g_unk009ce750.special,
-                "Big_T", 0);
+  NuSpecialFind((nugscn_s *)world->scn140, &g_unk009ce750.special, "Big_T", 0);
   if (NuSpecialExistsFn(&g_unk009ce750.special)) {
     g_unk009ce750.light = (Slot005010c0 *)NuDynamicLightAlloc();
     g_unk009ce750.light->b5 = 1;
@@ -138,8 +137,7 @@ void FUN_00501100(World00501100 *world) {
 void FUN_00501270(void) {
   nuvec_s v = *(nuvec_s *)(f32 *)&v001;
   if (NuSpecialExistsFn(&g_unk009ce750.special)) {
-    NuVecMtxRotate(&v, &v,
-                   (numtx_s *)NuSpecialGetMtx(&g_unk009ce750.special));
+    NuVecMtxRotate(&v, &v, (numtx_s *)NuSpecialGetMtx(&g_unk009ce750.special));
     Vec4Set_005010c0(g_unk009ce750.light->b, v.x, v.y, v.z, 1.0f);
     nuvec_s *pos = NuSpecialGetPos(&g_unk009ce750.special);
     nuvec_s p;
@@ -273,7 +271,8 @@ void Unk_005014a0(Unk005014a0World *world) {
   c = 0;
   d = 0;
   e = 0;
-  for (pp = ((Unk005014a0Obj **)Player); (i32)pp < (i32)&((Unk005014a0Obj **)Player)[8]; pp++) {
+  for (pp = ((Unk005014a0Obj **)Player);
+       (i32)pp < (i32) & ((Unk005014a0Obj **)Player)[8]; pp++) {
     Unk005014a0Obj *p = *pp;
     if (p != 0 && (p->f1fc & 0x1000) && p->b257 == 0 && p->b24c >= 0 &&
         p->f1158 != 0 && p->f1158->b9db == 0x3b) {

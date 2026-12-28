@@ -45,14 +45,12 @@ float SeekLinearF(float current, float target, float step);
 
 TIMER GameTimer;
 
-
 // GLOBAL: LEGOBATMAN 0x009cd918
 i16 tLEVEL;
 // GLOBAL: LEGOBATMAN 0x009cd80c
 extern i16 tMODE;
 // GLOBAL: LEGOBATMAN 0x009cd824
 extern i16 tPLAY;
-
 
 // FUNCTION: LEGOBATMAN 0x00648140
 i32 Arcade_BothPlayersActive(void) { return Players_BothActive() != 0; }
@@ -101,8 +99,16 @@ extern i16 tMODE;
 extern i16 tPLAY;
 // GLOBAL: LEGOBATMAN 0x009cd8f4
 extern i16 g_unk009cd8f4;
-ARCADE_MODE_s ArcadeModes[7] = {{&g_unk009cd7d8, 0, 25}, {&g_unk009cd7dc, 10, 18}, {&g_unk009cd7dc, 25, 18}, {&g_unk009cd7dc, 50, 18}, {&g_unk009cd7e0, 50000, 4}, {&g_unk009cd7e0, 100000, 4}, {&g_unk009cd7e0, 250000, 4}};
-HubArcadeEntry HubArcadeEntries[5] = {{&tLEVEL, 0, 1}, {&tMODE, 0, 7}, {&tPLAY, 0, 5}, {&g_unk009cd7f8, 0, 2}, {&g_unk009cd8f4, 0, 1}};
+ARCADE_MODE_s ArcadeModes[7] = {
+    {&g_unk009cd7d8, 0, 25},    {&g_unk009cd7dc, 10, 18},
+    {&g_unk009cd7dc, 25, 18},   {&g_unk009cd7dc, 50, 18},
+    {&g_unk009cd7e0, 50000, 4}, {&g_unk009cd7e0, 100000, 4},
+    {&g_unk009cd7e0, 250000, 4}};
+HubArcadeEntry HubArcadeEntries[5] = {{&tLEVEL, 0, 1},
+                                      {&tMODE, 0, 7},
+                                      {&tPLAY, 0, 5},
+                                      {&g_unk009cd7f8, 0, 2},
+                                      {&g_unk009cd8f4, 0, 1}};
 
 // from saga legoapi/menus/screens/arcade.cpp
 // FUNCTION: LEGOBATMAN 0x006481b0
@@ -128,7 +134,7 @@ void Arcade_ResetPanel() { Arcade_NeedTwoPlayers_Scale = 1.0f; }
 // FUNCTION: LEGOBATMAN 0x00648200
 void Arcade_UpdatePanel(i32 paused) {
   if (Arcade == 0 || paused != 0 || Players_BothActive()) {
-// GLOBAL: LEGOBATMAN 0x00966914
+    // GLOBAL: LEGOBATMAN 0x00966914
     Arcade_NeedTwoPlayers_Scale = 1.0f;
   } else {
     Arcade_NeedTwoPlayers_Scale =
@@ -141,7 +147,6 @@ void Arcade_UpdatePanel(i32 paused) {
 }
 
 void Arcade_AwardPoint(i32 player_index, i32 a, i32 extra);
-
 
 extern char **TTab;
 // GLOBAL: LEGOBATMAN 0x00ad117c
@@ -265,7 +270,7 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
     return;
   }
   if (earned == 0) {
-// GLOBAL: LEGOBATMAN 0x00966914
+    // GLOBAL: LEGOBATMAN 0x00966914
     Arcade_NeedTwoPlayers_Scale = 1.5f;
     return;
   }
@@ -356,7 +361,7 @@ void Arcade_AIKilled(i32 p) {
       if (((ArcPlayer *)Player[p]) && ((ArcPlayer *)Player[p])->b88) {
         ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
       }
-// GLOBAL: LEGOBATMAN 0x00966914
+      // GLOBAL: LEGOBATMAN 0x00966914
       Arcade_NeedTwoPlayers_Scale = 1.5f;
     }
   }
@@ -377,8 +382,7 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
       return;
     }
     packet = object->b88;
-    if (packet->count <
-        ArcadeModes[HubArcadeEntries[1].index].target) {
+    if (packet->count < ArcadeModes[HubArcadeEntries[1].index].target) {
       return;
     }
     Arcade_AwardPoint(player_index, 0, 0);
@@ -401,7 +405,7 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
     }
   } else {
     *score = previous_score;
-// GLOBAL: LEGOBATMAN 0x00966914
+    // GLOBAL: LEGOBATMAN 0x00966914
     Arcade_NeedTwoPlayers_Scale = 1.25f;
   }
 }

@@ -164,8 +164,8 @@ struct DwaAnim;
 struct Unk714980Block;
 struct Unk714a70Block;
 
-extern "C" TEXTURE_ANIM_PROGRAM *NuTexAnimProgReadScript(char *path, variptr_u *buffer,
-                                                 variptr_u end, i32 fps);
+extern "C" TEXTURE_ANIM_PROGRAM *
+NuTexAnimProgReadScript(char *path, variptr_u *buffer, variptr_u end, i32 fps);
 extern "C" void NuHGobjEval(NUHGOBJ_EVAL *object, i32 override_count,
                             NUHGOBJ_JOINT_OVERRIDE *override_data,
                             numtx_s *matrices);

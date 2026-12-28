@@ -130,9 +130,9 @@ static void NuMtxSetTransInline(f32 *m, f32 *v) {
 }
 
 // 105 bytes, colour in eax: store an ABGR colour into the current 2D prim
-// vertex (*g_NuPrim_StreamBufferPtr)->colour, as ARGB when g_NuPrim_NeedsOverbrightening is set, else
-// with each channel halved (0x80 = full). Mac: local `_NuPrim2DAddCLR` in 9
-// TUs, same body; 9 copies here too.
+// vertex (*g_NuPrim_StreamBufferPtr)->colour, as ARGB when
+// g_NuPrim_NeedsOverbrightening is set, else with each channel halved (0x80 =
+// full). Mac: local `_NuPrim2DAddCLR` in 9 TUs, same body; 9 copies here too.
 // GLOBAL: LEGOBATMAN 0x029dcc13
 extern u8 g_NuPrim_NeedsOverbrightening;
 // GLOBAL: LEGOBATMAN 0x029dcd38
@@ -142,11 +142,13 @@ extern i32 NuPrimCSPos;
 
 static void NuPrim2DAddCLR(u32 c) {
   if (g_NuPrim_NeedsOverbrightening)
-    (*g_NuPrim_StreamBufferPtr)->colour = ((c >> 16) & 0xff) + ((c & 0xff) << 16) +
-                               (c & 0xff000000) + (c & 0xff00);
+    (*g_NuPrim_StreamBufferPtr)->colour = ((c >> 16) & 0xff) +
+                                          ((c & 0xff) << 16) +
+                                          (c & 0xff000000) + (c & 0xff00);
   else
-    (*g_NuPrim_StreamBufferPtr)->colour = ((c >> 1) & 0x7f00) + ((c & 0xfe) << 15) +
-                               ((c >> 17) & 0x7f) + (c & 0xff000000);
+    (*g_NuPrim_StreamBufferPtr)->colour = ((c >> 1) & 0x7f00) +
+                                          ((c & 0xfe) << 15) +
+                                          ((c >> 17) & 0x7f) + (c & 0xff000000);
 }
 
 // 22 bytes: the current 2D prim vertex's uv. Name unproven.

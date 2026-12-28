@@ -38,7 +38,11 @@ i32 NuFParInterpretWordCTX(NUFPAR *parser, void *ctx);
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00935b14
-nufpcomjump_s g_unk00935b14[3] = {{"one_player_only", (void (*)(NUFPAR *, void *))SockParBATMAN_one_player_only}, {"two_player_only", (void (*)(NUFPAR *, void *))SockParBATMAN_two_player_only}};
+nufpcomjump_s g_unk00935b14[3] = {
+    {"one_player_only",
+     (void (*)(NUFPAR *, void *))SockParBATMAN_one_player_only},
+    {"two_player_only",
+     (void (*)(NUFPAR *, void *))SockParBATMAN_two_player_only}};
 
 // FUNCTION: LEGOBATMAN 0x004159b0
 void FUN_004159b0(NUFPAR *parser, void *ctx) {

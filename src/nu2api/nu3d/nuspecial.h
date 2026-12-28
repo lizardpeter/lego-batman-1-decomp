@@ -137,10 +137,10 @@ struct nuvec4_s;
 // each material. unk<offset> and pad<offset> are not known.
 typedef struct nudisplay_list_s { // size 0x84
   int unk00;
-  int item_count;                 // 0x04
-  nudisplaylistitem_s *items;     // 0x08
-  float *fade_ranges;             // 0x0c
-  unsigned int clip_count;        // 0x10
+  int item_count;             // 0x04
+  nudisplaylistitem_s *items; // 0x08
+  float *fade_ranges;         // 0x0c
+  unsigned int clip_count;    // 0x10
   unsigned char pad14[0x28 - 0x14];
   float *fade_levels;     // 0x28
   float *far_clip_ranges; // 0x2c

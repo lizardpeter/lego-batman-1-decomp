@@ -194,7 +194,6 @@ struct FadeGrpFull {
   f32 fade_range;
 };
 
-
 // GLOBAL: LEGOBATMAN 0x009f7a44
 extern "C" nuvec_s ShadNorm;
 
@@ -202,8 +201,8 @@ extern "C" nuvec_s ShadNorm;
 f32 *FUN_0067b920(f32 *out, void *pos) {
   out[1] = NewShadow((nuvec_s *)pos, 0.0f, 5.0f, 0);
   out[0] = (f32)NuAtan2D(ShadNorm.z, ShadNorm.y);
-  out[2] = -(f32)NuAtan2D(ShadNorm.x, NuFsqrt(ShadNorm.z * ShadNorm.z +
-                                            ShadNorm.y * ShadNorm.y));
+  out[2] = -(f32)NuAtan2D(
+      ShadNorm.x, NuFsqrt(ShadNorm.z * ShadNorm.z + ShadNorm.y * ShadNorm.y));
   return out;
 }
 
@@ -213,8 +212,8 @@ void FUN_0067b9c0(f32 *m) {
   m[13] = NewShadow((nuvec_s *)pos, 0.0f, 5.0f, 0);
   f32 rot[4];
   rot[0] = (f32)NuAtan2D(ShadNorm.z, ShadNorm.y);
-  rot[2] = -(f32)NuAtan2D(ShadNorm.x, NuFsqrt(ShadNorm.z * ShadNorm.z +
-                                            ShadNorm.y * ShadNorm.y));
+  rot[2] = -(f32)NuAtan2D(
+      ShadNorm.x, NuFsqrt(ShadNorm.z * ShadNorm.z + ShadNorm.y * ShadNorm.y));
   f32 saved[4];
   saved[0] = pos[0];
   saved[1] = m[13];
@@ -323,9 +322,12 @@ extern "C" void NuFadeObjUpdateArray(nuvec_s **positions) {
   terrain = TerrainGetCur();
   for (g = 0; g < NuFadeMaxGroupsPC; ++g, ++group) {
     if (group->active) {
-      if ((group->cx - global_camera.mtx.m30) * (group->cx - global_camera.mtx.m30) +
-              (group->cy - global_camera.mtx.m31) * (group->cy - global_camera.mtx.m31) +
-              (group->cz - global_camera.mtx.m32) * (group->cz - global_camera.mtx.m32) <
+      if ((group->cx - global_camera.mtx.m30) *
+                  (group->cx - global_camera.mtx.m30) +
+              (group->cy - global_camera.mtx.m31) *
+                  (group->cy - global_camera.mtx.m31) +
+              (group->cz - global_camera.mtx.m32) *
+                  (group->cz - global_camera.mtx.m32) <
           group->cull_distance_squared) {
         group->in_range = 1;
         if (group->flags) {
@@ -403,10 +405,12 @@ void NuFadeObjDraw(void) {
         continue;
       }
       for (i = 0; i < group->count; ++i, ++matrix) {
-        distance_squared =
-            (matrix->m30 - global_camera.mtx.m30) * (matrix->m30 - global_camera.mtx.m30) +
-            (matrix->m31 - global_camera.mtx.m31) * (matrix->m31 - global_camera.mtx.m31) +
-            (matrix->m32 - global_camera.mtx.m32) * (matrix->m32 - global_camera.mtx.m32);
+        distance_squared = (matrix->m30 - global_camera.mtx.m30) *
+                               (matrix->m30 - global_camera.mtx.m30) +
+                           (matrix->m31 - global_camera.mtx.m31) *
+                               (matrix->m31 - global_camera.mtx.m31) +
+                           (matrix->m32 - global_camera.mtx.m32) *
+                               (matrix->m32 - global_camera.mtx.m32);
         if (distance_squared < far_squared) {
           if (distance_squared < near_squared) {
             matrix->m23 = 0.0f;

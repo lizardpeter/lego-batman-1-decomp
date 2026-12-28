@@ -57,14 +57,15 @@ ActInst *instNuGCutSceneFindActive(char *name);
 /* A locator function by name (CutFindLocatorFunction): reset when its scene
  * restarts, update every frame. */
 typedef struct cut_locator_function_entry_s { // size 0x14
-  char *name;                         // 0x00
-  u32 unknown_04;                     // 0x04
+  char *name;                                 // 0x00
+  u32 unknown_04;                             // 0x04
   void (*reset)(instnugcutscene_s *, cut_load_locator_system_s *,
                 cut_load_locator_instance_s *,
                 cut_load_locator_s *); // 0x08
-  u32 unknown_0c;                    // 0x0c
+  u32 unknown_0c;                      // 0x0c
   void (*update)(instnugcutscene_s *, cut_load_locator_system_s *,
-                 cut_load_locator_instance_s *, cut_load_locator_s *, f32, numtx_s *,
+                 cut_load_locator_instance_s *, cut_load_locator_s *, f32,
+                 numtx_s *,
                  i32); // 0x10
 } CUT_LOCATOR_FUNCTION_ENTRY;
 void Unk_006c9050(CUT_LOCATOR_FUNCTION_ENTRY *functions);

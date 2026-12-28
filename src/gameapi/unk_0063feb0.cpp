@@ -682,9 +682,11 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
             if (other_model != 0) {
               opacity = .25f;
             } else {
-              opacity =
-                  (f32)(NuSinApprox((i32)(g_unk00a95ff0.time_elapsed_mod_seconds * 65536.0)) * .125 +
-                        .375);
+              opacity = (f32)(NuSinApprox(
+                                  (i32)(g_unk00a95ff0.time_elapsed_mod_seconds *
+                                        65536.0)) *
+                                  .125 +
+                              .375);
             }
           }
           if (Collection_Got(id) == 0 || saved != 0) {
@@ -728,7 +730,8 @@ void Collection_Draw(Unk00640b80Collection *collection, f32 x, f32 y, f32 scale,
               opacity = (f32)(opacity * .6660000085830688);
             }
             if ((item->can_buy & 1) == 0 ||
-                !(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, .25f) < 0.125f)) {
+                !(NuFmod(g_unk00a95ff0.time_elapsed_mod_seconds, .25f) <
+                  0.125f)) {
               FUN_0061f8f0(id, 0, px, py, .002f, size, frame, opacity, opacity,
                            1, 0);
             }

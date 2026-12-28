@@ -116,7 +116,9 @@ void instNuGCutSceneResetCamLock(Unk006c9110CutScene *cs) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006c9200
-void Unk_006c9200(f32 *src) { NuMtxCopyInline((f32 *)&(*(numtx_s *)&g_unk00ad75f0), src); }
+void Unk_006c9200(f32 *src) {
+  NuMtxCopyInline((f32 *)&(*(numtx_s *)&g_unk00ad75f0), src);
+}
 
 // FUNCTION: LEGOBATMAN 0x006c9210
 i32 instNuGCutSceneIsFinished(void *cutscene) {
@@ -495,11 +497,6 @@ extern instnugcutscene_s *active_cutscene_instances;
 
 // FUNCTION: LEGOBATMAN 0x006c94f0
 void Unk_006c94f0(void) {}
-
-
-
-
-
 
 // FUNCTION: LEGOBATMAN 0x006c95d0
 i32 instNuGCutSceneAddCamTgt(CsCamOwner *owner, void *target, f32 start_frame,

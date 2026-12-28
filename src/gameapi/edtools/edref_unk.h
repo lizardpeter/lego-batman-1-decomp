@@ -27,8 +27,7 @@ struct EdRefLink {
 
 struct EdRef : EdRefLink { // size 0x28, vtable 0x90af34
   EdRef(char *type_name, char *member_name, i32 offset, i32 member_size,
-        i32 member_attributes, EdControl *member_control,
-        i32 group);
+        i32 member_attributes, EdControl *member_control, i32 group);
   EdRef() {}
   // From the "EdRef" pool.
   static void *operator new(size_t size);

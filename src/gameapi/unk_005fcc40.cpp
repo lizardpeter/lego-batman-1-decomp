@@ -50,7 +50,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // FUNCTION: LEGOBATMAN 0x005fcdd0
 u16 FUN_005fcdd0(f32 cosine) { return 0x4000 - NuASin(cosine); }
 
-
 // FUNCTION: LEGOBATMAN 0x005fcee0
 static void NuMtxSetRotationZInline(f32 *m, i32 a) {
   f32 cosx = NuSinApprox(a + 0x4000);
@@ -159,7 +158,21 @@ extern "C" nuvec_s ShadNorm; // C data in terrain.c (Mac: _ShadNorm)
 
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00962a74
-ZIPUPSTATE_s ZipUp_State_Default = {65535, 65535, 65535, 65535, 65535, 65535, {0.0f, -0.1143f, -0.0859f}, 0.0f, 0.0f, 1.9236159f, 0.251503f, 0.9229f, 0.84f, {1}, -1};
+ZIPUPSTATE_s ZipUp_State_Default = {65535,
+                                    65535,
+                                    65535,
+                                    65535,
+                                    65535,
+                                    65535,
+                                    {0.0f, -0.1143f, -0.0859f},
+                                    0.0f,
+                                    0.0f,
+                                    1.9236159f,
+                                    0.251503f,
+                                    0.9229f,
+                                    0.84f,
+                                    {1},
+                                    -1};
 // GLOBAL: LEGOBATMAN 0x00962aac
 ZIPUPSTATE *ZipUp_State = (ZIPUPSTATE *)&ZipUp_State_Default;
 

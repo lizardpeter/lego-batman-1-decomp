@@ -96,7 +96,6 @@ struct PC_SHADER_PARAMETER_LOCAL { // size 0xc
 
 void SetMatrixValues(i32 first_element, i32 count, const f32 *values);
 
-
 // FUNCTION: LEGOBATMAN 0x00696260
 // from saga-pc nu2api/nushaderobject.cpp
 void PC_SHADER_PARAMETER_LOCAL::SetScalar(f32 value) {
@@ -152,7 +151,6 @@ struct NuShaderObject {                         // size 0x4d8
   struct PC_TEXTURE_RESOURCE *pixel_shader;     // 0x4d0
   u32 stage_flags;                              // 0x4d4
 };
-
 
 // FUNCTION: LEGOBATMAN 0x00696340
 static void SetSamplerAnisotropy(i32 index, i32 **textures, i16 *stage,
@@ -309,7 +307,6 @@ struct Unk006f6410Obj {
   u8 pad76[0xb4 - 0x76];
   Unk006964a0Desc shader; // 0xb4
 };
-
 
 struct NuAngVecUnk {
   i32 x, y, z;
@@ -1201,7 +1198,8 @@ StringBuffer &StringBuffer::FUN_00697bb0(i32 v) {
 }
 
 // GLOBAL: LEGOBATMAN 0x0086f9d0
-extern const i32 g_unk0086f9d0[22] = {-1, 1, 1, 2, 3, 4, 9, 16, 1, 1, 2, 3, 4, 9, 16, 1, 1, -1, -1, -1, -1, -1};
+extern const i32 g_unk0086f9d0[22] = {-1, 1, 1, 2,  3, 4, 9,  16, 1,  1,  2,
+                                      3,  4, 9, 16, 1, 1, -1, -1, -1, -1, -1};
 // GLOBAL: LEGOBATMAN 0x0099ac20
 extern const char *g_unk0099ac20[]; // name per type
 

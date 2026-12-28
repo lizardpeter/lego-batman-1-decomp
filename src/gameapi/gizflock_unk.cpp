@@ -531,7 +531,8 @@ void *GizmoBufferAlloc(VARIPTR *buf, VARIPTR *buf_end, i32 size);
 #include "../nu2api/nufile/nufpar.h"
 
 // GLOBAL: LEGOBATMAN 0x00967db8
-void *g_unk00967db8[3] = {(void *)"anim_speed", (void *)GizFlock_Config_anim_speed};
+void *g_unk00967db8[3] = {(void *)"anim_speed",
+                          (void *)GizFlock_Config_anim_speed};
 
 // FUNCTION: LEGOBATMAN 0x00665f80
 void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
@@ -2924,9 +2925,10 @@ static void FUN_0066ad60(FlockDrawView *f) {
     if ((i16)f->char_id >= 0) {
       if (f->b1d0 & 4) {
         if (f->packets[0].requested_animation_id != g_unk00961adc) {
-          step = NuAnimEndFrame(
-                     (*(FlockCharSys **)&apicharsys)->models[(*(FlockCharSys **)&apicharsys)->model_ids[(i16)f->char_id]]
-                         .animations[g_unk00961adc]) /
+          step = NuAnimEndFrame((*(FlockCharSys **)&apicharsys)
+                                    ->models[(*(FlockCharSys **)&apicharsys)
+                                                 ->model_ids[(i16)f->char_id]]
+                                    .animations[g_unk00961adc]) /
                  6.0;
           acc = 0.0f;
           for (i = 0; i < 5; i++) {
@@ -2938,9 +2940,10 @@ static void FUN_0066ad60(FlockDrawView *f) {
           }
         }
       } else if (f->packets[0].requested_animation_id != g_unk00961a54) {
-        step = NuAnimEndFrame(
-                   (*(FlockCharSys **)&apicharsys)->models[(*(FlockCharSys **)&apicharsys)->model_ids[(i16)f->char_id]]
-                       .animations[g_unk00961a54]) /
+        step = NuAnimEndFrame((*(FlockCharSys **)&apicharsys)
+                                  ->models[(*(FlockCharSys **)&apicharsys)
+                                               ->model_ids[(i16)f->char_id]]
+                                  .animations[g_unk00961a54]) /
                6.0;
         acc = 0.0f;
         for (i = 0; i < 5; i++) {
@@ -2957,9 +2960,11 @@ static void FUN_0066ad60(FlockDrawView *f) {
     per = (i32)f->count / 5;
     pk = &f->packets[0];
     b = 0;
-    UpdateMiniAnimPacket((CHARACTER_MODEL_LAYERS *)&(*(FlockCharSys **)&apicharsys)
-                             ->models[(*(FlockCharSys **)&apicharsys)->model_ids[(i16)f->char_id]],
-                         pk, FRAMETIME * 30.0, 1.0f, FRAMETIME);
+    UpdateMiniAnimPacket(
+        (CHARACTER_MODEL_LAYERS *)&(*(FlockCharSys **)&apicharsys)
+            ->models[(*(FlockCharSys **)&apicharsys)
+                         ->model_ids[(i16)f->char_id]],
+        pk, FRAMETIME * 30.0, 1.0f, FRAMETIME);
     AnimPacket_MiniToFull(pk, &full);
     for (i = 0; i < f->count; i++) {
       if ((f->creatures[i].flags & 1) && !(f->creatures[i].flags & 2)) {
@@ -2971,10 +2976,11 @@ static void FUN_0066ad60(FlockDrawView *f) {
         GameDrawCharacterModel(
             (CHARACTERMODEL_s
                  *)(&(*(FlockCharSys **)&apicharsys)
-                         ->models[(*(FlockCharSys **)&apicharsys)->model_ids[(i16)f->char_id]]),
+                         ->models[(*(FlockCharSys **)&apicharsys)
+                                      ->model_ids[(i16)f->char_id]]),
             &full, &mtx, 0, 0, 0, 0,
-            *(i32 *)(*(u8 **)((*(FlockCharSys **)&apicharsys)->char_data + (i16)f->char_id * 0x48 +
-                              0x24) +
+            *(i32 *)(*(u8 **)((*(FlockCharSys **)&apicharsys)->char_data +
+                              (i16)f->char_id * 0x48 + 0x24) +
                      0x160),
             0);
         if (--per == 0) {
@@ -2983,7 +2989,8 @@ static void FUN_0066ad60(FlockDrawView *f) {
           if (b < 5) {
             UpdateMiniAnimPacket(
                 (CHARACTER_MODEL_LAYERS *)&(*(FlockCharSys **)&apicharsys)
-                    ->models[(*(FlockCharSys **)&apicharsys)->model_ids[(i16)f->char_id]],
+                    ->models[(*(FlockCharSys **)&apicharsys)
+                                 ->model_ids[(i16)f->char_id]],
                 &f->packets[b], FRAMETIME * 30.0, 1.0f, FRAMETIME);
             AnimPacket_MiniToFull(&f->packets[b], &full);
           }
@@ -2994,7 +3001,9 @@ static void FUN_0066ad60(FlockDrawView *f) {
     c = f->creatures;
     p1 = 0;
     p2 = 0;
-    if (((FlockPlayerView *)Player[0]) != 0 && (((FlockPlayerView *)Player[0])->flags & 1) && (((FlockPlayerView *)Player[0])->flags & 0x1000) &&
+    if (((FlockPlayerView *)Player[0]) != 0 &&
+        (((FlockPlayerView *)Player[0])->flags & 1) &&
+        (((FlockPlayerView *)Player[0])->flags & 0x1000) &&
         (((FlockPlayerView *)Player[0])->flags & 0x80))
       p1 = ((FlockPlayerView *)Player[0]);
     if (((FlockPlayerView *)((JObj *)Player[1])) != 0 &&

@@ -283,7 +283,8 @@ i32 Blowup_GetOutput(GIZMO *gizmo, i32 output_index, i32 unused) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00961210
-static char *Blowup_OutputName[4] = {"Blownup", "Punched", "Plugging", "BeenPickedUp"};
+static char *Blowup_OutputName[4] = {"Blownup", "Punched", "Plugging",
+                                     "BeenPickedUp"};
 
 // FUNCTION: LEGOBATMAN 0x005d8c40
 char *Blowup_GetOutputName(GIZMO *gizmo, i32 output_index) {
@@ -770,7 +771,8 @@ extern GAMECAMERA_s *GameCam;
 i32 g_unk00961108 = 60;
 struct ADDPART_s;
 // GLOBAL: LEGOBATMAN 0x00961220
-void (*g_unk00961220)(GIZMOBLOWUP_s *blowup, nuvec_s *position) = (void (*)(GIZMOBLOWUP_s *, nuvec_s *))GizmoBlowUp_PlaySfx;
+void (*g_unk00961220)(GIZMOBLOWUP_s *blowup, nuvec_s *position) =
+    (void (*)(GIZMOBLOWUP_s *, nuvec_s *))GizmoBlowUp_PlaySfx;
 
 // from saga-pc legoapi/gizmoblowups.cpp (GizmoBlowUp_AddEffects)
 // FUNCTION: LEGOBATMAN 0x005d9840
@@ -909,7 +911,6 @@ void EvaluateBlowupAnimToMtx(GIZMOBLOWUP_s *blowup, GIZMOBLOWUPTYPE_s *type,
                              f32 end_frame);
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 i32 IsSfxLooping(i32 sfx);
-
 
 typedef struct BLOWUPHITOBJ_s {
   u8 pad0[0x80];
@@ -1319,11 +1320,16 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
                                             &blowup->mid_position, 60,
                                             FRAMETIME, 0, 0, NULL);
       }
-      if ((*(void (**)(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32, i32))&g_unk00aca000) != NULL && blowup->type->b106 != -1) {
+      if ((*(void (**)(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32,
+                       i32)) &
+           g_unk00aca000) != NULL &&
+          blowup->type->b106 != -1) {
         UNK005EE1A0 *info =
             (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
         if (info != NULL)
-          (*(void (**)(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32, i32))&g_unk00aca000)(0, 0, blowup, info, 1000000000.0f, 0, i);
+          (*(void (**)(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32,
+                       i32)) &
+           g_unk00aca000)(0, 0, blowup, info, 1000000000.0f, 0, i);
         if ((info->flags & 0x20000000000ULL) && blowup->platform_id == -1) {
           f32 r = blowup->fb4 * 0.5f;
           PushAway(&blowup->mid_position, r, NULL, NULL, NULL, NULL, NULL, 3.0f,

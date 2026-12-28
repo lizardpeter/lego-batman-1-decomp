@@ -441,7 +441,6 @@ struct Unk_0052a270_s {
 // FUNCTION: LEGOBATMAN 0x0052a270
 void Unk_0052a270_s::Set(u8 v) { value = v; }
 
-
 // FUNCTION: LEGOBATMAN 0x0052a280
 void CD3DCore::ApplyAspectMode(i32 mode) {
   g_PCSettings.SetWidescreen(mode);
@@ -969,7 +968,6 @@ void CD3DCore::FUN_0052af60() {
 // FUNCTION: LEGOBATMAN 0x0052afb0
 i32 CD3DCore::FUN_0052afb0() { return device->EndScene(); }
 
-
 // FUNCTION: LEGOBATMAN 0x0052afc0
 void CD3DCore::SetDepthSurfaceFrom(PC_EFFECT_SURFACE *holder) {
   if (holder != 0 && holder->surface != 0) {
@@ -1080,7 +1078,6 @@ void CD3DCore::DrawGrid() {
   PCDeviceDrawIndexedPrimitive(4, 0, 0, grid_vertex_count, 0,
                                grid_triangle_count);
 }
-
 
 // FUNCTION: LEGOBATMAN 0x0052b2f0
 void CD3DCore::FUN_0052b2f0(char flag) {
@@ -1706,9 +1703,19 @@ struct Unk52c230Vec4 {
   f32 w;
 };
 // GLOBAL: LEGOBATMAN 0x0094e200
-Unk_0094e200_s g_unk0094e200 = {{0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 128, 63, 0, 0, 0, 191, 0, 0, 0, 63, 0, 0, 0, 191, 0, 0, 128, 63, 0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 0, 191, 0, 0, 128, 63, 0, 0, 0, 63, 0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 128, 63, 0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 0, 63, 0, 0, 128, 63, 0, 0, 0, 191, 0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 128, 63, 0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 0, 63, 0, 0, 128, 63, 0, 0, 0, 63, 0, 0, 0, 191, 0, 0, 0, 63, 0, 0, 128, 63}};
+Unk_0094e200_s g_unk0094e200 = {
+    {0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 128, 63,
+     0, 0, 0, 191, 0, 0, 0, 63,  0, 0, 0, 191, 0, 0, 128, 63,
+     0, 0, 0, 63,  0, 0, 0, 63,  0, 0, 0, 191, 0, 0, 128, 63,
+     0, 0, 0, 63,  0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 128, 63,
+     0, 0, 0, 191, 0, 0, 0, 191, 0, 0, 0, 63,  0, 0, 128, 63,
+     0, 0, 0, 191, 0, 0, 0, 63,  0, 0, 0, 63,  0, 0, 128, 63,
+     0, 0, 0, 63,  0, 0, 0, 63,  0, 0, 0, 63,  0, 0, 128, 63,
+     0, 0, 0, 63,  0, 0, 0, 191, 0, 0, 0, 63,  0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x00866a80
-extern const u16 g_unk00866a80[36] = {0, 1, 2, 2, 3, 0, 3, 2, 6, 6, 7, 3, 7, 6, 5, 5, 4, 7, 4, 5, 1, 1, 0, 4, 1, 5, 6, 6, 2, 1, 4, 0, 3, 3, 7, 4};
+extern const u16 g_unk00866a80[36] = {0, 1, 2, 2, 3, 0, 3, 2, 6, 6, 7, 3,
+                                      7, 6, 5, 5, 4, 7, 4, 5, 1, 1, 0, 4,
+                                      1, 5, 6, 6, 2, 1, 4, 0, 3, 3, 7, 4};
 
 #define D3DC_RELP(r)                                                           \
   if (*(r) != 0) {                                                             \

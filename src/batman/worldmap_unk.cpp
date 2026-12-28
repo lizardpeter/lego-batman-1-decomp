@@ -94,7 +94,8 @@ struct HUBEPISODEINFO_s;
 // GLOBAL: LEGOBATMAN 0x00acb6c8
 extern HUBEPISODEINFO_s *g_unk00acb6c8;
 // GLOBAL: LEGOBATMAN 0x00945e54
-char *g_unk00945e54[7] = {"batmobile", "batboat", "batwing", "twofacevan", "penguinsub", "jokercopter"};
+char *g_unk00945e54[7] = {"batmobile",  "batboat",    "batwing",
+                          "twofacevan", "penguinsub", "jokercopter"};
 
 i32 GetMenuID();
 i32 MenuHasParentWithId(i32 id);
@@ -190,7 +191,8 @@ const WorldMapLocation *WorldMapBase::GetLocationAt(i32 index) const {
 i32 WorldMapBase::GetLocationCount() const { return info.location_count; }
 
 // GLOBAL: LEGOBATMAN 0x00945ec0
-Unk_00945ec0_s g_unk00945ec0 = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
+Unk_00945ec0_s g_unk00945ec0 = {
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 
 // FUNCTION: LEGOBATMAN 0x005185c0
 i32 WorldMapBase::GetCurrentLocationId() const { return info.current_location; }
@@ -316,9 +318,11 @@ f32 g_unk00945f28 = 0.08f;
 // GLOBAL: LEGOBATMAN 0x0085f90c
 extern const f32 g_unk0085f90c = 0.12f;
 // GLOBAL: LEGOBATMAN 0x00945e70
-Unk_00945e70_s g_unk00945e70 = {{0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
+Unk_00945e70_s g_unk00945e70 = {
+    {0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x00945e80
-Unk_00945e80_s g_unk00945e80 = {{0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63}};
+Unk_00945e80_s g_unk00945e80 = {
+    {0, 0, 0, 0, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63}};
 // GLOBAL: LEGOBATMAN 0x00945f2c
 f32 g_unk00945f2c = 0.001f;
 // GLOBAL: LEGOBATMAN 0x00945f30
@@ -400,7 +404,8 @@ void WorldMap ::RenderRedBrickInfo(const VuVec &pos, i32 alt, f32 alpha) {
 }
 
 // GLOBAL: LEGOBATMAN 0x00945f10
-Unk_00945f10_s g_unk00945f10 = {{0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63}};
+Unk_00945f10_s g_unk00945f10 = {
+    {0, 0, 128, 63, 0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 128, 63}};
 
 // FUNCTION: LEGOBATMAN 0x0051af00
 void WorldMap::RenderFadeLayer() {
@@ -829,8 +834,10 @@ void WorldMap::RenderSelectedLocationInfo() {
   RenderRectangle(ref, width, height, color, mtl974, depth);
   depth += 0.05f;
   depth += 0.05f;
-  VuVec half = (*(VuVec *)&g_unk00945e70) * width + (*(VuVec *)&g_unk00945e80) * height;
-  half -= ((*(VuVec *)&g_unk00945e70) + (*(VuVec *)&g_unk00945e80)) * (line * 2.0f);
+  VuVec half =
+      (*(VuVec *)&g_unk00945e70) * width + (*(VuVec *)&g_unk00945e80) * height;
+  half -=
+      ((*(VuVec *)&g_unk00945e70) + (*(VuVec *)&g_unk00945e80)) * (line * 2.0f);
   half.x = half.x / GetDisplayAspectRatio();
   VuVec v[4];
   v[0] = ref - half * 0.5f;
@@ -896,7 +903,8 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0085fb04
 extern const i32 g_unk0085fb04[3] = {0, 10000, -10000};
 // GLOBAL: LEGOBATMAN 0x00945f64
-char *g_unk00945f64[7] = {"dummychar_1", "dummychar_3", "dummychar_5", "dummychar_1", "dummychar_2", "dummychar_3"};
+char *g_unk00945f64[7] = {"dummychar_1", "dummychar_3", "dummychar_5",
+                          "dummychar_1", "dummychar_2", "dummychar_3"};
 i32 Episode_CountOpenAreas(i32 episode, i32 filter);
 
 // FUNCTION: LEGOBATMAN 0x0051b540

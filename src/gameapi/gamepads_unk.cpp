@@ -143,8 +143,6 @@ void EndPerm(void) {
   editbuffer_end.addr = superbuffer_end.addr - (u32)EDITBUFFERENDSIZE;
 }
 
-
-
 // FUNCTION: LEGOBATMAN 0x0059f030
 void SetupWorldBuffers(i32 size, i32 mode) {
   if (size <= 0x100000) {
@@ -155,11 +153,12 @@ void SetupWorldBuffers(i32 size, i32 mode) {
   WorldInfo[0].buf100.addr = end;
   WorldInfo[0].buf104.addr = end;
   if (mode == 1) {
-    WorldInfo[1].buf104.addr = WorldInfo[1].buf100.addr = WorldInfo[0].bufEnd108.addr =
-        WorldInfo[1].bufEnd108.addr;
+    WorldInfo[1].buf104.addr = WorldInfo[1].buf100.addr =
+        WorldInfo[0].bufEnd108.addr = WorldInfo[1].bufEnd108.addr;
   } else {
-    WorldInfo[1].buf104.addr = WorldInfo[1].buf100.addr = WorldInfo[0].bufEnd108.addr =
-        ((WorldInfo[1].bufEnd108.addr - end) >> 1) + end;
+    WorldInfo[1].buf104.addr = WorldInfo[1].buf100.addr =
+        WorldInfo[0].bufEnd108.addr =
+            ((WorldInfo[1].bufEnd108.addr - end) >> 1) + end;
   }
 }
 
@@ -327,7 +326,6 @@ extern GameObject_s *Player[8];
 
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 
-
 struct GAMEAUDIO {
   i32 (*override_footstep_fn)(GameObject_s *, i32);
   i32 (*check_reverb_fn)(void);
@@ -355,7 +353,8 @@ i32 GameAudio_GetPlrSfxBits(void *object_ptr) {
 // FUNCTION: LEGOBATMAN 0x0059f190
 void GameAudio_Reset() {
   GameAudio = &(*(GAMEAUDIO *)&g_unk00a95908);
-  memset(&(*(GAMEAUDIO *)&g_unk00a95908), 0, sizeof((*(GAMEAUDIO *)&g_unk00a95908)));
+  memset(&(*(GAMEAUDIO *)&g_unk00a95908), 0,
+         sizeof((*(GAMEAUDIO *)&g_unk00a95908)));
   for (i32 i = 0; i < 201; ++i) {
     (*(GAMEAUDIO *)&g_unk00a95908).sfx_ids[i] = -1;
   }
@@ -471,8 +470,6 @@ f32 GameGetMusicVolume(OPTIONSSAVE_s *options) {
   return volume * ((f32)options->b6 / 10.0f);
 }
 
-
-
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 struct LEVELDATA_s;
@@ -504,7 +501,6 @@ void ResetLevSfx(WORLDINFO_s *world) {
   }
   world->level_sfx_count = 0;
 }
-
 
 // FUNCTION: LEGOBATMAN 0x0059f4e0
 void AddLevSfx(WORLDINFO_s *world, nuvec_s *position, char *name, i32 sfx) {
@@ -1879,11 +1875,11 @@ void DoInput(WORLDINFO_s *world) {
         world->current_level == TITLES_LDATA) {
       continue;
     }
-    if (Paused == 0 &&
-        GameMenu[GameMenuLevel].menu == -1 &&
+    if (Paused == 0 && GameMenu[GameMenuLevel].menu == -1 &&
         g_unk00acb788 == 0 && CUTSTOPGAME == 0 && MiniCutCam == 0 &&
         memcard_autosavestarted == 0 && !(memcard_autosavepostdelay > 0.0f) &&
-        !(memcard_autosavepredelay > 0.0f) && ((u32)GameTimer.update_count) > 0) {
+        !(memcard_autosavepredelay > 0.0f) &&
+        ((u32)GameTimer.update_count) > 0) {
       PauseGame(player->gamepad - GamePad);
       changed = 1;
     } else if ((Paused != 0 || NetPaused != 0) &&

@@ -716,7 +716,6 @@ struct Part8380 {
 struct PART_s;
 extern PART_s *Part;
 
-
 // FUNCTION: LEGOBATMAN 0x005f7d00
 i32 PartDraw_Flickerer(PART_s *part) {
   i32 result = 1;
@@ -1204,7 +1203,6 @@ AREADATA *Area_FindByName(char *name, i32 *indexDest) {
   return 0;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x005fb0e0
 void Areas_FixUp(AREAFIXUP *fixup) {
   if (fixup != 0) {
@@ -1685,22 +1683,28 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
         continue;
       }
       if (NuStrICmp(fp->word_buf, "story_only") == 0) {
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].story = 1;
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].freeplay = 0;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .story = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .freeplay = 0;
         if (NuFParGetWord(fp) == 0) {
           continue;
         }
         goto found_word;
       }
       if (NuStrICmp(fp->word_buf, "freeplay_only") == 0) {
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].story = 0;
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].freeplay = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .story = 0;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .freeplay = 1;
         if (NuFParGetWord(fp) == 0) {
           continue;
         }
       } else {
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].story = 1;
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].freeplay = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .story = 1;
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .freeplay = 1;
       }
     found_word:
       Level_FindByName(fp->word_buf, &level_index);
@@ -1708,18 +1712,25 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
         continue;
       }
       for (index = 0; index < LevelLoadCount; ++index) {
-        if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].level == level_index &&
+        if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].level ==
+                level_index &&
             ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].story ==
-                ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].story &&
-            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index].freeplay ==
-                ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].freeplay) {
+                ((AreaLevelLoad *)((
+                    LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+                    .story &&
+            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[index]
+                    .freeplay ==
+                ((AreaLevelLoad *)((
+                    LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+                    .freeplay) {
           break;
         }
       }
       if (index != LevelLoadCount) {
         continue;
       }
-      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].level = (i16)level_index;
+      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+          .level = (i16)level_index;
       if (NuFParGetWord(fp) == 0) {
         continue;
       }
@@ -1727,18 +1738,23 @@ void Area_Configure(i32 area, i32 param, AreaExtraModel *models, i16 *s) {
       if (level_index == -1 || LDataList[level_index].area_index != area) {
         continue;
       }
-      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].first = (i16)level_index;
-      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].second = -1;
+      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+          .first = (i16)level_index;
+      ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+          .second = -1;
       if (NuFParGetWord(fp) != 0) {
         Level_FindByName(fp->word_buf, &level_index);
         if (level_index != -1 && LDataList[level_index].area_index == area) {
-          ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].second =
-              (i16)level_index;
+          ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+              .second = (i16)level_index;
         }
       }
-      if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].second == -1) {
-        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].second =
-            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount].first;
+      if (((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+              .second == -1) {
+        ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+            .second =
+            ((AreaLevelLoad *)((LevelLoad_unk *)&g_unk00aca210))[LevelLoadCount]
+                .first;
       }
       ++LevelLoadCount;
     } else if (area != -1 && NuStrICmp(fp->word_buf, "music") == 0) {

@@ -35,7 +35,8 @@ struct Item {
 
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00965a18
-SUITTYPE g_itemTable_Default[1] = {{"?", "?", "?", 0, 0, 0, {63, 63}, 0, {0}, 0, {0}, 0, 0, -1, -1}};
+SUITTYPE g_itemTable_Default[1] = {
+    {"?", "?", "?", 0, 0, 0, {63, 63}, 0, {0}, 0, {0}, 0, 0, -1, -1}};
 // Made-up name.
 // GLOBAL: LEGOBATMAN 0x00965a68
 ItemTable g_itemTable_Default_965a68 = {(char *)g_itemTable_Default, 1};

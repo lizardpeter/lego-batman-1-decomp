@@ -559,8 +559,9 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if (!(obstacle->flags90 & 1)) {
         OBSTACLETRIGGER *trigger = GizObstacle_Triggers;
         for (i32 i = 0; i < GizObstacle_TriggerCount; i++, trigger++) {
-          if ((*(i32 (**)(GIZOBSTACLE *ob, char *o, i32 z))&g_unk00ab06d8) &&
-              (*(i32 (**)(GIZOBSTACLE *ob, char *o, i32 z))&g_unk00ab06d8)(obstacle, 0, (i32)&trigger->type)) {
+          if ((*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) & g_unk00ab06d8) &&
+              (*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) &
+               g_unk00ab06d8)(obstacle, 0, (i32)&trigger->type)) {
             continue;
           }
           dist = NuVecDistSqr(&obstacle->position2, trigger->pos, 0);
@@ -610,7 +611,9 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if ((d & 8) && !(*(u32 *)(*(char **)(o + 0x54) + 4) & 0x2000)) {
         continue;
       }
-      if ((*(i32 (**)(GIZOBSTACLE *ob, char *o, i32 z))&g_unk00ab06d8) && (*(i32 (**)(GIZOBSTACLE *ob, char *o, i32 z))&g_unk00ab06d8)(obstacle, o, 0)) {
+      if ((*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) & g_unk00ab06d8) &&
+          (*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) &
+           g_unk00ab06d8)(obstacle, o, 0)) {
         continue;
       }
       u8 bt = obstacle->mode;
@@ -826,7 +829,15 @@ void GizObstacle_ShakeUnk005b8370(void) {
 
 void FUN_005b9c80(GIZOBSTACLE *obstacle);
 // GLOBAL: LEGOBATMAN 0x0095ff68
-void (*GizObstacleUpdateFns[9])(GIZOBSTACLE *obstacle) = {(void (*)(GIZOBSTACLE_s *))FUN_005b9c80, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_NoTrigger, (void (*)(GIZOBSTACLE_s *))Unk_005b8350, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity, (void (*)(GIZOBSTACLE_s *))Unk_005b8360};
+void (*GizObstacleUpdateFns[9])(GIZOBSTACLE *obstacle) = {
+    (void (*)(GIZOBSTACLE_s *))FUN_005b9c80,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_NoTrigger,
+    (void (*)(GIZOBSTACLE_s *))Unk_005b8350,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity,
+    (void (*)(GIZOBSTACLE_s *))GizObstacleUpdate_Proximity,
+    (void (*)(GIZOBSTACLE_s *))Unk_005b8360};
 // GLOBAL: LEGOBATMAN 0x0095fd20
 extern nuvec_s v010;
 extern i32 obstacle_gizmotype_id;

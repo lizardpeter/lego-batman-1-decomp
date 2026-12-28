@@ -21,7 +21,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // matched.
 void Unk_InlineUser_0069cae0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
-
 struct ShaderParamTableView {
   u8 pad0[0x130];
   i16 water_register; // 0x130: params[23]
@@ -208,7 +207,6 @@ i32 ShaderLexicalSlice::AsInteger(i32 skipped_prefix) {
 #define SHADER_CHAR_DIGIT 0x2
 
 #define SHADER_CHAR_IDENTIFIER 0x1 /* letters and '_' */
-
 
 static inline bool IsDigitChar(char c) {
   return (ShaderLexicalClasses[(u8)c] & SHADER_CHAR_DIGIT) != 0;

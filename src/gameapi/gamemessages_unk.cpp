@@ -421,7 +421,6 @@ DETONATORSYS_s *Detonator;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 
-
 // GLOBAL: LEGOBATMAN 0x00abe2f8
 extern GAMEMESSAGE_s GameMsgs[128];
 
@@ -1128,7 +1127,8 @@ static void Unk_005d5e80(Unk5d6000Det *d, void *hit) {
     d->spline = (Unk5d6000Spl *)hit;
     FUN_0065f200(hit, (nuvec_s *)d, 0, 0, 0, 0, &d->f58, &dist);
     d->b3 = d->f58 >= 0.5f ? 1 : 0;
-    if (((DetDrawWorld *)WORLD)->f12c == ((i32)g_unk009ca80c) && (d->flags & 8)) {
+    if (((DetDrawWorld *)WORLD)->f12c == ((i32)g_unk009ca80c) &&
+        (d->flags & 8)) {
       d->spline = 0;
       return;
     }
@@ -1422,7 +1422,8 @@ void FUN_005d6870() {
           NuMtxRotateZ((numtx_s *)mtx, *(u16 *)((u8 *)d + 0x2e));
           NuMtxRotateX((numtx_s *)mtx, *(u16 *)((u8 *)d + 0x2a));
           NuMtxTranslate((numtx_s *)mtx, (nuvec_s *)d);
-          NuSpecialDrawAt((nuhspecial_s *)&((DetDrawWorld *)WORLD)->specials[(i16)Detonator->bombs[d->pad28].u0a],
+          NuSpecialDrawAt((nuhspecial_s *)&((DetDrawWorld *)WORLD)
+                              ->specials[(i16)Detonator->bombs[d->pad28].u0a],
                           (numtx_s *)mtx);
           NuMtxPreTranslate((numtx_s *)mtx,
                             (nuvec_s *)&Detonator->bombs[d->pad28].v10);
@@ -1434,8 +1435,9 @@ void FUN_005d6870() {
           u16 l = Detonator->bombs[d->pad28].light;
           if (l != 0xffff) {
             if (((DetDrawWorld *)WORLD)->specials[(i16)l].fe != 0) {
-              u8 c = NuSpecialDrawAt((nuhspecial_s *)&((DetDrawWorld *)WORLD)->specials[(i16)l],
-                                     (numtx_s *)mtx);
+              u8 c = NuSpecialDrawAt(
+                  (nuhspecial_s *)&((DetDrawWorld *)WORLD)->specials[(i16)l],
+                  (numtx_s *)mtx);
               ((DetDrawFlags *)&d->flags)->drawn = c;
               i16 sfx = Detonator->bombs[d->pad28].u22;
               if (sfx >= 0)
@@ -1448,8 +1450,9 @@ void FUN_005d6870() {
           u16 l = Detonator->bombs[d->pad28].u0e;
           if (l != 0xffff) {
             if (((DetDrawWorld *)WORLD)->specials[(i16)l].fe != 0) {
-              u8 c = NuSpecialDrawAt((nuhspecial_s *)&((DetDrawWorld *)WORLD)->specials[(i16)l],
-                                     (numtx_s *)mtx);
+              u8 c = NuSpecialDrawAt(
+                  (nuhspecial_s *)&((DetDrawWorld *)WORLD)->specials[(i16)l],
+                  (numtx_s *)mtx);
               ((DetDrawFlags *)&d->flags)->drawn = c;
             }
           }
@@ -1961,4 +1964,3 @@ i32 Unk_005d7750(GameObject_s *owner) {
   }
   return 0;
 }
-

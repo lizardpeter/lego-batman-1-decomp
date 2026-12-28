@@ -567,7 +567,6 @@ struct Unk0040eee0Obj {
 };
 extern f32 FRAMETIME;
 
-
 struct Unk40e510Slot {
   char *ptr;
   u8 kind;
@@ -1054,7 +1053,6 @@ void SelectModeValues(i32 mode, i16 *a, i16 *b) {
     }
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x0040f3a0
 void Unk0040f3a0(i32 mode, i32 *a, i32 *b, i32 *c, char *name) {

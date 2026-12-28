@@ -182,7 +182,6 @@ Mtx00671fe0 *Mtx00671fe0::FUN_00671fe0(f32 *src) {
   return this;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x00671ff0
 static i32 Customise_FindLetter(char character) {
   i32 letter;
@@ -250,7 +249,15 @@ struct NameFlag00672220 {
 };
 
 // GLOBAL: LEGOBATMAN 0x009685a8
-NameFlag00672220 g_nameFlags00672220[10] = {{"bountyhunter", 0x1000000}, {"combat_roll", 0, 0x40000000}, {"zipup", 0x100000}, {"jedi", 8}, {"sith", 12, 2}, {"blaster", 0x100080, 0x40000000}, {"alreadygothat", 0, 16}, {"stormtrooperhelmet", 0, 0x40000}, {"batarang", 0, 0x20000000}};
+NameFlag00672220 g_nameFlags00672220[10] = {{"bountyhunter", 0x1000000},
+                                            {"combat_roll", 0, 0x40000000},
+                                            {"zipup", 0x100000},
+                                            {"jedi", 8},
+                                            {"sith", 12, 2},
+                                            {"blaster", 0x100080, 0x40000000},
+                                            {"alreadygothat", 0, 16},
+                                            {"stormtrooperhelmet", 0, 0x40000},
+                                            {"batarang", 0, 0x20000000}};
 
 struct Obj00672220 {
   char pad0[0x910];
@@ -537,7 +544,6 @@ char *CustomiserInternal::MenuGetItemName(MenuItemType type) {
   return "!UNKNOWN!";
 }
 
-
 struct Unk672870Vec {
   f32 x, y, z, w;
 };
@@ -605,8 +611,8 @@ void CustomiserInternal::MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value,
     p.x = pos->x + d.x;
     p.y = d.y + pos->y;
     p.z = pos->z + d.z;
-    AddGameMessage(g_unk00936e6c[0], (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255, 255,
-                   0x87, 0.0f);
+    AddGameMessage(g_unk00936e6c[0], (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255,
+                   255, 0x87, 0.0f);
     Unk672870Vec q;
     q.x = pos->x - d.x;
     q.y = pos->y - d.y;
@@ -615,8 +621,8 @@ void CustomiserInternal::MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value,
     p.y = q.y;
     p.z = q.z;
     p.w = q.w;
-    AddGameMessage(g_unk00936e6c[1], (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255, 255,
-                   0x87, 0.0f);
+    AddGameMessage(g_unk00936e6c[1], (nuvec_s *)&p, 0.75f, 0, 0.75f, 255, 255,
+                   255, 0x87, 0.0f);
   }
 }
 
@@ -1147,10 +1153,10 @@ void CustomiserInternal::MenuDrawNames() {
         c[0] = ((char *)Unk_0060ff90(pl, 0))[0x18 + ci];
         if (ci == f2c[pl]) {
           u32 sh = menu_flash != 0 ? 0xff - 0x40 : 0xff;
-          SmartTextEx(g_unk00936e6c[0], cx, sy + 0.075f, 1.0f, sc, sc, sc, align,
-                      sh, sh, sh, 1.0f, 1, 0, 0, 0x80);
-          SmartTextEx(g_unk00936e6c[1], cx, sy - 0.075f, 1.0f, sc, sc, sc, align,
-                      sh, sh, sh, 1.0f, 1, 0, 0, 0x80);
+          SmartTextEx(g_unk00936e6c[0], cx, sy + 0.075f, 1.0f, sc, sc, sc,
+                      align, sh, sh, sh, 1.0f, 1, 0, 0, 0x80);
+          SmartTextEx(g_unk00936e6c[1], cx, sy - 0.075f, 1.0f, sc, sc, sc,
+                      align, sh, sh, sh, 1.0f, 1, 0, 0, 0x80);
         } else if (ci > f2c[pl] && ci >= last && c[0] == ' ') {
           c[0] = '.';
         }
@@ -1423,9 +1429,9 @@ extern i32 GAMEPAD_DRIGHT;
 extern i32 g_unk0095f778;
 extern i32 g_unk0095f77c;
 
-
 static __inline i32 Unk_Slot00674420(i32 k, i32 solo) {
-  if ((!HubFreePlayModel.active[0] || !HubFreePlayModel.active[1]) && solo != 0) {
+  if ((!HubFreePlayModel.active[0] || !HubFreePlayModel.active[1]) &&
+      solo != 0) {
     return (k + 1) % 2;
   }
   return k;

@@ -25,8 +25,6 @@ struct CHARCONFIG_RUNTIME_s {
   u8 security_access; // 0x235
 };
 
-
-
 // FUNCTION: LEGOBATMAN 0x0041d020
 void CC_variant(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0) {

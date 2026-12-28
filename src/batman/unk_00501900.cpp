@@ -87,7 +87,8 @@ void Cathedral_A_Reset(WORLDINFO_s *world) {
   for (i32 i = 0; i < 2; i++) {
     if (((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i] != 0) {
       GizmoActivate((GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
-                    (GIZMO_s *)((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i], 0, 1);
+                    (GIZMO_s *)((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i],
+                    0, 1);
     }
   }
   g_unk009c9fd0.f_0_2[0] = GetNamedGameObject(
@@ -105,10 +106,12 @@ void Unk00501a40(Unk00501a40Obj *obj, i32) {
     if (((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i] != 0 &&
         ((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i]->first == v) {
       GizmoActivate((GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
-                    (GIZMO_s *)((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i], 1, 1);
+                    (GIZMO_s *)((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i],
+                    1, 1);
       GizmoBlowupBlowup(
-          (GIZMOBLOWUP_s *)((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i]->first, 1,
-          -1, 1, 0, 1);
+          (GIZMOBLOWUP_s *)((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i]
+              ->first,
+          1, -1, 1, 0, 1);
       if (g_unk009c9fd0.f_0_2[i] != 0) {
         KillParts((GameObject_s *)g_unk009c9fd0.f_0_2[i], -1, -1, 1, 0.0f, 0, 0,
                   0.0f);
@@ -140,10 +143,10 @@ struct WORLDINFO_s {
 
 // FUNCTION: LEGOBATMAN 0x00501b80
 void Cathedral_C_Reset(WORLDINFO_s *world) {
-  g_fa0.f_0[0] = (GIZOBSTACLE_s *)GizObstacle_FindByName(world->giz_obstacle_sys,
-                                                  "BELL_L_RING");
-  g_fa0.f_0[1] = (GIZOBSTACLE_s *)GizObstacle_FindByName(world->giz_obstacle_sys,
-                                                  "BELL_R_RING");
+  g_fa0.f_0[0] = (GIZOBSTACLE_s *)GizObstacle_FindByName(
+      world->giz_obstacle_sys, "BELL_L_RING");
+  g_fa0.f_0[1] = (GIZOBSTACLE_s *)GizObstacle_FindByName(
+      world->giz_obstacle_sys, "BELL_R_RING");
 }
 
 // FUNCTION: LEGOBATMAN 0x00501bd0
@@ -213,7 +216,10 @@ struct Unk00501c60Player {
   nuvec_s v19c;
 };
 // GLOBAL: LEGOBATMAN 0x00945394
-nuvec_s g_unk00945394[4] = {{-1.3f, 1.6f, 6.4f}, {-1.3f, 1.6f, 10.0f}, {3.4f, 1.6f, 6.4f}, {-6.0f, 1.6f, 6.4f}};
+nuvec_s g_unk00945394[4] = {{-1.3f, 1.6f, 6.4f},
+                            {-1.3f, 1.6f, 10.0f},
+                            {3.4f, 1.6f, 6.4f},
+                            {-6.0f, 1.6f, 6.4f}};
 // GLOBAL: LEGOBATMAN 0x009ce790
 static nuvec_s g_unk009ce790;
 // GLOBAL: LEGOBATMAN 0x009ce78c

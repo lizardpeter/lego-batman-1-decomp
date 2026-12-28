@@ -1330,7 +1330,6 @@ ParseNode *ParseNode::AddNode(ParseNodeSource *a) {
   return n;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x00592870
 ParseNode::ParseNode(ParseNodeSource *p) {
   head = 0;

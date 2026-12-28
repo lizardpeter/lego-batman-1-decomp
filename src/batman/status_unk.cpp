@@ -1138,13 +1138,13 @@ void BonusWin_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
                   0.7f, second != 0 ? 8 : 2, 0, 255, 0, 0.35f, 1, 0, 0,
                   opacity);
     }
-    FUN_004de370(STATSPOSY, g_unk00ad18a8.f_b0[0], g_unk00ad18a8.f_b0[1], g_unk00ad12a4,
-                 g_unk00ab0878);
+    FUN_004de370(STATSPOSY, g_unk00ad18a8.f_b0[0], g_unk00ad18a8.f_b0[1],
+                 g_unk00ad12a4, g_unk00ab0878);
   } else if (stage->shown != 0) {
     f32 alpha = StatusFinishedAlpha(packet);
     if (packet->stage->type != 0x19) {
-      FUN_004de370(STATSPOSY, g_unk00ad18a8.f_b0[0], g_unk00ad18a8.f_b0[1], alpha,
-                   g_unk00ab0878);
+      FUN_004de370(STATSPOSY, g_unk00ad18a8.f_b0[0], g_unk00ad18a8.f_b0[1],
+                   alpha, g_unk00ab0878);
     }
   }
 }
@@ -1209,7 +1209,6 @@ void FUN_004818e0(STATUS_STAGE_s *s, Unk4818e0Player *p, f32 dt) {
     return;
   }
 }
-
 
 // FUNCTION: LEGOBATMAN 0x00481a70
 void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
@@ -1475,7 +1474,63 @@ struct Unk4818e0Player;
 void FUN_004818e0(STATUS_STAGE_s *s, Unk4818e0Player *p, f32 dt);
 void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
 // GLOBAL: LEGOBATMAN 0x0093d7b0
-STATUS_STAGE_s dat_0093d7b0[23] = {{FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 13, 3, "status_01"}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047be50, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047bae0, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047bad0, 18, 4, "status_02"}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047ea60, FUN_0047e7a0, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047e790, 5, 5, "status_03"}, {FUN_0047f9b0, FUN_0047f770, FUN_0047f700, 35, 6, "status_04"}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047c860, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047c410, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047c3c0, 3, 7, "status_05"}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))TrueHero_Draw, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))TrueHero_Update, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_00478f30, 1, 8, "status_06"}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))TrueHero_Draw, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))TrueHero_Update, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_00478f30, 2, 3, "status_07"}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047ae20, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))MiniKit_Update, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047a600, 4, 4, "status_08"}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047b790, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047b660, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047b640, 17, 5, "status_09"}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047d990, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047d2a0, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047d280, 19, 6, "status_01"}, {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 8, 7, "status_02"}, {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 14, 8, "status_03"}, {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 23, 3, "status_04"}, {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 26, 4, "status_05"}, {FUN_00480f10, FUN_00480dc0, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))Unk_00480db0, 22, 5, "status_06"}, {BonusWin_Draw, BonusWin_Update, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))Unk_004812f0, 20, 6, "status_04"}, {FUN_004811a0, BonusTime_Update, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))Unk_00481060, 21, 65535}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047e300, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047e030, 0, 9, 6, "status_07"}, {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047e300, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047e030, 0, 9, 6, "status_07"}, {0, FUN_00481860, 0, 10, 65535}, {0, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_004818e0, 0, 11, 65535}, {0, FUN_00481a70, 0, 12, 65535}, {0, 0, 0, -1, 65535}};
+STATUS_STAGE_s dat_0093d7b0[23] = {
+    {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 13, 3, "status_01"},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047be50,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047bae0,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047bad0, 18, 4,
+     "status_02"},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047ea60,
+     FUN_0047e7a0, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047e790,
+     5, 5, "status_03"},
+    {FUN_0047f9b0, FUN_0047f770, FUN_0047f700, 35, 6, "status_04"},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047c860,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047c410,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047c3c0, 3, 7,
+     "status_05"},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))TrueHero_Draw,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))TrueHero_Update,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_00478f30, 1, 8,
+     "status_06"},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))TrueHero_Draw,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))TrueHero_Update,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_00478f30, 2, 3,
+     "status_07"},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047ae20,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))MiniKit_Update,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047a600, 4, 4,
+     "status_08"},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047b790,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047b660,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047b640, 17, 5,
+     "status_09"},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047d990,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047d2a0,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047d280, 19, 6,
+     "status_01"},
+    {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 8, 7, "status_02"},
+    {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 14, 8, "status_03"},
+    {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 23, 3, "status_04"},
+    {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 26, 4, "status_05"},
+    {FUN_00480f10, FUN_00480dc0,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))Unk_00480db0, 22, 5,
+     "status_06"},
+    {BonusWin_Draw, BonusWin_Update,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))Unk_004812f0, 20, 6,
+     "status_04"},
+    {FUN_004811a0, BonusTime_Update,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))Unk_00481060, 21, 65535},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047e300,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047e030, 0, 9, 6,
+     "status_07"},
+    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047e300,
+     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047e030, 0, 9, 6,
+     "status_07"},
+    {0, FUN_00481860, 0, 10, 65535},
+    {0, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_004818e0, 0, 11,
+     65535},
+    {0, FUN_00481a70, 0, 12, 65535},
+    {0, 0, 0, -1, 65535}};
 f32 g_unk0093d774 = 2.3f;
 f32 g_unk0093d778 = 2.3f;
 f32 g_unk009c61ec;
@@ -1955,7 +2010,8 @@ void TrueHero_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
     break;
   case 9:
     stage->timer += dt;
-    if (stage->timer >= 0.0f && stage->timer < 1.0f && stage->duration == 1.0f) {
+    if (stage->timer >= 0.0f && stage->timer < 1.0f &&
+        stage->duration == 1.0f) {
       g_unk009c61fc += (u16)(dt * 65536.0 * 4.0);
       g_unk00ad1280 = 1.0f;
     } else if (stage->duration == 2.0f) {
@@ -2108,11 +2164,11 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
     break;
   case 1:
     bar_alpha =
-        (f32)(1.0 -
-              (NuSinApprox(0x4000 - (i32)(NuFdiv(stage->timer, stage->duration) *
-                                          -32768.0)) +
-               1.0) *
-                  0.5);
+        (f32)(1.0 - (NuSinApprox(0x4000 -
+                                 (i32)(NuFdiv(stage->timer, stage->duration) *
+                                       -32768.0)) +
+                     1.0) *
+                        0.5);
     percent_angle = g_unk009c61fc;
     mode_angle = 0;
     title_angle = 0;
@@ -2209,8 +2265,8 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
     title_alpha = 1.0f;
     percent_alpha =
         (f32)(1.0 -
-              (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration *
-                                                 -32768.0)) +
+              (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer /
+                                                 stage->duration * -32768.0)) +
                       1.0) *
                          0.5));
     break;
@@ -2236,7 +2292,8 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
     title_scale = 1.0f;
     if (stage->duration > 1.0f &&
         stage->timer > stage->duration - g_unk00966b48) {
-      extra = (stage->timer - (stage->duration - g_unk00966b48)) / g_unk00966b48;
+      extra =
+          (stage->timer - (stage->duration - g_unk00966b48)) / g_unk00966b48;
     } else {
       extra = 0.0f;
     }
@@ -2643,8 +2700,7 @@ void FUN_0047ae20(STATUS_STAGE_s *ctx, Unk47e300Player *player, f32 x) {
     u32 colour = ((u32)(u8)(i32)(a * 255.0) << 24) |
                  ((u32)(u8)g_unk00ad1a08 << 16) |
                  ((u32)(u8)g_unk00966b5c << 8) | (u8)g_unk00966b58;
-    FUN_0064c5d0("?", idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour,
-                 idx);
+    FUN_0064c5d0("?", idx, 0.0f, 0.0f, (f32)(c * (f64)1.2f), colour, idx);
     return;
   }
   if (ctx->state < 5 || ctx->timer < ctx->duration) {
@@ -2871,10 +2927,10 @@ void FUN_0047be50(STATUS_STAGE_s *stage, Unk47be50Packet *packet, i32 current) {
   switch (stage->state) {
   case 1:
     brick_scale =
-        1.0 -
-        (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) +
-         1.0) *
-            0.5;
+        1.0 - (NuSinApprox(0x4000 -
+                           (i32)(stage->timer / stage->duration * -32768.0)) +
+               1.0) *
+                  0.5;
     title_angle = 0;
     cheat_angle = 0;
     cheat_alpha = 0.0f;
@@ -2884,10 +2940,10 @@ void FUN_0047be50(STATUS_STAGE_s *stage, Unk47be50Packet *packet, i32 current) {
     break;
   case 2:
     cheat_alpha =
-        1.0 -
-        (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) +
-         1.0) *
-            0.5;
+        1.0 - (NuSinApprox(0x4000 -
+                           (i32)(stage->timer / stage->duration * -32768.0)) +
+               1.0) *
+                  0.5;
     cheat_angle = g_unk009c61fc;
     title_angle = 0;
     cheat_scale = cheat_alpha;
@@ -2906,10 +2962,10 @@ void FUN_0047be50(STATUS_STAGE_s *stage, Unk47be50Packet *packet, i32 current) {
     cheat_alpha = 1.0f;
     cheat_scale = 1.0f;
     title_alpha =
-        1.0 -
-        (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) +
-         1.0) *
-            0.5;
+        1.0 - (NuSinApprox(0x4000 -
+                           (i32)(stage->timer / stage->duration * -32768.0)) +
+               1.0) *
+                  0.5;
     cheat_angle = 0;
     title_angle = (u16)-g_unk009c61fc;
     title_scale = title_alpha;
@@ -2935,8 +2991,8 @@ void FUN_0047be50(STATUS_STAGE_s *stage, Unk47be50Packet *packet, i32 current) {
     break;
   case 7:
     title_alpha =
-        1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration *
-                                                 -32768.0)) +
+        1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer /
+                                                 stage->duration * -32768.0)) +
                       1.0) *
                          0.5);
     cheat_angle = g_unk009c61fc;
@@ -2953,7 +3009,8 @@ void FUN_0047be50(STATUS_STAGE_s *stage, Unk47be50Packet *packet, i32 current) {
       ((u32)(cheat_alpha * 255.0) << 24) | ((u32)(u8)g_unk00ad1a08 << 16) |
           ((u32)(u8)g_unk00966b5c << 8) | (u8)g_unk00966b58,
       0);
-  u16 rotation = (u16)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
+  u16 rotation =
+      (u16)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
   DrawPanel3DObjectNoAlpha(
       0.0f, 0.0f, kPanelZ, brick_scale, brick_scale, brick_scale,
       (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,
@@ -3142,19 +3199,19 @@ void FUN_0047c860(STATUS_STAGE_s *stage, Unk47c860Player *packet, i32 current) {
   case 1:
     if (stage->timer < 0.5f) {
       total_scale =
-          1.0 -
-          (NuSinApprox(0x4000 - (i32)((stage->timer + stage->timer) * -32768.0)) +
-           1.0) *
-              0.5;
+          1.0 - (NuSinApprox(0x4000 -
+                             (i32)((stage->timer + stage->timer) * -32768.0)) +
+                 1.0) *
+                    0.5;
       title_angle = g_unk009c61fc;
       players_scale = 0.0f;
     } else if (stage->timer < 1.0f) {
       total_scale = 1.0f;
       players_scale =
-          1.0 -
-          (NuSinApprox(0x4000 - (i32)(((stage->timer - 0.5) * 2.0) * -32768.0)) +
-           1.0) *
-              0.5;
+          1.0 - (NuSinApprox(0x4000 -
+                             (i32)(((stage->timer - 0.5) * 2.0) * -32768.0)) +
+                 1.0) *
+                    0.5;
       title_angle = 0;
     } else {
       total_scale = 1.0f;
@@ -3185,8 +3242,8 @@ void FUN_0047c860(STATUS_STAGE_s *stage, Unk47c860Player *packet, i32 current) {
     title_alpha = 1.0f - stage->timer;
     players_scale =
         1.0 -
-        (NuSinApprox(0x4000 -
-                     (i32)((1.0f - stage->timer / stage->duration) * -32768.0)) +
+        (NuSinApprox(0x4000 - (i32)((1.0f - stage->timer / stage->duration) *
+                                    -32768.0)) +
          1.0) *
             0.5;
     total_scale = players_scale;
@@ -3455,10 +3512,10 @@ void FUN_0047d990(STATUS_STAGE_s *stage, Unk47d990Packet *packet, i32 current) {
   switch (stage->state) {
   case 1:
     brick_scale =
-        1.0 -
-        (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) +
-         1.0) *
-            0.5;
+        1.0 - (NuSinApprox(0x4000 -
+                           (i32)(stage->timer / stage->duration * -32768.0)) +
+               1.0) *
+                  0.5;
     count_angle = 0;
     title_angle = 0;
     title_alpha = 0.0f;
@@ -3469,10 +3526,10 @@ void FUN_0047d990(STATUS_STAGE_s *stage, Unk47d990Packet *packet, i32 current) {
   case 2:
     brick_scale = 1.0f;
     title_alpha =
-        1.0 -
-        (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) +
-         1.0) *
-            0.5;
+        1.0 - (NuSinApprox(0x4000 -
+                           (i32)(stage->timer / stage->duration * -32768.0)) +
+               1.0) *
+                  0.5;
     title_angle = g_unk009c61fc;
     count_angle = 0;
     title_scale = title_alpha;
@@ -3493,10 +3550,10 @@ void FUN_0047d990(STATUS_STAGE_s *stage, Unk47d990Packet *packet, i32 current) {
     title_alpha = 1.0f;
     title_scale = 1.0f;
     count_alpha =
-        1.0 -
-        (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration * -32768.0)) +
-         1.0) *
-            0.5;
+        1.0 - (NuSinApprox(0x4000 -
+                           (i32)(stage->timer / stage->duration * -32768.0)) +
+               1.0) *
+                  0.5;
     title_angle = 0;
     count_angle = (u16)-g_unk009c61fc;
     count_scale = count_alpha;
@@ -3527,8 +3584,8 @@ void FUN_0047d990(STATUS_STAGE_s *stage, Unk47d990Packet *packet, i32 current) {
     break;
   case 8:
     count_alpha =
-        1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer / stage->duration *
-                                                 -32768.0)) +
+        1.0 - (1.0 - (NuSinApprox(0x4000 - (i32)(stage->timer /
+                                                 stage->duration * -32768.0)) +
                       1.0) *
                          0.5);
     title_angle = g_unk009c61fc;
@@ -3549,7 +3606,8 @@ void FUN_0047d990(STATUS_STAGE_s *stage, Unk47d990Packet *packet, i32 current) {
                  title_scale * g_unk00966b50, title_scale,
                  ((u32)(title_alpha * 255.0) << 24) | 0xc8ff, 0);
   }
-  u16 rotation = (u16)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
+  u16 rotation =
+      (u16)(NuFmod(g_unk00a95ff0.time_elapsed, 4.0f) * 0.25 * 65536.0);
   DrawPanel3DObjectNoAlpha(
       0.0f, 0.0f, 1.0f, brick_scale, brick_scale, brick_scale,
       (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,

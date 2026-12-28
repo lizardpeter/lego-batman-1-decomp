@@ -289,8 +289,8 @@ void FUN_00665120(char *o) {
     vel[2] = -NuSinApprox(*(u16 *)(o + 0x58) + 0x4000) * g_unk00967cf8;
     vel[1] = g_unk00967cf4;
   } else {
-    MakeThrowVector(vel, &m[12], (f32 *)(o + 0x94c), (f32 *)&g_unk00ab056c.f_0_2,
-                    g_unk00967cf8, g_unk00967cfc);
+    MakeThrowVector(vel, &m[12], (f32 *)(o + 0x94c),
+                    (f32 *)&g_unk00ab056c.f_0_2, g_unk00967cf8, g_unk00967cfc);
   }
   part.w[2] = (u32)vel;
   part.w[9] = *(u32 *)(*(char **)(o + 0x9bc) + 0xb0) + 0x30;

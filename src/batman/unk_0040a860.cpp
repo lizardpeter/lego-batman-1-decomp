@@ -746,7 +746,6 @@ struct Unk0040c920Obj {
   u32 v[3];
 };
 
-
 struct WORLDINFO_s;
 struct Unk40c450Obj {
   u16 id;
@@ -1119,9 +1118,8 @@ void FUN_0040ca00(WORLDINFO_s *world, GameObject_s *obj_) {
       KeepPointOnScreen(&obj->aim, &obj->aim_velocity);
       if (!(Cheats_CheckFlags(0x80000000) != 0 && g_unk009be5dc != 0)) {
         Unk0040f3a0(obj->id, &red, &green, &blue, 0);
-        char *msg =
-            (char *)AddGameMessage("[  ]", &obj->aim, 1.0f, 0, 0.0f, red,
-                                   green, blue, 0x1080, 0.0f);
+        char *msg = (char *)AddGameMessage("[  ]", &obj->aim, 1.0f, 0, 0.0f,
+                                           red, green, blue, 0x1080, 0.0f);
         if (msg != NULL && obj->f98c < 0.25f) {
           *(u8 *)(msg + 0xf7) = obj->f98c * 4.0 * *(u8 *)(msg + 0xf7);
         }

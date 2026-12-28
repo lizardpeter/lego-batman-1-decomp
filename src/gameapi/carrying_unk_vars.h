@@ -17,7 +17,7 @@ struct SUPERCARRYSLOT { // size 0x20
   u8 active;            // 0x00
   u8 f_1;               // 0x01
   u8 pad_2[2];
-  f32 f_4;          // 0x04
+  f32 f_4;                          // 0x04
   struct GameObject_s *carriers[2]; // 0x08
   void *object;                     // 0x10
   NUVEC position;                   // 0x14

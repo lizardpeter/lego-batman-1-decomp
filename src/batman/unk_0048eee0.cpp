@@ -433,7 +433,9 @@ static inline nuvec_s *PanelGetTrackingPosition(GIZPANEL *panel,
   return position;
 }
 
-GizPanelDrawInfo GizPanelModels[1] = {{237, -1, 240, -1, -1, -1, -1, 242, 241, 64, -1, 0.0f, 0.0f, "ElecHand_Mach", "Joker_Buzzer_Motor_lp"}};
+GizPanelDrawInfo GizPanelModels[1] = {{237, -1, 240, -1, -1, -1, -1, 242, 241,
+                                       64, -1, 0.0f, 0.0f, "ElecHand_Mach",
+                                       "Joker_Buzzer_Motor_lp"}};
 
 // FUNCTION: LEGOBATMAN 0x0048f750
 void GizPanel_Update(void *world_pointer, void *unused, f32 delta_time) {
@@ -866,7 +868,6 @@ void GizPanels_StoreProgress(void *world_ptr, void *unused, void *data) {
   }
 }
 
-
 void AddLevelSfxFromName(char *sfx_name, i32 *sfx_ids, i32 *sfx_count,
                          i32 max_sfx_count);
 
@@ -879,11 +880,11 @@ void GizPanels_AddLevelSfx(void *world_ptr, void *unused, i32 *sfx_ids,
   if (GizPanelModels[0].use_sfx != NULL)
     AddLevelSfxFromName(GizPanelModels[0].use_sfx, sfx_ids, sfx_count, max_sfx);
   if (GizPanelModels[0].motor_sfx != NULL)
-    AddLevelSfxFromName(GizPanelModels[0].motor_sfx, sfx_ids, sfx_count, max_sfx);
+    AddLevelSfxFromName(GizPanelModels[0].motor_sfx, sfx_ids, sfx_count,
+                        max_sfx);
 }
 
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
-
 
 // from saga-pc legogame/gizpanel.cpp
 // FUNCTION: LEGOBATMAN 0x004909b0
@@ -900,12 +901,14 @@ extern "C" void GizPanel_PlaySfx(char *name, NUVEC *position, i32 player_bits) {
     if ((player_bits & 1) != 0) {
       g_unk009e7bd8.nusound_special_positions[1] = *position;
       PlaySfxById(sfx_id, &g_unk009e7bd8.nusound_special_positions[1]);
-      g_unk009e7bd8.nusound_special_positions[1] = g_unk009e7bd8.nusound_special_positions[0];
+      g_unk009e7bd8.nusound_special_positions[1] =
+          g_unk009e7bd8.nusound_special_positions[0];
     }
     if ((player_bits & 2) != 0) {
       g_unk009e7bd8.nusound_special_positions[2] = *position;
       PlaySfxById(sfx_id, &g_unk009e7bd8.nusound_special_positions[2]);
-      g_unk009e7bd8.nusound_special_positions[2] = g_unk009e7bd8.nusound_special_positions[0];
+      g_unk009e7bd8.nusound_special_positions[2] =
+          g_unk009e7bd8.nusound_special_positions[0];
     }
   } else {
     PlaySfxById(sfx_id, position);
