@@ -48,7 +48,7 @@ i32 GetUnk4b5eb0Flag(Unk4b5eb0View *p) {
 
 // FUNCTION: LEGOBATMAN 0x004b5ed0
 void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out) {
-  i8 s = obj->mid_54_____->data_24__->slot214;
+  i8 s = obj->character_data->cfg->slot214;
   if (s != -1) {
     *out = obj->slots_bc8[s].pos;
   } else {
@@ -112,14 +112,14 @@ void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj, nuvec_s *a, nuvec_s *b,
   if (NewRayCastScaleYMask(a, &ray, 0.0f, 1.0f, 0, 0)) {
     NuVecAdd(&hit, a, &ray);
     AddVariableShotDebrisEffectTimed1(
-        ((WORLDINFO_s *)world)->mid->inner->effect_8fc, &hit, 60, FRAMETIME, 0,
+        ((WORLDINFO_s *)world)->debris->eff->effect_8fc, &hit, 60, FRAMETIME, 0,
         0, 0);
   }
   NuVecNeg(&ray, &delta);
   if (NewRayCastScaleYMask(b, &ray, 0.0f, 1.0f, 0, 0)) {
     NuVecAdd(&hit, b, &ray);
     AddVariableShotDebrisEffectTimed1(
-        ((WORLDINFO_s *)world)->mid->inner->effect_8fc, &hit, 60, FRAMETIME, 0,
+        ((WORLDINFO_s *)world)->debris->eff->effect_8fc, &hit, 60, FRAMETIME, 0,
         0, 0);
   }
 }
@@ -261,7 +261,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
       }
       GameAudio_PlaySfx(0xba, &obj->v80, 0, 0);
       if (obj->dynamic_light_id != -1) {
-        i8 slot = obj->mid_54->data_24_->aim_locator;
+        i8 slot = obj->character_data->cfg->aim_locator;
         if (slot != -1) {
           Unk4b6540Slot *s = &obj->slots[slot];
           ((i32 *)&own)[0] = ((i32 *)&obj->slots[slot])[0];
@@ -280,7 +280,7 @@ void FUN_004b6540(GameObject_s *obj_, i32 flag) {
     obj->b9db = 0xff;
     return;
   }
-  if ((obj->mid_54->data_24_->flags_148 & 0x4000000) == 0)
+  if ((obj->character_data->cfg->flags_148 & 0x4000000) == 0)
     return;
   if ((obj->flags1fc & 0x80) == 0)
     return;

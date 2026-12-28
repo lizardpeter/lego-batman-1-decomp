@@ -124,10 +124,7 @@ typedef struct numtl_s { // size 0x2c4
   f32 delta_u; // 0x80
   f32 delta_v; // 0x84
   u8 pad_88[0x99 - 0x88];
-  union {
-    u8 unk99; // 0x99
-    u8 kind; // 0x99
-  };
+  u8 kind; // 0x99
   u8 material_tag; // 0x9a
   u8 pad_9b[0xb4 - 0x9b];
   union {

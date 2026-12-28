@@ -453,7 +453,7 @@ void FUN_005d8480(u32 *cursor, void *tex, char *path) {
       (g_unk00ac6f6c->attribs.word & 0xfffeffff) | 0x20000;
   g_unk00ac6f6c->attribs.word |= 0x40000;
   *cursor = (*cursor + 3) & 0xfffffffc;
-  g_unk00ac6f6c->unk99 = 0x90;
+  g_unk00ac6f6c->kind = 0x90;
   g_unk00ac6f6c->unk64 = 5.0f;
   g_unk00ac6f6c->tex_id =
       NuTexRead(path, (variptr_u *)cursor, *(variptr_u *)&tex);
@@ -471,7 +471,7 @@ void FUN_005d8480(u32 *cursor, void *tex, char *path) {
   g_unk00ac6f54->attribs.word =
       (g_unk00ac6f54->attribs.word & 0xfffeffff) | 0x20000;
   g_unk00ac6f54->attribs.word |= 0x40000;
-  g_unk00ac6f54->unk99 = 0x90;
+  g_unk00ac6f54->kind = 0x90;
   g_unk00ac6f54->unk64 = 5.0f;
   g_unk00ac6f54->sort_priority = 1;
   g_unk00ac6f54->tex_id = g_unk00ac6f6c->tex_id;

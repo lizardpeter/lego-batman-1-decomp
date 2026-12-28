@@ -769,8 +769,8 @@ i32 FUN_0040c450(Unk40c450Obj *o) {
       if (e->b0 && e->b1 && !e->b2) {
         for (i = 0; i < 8; i++) {
           GameObject_s *p = (GameObject_s *)Player[i];
-          if (p != 0 && (p->b1fc & 0x80) && p->f15ac != 0 && p->sub_1144 != 0 &&
-              (p->sub_1144->f14 & 0x80)) {
+          if (p != 0 && (p->b1fc & 0x80) && p->f15ac != 0 && p->icon_name != 0 &&
+              (p->icon_name->f14 & 0x80)) {
             if (NuVecDistSqr(&p->v80, &e->pos, 0) < 0.4f * 0.4f) {
               return 1;
             }

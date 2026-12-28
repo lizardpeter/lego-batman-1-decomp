@@ -482,7 +482,7 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
   best = radius;
   if (self == 0 || self->player_index != -1) {
     for (i = 0; i < world->gizmo_blowup_count; i++) {
-      GIZMOBLOWUP_s *e = &world->list_5230[i];
+      GIZMOBLOWUP_s *e = &world->gizmo_blowups[i];
       if ((e->flags & 0x4000) && (e->flags & 0x8000) && !(e->flags & 1) &&
           (e->flags & 0x800000) && (e->draw_flags & 0x1000000)) {
         if ((e->f126 & 7) == 0 ||
@@ -516,7 +516,7 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
         if (p == ((GameObject_s **)Player)[0] ||
             p == ((GameObject_s **)Player)[1] ||
             (((CHARCONTEXTINFO_s *)CInfo)[p->context_id].flags & 0x8000) != 0 ||
-            !(p->f54_54_____->f24[0x144] & 0x20) ||
+            !(p->character_data->f24[0x144] & 0x20) ||
             (p->s15b0 == g_unk009364c4 && !(p->flags1310 & 0x20000000))) {
           continue;
         }
@@ -1142,18 +1142,18 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
   } else if (Cheat_IsOn(&Cheat[44]) != 0 && (obj->flags1fc & 0x80) != 0 &&
              obj->f1208 <= 0.0f && obj->dead == 0 &&
              (obj->packet_114c->flags & 2) == 0 && obj->packet_114c->count < maximum &&
-             (obj->f54_54_54->f24[0x144] & 4) != 0) {
+             (obj->character_data->f24[0x144] & 4) != 0) {
     obj->packet_114c->pickup_positions[obj->packet_114c->count] = obj->position;
     ++obj->packet_114c->count;
     obj->packet_114c->pickup_timer = 0.0f;
     obj->packet_114c->pickup_state = 0;
-  } else if (obj->packet_114c->count < maximum && (obj->f54_54_54->f24[0x144] & 4) != 0) {
+  } else if (obj->packet_114c->count < maximum && (obj->character_data->f24[0x144] & 4) != 0) {
     Entry004919b0 *machine = GizTorpMachine_FindNearest(
         (WORLDINFO_s *)WORLD, &obj->v80, &distance);
     if (machine != NULL && (machine->flags & 1) != 0 &&
         (machine->type == 0 ||
-         (machine->type == 1 && (obj->f54_54_54->flags4 & 4) == 0) ||
-         (machine->type == 2 && (obj->f54_54_54->flags4 & 4) != 0))) {
+         (machine->type == 1 && (obj->character_data->flags4 & 4) == 0) ||
+         (machine->type == 2 && (obj->character_data->flags4 & 4) != 0))) {
       if (distance < g_unk0093e824 ||
           ((machine->flags & 8) != 0 && distance < g_unk009c8fe8)) {
         if (distance < g_unk0093e824) {

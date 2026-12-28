@@ -3791,7 +3791,7 @@ extern "C" void DebrisDrawCalculateClipBoxes(DEBRIS_INFO *effect,
                  effect->particle_lifetime;
   }
   radius = MAX(MAX(extent.x, extent.z), MAX(extent.y, -minimum.y));
-  key->clip_radius = radius;
+  key->orientation_dirty = radius;
   key->clip_min = minimum;
   key->clip_max = extent;
   DebrisMtxCopyPrivate(&key->clip_matrix, &matrix);
@@ -5084,7 +5084,7 @@ void DebrisSetup2(VARIPTR *buffer, VARIPTR buffer_end, VARIPTR *trash_buffer,
   DebMat[7]->sort_priority = 128;
   DebMat[7]->shader.vertex_format |= 0x100000;
   DebMat[7]->transform_scale = 0.25f;
-  DebMat[7]->unk99 = 0x97;
+  DebMat[7]->kind = 0x97;
   NuMtlUpdate(DebMat[7]);
   DebMat[8] = CreateCopyMatInline(DebMat[0], 0, 6, 0, 1);
   DebMat[10] = CreateCopyMatInline(DebMat[2], 0, 1, 1, 1);
@@ -7388,13 +7388,13 @@ void DebrisDraw(i32 unused, i32 pass) {
           }
           if (pass != 4 && visible && effect->generator_type_2c == 0 &&
               effect->use_explicit_clip_box == 0 && !assigned) {
-            if (key->clip_radius == 0.0f || *edbits_editor_enabled != 0) {
+            if (key->orientation_dirty == 0.0f || *edbits_editor_enabled != 0) {
               DebrisDrawCalculateClipBoxes((debris_info_s *)effect, key);
             }
             if (edbits_editmode == 0 && key->gscene != NULL &&
                 key->portal_room != -1) {
               if (NuPortalClipTest(key->gscene, &key->position,
-                                   key->clip_radius, key->portal_room) == 0) {
+                                   key->orientation_dirty, key->portal_room) == 0) {
                 visible = 0;
               }
             }

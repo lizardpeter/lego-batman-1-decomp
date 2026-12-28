@@ -119,7 +119,7 @@ void FUN_00637020(f32 *pos, f32 r, i32 extra) {
 // FUNCTION: LEGOBATMAN 0x00637080
 static i32 Unk_00637080(GameObject_s *o) {
   if (!(o->flags1418 & 0x100)) {
-    u8 b = o->mid54->info24->mask_232;
+    u8 b = o->character_data->cfg->mask_232;
     if (b) {
       u32 m = TerLayer[o->b24f].flags;
       if (m & 0x700000) {
@@ -214,7 +214,7 @@ void FUN_00637200(GameObject_s *o) {
     i32 i;
     Unk00637020Entry *e = g_unk00acdb90;
     for (i = 0; i < n; i++, e++) {
-      if ((e->extra & o->mid->info_24__->mask_232) != 0) {
+      if ((e->extra & o->character_data->cfg->mask_232) != 0) {
         f32 dx = o->v80.x - *(f32 *)&e->x;
         f32 dz = o->v80.z - *(f32 *)&e->z;
         f32 d = dx * dx + dz * dz;
@@ -253,7 +253,7 @@ void FUN_00637200(GameObject_s *o) {
       Player_ClearContext((struct GameObject_s *)o, 0);
       o->context_id = (u8)g_unk00960554;
       ((GameObject_s *)o)->Update();
-      i16 sfx = o->mid->info_24__->sfx;
+      i16 sfx = o->character_data->cfg->sfx;
       if (sfx != -1) {
         PlaySfxById(sfx, (nuvec_s *)&o->v80.x);
       }

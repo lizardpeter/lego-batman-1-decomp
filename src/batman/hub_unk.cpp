@@ -2365,7 +2365,7 @@ i32 Unk_00498890(HINT *hint) {
 
 // FUNCTION: LEGOBATMAN 0x004988f0
 void Unk_004988f0(HUBEPISODEINFO_s *obj) {
-  if (obj && obj->inner && Episode_CountOpenAreas(obj->inner->episode, -1)) {
+  if (obj && obj->level && Episode_CountOpenAreas(obj->level->episode, -1)) {
     MakeMenuPacket();
     (*(HUBEPISODEINFO_s **)&g_unk00acb6c8) = obj;
     NewMenuBatte(0x10, -1, -1);
@@ -2648,9 +2648,9 @@ void Unk_00499250(void) {
       FUN_00496b60(g_unk009c98d0, g_unk009c9768->index, -1);
     }
   } else {
-    f32 y = (f32)(0.0 - (((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner->count - 1) *
+    f32 y = (f32)(0.0 - (((HUBEPISODEINFO_s *)g_unk00acb6c8)->level->count - 1) *
                             -0.20000000298023224 * 0.5);
-    for (i32 i = 0; i < ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner->count;
+    for (i32 i = 0; i < ((HUBEPISODEINFO_s *)g_unk00acb6c8)->level->count;
          i++, y = (f32)(y - 0.20000000298023224)) {
       i32 red;
       i32 green;
@@ -2678,7 +2678,7 @@ void Unk_00499250(void) {
         green = MENUENTRYG;
         blue = MENUENTRYB;
       }
-      i32 a = ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner->areas[i];
+      i32 a = ((HUBEPISODEINFO_s *)g_unk00acb6c8)->level->areas[i];
       i32 id = *(i16 *)(((HubFreeArea *)((char *)ADataList))[a].pad0 + 0x78);
       char *text =
           (id != -1 && TTab[id] != 0)
@@ -5721,10 +5721,10 @@ void Hub_Update(WORLDINFO_s *world) {
   if (g_unk009c9114 != 0) {
     g_unk009c9114->f28 = -1.0f;
     if (((HUBEPISODEINFO_s *)g_unk00acb6c8) != 0 &&
-        ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner != 0) {
+        ((HUBEPISODEINFO_s *)g_unk00acb6c8)->level != 0) {
       if (GetMenuID() == 0x10 || MenuHasParentWithId(0x10)) {
         g_unk009c9114->f28 =
-            (f32)((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner->episode;
+            (f32)((HUBEPISODEINFO_s *)g_unk00acb6c8)->level->episode;
       }
     }
   }
@@ -6240,7 +6240,7 @@ void Unk_004a1e10(void) {
         return;
       }
     } else {
-      EDATA_s *inner = ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner;
+      EDATA_s *inner = ((HUBEPISODEINFO_s *)g_unk00acb6c8)->level;
       i32 last = inner->count - 1;
       for (; i < 2 && enter == 0 && back == 0; i++) {
         if (HubFreePlayModel.active[i] != 0) {
@@ -6261,7 +6261,7 @@ void Unk_004a1e10(void) {
         GameAudio_PlaySfx(0x43, NULL, 0, 0);
         last_hub_area =
             ((HUBEPISODEINFO_s *)g_unk00acb6c8)
-                ->inner->areas[((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor];
+                ->level->areas[((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor];
         hub_new_level =
             *(i16 *)(((char *)ADataList) + last_hub_area * 0xbc + 0x60);
         hub_episode_time = 0.0f;

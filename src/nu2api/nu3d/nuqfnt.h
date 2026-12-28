@@ -46,15 +46,8 @@ struct vufnt_s {                              // size 0x4c
   void *legacy_font; // 0x28
   f32 *x_scale; // 0x2c
   f32 *y_scale; // 0x30
-  union {
-    VUFNTCHAR *glyphs; // 0x34
-    vufntchar_s *glyphs_34; // 0x34
-    vufntchar_s *tab34; // 0x34
-  };
-  union {
-    VUCHARIDX *unicode_map; // 0x38
-    vucharidx_s *list38; // 0x38
-  };
+  VUFNTCHAR *glyphs; // 0x34
+  VUCHARIDX *unicode_map; // 0x38
   void *hdr; // 0x3c
   struct numtl_s *material; // 0x40
   u32 *color_abgr; // 0x44

@@ -700,10 +700,10 @@ void AddFootSteps(GameObject_s *object) {
     return;
   }
   index = object->anim_packet.animation_index;
-  if (index == -1 || object->model_50_____->model_data_b[index] == NULL) {
+  if (index == -1 || object->model->model_data_b[index] == NULL) {
     return;
   }
-  config = object->model_50_____->configs[index];
+  config = object->model->animation_configs[index];
   if ((config->f4 & 0x100) == 0) {
     return;
   }
@@ -815,8 +815,8 @@ void SetObjAsHeadTarget(GameObject_s *object, GameObject_s *target,
                         i32 priority, f32, f32, f32) {
   GameObject_s *a = (GameObject_s *)object;
   GameObject_s *b = (GameObject_s *)target;
-  if (a != 0 && b != 0 && b->p54_54____ != 0) {
-    i32 idx = (i8)b->p54_54____->game_24[0x214];
+  if (a != 0 && b != 0 && b->character_data != 0) {
+    i32 idx = (i8)b->character_data->game_24[0x214];
     if (idx != -1)
       SetHeadTarget(a, (nuvec_s *)((char *)b + idx * 64 + 0xbc8), 3, 1.0f, 0.0f,
                     0.0f);
@@ -842,7 +842,7 @@ static void HeadMovementLegacy(GameObject_s *object) {
   nuvec_s direction;
 
   allowed = 1;
-  if (object->count >= 3 || object->cdata->gc->head_joint == -1) {
+  if (object->count >= 3 || object->character_data->cfg->head_joint == -1) {
     return;
   }
   first = 0.0f;
@@ -851,15 +851,15 @@ static void HeadMovementLegacy(GameObject_s *object) {
     animation = object->anim_packet.blend_animation_b;
     if (animation >= 0 &&
         animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-        object->model_50_____->model_data_b[animation] != NULL &&
-        (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
+        object->model->model_data_b[animation] != NULL &&
+        (object->model->animation_configs[animation]->f4 & 0x40) != 0) {
       allowed = 0;
     } else {
       animation = object->anim_packet.blend_animation_a;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
+          object->model->model_data_b[animation] != NULL &&
+          (object->model->animation_configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       }
     }
@@ -867,50 +867,50 @@ static void HeadMovementLegacy(GameObject_s *object) {
     animation = object->anim_packet.animation_index;
     if (animation >= 0 &&
         animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-        object->model_50_____->model_data_b[animation] != NULL &&
-        (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
+        object->model->model_data_b[animation] != NULL &&
+        (object->model->animation_configs[animation]->f4 & 0x40) != 0) {
       allowed = 0;
     }
   }
   if (object->target_150c != NULL && object->f151c >= object->f1520 &&
-      object->cdata->gc->slot214 != -1 && allowed) {
+      object->character_data->cfg->slot214 != -1 && allowed) {
     NuVecInvMtxTransform(&direction, &object->pos_1510,
-                         &object->loc[object->cdata->gc->slot214]);
+                         &object->loc[object->character_data->cfg->slot214]);
     if (direction.z < 0.0f) {
       f32 yaw = NuAtan2(-direction.x, -direction.z);
       first = object->ovr[object->count].rx - yaw;
-      if (first >= object->cdata->gc->head_yaw_limit) {
-        first = object->cdata->gc->head_yaw_limit;
-      } else if (first <= -object->cdata->gc->head_yaw_limit) {
-        first = -object->cdata->gc->head_yaw_limit;
+      if (first >= object->character_data->cfg->head_yaw_limit) {
+        first = object->character_data->cfg->head_yaw_limit;
+      } else if (first <= -object->character_data->cfg->head_yaw_limit) {
+        first = -object->character_data->cfg->head_yaw_limit;
       }
       angle = NuAtan2(-direction.y, -direction.z);
       second = object->ovr[object->count].ry - angle;
-      if (second >= object->cdata->gc->head_pitch_limit) {
-        second = object->cdata->gc->head_pitch_limit;
-      } else if (second <= -object->cdata->gc->head_pitch_limit) {
-        second = -object->cdata->gc->head_pitch_limit;
+      if (second >= object->character_data->cfg->head_pitch_limit) {
+        second = object->character_data->cfg->head_pitch_limit;
+      } else if (second <= -object->character_data->cfg->head_pitch_limit) {
+        second = -object->character_data->cfg->head_pitch_limit;
       }
     }
   }
-  object->ovr[object->count].joint = object->cdata->gc->head_joint;
+  object->ovr[object->count].joint = object->character_data->cfg->head_joint;
   object->ovr[object->count].flags = 0;
-  blend = object->cdata->gc->head_turn_rate * FRAMETIME;
+  blend = object->character_data->cfg->head_turn_rate * FRAMETIME;
   if (blend > 1.0f) {
     blend = 1.0f;
   }
   object->ovr[object->count].rx =
       first * blend + object->ovr[object->count].rx * (1.0f - blend);
   object->ovr[object->count].rot_max[0] =
-      (i32)(object->cdata->gc->head_yaw_limit * 10430.3779296875);
+      (i32)(object->character_data->cfg->head_yaw_limit * 10430.3779296875);
   object->ovr[object->count].rot_min[0] =
-      (i32)(object->cdata->gc->head_yaw_limit * -10430.3779296875);
+      (i32)(object->character_data->cfg->head_yaw_limit * -10430.3779296875);
   object->ovr[object->count].ry =
       second * blend + object->ovr[object->count].ry * (1.0f - blend);
   object->ovr[object->count].rot_max[1] =
-      (i32)(object->cdata->gc->head_pitch_limit * 10430.3779296875);
+      (i32)(object->character_data->cfg->head_pitch_limit * 10430.3779296875);
   object->ovr[object->count].rot_min[1] =
-      (i32)(object->cdata->gc->head_pitch_limit * -10430.3779296875);
+      (i32)(object->character_data->cfg->head_pitch_limit * -10430.3779296875);
   object->ovr[object->count].rz = 0.0f;
   if (object->ovr[object->count].rx > HeadMovementThreshold ||
       object->ovr[object->count].rx < -HeadMovementThreshold ||
@@ -949,7 +949,7 @@ static void HeadMovementAlternate(GameObject_s *object) {
   nuvec_s direction;
 
   allowed = 1;
-  if (object->count < 3 && object->cdata->gc->head_joint != -1) {
+  if (object->count < 3 && object->character_data->cfg->head_joint != -1) {
     object->flags1410 &= ~0x100000u;
     first = 0.0f;
     second = 0.0f;
@@ -957,15 +957,15 @@ static void HeadMovementAlternate(GameObject_s *object) {
       animation = object->anim_packet.blend_animation_b;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
+          object->model->model_data_b[animation] != NULL &&
+          (object->model->animation_configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       } else {
         animation = object->anim_packet.blend_animation_a;
         if (animation >= 0 &&
             animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-            object->model_50_____->model_data_b[animation] != NULL &&
-            (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
+            object->model->model_data_b[animation] != NULL &&
+            (object->model->animation_configs[animation]->f4 & 0x40) != 0) {
           allowed = 0;
         }
       }
@@ -973,39 +973,39 @@ static void HeadMovementAlternate(GameObject_s *object) {
       animation = object->anim_packet.animation_index;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
+          object->model->model_data_b[animation] != NULL &&
+          (object->model->animation_configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       }
     }
     if (object->target_150c != NULL && object->f151c >= object->f1520 &&
-        object->cdata->gc->slot214 != -1 && allowed) {
+        object->character_data->cfg->slot214 != -1 && allowed) {
       object->flags1410 |= 0x100000u;
       NuVecInvMtxTransform(&direction, &object->pos_1510,
-                           &object->loc[object->cdata->gc->slot214]);
+                           &object->loc[object->character_data->cfg->slot214]);
       if (direction.z < 0.0f) {
         f32 pitch = NuAtan2(-direction.y, NuFsqrt(direction.x * direction.x +
                                                   direction.z * direction.z));
         first = pitch - object->ovr[object->count].ry;
-        if (first >= object->cdata->gc->head_pitch_limit) {
-          first = object->cdata->gc->head_pitch_limit;
-        } else if (first <= -object->cdata->gc->head_pitch_limit) {
-          first = -object->cdata->gc->head_pitch_limit;
+        if (first >= object->character_data->cfg->head_pitch_limit) {
+          first = object->character_data->cfg->head_pitch_limit;
+        } else if (first <= -object->character_data->cfg->head_pitch_limit) {
+          first = -object->character_data->cfg->head_pitch_limit;
         }
         angle = -NuAtan2(-direction.x, -direction.z);
         second = angle - object->ovr[object->count].rz;
-        if (second >= object->cdata->gc->head_yaw_limit) {
-          second = object->cdata->gc->head_yaw_limit;
-        } else if (second <= -object->cdata->gc->head_yaw_limit) {
-          second = -object->cdata->gc->head_yaw_limit;
+        if (second >= object->character_data->cfg->head_yaw_limit) {
+          second = object->character_data->cfg->head_yaw_limit;
+        } else if (second <= -object->character_data->cfg->head_yaw_limit) {
+          second = -object->character_data->cfg->head_yaw_limit;
         } else {
           object->flags1410 &= ~0x100000u;
         }
       }
     }
-    object->ovr[object->count].joint = object->cdata->gc->head_joint;
+    object->ovr[object->count].joint = object->character_data->cfg->head_joint;
     object->ovr[object->count].flags = 0;
-    blend = object->cdata->gc->head_turn_rate * FRAMETIME;
+    blend = object->character_data->cfg->head_turn_rate * FRAMETIME;
     if (blend > 1.0f) {
       blend = 1.0f;
     }
@@ -1013,15 +1013,15 @@ static void HeadMovementAlternate(GameObject_s *object) {
     object->ovr[object->count].ry =
         first * blend + object->ovr[object->count].ry * (1.0f - blend);
     object->ovr[object->count].rot_max[1] =
-        (i32)(object->cdata->gc->head_pitch_limit * 10430.3779296875);
+        (i32)(object->character_data->cfg->head_pitch_limit * 10430.3779296875);
     object->ovr[object->count].rot_min[1] =
-        (i32)(object->cdata->gc->head_pitch_limit * -10430.3779296875);
+        (i32)(object->character_data->cfg->head_pitch_limit * -10430.3779296875);
     object->ovr[object->count].rz =
         second * blend + object->ovr[object->count].rz * (1.0f - blend);
     object->ovr[object->count].rot_max[2] =
-        (i32)(object->cdata->gc->head_yaw_limit * 10430.3779296875);
+        (i32)(object->character_data->cfg->head_yaw_limit * 10430.3779296875);
     object->ovr[object->count].rot_min[2] =
-        (i32)(object->cdata->gc->head_yaw_limit * -10430.3779296875);
+        (i32)(object->character_data->cfg->head_yaw_limit * -10430.3779296875);
     if (object->ovr[object->count].ry > HeadMovementThreshold ||
         object->ovr[object->count].ry < -HeadMovementThreshold ||
         object->ovr[object->count].rz > HeadMovementThreshold ||
@@ -1060,7 +1060,7 @@ static void HeadMovementOrdinary(GameObject_s *object) {
   nuvec_s direction;
 
   allowed = 1;
-  if (object->count < 3 && object->cdata->gc->head_joint != -1) {
+  if (object->count < 3 && object->character_data->cfg->head_joint != -1) {
     object->flags1410 &= ~0x100000u;
     first = 0.0f;
     second = 0.0f;
@@ -1068,15 +1068,15 @@ static void HeadMovementOrdinary(GameObject_s *object) {
       animation = object->anim_packet.blend_animation_b;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
+          object->model->model_data_b[animation] != NULL &&
+          (object->model->animation_configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       } else {
         animation = object->anim_packet.blend_animation_a;
         if (animation >= 0 &&
             animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-            object->model_50_____->model_data_b[animation] != NULL &&
-            (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
+            object->model->model_data_b[animation] != NULL &&
+            (object->model->animation_configs[animation]->f4 & 0x40) != 0) {
           allowed = 0;
         }
       }
@@ -1084,39 +1084,39 @@ static void HeadMovementOrdinary(GameObject_s *object) {
       animation = object->anim_packet.animation_index;
       if (animation >= 0 &&
           animation < ((APICHARSYS_s *)apicharsys)->model_id_capacity &&
-          object->model_50_____->model_data_b[animation] != NULL &&
-          (object->model_50_____->configs[animation]->f4 & 0x40) != 0) {
+          object->model->model_data_b[animation] != NULL &&
+          (object->model->animation_configs[animation]->f4 & 0x40) != 0) {
         allowed = 0;
       }
     }
     if (object->target_150c != NULL && object->f151c >= object->f1520 &&
-        object->cdata->gc->slot214 != -1 && allowed) {
+        object->character_data->cfg->slot214 != -1 && allowed) {
       object->flags1410 |= 0x100000u;
       NuVecInvMtxTransform(&direction, &object->pos_1510,
-                           &object->loc[object->cdata->gc->slot214]);
+                           &object->loc[object->character_data->cfg->slot214]);
       if (direction.z < 0.0f) {
         f32 pitch = NuAtan2(-direction.y, NuFsqrt(direction.x * direction.x +
                                                   direction.z * direction.z));
         first = object->ovr[object->count].ry - pitch;
-        if (first >= object->cdata->gc->head_pitch_limit) {
-          first = object->cdata->gc->head_pitch_limit;
-        } else if (first <= -object->cdata->gc->head_pitch_limit) {
-          first = -object->cdata->gc->head_pitch_limit;
+        if (first >= object->character_data->cfg->head_pitch_limit) {
+          first = object->character_data->cfg->head_pitch_limit;
+        } else if (first <= -object->character_data->cfg->head_pitch_limit) {
+          first = -object->character_data->cfg->head_pitch_limit;
         }
         angle = -NuAtan2(-direction.x, -direction.z);
         second = object->ovr[object->count].rz - angle;
-        if (second >= object->cdata->gc->head_yaw_limit) {
-          second = object->cdata->gc->head_yaw_limit;
-        } else if (second <= -object->cdata->gc->head_yaw_limit) {
-          second = -object->cdata->gc->head_yaw_limit;
+        if (second >= object->character_data->cfg->head_yaw_limit) {
+          second = object->character_data->cfg->head_yaw_limit;
+        } else if (second <= -object->character_data->cfg->head_yaw_limit) {
+          second = -object->character_data->cfg->head_yaw_limit;
         } else {
           object->flags1410 &= ~0x100000u;
         }
       }
     }
-    object->ovr[object->count].joint = object->cdata->gc->head_joint;
+    object->ovr[object->count].joint = object->character_data->cfg->head_joint;
     object->ovr[object->count].flags = 0;
-    blend = object->cdata->gc->head_turn_rate * FRAMETIME;
+    blend = object->character_data->cfg->head_turn_rate * FRAMETIME;
     if (blend > 1.0f) {
       blend = 1.0f;
     }
@@ -1124,15 +1124,15 @@ static void HeadMovementOrdinary(GameObject_s *object) {
     object->ovr[object->count].ry =
         first * blend + object->ovr[object->count].ry * (1.0f - blend);
     object->ovr[object->count].rot_max[1] =
-        (i32)(object->cdata->gc->head_pitch_limit * 10430.3779296875);
+        (i32)(object->character_data->cfg->head_pitch_limit * 10430.3779296875);
     object->ovr[object->count].rot_min[1] =
-        (i32)(object->cdata->gc->head_pitch_limit * -10430.3779296875);
+        (i32)(object->character_data->cfg->head_pitch_limit * -10430.3779296875);
     object->ovr[object->count].rz =
         second * blend + object->ovr[object->count].rz * (1.0f - blend);
     object->ovr[object->count].rot_max[2] =
-        (i32)(object->cdata->gc->head_yaw_limit * 10430.3779296875);
+        (i32)(object->character_data->cfg->head_yaw_limit * 10430.3779296875);
     object->ovr[object->count].rot_min[2] =
-        (i32)(object->cdata->gc->head_yaw_limit * -10430.3779296875);
+        (i32)(object->character_data->cfg->head_yaw_limit * -10430.3779296875);
     if (object->ovr[object->count].ry > HeadMovementThreshold ||
         object->ovr[object->count].ry < -HeadMovementThreshold ||
         object->ovr[object->count].rz > HeadMovementThreshold ||
@@ -1165,9 +1165,9 @@ void HeadMovement(GameObject_s *object) {
   if ((((CHARCONTEXTINFO_s *)CInfo)[object->context_id].flags & 0x200000) != 0) {
     return;
   }
-  if ((object->cdata->gc->flags_148 & 0x400) != 0) {
+  if ((object->character_data->cfg->flags_148 & 0x400) != 0) {
     HeadMovementAlternate(object);
-  } else if ((object->cdata->model_flags & 0x20000) != 0) {
+  } else if ((object->character_data->model_flags & 0x20000) != 0) {
     HeadMovementLegacy(object);
   } else {
     HeadMovementOrdinary(object);
@@ -1191,12 +1191,12 @@ static f32 HairMovementRestAngle = 0.0f;
 void CloakMovement(GameObject_s *object) {
   f32 phase;
 
-  if (object->count >= 3 || object->cdata->gc->cloak_joint == -1) {
+  if (object->count >= 3 || object->character_data->cfg->cloak_joint == -1) {
     return;
   }
   phase =
-      NuFsqrt((object->ovr[object->count].rz - object->cdata->gc->lean_min) /
-              (object->cdata->gc->lean_max - object->cdata->gc->lean_min));
+      NuFsqrt((object->ovr[object->count].rz - object->character_data->cfg->lean_min) /
+              (object->character_data->cfg->lean_max - object->character_data->cfg->lean_min));
   if (LEGOACT_FALL != -1 &&
       ((object->blending && object->anim_packet.blend_animation_b == LEGOACT_FALL) ||
        (!object->blending && object->anim_packet.animation_index == LEGOACT_FALL))) {
@@ -1211,22 +1211,22 @@ void CloakMovement(GameObject_s *object) {
     }
   }
   phase *= phase;
-  object->ovr[object->count].joint = object->cdata->gc->cloak_joint;
-  phase = (1.0f - phase) * object->cdata->gc->lean_min +
-          phase * object->cdata->gc->lean_max;
+  object->ovr[object->count].joint = object->character_data->cfg->cloak_joint;
+  phase = (1.0f - phase) * object->character_data->cfg->lean_min +
+          phase * object->character_data->cfg->lean_max;
   object->ovr[object->count].rz = phase;
   if (object->ovr[object->count].rz != 0.0f) {
     object->ovr[object->count].flags = 0x21;
-    if (object->cdata->gc->lean_min > object->cdata->gc->lean_max) {
+    if (object->character_data->cfg->lean_min > object->character_data->cfg->lean_max) {
       object->ovr[object->count].rot_max[2] =
-          (i32)((f64)object->cdata->gc->lean_min * 10430.3779296875);
+          (i32)((f64)object->character_data->cfg->lean_min * 10430.3779296875);
       object->ovr[object->count].rot_min[2] =
-          (i32)((f64)object->cdata->gc->lean_max * 10430.3779296875);
+          (i32)((f64)object->character_data->cfg->lean_max * 10430.3779296875);
     } else {
       object->ovr[object->count].rot_max[2] =
-          (i32)((f64)object->cdata->gc->lean_max * 10430.3779296875);
+          (i32)((f64)object->character_data->cfg->lean_max * 10430.3779296875);
       object->ovr[object->count].rot_min[2] =
-          (i32)((f64)object->cdata->gc->lean_min * 10430.3779296875);
+          (i32)((f64)object->character_data->cfg->lean_min * 10430.3779296875);
     }
   } else {
     object->ovr[object->count].flags = 0;
@@ -1238,7 +1238,7 @@ void CloakMovement(GameObject_s *object) {
 void HairMovement(GameObject_s *object) {
   f32 phase;
 
-  if (object->count >= 3 || object->cdata->gc->cloak_joint_2 == -1) {
+  if (object->count >= 3 || object->character_data->cfg->cloak_joint_2 == -1) {
     return;
   }
   phase = NuFsqrt((object->ovr[object->count].rz - HairMovementRestAngle) /
@@ -1259,7 +1259,7 @@ void HairMovement(GameObject_s *object) {
   phase *= phase;
   phase =
       (1.0f - phase) * HairMovementRestAngle + phase * HairMovementFallAngle;
-  object->ovr[object->count].joint = object->cdata->gc->cloak_joint_2;
+  object->ovr[object->count].joint = object->character_data->cfg->cloak_joint_2;
   object->ovr[object->count].rz = phase;
   if (object->ovr[object->count].rz != 0.0f) {
     object->ovr[object->count].flags = 0x21;

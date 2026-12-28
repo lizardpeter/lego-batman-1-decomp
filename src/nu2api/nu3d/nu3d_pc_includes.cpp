@@ -5319,7 +5319,7 @@ void FUN_006eac90(Unk6eac90Obj *obj, NUMTX *parent, NUMTX *base, u8 *remap) {
           PCEnqueueHierarchyShadowGroup(&tmp, g->ellipse, g->ellipse_count,
                                         g->cylinder, g->cylinder_count,
                                         g->third, g->third_count);
-          g_unk029f2b30.f_4 = 1;
+          g_unk029f2b30.NuRndrFxClearFlags = 1;
         }
         g++;
       } while (g->joint != 0xff);

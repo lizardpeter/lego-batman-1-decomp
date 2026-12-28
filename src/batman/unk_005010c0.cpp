@@ -333,7 +333,7 @@ void Unk_005014a0(Unk005014a0World *world) {
                    1.0f / g_aabGhosts[gi]->f228);
       }
       AddVariableShotDebrisEffectTimed5(
-          ((WORLDINFO_s *)WORLD)->p138_138->entries_8_[id].effect,
+          ((WORLDINFO_s *)WORLD)->debris->entries_8_[id].effect,
           (nuvec_s *)g_aabGhosts[gi]->pos5c, 0, (nuvec_s *)dir, 0x20, FRAMETIME,
           0, 0, 0, 0);
     }

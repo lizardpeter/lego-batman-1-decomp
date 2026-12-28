@@ -19,7 +19,6 @@ struct DigUserView_s {
   };
   union {
     GAMEANIMSET_s *anim_set; // 0x34
-    GAMEANIMSET_s *anim_set_34; // 0x34
     Unk0063c2e0Anim *anim; // 0x34
   };
   void *p38; // 0x38

@@ -286,7 +286,7 @@ void FUN_00431190(List00430f60 *l) {
             &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->fx->eff->effect,
+              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->debris->eff->effect,
               (nuvec_s *)&m.m30, 0x43, FRAMETIME, 0, 0, 0);
         }
         v.x = b;
@@ -303,7 +303,7 @@ void FUN_00431190(List00430f60 *l) {
             &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->fx->eff->effect,
+              ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->debris->eff->effect,
               (nuvec_s *)&m.m30, 0x43, FRAMETIME, 0, 0, 0);
         }
         if (sfx) {

@@ -657,18 +657,18 @@ static i32 FUN_00606430(GameObject_s *v, i32 dflt) {
   i32 n = 0;
   i32 a, b;
   if (g_unk00962eb0 && g_unk00962ebc && (a = *g_unk00962eb0) != -1 &&
-      v->p50_50__->tab[a] != 0 && (b = *g_unk00962ebc) != -1 &&
-      v->p50_50__->tab[b] != 0) {
+      v->model->tab[a] != 0 && (b = *g_unk00962ebc) != -1 &&
+      v->model->tab[b] != 0) {
     cand[n++] = a;
   }
   if (g_unk00962eb4 && g_unk00962ec0 && (a = *g_unk00962eb4) != -1 &&
-      v->p50_50__->tab[a] != 0 && (b = *g_unk00962ec0) != -1 &&
-      v->p50_50__->tab[b] != 0) {
+      v->model->tab[a] != 0 && (b = *g_unk00962ec0) != -1 &&
+      v->model->tab[b] != 0) {
     cand[n++] = a;
   }
   if (g_unk00962eb8 && g_unk00962ec4 && (a = *g_unk00962eb8) != -1 &&
-      v->p50_50__->tab[a] != 0 && (b = *g_unk00962ec4) != -1 &&
-      v->p50_50__->tab[b] != 0) {
+      v->model->tab[a] != 0 && (b = *g_unk00962ec4) != -1 &&
+      v->model->tab[b] != 0) {
     cand[n++] = a;
   }
   if (n > 0) {
@@ -690,8 +690,8 @@ static i32 FUN_00606520(GameObject_s *v) {
   i32 n;
   i32 i;
   i32 *tbl;
-  if (v->s9d0 != -1 && v->p50_50__->tab[v->s9d0] != 0) {
-    tbl = v->p50_50__->tab;
+  if (v->s9d0 != -1 && v->model->tab[v->s9d0] != 0) {
+    tbl = v->model->tab;
     for (i = 0; i < 3; i++) {
       if ((&g_unk00962eb0)[i] && v->s9d0 == *(&g_unk00962eb0)[i] &&
           (&g_unk00962ebc)[i] && *(&g_unk00962ebc)[i] != -1 &&
@@ -704,17 +704,17 @@ static i32 FUN_00606520(GameObject_s *v) {
   }
   n = 0;
   i32 a = *g_unk00962ebc;
-  if (a != -1 && v->p50_50__->tab[a] != 0) {
+  if (a != -1 && v->model->tab[a] != 0) {
     cand[0] = a;
     n = 1;
   }
   i32 b = *g_unk00962ec0;
-  if (b != -1 && v->p50_50__->tab[b] != 0) {
+  if (b != -1 && v->model->tab[b] != 0) {
     cand[n] = b;
     n++;
   }
   i32 c = *g_unk00962ec4;
-  if (c != -1 && v->p50_50__->tab[c] != 0) {
+  if (c != -1 && v->model->tab[c] != 0) {
     cand[n] = c;
     n++;
   }
@@ -859,7 +859,7 @@ static void FUN_00606640(GameObject_s *o, GameObject_s *a,
     o->b9e1_9e1 = 1;
     break;
   case 9:
-    if (o->p9a8_9a8_) {
+    if (o->force_target) {
       if ((o->flags9e4 & 0x100) && g_unk00961a18 != -1 &&
           o->model->tab[g_unk00961a18] != 0) {
         o->s9d0 = g_unk00961a18;
@@ -870,7 +870,7 @@ static void FUN_00606640(GameObject_s *o, GameObject_s *a,
       o->b9d9 = o->b9e1_9e1;
       o->f998 = AnimDuration(o->type15b0, o->s9d0, 0.0f, 0.0f, 1);
       o->flags9e4 &= ~0x40;
-      nuvec_s *pos = (nuvec_s *)&o->p9a8_9a8_->v80.x;
+      nuvec_s *pos = (nuvec_s *)&o->force_target->v80.x;
       o->move_angle = NuAtan2D(pos->x - o->position.x, pos->z - o->position.z);
       return;
     }
@@ -884,7 +884,7 @@ static void FUN_00606640(GameObject_s *o, GameObject_s *a,
     o->flags9e4 = (o->flags9e4 & ~0x40) | 0x100000;
     ResetAnimPacket((ANIMPACKET_s *)((char *)o + 8), -1);
     if (a) {
-      o->p9a8_9a8_ = a;
+      o->force_target = a;
     } else if (b) {
       o->p9bc_9bc = b;
     }
@@ -912,7 +912,7 @@ static void FUN_00606640(GameObject_s *o, GameObject_s *a,
 // file.
 void Unk_InlineUser_00606640(GameObject_s *o, GameObject_s *t, i32 mode) {
   if (mode == 0) {
-    FUN_00606640(o, o->p9a8_9a8_, o->p9bc_9bc);
+    FUN_00606640(o, o->force_target, o->p9bc_9bc);
   } else {
     FUN_00606640(o, t, o->p9bc_9bc);
   }
@@ -1331,7 +1331,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
     return;
   }
   f32 size;
-  GAMEPAD_s *pad = WHIP(object)->f_112c;
+  GAMEPAD_s *pad = WHIP(object)->aux;
   u32 pressed = pad->buttons_pressed & ((u32)GAMEPAD_SPECIAL);
   if (WHIP(object)->context_id == g_960534) {
     i32 hit = 0;
@@ -1429,9 +1429,9 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         case 3:
           if (GizmoBlowupBlowup((GIZMOBLOWUP_s *)WHIP(object)->grapple, 1, 1, 1,
                                 0, 1)) {
-            NewBuzz(WHIP(object)->f_112c->bound_pad, 0.1f, 0);
+            NewBuzz(WHIP(object)->aux->bound_pad, 0.1f, 0);
           }
-          NewRumble(WHIP(object)->f_112c->bound_pad, 0.5f, 0);
+          NewRumble(WHIP(object)->aux->bound_pad, 0.5f, 0);
           hit = 2;
           break;
         case 5:
@@ -1481,9 +1481,9 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           } else if (WHIP(object)->grapple != NULL) {
             if (GizmoBlowupBlowup((GIZMOBLOWUP_s *)WHIP(object)->grapple, 1, 1, 1,
                                   0, 1)) {
-              NewBuzz(WHIP(object)->f_112c->bound_pad, 0.1f, 0);
+              NewBuzz(WHIP(object)->aux->bound_pad, 0.1f, 0);
             }
-            NewRumble(WHIP(object)->f_112c->bound_pad, 0.5f, 0);
+            NewRumble(WHIP(object)->aux->bound_pad, 0.5f, 0);
             hit = 2;
           }
           break;
@@ -1492,11 +1492,11 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           if (hit == 2) {
             GameAudio_PlaySfx(0x70, &WHIP(object)->v80,
                               GameAudio_GetPlrSfxBits(object), 0);
-            NewBuzzFrames(WHIP(object)->f_112c->bound_pad, 2, 0);
+            NewBuzzFrames(WHIP(object)->aux->bound_pad, 2, 0);
           } else if (hit == 1) {
             GameAudio_PlaySfx(0x71, &WHIP(object)->v80,
                               GameAudio_GetPlrSfxBits(object), 0);
-            NewBuzzFrames(WHIP(object)->f_112c->bound_pad, 2, 0);
+            NewBuzzFrames(WHIP(object)->aux->bound_pad, 2, 0);
           }
         }
       }
@@ -1530,7 +1530,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             GameCam_Blend(0, 1.0f, 0.0f, 1);
           }
         } else if (WHIP(object)->b9d9 == 2) {
-          if (WHIP(object)->f_112c->input_magnitude <= 0.0f) {
+          if (WHIP(object)->aux->input_magnitude <= 0.0f) {
             WHIP(object)->p1440.z = 0.0f;
             WHIP(object)->p1440.x = 0.0f;
             WHIP(object)->velocity.z = 0.0f;
@@ -1742,7 +1742,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             }
           }
         }
-        if (kind == -1 && WHIP(object)->f_112c->input_magnitude > 0.0f &&
+        if (kind == -1 && WHIP(object)->aux->input_magnitude > 0.0f &&
             g_unk00961a08 != -1 &&
             WHIP(object)->model->tab[g_unk00961a08] != 0) {
           if (IsUnk0062bf50Clear((Unk0062bf50 *)object, 0x16)) {
@@ -1821,7 +1821,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             }
           }
         }
-        if (kind == -1 && WHIP(object)->f_112c->input_magnitude > 0.0f &&
+        if (kind == -1 && WHIP(object)->aux->input_magnitude > 0.0f &&
             g_unk00961a08 != -1 &&
             WHIP(object)->model->tab[g_unk00961a08] != 0) {
           if (IsUnk0062bf50Clear((Unk0062bf50 *)object, 0x19)) {
@@ -1874,7 +1874,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
     } else if (which == 2) {
       FUN_0062c880((char *)object, (i32)1, 0x1a);
       if (Unk_0062c5b0((char *)object) && pressed && kind == -1) {
-        if (WHIP(object)->f_112c->input_magnitude > 0.0f && g_unk00961a08 != -1 &&
+        if (WHIP(object)->aux->input_magnitude > 0.0f && g_unk00961a08 != -1 &&
             WHIP(object)->model->tab[g_unk00961a08] != 0) {
           kind = 2;
         } else {

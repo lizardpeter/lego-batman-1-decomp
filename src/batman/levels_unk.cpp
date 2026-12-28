@@ -776,7 +776,7 @@ void FUN_00509410(PART_s *p) {
   if (w == NULL) {
     return;
   }
-  TUBE_s *e = w->entries_47a0;
+  TUBE_s *e = w->tubes;
   if (e == NULL) {
     return;
   }
@@ -2723,7 +2723,7 @@ void FUN_00504300(void) {
 // FUNCTION: LEGOBATMAN 0x00504390
 void FUN_00504390(GameObject_s *obj, AILOCATOR_s *out) {
   if (obj != NULL) {
-    if (obj->info->i18 != 0) {
+    if (obj->model->i18 != 0) {
       out->pos = obj->vc08;
     }
     if (obj->context_id == 0x17) {
@@ -6027,7 +6027,7 @@ u64 Cheats_CheckFlags(u64 flags);
 
 // FUNCTION: LEGOBATMAN 0x0060ef10
 void FUN_0060ef10(WORLDINFO_s *obj) {
-  void (*cb)(void *) = obj->vt_12c->callback_78;
+  void (*cb)(void *) = obj->current_level->callback_78;
   if (cb != NULL) {
     cb(obj);
   }
@@ -6045,7 +6045,7 @@ void FUN_0060ef10(WORLDINFO_s *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0060efa0
 void FUN_0060efa0(WORLDINFO_s *obj) {
-  void (*cb)(void *) = obj->vt->callback;
+  void (*cb)(void *) = obj->current_level->callback;
   if (cb != NULL) {
     cb(obj);
   }

@@ -1358,7 +1358,7 @@ PUSHBLOCK_s *FUN_0060b890(WORLDINFO_s *world, nuvec_s *position, f32 range) {
   maximum.z = position->z + range;
   PUSHBLOCK_s *nearest = NULL;
   f32 nearest_distance = 1e9f;
-  PUSHBLOCK_s *block = world->ents_47d0;
+  PUSHBLOCK_s *block = world->pushblocks;
   for (i32 index = 0; index < world->pushblock_count; ++index, ++block) {
     if ((block->flags & 0x40000) == 0 || (block->flags & 0x1000000) == 0 ||
         (block->flags & 0x100) != 0) {
@@ -1891,7 +1891,7 @@ void FUN_0060c770(WORLDINFO_s *opaque, void *progress) {
   variptr_u *buffer = &world->buf104;
   world->positions = (nuvec_s *)buffer->void_ptr;
   world->buf104.addr =
-      (buffer->addr + world->level_12c_->max_pushblock_endpos * sizeof(nuvec_s) + 3) & ~3u;
+      (buffer->addr + world->current_level->max_pushblock_endpos * sizeof(nuvec_s) + 3) & ~3u;
   PUSHBLOCK *block = world->pushblocks;
   PushBlocks_ResetUnk00608d30(opaque, progress);
   i32 part;
@@ -1902,16 +1902,16 @@ void FUN_0060c770(WORLDINFO_s *opaque, void *progress) {
     if (animation != NULL) {
       i32 end_frame = (i32)NuAnimEndFrameOld(
           ((nuhspecial_s *)&block->special)
-              ->scene_0_->instance_animation_data[animation->anim_ix]);
+              ->scene->instance_animation_data[animation->anim_ix]);
       block->anim_count = end_frame;
       block->num_outputs = static_cast<u8>(block->anim_count);
       i32 required = world->position_count + block->anim_count;
-      if (required > world->level_12c_->max_pushblock_endpos) {
+      if (required > world->current_level->max_pushblock_endpos) {
         if (g_unk00aca780 != 0) {
           g_unk00aca784 += block->anim_count;
         } else {
           g_unk00aca780 = 1;
-          g_unk00aca784 += required - world->level_12c_->max_pushblock_endpos;
+          g_unk00aca784 += required - world->current_level->max_pushblock_endpos;
         }
       }
       if (block->anim_count > 0 && g_unk00aca780 == 0) {

@@ -181,14 +181,14 @@ void FUN_005e25e0(GameObject_s *object) {
     nuvec_s offset;
     if (o->b1fc & 0x80)
       GameObjectSetCanUse(object, 0, 6, 0, 1.0f);
-    if (o->f_112c->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
+    if (o->aux->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
       FUN_005cf760((char *)o, 0, -1);
       o->flags1310 |= 0x8000;
       f32 ledge_height = o->ledge_attach.y;
       f32 start_height = o->jump_start_height;
       f32 height = ledge_height + (f64)0.1f - start_height;
       if (height > 0.0f)
-        o->velocity.y = NuFsqrt(o->data_54__->game_24____->fb8 * -2.0 * height);
+        o->velocity.y = NuFsqrt(o->character_data->cfg->fb8 * -2.0 * height);
       return;
     }
     if (o->ground_flags & 2) {
@@ -223,8 +223,8 @@ void FUN_005e25e0(GameObject_s *object) {
     }
     if (o->b9d9 == 0)
       return;
-    if (o->f_112c->input_magnitude > 0.0f) {
-      input = GamePad_InputAngle(object, (GAMEPAD_s *)o->f_112c);
+    if (o->aux->input_magnitude > 0.0f) {
+      input = GamePad_InputAngle(object, (GAMEPAD_s *)o->aux);
       sideways = o->move_angle + 0x4000;
       push = PushingTowardsAngle(input, sideways);
       threshold = NuSinApprox(0x6aaa);
@@ -282,10 +282,10 @@ void FUN_005e25e0(GameObject_s *object) {
     return;
   if (!(o->b1fc & 0x80) && o->use_action != 6)
     return;
-  if (!(o->f_112c->input_magnitude > 0.0f))
+  if (!(o->aux->input_magnitude > 0.0f))
     return;
   if (LedgeTerrain_Attach((GameObject_s *)o,
-                          GamePad_InputAngle(object, (GAMEPAD_s *)o->f_112c),
+                          GamePad_InputAngle(object, (GAMEPAD_s *)o->aux),
                           &position, &wall_angle) == 0)
     return;
   o->context_id = g_unk00960490;
@@ -375,8 +375,8 @@ void FUN_005e2de0(WORLDINFO_s *a, GameObject_s *b, f32 rate) {
   f32 t = FRAMETIME / (f64)(1.0f / 60.0f);
   if (NuRandFloat() < t * rate) {
     for (i32 i = 0; i < 20; i++) {
-      if ((b->mid_54___->inner_24->mask & (1 << i)) && b->slots_50[i + 5] != 0) {
-        AddVariableShotDebrisEffectTimed1(a->p138_138___->effects_8[g_unk00966648 * 5],
+      if ((b->character_data->cfg->mask & (1 << i)) && b->slots_50[i + 5] != 0) {
+        AddVariableShotDebrisEffectTimed1(a->debris->effects_8[g_unk00966648 * 5],
                                           (nuvec_s *)b->pos_bc8[i], 0x5f, FRAMETIME,
                                           0, 0, 0);
       }
@@ -442,7 +442,7 @@ void FUN_005e2e90(WORLDINFO_s *w) {
         a += 0x2d0000;
       } while (a < 0x1680000);
       if (bestd != 10.0f) {
-        AddVariableShotDebrisEffectTimed1(w->p138_138->effects_8[g_unk0096664c * 5],
+        AddVariableShotDebrisEffectTimed1(w->debris->effects_8[g_unk0096664c * 5],
                                           (nuvec_s *)&best, 0x35, FRAMETIME, 0,
                                           0, 0);
       }
@@ -563,7 +563,7 @@ void FUN_005e3410(WORLDINFO_s *w) {
     if (NuRandFloat() < w->tbl_53a4[i].n * (1.0f / 128.0f) * 0.8f * rate) {
       i32 k = (i32)(NuRandFloat() * w->tbl_53a4[i].n);
       AddVariableShotDebrisEffectTimed1(
-          ((WORLDINFO_s *)w)->p138_138->effects_8[g_unk0096664c * 5],
+          ((WORLDINFO_s *)w)->debris->effects_8[g_unk0096664c * 5],
           (nuvec_s *)&w->tbl_53a4[i].pts[k], 0x35, FRAMETIME, 0, 0, 0);
     }
   }
@@ -702,7 +702,7 @@ void FUN_005e3850(GameObject_s *o) {
       }
     }
     if (o->context_variant != 5) {
-      if (!(o->f_112c->buttons_pressed & ((u32)GAMEPAD_JUMP))) {
+      if (!(o->aux->buttons_pressed & ((u32)GAMEPAD_JUMP))) {
         if (!(o->b1fc & 0x80)) {
           goto read_input;
         }
@@ -722,10 +722,10 @@ void FUN_005e3850(GameObject_s *o) {
       return;
     }
   read_input:
-    ang = GamePad_InputAngle((GameObject_s *)o, (GAMEPAD_s *)o->f_112c);
+    ang = GamePad_InputAngle((GameObject_s *)o, (GAMEPAD_s *)o->aux);
     if ((o->ground_flags & 2) && o->surface == o->context_variant) {
       o->context_id = -1;
-    } else if ((o->ground_flags & 2) && o->surface != o->context_variant && o->f_112c->input_magnitude > 0.0f &&
+    } else if ((o->ground_flags & 2) && o->surface != o->context_variant && o->aux->input_magnitude > 0.0f &&
                PushingTowardsAngle(ang, o->move_angle) < 0.0f) {
       o->context_id = -1;
     } else {
@@ -751,7 +751,7 @@ void FUN_005e3850(GameObject_s *o) {
       ClimbObj_SelectAnim((ClimbObj_s *)o);
       Unk_AdjustVec_005e3770((char *)o, &o->ledge_body_offset);
       o->flags1310 |= 0x10000;
-      if (o->f_112c->input_magnitude > 0.0f) {
+      if (o->aux->input_magnitude > 0.0f) {
         if (o->b1fc & 0x80) {
           u16 r = RotDiff(o->move_angle, ang);
           o->f1308_1308 = SeekRot(o->f1308_1308, r, 9.0f);
@@ -768,10 +768,10 @@ void FUN_005e3850(GameObject_s *o) {
       }
       return;
     }
-    if (o->f_112c->input_magnitude > 0.0f) {
+    if (o->aux->input_magnitude > 0.0f) {
       if (o->p1578 != 0) {
         f32 pa = PushingTowardsAngle(
-            GamePad_InputAngle((GameObject_s *)o, (GAMEPAD_s *)o->f_112c),
+            GamePad_InputAngle((GameObject_s *)o, (GAMEPAD_s *)o->aux),
             o->move_angle);
         f32 s = NuSinApprox(0x6aaa);
         if (pa > s) {
@@ -784,14 +784,14 @@ void FUN_005e3850(GameObject_s *o) {
       } else {
         i32 d =
             abs(RotDiff(o->move_angle, GamePad_InputAngle((GameObject_s *)o,
-                                                     (GAMEPAD_s *)o->f_112c)));
+                                                     (GAMEPAD_s *)o->aux)));
         if (d <= 0x4000) {
           o->s9d0 = g_unk00961914;
         } else {
           o->s9d0 = g_unk00961918;
         }
       }
-      if (o->model_50____->model_data_b[o->s9d0] == 0) {
+      if (o->model->model_data_b[o->s9d0] == 0) {
         o->s9d0 = g_unk00961910;
       }
       return;
@@ -809,7 +809,7 @@ void FUN_005e3850(GameObject_s *o) {
       if (g_unk00961910 == -1) {
         return;
       }
-      if (o->model_50____->model_data_b[(i16)g_unk00961910] == 0) {
+      if (o->model->model_data_b[(i16)g_unk00961910] == 0) {
         return;
       }
     }
@@ -838,7 +838,7 @@ void FUN_005e3850(GameObject_s *o) {
     }
   }
 try_enter:
-  if (!(o->f_112c->input_magnitude > 0.0f)) {
+  if (!(o->aux->input_magnitude > 0.0f)) {
     return;
   }
   if (!o->contact_count) {

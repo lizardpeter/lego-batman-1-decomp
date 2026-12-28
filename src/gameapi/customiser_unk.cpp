@@ -425,7 +425,7 @@ struct Special006118e0 {
 
 // FUNCTION: LEGOBATMAN 0x00610260
 void *Unk_FindItemType_00610260(i32 i) {
-  Special006118e0 *it = ((CustomiserData *)g_customiserInternal.data)->items +
+  Special006118e0 *it = ((CustomiserData *)g_customiserInternal.data)->specials +
                       ((u16 *)g_unk009c59d0)[i * 30 + 3];
   if (it == NULL) {
     return NULL;
@@ -436,7 +436,7 @@ void *Unk_FindItemType_00610260(i32 i) {
 
 // FUNCTION: LEGOBATMAN 0x006102a0
 void *Unk_006102a0(i32 i) {
-  Special006118e0 *it = ((CustomiserData *)g_customiserInternal.data)->items +
+  Special006118e0 *it = ((CustomiserData *)g_customiserInternal.data)->specials +
                       ((u16 *)g_unk009c59d0)[i * 30 + 3];
   if (it != NULL) {
     return it->f_1c;
@@ -446,7 +446,7 @@ void *Unk_006102a0(i32 i) {
 
 // FUNCTION: LEGOBATMAN 0x006102d0
 char *Unk_006102d0(i32 i) {
-  Special006118e0 *it = ((CustomiserData *)g_customiserInternal.data)->items +
+  Special006118e0 *it = ((CustomiserData *)g_customiserInternal.data)->specials +
                       ((u16 *)g_unk009c59d0)[i * 30 + 3];
   if (it != NULL) {
     return it->name;
@@ -666,7 +666,7 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
     for (category = 0; category < 11; category++) {
       CustomPiece00610360 *output;
       customiser->categories_0[category] = &g_unk00963510[category];
-      customiser->piece_sets_2c[category] =
+      customiser->tab[category] =
           (CustomPiece00610360 *)buffer->void_ptr;
       customiser->counts[category] = 0;
       customiser->locator_indices[category] = locators[category];
@@ -674,7 +674,7 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
       customiser->vx[category] = x_offsets[category];
       customiser->vy[category] = y_offsets[category];
       customiser->vz[category] = z_offsets[category];
-      output = customiser->piece_sets_2c[category];
+      output = customiser->tab[category];
       for (index = 0; index < count; index++) {
         if (categories[index] == category) {
           NuMemCpy(output, &pieces[index], sizeof(*output));
@@ -693,11 +693,11 @@ void Customiser::Configure(char *filename, variptr_u *buffer,
         if (first_found && second_found) {
           break;
         }
-        if (customiser->piece_sets_2c[category][index].flags & 0x200) {
+        if (customiser->tab[category][index].flags & 0x200) {
           customiser->default_pieces[0][category] = index;
           first_found = 1;
         }
-        if (customiser->piece_sets_2c[category][index].flags & 0x400) {
+        if (customiser->tab[category][index].flags & 0x400) {
           customiser->default_pieces[1][category] = index;
           second_found = 1;
         }
@@ -711,7 +711,7 @@ void Customiser_ClearFlags_00610c80(i32 keep) {
   if (g_customiserInternal.data != NULL) {
     for (i32 k = 0; k < 2; k++) {
       CHARACTERANIM_s *it =
-          ((CHARACTERDATA_s *)CDataList)[g_customiserInternal.data->ids[k]].items;
+          ((CHARACTERDATA_s *)CDataList)[g_customiserInternal.data->ids[k]].animations;
       if (it != NULL && it->id != 0) {
         do {
           if (keep == 0) {
@@ -827,7 +827,7 @@ void CustomiserFlushMaterials(i32 a) {
     resource = g_unkaca988[side];
     for (category = 0; category < 11; ++category, ++resource) {
       if (((CustomiserData *)g_customiserInternal.data)
-                  ->categories[category]
+                  ->cats[category]
                   ->name_0 == NULL ||
           category == 4) {
         continue;
@@ -910,12 +910,12 @@ void FUN_00610df0(Obj00610df0 *obj, f32 *matrices) {
           if (p[0x3a] == 0)
             continue;
           if ((((CustomiserData *)g_customiserInternal.data)
-                   ->sets_2c_[0][((u16 *)p)[0]]
+                   ->tab[0][((u16 *)p)[0]]
                    .f12 &
                0x20) != 0)
             continue;
           if ((((CustomiserData *)g_customiserInternal.data)
-                   ->sets_2c_[2][((u16 *)p)[2]]
+                   ->tab[2][((u16 *)p)[2]]
                    .f12 &
                1) != 0)
             continue;
@@ -1033,7 +1033,7 @@ void Customiser::LoadAll(WORLDINFO_s *world_in) {
         }
       }
       for (piece = 0; piece < customiser->counts[cat]; piece++, res++) {
-        NuStrCpy(piece_name, customiser->sets[cat][piece].name);
+        NuStrCpy(piece_name, customiser->tab[cat][piece].name);
         NuStrCpy(path, "chars\\weirdo\\");
         NuStrCat(path, customiser->cats[cat]->name);
         NuStrCat(path, "\\");
@@ -1135,7 +1135,7 @@ void FUN_00611640() {
         for (i32 j = 0; j < 11; j++) {
           if (obj->texture_ids[i][j] != -1) {
             for (i32 k = 0; k < model->list->count; k++) {
-              if (model->list->arr[k]->material_tag == obj->slots[j]->material_tag) {
+              if (model->list->arr[k]->material_tag == obj->cats[j]->material_tag) {
                 model->list->arr[k]->tex_id = (i16)obj->texture_ids[i][j];
                 NuMtlUpdate(model->list->arr[k]);
               }
@@ -1156,10 +1156,10 @@ void FUN_00611730() {
     for (i32 cat = 0; cat < 11; cat++) {
       if (c->counts[cat] > 0) {
         for (i32 i = 0; i < c->counts[cat]; i++) {
-          if (c->sets_2c___[cat][i].flags & 0x80) {
+          if (c->tab[cat][i].flags & 0x80) {
             ((u16 *)Unk_0060ff90(0, 0))[cat] = i;
           }
-          if (c->sets_2c___[cat][i].flags & 0x100) {
+          if (c->tab[cat][i].flags & 0x100) {
             ((u16 *)Unk_0060ff90(1, 0))[cat] = i;
           }
         }
@@ -1178,7 +1178,7 @@ CustomPiece00610360 *FUN_006117b0(char *name, i32 *category, i32 *index) {
     for (i32 j = 0;
          j < ((CustomiserData *)g_customiserInternal.data)->counts[i]; j++) {
       if (NuStrICmp(name, ((CustomiserData *)g_customiserInternal.data)
-                              ->sets_2c__[i][j]
+                              ->tab[i][j]
                               .name_0) == 0) {
         if (category != NULL) {
           *category = i;
@@ -1186,7 +1186,7 @@ CustomPiece00610360 *FUN_006117b0(char *name, i32 *category, i32 *index) {
         if (index != NULL) {
           *index = j;
         }
-        return &((CustomiserData *)g_customiserInternal.data)->sets_2c__[i][j];
+        return &((CustomiserData *)g_customiserInternal.data)->tab[i][j];
       }
     }
   }
@@ -1415,7 +1415,7 @@ void FUN_00612090() {
         i32 cat;
         i32 base;
         cfg->flags13c = 0x80000;
-        base = c->sets_2c[0][sel[0]].icon_character_id;
+        base = c->tab[0][sel[0]].icon_character_id;
         cfg->f235 = base >= 0 ? CDL[base].cfg->f235 : -1;
         i32 r =
             g_customiserInternal.GetPartsExtraLayerBits(sel, -1, (i32)cfg, 0);
@@ -1427,8 +1427,8 @@ void FUN_00612090() {
         cd->model_flags &= 3;
         for (cat = 0; cat < 11; cat++) {
           if (c->counts[cat] > 0) {
-            if (cat != 0 || (c->sets_2c[2][sel[2]].f12 & 1) == 0) {
-              cd->model_flags |= c->sets_2c[cat][sel[cat]].name_flags_a;
+            if (cat != 0 || (c->tab[2][sel[2]].f12 & 1) == 0) {
+              cd->model_flags |= c->tab[cat][sel[cat]].name_flags_a;
             }
             {
               u32 f = cd->model_flags;
@@ -1437,22 +1437,22 @@ void FUN_00612090() {
                 cd->model_flags = f;
               }
             }
-            cfg->flags13c |= c->sets_2c[cat][sel[cat]].name_flags_b | 0x10000000;
+            cfg->flags13c |= c->tab[cat][sel[cat]].name_flags_b | 0x10000000;
           }
         }
-        if ((c->sets_2c[2][sel[2]].f12 & 1) != 0) {
+        if ((c->tab[2][sel[2]].f12 & 1) != 0) {
           cfg->flags13c |= 0x10;
         }
         {
           CustomPiece00610360 *p =
               &((CustomiserData *)g_customiserInternal.data)
-                   ->sets_2c[3][((u16 *)g_unk009c59d0)[side * 0x1e + 3]];
+                   ->tab[3][((u16 *)g_unk009c59d0)[side * 0x1e + 3]];
           cfg->f1cc = PlayerItemType_FindIXFromName(p->name);
         }
         {
           CustomPiece00610360 *p =
               &((CustomiserData *)g_customiserInternal.data)
-                   ->sets_2c[3][((u16 *)g_unk009c59d0)[side * 0x1e + 3]];
+                   ->tab[3][((u16 *)g_unk009c59d0)[side * 0x1e + 3]];
           cfg->f1ca = LevelObject_FindIndexFromName(p ? p->name : 0);
         }
       }
@@ -1666,7 +1666,7 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
     {
       model =
           &((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
-               ->models_18__[((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
+               ->models_18[((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
                             ->playermodelids[id]];
       Res006125f0 *res =
           ((Res006125f0(*)[11])((Res00610df0 *)&g_unkaca988))[side];
@@ -1682,7 +1682,7 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
         piece = ((u16 *)Unk_0060ff90(side, 0))[cat];
         NuStrCpy(
             piece_name,
-            ((CustomiserData *)g_customiserInternal.data)->sets[cat][piece].name);
+            ((CustomiserData *)g_customiserInternal.data)->tab[cat][piece].name);
         NuStrCpy(path, "chars\\weirdo\\");
         NuStrCat(path,
                  ((CustomiserData *)g_customiserInternal.data)->cats[cat]->name);
@@ -1845,7 +1845,7 @@ void FUN_00612c20(WORLDINFO_s *owner) {
       }
     }
     for (i32 i = 0; i < 0xb; i++) {
-      Res006111a0 *it = owner->items_5294[i];
+      Res006111a0 *it = owner->res[i];
       if (it != NULL) {
         for (i32 j = 0;
              j < ((CustomiserData *)g_customiserInternal.data)->counts[i];
@@ -2049,7 +2049,7 @@ void FUN_006130b0(WORLDINFO_s *world) {
         (APICHARACTERMODEL *)APICharacterLoaded(customiser->ids[side]);
     if (model != NULL && model->field_0x3 != 0) {
       CustomPiece00610360 *weapon =
-          &customiser->piece_sets[3][SAVE006130B0[side].pieces[3]];
+          &customiser->tab[3][SAVE006130B0[side].pieces[3]];
       Unk_JumpSlotFromId(weapon->weapon_model, 0);
       if (customiser->animation_state[side] > 0) {
         --customiser->animation_state[side];
@@ -2145,7 +2145,7 @@ i32 g_unk00963640 = -5000;
 i32 g_unk00963644 = -9000;
 
 static __forceinline Special006118e0 *CustomiserItem006137e0(i32 i) {
-  return ((CustomiserData *)g_customiserInternal.data)->items +
+  return ((CustomiserData *)g_customiserInternal.data)->specials +
          ((u16 *)g_unk009c59d0)[i * 30 + 3];
 }
 static __forceinline u8 *CustomiserItemType006137e0(i32 i) {
@@ -2309,9 +2309,9 @@ void Customiser::Draw3D() {
         if (joint != -1 && model->poi_14[joint] == 0) {
           continue;
         }
-        Res006111a0 *set = world->specials_5294[k];
+        Res006111a0 *set = world->res[k];
         if (set == NULL || CUST006137E0->counts[k] <= 0 ||
-            CUST006137E0->cats_0[k]->uses_special == 0) {
+            CUST006137E0->cats[k]->uses_special == 0) {
           continue;
         }
         Res006111a0 *res = &set[((u16 *)row)[k]];

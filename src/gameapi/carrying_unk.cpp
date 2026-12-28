@@ -1385,7 +1385,7 @@ void CharacterMiniKits_Dump(WORLDINFO_s *o) {
     o->piece_count = 0;
   }
   if (o->p29c8) {
-    if (o->f130 && (o->f130->flags & 5) == 5) {
+    if (o->area && (o->area->flags & 5) == 5) {
       if (Char_MiniKit) {
         for (i = 0; i < CHARCOUNT; i++) {
           if (o->p29c8[i] && *o->p29c8[i]) {

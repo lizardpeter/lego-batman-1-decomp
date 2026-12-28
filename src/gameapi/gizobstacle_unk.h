@@ -23,14 +23,10 @@ typedef struct GIZOBSTACLE_s {
   nuvec_s v28; // 0x28
   union {
     GAMEANIMSET *parts; // 0x34
-    GAMEANIMSET_s *mid; // 0x34
     struct {
     char pad0[0x18];
     i32 f18;
   } *p34; // 0x34
-    GAMEANIMSET_s *state; // 0x34
-    GAMEANIMSET_s *anim_set_34; // 0x34
-    GAMEANIMSET_s *set; // 0x34
     struct Unk0050df70Flags {
     u8 pad0[0xa];
     u16 flags; // 0x0a

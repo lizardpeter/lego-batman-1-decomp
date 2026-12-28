@@ -261,8 +261,8 @@ i32 SetObjOnSurface(GameObject_s *o_, i32 mode) {
 i32 WorldApplyOffset(f32 *pos) {
   WORLDINFO_s *w = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   if (w != 0 && w->enabled != 0) {
-    pos[0] = w->inner->conveyor_x_speed + pos[0];
-    pos[2] = w->inner->conveyor_z_speed + pos[2];
+    pos[0] = w->current_level->conveyor_x_speed + pos[0];
+    pos[2] = w->current_level->conveyor_z_speed + pos[2];
   }
   return 0;
 }

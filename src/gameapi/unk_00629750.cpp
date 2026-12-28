@@ -928,9 +928,9 @@ void SecurityDoors_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
       continue;
     type = &((SECURITYDOORTYPE_s *)SecurityDoorTypes)[door->type];
     for (i16 k = 0; k < 5; k++) {
-      if (type->anim[k].id != -1 && world->specials_2b04_[type->anim[k].id].active) {
+      if (type->anim[k].id != -1 && world->lev_objs[type->anim[k].id].active) {
         mtx = door->mtx[k];
-        if (NuSpecialDrawAt((nuhspecial_s *)&world->specials_2b04_[type->anim[k].id],
+        if (NuSpecialDrawAt((nuhspecial_s *)&world->lev_objs[type->anim[k].id],
                             (numtx_s *)&mtx))
           door->flags |= 8;
       }
@@ -948,23 +948,23 @@ void SecurityDoors_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
                             (ANIMPACKET_s *)&packet);
       if (Cheats_CheckFlags(1))
         SetZeroLights();
-      u32 flags = UNK62ADF0_SYS->char_data_20_[door->character_id].info->draw_flags;
-      i32 layer = UNK62ADF0_SYS->char_data_20_[door->character_id].info->hide_layer;
+      u32 flags = UNK62ADF0_SYS->char_data[door->character_id].cfg->draw_flags;
+      i32 layer = UNK62ADF0_SYS->char_data[door->character_id].cfg->hide_layer;
       if (layer != -1)
         flags &= ~(1 << layer);
       if (((SECURITYDOORTYPE_s *)SecurityDoorTypes)[door->type].callback != 0)
         flags = ((SECURITYDOORTYPE_s *)SecurityDoorTypes)[door->type].callback(
-            door, &UNK62ADF0_SYS->char_data_20_[door->character_id], flags);
+            door, &UNK62ADF0_SYS->char_data[door->character_id], flags);
       if (GameDrawCharacterModel(
               (CHARACTERMODEL_s
                    *)(&UNK62ADF0_SYS->models_18
                            [UNK62ADF0_SYS->playermodelids[door->character_id]]),
               (ANIMPACKET_s *)&packet, &mtx, NULL, NULL, locators, NULL, flags,
-              (CHARACTERDATA_s *)&UNK62ADF0_SYS->char_data_20_[door->character_id]))
+              (CHARACTERDATA_s *)&UNK62ADF0_SYS->char_data[door->character_id]))
         door->flags |= 8;
       if (Cheats_CheckFlags(1))
         SetLevelLights(world->rtl_set, 1.0f);
-      i32 locator = UNK62ADF0_SYS->char_data_20_[door->character_id].info->slot214;
+      i32 locator = UNK62ADF0_SYS->char_data[door->character_id].cfg->slot214;
       if (locator != -1) {
         NuMtxGetTranslation((numtx_s *)&locators[locator], &door->locator);
         door->flags |= 0x8000;
@@ -974,14 +974,14 @@ void SecurityDoors_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
       FloorTarget_Draw((WORLDINFO_s *)world, &door->target, door->target_xrot,
                        door->target_zrot, door->target_alpha, 1.0f, -1, -1);
     if (type->anim5 != -1 && (door->flags & 0x40) &&
-        door->frame < type->f84 && world->specials_2b04_[type->anim5].active) {
-      EvalAnim((nuhspecial_s *)&world->specials_2b04_[type->anim5], door->frame, &mtx,
+        door->frame < type->f84 && world->lev_objs[type->anim5].active) {
+      EvalAnim((nuhspecial_s *)&world->lev_objs[type->anim5], door->frame, &mtx,
                0);
       NuMtxTranslate(&mtx, &type->offset);
       NuMtxRotateY(&mtx, rot);
       NuMtxTranslate(&mtx, &pos);
       NuMtxPreRotateY((numtx_s *)&mtx, door->yrot);
-      NuSpecialDrawAt((nuhspecial_s *)&world->specials_2b04_[type->anim5],
+      NuSpecialDrawAt((nuhspecial_s *)&world->lev_objs[type->anim5],
                       (numtx_s *)&mtx);
     }
   }
@@ -1191,21 +1191,21 @@ static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
   if (door->type == SecurityDoor_FindTypeIX("LoveHearts")) {
     if (g_unk00961b00 != -1 && door->c1b8 >= 0 &&
         ((APICHARSYS_s *)apicharsys)
-                ->ents[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
+                ->models_18[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
                 .tab[g_unk00961b00] != 0) {
       *out1 = g_unk00961b00;
     }
   } else if (door->type == SecurityDoor_FindTypeIX("NoDoor")) {
     if (DAT_00961af8 != -1 && door->c1b8 >= 0 &&
         ((APICHARSYS_s *)apicharsys)
-                ->ents[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
+                ->models_18[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
                 .tab[DAT_00961af8] != 0) {
       *out1 = DAT_00961af8;
     }
   }
   if (*out1 == -1 && g_unk00961ae4 != -1 && door->c1b8 >= 0 &&
       ((APICHARSYS_s *)apicharsys)
-              ->ents[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
+              ->models_18[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
               .tab[g_unk00961ae4] != 0) {
     *out1 = g_unk00961ae4;
   }
@@ -1222,7 +1222,7 @@ static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
 static i32 FUN_0062b680(GameObject_s *pl, Unk62acf0Entry *door) {
   signed char t = door->f1ba;
   if (SecurityDoorTypes[t].f_4 != 0) {
-    SecChar_0062b680 *c = pl->l54->ch;
+    SecChar_0062b680 *c = pl->character_data->ch;
     if ((c->flags & 0x2000000) == 0 && c->c235 != t) {
       CHARACTERDATA_s *l = pl->l1574;
       if (l == 0 || l->ch->c235 != t) {
@@ -1421,7 +1421,7 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 extern i32 g_unk00960e94;
 
-#define SEC_FLAGS(p) (((GameObject_s *)(p))->l54->ch->flags)
+#define SEC_FLAGS(p) (((GameObject_s *)(p))->character_data->ch->flags)
 
 // FUNCTION: LEGOBATMAN 0x0062bc00
 i32 FUN_0062bc00(i16 *id) {

@@ -336,7 +336,7 @@ extern i32 Unk_InlineUser_005fd970(Unk5fd7a0Ent *e);
 // FUNCTION: LEGOBATMAN 0x005fd7a0
 Unk5fd7a0Ent *FUN_005fd7a0(WORLDINFO_s *world, void *pos, f32 radius,
                            f32 *out_dist, i32 *out_slot, u8 *obj) {
-  Unk5fd7a0Ent *e = world->ents_4798;
+  Unk5fd7a0Ent *e = world->zipups;
   f32 best;
   i32 i;
   Unk5fd7a0Ent *result;
@@ -865,14 +865,14 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
 static void FUN_005fead0(GameObject_s *obj, nuvec_s *out) {
   i32 joint;
 
-  PushCharacter *in = obj->mid_54____->inner_24_;
-  if ((joint = in->idx20a) != -1 && obj->tbl->poi_14[joint] != 0 &&
+  PushCharacter *in = obj->character_data->cfg;
+  if ((joint = in->idx20a) != -1 && obj->model->poi_14[joint] != 0 &&
       obj->b258 != 0) {
     *out = obj->locators_b98[joint].translation;
-  } else if ((joint = in->aim_locator) != -1 && obj->tbl->poi_14[joint] != 0 &&
+  } else if ((joint = in->aim_locator) != -1 && obj->model->poi_14[joint] != 0 &&
              obj->b258 != 0) {
     *out = obj->locators_b98[joint].translation;
-  } else if ((joint = in->idxC) != -1 && obj->tbl->poi_14[joint] != 0 &&
+  } else if ((joint = in->idxC) != -1 && obj->model->poi_14[joint] != 0 &&
              obj->b258 != 0) {
     *out = obj->locators_b98[joint].translation;
   } else {

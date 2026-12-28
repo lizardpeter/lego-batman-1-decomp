@@ -887,8 +887,8 @@ void FUN_0062c8e0(char *arg) {
         if (o->f24c == 0 || o->f24c == 1) {
           Unk62c8e0Msg *m = (Unk62c8e0Msg *)AddGameMessage(
               "X", (nuvec_s *)pos,
-              (((WORLDINFO_s *)WORLD)->cam != 0
-                   ? ((WORLDINFO_s *)WORLD)->cam->icon_scale
+              (((WORLDINFO_s *)WORLD)->area != 0
+                   ? ((WORLDINFO_s *)WORLD)->area->icon_scale
                    : AreaPickupScale) *
                   g_unk00960c94,
               0, 0.0f, 0xff, 0xbf, 0, 0x10c7, 0.0f);
@@ -983,27 +983,27 @@ void FUN_0062d160(void) {
   for (i32 index = 0; index < HIGHGAMEOBJECT; index++, object++) {
     if ((object->flags1fc & 1) == 0 || (object->flags1fc & 0x1000) == 0 ||
         object->dead != 0 ||
-        (object->character_data_54__->model_flags & 0x10000) != 0 ||
+        (object->character_data->model_flags & 0x10000) != 0 ||
         object->b15c1 == 0 ||
-        object->character_data_54__->game_character_24_->shadow_locators == 0 ||
+        object->character_data->cfg->shadow_locators == 0 ||
         object->b254 == 0 ||
         (CInfo[object->context_id].flags & 0x20000) != 0 ||
         object->shadow_opacity <= 0.0f)
       continue;
     object->shadow_joint_mask =
-        object->character_data_54__->game_character_24_->shadow_locators;
-    if (object->character_data_54__->game_character_24_->shadow_radius < 99.0f)
+        object->character_data->cfg->shadow_locators;
+    if (object->character_data->cfg->shadow_radius < 99.0f)
       object->shadow_radius =
-          object->character_data_54__->game_character_24_->shadow_radius;
+          object->character_data->cfg->shadow_radius;
     else
-      object->shadow_radius = object->character_data_54__->collision_radius;
+      object->shadow_radius = object->character_data->collision_radius;
     CHARACTER_SHADOW_PACKET *packet = &object->shadows;
     i32 count = 0;
     for (i32 locator = 0; locator < 20; locator++) {
       if (count >= 5)
         break;
       if ((object->shadow_joint_mask & (1 << locator)) == 0 ||
-          object->character_model->points_of_interest[locator] == 0)
+          object->model->points_of_interest[locator] == 0)
         continue;
       CHARACTER_SHADOW_RESET_SLOT *slot = &object->shadows.shadows[count];
       nuvec_s *locator_position =
@@ -1065,15 +1065,15 @@ void FUN_0062d440(void) {
     if ((object->flags_130c & 0x20) != 0 &&
         (CInfo[object->context_id].flags & 0x40000) == 0)
       continue;
-    if ((object->character_data_54__->model_flags & 0x10000) != 0 ||
+    if ((object->character_data->model_flags & 0x10000) != 0 ||
         !(object->shadow_opacity > 0.0f) || object->b254 == 0 ||
         object->shadow_joint_mask == 0 ||
         (object->flags1410 & 0x40000000) != 0 ||
         (CInfo[object->context_id].flags & 0x20000) != 0)
       continue;
     i32 level_alpha;
-    if (object->character_data_54__->game_character_24_->blob_shadow_alpha < 255)
-      level_alpha = object->character_data_54__->game_character_24_->blob_shadow_alpha;
+    if (object->character_data->cfg->blob_shadow_alpha < 255)
+      level_alpha = object->character_data->cfg->blob_shadow_alpha;
     else
       level_alpha = *(u8 *)(*(char **)((char *)WORLD + 0x12c) + 0xa9);
     if (level_alpha <= 0)
@@ -1087,7 +1087,7 @@ void FUN_0062d440(void) {
     if (object->context_id != -1 &&
         (object->context_id == g_unk009604ec || object->context_id == g_unk009604f0 ||
          object->context_id == g_unk009604f4) &&
-        (object->character_data_54__->game_character_24_->flags13c & 0x80000) == 0 &&
+        (object->character_data->cfg->flags13c & 0x80000) == 0 &&
         object->f21c != 2000000.0 &&
         object->surface_normal.y > 0.0f) {
       position.x = object->v80.x;
@@ -1103,7 +1103,7 @@ void FUN_0062d440(void) {
         if (count >= 5)
           break;
         if ((object->shadow_joint_mask & (1 << locator)) == 0 ||
-            object->character_model->points_of_interest[locator] == 0)
+            object->model->points_of_interest[locator] == 0)
           continue;
         if (slot->position.y != 2000000.0 && slot->opacity > 0.0f) {
           f32 margin = object->height / (f64)0.21f * (f64)0.025f;

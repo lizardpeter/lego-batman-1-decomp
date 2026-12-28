@@ -355,25 +355,25 @@ i32 FUN_00631670(GameObject_s *a, GameObject_s *b) {
       (g_unk00960488 == -1 || b->context_id != g_unk00960488) &&
       (g_unk00960590 == -1 || b->context_id != g_unk00960590) &&
       (g_unk009604f8 == -1 || b->context_id != g_unk009604f8)) {
-    CHARACTERDATA_s *mid = b->mid_54_;
-    rec = mid->inner_24__;
+    CHARACTERDATA_s *mid = b->character_data;
+    rec = mid->cfg;
     if ((rec->flags13c & 0x40) == 0 && (rec->hover_height == 0.0f || b->b131c != 1) &&
         (fl & 4) == 0 && b->ground_flags != 0) {
-      if (b->mid_54_->inner_24__->flags14c & 0x10) {
+      if (b->character_data->cfg->flags14c & 0x10) {
         NewBuzzFrames(*a->f_112c__, 1, 0);
         if (b->b254 != 0) {
           FUN_0043eab0((GameObject_s *)b, 1, 0.0f);
         }
         KillPlayer((GameObject_s *)b, 2, 1, 0);
       } else {
-        if ((g_unk00961ad0 != -1 && b->tab->tab[g_unk00961ad0] != 0) ||
-            (LEGOACT_FALL != -1 && b->tab->tab[LEGOACT_FALL] != 0)) {
+        if ((g_unk00961ad0 != -1 && b->model->tab[g_unk00961ad0] != 0) ||
+            (LEGOACT_FALL != -1 && b->model->tab[LEGOACT_FALL] != 0)) {
           nuvec_s d;
           u16 ang;
           Player_ClearContext((GameObject_s *)b, 0);
           Player_ResetContexts((GameObject_s *)b);
           b->context_id = (i8)g_unk00960590;
-          if (g_unk00961ad0 == -1 || b->tab->tab[g_unk00961ad0] == 0) {
+          if (g_unk00961ad0 == -1 || b->model->tab[g_unk00961ad0] == 0) {
             b->s9d0 = LEGOACT_FALL;
           } else {
             b->s9d0 = g_unk00961ad0;
@@ -435,7 +435,7 @@ void FUN_00631960(GameObject_s *object_) {
   GameObject_s *candidate = (GameObject_s *)Obj;
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, candidate++) {
     if ((candidate->flags1fc & 1) == 0 || (candidate->flags1fc & 0x1000) == 0 ||
-        candidate->dead != 0 || (candidate->mid_54_->inner_24__->flags13c & 0x1000) == 0 ||
+        candidate->dead != 0 || (candidate->character_data->cfg->flags13c & 0x1000) == 0 ||
         (CInfo[candidate->context_id].flags & 0x8000) != 0) {
       continue;
     }
@@ -457,7 +457,7 @@ void FUN_00631960(GameObject_s *object_) {
       ObjHitObj((GameObject_s *)nearest, (GameObject_s *)object, 10, 1, 0, 1);
     } else {
       object->context_id = -1;
-      if (object->tab->tab[object->anim_1640] != 0) {
+      if (object->model->tab[object->anim_1640] != 0) {
         FUN_005cf760((char *)object, 0, -1);
         if (nearest != NULL && (object->flags1fc & 0x80) != 0) {
           nuvec_s direction;

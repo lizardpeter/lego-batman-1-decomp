@@ -526,12 +526,12 @@ void FUN_004dbe70(void) {
             if (g_unk00ab0854 == 0) {
               g_unk00ab086c = 0;
               if (((GameObject_s *)Player[0]) != 0 &&
-                  ((GameObject_s *)Player[0])->coin_packet_b88 != 0) {
-                g_unk00ab086c = ((GameObject_s *)Player[0])->coin_packet_b88->coins_0;
+                  ((GameObject_s *)Player[0])->coin_packet != 0) {
+                g_unk00ab086c = ((GameObject_s *)Player[0])->coin_packet->coins_0;
               }
               if (((GameObject_s *)Player[1]) != 0 &&
-                  ((GameObject_s *)Player[1])->coin_packet_b88 != 0) {
-                g_unk00ab086c += ((GameObject_s *)Player[1])->coin_packet_b88->coins_0;
+                  ((GameObject_s *)Player[1])->coin_packet != 0) {
+                g_unk00ab086c += ((GameObject_s *)Player[1])->coin_packet->coins_0;
               }
               if ((u32)g_unk00ab086c >= maximum) {
                 BuildUpScale = 2.5f;
@@ -1271,14 +1271,14 @@ void FUN_004de8f0(i32 paused) {
                     ArcadeModes[HubArcadeEntries[1].index].target);
           base_alpha = player == 0 ? -HudScoreX : HudScoreX;
           x = player == 0 ? -PANEL_COINX : PANEL_COINX;
-          scale = object->coin_packet_b88_->scale * HudScoreScale;
+          scale = object->coin_packet->scale * HudScoreScale;
           y = status_y + PANEL_COINY;
           Text3DEx(text, base_alpha, y + HudCoinAdjustY, 1.0f, scale, scale,
                    scale, alignment, 255, 191, 0, (u8)icon_alpha);
           model = 35;
           if (*(u8 *)(((WorldView04de700 *)WORLD)->level_objects + model * 16 +
                       0xe) != 0) {
-            packet = object->coin_packet_b88_;
+            packet = object->coin_packet;
             scale = packet->scale * PANEL_COINSCALE_END;
             DrawPanel3DObject(
                 x, y, 1.0f, scale, scale, scale, 0, 0, 0,
@@ -1287,17 +1287,17 @@ void FUN_004de8f0(i32 paused) {
                 0, alpha);
           }
         } else {
-          if (object->coin_packet_b88_ == NULL) {
+          if (object->coin_packet == NULL) {
             continue;
           }
-          Text_MakeScore(object->coin_packet_b88_->coins, text);
+          Text_MakeScore(object->coin_packet->coins, text);
           base_alpha = player == 0 ? -HudScoreX : HudScoreX;
           x = player == 0 ? -PANEL_COINX : PANEL_COINX;
-          scale = object->coin_packet_b88_->scale * HudScoreScale;
+          scale = object->coin_packet->scale * HudScoreScale;
           y = status_y + PANEL_COINY;
           Text3DEx(text, base_alpha, y + HudCoinAdjustY, 1.0f, scale, scale,
                    scale, alignment, 255, 191, 0, (u8)icon_alpha);
-          packet = object->coin_packet_b88_;
+          packet = object->coin_packet;
           model = packet->last_coin;
           if (model >= 150 && model <= 153) {
             model -= 4;
@@ -2168,7 +2168,7 @@ void DrawPanel(void) {
       CHARACTERDATA_s *character =
           &((CHARACTERDATA_s *)CDataList)
               [((APICHARSYS_s *)apicharsys)
-                   ->models_18_[((APICHARSYS_s *)apicharsys)->count - 1]
+                   ->models_18[((APICHARSYS_s *)apicharsys)->count - 1]
                    .model_id];
       NuSPrintf(text, "Last Character Loaded: ''%s\\%s''", character->dir,
                 character->name);
@@ -2183,8 +2183,8 @@ void DrawPanel(void) {
     for (index = 0; index < ((APICHARSYS_s *)apicharsys)->count;
          ++index) {
       model_size +=
-          ((APICHARSYS_s *)apicharsys)->models_18_[index].model_size;
-      anim_size += ((APICHARSYS_s *)apicharsys)->models_18_[index].anim_size;
+          ((APICHARSYS_s *)apicharsys)->models_18[index].model_size;
+      anim_size += ((APICHARSYS_s *)apicharsys)->models_18[index].anim_size;
     }
     NuSPrintf(text, "Model Data Size: %.2fMB", (f32)model_size / 1048576.0);
     SmartTextEx(text, 0.0f, y, 1.0f, 0.5f, 0.5f, 0.5f, 0, red, green, 0, 1.7f,

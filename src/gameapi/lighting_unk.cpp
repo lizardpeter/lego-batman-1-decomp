@@ -218,7 +218,7 @@ void Unk_0063dda0Obj::Activate(i32 value) {
   if (on) {
     (*(InstSurfSlots *)&g_unk029e6380).AddLight((InstSurfSlot *)this);
     v = value;
-    g_unk029f2b30.f_38 = 1;
+    g_unk029f2b30.ShadowDirty = 1;
   }
 }
 
@@ -988,7 +988,7 @@ void SetShadowLight(void) {
     ((ShadowLightView *)PCShadowCurrentLight)->flag = 0;
     return;
   }
-  switch (SHADOW_WORLD->current_level_12c__->shadowtype) {
+  switch (SHADOW_WORLD->current_level->shadowtype) {
   case 0:
     ((ShadowLightView *)PCShadowCurrentLight)->flag = 1;
     break;
@@ -999,9 +999,9 @@ void SetShadowLight(void) {
   target.x = center.x;
   target.y = g_unk0096594c + center.y;
   target.z = center.z;
-  i32 alternate = SHADOW_WORLD != NULL && SHADOW_WORLD->area_130__ != NULL &&
-                  (SHADOW_WORLD->area_130__->flags & 0x100) != 0 &&
-                  (SHADOW_WORLD->current_level_12c__->flags & 0x400) == 0;
+  i32 alternate = SHADOW_WORLD != NULL && SHADOW_WORLD->area != NULL &&
+                  (SHADOW_WORLD->area->flags & 0x100) != 0 &&
+                  (SHADOW_WORLD->current_level->flags & 0x400) == 0;
   if (((i32)g_unk00acb71c) != 0) {
     direction = SHADOW_WORLD->shadow_editor_5284_->direction;
     secondary_strength = SHADOW_WORLD->shadow_editor_5284_->secondary_strength;
@@ -1086,7 +1086,7 @@ void SetShadowLight(void) {
 
 // FUNCTION: LEGOBATMAN 0x0063f540
 void ShadowLightSetFlag(WORLDINFO_s *obj) {
-  switch (obj->info->shadowtype) {
+  switch (obj->current_level->shadowtype) {
   case 0: {
     ShadowLightView *l = (ShadowLightView *)PCShadowCurrentLight;
     if (l != NULL) {
@@ -1820,7 +1820,7 @@ void FUN_006425e0(WORLDINFO_s *o, i32 i) {
     t[0] = ((GAMECAMERA_s *)GameCam)->dir.x * 2.0 + t[0];
     t[1] = ((GAMECAMERA_s *)GameCam)->dir.y * 2.0 + t[1];
     t[2] = ((GAMECAMERA_s *)GameCam)->dir.z * 2.0 + t[2];
-    AddVariableShotDebrisEffectTimed1(o->p138_138____->effects_8[i * 5], (nuvec_s *)t,
+    AddVariableShotDebrisEffectTimed1(o->debris->effects_8[i * 5], (nuvec_s *)t,
                                       0x3c, FRAMETIME, 0, 0, 0);
   }
 }

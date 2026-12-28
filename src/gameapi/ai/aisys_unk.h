@@ -107,7 +107,6 @@ struct AIPATHNODE_s {          // size 0x5c
   u8 pad_31[0x34 - 0x31];
   union {
     AIPATHCNX_s **connections; // 0x34
-    AIPATHCNX_s **connections_34; // 0x34
     u32 **flags_list; // 0x34, entries whose words 0 and 1 may carry bit 0x4000
     int **ptrs; // 0x34
   };
@@ -156,13 +155,10 @@ struct AIPATH_s {                   // size 0xa8
   union {
     AIPATHNODE_s *nodes; // 0x7c
     u8 *nodes_7c; // 0x7c, stride 0x5c
-    AIPATHNODE_s *entries; // 0x7c
-    AIPATHNODE_s *nodes_7c_; // 0x7c
   };
   union {
     AIPATHCNX_s *connections; // 0x80
     u8 *connections_80; // 0x80, stride 0x28, node indices at +0x10/+0x11
-    AIPATHCNX_s *entries_80; // 0x80
   };
   u8 **route_matrix; // 0x84
   union {
@@ -194,19 +190,13 @@ struct AIPATHSYS_s {                    // size 0x10
   union {
     AIPATH_s **paths; // 0x4
     void **paths_4; // 0x4
-    AIPATH_s **groups; // 0x4
     char **names; // 0x4
   };
   union {
     AIPATH_s *active_path; // 0x8
-    AIPATH_s *inner; // 0x8
     char *current; // 0x8
-    AIPATH_s *tbl; // 0x8
   };
-  union {
-    AIPATHSPECIALROUTE_s *special_routes; // 0xc
-    AIPATHSPECIALROUTE_s *links; // 0xc
-  };
+  AIPATHSPECIALROUTE_s *special_routes; // 0xc
 };
 
 // Per-character route cursor. This type is shared by the AI runtime packet,
@@ -248,11 +238,7 @@ struct AIAREA_s {        // size 0x40
   u8 pad_2a[0x2b - 0x2a];
   u8 game_flags; // 0x2b
   u8 pad_2c[0x38 - 0x2c];
-  union {
-    AISYS_s *system; // 0x38
-    AISYS_s *f38; // 0x38
-    AISYS_s *f38_38; // 0x38
-  };
+  AISYS_s *system; // 0x38
   u8 pad_3c[0x40 - 0x3c];
 };
 
@@ -530,12 +516,7 @@ struct AISYS_s {                // size 0x16a4
           VARIPTR start; // 0x18
         };
       };
-      union {
-        AIPATHSYS_s *path_sys; // 0x21c
-        AIPATHSYS_s *list; // 0x21c
-        AIPATHSYS_s *path_sys_21c; // 0x21c
-        AIPATHSYS_s *mid; // 0x21c
-      };
+      AIPATHSYS_s *path_sys; // 0x21c
       i32 creature_count; // 0x220
       union {
         AICREATURE_s *creatures; // 0x224
@@ -545,22 +526,6 @@ struct AISYS_s {                // size 0x16a4
     struct {
       u8 pad_10_[0x1c - 0x10];
       char *script_names[0x83]; // 0x1c
-    };
-    struct {
-      u8 pad_10__[0x21c - 0x10];
-      AIPATHSYS_s *map; // 0x21c
-    };
-    struct {
-      u8 pad_10___[0x21c - 0x10];
-      AIPATHSYS_s *list_21c; // 0x21c
-    };
-    struct {
-      u8 pad_10____[0x21c - 0x10];
-      AIPATHSYS_s *path_sys_21c_; // 0x21c
-    };
-    struct {
-      u8 pad_10_____[0x21c - 0x10];
-      AIPATHSYS_s *mid_21c; // 0x21c
     };
   };
   union {
@@ -591,15 +556,11 @@ struct AISYS_s {                // size 0x16a4
   union {
     APIOBJECT_s *player_1; // 0x1698
     GameObject_s *player_1_1698; // 0x1698
-    GameObject_s *h1; // 0x1698
-    GameObject_s *p1698; // 0x1698
     i32 f1698; // 0x1698
   };
   union {
     APIOBJECT_s *player_2; // 0x169c
     GameObject_s *player_2_169c; // 0x169c
-    GameObject_s *h2; // 0x169c
-    GameObject_s *p169c; // 0x169c
     i32 f169c; // 0x169c
   };
   nugscn_s *scene; // 0x16a0
@@ -691,10 +652,7 @@ typedef struct AISCRIPTPROCESS_s {
   u32 unknown_flag_4 : 1; // 0x50:2
   AIREFSCRIPT *active_refs[4]; // 0x54
   i32 active_ref_count; // 0x64
-  union {
-    u8 action_data_1; // 0x68
-    u8 hold_special_button; // 0x68
-  };
+  u8 hold_special_button; // 0x68
   u8 action_data_2; // 0x69
   u16 action_data_6; // 0x6a
   union {
@@ -703,32 +661,19 @@ typedef struct AISCRIPTPROCESS_s {
     i32 speeder_ahead_latched; // 0x6c
   };
   union {
-    f32 action_data_4; // 0x70
     f32 follow_direction_fire_range; // 0x70
     GameObject_s *action_object; // 0x70
   };
-  union {
-    f32 action_data_5; // 0x74
-    f32 follow_direction_fire_interval; // 0x74
-  };
+  f32 follow_direction_fire_interval; // 0x74
   NUVEC action_pos; // 0x78
   AIPATHINFO path_info; // 0x84, 0x1c bytes in Batman (saga 0x18)
   // Saga's names; every field below sits 4 bytes later than in saga.
   f32 action_timer; // 0xa0
   AIAREA_s *unknown_a0; // 0xa4
-  union {
-    AILOCATOR_s *unknown_a4; // 0xa8
-    AILOCATOR_s *locator; // 0xa8
-  };
-  union {
-    AILOCATORSET_s *unknown_a8; // 0xac
-    AILOCATORSET_s *locator_set; // 0xac
-  };
+  AILOCATOR_s *locator; // 0xa8
+  AILOCATORSET_s *locator_set; // 0xac
   NUGSPLINE *unknown_ac; // 0xb0
-  // Types uncertain.
-  union {
-    u8 creature_set; // 0xb4
-  };
+  u8 creature_set; // 0xb4
   u8 flags_b5; // 0xb5
   u16 unknown_b2; // 0xb6
   u8 interrupt_priority; // 0xb8
@@ -800,7 +745,7 @@ struct AIPACKET_s {                // size 0x29c
         Unk6ac2b0Node *ctx; // 0x158
         BugRouteGraph6ac580 *graph; // 0x158
         struct {
-          BugRouteGraph6ac580 *mgr; // 0x158
+          u8 pad_158[0x15c - 0x158];
           BugRoutePair6ac580 *pair; // 0x15c
         };
         struct {
@@ -808,7 +753,7 @@ struct AIPACKET_s {                // size 0x29c
     AIPATHCNX_s *connection;
   } path_info_158; // 0x158
         struct {
-          u8 pad_158[0x15c - 0x158];
+          u8 pad_158_[0x15c - 0x158];
           int a15c; // 0x15c
         };
       };

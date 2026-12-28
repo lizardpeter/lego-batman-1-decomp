@@ -534,7 +534,7 @@ i32 Unk_00432230(GameObject_s *obj, Unk4321d0Obj *other) {
     return 3;
   }
   if (other->flags94 & 4) {
-    return (obj->chr_54->data->flags13c & 0x800000) ? 3 : 0;
+    return (obj->character_data->cfg->flags13c & 0x800000) ? 3 : 0;
   }
   return 1;
 }
@@ -708,10 +708,10 @@ void InitPartyCharacterScript(GameObject_s *obj, i32 flag) {
     }
   } else {
     if ((AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8,
-                                 obj->chr->name, 0, 1, 0) != 0) {
-      sprintf(buf, obj->chr->name);
+                                 obj->character_data->name, 0, 1, 0) != 0) {
+      sprintf(buf, obj->character_data->name);
     } else {
-      f = obj->chr->model_flags;
+      f = obj->character_data->model_flags;
       if ((f & 8) != 0)
         sprintf(buf, "Jedi");
       else if ((f & 0x80) != 0)
@@ -1766,7 +1766,7 @@ extern char *g_unk009ca880;
 i32 Unk_004340d0(GameObject_s *obj) {
   if ((obj->flags1fc & 0x80) &&
       ((WORLDINFO_s *)((char *)WORLD))->p12c_12c == g_unk009ca880 &&
-      (((GameObject_s *)obj)->chr_54->data->flags13c & 0x400000)) {
+      (((GameObject_s *)obj)->character_data->cfg->flags13c & 0x400000)) {
     return 1;
   }
   return 0;
@@ -2948,7 +2948,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
       continue;
     }
     if (threeDimensional != 0) {
-      if ((api->data_54____->model_flags & 0x2000) == 0 ||
+      if ((api->character_data->model_flags & 0x2000) == 0 ||
           (part->flags10c & 0x40) == 0) {
         if (minimum.y > api->collision_max.y ||
             maximum.y < api->collision_min.y) {
@@ -2965,7 +2965,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
       continue;
     }
     if ((part->flags10c & 0x40) == 0) {
-      if ((api->data_54____->game_24___->flags13c & 0x8000) != 0) {
+      if ((api->character_data->cfg->flags13c & 0x8000) != 0) {
         continue;
       }
       if (!SphereSphereOverlapScaleY(&part->pos, part->radius_e4,
@@ -3009,7 +3009,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
         continue;
       }
       if ((part->state & 1) == 0) {
-        speed = api->data_54____->game_24___->run_speed;
+        speed = api->character_data->cfg->run_speed;
         if (api->scaled_radius > 1.0f) {
           speed /= api->scaled_radius;
         }
@@ -3021,8 +3021,8 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
           ((part->flags10c & 0x4000000) == 0 || (part->state & 2) != 0)) {
         angle = NuAtan2D(api->position.x - part->pos.x,
                          api->position.z - part->pos.z);
-        api->movement_direction_x = NuSinApprox(angle) * api->data_54____->game_24___->run_speed;
-        api->movement_direction_z = NuCosApprox(angle) * api->data_54____->game_24___->run_speed;
+        api->movement_direction_x = NuSinApprox(angle) * api->character_data->cfg->run_speed;
+        api->movement_direction_z = NuCosApprox(angle) * api->character_data->cfg->run_speed;
       }
     } else {
       if ((part->state & 2) == 0) {
@@ -3050,7 +3050,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
             object, &part->pos, part->rotation_y, 1);
         KillPart(part, 2);
       } else if (part->force_player_mask == 3) {
-        if ((api->data_54____->model_flags & 0x2000) == 0) {
+        if ((api->character_data->model_flags & 0x2000) == 0) {
           continue;
         }
         if (object->torpedo_114c_ == 0) {

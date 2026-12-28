@@ -3075,7 +3075,7 @@ void FUN_004396c0(void) {
         !(p->f1534 > z) && !(p->flags1410 & 0x4000000) &&
         CannotKill((GameObject_s *)p) == 0 &&
         Player_HasInvincibility((GameObject_s *)p) == 0 &&
-        !(p->a_54->c->f13c & 0x4008000)) {
+        !(p->character_data->c->f13c & 0x4008000)) {
       if (DebrisCollisionCheck3(&p->v80, p->collision_radius, p->collision_y_scale) != -1) {
         ObjHitObj(0, (GameObject_s *)p, 1, 0, 0, 1);
       }
@@ -3174,8 +3174,8 @@ void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag) {
   AddGameDebrisXYZ((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, type,
                    pos->x, obj->f220, pos->z);
   GameAudio_PlaySfx(s2, &obj->v80, 0, 0);
-  NewRumble((nupad_s *)obj->p112c_112c->bound_pad, 0.3f, 0);
-  NewBuzzFrames((nupad_s *)obj->p112c_112c->bound_pad, 1, 0);
+  NewRumble((nupad_s *)obj->aux->bound_pad, 0.3f, 0);
+  NewBuzzFrames((nupad_s *)obj->aux->bound_pad, 1, 0);
 }
 
 struct GameObject_s;

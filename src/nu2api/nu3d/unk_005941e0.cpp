@@ -554,7 +554,7 @@ bool NuFmvStreamPCBink::Open(char const *name, i32 language,
   }
   filename = path;
   this->mtl = mtl;
-  this->mtl->unk99 = 0xa8;
+  this->mtl->kind = 0xa8;
   if (PCDeviceHardwareVertexProcessingPC >= 4) {
     this->mtl->shader.tids[0] = u10c;
     this->mtl->shader.tids[1] = u110;

@@ -187,7 +187,7 @@ void FUN_004e29d0(Unk_004e29d0_Obj *obj) {
                          (g_unk009c5a00 == 0 && (blowup->draw_flags & 2));
           if ((blowable && (info->flags & 0x800000)) ||
               (!(g_unk009c5a00 != 0 && (blowup->draw_flags & 0x42)) &&
-               (blowup->type_b0->animation_flags & 0x8080) && (info->flags & 2))) {
+               (blowup->type->animation_flags & 0x8080) && (info->flags & 2))) {
             GizmoBlowupBlowup((GIZMOBLOWUP_s *)blowup, 1, -1, 0, NULL, 0);
           }
         }

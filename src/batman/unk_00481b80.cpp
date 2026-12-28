@@ -176,9 +176,9 @@ void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
   if (id < 0) {
     return;
   }
-  pickup = ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->list_5220->list;
+  pickup = ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->p5220->list;
   for (i = 0; pickup != NULL &&
-              i < ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->list_5220->count;
+              i < ((WORLDINFO_s *)((WORLDINFO_s *)WORLD))->p5220->count;
        ++i, ++pickup) {
     if (pickup->collected == 0 && pickup->b17 == id) {
       pickup->enabled = visible;

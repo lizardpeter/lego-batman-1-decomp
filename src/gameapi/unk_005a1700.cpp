@@ -98,13 +98,13 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
     f32 n = 0.0f;
     for (i32 i = 0; i < 2; i++) {
       GameObject_s *pl = (GameObject_s *)Player[i];
-      if (pl != 0 && (pl->flags1fc & 0x80) && pl->f_112c_->raw != 0) {
+      if (pl != 0 && (pl->flags1fc & 0x80) && pl->aux->bound_pad != 0) {
         f32 xv, yv;
         i32 mode = 1;
         if (g_unk00a96094 != 0)
           mode = g_unk00a96094(pl);
         if (mode == 2) {
-          GAMEPAD_s *pad = ((GameObject_s *)Player[i])->f_112c_;
+          GAMEPAD_s *pad = ((GameObject_s *)Player[i])->aux;
           if (pad->input_mode == 1) {
             u32 btn = pad->buttons_held;
             u32 m = btn & (GAMEPAD_DLEFT | GAMEPAD_DRIGHT);
@@ -122,24 +122,24 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
             else
               yv = 0.0f;
           } else {
-            xv = (f32)(((GameObject_s *)Player[i])->f_112c_->raw->analog_left_x - 127.5);
+            xv = (f32)(((GameObject_s *)Player[i])->aux->bound_pad->analog_left_x - 127.5);
             xv = xv * (1.0f / 127.5f);
-            yv = (f32)(((GameObject_s *)Player[i])->f_112c_->raw->analog_left_y - 127.5);
+            yv = (f32)(((GameObject_s *)Player[i])->aux->bound_pad->analog_left_y - 127.5);
             yv = yv * (1.0f / 127.5f);
           }
-          LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->f12c;
+          LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->current_level;
           cam->f228 =
               (f32)((g_unk0095f630 << 16) / 360) * yv * wx->cam_look_rot_mul_x + cam->f228;
           cam->f22c =
               (f32)((g_unk0095f634 << 16) / 360) * xv * wx->cam_look_rot_mul_y + cam->f22c;
           n = n + 1.0;
         } else if (mode == 1) {
-          nupad_s *raw = ((GameObject_s *)Player[i])->f_112c_->raw;
+          nupad_s *raw = ((GameObject_s *)Player[i])->aux->bound_pad;
           xv = (f32)(raw->analog_right_x - 127.5);
           xv = xv * (1.0f / 127.5f);
           yv = (f32)(raw->analog_right_y - 127.5);
           yv = yv * (1.0f / 127.5f);
-          LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->f12c;
+          LEVELDATA_s *wx = ((WORLDINFO_s *)WORLD)->current_level;
           cam->f228 =
               yv * (f32)((g_unk0095f630 << 16) / 360) * wx->cam_look_rot_mul_x + cam->f228;
           cam->f22c =

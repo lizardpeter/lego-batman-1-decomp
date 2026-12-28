@@ -250,10 +250,7 @@ struct debris_key_s {                                  // size 0x330
   u8 custom_facing; // 0x2fa
   u8 pad_2fb[0x2fc - 0x2fb];
   struct NUGSCN_s *gscene; // 0x2fc
-  union {
-    f32 orientation_dirty; // 0x300
-    f32 clip_radius; // 0x300
-  };
+  f32 orientation_dirty; // 0x300
   NUVEC clip_min; // 0x304
   NUVEC clip_max; // 0x310
   f32 cutoff_distance; // 0x31c

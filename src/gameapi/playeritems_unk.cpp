@@ -1240,7 +1240,7 @@ static f32 NuFabs(f32 f);
 i32 FUN_005f04d0(PART_s *p, i32 v) {
   if (p->f238 == v)
     return 1;
-  u64 flags = *(u64 *)((u8 *)p->f244 + 0x30);
+  u64 flags = *(u64 *)((u8 *)p->type_244 + 0x30);
   if (flags & 0x80000000) {
     if (g_unk00ac9ff4) {
       g_unk00ac9ff4(p, 0);
@@ -1251,12 +1251,12 @@ i32 FUN_005f04d0(PART_s *p, i32 v) {
       ObjHitObj((GameObject_s *)*(void **)((u8 *)p + 0xd4), (GameObject_s *)v,
                 *(u16 *)((u8 *)p + 0x214), *(i32 *)((u8 *)p + 0x228), 0,
                 1) != 2 ||
-      (*(u64 *)((u8 *)p->f244 + 0x30) & 0x2020000) == 0) {
-    if (p->f244->fe8 != 0xffff) {
-      GameAudio_PlaySfxById((i16)p->f244->fe8, (nuvec_s *)((u8 *)p + 0x30), 0,
+      (*(u64 *)((u8 *)p->type_244 + 0x30) & 0x2020000) == 0) {
+    if (p->type_244->fe8 != 0xffff) {
+      GameAudio_PlaySfxById((i16)p->type_244->fe8, (nuvec_s *)((u8 *)p + 0x30), 0,
                             0);
     }
-    if ((*(u64 *)((u8 *)p->f244 + 0x30) & 0x2020000) == 0) {
+    if ((*(u64 *)((u8 *)p->type_244 + 0x30) & 0x2020000) == 0) {
       *(u32 *)((u8 *)p + 0x10c) |= 0x80;
       PartRandomizeSeedsUnk((char *)p);
     }
@@ -1575,7 +1575,7 @@ i32 FUN_005f0c80(PART_s *p) {
       p->flags148 &= ~0x200;
       if (p->f14c != 0) {
         u32 num = (u32)((u8 *)p - (u8 *)((u8 *)Part)) / 0x250;
-        numtx_s mraw = p->mtx;
+        numtx_s mraw = p->transform;
         u32 idx = num & 3;
         numtx_s *m = (numtx_s *)&mraw;
         SetLevelLights(*(void **)((u8 *)WORLD + 0x2af4), g_unk00966734[idx]);
@@ -1715,8 +1715,8 @@ struct PlayerItemCountView {
 // FUNCTION: LEGOBATMAN 0x005f10f0
 __int64 GetUnk5f10f0(GameObject_s *p_) {
   GameObject_s *p = (GameObject_s *)p_;
-  if (p != 0 && p->mid_b20 != 0 && p->mid_b20->inner != 0)
-    return p->mid_b20->inner->f30;
+  if (p != 0 && p->item_b20 != 0 && p->item_b20->inner != 0)
+    return p->item_b20->inner->f30;
   return 0;
 }
 
@@ -1942,9 +1942,9 @@ void FUN_005f13d0(GameObject_s *o) {
 // FUNCTION: LEGOBATMAN 0x005f1480
 i32 FUN_005f1480(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
-  if (o != 0 && o->inner_b20 != 0 && o->inner_b20->p8 != 0 &&
-      (o->inner_b20->p8->f30 & 1) != 0) {
-    return o->inner_b20->count > 0;
+  if (o != 0 && o->item_b20 != 0 && o->item_b20->p8 != 0 &&
+      (o->item_b20->p8->f30 & 1) != 0) {
+    return o->item_b20->count > 0;
   }
   return 0;
 }
@@ -1989,9 +1989,9 @@ i32 FUN_005f1580(GameObject_s *src, Dst005f1580 *dst) {
   if (src == 0 || dst == 0) {
     return 0;
   }
-  i32 idx = src->f54_54________->f24_24_->idxA;
+  i32 idx = src->character_data->cfg->idxA;
   nuvec_s *p;
-  if (idx != -1 && src->f50_50_->poi_14[idx] != 0) {
+  if (idx != -1 && src->model->poi_14[idx] != 0) {
     p = (nuvec_s *)(src->fbc8 + idx * 0x40);
   } else {
     p = &src->v80;
@@ -3278,7 +3278,7 @@ Unk5f3520Res *FUN_005f3520(GameObject_s *src, Unk5f3520Target *dst) {
   if (src && dst && dst->fb0 && dst->fb0->f106 != 0xff) {
     type = (Unk5f0ec0Type *)PlayerItemType_FindFromIx((i8)dst->fb0->f106);
     if (type && FUN_005edb90(&id, (WORLDINFO_s *)WORLD, (char *)dst)) {
-      i32 ix = src->f54_54_______->f24_24->f208;
+      i32 ix = src->character_data->f24_24->f208;
       nuvec_s *from;
       if (ix != -1 && src->f50_50->f14[ix] != 0)
         from = (nuvec_s *)((char *)src + ix * 64 + 0xbc8);
@@ -4061,7 +4061,7 @@ static void FUN_005f4730(Unk5f4730Obj *o) {
       if ((af > 1.0f && ap != 0 && *ap >= af) || o->f98c <= 0.0f) {
         GIZMOBLOWUP_s *g = o->p9bc;
         if (g != 0) {
-          PLAYERITEMTYPE_s *t = PlayerItemType_FindFromIx(g->fb0->b106);
+          PLAYERITEMTYPE_s *t = PlayerItemType_FindFromIx(g->type->b106);
           if (t != 0) {
             void *item =
                 PlayerItems_AddItem((GameObject_s *)o, t, (GIZMOBLOWUP_s *)g, 1,
@@ -4936,7 +4936,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           if (blowup != NULL) {
             if (Unk5f1f20((GIZMOBLOWUP_s *)blowup)) {
               PIItemType *type =
-                  (PIItemType *)PlayerItemType_FindFromIx(blowup->kind->b106);
+                  (PIItemType *)PlayerItemType_FindFromIx(blowup->type->b106);
               if (type != NULL) {
                 item = (PIItem *)PlayerItems_AddItem(
                     obj, (PLAYERITEMTYPE_s *)type, (GIZMOBLOWUP_s *)blowup, 1,
@@ -5383,7 +5383,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           if (PIOBJ(obj)->queued_type == 9 &&
               (blowup = (GIZMOBLOWUP_s *)FUN_0062bff0((Unk0062bf60Obj *)obj)) !=
                   NULL) {
-            if (blowup->kind->b106 == -1) {
+            if (blowup->type->b106 == -1) {
               item = (PIItem *)Unk_005f40d0((u8 *)obj, need, 0x100, 1, 1);
             } else if (blowup->ba4 & 0x42) {
               item =
@@ -5587,7 +5587,7 @@ Pk635180Ent *GizmoPickup_InBox(Pk635180Area *area, i32 player, f32 *centre,
   if (e == 0) {
     return 0;
   }
-  GIZMOPICKUPTYPE_s *t = &((GIZMOPICKUPSYS_s *)GizmoPickupSys)->types_0[player];
+  GIZMOPICKUPTYPE_s *t = &((GIZMOPICKUPSYS_s *)GizmoPickupSys)->types[player];
   if (t->disabled == 0) {
     f32 r = t->f34 * AreaPickupScale;
     nuvec_s min;
@@ -5630,7 +5630,7 @@ GizmoPickups_CollideList(GameObject_s *obj, Unk_WorldInfo5220Entry *pickups,
                          i32 count) {
   if (pickups == 0)
     return 0;
-  i32 collide_2d = (obj->cd->model_flags & 0x2000) != 0 && VehicleArea != 0;
+  i32 collide_2d = (obj->character_data->model_flags & 0x2000) != 0 && VehicleArea != 0;
   f32 collide_scale = 1.0f;
   if (g_unk00acd9c0 != 0)
     collide_2d = g_unk00acd9c0(obj, &collide_scale);
@@ -5804,7 +5804,7 @@ void GameMsg_Draw_MiniKitDetector(MiniKitMsg *message, nuvec_s *position,
   distance =
       NuVecDist(&message->position, &((GAMECAMERA_s *)GameCam)->position, NULL);
   distance = distance / (f32)((WORLDINFO_s *)WorldInfo_CurrentlyActive())
-                            ->current_level_12c->reflect_range;
+                            ->current_level->reflect_range;
   if (distance > 1.0f) {
     distance = 1.0f;
   }
@@ -6461,8 +6461,8 @@ static void FUN_00636930(WORLDINFO_s *world, Unk636930Item *pickup, i32 count,
 // FUNCTION: LEGOBATMAN 0x00636d00
 void GizmoPickups_Update(WORLDINFO_s *o, void *, f32) {
   if (o != 0) {
-    FUN_00636930(o, (Unk636930Item *)o->sys_5220->a, o->sys_5220->count, 1);
-    FUN_00636930(o, (Unk636930Item *)o->sys_5220->b, 0x40, 0);
+    FUN_00636930(o, (Unk636930Item *)o->p5220->a, o->p5220->count, 1);
+    FUN_00636930(o, (Unk636930Item *)o->p5220->b, 0x40, 0);
   }
 }
 
@@ -7154,7 +7154,7 @@ i32 NewBlockAction(GameObject_s *obj) {
   i32 i;
   for (i = 0; n < 3 && i < ((APICHARSYS_s *)apicharsys)->model_id_capacity; i++) {
     if ((((Unk63a200Ent *)g_unk00942cb0)[i].flags & 8) &&
-        obj->p50_50___->tab[i] != 0) {
+        obj->model->tab[i] != 0) {
       list[n] = i;
       n++;
     }

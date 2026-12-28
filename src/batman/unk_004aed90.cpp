@@ -596,7 +596,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
         for (i = 0; i < 2; ++i) {
           object = ((GameObject_s **)Player)[i];
           if (object != 0 && object->b1fc_1fc.player) {
-            PauseGame(object->f112c - GamePad);
+            PauseGame(object->aux - GamePad);
             break;
           }
         }
@@ -621,12 +621,12 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
     Unk_00535b90(((GameSave004aee90 *)Game_)->options.rumble[0] != 0 &&
                          ((GameObject_s **)Player)[0] != 0 &&
                          ((GameObject_s **)Player)[0]->b1fc_1fc.player
-                     ? ((GameObject_s **)Player)[0]->f112c->bound_pad
+                     ? ((GameObject_s **)Player)[0]->aux->bound_pad
                      : 0,
                  ((GameSave004aee90 *)Game_)->options.rumble[1] != 0 &&
                          ((GameObject_s **)Player)[1] != 0 &&
                          ((GameObject_s **)Player)[1]->b1fc_1fc.player
-                     ? ((GameObject_s **)Player)[1]->f112c->bound_pad
+                     ? ((GameObject_s **)Player)[1]->aux->bound_pad
                      : 0);
     Unk_00535b80(FRAMETIME);
     SoundUpdate(FRAMETIME);
@@ -665,7 +665,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
     SetUnk009a6dd8(0xffff);
     CutScenes_Start((WORLDINFO_s *)world);
     CutScenes_Update((WORLDINFO_s *)world, Paused != 0 && !IsScreenGrabNeeded());
-    FUN_00431b90((Unk431ac0Ctr *)&adaptivedifficulty.f_0_2);
+    FUN_00431b90((Unk431ac0Ctr *)&adaptivedifficulty.f_0);
     SockSlotsFixup((WORLDINFO_s *)world);
     if (world->current_level_12c_->bits.terrain) {
       TerrainPlatformOldUpdate();
@@ -720,8 +720,8 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
     } else {
       for (i = 0; i < 8; ++i) {
         object = ((GameObject_s **)Player)[i];
-        if (object != 0 && object->b1fc_1fc.player && object->f112c->bound_pad != 0) {
-          UpdateRumble(&object->f112c->rumble);
+        if (object != 0 && object->b1fc_1fc.player && object->aux->bound_pad != 0) {
+          UpdateRumble(&object->aux->rumble);
         }
       }
     }
@@ -759,8 +759,8 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
         g_unk009c5b34 -= FRAMETIME;
       }
       UpdateExplosions();
-      FUN_006381c0(world->game_debris_sys->entries_8[20].effect,
-                   world->game_debris_sys->entries_8[21].effect, 180);
+      FUN_006381c0(world->debris->entries_8[20].effect,
+                   world->debris->entries_8[21].effect, 180);
       UpdateRepeatSfx();
       GizmoSysLateUpdate(world->gizmoSys2b0c, world, FRAMETIME);
       RailSys_Update((List00632480 *)world->f528c, FRAMETIME);
@@ -770,8 +770,8 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
       FUN_005d5360(FRAMETIME);
       Cheats_Update();
     }
-    if (world->f53b4 != 0) {
-      world->f53b4->Unk_00656db0();
+    if (world->hidden != 0) {
+      world->hidden->Unk_00656db0();
     }
     FUN_004b3560(GamePad, 1);
     FUN_005836a0(0);
@@ -932,8 +932,8 @@ static __declspec(noinline) void NuMainRenderWorld(WORLDINFO_s *world) {
   } else {
     CutScene_DrawGizmos((char *)world);
   }
-  if (world->f53b4 != 0) {
-    world->f53b4->Unk_00656f60();
+  if (world->hidden != 0) {
+    world->hidden->Unk_00656f60();
   }
   FUN_005a4700((char *)world);
   if (Grass_Available != 0) {

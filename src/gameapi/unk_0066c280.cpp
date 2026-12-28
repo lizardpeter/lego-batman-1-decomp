@@ -832,7 +832,7 @@ i32 FUN_0066da00(i16 *id) {
         GameObject_s *o = (GameObject_s *)Player[i];
         if (o != NULL && (o->flags1fc & 1) != 0 &&
             (o->flags1fc & 0x1000) != 0 && (o->flags1fc & 0x80) != 0 &&
-            (o->data->model_flags & 0x40000) == 0 &&
+            (o->character_data->model_flags & 0x40000) == 0 &&
             FUN_0066cc20((GameObject_s *)o, 0.0f, NULL) != NULL) {
           return 1;
         }

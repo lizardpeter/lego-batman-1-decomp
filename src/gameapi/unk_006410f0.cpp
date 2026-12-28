@@ -209,10 +209,10 @@ void FUN_00641450(GameObject_s *o) {
   if (o->flags1fc & 0x80) {
     if (g_unk00ad0c0c == 0) {
       g_unk00ad0c0c = 1;
-      g_unk00966474 = o->inner_1144->b4c;
+      g_unk00966474 = o->icon_name->b4c;
       g_unk00966478 = o->type15b0;
-    } else if (o->inner_1144 && g_unk00ad0c0c == 1 &&
-               o->inner_1144->b4c != g_unk00966474) {
+    } else if (o->icon_name && g_unk00ad0c0c == 1 &&
+               o->icon_name->b4c != g_unk00966474) {
       g_unk00ad0c0c = 2;
     }
     if (g_unk00ad0c0c == 1) {
@@ -234,8 +234,8 @@ static i32 FindPlayerWithMask(u32 mask) {
     GameObject_s *p = (GameObject_s *)Player[i];
     u32 flags;
     if (p != 0 && ((flags = p->flags1fc) & 0x1000) != 0 && p->dead == 0 &&
-        (flags & 0x80) != 0 && p->inner != 0 &&
-        (p->inner->mask & mask) == mask) {
+        (flags & 0x80) != 0 && p->icon_name != 0 &&
+        (p->icon_name->mask & mask) == mask) {
       FUN_00641450((GameObject_s *)Player[i]);
       return 1;
     }
@@ -320,11 +320,11 @@ i32 FUN_00641560(i16 *id) {
           if (p != 0 && (p->flags1fc & 0x1000) && p->dead == 0 &&
               (p->flags1fc & 0x80)) {
             if ((*id == g_unk00960ecc && p->s15b0 == ((u16)g_unk00936438)) ||
-                (*id == g_unk00960e68 && p->inner != 0 &&
-                 (p->inner->mask & 4))) {
+                (*id == g_unk00960e68 && p->icon_name != 0 &&
+                 (p->icon_name->mask & 4))) {
               if (NuVecDistSqr((nuvec_s *)g->pos, (nuvec_s *)p->pos_80, 0) <
                   2.25f) {
-                if (((GameObject_s *)Player[j])->inner != 0) {
+                if (((GameObject_s *)Player[j])->icon_name != 0) {
                   FUN_00641450((GameObject_s *)Player[j]);
                 }
                 return 1;
@@ -340,8 +340,8 @@ i32 FUN_00641560(i16 *id) {
       for (i32 j = 0; j < 8; j++) {
         GameObject_s *p = (GameObject_s *)Player[j];
         if (p != 0 && (p->flags1fc & 0x1000) && p->dead == 0 &&
-            (p->flags1fc & 0x80) && det->owner == p && p->inner != 0 &&
-            (p->inner->mask & 4)) {
+            (p->flags1fc & 0x80) && det->owner == p && p->icon_name != 0 &&
+            (p->icon_name->mask & 4)) {
           return 1;
         }
       }

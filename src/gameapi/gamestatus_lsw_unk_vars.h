@@ -11,8 +11,7 @@ typedef struct Unk_00ad0bd8_s { // size 0x18
   union {
     i32 f_0[6]; // 0x0
     struct {
-      COLLECTID *f_0_2; // 0x0
-      u8 pad_4[0x6 - 0x4];
+      u8 pad_0[0x6 - 0x0];
       u16 f_6; // 0x6
     };
     COLLECTID *list; // 0x0

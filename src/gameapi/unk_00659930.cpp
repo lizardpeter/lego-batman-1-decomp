@@ -124,7 +124,7 @@ i32 FUN_00659a20(GameObject_s *o, i32 *out_angle, i32 *out_type, i32 *out_diff,
     pushing_obstacle = 0;
   }
   if ((obj->b24c_24c != 0xff || (obj->flags1414 & 0xc0000)) &&
-      (obj->f112c_112c->input_magnitude > 0.0f || pushing_obstacle) && obj->contact_count &&
+      (obj->aux->input_magnitude > 0.0f || pushing_obstacle) && obj->contact_count &&
       ClimbType_Allowed(obj, obj->b8c0) == 0 &&
       !(obj->b8c0 >= 0 && obj->b8c0 < 0x20 &&
         (TerSurface[obj->b8c0].flags & 0x800000)) &&
@@ -132,7 +132,7 @@ i32 FUN_00659a20(GameObject_s *o, i32 *out_angle, i32 *out_type, i32 *out_diff,
     input_angle =
         pushing_obstacle
             ? obj->move_angle
-            : GamePad_InputAngle((GameObject_s *)obj, (GAMEPAD_s *)obj->f112c_112c);
+            : GamePad_InputAngle((GameObject_s *)obj, (GAMEPAD_s *)obj->aux);
     angle = NuAtan2D(obj->f8b4, obj->f8bc);
     difference = RotDiff(input_angle, angle);
     if (out_diff != NULL) {
@@ -183,7 +183,7 @@ struct SPINNER_s;
 
 // FUNCTION: LEGOBATMAN 0x00659c90
 static void FUN_00659c90(GameObject_s *obj) {
-  if ((obj->f54_54___->f24_24__->f14c & 4) == 0) {
+  if ((obj->character_data->f24_24__->f14c & 4) == 0) {
     obj->move_angle = obj->yaw58 = obj->u246 = obj->move_angle + 0x8000;
   }
   obj->context_id = (i8)0xff;
@@ -367,7 +367,7 @@ i32 FUN_0065a100(GameObject_s *obj, Unk65a100Input *input) {
       obj->context_id = (i8)0xff;
     }
   } else if ((obj->flags1fc & 0x80) == 0 ||
-             (obj->f54_54____->f24_24___->flags13c & 0x800000) == 0 ||
+             (obj->character_data->cfg->flags13c & 0x800000) == 0 ||
              ObjLandReady((GameObject_s *)obj) == 0 ||
              (((CHARCONTEXTINFO_s *)CInfo)[obj->context_id].flags & 0x2000)) {
     e->timer = 0.0f;
@@ -537,11 +537,11 @@ void PushCode(GameObject_s *object, i32 allow_push) {
     return;
   }
   i32 always_push;
-  if (object->data_54_->character->b13c_31) {
+  if (object->character_data->cfg->b13c_31) {
     always_push = 1;
-  } else if (object->data_54_->character->b13c_12) {
+  } else if (object->character_data->cfg->b13c_12) {
     always_push = 1;
-  } else if (object->data_54_->character->b14c_21) {
+  } else if (object->character_data->cfg->b14c_21) {
     always_push = 1;
   } else {
     always_push = allow_push;
@@ -560,7 +560,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
                     &angle_difference, slide) &&
       object->context_id != g_unk009604a4) {
     pushing = 0;
-    if (object->f_112c->input_magnitude > 0.0f ||
+    if (object->aux->input_magnitude > 0.0f ||
         (g_9604bc != -1 && object->context_id == g_9604bc) ||
         (g_unk009604b8 != -1 && object->context_id == g_unk009604b8)) {
       object->f1250 -= FRAMETIME;
@@ -596,12 +596,12 @@ void PushCode(GameObject_s *object, i32 allow_push) {
 
   if (((CHARCONTEXTINFO_s *)CInfo)[object->context_id].flags & 0x2000) {
     if (g_unk009604dc != -1 && object->context_id == g_unk009604dc) {
-      if (object->f_112c->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
+      if (object->aux->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
         object->landing_followup = 1;
         if (object->f98c > (f64)0.1f) {
           object->f98c = 0.1f;
         }
-      } else if ((object->f_112c->buttons_pressed & ((u32)GAMEPAD_ACTION)) &&
+      } else if ((object->aux->buttons_pressed & ((u32)GAMEPAD_ACTION)) &&
                  g_unk009619b4 != -1 &&
                  object->model->model_data_b[g_unk009619b4] != NULL) {
         object->landing_followup = 3;
@@ -621,7 +621,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
             object->yaw58 = object->move_angle;
             object->u246 = object->move_angle;
             PlayGruntSfx((GameObject_s *)object);
-            NewBuzzFrames(object->f_112c->bound_pad, 1, 0);
+            NewBuzzFrames(object->aux->bound_pad, 1, 0);
           } else if (object->landing_followup == 3) {
             object->move_angle += 0x8000;
             object->yaw58 = object->move_angle;
@@ -741,15 +741,15 @@ void PushCode(GameObject_s *object, i32 allow_push) {
     i32 jump_nine = g_unk0096049c != -1 &&
                     object->context_id == g_unk0096049c &&
                     object->b9df == 9;
-    if ((object->data_54_->character->flags13c & 0x8000000) &&
+    if ((object->character_data->cfg->flags13c & 0x8000000) &&
         g_unk009604dc != -1 && object->supporting_platform_id == -1 &&
         !((u32)surface <= 31 && (TerSurface[surface].flags & 0x810581)) &&
-        (object->f_112c->input_magnitude == object->data_54_->character->run_speed ||
+        (object->aux->input_magnitude == object->character_data->cfg->run_speed ||
          jump_nine) &&
         pushing && abs(angle_difference) > 0x6aaa &&
         object->horizontal_velocity_magnitude >
-            (object->data_54_->character->run_speed +
-             object->data_54_->character->walk_speed) *
+            (object->character_data->cfg->run_speed +
+             object->character_data->cfg->walk_speed) *
                 0.5 &&
         object->ground_flags == 0 &&
         object->collision_min.y - object->f21c > (f64)0.15f &&
@@ -768,7 +768,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
       object->landing_followup = 0;
       object->move_angle = wall_angle;
       object->velocity = g_unk00ab056c.v000_2;
-      NewBuzzFrames(object->f_112c->bound_pad, 1, 0);
+      NewBuzzFrames(object->aux->bound_pad, 1, 0);
     }
   }
 
@@ -782,7 +782,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
     i32 can_push;
     f32 path_distance;
     object->f98c += FRAMETIME;
-    if ((object->f_112c->buttons_pressed & ((u32)GAMEPAD_JUMP)) &&
+    if ((object->aux->buttons_pressed & ((u32)GAMEPAD_JUMP)) &&
         (object->b1fc_1fc.player)) {
       FUN_005cf760((char *)object, 0, -1);
       object->f1250 = 0.0f;
@@ -801,9 +801,9 @@ void PushCode(GameObject_s *object, i32 allow_push) {
         object->p1578 = NULL;
       }
       object->s9d0 = g_unk00961934;
-      if (object->f_112c->input_magnitude > 0.0f) {
+      if (object->aux->input_magnitude > 0.0f) {
         u16 input_angle = GamePad_InputAngle((GameObject_s *)object,
-                                             (GAMEPAD_s *)object->f_112c);
+                                             (GAMEPAD_s *)object->aux);
         i32 difference =
             abs(RotDiff(input_angle, object->start_angle));
         if (difference < 0x31c7) {
@@ -817,11 +817,11 @@ void PushCode(GameObject_s *object, i32 allow_push) {
           backward = 1;
           object->s9d0 = g_unk0096193c;
         }
-      } else if (object->f_112c->buttons_held & ((u32)GAMEPAD_SPECIAL)) {
+      } else if (object->aux->buttons_held & ((u32)GAMEPAD_SPECIAL)) {
         u16 input_angle;
         direction = 1.0f;
         input_angle = GamePad_InputAngle((GameObject_s *)object,
-                                         (GAMEPAD_s *)object->f_112c);
+                                         (GAMEPAD_s *)object->aux);
         RotDiff(input_angle, object->start_angle);
         object->s9d0 = g_unk0096193c;
       }
@@ -850,9 +850,9 @@ void PushCode(GameObject_s *object, i32 allow_push) {
                             object->s9d0, 0);
       if (old_timer < frame && object->f98c > frame) {
         GameCam_NewShake(GameCam, 0.75f, 1.0f, 1.0f);
-        NewRumble(object->f_112c->bound_pad,
+        NewRumble(object->aux->bound_pad,
                   qrand() * (f64)(1.0f / 65535.0f) * (f64)0.3f, 0);
-        NewBuzzFrames(object->f_112c->bound_pad, 1, 0);
+        NewBuzzFrames(object->aux->bound_pad, 1, 0);
       }
       if (object->f98c > AnimDuration(object->type15b0,
                                                object->s9d0, 0.0f,
@@ -877,7 +877,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
       if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
           ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
            1)) {
-        if (object->obstacle->anim_set_34->state == 2) {
+        if (object->obstacle->parts->state == 2) {
           stopped = 1;
         } else {
           moving = 1;
@@ -891,7 +891,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
       if ((*(Unk00659cc0Fn *)&g_unk00ad1d58) != NULL &&
           ((i32)(*(Unk00659cc0Fn *)&g_unk00ad1d58)(object, object->obstacle) &
            2)) {
-        if (object->obstacle->anim_set_34->state == 0) {
+        if (object->obstacle->parts->state == 0) {
           stopped = 1;
         } else {
           moving = 1;
@@ -911,17 +911,17 @@ void PushCode(GameObject_s *object, i32 allow_push) {
         AlertSurroundingCreatures((AiAlertObj *)object,
                                   &object->v80, 0);
       } else if (ParticlesPerSecond(3.0f, FRAMETIME) > 0) {
-        NewBuzzFrames(object->f_112c->bound_pad, 1, 0);
+        NewBuzzFrames(object->aux->bound_pad, 1, 0);
       }
     } else if (moving) {
       GameCam_NewShake(GameCam, 0.75f, 1.0f, 1.0f);
       if (ParticlesPerSecond(5.0f, FRAMETIME) > 0) {
-        NewBuzzFrames(object->f_112c->bound_pad, 2, 0);
+        NewBuzzFrames(object->aux->bound_pad, 2, 0);
       }
     }
   } else if (g_unk009604b4 != -1 &&
              object->context_id == g_unk009604b4) {
-    if ((object->f_112c->buttons_pressed & ((u32)GAMEPAD_JUMP)) &&
+    if ((object->aux->buttons_pressed & ((u32)GAMEPAD_JUMP)) &&
         (object->b1fc_1fc.player)) {
       if (object->spinner != NULL && (object->spinner->baa & 0x80)) {
         GameCam_Blend(NULL, 1.0f, 0.0f, 1);
@@ -934,7 +934,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
     if (FUN_005b46a0((SPINNER_s *)object->spinner, object->context_variant) !=
         0) {
       if (object->b1fc_1fc.player) {
-        NewRumble(object->f_112c->bound_pad,
+        NewRumble(object->aux->bound_pad,
                   qrand() * (f64)(1.0f / 65535.0f) * (f64)0.4f, 0);
       }
       GameAudio_PlaySfx(0x4b, &object->v80, 0, 0);
@@ -968,7 +968,7 @@ void PushCode(GameObject_s *object, i32 allow_push) {
           object->s9d0 = g_unk00961924;
         }
         if (object->context_id == g_unk009604a4 &&
-            (object->data_54_->character->flags14c & 4) == 0) {
+            (object->character_data->cfg->flags14c & 4) == 0) {
           object->h9cc =
               RotDiff(object->move_angle, object->u246);
         }

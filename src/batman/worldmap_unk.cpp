@@ -559,10 +559,10 @@ void WorldMap::UpdateOverallMode() {
 // FUNCTION: LEGOBATMAN 0x00518aa0
 void UpdatePlayerCharacterIcons() {
   for (i32 i = 0; i < 2; i++) {
-    if (((GameObject_s *)Player[i]) && ((GameObject_s *)Player[i])->p54_54_ &&
+    if (((GameObject_s *)Player[i]) && ((GameObject_s *)Player[i])->character_data &&
         PlayerID[i] >= 0 && ((CHARACTERDATA_s *)CDataList) &&
-        NuStrIStr(((GameObject_s *)Player[i])->p54_54_->name, "dummychar"))
-      ((GameObject_s *)Player[i])->p54_54_->icon_model =
+        NuStrIStr(((GameObject_s *)Player[i])->character_data->name, "dummychar"))
+      ((GameObject_s *)Player[i])->character_data->icon_model =
           ((CHARACTERDATA_s *)CDataList)[PlayerID[i]].icon_model;
   }
 }

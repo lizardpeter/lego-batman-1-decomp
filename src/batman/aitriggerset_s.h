@@ -35,10 +35,7 @@ struct AITRIGGERSET_s {
     u8 pad0[4]; // 0x0
     FlowBox00409a20 *flowbox; // 0x0
   };
-  union {
-    GIZMO_s *triggers[8]; // 0x4
-    GIZMO_s *gizmos[8]; // 0x4
-  };
+  GIZMO_s *triggers[8]; // 0x4
   union {
     AITRIGGERTARGET_s targets[8]; // 0x24
     Locator00409a20 locators[8]; // 0x24

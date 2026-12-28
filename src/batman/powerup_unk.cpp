@@ -415,23 +415,23 @@ void EndScoreMessage(Unk48bf70Msg *message) {
     }
   } else if (message->player_index == 0 || message->player_index == 1) {
     GameObject_s *player = (GameObject_s *)Player[message->player_index];
-    if (player != NULL && player->packet_b88_ != NULL) {
-      u32 old_coins = player->packet_b88_->coins;
+    if (player != NULL && player->coin_packet != NULL) {
+      u32 old_coins = player->coin_packet->coins;
       if ((i16)message->icon != -1) {
-        player->packet_b88_->last_coin = (i16)message->icon;
+        player->coin_packet->last_coin = (i16)message->icon;
       }
       if (BonusWinner == -1) {
-        IncreaseScore(&player->packet_b88_->coins, message->score, 1);
-        player->packet_b88_->scale = 1.5f;
+        IncreaseScore(&player->coin_packet->coins, message->score, 1);
+        player->coin_packet->scale = 1.5f;
       }
       if (g_unk00ab0854 == 0) {
         BuildUpScale = 1.5f;
       }
       if (Arcade != 0) {
-        FUN_00648850(message->player_index, &player->packet_b88_->coins, old_coins);
+        FUN_00648850(message->player_index, &player->coin_packet->coins, old_coins);
       } else if (BonusArea != 0 && BonusWinner == -1 &&
-                 player->packet_b88_->coins >= 1000000u) {
-        player->packet_b88_->coins = 1000000;
+                 player->coin_packet->coins >= 1000000u) {
+        player->coin_packet->coins = 1000000;
         SetBonusWinner(message->player_index);
         BonusWinFlag = 0;
         NewMenuBatte(0x15, -1, -1);
@@ -598,23 +598,23 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
   message.special = &world->lev_objs[message.icon].special;
   message.player = (i8)player_index;
   message.score = g_unk0093e348[type_index].score;
-  if (object != 0 && ((GameObject_s *)object)->packet_b88 != 0) {
+  if (object != 0 && ((GameObject_s *)object)->coin_packet != 0) {
     i32 req = 0;
     if (((u32)g_unk009cca68) & (1 << player_index)) {
-      req = ((GameObject_s *)object)->packet_b88->active > 5
-                ? ((GameObject_s *)object)->packet_b88->active
+      req = ((GameObject_s *)object)->coin_packet->active > 5
+                ? ((GameObject_s *)object)->coin_packet->active
                 : 5;
     } else if (g_unk00960b0c != -1 && Cheat_IsOn(&Cheat[g_unk00960b0c])) {
-      req = ((GameObject_s *)object)->packet_b88->active > 3
-                ? ((GameObject_s *)object)->packet_b88->active
+      req = ((GameObject_s *)object)->coin_packet->active > 3
+                ? ((GameObject_s *)object)->coin_packet->active
                 : 3;
-    } else if (((GameObject_s *)object)->packet_b88->active > 1) {
-      req = ((GameObject_s *)object)->packet_b88->active;
+    } else if (((GameObject_s *)object)->coin_packet->active > 1) {
+      req = ((GameObject_s *)object)->coin_packet->active;
     }
     if (req > 0) {
       if (g_9c5a04 == 0 && g_unk009c5a00 == 0) {
-        multiplier = ((GameObject_s *)object)->packet_b88->active;
-        message.score *= ((GameObject_s *)object)->packet_b88->active;
+        multiplier = ((GameObject_s *)object)->coin_packet->active;
+        message.score *= ((GameObject_s *)object)->coin_packet->active;
         ScoreMultiplier_IncrementMultiplier(object, 1, req, 0.5f);
       } else {
         message.score = message.score + message.score;
@@ -1228,7 +1228,7 @@ i32 ReleaseHearts(void) {
   chance = (missing_hitpoints << 16) / total_hitpoints;
   if (Cheat_IsOn(&Cheat[53])) {
     adjustment =
-        ((i8(*)[4])(*(i8 **)&g_unk00936e68))[adaptivedifficulty.f_0_2][1];
+        ((i8(*)[4])(*(i8 **)&g_unk00936e68))[adaptivedifficulty.f_0][1];
     if (adjustment == 1) {
       chance /= 2;
     } else if (adjustment == -1) {
@@ -1323,7 +1323,7 @@ u32 FUN_0048df00(GameObject_s *obj, i32 type) {
     break;
   }
   if (Cheat_IsOn(&Cheat[53])) {
-    i32 m = (*(i8 **)&g_unk00936e68)[adaptivedifficulty.f_0_2 * 4];
+    i32 m = (*(i8 **)&g_unk00936e68)[adaptivedifficulty.f_0 * 4];
     if (m == 1) {
       amount += amount;
     } else if (m == -1) {

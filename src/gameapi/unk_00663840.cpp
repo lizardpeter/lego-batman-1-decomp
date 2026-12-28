@@ -538,7 +538,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
           }
         }
       }
-      if (((obj->f_112c___->buttons_held & ((u32)GAMEPAD_JUMP)) != 0 && found != 0) ||
+      if (((obj->aux->buttons_held & ((u32)GAMEPAD_JUMP)) != 0 && found != 0) ||
           inArea != 0) {
         if (g_unk00ad2278[obj->player_index] < 0.0f) {
           g_unk00ad2278[obj->player_index] = 0.0f;
@@ -557,7 +557,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
         sh = NuSinApprox(ang + 0x4000);
         GameCam_NewShake(GameCam, sh + 1.0, 1.0f, 1.0f);
       } else {
-        if ((obj->f_112c___->buttons_pressed & ((u32)GAMEPAD_TAG)) != 0) {
+        if ((obj->aux->buttons_pressed & ((u32)GAMEPAD_TAG)) != 0) {
           obj->b9d9 = 3;
         }
         g_unk00ad2278[obj->player_index] =
@@ -644,7 +644,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
     if (!(d < e->radius)) {
       return;
     }
-    if ((obj->f_112c___->buttons_pressed & ((u32)GAMEPAD_TAG)) != 0) {
+    if ((obj->aux->buttons_pressed & ((u32)GAMEPAD_TAG)) != 0) {
       obj->context_id = (*(char *)&g_unk00960594);
       obj->grapple = e->ref;
       obj->f98c = 0.0f;

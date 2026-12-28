@@ -59,10 +59,7 @@ typedef struct HUBEPISODEINFO_s {
   u8 b14; // 0x14
   u8 cursor; // 0x15
   u8 pad_16[0x18 - 0x16];
-  union {
-    EDATA_s *level; // 0x18
-    EDATA_s *inner; // 0x18
-  };
+  EDATA_s *level; // 0x18
   union {
     GIZMO_s *gizmo_ptr; // 0x1c
     HubResetGizRef *gizmo_1c; // 0x1c

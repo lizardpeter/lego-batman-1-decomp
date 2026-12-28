@@ -481,7 +481,7 @@ static void Signal_ResetAnim(SIGNAL_s *signal) {
   i32 id = ids[signal->sae];
   if (id != -1) {
     model = &sys->models_18[id];
-    if (model->inner->f550 == 0)
+    if (model->ext->f550 == 0)
       anim = 1;
   }
   ResetMiniAnimPacket((MINIANIMPACKET_s *)((char *)signal + 0x3ac), anim);

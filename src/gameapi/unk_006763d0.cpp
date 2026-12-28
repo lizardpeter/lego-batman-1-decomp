@@ -242,11 +242,11 @@ PuzzleItemView0094 *FUN_00676580(WORLDINFO_s *info, nuvec_s *pos,
                                  f32 *dist_out, nuvec_s *pos_out) {
   f32 best = 1e9f;
   PuzzleItemView0094 *found = 0;
-  if (info->puzzle == 0 || info->puzzle->items == 0) {
+  if (info->puzzle_sys == 0 || info->puzzle_sys->items == 0) {
     return 0;
   }
-  PuzzleItemView0094 *item = info->puzzle->items;
-  for (i32 i = 0; i < info->puzzle->count; i++, item++) {
+  PuzzleItemView0094 *item = info->puzzle_sys->items;
+  for (i32 i = 0; i < info->puzzle_sys->count; i++, item++) {
     f32 d = NuVecDistSqr(pos, &item->pos10, 0);
     if (d < best) {
       best = d;
@@ -267,10 +267,10 @@ PuzzleItemView0094 *FUN_00676580(WORLDINFO_s *info, nuvec_s *pos,
 static PuzzleItemView0094 *FUN_00676650(char *obj) {
   WORLDINFO_s *info =
       (WORLDINFO_s *)WorldInfo_CurrentlyActive();
-  if (info == 0 || info->puzzle == 0 || info->puzzle->items == 0) {
+  if (info == 0 || info->puzzle_sys == 0 || info->puzzle_sys->items == 0) {
     return 0;
   }
-  PuzzleItemView0094 *it = info->puzzle->items;
+  PuzzleItemView0094 *it = info->puzzle_sys->items;
   if (it == 0) {
     return 0;
   }
@@ -278,7 +278,7 @@ static PuzzleItemView0094 *FUN_00676650(char *obj) {
   i32 i;
   i32 found = -1;
   best = best * best;
-  for (i = 0; i < ((WORLDINFO_s *)WORLD)->puzzle->count; i++) {
+  for (i = 0; i < ((WORLDINFO_s *)WORLD)->puzzle_sys->count; i++) {
     if (!(it->flags54 & 4) && (it->flags54 & 1) && (it->flags54 & 2)) {
       f32 d = NuVecXZDistSqr(&((PuzzleObjView *)obj)->pos19c, &it->pos34, 0);
       if (d < best) {
@@ -289,7 +289,7 @@ static PuzzleItemView0094 *FUN_00676650(char *obj) {
     it++;
   }
   if (found != -1) {
-    return &((WORLDINFO_s *)WORLD)->puzzle->items[found];
+    return &((WORLDINFO_s *)WORLD)->puzzle_sys->items[found];
   }
   return 0;
 }

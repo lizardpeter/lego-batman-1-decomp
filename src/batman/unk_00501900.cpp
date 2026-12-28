@@ -147,11 +147,11 @@ void FUN_00501bd0(Obj00501bd0 *obj, i32 *out, i32 *count) {
   if (t == 0) {
     return;
   }
-  GAMEANIMSET_s *m = t->mid;
+  GAMEANIMSET_s *m = t->parts;
   if (m == 0) {
     return;
   }
-  for (GAMEANIMOBJ_s *n = m->head; n != 0; n = n->next) {
+  for (GAMEANIMOBJ_s *n = m->objects; n != 0; n = n->next) {
     if (*count >= 0x20) {
       break;
     }

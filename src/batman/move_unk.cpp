@@ -8314,9 +8314,9 @@ static u32 Move_CanGrab(GameObject_s *o, GameObject_s *a, GameObject_s *b) {
   if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && o->dead == 0 && o != a && o != b &&
       o->b24c_24c == 0xff && !(o->flags140c & 0x80000000) &&
       CannotKill((GameObject_s *)o) == 0) {
-    CHARACTERDATA_s *l = o->p54_54__________;
-    if ((l->model_flags & 0x4002010) == 0x10 && !(l->p24_24___->f13c & 0x40)) {
-      return ~(l->p24_24___->flags_144 >> 21) & 1;
+    CHARACTERDATA_s *l = o->character_data;
+    if ((l->model_flags & 0x4002010) == 0x10 && !(l->cfg->f13c & 0x40)) {
+      return ~(l->cfg->flags_144 >> 21) & 1;
     }
   }
   return 0;
@@ -8327,7 +8327,7 @@ struct CHEAT_s;
 
 // FUNCTION: LEGOBATMAN 0x004c95d0
 i32 Move_FaceTarget(GameObject_s *o) {
-  GameObject_s *t = o->p9a8_9a8;
+  GameObject_s *t = o->force_target;
   if (t != 0 && t->character_context == 0x1b && !(t->flags130c & 0x80) && !(t->flags130c & 0x300) &&
       (o->velocity.x != 0.0f || o->velocity.z != 0.0f)) {
     o->move_angle = (u16)(NuAtan2D(o->velocity.x, o->velocity.z) + 0x8000);
@@ -8847,7 +8847,7 @@ static void ForceThrowCode(GameObject_s *object, i32 pressed) {
     MoveThrowForce *force;
     AlertSurroundingCreatures((AiAlertObj *)object, &object->v80,
                               0);
-    if (((i32 *)object->model->data)[(i16)object->s9d0] != 0 &&
+    if (((i32 *)object->model->ext)[(i16)object->s9d0] != 0 &&
         CurrentAnim((ANIMPACKET_s *)&object->anim_packet) !=
             (i16)object->s9d0) {
       return;
@@ -8860,7 +8860,7 @@ static void ForceThrowCode(GameObject_s *object, i32 pressed) {
       object->gizforce_target_1618 = NULL;
       return;
     }
-    NewRumble(object->f_112c->bound_pad,
+    NewRumble(object->aux->bound_pad,
               (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.5), 0);
     part = object->force_throw_part;
     if (part != NULL) {
@@ -8912,7 +8912,7 @@ static void ForceThrowCode(GameObject_s *object, i32 pressed) {
     object->flags9e4 |= 0x40;
     return;
   }
-  if (pressed == 0 && (object->f_112c->flags5a & 4) == 0) {
+  if (pressed == 0 && (object->aux->flags5a & 4) == 0) {
     return;
   }
   if ((object->flags1fc & 0x80) != 0) {
@@ -8924,7 +8924,7 @@ static void ForceThrowCode(GameObject_s *object, i32 pressed) {
   }
   object->character_context = 0x12;
   object->s9d0 = 0x27;
-  if (((i32 *)object->model->data)[0x27] == 0) {
+  if (((i32 *)object->model->ext)[0x27] == 0) {
     object->s9d0 = 0xb;
   }
   object->flags9e4 &= ~0x40;
@@ -8955,7 +8955,7 @@ static void ForceThrowCode(GameObject_s *object, i32 pressed) {
       }
     }
   }
-  NewRumble(object->f_112c->bound_pad, 0.6f, 0);
+  NewRumble(object->aux->bound_pad, 0.6f, 0);
   object->gizforce_target_1618->using_object = object;
   GameCam_Blend((GAMECAMERA_s *)((MoveGameCam *)GameCam), 0.5f, 0.0f, 1);
   object->force_heading = GizForces_AngleToForce(
@@ -9001,14 +9001,14 @@ static void FireBountyHunterRocket(GameObject_s *object) {
     return;
   }
   if (object->character_context != 0xff ||
-      (object->f_112c->buttons_pressed & ((u32)((u32)GAMEPAD_TAG))) == 0) {
+      (object->aux->buttons_pressed & ((u32)((u32)GAMEPAD_TAG))) == 0) {
     return;
   }
   if ((object->character_data->model_flags & 0x1000000) == 0) {
     return;
   }
   {
-    i32 locator = object->character_data->config->rocket_locator;
+    i32 locator = object->character_data->cfg->rocket_locator;
     i16 animation;
     if (locator == -1 || object->model->points_of_interest[locator] == NULL) {
       return;
@@ -9064,8 +9064,8 @@ static void ForcePushed_MoveCode(GameObject_s *object) {
           source->v80.z - object->v80.z);
       g_unk00ac7464 = &angle;
       if (ObjHitObj(NULL, (GameObject_s *)object, -1, 0, 0, 1) == 2) {
-        NewRumble(source->f_112c->bound_pad, 0.5f, 0);
-        NewBuzz(source->f_112c->bound_pad, 0.1f, 0);
+        NewRumble(source->aux->bound_pad, 0.5f, 0);
+        NewBuzz(source->aux->bound_pad, 0.1f, 0);
         GameCam_HitJudder();
       }
     }
@@ -9092,8 +9092,8 @@ static void ForcePushed_MoveCode(GameObject_s *object) {
           target->player_index == -1 && Arcade != 0) {
         Arcade_AIKilled(source->player_index);
       }
-      NewRumble(source->f_112c->bound_pad, 0.5f, 0);
-      NewBuzz(source->f_112c->bound_pad, 0.1f, 0);
+      NewRumble(source->aux->bound_pad, 0.5f, 0);
+      NewBuzz(source->aux->bound_pad, 0.1f, 0);
       GameCam_HitJudder();
     }
   }
@@ -9137,7 +9137,7 @@ void ForcedBackCode(GameObject_s *object) {
     } else if (ForceBackType == 4 && (f64)object->f98c < (f64)0.2f) {
       object->f98c = 0.2f;
     }
-    NewRumble(object->f_112c->bound_pad,
+    NewRumble(object->aux->bound_pad,
               (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.6f), 0);
   } else if (ForceBackPos != NULL && (GameObject_s *)object != ForceBackObj &&
              (ForceBackType != 2 ||
@@ -9424,8 +9424,8 @@ static void CommunicateCode(GameObject_s *object, i32 pressed, i32 mode) {
     return;
   }
   if (pressed == 0 || object->character_context != 0xff ||
-      (object->character_data->config->flags_144 & 0x80000) == 0 ||
-      object->model->data->i1ac == 0) {
+      (object->character_data->cfg->flags_144 & 0x80000) == 0 ||
+      object->model->ext->i1ac == 0) {
     return;
   }
   object->f98c = 0.0f;
@@ -9549,7 +9549,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
   if (object->character_context == 0x1b) {
     AlertSurroundingCreatures((AiAlertObj *)object, &object->v80,
                               0);
-    if (object->f_112c->wbits.forced_flag) {
+    if (object->aux->wbits.forced_flag) {
       held = 1;
     }
     object->e20.glowing = 1;
@@ -9584,7 +9584,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
         f32 duration;
         i32 throw_target;
         if (target != NULL) {
-          NewRumble(target->f_112c->bound_pad,
+          NewRumble(target->aux->bound_pad,
                     (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f), 0);
           if (object->e20.lightning) {
             DrawLightningBolts(object, target, 1);
@@ -9594,12 +9594,12 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
         object->glow.glow_pending_kind = 2;
         if (target->character_context != 0x1c ||
             (target->character_data->model_flags & 0x20) != 0 ||
-            target->model->data->anims[target->s9d0] == 0 ||
+            target->model->ext->anims[target->s9d0] == 0 ||
             CurrentAnim((ANIMPACKET_s *)&target->anim_packet) ==
                 target->s9d0) {
           object->f98c = object->f98c + FRAMETIME;
         }
-        NewRumble(object->f_112c->bound_pad,
+        NewRumble(object->aux->bound_pad,
                   (f32)(qrand() * (f64)(1.0f / 65535.0f) * 0.4f), 0);
         if (object->e20.take_over) {
           duration = ForcePushMindTrickDuration;
@@ -9613,9 +9613,9 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
         if (object->b1fc_1fc.player && (object->flags1f8 & 0x40000) == 0 &&
             ForcePush_Waft != 0 && !target->b1fc_1fc.player &&
             object->f98c >= (f64)0.2f &&
-            object->f_112c->input_magnitude > 0.0f &&
+            object->aux->input_magnitude > 0.0f &&
             (!object->e20.lightning ||
-             (target->character_data->config->flags13c & 0x4000) == 0) &&
+             (target->character_data->cfg->flags13c & 0x4000) == 0) &&
             (object->e20.choke || object->e20.lightning)) {
           i32 difference;
           object->b9d9 = 1;
@@ -9628,7 +9628,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
               object->position.z;
           difference =
               RotDiff(GamePad_InputAngle((GameObject_s *)object,
-                                         (GAMEPAD_s *)object->f_112c),
+                                         (GAMEPAD_s *)object->aux),
                       NuAtan2D(target->position.x - object->position.x,
                                target->position.z - object->position.z));
           if (abs(difference) < 0xaaa) {
@@ -9648,7 +9648,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
             f32 speed;
             object->context_id = -1;
             object->force_target = NULL;
-            object->f_112c->wbits.forced_flag = 0;
+            object->aux->wbits.forced_flag = 0;
             object->force_action_target = NULL;
             target->force_target = NULL;
             Unk_ResetJumpCamera((Unk4c6980Obj *)target, 0);
@@ -9658,10 +9658,10 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
               PlayHurtSfx((GameObject_s *)target);
               GameCam_NewShake(NULL, 0.75f, 0.75f, 1.0f);
               target->character_context = 0x5f;
-              if (target->model->data->i2e4 != 0) {
+              if (target->model->ext->i2e4 != 0) {
                 target->s9d0 = 0xb9;
                 ResetAnimPacket((ANIMPACKET_s *)&target->anim_packet, -1);
-              } else if (target->model->data->i14 != 0) {
+              } else if (target->model->ext->i14 != 0) {
                 target->s9d0 = 5;
               }
               target->current_hp = 1;
@@ -9692,7 +9692,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
               i32 immune;
               i32 damage;
               if (FreePlay != 0 && object->e20.lightning &&
-                  (target->character_data->config->flags13c & 0x4000) != 0) {
+                  (target->character_data->cfg->flags13c & 0x4000) != 0) {
                 immune = 1;
                 damage = 0;
               } else {
@@ -9723,7 +9723,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
                 }
               }
               object->force_target = NULL;
-              object->f_112c->wbits.forced_flag = 0;
+              object->aux->wbits.forced_flag = 0;
               object->force_action_target = NULL;
             } else {
               if (object->e20.take_over) {
@@ -9735,7 +9735,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
               } else {
                 DeactivatePlayer((GameObject_s *)target, Unk009612e4, NULL);
               }
-              NewBuzz(object->f_112c->bound_pad, 0.1f, 0);
+              NewBuzz(object->aux->bound_pad, 0.1f, 0);
               GameCam_Blend((GAMECAMERA_s *)GameCam, 0.5f, 0.0f, 1);
             }
           }
@@ -9760,7 +9760,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
             target->b1fc_1fc.in_use && target->dead == 0 &&
             (object->character_data->model_flags & 0x10) != 0) {
           DeactivatePlayer((GameObject_s *)target, Unk009612e4 * 0.5, NULL);
-          NewRumble(object->f_112c->bound_pad, 0.5f, 0);
+          NewRumble(object->aux->bound_pad, 0.5f, 0);
         }
         FUN_004c6fa0((Unk4c6980Obj *)object, 0);
         if (object->e20.choke && target != NULL) {
@@ -9768,7 +9768,7 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
         }
       }
     }
-  } else if (object->f_112c->wbits.forced_flag && object->ground_flags != 0 &&
+  } else if (object->aux->wbits.forced_flag && object->ground_flags != 0 &&
              (object->character_context == 0xff ||
               (((CHARCONTEXTINFO_s *)CInfo)[(i8)object->character_context].flags & 4) !=
                   0 ||
@@ -9784,10 +9784,10 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
     f32 best_distance;
     f32 distance;
     nuvec_s delta;
-    choke_style = object->character_data->config->flags13c & 2;
-    second_style = object->character_data->config->flags13c & 4;
+    choke_style = object->character_data->cfg->flags13c & 2;
+    second_style = object->character_data->cfg->flags13c & 4;
     selected_direct = 0;
-    if (object->f_112c->wbits.forced_flag && object->force_action_target != NULL) {
+    if (object->aux->wbits.forced_flag && object->force_action_target != NULL) {
       best = object->force_action_target;
     } else {
       best_distance = 1.5625f;
@@ -9814,18 +9814,18 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
         }
         if (choke_style != 0) {
           if (second_style != 0) {
-            if (candidate->model->data->i150 == 0) {
+            if (candidate->model->ext->i150 == 0) {
               continue;
             }
-          } else if (candidate->model->data->i14c == 0) {
+          } else if (candidate->model->ext->i14c == 0) {
             continue;
           }
         } else if ((candidate->character_data->model_flags & 0x10) == 0 &&
-                   candidate->model->data->i104 != 0) {
+                   candidate->model->ext->i104 != 0) {
           candidate_direct = 1;
-        } else if (candidate->model->data->i0ac == 0) {
+        } else if (candidate->model->ext->i0ac == 0) {
           if ((candidate->character_data->model_flags & 0x10) == 0 ||
-              candidate->model->data->i14 == 0) {
+              candidate->model->ext->i14 == 0) {
             continue;
           }
         }
@@ -9858,19 +9858,19 @@ static void ForcePushCode(GameObject_s *object, i32 pressed, i32 held) {
         } else {
           object->e20.take_over = 0;
           object->e20.lightning = 0;
-          if ((object->character_data->config->flags13c & 2) != 0) {
+          if ((object->character_data->cfg->flags13c & 2) != 0) {
             object->e20.choke = 1;
-            if ((object->character_data->config->flags13c & 4) != 0) {
+            if ((object->character_data->cfg->flags13c & 4) != 0) {
               object->e20.lightning = 1;
               best->s9d0 = 0x54;
             } else {
               object->e20.lightning = 0;
               best->s9d0 =
-                  best->model->data->i14c != 0 ? 0x53 : 0x41;
+                  best->model->ext->i14c != 0 ? 0x53 : 0x41;
             }
           } else if ((best->character_data->model_flags & 0x10) != 0 &&
-                     best->model->data->i0ac == 0 &&
-                     best->model->data->i14 != 0) {
+                     best->model->ext->i0ac == 0 &&
+                     best->model->ext->i14 != 0) {
             object->e20.choke = 0;
             best->s9d0 = 5;
           } else {
@@ -9919,10 +9919,10 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
     return;
   }
 
-  if (object->f_112c->wbits.forced_flag) {
+  if (object->aux->wbits.forced_flag) {
     activate = 1;
   }
-  if (!(object->flags1fc & 0x80) && object->f_112c->wbits.forced_flag == 0) {
+  if (!(object->flags1fc & 0x80) && object->aux->wbits.forced_flag == 0) {
     return;
   }
   if (object->ground_flags == 0) {
@@ -9935,30 +9935,30 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
     return;
   }
 
-  choke_style = object->character_data->config->flags13c & 2;
-  second_style = object->character_data->config->flags13c & 4;
+  choke_style = object->character_data->cfg->flags13c & 2;
+  second_style = object->character_data->cfg->flags13c & 4;
 
-  if ((object->f_112c->flags5a & 0x10) != 0 &&
+  if ((object->aux->flags5a & 0x10) != 0 &&
       object->force_action_target != NULL) {
     best = object->force_action_target;
     candidate_direct = 0;
     candidate_choke = choke_style;
     candidate_second = second_style;
     if ((best->character_data->model_flags & 0x10) == 0 &&
-        (best->character_data->config->flags13c & 0x40) != 0 &&
-        best->model->data->i104 != 0) {
+        (best->character_data->cfg->flags13c & 0x40) != 0 &&
+        best->model->ext->i104 != 0) {
       candidate_direct = 1;
     } else if (choke_style == 0 && second_style == 0) {
       if ((best->character_data->model_flags & 0x10) == 0 &&
-          best->model->data->i104 != 0) {
+          best->model->ext->i104 != 0) {
         candidate_direct = 1;
-      } else if (best->model->data->i0ac == 0 &&
+      } else if (best->model->ext->i0ac == 0 &&
                  ((best->character_data->model_flags & 0x10) == 0 ||
-                  best->model->data->i14 == 0)) {
+                  best->model->ext->i14 == 0)) {
         return;
       }
     } else if (second_style != 0) {
-      if (best->model->data->i150 == 0) {
+      if (best->model->ext->i150 == 0) {
         if ((best->character_data->model_flags & 0x10) == 0) {
           return;
         }
@@ -9966,7 +9966,7 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
         candidate_second = 0;
         candidate_choke = 0;
       }
-    } else if (best->model->data->i14c == 0) {
+    } else if (best->model->ext->i14c == 0) {
       if ((best->character_data->model_flags & 0x10) == 0) {
         return;
       }
@@ -10013,11 +10013,11 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
           candidate->character_context == 0x6c) {
         continue;
       }
-      candidate_flags = candidate->character_data->config->flags13c;
+      candidate_flags = candidate->character_data->cfg->flags13c;
       if ((candidate_flags & 0x8000) != 0 ||
           (((CHARCONTEXTINFO_s *)CInfo)[(i8)candidate->character_context].flags &
            0x8000) != 0 ||
-          (candidate->character_data->config->flags_144 & 0x200000) != 0 ||
+          (candidate->character_data->cfg->flags_144 & 0x200000) != 0 ||
           (candidate->flags1410 & 0x4000100) != 0) {
         continue;
       }
@@ -10042,24 +10042,24 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
       candidate_second = second_style;
       candidate_direct = 0;
       if ((candidate->character_data->model_flags & 0x10) == 0 &&
-          (candidate_flags & 0x40) != 0 && candidate->model->data->i104 != 0) {
+          (candidate_flags & 0x40) != 0 && candidate->model->ext->i104 != 0) {
         candidate_direct = 1;
       } else if (choke_style == 0 && second_style == 0) {
         if ((candidate->character_data->model_flags & 0x10) == 0 &&
-            candidate->model->data->i104 != 0) {
+            candidate->model->ext->i104 != 0) {
           candidate_direct = 1;
-        } else if (candidate->model->data->i0ac == 0) {
+        } else if (candidate->model->ext->i0ac == 0) {
           if ((candidate->character_data->model_flags & 0x10) == 0 ||
-              candidate->model->data->i14 == 0) {
+              candidate->model->ext->i14 == 0) {
             continue;
           }
         }
       } else if (super_weirdo != 0 && qrand() < 0x8000 &&
                  (candidate->character_data->model_flags & 0x10) == 0 &&
-                 candidate->model->data->i104 != 0) {
+                 candidate->model->ext->i104 != 0) {
         candidate_direct = 1;
       } else if (second_style != 0) {
-        if (candidate->model->data->i150 == 0) {
+        if (candidate->model->ext->i150 == 0) {
           if ((candidate->character_data->model_flags & 0x10) == 0) {
             continue;
           }
@@ -10067,7 +10067,7 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
           candidate_second = 0;
           candidate_choke = 0;
         }
-      } else if (candidate->model->data->i14c == 0) {
+      } else if (candidate->model->ext->i14c == 0) {
         if ((candidate->character_data->model_flags & 0x10) == 0) {
           continue;
         }
@@ -10126,14 +10126,14 @@ void FindForcePushTarget(GameObject_s *object, i32 activate, i32 target_filter) 
         Player_ResetContexts((GameObject_s *)best);
         activation_flags = object->flags130c;
         if ((activation_flags & 0x100) != 0) {
-          best->s9d0 = best->model->data->i150 != 0 ? 0x54 : 0x41;
+          best->s9d0 = best->model->ext->i150 != 0 ? 0x54 : 0x41;
           best->b9df = 2;
         } else if ((activation_flags & 0x80) != 0) {
           PlaySfx("ForceChokeCrunch", &best->v80);
           best->s9d0 = 0x53;
           best->b9df = 3;
         } else {
-          if (best->model->data->i0ac == 0 && best->model->data->i14 != 0) {
+          if (best->model->ext->i0ac == 0 && best->model->ext->i14 != 0) {
             best->s9d0 = 5;
           } else {
             best->s9d0 = 0x2b;
@@ -10369,7 +10369,7 @@ i32 FUN_004cb750(GameObject_s *obj, GameObject_s *src) {
   obj->attack_target_velocity[1] = ((u32 *)&g_unk00ab056c.v000_2)[1];
   obj->attack_target_velocity[2] = ((u32 *)&g_unk00ab056c.v000_2)[2];
   obj->flags130c |= 0x800;
-  obj->area_1150 = ((void *)VehicleArea) ? 0 : src;
+  obj->target1150 = ((void *)VehicleArea) ? 0 : src;
   return 1;
 }
 
@@ -10488,7 +10488,7 @@ static void FireCode(GameObject_s *object, i32 pressed, i32 held, f32 fire_delay
     bolt_id = PlayerItems_GetSlotValue((GameObject_s *)object,
                                        FireBoltCreatureMinikit);
   } else if ((object->character_data->model_flags & 0x2000) != 0) {
-    if ((object->character_data->config->flags_148 & 0x200000) != 0) {
+    if ((object->character_data->cfg->flags_148 & 0x200000) != 0) {
       bolt_id = PlayerItems_GetSlotValue((GameObject_s *)object,
                                          FireBoltCreatureLarge);
     } else {
@@ -10607,7 +10607,7 @@ u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, MoveBolt *bolt) {
     direction = &local_direction;
   }
   if (bolt != NULL && (bolt->flags & 0x800000000ull) != 0) {
-    i32 locator = object->character_data->config->aim_locator;
+    i32 locator = object->character_data->cfg->aim_locator;
     if (locator != -1 && object->model->points_of_interest[locator] != 0) {
       NuVecMtxRotate(&aim, &v001,
                      (numtx_s *)((char *)object + 0xb98 + locator * 0x40));
@@ -10626,7 +10626,7 @@ u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, MoveBolt *bolt) {
     return object->yaw58;
   }
   if ((object->character_data->model_flags & 0x2000) == 0 &&
-      (object->character_data->config->flags13c & 0x80) == 0 &&
+      (object->character_data->cfg->flags13c & 0x80) == 0 &&
       (((CHARCONTEXTINFO_s *)CInfo)[(i8)object->character_context].flags &
        0x10000000000ull) == 0) {
     if (object->i1164 == 2 &&
@@ -10638,7 +10638,7 @@ u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, MoveBolt *bolt) {
     }
   } else {
     angle = object->yaw58;
-    if ((object->character_data->config->flags_148 & 0x400000) != 0) {
+    if ((object->character_data->cfg->flags_148 & 0x400000) != 0) {
       angle += 0x8000;
     }
     switch (object->character_context) {
@@ -10701,9 +10701,9 @@ void MoveUnk4cc880Obj::Update() {
   i32 landing = (object->flags9e4 >> 15) & 1;
   if (landing) {
     i32 animation = -1;
-    if (object->b9df == 8 && object->model->data->i2d8 != 0) {
+    if (object->b9df == 8 && object->model->ext->i2d8 != 0) {
       animation = 0xb6;
-    } else if (object->model->data->i14 != 0) {
+    } else if (object->model->ext->i14 != 0) {
       animation = 5;
     }
     if (animation != -1) {
@@ -10751,12 +10751,12 @@ void MoveUnk4cc9f0Obj::Update() {
     return;
   }
   if (object->ground_flags != 0 || object->f11c0 > 0.0f ||
-      object->model->data->i14 == 0 ||
+      object->model->ext->i14 == 0 ||
       (object->f123c < (f64)0.2f &&
        object->nearby_floor_distance != 2000000.0 &&
        object->nearby_floor_distance < 0.25f && object->velocity.y < 0.0f)) {
-    if (!(object->character_data->config->hover_height > 0.0f) ||
-        object->ground_flags != 0 || object->model->data->i14 == 0) {
+    if (!(object->character_data->cfg->hover_height > 0.0f) ||
+        object->ground_flags != 0 || object->model->ext->i14 == 0) {
       object->requested_anim = object->default_idle;
     }
   }
@@ -10792,8 +10792,8 @@ static void BeastStartFallCode(GameObject_s *object) {
     if ((object->f123c >= 0.2f ||
          (object->flags1310 & 0x2000) != 0) &&
         ((object->flags1310 & 0x2000) != 0 ||
-         object->f_112c->input_magnitude == 0.0f ||
-         ((object->flags1fc & 0x80) == 0 && object->model->data->i164 != 0))) {
+         object->aux->input_magnitude == 0.0f ||
+         ((object->flags1fc & 0x80) == 0 && object->model->ext->i164 != 0))) {
       FUN_005cfe60((char *)object, -1);
     }
   }
@@ -11341,7 +11341,7 @@ void FUN_004cdfd0(GameObject_s *obj) {
     i32 anim = CurrentAnim((ANIMPACKET_s *)obj->packet);
     if (anim != -1) {
       f64 step = FRAMETIME * 5.0;
-      u32 flags = obj->info_50->anims[anim][1];
+      u32 flags = obj->model->anims[anim][1];
       if (flags & 0x100000) {
         obj->f11d4 = SeekLinearF(obj->f11d4, 0.0f, step);
       } else if (flags & 0x200000) {
@@ -13853,7 +13853,7 @@ void FUN_004d1100(JObj *object) {
     if (object->b9df == 2 || object->b9df == 4) {
       i32 effect;
       NewRumble(pad->bound_pad, qrand() * (1.0f / 65535.0f) * 0.25f, 0);
-      effect = WORLD_4D1100->debris->entries->effect1e0;
+      effect = WORLD_4D1100->debris->eff->effect1e0;
       if (effect != -1) {
         i32 count;
         count = ParticlesPerSecond(60.0f, FRAMETIME);

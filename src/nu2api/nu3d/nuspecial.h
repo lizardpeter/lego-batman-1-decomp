@@ -61,10 +61,7 @@ struct nuspecial_s {
   unsigned char pad0[0x30]; // 0x0
   nuvec_s pos; // 0x30
   u8 pad_3c[0x40 - 0x3c];
-  union {
-    nuinstance_s *instance; // 0x40
-    nuinstance_s *instance_40; // 0x40
-  };
+  nuinstance_s *instance; // 0x40
   char *name; // 0x44
   unsigned int flags; // 0x48, 0x200 = collision
   void *app_data; // 0x4c
@@ -104,10 +101,7 @@ struct nugspline_s {
   short length; // 0x0
   short pt_size; // 0x2, signed: MoveSplinePosition movsx
   char *name; // 0x4
-  union {
-    nuvec_s *pts; // 0x8
-    nuvec_s *points; // 0x8
-  };
+  nuvec_s *pts; // 0x8
 };
 
 // Display-list special, 0xd0 bytes (saga NUDISPLAYSPECIAL).

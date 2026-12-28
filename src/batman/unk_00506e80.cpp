@@ -80,7 +80,7 @@ void FUN_00507100(void) {
   GameObject_s *o = ((GameObject_s *)Obj);
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
     if (o && (o->b1fc & 1) && o->dead == 0 && o->f251 == 10 &&
-        !(o->a->c_24->flags13c & 0x4000000) &&
+        !(o->character_data->cfg->flags13c & 0x4000000) &&
         Player_HasInvincibility((GameObject_s *)o) == 0) {
       ObjHitObj(0, (GameObject_s *)o, 4, 1, 0, 1);
     }
@@ -449,7 +449,7 @@ extern GIZAIMESSAGE_s *g_unk507d70_attack_message;
 
 // FUNCTION: LEGOBATMAN 0x00507d70
 void EvilHarbourC_Reset(WORLDINFO_s *world) {
-  g_unk009ceaf0.f_0_2 = GizTurret_FindByName(
+  g_unk009ceaf0.f_0 = GizTurret_FindByName(
       *(GIZTURRETSYS_s **)((u8 *)world + 0x47cc), "turret1");
   g_unk009ceaf0.f_8 = CheckGizAIMessage(gizaimessagesys, "Onspotlight1", 0);
   g_unk009ceaf0.f_18 = AISysFindArea(world->aiSys2bf8, "Spot1");
@@ -615,9 +615,9 @@ void EvilHarbourC_Update(WORLDINFO_s *world) {
       }
       GIZAIMESSAGE_s *spotlight = entry->message;
       if (spotlight->value == 1.0f) {
-        entry->target = (char *)world->ai_2bf8_->f1698;
+        entry->target = (char *)world->aiSys2bf8->f1698;
       } else if (spotlight->value == 2.0f) {
-        entry->target = (char *)world->ai_2bf8_->f169c;
+        entry->target = (char *)world->aiSys2bf8->f169c;
       }
       if (spotlight->value != 0.0f) {
         if (entry->turret != 0 && !(entry->turret->flags & 0x20)) {
@@ -633,8 +633,8 @@ void EvilHarbourC_Update(WORLDINFO_s *world) {
         packet->field_08 += FRAMETIME;
         GIZAIMESSAGE_s *attack =
             ((GIZAIMESSAGE_s *)g_unk507d70_attack_message);
-        if ((attack->value == 1.0f && (i32)entry->target == world->ai_2bf8_->f1698) ||
-            (attack->value == 2.0f && (i32)entry->target == world->ai_2bf8_->f169c)) {
+        if ((attack->value == 1.0f && (i32)entry->target == world->aiSys2bf8->f1698) ||
+            (attack->value == 2.0f && (i32)entry->target == world->aiSys2bf8->f169c)) {
           *(void **)((char *)entry->packet + 0x84) = g_unk009ca23c.f_c;
           entry->packet->field_04 = 1;
         } else {
@@ -734,7 +734,7 @@ i32 NastySewersA_DiscoOn() {
          (i32)pp < (i32)(((Unk508840Player **)Player) + 8); pp++) {
       Unk508840Player *p = *pp;
       if (p != 0 && (p->f1fc & 0x1000)) {
-        if ((1ULL << (((char *)e - e->f38->f244) >> 6)) & p->f278) {
+        if ((1ULL << (((char *)e - e->system->f244) >> 6)) & p->f278) {
           return 1;
         }
       }

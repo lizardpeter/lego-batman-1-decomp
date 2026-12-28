@@ -875,8 +875,8 @@ static void ForceGroupPop(GfForce *force) {
 i32 FUN_00487280() {
   i32 index;
   i32 found = 0;
-  if (((WORLDINFO_s *)WORLD)->cam_130 == 0 ||
-      !(((WORLDINFO_s *)WORLD)->cam_130->f7c & 0x40)) {
+  if (((WORLDINFO_s *)WORLD)->area == 0 ||
+      !(((WORLDINFO_s *)WORLD)->area->f7c & 0x40)) {
     index = 0;
     while (!found && index < 2) {
       GameObject_s *object = (GameObject_s *)Player[index];
@@ -1270,7 +1270,7 @@ static i32 GizUnk00487ca0(GIZFORCE_s *force, WORLDINFO_s *world,
     if (player_index != -1) {
       player = (GameObject_s *)Player[player_index];
       if ((player->b1fc & 0x80) != 0) {
-        NewBuzz(player->f_112c_____________->bound_pad, 0.1f, 0);
+        NewBuzz(player->aux->bound_pad, 0.1f, 0);
       }
     }
     return 1;
@@ -1298,7 +1298,7 @@ static i32 GizUnk00487ca0(GIZFORCE_s *force, WORLDINFO_s *world,
     if (player_index != -1) {
       player = (GameObject_s *)Player[player_index];
       if ((player->b1fc & 0x80) != 0) {
-        NewBuzz(player->f_112c_____________->bound_pad, 0.1f, 0);
+        NewBuzz(player->aux->bound_pad, 0.1f, 0);
       }
     }
     return 1;
@@ -1348,7 +1348,7 @@ static i32 GizForces_BoltHitPlatAll(WORLDINFO_s *world, GizForceHitSys *sys,
             (i16)bolt->platform_id) {
           BoltType_FindByID(bolt->type_id, (WORLDINFO_s *)world);
           GizUnk00487ca0(force, world,
-                         bolt->owner_4 != NULL ? bolt->owner_4->player_index : -1);
+                         bolt->owner != NULL ? bolt->owner->player_index : -1);
           return 1;
         }
         animation = animation->next;
@@ -1514,7 +1514,7 @@ i32 GizForces_BoltHit(WORLDINFO_s *world, GizForceHitSys *sys,
     }
     BoltType_FindByID(bolt->type_id, (WORLDINFO_s *)world);
     if (GizUnk00487ca0((GIZFORCE_s *)best, world,
-                       bolt->owner_4 != NULL ? bolt->owner_4->player_index : -1)) {
+                       bolt->owner != NULL ? bolt->owner->player_index : -1)) {
       if (object != NULL) {
         NewRumble(**(nupad_s ***)((u8 *)object + 0x112c), 0.4f, 0);
         GameCam_HitJudder();
@@ -2089,7 +2089,7 @@ i32 FUN_00489c60(GIZFORCESYS_s *system, GameObject_s *game_object) {
     if (force->using_object != NULL || force->reset_word != 0) {
       continue;
     }
-    if ((force->flags74 & 0x10) && !(object->character_data_54_____->flags4 & 4) &&
+    if ((force->flags74 & 0x10) && !(object->character_data->flags4 & 4) &&
         !super_force) {
       continue;
     }

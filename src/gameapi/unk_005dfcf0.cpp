@@ -1255,7 +1255,7 @@ void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, i32 a,
   AIPATHNODE_s *nodes, *n1, *n0;
   Unk5e2220Entry *e;
   if (link != 0) {
-    nodes = world->ai->mid_21c->tbl->nodes_7c_;
+    nodes = world->aiSys2bf8->path_sys->active_path->nodes;
     n0 = &nodes[link->a10];
     n1 = &nodes[link->a11];
     pos.x = (n1->position.x + n0->position.x) * 0.5;

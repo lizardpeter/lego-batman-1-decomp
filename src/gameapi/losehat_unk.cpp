@@ -263,16 +263,16 @@ void HatTimerUpdate(GameObject_s *o_) {
   if (o->context_id != g_unk009605a0)
     return;
   o->f98c = o->f98c - FRAMETIME;
-  if (o->part != 0)
-    o->part->f100 = 5.0f;
+  if (o->force_throw_part != 0)
+    o->force_throw_part->f100 = 5.0f;
   f32 a = AnimListFrame((CHARACTERMODEL_s *)o->model_50, o->s9d0, 0);
   f32 b = AnimListFrame((CHARACTERMODEL_s *)o->model_50, o->s9d0, 1);
   f32 *p = AnimPlaying((ANIMPACKET_s *)o->packet, o->s9d0, 1, 0);
   if ((a > 1.0f && p != 0 && *p >= a) || o->f98c <= 0.0f) {
-    if (o->part != 0) {
-      o->f1574 = o->part->f240;
-      KillPart((PART_s *)o->part, 2);
-      o->part = 0;
+    if (o->force_throw_part != 0) {
+      o->f1574 = o->force_throw_part->f240;
+      KillPart((PART_s *)o->force_throw_part, 2);
+      o->force_throw_part = 0;
     }
     if (o->f98c <= 0.0f)
       o->context_id = -1;

@@ -333,7 +333,7 @@ void Pulses_Update(level_sfx_pulse_prefix_s *system) {
       handle = -1;
       AddFiniteShotDebrisEffect(
           &handle,
-          world->game_debris_sys_138->entries_8[system->debris_hit_player].effect,
+          world->game_debris_sys_138->entries[system->debris_hit_player].effect,
           &player->v80, 1);
     }
   }

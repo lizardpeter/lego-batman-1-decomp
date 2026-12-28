@@ -106,7 +106,7 @@ f32 FUN_005a2b30(GameObject_s *object) {
   } else {
     return 0.0f;
   }
-  pad = object->f_112c;
+  pad = object->aux;
   if (pad->input_magnitude != 0.0f && g_unk00a97b9c[index] != 0.0f &&
       g_unk00a97b90[index] != 0.0f) {
     current_delta = RotDiff(g_unk00a96380[index], pad->input_angle);

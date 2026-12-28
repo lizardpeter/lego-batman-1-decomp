@@ -917,9 +917,9 @@ void MenuUpdateViewTextStrings(MENU_s *menu) {
     BackupMenu();
     return;
   }
-  if ((Player[0] == NULL || (((GameObject_s *)Player[0])->f_112c_______->buttons_held &
+  if ((Player[0] == NULL || (((GameObject_s *)Player[0])->aux->buttons_held &
                              g_unk0095f778) == 0) &&
-      (Player[1] == NULL || (((GameObject_s *)Player[1])->f_112c_______->buttons_held &
+      (Player[1] == NULL || (((GameObject_s *)Player[1])->aux->buttons_held &
                              g_unk0095f778) == 0)) {
     return;
   }

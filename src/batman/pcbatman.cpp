@@ -467,7 +467,7 @@ extern "C" void PcControlFontScale(VUFNT *fontp, f32 width, f32 height, f32 *sx,
   vufnt_s *font = (vufnt_s *)fontp;
   u16 glyph = NuQFntEncodeUnicodeChar(fontp, 'M');
   if (glyph != 0xffff) {
-    *sx = (f32)(width * 7.0 / font->glyphs_34[glyph].width);
+    *sx = (f32)(width * 7.0 / font->glyphs[glyph].width);
     *sy = (f32)(height * 18.0 / font->height);
   } else {
     f32 scale = (f32)(height * 18.0 / font->height);

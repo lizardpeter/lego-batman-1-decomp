@@ -31,7 +31,6 @@ struct GAMEPAD_s {               // size 0x60
   union {
     nupad_s *bound_pad; // 0x0
     void *bound_pad_0; // 0x0
-    nupad_s *raw; // 0x0
   };
   u32 buttons_held; // 0x4
   u32 buttons_pressed; // 0x8

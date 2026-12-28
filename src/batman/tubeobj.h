@@ -27,7 +27,6 @@ struct TubeObj {
   };
   union {
     TubeCharModel *model; // 0x54
-    TubeCharModel *model_54; // 0x54
     u8 *p54; // 0x54
   };
   u8 pad_58[0x68 - 0x58];

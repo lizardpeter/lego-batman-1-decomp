@@ -433,9 +433,9 @@ void FUN_00409a20(char *sys) {
       if (assigned != -1) {
         has_assignments = 1;
       }
-      if (set->gizmos[index] != 0) {
-        if (set->gizmos[index]->type_id == lever_gizmotype_id) {
-          LEVER_s *lever = (LEVER_s *)set->gizmos[index]->object;
+      if (set->triggers[index] != 0) {
+        if (set->triggers[index]->type_id == lever_gizmotype_id) {
+          LEVER_s *lever = (LEVER_s *)set->triggers[index]->object;
           if (((GameObject_s *)player)->context_id == 0x4a &&
               ((GameObject_s *)player)->grapple == lever) {
             set->occupied |= 1 << index;
@@ -459,32 +459,32 @@ void FUN_00409a20(char *sys) {
               }
             }
           }
-        } else if (set->gizmos[index]->type_id == obstacle_gizmotype_id) {
+        } else if (set->triggers[index]->type_id == obstacle_gizmotype_id) {
           if (((GameObject_s *)player) ==
-              set->gizmos[index]->obstacle_0->triggering_object) {
+              set->triggers[index]->obstacle_0->triggering_object) {
             set->occupied |= 1 << index;
           } else if (((GameObject_s *)player2) != 0 &&
                      ((GameObject_s *)player2) ==
-                         set->gizmos[index]->obstacle_0->triggering_object) {
+                         set->triggers[index]->obstacle_0->triggering_object) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
-            if (set->gizmos[index]->obstacle_0->anim_set != 0 &&
-                (set->gizmos[index]->obstacle_0->anim_set->state == 0 ||
-                 set->gizmos[index]->obstacle_0->anim_set->state == 3 ||
-                 set->gizmos[index]->obstacle_0->anim_set->state == 4 ||
-                 (set->gizmos[index]->obstacle_0->progress_flags & 0x2000))) {
+            if (set->triggers[index]->obstacle_0->anim_set != 0 &&
+                (set->triggers[index]->obstacle_0->anim_set->state == 0 ||
+                 set->triggers[index]->obstacle_0->anim_set->state == 3 ||
+                 set->triggers[index]->obstacle_0->anim_set->state == 4 ||
+                 (set->triggers[index]->obstacle_0->progress_flags & 0x2000))) {
               set->occupied &= ~(1 << index);
             }
-          } else if ((set->gizmos[index]->obstacle_0->progress_flags & 2) == 0 ||
-                     (set->gizmos[index]->obstacle_0->progress_flags & 1) == 0) {
+          } else if ((set->triggers[index]->obstacle_0->progress_flags & 2) == 0 ||
+                     (set->triggers[index]->obstacle_0->progress_flags & 1) == 0) {
             if (set->trigger_indices[index] != -1) {
               system->assigned_set[set->trigger_indices[index]] = -1;
               system->assigned_trigger[set->trigger_indices[index]] = -1;
               set->trigger_indices[index] = -1;
             }
           }
-        } else if (set->gizmos[index]->type_id == spinner_gizmotype_id) {
-          Spinner00409a20 *spinner = set->gizmos[index]->spinner;
+        } else if (set->triggers[index]->type_id == spinner_gizmotype_id) {
+          Spinner00409a20 *spinner = set->triggers[index]->spinner;
           if (spinner->b1 || spinner->b2 || spinner->progress == 1.0f ||
               (spinner->state_flags & 0x20) != 0) {
             set->occupied &= ~(1 << index);
@@ -499,8 +499,8 @@ void FUN_00409a20(char *sys) {
                      spinner->room_index == -1) {
             set->occupied &= ~(1 << index);
           }
-        } else if (set->gizmos[index]->type_id == force_gizmotype_id) {
-          char *force = (char *)set->gizmos[index]->object;
+        } else if (set->triggers[index]->type_id == force_gizmotype_id) {
+          char *force = (char *)set->triggers[index]->object;
           if (GizForce_GameObjUsingForce(
                   (Unk487630View *)((GameObject_s *)player),
                   (GIZFORCE_s *)force)) {
@@ -518,8 +518,8 @@ void FUN_00409a20(char *sys) {
               set->trigger_indices[index] = -1;
             }
           }
-        } else if (set->gizmos[index]->type_id == grapple_gizmotype_id) {
-          void *grapple = set->gizmos[index]->object;
+        } else if (set->triggers[index]->type_id == grapple_gizmotype_id) {
+          void *grapple = set->triggers[index]->object;
           object = assigned != -1 ? &((GameObject_s *)Obj)[assigned] : 0;
           if (((GameObject_s *)player)->context_id != -1 &&
               (((GameObject_s *)player)->context_id == g_unk009604e0 ||
@@ -548,8 +548,8 @@ void FUN_00409a20(char *sys) {
               set->trigger_indices[index] = -1;
             }
           }
-        } else if (set->gizmos[index]->type_id == techno_gizmotype_id) {
-          Techno00409a20 *techno = set->gizmos[index]->techno;
+        } else if (set->triggers[index]->type_id == techno_gizmotype_id) {
+          Techno00409a20 *techno = set->triggers[index]->techno;
           object = assigned != -1 ? &((GameObject_s *)Obj)[assigned] : 0;
           if (LEGOCONTEXT_TECHNO != -1 &&
               ((GameObject_s *)player)->context_id ==
@@ -588,7 +588,7 @@ void FUN_00409a20(char *sys) {
         for (index = 0; index < set->trigger_count; ++index) {
           if (set->trigger_indices[index] != -1 &&
               ((GameObject_s *)Obj)[set->trigger_indices[index]]
-                      .active_trigger_set_1628 != set) {
+                      .active_trigger_set != set) {
             system->assigned_set[set->trigger_indices[index]] = -1;
             system->assigned_trigger[set->trigger_indices[index]] = -1;
             set->trigger_indices[index] = -1;
@@ -601,7 +601,7 @@ void FUN_00409a20(char *sys) {
            ++index) {
         if ((set->occupied & (1 << index)) == 0 &&
             set->trigger_indices[index] == -1 &&
-            FUN_004098e0((GIZMO_s *)set->gizmos[index])) {
+            FUN_004098e0((GIZMO_s *)set->triggers[index])) {
           u16 routes = set->locators[index].path_info.connection->route_mask;
           Locator00409a20 *locator = &set->locators[index];
           f32 best_distance = 1e9f;
@@ -640,25 +640,25 @@ void FUN_00409a20(char *sys) {
             if ((object->ignore_trigger_sets & (1 << set_index)) != 0) {
               continue;
             }
-            if (set->occupied == 0 && object->active_trigger_set_1628 != set) {
+            if (set->occupied == 0 && object->active_trigger_set != set) {
               continue;
             }
             if (FreePlay == 0) {
-              if (set->gizmos[index]->type_id == lever_gizmotype_id &&
+              if (set->triggers[index]->type_id == lever_gizmotype_id &&
                   (((GameObject_s *)Obj)[object_index].flags1410 &
                    0x8000000) == 0) {
                 continue;
               }
-              if (set->gizmos[index]->type_id != force_gizmotype_id &&
-                  set->gizmos[index]->type_id != obstacle_gizmotype_id) {
-                if (set->gizmos[index]->type_id == grapple_gizmotype_id) {
+              if (set->triggers[index]->type_id != force_gizmotype_id &&
+                  set->triggers[index]->type_id != obstacle_gizmotype_id) {
+                if (set->triggers[index]->type_id == grapple_gizmotype_id) {
                   if ((object->capabilities & LEGO_AIPATHCNX_UNK8) == 0) {
                     continue;
                   }
-                } else if (set->gizmos[index]->type_id == techno_gizmotype_id) {
+                } else if (set->triggers[index]->type_id == techno_gizmotype_id) {
                   if (!GizTechno_CanUseTechno(
                           (GameObject_s *)object,
-                          (TechnoViewTech *)set->gizmos[index]->techno)) {
+                          (TechnoViewTech *)set->triggers[index]->techno)) {
                     continue;
                   }
                 }

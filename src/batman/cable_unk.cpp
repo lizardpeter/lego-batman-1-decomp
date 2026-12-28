@@ -388,7 +388,7 @@ void UpdateCables(void) {
             !cable->target2_c) {
           release = 1;
         } else {
-          if (cable->target_4 && (cable->target_4->model_54->data->flags144 & 8)) {
+          if (cable->target_4 && (cable->target_4->model->data->flags144 & 8)) {
             cable->target_4->context = 0x34;
             cable->target_4->context_timer = 0.0f;
           }
@@ -409,7 +409,7 @@ void UpdateCables(void) {
           }
         }
         if (release == 0) {
-          if (!(cable->source_0->model_54->data->flags13c & 0x400)) {
+          if (!(cable->source_0->model->data->flags13c & 0x400)) {
             release = 1;
           } else {
             distance = NuVecDistSqr(&path[0], &path[1], &delta);
@@ -536,7 +536,7 @@ void UpdateCables(void) {
               }
               if (cable->latched_time > g_unk00936018) {
                 if (cable->target_4) {
-                  if (cable->target_4->model_54->data->flags144 & 0x40) {
+                  if (cable->target_4->model->data->flags144 & 0x40) {
                     if (cable->source_0->f_112c->pad) {
                       NewRumble(cable->source_0->f_112c->pad,
                                 qrand() * 1.5259021893143654e-05f * 0.3f, 0);
@@ -913,7 +913,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
       }
       if (context == 0x41 || context == 0x3d ||
           (special && context != 0x17 &&
-           (candidate->model_54->data->flags144 & 0x40)) ||
+           (candidate->model->data->flags144 & 0x40)) ||
           (candidate->flags1414 & 0x1000)) {
         continue;
       }
@@ -922,7 +922,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
         continue;
       }
     }
-    if (!(candidate->model_54->data->flags144 & 1)) {
+    if (!(candidate->model->data->flags144 & 1)) {
       continue;
     }
     if (candidate->id_15b0 == g_unk009364c4 &&
@@ -935,7 +935,7 @@ GameObject_s *FUN_00418550(GameObject_s *source, nuvec_s *position,
     }
     nuvec_s delta;
     f32 distance = NuVecDistSqr(&candidate->pos, position, &delta);
-    if (candidate->model_54->data->flags144 & 8) {
+    if (candidate->model->data->flags144 & 8) {
       distance *= 0.8f;
     }
     if (distance < radius_squared && distance < nearest_distance) {
@@ -957,9 +957,9 @@ void CableInitScale(void) {
   memset(g_unk009c44c0, 0, 0xfe0);
   WORLDINFO_s *w = (WORLDINFO_s *)WORLD;
   if (w && *(i32 *)((u8 *)w + 0x130) != 0 &&
-      (((WORLDINFO_s *)WORLD)->inner_130->flags & 4)) {
+      (((WORLDINFO_s *)WORLD)->area->flags & 4)) {
     g_unk009c54ac = 0.15f;
-  } else if (w->inner_130 == g_unk009ca900) {
+  } else if (w->area == g_unk009ca900) {
     g_unk009c54ac = 0.7f;
   } else {
     g_unk009c54ac = 1.0f;
@@ -976,11 +976,11 @@ f32 g_cableUnk009c54a0;
 // FUNCTION: LEGOBATMAN 0x00418870
 GIZOBSTACLE_s *Unk_00418870(char *obj, i32 unused, f32 radius) {
   f32 r2 = radius * radius;
-  GIZOBSTACLE_s *s = ((WORLDINFO_s *)WORLD)->table->slots;
+  GIZOBSTACLE_s *s = ((WORLDINFO_s *)WORLD)->giz_obstacle_sys->obstacles;
   GIZOBSTACLE_s *result = 0;
   f32 best = 100000000.0f;
   nuvec_s tmp;
-  for (i32 i = 0; i < ((WORLDINFO_s *)WORLD)->table->count; i++, s++) {
+  for (i32 i = 0; i < ((WORLDINFO_s *)WORLD)->giz_obstacle_sys->count; i++, s++) {
     if (s && (s->f94 & 0x10) && s->f34->f18 != 2 && (s->fc8 & 1)) {
       f32 d = NuVecDistSqr(&s->position, (nuvec_s *)(obj + 0x5c), &tmp);
       if (d < r2 && d < best) {

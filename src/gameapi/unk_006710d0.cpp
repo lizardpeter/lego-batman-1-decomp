@@ -116,16 +116,16 @@ void SetFramesToWait(u32 frames) { FRAMES_TO_WAIT = frames; }
 
 // FUNCTION: LEGOBATMAN 0x00670d30
 void FadeSystem_PlayWipeSfx() {
-  LEVELDATA_s *area = ((WORLDINFO_s *)WORLD)->area_12c;
-  if (((WORLDINFO_s *)WORLD)->area_12c == 0)
+  LEVELDATA_s *area = ((WORLDINFO_s *)WORLD)->current_level;
+  if (((WORLDINFO_s *)WORLD)->current_level == 0)
     return;
-  if ((((WORLDINFO_s *)WORLD)->area_12c->flags & 0x1000000) && g_unk00acb070 != 0)
+  if ((((WORLDINFO_s *)WORLD)->current_level->flags & 0x1000000) && g_unk00acb070 != 0)
     return;
   if (CUTSTOPGAME != 0)
     return;
-  if (((WORLDINFO_s *)WORLD)->area_12c->flags & 0xe0)
+  if (((WORLDINFO_s *)WORLD)->current_level->flags & 0xe0)
     return;
-  if (((WORLDINFO_s *)WORLD)->area_12c == ((LEVELDATA_s *)TITLES_LDATA))
+  if (((WORLDINFO_s *)WORLD)->current_level == ((LEVELDATA_s *)TITLES_LDATA))
     return;
   GameAudio_PlaySfx(0x40, 0, 0, 0);
 }

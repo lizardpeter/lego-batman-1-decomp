@@ -392,7 +392,7 @@ static __forceinline f32 OptionsMusicVolume(OPTIONSSAVE_s *options) {
   if (options->music_enabled == 0) {
     return 0.0f;
   }
-  return GameGetMusicVolume((OPTIONSSAVE_s *)TempOptions.f_0_2);
+  return GameGetMusicVolume((OPTIONSSAVE_s *)TempOptions.f_0);
 }
 
 // FUNCTION: LEGOBATMAN 0x004b2250
@@ -400,7 +400,7 @@ static __declspec(noinline) f32 Unk_004b2250(OPTIONSSAVE_s *options) {
   if (options->music_enabled == 0) {
     return 0.0f;
   }
-  return GameGetMusicVolume((OPTIONSSAVE_s *)TempOptions.f_0_2);
+  return GameGetMusicVolume((OPTIONSSAVE_s *)TempOptions.f_0);
 }
 
 // Keeps Unk_004b2250 alive and static: it has no direct caller in the exe.
@@ -426,7 +426,7 @@ void Unk_InlineUser_004b2270(OPTIONSSAVE_s *a, OPTIONSSAVE_s *b, f32 *out) {
 void FUN_004b22b0(void) {
   i32 parent = GetParentMenuID();
   if (parent == 2 || parent == 1) {
-    *(OPTIONSSAVE_s *)TempOptions.f_0_2 =
+    *(OPTIONSSAVE_s *)TempOptions.f_0 =
         *(OPTIONSSAVE_s *)(((char *)Game_) + 4);
   }
 }
@@ -464,7 +464,7 @@ static inline u32 Unk_004b2300_State() {
 // from saga-pc legogame/menu.cpp (MenuUpdateOptions)
 // FUNCTION: LEGOBATMAN 0x004b2300
 void FUN_004b2300(MENU *menu) {
-  OPTIONSSAVE_s *options = (OPTIONSSAVE_s *)TempOptions.f_0_2;
+  OPTIONSSAVE_s *options = (OPTIONSSAVE_s *)TempOptions.f_0;
 
   SetSfxVolumeFromOptions0059f430(options);
   if (*(i32 *)(((char *)WORLD) + 0x12c) == ((i32)TITLES_LDATA)) {
@@ -521,7 +521,7 @@ void FUN_004b2300(MENU *menu) {
   }
 
   ((char *)Game_)[0x10] = Unk_004b2300_State() != 0;
-  TempOptions.f_0_2[0xc] = Unk_004b2300_State() != 0;
+  TempOptions.f_0[0xc] = Unk_004b2300_State() != 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004b2710
@@ -643,7 +643,7 @@ static i32 FUN_004b2a10(MENU *menu) {
   if (((char *)Game_)[0xb] == 0) {
     music_volume = 0.0f;
   } else {
-    music_volume = GameGetMusicVolume((OPTIONSSAVE_s *)TempOptions.f_0_2);
+    music_volume = GameGetMusicVolume((OPTIONSSAVE_s *)TempOptions.f_0);
   }
   if (g_unk009cacc4 != 0) {
     if (g_unk009cacc4 == 1) {
@@ -1142,7 +1142,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
         second_active = 0;
       }
       if (second_active != 0 && first_active == 0) {
-        pad = ((GameObject_s *)Player[1])->f112c;
+        pad = ((GameObject_s *)Player[1])->aux;
       }
     } else {
       first_active = 0;
@@ -1427,7 +1427,7 @@ void FUN_004b3e80(MENU *menu) {
       i32 player = -1;
       for (i32 i = 0; i < 8; ++i) {
         if (((GameObject_s *)Player[i]) &&
-            ((GameObject_s *)Player[i])->f112c == &GamePad[pause_i_pad]) {
+            ((GameObject_s *)Player[i])->aux == &GamePad[pause_i_pad]) {
           player = i;
         }
         if ((GameObject_s *)Player[i]) {
@@ -1713,7 +1713,7 @@ void FUN_004b46c0(MENU *menu) {
 // FUNCTION: LEGOBATMAN 0x004b49e0
 void FUN_004b49e0(void) {
   LevTime[0] = 0.6f;
-  LevLock.f_0_4 = 1;
+  LevLock.f_0_3 = 1;
   if (FUN_004e5ae0((ShopArg *)WORLD) != 0 ||
       InteractiveDisplayManager::IsDisplayOfClassInteractiveMode(
           "ShopComputer") != 0) {

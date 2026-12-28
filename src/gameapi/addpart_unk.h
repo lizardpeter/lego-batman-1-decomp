@@ -71,7 +71,7 @@ struct AddPartParams {             // size 0xd8
     };
     u32 w[0x36]; // 0x0
     struct {
-      numtx_s *matrix_0; // 0x0
+      u8 pad_0[0x4 - 0x0];
       void *matrix_4; // 0x4
       void *velocity_8; // 0x8
       void *obj; // 0xc
@@ -120,7 +120,7 @@ struct AddPartParams {             // size 0xd8
       u32 pa8[12]; // 0xa8
     };
     struct {
-      u8 pad_0[0x24 - 0x0];
+      u8 pad_0_[0x24 - 0x0];
       char *special_24__; // 0x24
       u8 pad_28_[0x30 - 0x28];
       u32 p30[3]; // 0x30
@@ -131,7 +131,7 @@ struct AddPartParams {             // size 0xd8
       void (*f58)(void *); // 0x58
     };
     struct {
-      u8 pad_0_[0x44 - 0x0];
+      u8 pad_0__[0x44 - 0x0];
       void (*kill)(void *); // 0x44
     };
   };

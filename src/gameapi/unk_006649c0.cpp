@@ -212,7 +212,7 @@ void FUN_00664f90(char *o, f32 *m) {
   f32 t;
   u32 *src;
   f32 w;
-  vec[0] = g_unk00ab056c.f_0_2;
+  vec[0] = g_unk00ab056c.f_0;
   vec[1] = g_unk00ab056c.f_4;
   vec[2] = g_unk00ab056c.f_8;
   u32 *q = (u32 *)(*(char **)(o + 0x9bc) + 0x30);
@@ -288,7 +288,7 @@ void FUN_00665120(char *o) {
     vel[1] = g_unk00967cf4;
   } else {
     MakeThrowVector(vel, &m[12], (f32 *)(o + 0x94c),
-                    (f32 *)&g_unk00ab056c.f_0_2, g_unk00967cf8, g_unk00967cfc);
+                    (f32 *)&g_unk00ab056c.f_0, g_unk00967cf8, g_unk00967cfc);
   }
   part.w[2] = (u32)vel;
   part.w[9] = *(u32 *)(*(char **)(o + 0x9bc) + 0xb0) + 0x30;

@@ -3607,10 +3607,10 @@ void FUN_006c3f10(vufnt_s *dst, vufnt_s *src) {
     f32 ratio = dst->height / src->height * g_unk0099f02c;
     for (i32 i = 0; i < src->glyph_count; i++) {
       for (i32 j = 0; j < dst->glyph_count; j++) {
-        if (dst->list38[j].unicode == src->list38[i].unicode) {
-          if (src->list38[i].unicode >= 0x531 && src->list38[i].unicode <= 0x540) {
-            f32 v = src->tab34[src->list38[i].index].width * ratio;
-            dst->tab34[dst->list38[j].index].width = v;
+        if (dst->unicode_map[j].unicode == src->unicode_map[i].unicode) {
+          if (src->unicode_map[i].unicode >= 0x531 && src->unicode_map[i].unicode <= 0x540) {
+            f32 v = src->glyphs[src->unicode_map[i].index].width * ratio;
+            dst->glyphs[dst->unicode_map[j].index].width = v;
           }
           break;
         }

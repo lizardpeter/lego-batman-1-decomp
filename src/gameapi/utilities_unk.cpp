@@ -1823,7 +1823,7 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   u32 rotate_z = dco_prerotatez;
   dco_prerotatez = 0;
   if (object != NULL) {
-    model = object->model_50______;
+    model = object->model;
     axis = object->reflection_enabled;
     plane = object->f1548;
   } else {

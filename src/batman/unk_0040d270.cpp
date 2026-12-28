@@ -215,8 +215,8 @@ static __forceinline f32 Unk_Fabs_0040d7a0(f32 f) {
   return rv;
 }
 static __forceinline i32 Unk_WorldFlag_0040d7a0(void) {
-  if (WORLD && ((WORLDINFO_s *)WORLD)->p130 &&
-      (((WORLDINFO_s *)WORLD)->p130->f7c & 0x40))
+  if (WORLD && ((WORLDINFO_s *)WORLD)->area &&
+      (((WORLDINFO_s *)WORLD)->area->f7c & 0x40))
     return 1;
   return 0;
 }
@@ -356,7 +356,7 @@ i32 FUN_0040d7a0(WORLDINFO_s *w, char *obj, i32 automatic) {
   }
   GIZMOBLOWUP_s *blowup = 0;
   GIZMOBLOWUP_s *nearest_blowup = 0;
-  GIZMOBLOWUP_s *candidate_blowup = world->blowups;
+  GIZMOBLOWUP_s *candidate_blowup = world->gizmo_blowups;
   nearest_distance = 16.0f;
   for (i = 0; i < world->gizmo_blowup_count; ++i, ++candidate_blowup) {
     // the original tests the object-loop pointer here, not `object`

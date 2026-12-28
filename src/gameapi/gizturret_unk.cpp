@@ -381,7 +381,7 @@ static void GizTurret_ResetState(GIZTURRET_s *t, TurretResetWorld *world) {
   if (t->set == NULL) {
     return;
   }
-  for (object = t->set->objects_24; object != NULL; object = object->next) {
+  for (object = t->set->objects; object != NULL; object = object->next) {
     data = object->data;
     if (data->kind == 1) {
       t->obj1c = object;
@@ -444,7 +444,7 @@ void GizTurrets_Reset(TurretResetWorld *world, GIZTURRETSYS_s *system,
     }
     GAMEANIMSET_s *set = (GAMEANIMSET_s *)turret->parts;
     if (set != NULL) {
-      for (GAMEANIMOBJ_s *object = set->objects_24; object != NULL;
+      for (GAMEANIMOBJ_s *object = set->objects; object != NULL;
            object = object->next) {
         if (object->data->kind == 3) {
           NuSpecialSetVisibility(object->special.b_0, turret->b5);
@@ -649,7 +649,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
             if (turret->controller != NULL) {
               GameObject_s *controller = turret->controller;
               if (controller->takeover != NULL && controller->b1fc_1fc.player) {
-                GAMEPAD_s *pad = controller->f_112c___________;
+                GAMEPAD_s *pad = controller->aux;
                 f32 pitch_rate = -pad->input_direction_x * turret->f100;
                 if (pitch_rate < 0.0f) {
                   desired_pitch = turret->i58;
@@ -672,7 +672,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
                     SeekRot(turret->pitch, desired_pitch, pitch_rate);
                 turret->yaw = SeekRot(turret->yaw, desired_yaw, yaw_rate);
                 if (turret->fire_cooldown > 0.0f &&
-                    (turret->controller->f_112c___________->buttons_pressed &
+                    (turret->controller->aux->buttons_pressed &
                      ((u32)GAMEPAD_ACTION))) {
                   if (turret->fire_cooldown > turret->ffc * g_unk00967a20) {
                     turret->fire_cooldown = turret->ffc * g_unk00967a20;
@@ -680,7 +680,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
                   turret->b6 = 1;
                 }
                 if (turret->fire_cooldown == 0.0f &&
-                    ((turret->controller->f_112c___________->buttons_held &
+                    ((turret->controller->aux->buttons_held &
                       ((u32)GAMEPAD_ACTION)) ||
                      (turret->b6))) {
                   should_fire = 1;
@@ -1087,7 +1087,7 @@ void GizTurrets_OpponentSelection(GIZTURRETSYS_s *system, i32 goody_count,
   for (i32 i = 0; i < count; ++i) {
     GameObject_s *candidate = candidates[i]->owner;
     if (!(turret->flags108 & 0x4000) &&
-        (candidate->data_54_____->model_flags & 0x80000))
+        (candidate->character_data->model_flags & 0x80000))
       continue;
     if ((turret->flags108 & 0x20) && candidate->takeover == NULL)
       continue;
@@ -1099,9 +1099,9 @@ void GizTurrets_OpponentSelection(GIZTURRETSYS_s *system, i32 goody_count,
       continue;
     if (turret->flags108 & 0x10) {
       if (selected != NULL) {
-        u32 droid = candidate->data_54_____->model_flags & 0x10;
-        if (!droid || (selected->data_54_____->model_flags & 0x10)) {
-          if (droid != (selected->data_54_____->model_flags & 0x10))
+        u32 droid = candidate->character_data->model_flags & 0x10;
+        if (!droid || (selected->character_data->model_flags & 0x10)) {
+          if (droid != (selected->character_data->model_flags & 0x10))
             continue;
           if (!(distance < selected_distance))
             continue;
@@ -1485,7 +1485,7 @@ i32 GizTurrets_Hit(void *world, GIZTURRET_s *turret, nuvec_s *hit_position,
     }
   } else if (player != -1 &&
              (((GameObject_s *)Player[player])->flags1fc & 0x80) != 0) {
-    NewBuzz((nupad_s *)((GameObject_s *)Player[player])->f_112c____________->bound_pad_0,
+    NewBuzz((nupad_s *)((GameObject_s *)Player[player])->aux->bound_pad_0,
             0.1f, 0);
   }
   return 1;

@@ -1363,7 +1363,7 @@ void FUN_005d6870() {
           NuMtxRotateX((numtx_s *)mtx, *(u16 *)((u8 *)d + 0x2a));
           NuMtxTranslate((numtx_s *)mtx, (nuvec_s *)d);
           NuSpecialDrawAt((nuhspecial_s *)&((WORLDINFO_s *)WORLD)
-                              ->specials_2b04__[(i16)Detonator->bombs[d->pad28].u0a],
+                              ->lev_objs[(i16)Detonator->bombs[d->pad28].u0a],
                           (numtx_s *)mtx);
           NuMtxPreTranslate((numtx_s *)mtx,
                             (nuvec_s *)&Detonator->bombs[d->pad28].v10);
@@ -1374,9 +1374,9 @@ void FUN_005d6870() {
               ((GameObject_s *)d->owner)->f126c >= g_unk00960f94))) {
           u16 l = Detonator->bombs[d->pad28].light;
           if (l != 0xffff) {
-            if (((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l].active != 0) {
+            if (((WORLDINFO_s *)WORLD)->lev_objs[(i16)l].active != 0) {
               u8 c = NuSpecialDrawAt(
-                  (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l],
+                  (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->lev_objs[(i16)l],
                   (numtx_s *)mtx);
               ((DetDrawFlags *)&d->flags)->drawn = c;
               i16 sfx = Detonator->bombs[d->pad28].u22;
@@ -1389,9 +1389,9 @@ void FUN_005d6870() {
         } else {
           u16 l = Detonator->bombs[d->pad28].u0e;
           if (l != 0xffff) {
-            if (((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l].active != 0) {
+            if (((WORLDINFO_s *)WORLD)->lev_objs[(i16)l].active != 0) {
               u8 c = NuSpecialDrawAt(
-                  (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->specials_2b04__[(i16)l],
+                  (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->lev_objs[(i16)l],
                   (numtx_s *)mtx);
               ((DetDrawFlags *)&d->flags)->drawn = c;
             }
@@ -1448,7 +1448,7 @@ u16 g_unk00961a90 = 65535;
 
 // FUNCTION: LEGOBATMAN 0x005d6c10
 static i32 FUN_005d6c10(GameObject_s *obj) {
-  if (g_unk00961a90 != 0xffff && obj->data_50->tab[(i16)g_unk00961a90])
+  if (g_unk00961a90 != 0xffff && obj->model->tab[(i16)g_unk00961a90])
     return 1;
   return 0;
 }
@@ -1596,7 +1596,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
         (ObjLandReady((GameObject_s *)o) != 0 ||
          (CInfo[o->context_id].flags & 0x2000) != 0)) {
       oldest = Detonator_FindOldest((GameObject_s *)o, 0.0f);
-      if (oldest != 0 && (o->f_112c_________->buttons_held & ((u32)GAMEPAD_SPECIAL)) != 0) {
+      if (oldest != 0 && (o->aux->buttons_held & ((u32)GAMEPAD_SPECIAL)) != 0) {
         if (o->f126c > 0.0f || (o->flags130c & 0x20000) == 0) {
           f32 *p = &o->f126c;
           f64 h = *p;
@@ -1610,7 +1610,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
           }
         }
       } else if (FUN_005d6c10((GameObject_s *)o) && oldest != 0 &&
-                 (o->f_112c_________->buttons_held & ((u32)GAMEPAD_SPECIAL)) == 0 &&
+                 (o->aux->buttons_held & ((u32)GAMEPAD_SPECIAL)) == 0 &&
                  (o->flags130c & 0x20000) != 0 && o->f126c > 0.0f &&
                  o->f126c < g_unk00960f94 &&
                  (det = (DETONATOR_s *)Detonator_FindNearest(
@@ -1625,7 +1625,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
           o->f98c = AnimDuration(o->type15b0, o->s9d0, 0.0f, 0.0f, 1);
         else
           o->f98c = 1.0f;
-      } else if ((o->f_112c_________->buttons_pressed & ((u32)GAMEPAD_SPECIAL)) != 0 ||
+      } else if ((o->aux->buttons_pressed & ((u32)GAMEPAD_SPECIAL)) != 0 ||
                  (oldest != 0 && o->f126c > 0.0f && o->f126c < g_unk00960f94)) {
         if (Detonator_FindFreeSlot((GameObject_s *)o) != 0 &&
             o->f21c != 2000000.0 && o->lower_position.y - o->f21c < (f64)0.155f) {
@@ -1657,7 +1657,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
             o->f98c = 1.0f;
         }
       }
-      if ((o->f_112c_________->buttons_held & ((u32)GAMEPAD_SPECIAL)) == 0) {
+      if ((o->aux->buttons_held & ((u32)GAMEPAD_SPECIAL)) == 0) {
         o->f126c = 0.0f;
         o->flags130c &= ~0x20000;
       }
@@ -1710,7 +1710,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
   }
   det = (DETONATOR_s *)Detonator_FindFreeSlot((GameObject_s *)o);
   if (det != 0) {
-    det->type = o->p54_54______->p24_24->type;
+    det->type = o->character_data->p24_24->type;
     if ((f64)det->type == 2.0)
       *(u16 *)((u8 *)Detonator + (det->type << 6) + 0x2c) = o->type15b0;
     if (Detonator == 0 || det->type >= Detonator->bomb_count)

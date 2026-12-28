@@ -1321,7 +1321,7 @@ void FUN_0064e8a0(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
           &((WORLDINFO_s *)WORLD)->pieces[index];
       g_unk00ad15b0[index].active = 1;
     }
-    if (((WORLDINFO_s *)WORLD)->objects[g_unk00967730].active != 0) {
+    if (((WORLDINFO_s *)WORLD)->lev_objs[g_unk00967730].active != 0) {
       DrawPanel3DObjectMtxNoAlpha(
           (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->pieces[index],
           (numtx_s *)&matrix);
@@ -1417,7 +1417,7 @@ void FUN_0064ef10(i32 count, i32 id) {
       icon = qrand() / 0x4000 + g_unk0093e348[id].model_id;
     }
     if (icon == -1 ||
-        ((WORLDINFO_s *)WORLD)->objects[icon].active == 0) {
+        ((WORLDINFO_s *)WORLD)->lev_objs[icon].active == 0) {
       continue;
     }
     for (i32 coin = 0; coin < 5; ++coin) {
@@ -1433,7 +1433,7 @@ void FUN_0064ef10(i32 count, i32 id) {
       message.target_scale = g_unk0096530c;
       message.icon = icon;
       message.special = (nuhspecial_s *)&((WORLDINFO_s *)WORLD)
-                            ->objects[message.icon];
+                            ->lev_objs[message.icon];
       message.flags = 0x112d;
       message.duration = g_unk009652c8;
       message.b4e = 1;
@@ -1478,9 +1478,9 @@ int FUN_0064f380(u8 *p) {
         if (Game_CharacterSave == 0 || (Game_CharacterSave[id] & 1) == 0 ||
             EpisodeObjMatchesFirst((EpisodeCheckObj *)p) != 0) {
           i32 idx = InCollectList_Index(
-              id, (COLLECTID *)g_unk00ad0bd8.f_0_2, g_unk00ad0bd8.f_6);
+              id, (COLLECTID *)g_unk00ad0bd8.list, g_unk00ad0bd8.f_6);
           if (idx != -1) {
-            u8 *fl = (u8 *)g_unk00ad0bd8.f_0_2 + idx * 28 + 8;
+            u8 *fl = (u8 *)g_unk00ad0bd8.list + idx * 28 + 8;
             if ((*fl & 2) == 0) {
               g_unk00ad1260[n++] = (i16)id;
               if (*fl & 4)
@@ -1925,7 +1925,7 @@ void DrawStatusScreen(void) {
       DrawPanel3DObjectNoAlpha(g_unk00966b60, g_unk00966b64, 1.0f, scale, scale,
                                scale, tilt, rotation, 0,
                                (nuhspecial_s *)&((WORLDINFO_s *)WORLD)
-                                   ->objects[g_unk0096772c],
+                                   ->lev_objs[g_unk0096772c],
                                2);
       Text3DEx((char *)"+1", g_unk00966b60, g_unk00966b64 - 0.15f, 1.0f, 0.5f,
                0.5f, 0.5f, 0, 255, 0, 255, (u8)(alpha * 128.0f));
@@ -2303,7 +2303,7 @@ void FUN_00650790(f32 x, f32 y, f32 z, f32 scale, f32 collected_scale,
       g_unk00ad15b0[index].piece = &world->minikit[area].pieces[index];
       g_unk00ad15b0[index].active = 1;
     }
-    if (((WORLDINFO_s *)world)->objects[g_unk00967730].active != 0) {
+    if (((WORLDINFO_s *)world)->lev_objs[g_unk00967730].active != 0) {
       DrawPanel3DObjectMtxNoAlpha(
           (nuhspecial_s *)&world->minikit[area].pieces[index],
           (numtx_s *)&matrix);

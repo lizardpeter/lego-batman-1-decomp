@@ -660,7 +660,7 @@ static __forceinline u32 AiBaddieFlags(CHARACTERDATA_s *data) {
 
 static __forceinline u32 AiObjBaddieFlags(GameObject_s *obj) {
   if (obj != NULL) {
-    return obj->data_54->model_flags & 0x204;
+    return obj->character_data->model_flags & 0x204;
   }
   return 0;
 }
@@ -754,16 +754,16 @@ void FUN_00445230(i32 check_hostility) {
           (player->flags1410 & 0x10000000) != 0) {
         continue;
       }
-      CHARACTERDATA_s *disguise = player->disguise;
+      CHARACTERDATA_s *disguise = player->l1574;
       if (disguise != NULL && AiPartyFlags(disguise) != 0) {
         continue;
       }
       if ((FreePlay != 0 ||
            (*(u32 *)((u8 *)WORLD->current_level + 0x64) & 0x1000000)) &&
-          AiPartyFlags(player->data_54) != 0 && player->takeover == NULL) {
+          AiPartyFlags(player->character_data) != 0 && player->takeover == NULL) {
         continue;
       }
-      if ((player->data_54->model_flags & 0x80000) == 0) {
+      if ((player->character_data->model_flags & 0x80000) == 0) {
         party_under_cover = 0;
       }
     }
@@ -777,13 +777,13 @@ void FUN_00445230(i32 check_hostility) {
         (player->flags1410 & 0x10000000) != 0) {
       continue;
     }
-    if ((player->disguise != NULL && AiBaddieFlags(player->disguise) != 0) ||
+    if ((player->l1574 != NULL && AiBaddieFlags(player->l1574) != 0) ||
         ((FreePlay != 0 ||
           (*(u32 *)((u8 *)WORLD->current_level + 0x64) & 0x1000000)) &&
          AiObjBaddieFlags(player) != 0 && player->takeover == NULL)) {
       party_under_cover = 1;
     }
-    if ((player->data_54->model_flags & 0x80000) == 0) {
+    if ((player->character_data->model_flags & 0x80000) == 0) {
       all_under_cover = 0;
     }
   }
@@ -1263,14 +1263,14 @@ void Unk_InlineUser_00446470(Ai446470Obj *o) { FUN_00446470(o); }
 
 // FUNCTION: LEGOBATMAN 0x00446710
 void AiApplyMask(AISYS_s *owner) {
-  AIPATHSYS_s *list = owner->list;
+  AIPATHSYS_s *list = owner->path_sys;
   if (list == 0) {
     return;
   }
   for (i32 i = 0; i < list->path_count; i++) {
-    AIPATH_s *g = list->groups[i];
+    AIPATH_s *g = list->paths[i];
     for (i32 j = 0; j < g->connection_count; j++) {
-      AIPATHCNX_s *e = &g->entries_80[j];
+      AIPATHCNX_s *e = &g->connections[j];
       e->cur0 = e->src0;
       if (LEGO_AIPATHCNX_BLOCKAGE != 0) {
         e->cur0 = ~LEGO_AIPATHCNX_BLOCKAGE & e->src0;
@@ -1281,7 +1281,7 @@ void AiApplyMask(AISYS_s *owner) {
         e->cur1 = ~LEGO_AIPATHCNX_BLOCKAGE & v;
       }
     }
-    list = owner->list;
+    list = owner->path_sys;
   }
 }
 
@@ -1357,28 +1357,28 @@ void GameAISysStartFrame(AISYS_s *system) {
   if (system == NULL || netclient != 0) {
     return;
   }
-  if (system->path_sys_21c_ != NULL) {
-    for (path_index = 0; path_index < system->path_sys_21c_->path_count; ++path_index) {
-      memset(system->path_sys_21c_->paths[path_index]->updated_node_bits_18, 0, 0x20);
-      NuMemCpy(system->path_sys_21c_->paths[path_index]->previous_inside_bits,
-               system->path_sys_21c_->paths[path_index]->inside_bits, 0x20);
-      memset(system->path_sys_21c_->paths[path_index]->inside_bits, 0, 0x20);
+  if (system->path_sys != NULL) {
+    for (path_index = 0; path_index < system->path_sys->path_count; ++path_index) {
+      memset(system->path_sys->paths[path_index]->updated_node_bits_18, 0, 0x20);
+      NuMemCpy(system->path_sys->paths[path_index]->previous_inside_bits,
+               system->path_sys->paths[path_index]->inside_bits, 0x20);
+      memset(system->path_sys->paths[path_index]->inside_bits, 0, 0x20);
     }
-    for (path_index = 0; path_index < system->path_sys_21c_->path_count; ++path_index) {
+    for (path_index = 0; path_index < system->path_sys->path_count; ++path_index) {
       for (connection_index = 0;
            connection_index <
-           system->path_sys_21c_->paths[path_index]->connection_count;
+           system->path_sys->paths[path_index]->connection_count;
            ++connection_index) {
-        path = system->path_sys_21c_->paths[path_index];
+        path = system->path_sys->paths[path_index];
         connection = path->connections_80 + connection_index * 0x28;
-        node = system->path_sys_21c_->paths[path_index]->nodes_7c +
+        node = system->path_sys->paths[path_index]->nodes_7c +
                connection[0x10] * 0x5c;
         if (node[0x2a] != 0) {
           AIPathNodeUpdatePos((AISYS_s *)system,
-                              (AIPATH_s *)system->path_sys_21c_->paths[path_index],
+                              (AIPATH_s *)system->path_sys->paths[path_index],
                               (AIPATHNODE_s *)node);
         }
-        path = system->path_sys_21c_->paths[path_index];
+        path = system->path_sys->paths[path_index];
         node = path->nodes_7c + connection[0x11] * 0x5c;
         if (node[0x2a] != 0) {
           AIPathNodeUpdatePos((AISYS_s *)system, (AIPATH_s *)path,
@@ -4092,8 +4092,8 @@ Ai447fb0Controller *FUN_00447fb0(Ai447fb0System *system, AISYS_s *ai,
         NuListRemove((nulisthdr_s *)&system->available,
                      (nulistlnk_s *)controller);
         NuListAppend((nulisthdr_s *)&system->active, (nulistlnk_s *)controller);
-        for (index = 0; index < ai->path_sys_21c->path_count; ++index) {
-          if (ai->path_sys_21c->paths_4[index] == path) {
+        for (index = 0; index < ai->path_sys->path_count; ++index) {
+          if (ai->path_sys->paths_4[index] == path) {
             controller->path_index = index;
             break;
           }
@@ -4476,7 +4476,7 @@ f32 oneAtOnce_GetHoldRange(GameObject_s *owner_) {
   GameObject_s *owner = (GameObject_s *)owner_;
   i32 n = 0;
   i32 row = 0;
-  i32 group = owner->inner_374->player_index;
+  i32 group = owner->opponent_374->player_index;
   if ((u32)group <= 8) {
     i32 j = 0;
     Unk448a10Obj *o = g_unk009c5b68[group].ents[0].obj;
@@ -5126,8 +5126,8 @@ GameObject_s *AddDynamicCreature(i32 model, NUVEC *position, i32 angle,
   object = (DynCreature *)obj;
   if (object != NULL) {
     object->flags_1f8 |= 0x400;
-    if (((WORLDINFO_s *)WORLD)->p130_130 != NULL &&
-        (((WORLDINFO_s *)WORLD)->p130_130->flags & 0x8000) != 0) {
+    if (((WORLDINFO_s *)WORLD)->area != NULL &&
+        (((WORLDINFO_s *)WORLD)->area->flags & 0x8000) != 0) {
       if ((((DynCharSys *)((CharSysNameView *)apicharsys))
                ->char_data[model]
                .model_flags &
@@ -9103,13 +9103,13 @@ f32 Condition_IsAlive(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   i32 index;
   i32 count;
   if (object != NULL) {
-    if (object->ai->group != NULL) {
-      count = object->ai->group->count;
+    if (object->p4->group != NULL) {
+      count = object->p4->group->count;
       for (index = 0; index < count; ++index) {
-        if (object->ai->group->members[index] != NULL &&
-            (object->ai->group->members[index]->flags1fc & 1) != 0 &&
-            (object->ai->group->members[index]->flags1fc & 0x1000) != 0 &&
-            object->ai->group->members[index]->b257 == 0) {
+        if (object->p4->group->members[index] != NULL &&
+            (object->p4->group->members[index]->flags1fc & 1) != 0 &&
+            (object->p4->group->members[index]->flags1fc & 0x1000) != 0 &&
+            object->p4->group->members[index]->b257 == 0) {
           return 1.0f;
         }
       }

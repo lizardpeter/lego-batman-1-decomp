@@ -324,8 +324,8 @@ void Arcade_AIKilled(i32 p) {
     if (Players_BothActive()) {
       g_unk00aca448.f_0_2[p] += 1;
       PlaySfx("env_padLight_on", NULL);
-      if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->b88) {
-        ((GameObject_s *)Player[p])->b88->scale = 1.5f;
+      if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->coin_packet) {
+        ((GameObject_s *)Player[p])->coin_packet->scale = 1.5f;
       }
       if (g_unk00aca448.f_0_2[p] >=
           ArcadeModes[HubArcadeEntries[1].index].target) {
@@ -333,14 +333,14 @@ void Arcade_AIKilled(i32 p) {
         g_unk00aca448.f_0_2[0] = 0;
         g_unk00aca448.f_0_2[1] = 0;
         if (((GameObject_s *)Player[p == 0]) &&
-            ((GameObject_s *)Player[p == 0])->b88) {
-          ((GameObject_s *)Player[p == 0])->b88->scale = 1.5f;
+            ((GameObject_s *)Player[p == 0])->coin_packet) {
+          ((GameObject_s *)Player[p == 0])->coin_packet->scale = 1.5f;
         }
       }
     } else {
       GameAudio_PlaySfx(0x45, NULL, 0, 0);
-      if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->b88) {
-        ((GameObject_s *)Player[p])->b88->scale = 1.5f;
+      if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->coin_packet) {
+        ((GameObject_s *)Player[p])->coin_packet->scale = 1.5f;
       }
       // GLOBAL: LEGOBATMAN 0x00966914
       Arcade_NeedTwoPlayers_Scale = 1.5f;
@@ -359,21 +359,21 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
   }
   if (Players_BothActive()) {
     object = (GameObject_s *)Player[player_index];
-    if (object == NULL || object->b88 == NULL) {
+    if (object == NULL || object->coin_packet == NULL) {
       return;
     }
-    packet = object->b88;
+    packet = object->coin_packet;
     if (packet->coins < ArcadeModes[HubArcadeEntries[1].index].target) {
       return;
     }
     Arcade_AwardPoint(player_index, 0, 0);
     object = (GameObject_s *)Player[0];
-    if (object != NULL && object->b88 != NULL) {
-      object->b88->coins = 0;
+    if (object != NULL && object->coin_packet != NULL) {
+      object->coin_packet->coins = 0;
     }
     object = (GameObject_s *)Player[1];
-    if (object != NULL && object->b88 != NULL) {
-      object->b88->coins = 0;
+    if (object != NULL && object->coin_packet != NULL) {
+      object->coin_packet->coins = 0;
     }
     if (player_index == 0) {
       other = 1;
@@ -381,8 +381,8 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
       other = 0;
     }
     object = (GameObject_s *)Player[other];
-    if (object != NULL && object->b88 != NULL) {
-      object->b88->scale = 1.5f;
+    if (object != NULL && object->coin_packet != NULL) {
+      object->coin_packet->scale = 1.5f;
     }
   } else {
     *score = previous_score;

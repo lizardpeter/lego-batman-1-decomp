@@ -423,7 +423,7 @@ void FUN_00659770(TRAFFICANIMSYS_s *sys) {
     TrafficDrawLink *instance;
     u32 visible_rooms = 0;
     for (room = 0;
-         room < ((WORLDINFO_s *)WORLD)->current_gscn->num_rooms &&
+         room < ((WORLDINFO_s *)WORLD)->scn140->num_rooms &&
          room < 32;
          ++room) {
       if (((WORLDINFO_s *)WORLD)->p2ad8[room] != 0) {

@@ -918,8 +918,8 @@ void GameCam_Reset(GAMECAMERA_s *cam_) {
   cam->blend_time = 0.0f;
   ObstacleCamSpl = 0;
   MiniCutCam = 0;
-  cam->f1e0 = (f32)((WORLDINFO_s *)WORLD)->level->campos_seek;
-  cam->f1e4 = (f32)((WORLDINFO_s *)WORLD)->level->camang_seek;
+  cam->f1e0 = (f32)((WORLDINFO_s *)WORLD)->current_level->campos_seek;
+  cam->f1e4 = (f32)((WORLDINFO_s *)WORLD)->current_level->camang_seek;
   cam->f1b8 = 0;
   cam->f1ec = 0.0f;
   cam->f1e8 = 0.0f;

@@ -293,7 +293,7 @@ void Technos_LateUpdate(TechnoArrayWorld_005a7e40 *world, void *, f32) {
           (GIZOBSTACLE_s *)((GIZMO *)techno->controlled_object)
               ->object;
       if (obstacle->bc4 == 4 && *(void **)((char *)techno + 0x70) == 0 &&
-          obstacle->state->state != 0) {
+          obstacle->parts->state != 0) {
         GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)obstacle, -1.0f);
         techno->flags8b |= 0x20;
       }
@@ -688,7 +688,7 @@ void *FUN_005a9ab0(WORLDINFO_s *obj, void *pos, GameObject_s *t,
                    f32 *out_dist, i32 one) {
   void *found;
   f32 d;
-  if (obj->ents_51f4 == 0) {
+  if (obj->grapples == 0) {
     return 0;
   }
   found = 0;
@@ -702,7 +702,7 @@ void *FUN_005a9ab0(WORLDINFO_s *obj, void *pos, GameObject_s *t,
   } else {
     d = 1e9f;
   }
-  FUN_005a9860((GRAPPLE_s *)obj->ents_51f4, obj->grapple_count, (nuvec_s *)pos,
+  FUN_005a9860((GRAPPLE_s *)obj->grapples, obj->grapple_count, (nuvec_s *)pos,
                (GameObject_s *)t, &found, &d, one);
   if (t) {
     FUN_005a9860((GRAPPLE_s *)&DynamicGrapple[0], 4, (nuvec_s *)pos,
@@ -719,7 +719,7 @@ GRAPPLE_s *FUN_005a9b80(WORLDINFO_s *obj, nuvec_s *pos) {
   nuvec_s center;
   GRAPPLE_s *found = 0;
   f32 best = 1e9f;
-  GRAPPLE_s *e = obj->ents_51f4;
+  GRAPPLE_s *e = obj->grapples;
   i32 i;
   if (e == 0) {
     return 0;
@@ -1974,7 +1974,7 @@ static void Unk5abbd0(GameObject_s *o) {
   if (a->c1c == 0 && o->b9d9 == 1) {
     f32 d = a->f14 + 0.10000000149011612 - o->lower_position.y;
     if (d > 0.0f) {
-      f32 s = NuFsqrt(o->p54_54_________->p24_24__->fb8 * -2.0 * d);
+      f32 s = NuFsqrt(o->character_data->cfg->fb8 * -2.0 * d);
       if (s > o->velocity.y) {
         o->velocity.y = s;
       }
@@ -1985,17 +1985,17 @@ static void Unk5abbd0(GameObject_s *o) {
     v.x = (o->position.x - o->v8c.x) / FRAMETIME;
     v.z = (o->position.z - o->v8c.z) / FRAMETIME;
     f32 m2 = v.x * v.x + v.z * v.z;
-    CHARACTERDATA_s *in = o->p54_54_________;
-    if (m2 > in->p24_24__->run_speed * in->p24_24__->run_speed) {
-      f32 sc = in->p24_24__->run_speed / NuFsqrt(m2);
+    CHARACTERDATA_s *in = o->character_data;
+    if (m2 > in->cfg->run_speed * in->cfg->run_speed) {
+      f32 sc = in->cfg->run_speed / NuFsqrt(m2);
       v.x *= sc;
       v.z *= sc;
     }
-    if (o->f_112c->input_magnitude > 0.0f) {
-      u16 ang = GamePad_InputAngle((GameObject_s *)o, (GAMEPAD_s *)o->f_112c);
-      f32 s = NuSinApprox(ang) * o->f_112c->input_magnitude;
+    if (o->aux->input_magnitude > 0.0f) {
+      u16 ang = GamePad_InputAngle((GameObject_s *)o, (GAMEPAD_s *)o->aux);
+      f32 s = NuSinApprox(ang) * o->aux->input_magnitude;
       v.x = (s + v.x) * 0.5;
-      s = NuSinApprox(ang + 0x4000) * o->f_112c->input_magnitude;
+      s = NuSinApprox(ang + 0x4000) * o->aux->input_magnitude;
       v.z = (s + v.z) * 0.5;
     }
     o->velocity.x = v.x;
@@ -2234,7 +2234,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
   GameObject_s *both[2];
   nuvec_s offset;
 
-  u32 pressed = obj->f_112c______________->buttons_pressed & ((u32)GAMEPAD_SPECIAL);
+  u32 pressed = obj->aux->buttons_pressed & ((u32)GAMEPAD_SPECIAL);
   obj->flags1310 &= ~0x400;
   if (g_unk009604e0 == -1 || g_unk009604e4 == -1 || g_unk009604e8 == -1)
     return;
@@ -2263,7 +2263,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
     }
     if (obj->flags9e4 & 0x2000000) {
       obj->ledge_body_offset.z = obj->ledge_body_offset.z - FRAMETIME;
-      if (obj->ledge_body_offset.z <= 0.0f && obj->f_112c______________->input_magnitude == 0.0f) {
+      if (obj->ledge_body_offset.z <= 0.0f && obj->aux->input_magnitude == 0.0f) {
         obj->flags9e4 &= ~0x2000000;
       }
     }
@@ -2275,14 +2275,14 @@ void Grapple_MoveObject(GameObject_s *obj) {
     NuVecRotateY(&offset, &offset, obj->target_9bc_->angle);
     NuVecAdd(&obj->ledge_attach, &obj->target_9bc_->position, &offset);
     if (obj->b9d9 == 1) {
-      if (obj->f_112c______________->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
+      if (obj->aux->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
         Unk5abbd0((GameObject_s *)obj);
         return;
       }
       if (obj->target_9bc_->swings)
         return;
-      if ((obj->f_112c______________->input_magnitude != 0.0f && obj->f_112c______________->input_angle > 0x6000 &&
-           obj->f_112c______________->input_angle < 0xa000) ||
+      if ((obj->aux->input_magnitude != 0.0f && obj->aux->input_angle > 0x6000 &&
+           obj->aux->input_angle < 0xa000) ||
           pressed || obj->unk15be_bit1) {
         obj->b9d9 = 0;
         obj->s9d0 = ((i16)g_unk0096195c);
@@ -2329,7 +2329,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
     if (obj->s9d0 != g_unk00961974) {
       obj->f98c += FRAMETIME;
     }
-    if (obj->f_112c______________->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
+    if (obj->aux->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
       if (obj->target_9bc_->swings) {
         obj->target_9bc_->cooldown = 1.0f;
       }
@@ -2349,7 +2349,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
       right = 0;
       left = 0;
       if (g_unk00961974 == -1 || obj->s9d0 != g_unk00961974) {
-        if (obj->f_112c______________->input_magnitude == 0.0f && !obj->target_9bc_->swings) {
+        if (obj->aux->input_magnitude == 0.0f && !obj->target_9bc_->swings) {
           if (pressed) {
             if (obj->flags9e4 & 0x200) {
               obj->flags9e4 &= ~0x200;
@@ -2368,8 +2368,8 @@ void Grapple_MoveObject(GameObject_s *obj) {
           g_unk00ab08a8((char *)obj);
         }
       }
-      stick = obj->f_112c______________->input_magnitude;
-      if (obj->f_112c______________->input_magnitude > 0.0f) {
+      stick = obj->aux->input_magnitude;
+      if (obj->aux->input_magnitude > 0.0f) {
         angle = Grapple_SelectAngle((GameObject_s *)obj, camera_angle);
       } else {
         FindTwoGameObjects((char **)both, (i32)obj->target_9bc_, 0, 0);
@@ -2381,7 +2381,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
             other = both[0];
         }
         if (other != 0) {
-          stick = other->f_112c______________->input_magnitude;
+          stick = other->aux->input_magnitude;
           if (stick > 0.0f) {
             angle = Grapple_SelectAngle((GameObject_s *)other, camera_angle);
           }
@@ -2406,7 +2406,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
         if (!left && !right) {
           busy = 1;
         }
-        if ((up || down) && (obj->b1fc & 0x80) && obj->f_112c______________->input_magnitude == 0.0f) {
+        if ((up || down) && (obj->b1fc & 0x80) && obj->aux->input_magnitude == 0.0f) {
           down = 0;
           up = 0;
         }
@@ -2471,7 +2471,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
       if (!(obj->flags9e4 & 0x200) && (obj->b9da > 0x5a || !up || lower) &&
           obj->s9d0 != g_unk00961974 && !raise) {
         if (obj->b9da <= 0x5a || lower) {
-          if (obj->f_112c______________->input_magnitude == 0.0f && !down && !lower) {
+          if (obj->aux->input_magnitude == 0.0f && !down && !lower) {
             if (!obj->target_9bc_->swings &&
                 obj->f988 < 0.10000000149011612) {
               obj->f988 += FRAMETIME * 0.75;
@@ -2680,7 +2680,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
       }
       if (obj->target_9bc_->swings && obj->target_9bc_->unk4c >= 0.25f &&
           obj->b9da > 0 && obj->f988 > 0.4000000059604645 && !busy &&
-          obj->f_112c______________->input_magnitude > 0.0f && g_unk0096196c != -1 &&
+          obj->aux->input_magnitude > 0.0f && g_unk0096196c != -1 &&
           obj->model->model_data_b[g_unk0096196c] != 0) {
         obj->s9d0 = g_unk0096196c;
         f32 *frame = AnimPlaying(GRAPPLE_PACKET(obj), obj->s9d0, 1, 1);
@@ -2749,7 +2749,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
       if (obj->flags1310 & 0x800000)
         return;
       if ((found->swings && found->cooldown <= 0.0f &&
-           (obj->f_112c______________->input_magnitude > 0.0f || obj->ground_flags == 0)) ||
+           (obj->aux->input_magnitude > 0.0f || obj->ground_flags == 0)) ||
           (!found->swings &&
            (pressed || (obj->f_9c0 == 4 && obj->d9c4 != 0)))) {
         if (obj->context_id != g_unk009604e4) {
@@ -2791,7 +2791,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
         obj->flags9e4 &= ~0x40;
         obj->h9cc = 0x2000;
         obj->b9da = 0;
-        if (obj->f_112c______________->input_magnitude > 0.0f && (obj->b1fc & 0x80)) {
+        if (obj->aux->input_magnitude > 0.0f && (obj->b1fc & 0x80)) {
           right = 0;
           left = 0;
           angle = Grapple_SelectAngle((GameObject_s *)obj, camera_angle);
@@ -2801,7 +2801,7 @@ void Grapple_MoveObject(GameObject_s *obj) {
             obj->b9da = 0;
           } else {
             obj->b9da =
-                (u8)(obj->f_112c______________->input_magnitude / obj->character_54_->info_24_->run_speed * 30.0);
+                (u8)(obj->aux->input_magnitude / obj->character_data->cfg->run_speed * 30.0);
           }
           if (obj->b9da > 0) {
             GameAudio_PlaySfx(0x5f, &obj->v80, 0, 0);

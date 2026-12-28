@@ -5293,9 +5293,9 @@ void CutScriptExecute(cut_script_node_s *node, void *scene, cut_trigger_set_s *s
           NuSpecialFind((nugscn_s *)scene, (nuhspecial_s *)&special,
                         node->b_c.name, 1) != 0) {
         if (node->a_8.bytes[0] != 0) {
-          special.special_4->instance_40->flags |= 1;
+          special.special->instance->flags |= 1;
         } else {
-          special.special_4->instance_40->flags &= ~1;
+          special.special->instance->flags &= ~1;
         }
         done = 1;
       }

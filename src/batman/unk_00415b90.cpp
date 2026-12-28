@@ -50,7 +50,7 @@ i32 PlayerItems_GetSlotValue(GameObject_s *obj_, i32 fallback) {
         return v;
       }
     }
-    i16 s = obj->sub->inner->value;
+    i16 s = obj->character_data->cfg->value;
     if (s != -1) {
       return s;
     }

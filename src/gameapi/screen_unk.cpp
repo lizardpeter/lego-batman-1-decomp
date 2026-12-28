@@ -1354,7 +1354,7 @@ extern "C" void HandleStillRender(void) {
   } else if (NewLData != NULL && NewLData == STATUS_LDATA &&
              ((WORLDINFO_s *)WORLD)->i124 != -1 &&
              (((WORLDINFO_s *)WORLD)
-                  ->area_130_[((WORLDINFO_s *)WORLD)->i124]
+                  ->area[((WORLDINFO_s *)WORLD)->i124]
                   .f7c &
               2) != 0) {
     g_unk00a97d34 = 1;
@@ -1364,7 +1364,7 @@ extern "C" void HandleStillRender(void) {
   } else if (NewLData != NULL && (NewLData->flags & 0x1000000) != 0 &&
              ((WORLDINFO_s *)WORLD)->i124 != -1 &&
              (((WORLDINFO_s *)WORLD)
-                  ->area_130_[((WORLDINFO_s *)WORLD)->i124]
+                  ->area[((WORLDINFO_s *)WORLD)->i124]
                   .f7c &
               2) != 0) {
     g_unk00a97d34 = 1;

@@ -52,9 +52,6 @@ struct CustomSet00963510;
 struct CustomiserData {
   union {
     Cat006111a0 *cats[11]; // 0x0
-    Cat006111a0 *categories[11]; // 0x0
-    Cat006111a0 *cats_0[11]; // 0x0
-    Cat006111a0 *slots[11]; // 0x0
     CustomSet00963510 *categories_0[11]; // 0x0
   };
   union {
@@ -64,21 +61,13 @@ struct CustomiserData {
       CustomPiece00610360 *t[1]; // 0x2c
       CustomPiece00610360 *t30; // 0x30
       CustomPiece00610360 *t34; // 0x34
-      Special006118e0 *items; // 0x38
     };
     CustomPiece00610360 *tab[11]; // 0x2c
-    CustomPiece00610360 *sets[11]; // 0x2c
-    CustomPiece00610360 *sets_2c[11]; // 0x2c
     char *tbl[11]; // 0x2c
-    CustomPiece00610360 *sets_2c_[11]; // 0x2c
-    CustomPiece00610360 *sets_2c__[11]; // 0x2c
-    CustomPiece00610360 *piece_sets[11]; // 0x2c
-    CustomPiece00610360 *sets_2c___[11]; // 0x2c
     struct {
       u8 pad_2c[0x38 - 0x2c];
       Special006118e0 *specials; // 0x38
     };
-    CustomPiece00610360 *piece_sets_2c[11]; // 0x2c
   };
   i32 counts[11]; // 0x58
   union {

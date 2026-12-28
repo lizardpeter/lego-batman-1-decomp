@@ -118,7 +118,7 @@ static GIZMOBLOWUP_s *FUN_004ff450(GameObject_s *obj, WORLDINFO_s *world, f32 *r
   if (range == 0) {
     return 0;
   }
-  item = world->items_5230;
+  item = world->gizmo_blowups;
   NuVecRotateY(&dir, &v001, obj->move_angle);
   if (item != 0) {
     NuVecRotateY(&dir, &v001, obj->move_angle);
@@ -315,19 +315,19 @@ void Transform_DrawBeam(DrawBeamObj *obj, nuvec_s *target) {
     }
     NuMtxSetRotationX((numtx_s *)&m, ang + 0x4000);
     NuMtxRotateY((numtx_s *)&m, obj->f246);
-    AddVariableShotDebrisEffectTimed5(((WORLDINFO_s *)WORLD)->p138_138__->p8->e870,
+    AddVariableShotDebrisEffectTimed5(((WORLDINFO_s *)WORLD)->debris->eff->e870,
                                       from, &v, &v, 0x40, FRAMETIME,
                                       (numtx_s *)&m, 0, 20000, 0);
-    AddVariableShotDebrisEffectTimed5(((WORLDINFO_s *)WORLD)->p138_138__->p8->e870,
+    AddVariableShotDebrisEffectTimed5(((WORLDINFO_s *)WORLD)->debris->eff->e870,
                                       from, &v, &v, 0x40, FRAMETIME,
                                       (numtx_s *)&m, 0, 20000, 0);
-    AddVariableShotDebrisEffectTimed1(((WORLDINFO_s *)WORLD)->p138_138__->p8->e5dc,
+    AddVariableShotDebrisEffectTimed1(((WORLDINFO_s *)WORLD)->debris->eff->e5dc,
                                       target, 0x12, FRAMETIME, 0, 0, 0);
     if (ParticlesPerSecond(3.0f, FRAMETIME) != 0) {
       PlaySfxById(GetSfxId("FreezeGun_Shoot"), target);
     }
   } else if (kind == g_unk009ce74a) {
-    AddVariableShotDebrisEffectTimed5(((WORLDINFO_s *)WORLD)->p138_138__->p8->e348,
+    AddVariableShotDebrisEffectTimed5(((WORLDINFO_s *)WORLD)->debris->eff->e348,
                                       from, &v, 0, 5, FRAMETIME, 0, 0, 0, 0);
     if (ParticlesPerSecond(3.0f, FRAMETIME) != 0) {
       PlaySfxById(GetSfxId("Jump"), target);
@@ -377,25 +377,25 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
   NuVecSub(&p, pos, &dir);
   if (type == g_unk009ce749) {
     if (g_unk00ab3708 < 1.0f) {
-      AddVariableShotDebrisEffectTimed1(world->inner_138->effects->snow[0], &p,
+      AddVariableShotDebrisEffectTimed1(world->debris->eff->snow[0], &p,
                                         (i32)((1.0f - g_unk00ab3708) * 67.0),
                                         FRAMETIME, 0, 0, 0);
     }
     if (g_unk00ab3708 > 0.0f) {
       if (flag == 0) {
-        AddVariableShotDebrisEffectTimed1(world->inner_138->effects->snow[5], &p,
+        AddVariableShotDebrisEffectTimed1(world->debris->eff->snow[5], &p,
                                           (i32)(g_unk00ab3708 * 60.0),
                                           FRAMETIME, 0, 0, 0);
       } else {
         AddVariableShotDebrisEffectTimed3(
-            world->inner_138->effects->snow[10], &p, 0,
+            world->debris->eff->snow[10], &p, 0,
             (i32)(g_unk00ab3708 * 120.0), FRAMETIME,
             (numtx_s *)(((char *)GameCam) + 0xb8), 0);
       }
     }
-    if (world->inner_138->effects->snow[0] == -1 &&
-        world->inner_138->effects->snow[5] == -1 &&
-        world->inner_138->effects->snow[10] == -1) {
+    if (world->debris->eff->snow[0] == -1 &&
+        world->debris->eff->snow[5] == -1 &&
+        world->debris->eff->snow[10] == -1) {
       nuvec_s q;
       q.x = (NuFloatRand((nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
@@ -413,25 +413,25 @@ void Transform_DrawTarget(i32 type, i32 flag, nuvec_s *pos, f32 a, f32 b) {
     }
   } else if (type == g_unk009ce74a) {
     if (g_unk00ab370c < 1.0f) {
-      AddVariableShotDebrisEffectTimed1(world->inner_138->effects->leaf[0], &p,
+      AddVariableShotDebrisEffectTimed1(world->debris->eff->leaf[0], &p,
                                         (i32)((1.0f - g_unk00ab370c) * 14.0),
                                         FRAMETIME, 0, 0, 0);
     }
     if (g_unk00ab370c > 0.0f) {
       if (flag == 0) {
-        AddVariableShotDebrisEffectTimed1(world->inner_138->effects->leaf[5], &p,
+        AddVariableShotDebrisEffectTimed1(world->debris->eff->leaf[5], &p,
                                           (i32)(g_unk00ab370c * 9.0), FRAMETIME,
                                           0, 0, 0);
       } else {
         AddVariableShotDebrisEffectTimed3(
-            world->inner_138->effects->leaf[10], &p, 0,
+            world->debris->eff->leaf[10], &p, 0,
             (i32)(g_unk00ab370c * 120.0), FRAMETIME,
             (numtx_s *)(((char *)GameCam) + 0xb8), 0);
       }
     }
-    if (world->inner_138->effects->leaf[0] == -1 &&
-        world->inner_138->effects->leaf[5] == -1 &&
-        world->inner_138->effects->leaf[10] == -1) {
+    if (world->debris->eff->leaf[0] == -1 &&
+        world->debris->eff->leaf[5] == -1 &&
+        world->debris->eff->leaf[10] == -1) {
       nuvec_s q;
       q.x = (NuFloatRand((nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58))) -
              0.5) *
@@ -466,7 +466,7 @@ GameObject_s *Transform_TargettedByObj(void *target) {
   for (index = 0; index < count; ++index, ++object) {
     if ((object->flags1fc & 1) && (object->flags1fc & 0x1000) &&
         object->b257 == 0 &&
-        (object->character_data_54->game_character_24->flags13c & 0x1000000) != 0 &&
+        (object->character_data->cfg->flags13c & 0x1000000) != 0 &&
         object->glow.glow_alpha > 0.0f && object->glow.glow_object == target) {
       return (GameObject_s *)object;
     }

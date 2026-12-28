@@ -411,7 +411,7 @@ void FUN_004199a0(void) {
     if (g_unk00a97d6c.FadeSysFade != 0.0f || p->dead != 0 || p->character_context == 0x2b ||
         p->f120c > 0.0f || GetMenuID() != -1 || p->character_context == 0xf ||
         p->f1158 != 0 || (p->flags1310_1310 & 0x20) == 0 ||
-        ((p->def_54->flags4 & 0x40) != 0 && p->f11d4 > 0.0f)) {
+        ((p->character_data->flags4 & 0x40) != 0 && p->f11d4 > 0.0f)) {
       p->fl.grounded = 0;
       p->fl.settled = 0;
       p->f13fc = 0.0f;
@@ -478,9 +478,9 @@ void FUN_004199a0(void) {
                                    (nuvec_s *)&c, 0.0f, 1.0f, 0, 0);
         }
       }
-      if (Obj_CheckSurfaceHeight((GameObject_s *)p) != 0 && p->surf != 0 &&
-          (p->surf->f14 & 0x10) != 0 &&
-          (((WORLDINFO_s *)WORLD)->level_12c->flags & 0x10000000) != 0) {
+      if (Obj_CheckSurfaceHeight((GameObject_s *)p) != 0 && p->icon_name != 0 &&
+          (p->icon_name->f14 & 0x10) != 0 &&
+          (((WORLDINFO_s *)WORLD)->current_level->flags & 0x10000000) != 0) {
         p->fl.grounded = 1;
       }
       if ((i32)p->fl.grounded == prev) {
@@ -818,9 +818,9 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
     }
     if ((menu == 0xe || menu == 0xf) && Unk_004963e0() != 0) {
       cam->mode = 10;
-    } else if (menu == 8 && WORLD41A080->splines_2b08->spline60 != 0) {
+    } else if (menu == 8 && WORLD41A080->splines->spline60 != 0) {
       cam->mode = 6;
-    } else if (menu == 0xc && WORLD41A080->splines_2b08->spline3c != 0) {
+    } else if (menu == 0xc && WORLD41A080->splines->spline3c != 0) {
       cam->mode = 7;
     } else if (ObstacleCamSpl != 0 &&
                (ObstacleCamTime <= ObstacleCamEnd || g_unk00acb68c != 0)) {
@@ -847,8 +847,8 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
           for (i = 0; g_unk00acb68c != 0 && i < 2; i++) {
             GameObject_s *p = PLAYER41A080(i);
             if (p != 0 && (p->flags1fc & 0x80) != 0) {
-              if (p->b254 == 0 || p->f112c->input_magnitude > 0.0f ||
-                  (p->f112c->buttons_held &
+              if (p->b254 == 0 || p->aux->input_magnitude > 0.0f ||
+                  (p->aux->buttons_held &
                    (GAMEPAD_START | ((u32)GAMEPAD_JUMP) |
                     ((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL) |
                     ((u32)GAMEPAD_TAG) | GAMEPAD_TOGGLELEFT |
@@ -880,7 +880,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
       if (Door_UseCutCam != 0 && ((u32)GameTimer.update_count) == 0) {
         cam->mode = 4;
       } else if (WORLD41A080->current_level == ((LEVELDATA_s *)TITLES_LDATA) &&
-                 WORLD41A080->splines_2b08->spline8 != 0) {
+                 WORLD41A080->splines->spline8 != 0) {
         cam->mode = 3;
       } else if (PLAYERCOUNT > 0 && WORLD41A080->sock_sys != 0) {
         cam->mode = 1;
@@ -985,7 +985,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
           if (((u32)GameTimer.update_count) != 0 && (obj->flags1fc & 0x1000) == 0) {
             continue;
           }
-          flagged[i] = obj->def->model_flags & 0x2000;
+          flagged[i] = obj->character_data->model_flags & 0x2000;
           if (flagged[i] != 0) {
             count++;
           }
@@ -1008,7 +1008,7 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
             }
           }
           player_positions[n] = *src;
-          if ((obj->def->model_flags & 0x2000) != 0) {
+          if ((obj->character_data->model_flags & 0x2000) != 0) {
             lean[n] = RotDiff(0, obj->f132e != 0 ? obj->f132e : obj->f1304_1304);
             tilt[n] = RotDiff(0, obj->f1308_1308);
           } else {
@@ -1152,8 +1152,8 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
                           (SOCKPOSITION_s *)&cam->sock_position);
       break;
     case 3:
-      pos = WORLD41A080->splines_2b08->spline8->pts[0];
-      target = WORLD41A080->splines_2b08->spline8->pts[1];
+      pos = WORLD41A080->splines->spline8->pts[0];
+      target = WORLD41A080->splines->spline8->pts[1];
       if (g_unk009c5a00 != 0) {
         yaw = 0;
       }
@@ -1220,8 +1220,8 @@ void FUN_0041a080(GAMECAMERA_s *cam) {
       break;
     }
     case 6:
-      pos = WORLD41A080->splines_2b08->spline60->pts[0];
-      target = WORLD41A080->splines_2b08->spline60->pts[1];
+      pos = WORLD41A080->splines->spline60->pts[0];
+      target = WORLD41A080->splines->spline60->pts[1];
       pos.x += NuSinApprox((u16)(NuFmod(GameTimer.time_elapsed, 9.321f) /
                                  9.321f * 65536.0f)) *
                0.05f;

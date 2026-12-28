@@ -28,13 +28,9 @@ struct nuhspecial_s {
     };
     i32 b_0[3]; // 0x0
     struct {
-      nugscn_s *scene_0_; // 0x0
+      u8 pad_0[0x4 - 0x0];
       i32 b_4; // 0x4
       i32 c; // 0x8
-    };
-    struct {
-      u8 pad_0[0x4 - 0x0];
-      nuspecial_s *special_4; // 0x4
     };
   };
 };

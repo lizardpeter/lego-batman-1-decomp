@@ -4347,8 +4347,8 @@ void FUN_004ac000(void) {
                  (((LEVELDATA_s *)BatcaveLevels.f_8) != 0 &&
                   g_unk00aca8c4 ==
                       ((LEVELDATA_s *)BatcaveLevels.f_8)->index) ||
-                 (BatcaveLevels.f_0_3 != 0 &&
-                  g_unk00aca8c4 == BatcaveLevels.f_0_3->index &&
+                 (BatcaveLevels.f_0_2 != 0 &&
+                  g_unk00aca8c4 == BatcaveLevels.f_0_2->index &&
                   ((LEVELDATA_s *)LastLData) != 0 &&
                   ((LEVELDATA_s *)LastLData)->area_index == g_unk009629c4 &&
                   (((LEVELDATA_s *)LastLData) ==

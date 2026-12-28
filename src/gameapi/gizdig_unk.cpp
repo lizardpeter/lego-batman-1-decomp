@@ -104,8 +104,8 @@ static DigUserView_s *GizDigFindByNameUnk0063af70(WORLDINFO_s *world, char *name
   if (system != 0) {
     DigUserView_s *dig = system->digs;
     for (i32 i = 0; i < system->count; i++, dig++) {
-      if (dig->anim_set_34 != 0) {
-        for (GAMEANIMOBJ_s *object = dig->anim_set_34->objects; object != 0;
+      if (dig->anim_set != 0) {
+        for (GAMEANIMOBJ_s *object = dig->anim_set->objects; object != 0;
              object = object->next) {
           char *special_name = NuSpecialGetName(&object->special);
           if (special_name != 0 && NuStrICmp(name, special_name) == 0)
@@ -281,7 +281,7 @@ i32 GizDigs_Load(void *world_ptr, void *sys_ptr) {
       dig->f44 = EdFileReadFloat();
       dig->flags58 = EdFileReadInt();
       GizmoFileReadGameAnimSet(
-          dig->anim_set_34, (char *)world,
+          dig->anim_set, (char *)world,
           (void (*)(GAMEANIMOBJ_s *, u8))edgizdig_ReadAnimSetData, version,
           "GizDig", dig->name);
       dig->f48 = EdFileReadFloat();
@@ -310,7 +310,7 @@ i32 GizDigs_Load(void *world_ptr, void *sys_ptr) {
         GizDigUnk0063b1e0(dig);
       dig->b98 = 0;
       dig->p38 = &((void **)sys->p18)[total];
-      for (GAMEANIMOBJ_s *obj = dig->anim_set_34->objects; obj != NULL;
+      for (GAMEANIMOBJ_s *obj = dig->anim_set->objects; obj != NULL;
            obj = obj->next) {
         if (obj->animation != NULL && obj->instance_anim != NULL) {
           ((void **)dig->p38)[dig->b98] = obj;
@@ -366,7 +366,7 @@ void *GizDigs_ReserveBufferSpace(void *world_ptr) {
                                    world->current_level->maxdig_objects);
   sys->p18 = GameBufferAlloc(&world->buf104, &world->bufEnd108, 0x200);
   for (i32 i = 0; i < 128; i++)
-    sys->digs[i].anim_set_34 = (GAMEANIMSET_s *)GameAnimSet_Create(
+    sys->digs[i].anim_set = (GAMEANIMSET_s *)GameAnimSet_Create(
         &world->buf104, &world->bufEnd108, (GAMEANIMOBJPOOL_s *)sys->pool,
         world->game_anim_sys);
   world->giz_dig_sys = sys;
@@ -379,7 +379,7 @@ void GizmoDig_Activate(GIZMO *gizmo, i32 active) {
     return;
   DigUserView_s *dig = (DigUserView_s *)gizmo->object;
   if (active && !dig->active)
-    GameAnimSet_JumpToStart(dig->anim_set_34);
+    GameAnimSet_JumpToStart(dig->anim_set);
   dig->active = active != 0;
   if (active) {
     dig->flags9c &= ~0x200a0;
@@ -388,14 +388,14 @@ void GizmoDig_Activate(GIZMO *gizmo, i32 active) {
     if (dig->flags58 & 8)
       dig->flags9c &= ~0x400;
     dig->flags9c &= ~0xf000;
-    GameAnimSet_EvaluateState(dig->anim_set_34);
+    GameAnimSet_EvaluateState(dig->anim_set);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0063b6f0
 void GizDig_SetVisibility(DigUserView_s *dig, i32 visible) {
   if (dig != NULL) {
-    GameAnimSet_SetVisibility(dig->anim_set_34, visible);
+    GameAnimSet_SetVisibility(dig->anim_set, visible);
     dig->visible = visible != 0;
   }
 }
@@ -491,7 +491,7 @@ extern GameObject_s *Player[8];
 // FUNCTION: LEGOBATMAN 0x0063b970
 static DigUserView_s *
 GizDig_FindNearest(GameObject_s *obj, WORLDINFO_s *ctx, i32 mode, i32 id) {
-  if (ctx->sys_47c0 == NULL || obj == NULL) {
+  if (ctx->giz_dig_sys == NULL || obj == NULL) {
     return NULL;
   }
   nuvec_s position = obj->v80;
@@ -499,8 +499,8 @@ GizDig_FindNearest(GameObject_s *obj, WORLDINFO_s *ctx, i32 mode, i32 id) {
   f32 upper_y = obj->upper_position.y;
   f32 nearest_distance = 1000000.0f;
   DigUserView_s *nearest = NULL;
-  DigUserView_s *e = ctx->sys_47c0->digs;
-  for (i32 i = 0; i < ctx->sys_47c0->count; i++, e++) {
+  DigUserView_s *e = ctx->giz_dig_sys->digs;
+  for (i32 i = 0; i < ctx->giz_dig_sys->count; i++, e++) {
     if (id != -1 && id != e->mode && id != 2)
       continue;
     if (mode == 3) {
@@ -614,15 +614,15 @@ void GizDigs_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
   GIZMO *gizmo = set->gizmos;
   for (i32 i = 0; i < set->count; i++, gizmo++) {
     DigUserView_s *dig = (DigUserView_s *)gizmo->object;
-    if (!dig->visible || !dig->active || dig->anim_set_34 == NULL ||
+    if (!dig->visible || !dig->active || dig->anim_set == NULL ||
         (dig->flags9c & 0x20) || (dig->flags9c & 0x20000))
       continue;
 
     i32 handle;
     f32 ratio = (f32)dig->w76 / (f32)dig->w74;
-    f32 start = GameAnimSet_GetStartFrame(dig->anim_set_34);
-    f32 current = GameAnimSet_GetCurrentFrame(dig->anim_set_34);
-    f32 end = GameAnimSet_GetEndFrame(dig->anim_set_34);
+    f32 start = GameAnimSet_GetStartFrame(dig->anim_set);
+    f32 current = GameAnimSet_GetCurrentFrame(dig->anim_set);
+    f32 end = GameAnimSet_GetEndFrame(dig->anim_set);
     f32 target;
     if (dig->f4c >= 1.0f && dig->f4c < end) {
       if (current >= dig->f4c) {
@@ -634,9 +634,9 @@ void GizDigs_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
     } else {
       target = (end - start) * ratio + start;
     }
-    GameAnimSet_PlayToFrame(dig->anim_set_34, target, dig->f48, 1.0f);
+    GameAnimSet_PlayToFrame(dig->anim_set, target, dig->f48, 1.0f);
 
-    if (dig->anim_set_34->state == 2 && !(dig->flags9c & 0x8000)) {
+    if (dig->anim_set->state == 2 && !(dig->flags9c & 0x8000)) {
       if (dig->score != 0 && !(dig->flags9c & 0x400)) {
         i32 hearts = ReleaseHearts();
         nuvec_s position;
@@ -682,7 +682,7 @@ void GizDigs_LateUpdate(void *world_ptr, void *sys_ptr, f32 dt) {
     nuvec_s centre;
     f32 radius;
     f32 radius_xz;
-    if (!GameAnimSet_GetCentreAndRadius(dig->anim_set_34, &centre, &radius,
+    if (!GameAnimSet_GetCentreAndRadius(dig->anim_set, &centre, &radius,
                                         &radius_xz, 2, 1, 0))
       continue;
 
@@ -743,7 +743,7 @@ i32 GizDig_UpdateHint(HINT_s *hint) {
   if (hint->b16 != 0)
     return 0;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  if (world == NULL || ((WORLDINFO_s *)world)->sys_47c0 == NULL ||
+  if (world == NULL || ((WORLDINFO_s *)world)->giz_dig_sys == NULL ||
       (world->area != NULL && (world->area->flags & 0x40)))
     return 0;
   for (i32 i = 0; i < 8; i++) {
@@ -752,8 +752,8 @@ i32 GizDig_UpdateHint(HINT_s *hint) {
         (g_unk009604cc == -1 || p->context_id != g_unk009604cc)) {
       DigUserView_s *dig = (DigUserView_s *)GizDig_FindNearest(
           (GameObject_s *)p, (WORLDINFO_s *)world, 3, 2);
-      if (dig != NULL && dig->anim_set_34 != NULL &&
-          dig->anim_set_34->object_count > 0) {
+      if (dig != NULL && dig->anim_set != NULL &&
+          dig->anim_set->object_count > 0) {
         if (g_unk00960df0 != -1 && hint->id == g_unk00960df0) {
           if (dig->mode == 0)
             return 1;
@@ -827,11 +827,11 @@ i32 GizDigs_AngleTodig(nuvec_s *pos, DigUserView_s *dig) {
 
 // FUNCTION: LEGOBATMAN 0x0063c370
 i32 GizDig_AnimComplete(DigUserView_s *dig) {
-  if (dig != NULL && dig->anim_set_34 != NULL) {
+  if (dig != NULL && dig->anim_set != NULL) {
     if (dig->flags9c & 0x80) {
-      if (dig->anim_set_34->state != 0)
+      if (dig->anim_set->state != 0)
         return 0;
-    } else if (dig->anim_set_34->state != 2) {
+    } else if (dig->anim_set->state != 2) {
       return 0;
     }
   }
@@ -898,15 +898,15 @@ i32 GizmoDig_GetOutput(GIZMO *gizmo, i32 output, i32 b) {
   if (((dig->visible || dig->s7c != -1) && dig->active) || b != 0) {
     switch (output) {
     case 0:
-      if (dig->anim_set_34 != NULL && dig->anim_set_34->state == 2)
+      if (dig->anim_set != NULL && dig->anim_set->state == 2)
         return 1;
       break;
     case 1:
-      if (dig->anim_set_34 != NULL && dig->anim_set_34->state != 0)
+      if (dig->anim_set != NULL && dig->anim_set->state != 0)
         return 1;
       break;
     case 2:
-      if (dig->anim_set_34 != NULL && dig->anim_set_34->state == 0)
+      if (dig->anim_set != NULL && dig->anim_set->state == 0)
         return 1;
       break;
     }
@@ -1071,7 +1071,7 @@ static void FUN_0063c870(GameObject_s *o) {
   i32 list[4];
   i32 n = 0;
   i32 g0 = g_unk00961a6c;
-  i32 *flags = o->tbl_50->tab;
+  i32 *flags = o->model->tab;
   if (flags[g0] != 0) {
     list[n++] = g0;
   }
@@ -1155,10 +1155,10 @@ static void FUN_0063c990(GameObject_s *o, i32 debris, i32 part) {
 void FUN_0063ca10(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
   i32 anim_hit = 0;
-  u32 held = o->f_112c________->buttons_held & ((u32)GAMEPAD_SPECIAL);
-  u32 pressed = o->f_112c________->buttons_pressed & ((u32)GAMEPAD_SPECIAL);
+  u32 held = o->aux->buttons_held & ((u32)GAMEPAD_SPECIAL);
+  u32 pressed = o->aux->buttons_pressed & ((u32)GAMEPAD_SPECIAL);
   u32 b;
-  if (g_unk009604cc == -1 || (o->info_54->model_flags & 0x2010)) {
+  if (g_unk009604cc == -1 || (o->character_data->model_flags & 0x2010)) {
     return;
   }
   b = (o->flags1418 >> 0x13) & 1;
@@ -1169,7 +1169,7 @@ void FUN_0063ca10(GameObject_s *o_) {
     if (o->target_9bc->mode == 1) {
       GameAudio_PlaySfx(0xa0, &o->v80, 0, 0);
       if (ParticlesPerSecond(5.0f, FRAMETIME) > 0) {
-        NewBuzzFrames(o->f_112c________->bound_pad, 1, 0);
+        NewBuzzFrames(o->aux->bound_pad, 1, 0);
       }
     } else if (o->target_9bc->mode == 0) {
       if (o->model->tab[o->s9d0] != 0 &&
@@ -1178,13 +1178,13 @@ void FUN_0063ca10(GameObject_s *o_) {
         anim_hit = 1;
         if (o->anim_packet.event_mask & 1) {
           GameAudio_PlaySfx(0x9b, &o->lower_position, 0, 0);
-          NewBuzzFrames(o->f_112c________->bound_pad, 2, 0);
+          NewBuzzFrames(o->aux->bound_pad, 2, 0);
           FUN_0063c990(o, g_unk00966638, -1);
         }
         if (o->anim_packet.event_mask & 2) {
           GameAudio_PlaySfx(0x9c, &o->lower_position, 0, 0);
           PlayGruntSfx((GameObject_s *)o);
-          NewBuzzFrames(o->f_112c________->bound_pad, 1, 0);
+          NewBuzzFrames(o->aux->bound_pad, 1, 0);
           FUN_0063c990(o, -1, g_unk009622f4);
         }
       }
@@ -1209,7 +1209,7 @@ void FUN_0063ca10(GameObject_s *o_) {
           GameCam_HitJudder();
           GameCam_Blend(GameCam, 1.0f, 0.0f, 1);
           GameAudio_PlaySfx(0x4d, &o->target_9bc->pos, 0, 0);
-          NewBuzzFrames(o->f_112c________->bound_pad, 2, 0);
+          NewBuzzFrames(o->aux->bound_pad, 2, 0);
           o->context_id = -1;
           o->target_9bc->f70 = 1;
           if (o->b1fc & 0x80) {
@@ -1260,7 +1260,7 @@ void FUN_0063ca10(GameObject_s *o_) {
               g_unk00aced18 = 0.0f;
             }
           }
-          if ((o->f_112c________->buttons_pressed & ((u32)GAMEPAD_SPECIAL)) &&
+          if ((o->aux->buttons_pressed & ((u32)GAMEPAD_SPECIAL)) &&
               o->f98c < g_unk0096570c) {
             o->b9d9 |= 2;
           }
@@ -1440,7 +1440,7 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
   for (i = 0; i < system->visible_count; ++i) {
     DigUserView_s *dig = system->visible[i];
     if (!dig->visible || !dig->active || dig->f70 != 0 ||
-        dig->anim_set_34 == NULL || dig->p3c != NULL || dig->p40 != NULL) {
+        dig->anim_set == NULL || dig->p3c != NULL || dig->p40 != NULL) {
       continue;
     }
     if (GizDig_ObjAnimComplete((DigUserView_s *)dig)) {
@@ -1455,7 +1455,7 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
     }
     if (dig->flags58 & 0x400) {
       GAMEANIMOBJ_s *animation;
-      for (animation = dig->anim_set_34->objects; animation != NULL;
+      for (animation = dig->anim_set->objects; animation != NULL;
            animation = animation->next) {
         if (animation->flags20 & 1) {
           continue;
@@ -1478,9 +1478,9 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
       g_unk00acedd8[count].distance = distance;
       g_unk00acedd8[count].dig = dig;
       g_unk00acedd8[count].anim = NULL;
-      if (dig->anim_set_34->objects != NULL) {
+      if (dig->anim_set->objects != NULL) {
         g_unk00acedd8[count].index =
-            dig->anim_set_34->objects - system->pool->objects;
+            dig->anim_set->objects - system->pool->objects;
       } else {
         g_unk00acedd8[count].index = -1;
       }
@@ -1522,7 +1522,7 @@ i32 FUN_0063d1f0(Unk0063d1f0Sys *system, Unk0063d1f0Object *object) {
           if (NewRayCastScaleYMask(&object->position, &direction, 0.0f, 1.0f, 0,
                                    0) != 0) {
             if ((oldest->dig->flags9c & 0x200) && TerrainPlatId() != -1) {
-              for (animation = oldest->dig->anim_set_34->objects;
+              for (animation = oldest->dig->anim_set->objects;
                    animation != NULL; animation = animation->next) {
                 if ((i16)((Unk0063c2e0Data *)animation->object_data)->id ==
                     TerrainPlatId()) {

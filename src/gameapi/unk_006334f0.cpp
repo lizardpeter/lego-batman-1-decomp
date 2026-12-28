@@ -130,10 +130,10 @@ GIZMOPICKUPSYS_s *GetGizmoPickupSys() { return GizmoPickupSys; }
 i32 g_unk00acd810;
 // FUNCTION: LEGOBATMAN 0x006338d0
 i32 FUN_006338d0(WORLDINFO_s *o) {
-  if (o->a->flags & 0x80000)
+  if (o->current_level->flags & 0x80000)
     return 1;
-  if (o->b) {
-    u32 f = o->b->flags;
+  if (o->area) {
+    u32 f = o->area->flags;
     if (f & 0x200100)
       return 1;
     if (g_unk00acd810 && (f & 1))
@@ -187,11 +187,11 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
   if (arcade_flags & 0x10) {
     coins = torpedoes = 0;
   }
-  if (world->b) {
-    if (world->b->flags & 0x40000) {
+  if (world->area) {
+    if (world->area->flags & 0x40000) {
       coins = 0;
     }
-    if ((world->b->flags & 0x104) == 4) {
+    if ((world->area->flags & 0x104) == 4) {
       random_types = 0;
     }
   }

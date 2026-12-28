@@ -43,15 +43,14 @@ struct GameObject_s;
 struct GameObject_s;
 typedef struct Unk_009c9fd0_s { // size 0x20
   union {
-    i32 f_0[8];             // 0x0
+    i32 f_0[8]; // 0x0
     GameObject_s *f_0_2[8]; // 0x0
     struct {
       GameObject_s *f_0_3; // 0x0
       GameObject_s *f_4; // 0x4
-      GameObject_s *f_8;   // 0x8
+      GameObject_s *f_8; // 0x8
     };
-    GameObject_s *f_0_4; // 0x0
-    char *f_0_5;           // 0x0
+    char *f_0_5; // 0x0
   };
 } Unk_009c9fd0_s;
 // GLOBAL: LEGOBATMAN 0x009c9fd0
@@ -100,15 +99,14 @@ typedef struct BatcaveLevels_vars { // size 0x18
   union {
     LEVELDATA_s *f_0[6]; // 0x0
     struct {
-      LEVELDATA_s *f_0_2;  // 0x0
-      void *f_4;           // 0x4
-      LEVELDATA_s *f_8;    // 0x8
+      LEVELDATA_s *f_0_2; // 0x0
+      void *f_4; // 0x4
+      LEVELDATA_s *f_8; // 0x8
       LEVELDATA_s *f_c; // 0xc
-      char *f_10;          // 0x10
-      LEVELDATA_s *f_14;   // 0x14
+      char *f_10; // 0x10
+      LEVELDATA_s *f_14; // 0x14
     };
-    LEVELDATA_s *f_0_3; // 0x0
-    void *f_0_4;           // 0x0
+    void *f_0_4; // 0x0
   };
 } BatcaveLevels_vars;
 // GLOBAL: LEGOBATMAN 0x009ca7a4

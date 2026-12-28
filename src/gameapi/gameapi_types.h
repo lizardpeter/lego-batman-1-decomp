@@ -38,10 +38,7 @@ struct APIDEBRISENTRY_s;
 struct APIDEBRISSYS_s {
   i32 named_count; // 0x0
   i32 capacity; // 0x4
-  union {
-    APIDEBRISENTRY_s *entries; // 0x8
-    APIDEBRISENTRY_s *entries_8; // 0x8
-  };
+  APIDEBRISENTRY_s *entries; // 0x8
 };
 
 typedef struct AREASAVE_s {
@@ -269,11 +266,7 @@ struct GIZMOPICKUPTYPE_s {
 struct GIZMOPICKUPTYPE_s;
 struct GIZMOPICKUPTYPE_s;
 struct GIZMOPICKUPSYS_s {
-  union {
-    GIZMOPICKUPTYPE_s *types; // 0x0
-    GIZMOPICKUPTYPE_s *types_0; // 0x0
-    GIZMOPICKUPTYPE_s *types_0_; // 0x0
-  };
+  GIZMOPICKUPTYPE_s *types; // 0x0
   u8 *coin_types; // 0x4
   u16 count; // 0x8
   i8 type_a; // 0xa

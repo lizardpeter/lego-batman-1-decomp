@@ -83,12 +83,7 @@ struct GIZMOBLOWUP_s {
   i32 score; // 0xac
   union {
     struct GIZMOBLOWUPTYPE_s *type; // 0xb0
-    GIZMOBLOWUPTYPE_s *type_b0; // 0xb0
     char *pb0; // 0xb0
-    GIZMOBLOWUPTYPE_s *fb0; // 0xb0
-    GIZMOBLOWUPTYPE_s *kind; // 0xb0
-    GIZMOBLOWUPTYPE_s *type_b0_; // 0xb0
-    GIZMOBLOWUPTYPE_s *type_b0__; // 0xb0
   };
   f32 fb4; // 0xb4
   f32 fb8; // 0xb8

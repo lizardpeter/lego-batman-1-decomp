@@ -2995,7 +2995,7 @@ void FUN_0047be50(STATUS_STAGE_s *stage, Unk47be50Packet *packet, i32 current) {
   DrawPanel3DObjectNoAlpha(
       0.0f, 0.0f, kPanelZ, brick_scale, brick_scale, brick_scale,
       (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,
-      (nuhspecial_s *)(((WORLDINFO_s *)WORLD)->panels + 180), 2);
+      (nuhspecial_s *)(((WORLDINFO_s *)WORLD)->lev_objs + 180), 2);
   FUN_0064c5d0(((void **)TTab)[g_unk009cd76c], title_angle, 0.0f,
                title_scale * -g_unk00966b50, title_scale,
                ((u32)(title_alpha * 255.0) << 24) |
@@ -3256,11 +3256,11 @@ void FUN_0047c860(STATUS_STAGE_s *stage, Unk47c860Player *packet, i32 current) {
       coin_x = PANEL_COINX;
       text_x = HudScoreX;
     }
-    if (((WORLDINFO_s *)WORLD)->panels[object_index].active != 0) {
+    if (((WORLDINFO_s *)WORLD)->lev_objs[object_index].active != 0) {
       DrawPanel3DObject(
           coin_x, y_offset - (f64)0.04f, 1.0f, PANEL_COINSCALE_END,
           PANEL_COINSCALE_END, PANEL_COINSCALE_END, 0, 0, 0,
-          (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->panels[object_index], 0,
+          (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->lev_objs[object_index], 0,
           alpha);
     }
     Text_MakeScore(packet->score[player], text);
@@ -3292,18 +3292,18 @@ void FUN_0047c860(STATUS_STAGE_s *stage, Unk47c860Player *packet, i32 current) {
     coin_scale = total_scale * 1.5;
     coin_size =
         g_unk0096530c * coin_scale * NuSinApprox((i32)(title_alpha * 16384.0));
-    if (((WORLDINFO_s *)WORLD)->panels[(*(i32 *)&g_unk00965318)].active != 0) {
+    if (((WORLDINFO_s *)WORLD)->lev_objs[(*(i32 *)&g_unk00965318)].active != 0) {
       DrawPanel3DObject(-(text3d_width * 0.5) - coin_scale * g_unk00965310,
                         0.0f, 1.0f, coin_size, coin_size, coin_size, 0, 0, 0,
                         (nuhspecial_s *)&((WORLDINFO_s *)WORLD)
-                            ->panels[(*(i32 *)&g_unk00965318)],
+                            ->lev_objs[(*(i32 *)&g_unk00965318)],
                         0, 1.0f);
     }
-    if (((WORLDINFO_s *)WORLD)->panels[g_unk0096531c].active != 0) {
+    if (((WORLDINFO_s *)WORLD)->lev_objs[g_unk0096531c].active != 0) {
       DrawPanel3DObject(
           coin_scale * g_unk00965310 + text3d_width * 0.5, 0.0f, 1.0f,
           coin_size, coin_size, coin_size, 0, 0, 0,
-          (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->panels[g_unk0096531c], 0,
+          (nuhspecial_s *)&((WORLDINFO_s *)WORLD)->lev_objs[g_unk0096531c], 0,
           1.0f);
     }
   } else {
@@ -3585,7 +3585,7 @@ void FUN_0047d990(STATUS_STAGE_s *stage, Unk47d990Packet *packet, i32 current) {
   DrawPanel3DObjectNoAlpha(
       0.0f, 0.0f, 1.0f, brick_scale, brick_scale, brick_scale,
       (u16)(NuSinApprox(rotation * 2) * 1820.0), rotation, 0,
-      (nuhspecial_s *)(((WORLDINFO_s *)WORLD)->panels + 181), 2);
+      (nuhspecial_s *)(((WORLDINFO_s *)WORLD)->lev_objs + 181), 2);
   if (stage->state == 6 && stage->timer < 1.0f) {
     FUN_0064c930(displayed, GOLDBRICKPOINTS, 0.0f, -g_unk00966b50 * count_scale,
                  count_angle, count_scale, 0xbf00c8ff, stage->timer, 1.0f);

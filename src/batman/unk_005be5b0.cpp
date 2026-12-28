@@ -605,7 +605,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
   i32 reflection;
   nuvec_s direction;
 
-  if (object->character_data_54___->game_character->four_point_suspension) {
+  if (object->character_data->game_character->four_point_suspension) {
     nuvec_s normal;
     nuvec_s corner[3];
     nuvec_s first_edge;
@@ -623,10 +623,10 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
     f32 width;
     i32 index;
     Unk631040((Unk631040Obj *)object, (f32 *)offsets, NULL);
-    size = NuFabs(object->character_data_54___->game_character->min_z -
-                  object->character_data_54___->game_character->max_z);
-    width = NuFabs(object->character_data_54___->game_character->min_x -
-                   object->character_data_54___->game_character->max_x);
+    size = NuFabs(object->character_data->game_character->min_z -
+                  object->character_data->game_character->max_z);
+    width = NuFabs(object->character_data->game_character->min_x -
+                   object->character_data->game_character->max_x);
     if (width > size)
       size = width;
     size *= 0.5;
@@ -697,7 +697,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
     vehicle = 0;
 
   if (g_unk00aca588 != 0 &&
-      (object->character_data_54___->game_character->flags14c & 0x2000) != 0 &&
+      (object->character_data->game_character->flags14c & 0x2000) != 0 &&
       !vehicle) {
     if (object->surface >= 0 && object->surface < 0x20 &&
         (TerSurface[object->surface].flags & 0x200) != 0)
@@ -714,7 +714,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
   }
 
   if ((object->b1fc & 4) == 0) {
-    if (object->character_data_54___->game_character->four_point_suspension &&
+    if (object->character_data->game_character->four_point_suspension &&
         !vehicle) {
       FindAnglesZX(&object->suspension_normal, &object->floor_x_rotation,
                    &object->floor_z_rotation);
@@ -733,7 +733,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
   temp_zrot = object->floor_z_rotation;
   x = temp_xrot;
   z = temp_zrot;
-  game = object->character_data_54___->game_character;
+  game = object->character_data->game_character;
   flags = game->flags13c;
   sliding = (flags & 0x200) != 0 && g_unk009604f8 != -1 &&
             object->context_id == g_unk009604f8;
@@ -757,9 +757,9 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
 
   alignment = 0;
   if (object->b15c2 == 2 &&
-      (((object->character_data_54___->model_flags & 0x100) != 0 && !vehicle) ||
+      (((object->character_data->model_flags & 0x100) != 0 && !vehicle) ||
        ((flags & 0x200000) != 0 && !vehicle) || surface_slide || sliding)) {
-    f32 hover = (object->character_data_54___->model_flags & 0x2000) != 0
+    f32 hover = (object->character_data->model_flags & 0x2000) != 0
                     ? FUN_004b8940((JObj *)object, NULL)
                     : game->hover_height;
     if (hover > 0.0f) {
@@ -780,18 +780,18 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
       }
       alignment = 2;
     } else if (object->b24d != 0 ||
-               (object->character_data_54___->game_character->four_point_suspension &&
+               (object->character_data->game_character->four_point_suspension &&
                 !vehicle) ||
                surface_slide || sliding) {
       alignment = 1;
-      if (object->character_data_54___->game_character->four_point_suspension &&
+      if (object->character_data->game_character->four_point_suspension &&
           GameObjectNearFloor((GameObject_s *)object, 3.0f, NULL))
         alignment = 2;
-    } else if ((object->character_data_54___->model_flags & 0x100) != 0 &&
+    } else if ((object->character_data->model_flags & 0x100) != 0 &&
                (g_unk00960574 == 0 ||
                 object->context_id != g_unk00960574) &&
-               object->character_data_54___->game_character->hover_height == 0.0f &&
-               (object->character_data_54___->game_character->flags13c & 0x100) !=
+               object->character_data->game_character->hover_height == 0.0f &&
+               (object->character_data->game_character->flags13c & 0x100) !=
                    0 &&
                object->f21c != 2000000.0f) {
       f32 vertical_gap = object->collision_min.y - object->f21c;
@@ -800,8 +800,8 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
     }
   }
 
-  reflection = (object->character_data_54___->model_flags & 0x2000) != 0 &&
-               object->character_data_54___->game_character->hover_height > 0.0f &&
+  reflection = (object->character_data->model_flags & 0x2000) != 0 &&
+               object->character_data->game_character->hover_height > 0.0f &&
                (object->b24f == 7 || object->b24f == 0x10) &&
                object->player_index == -1;
 

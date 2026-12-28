@@ -158,9 +158,9 @@ Entry004919b0 *GizTorpMachine_FindNearest(WORLDINFO_s *owner, nuvec_s *pos,
                                           f32 *out_dist) {
   Entry004919b0 *best = NULL;
   f32 best_dist = 1e9f;
-  if (owner != NULL && owner->list_5274 != NULL) {
-    for (i32 i = 0; i < owner->list_5274->count; i++) {
-      Entry004919b0 *e = &owner->list_5274->data[i];
+  if (owner != NULL && owner->giz_torp_machine_sys != NULL) {
+    for (i32 i = 0; i < owner->giz_torp_machine_sys->count; i++) {
+      Entry004919b0 *e = &owner->giz_torp_machine_sys->data[i];
       if ((e->flags & 1) && (e->flags & 2)) {
         f32 d = NuVecDistSqr(pos, &e->pos, NULL);
         if (d < best_dist) {

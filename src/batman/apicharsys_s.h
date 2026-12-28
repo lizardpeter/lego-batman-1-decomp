@@ -33,26 +33,14 @@ struct APICHARSYS_s {
     };
     struct {
       u8 pad_0_[0x18 - 0x0];
-      CHARACTERMODEL_s *ents; // 0x18
-    };
-    struct {
-      u8 pad_0__[0x18 - 0x0];
-      CHARACTERMODEL_s *models_18_; // 0x18
-    };
-    struct {
-      u8 pad_0___[0x18 - 0x0];
-      CHARACTERMODEL_s *models_18__; // 0x18
-    };
-    struct {
-      u8 pad_0____[0x18 - 0x0];
       CutCharEntry *chars; // 0x18
     };
     struct {
-      u8 pad_0_____[0x18 - 0x0];
+      u8 pad_0__[0x18 - 0x0];
       Unk4a9310CharEntry *entries; // 0x18
     };
     struct {
-      u8 pad_0______[0x18 - 0x0];
+      u8 pad_0___[0x18 - 0x0];
       Unk00a94740Entry *entries_18; // 0x18
     };
   };
@@ -62,8 +50,6 @@ struct APICHARSYS_s {
   };
   union {
     CHARACTERDATA_s *char_data; // 0x20
-    CHARACTERDATA_s *char_data_20; // 0x20
-    CHARACTERDATA_s *char_data_20_; // 0x20
     Unk43d6a0Data *char_data_20__; // 0x20
   };
   u8 pad_24[0x28 - 0x24];

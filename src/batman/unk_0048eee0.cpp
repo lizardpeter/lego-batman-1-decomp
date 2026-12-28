@@ -268,7 +268,7 @@ i32 Unk_ObjectWeirdTest(GameObject_s *obj, GIZPANEL_s *other) {
     if (SuperWeirdo((GameObject_s *)obj) != 0) {
       return 1;
     }
-    if (other->model_variant == 0 && (obj->inner_54->f->flags & 1)) {
+    if (other->model_variant == 0 && (obj->character_data->cfg->flags & 1)) {
       return 1;
     }
   }
@@ -295,11 +295,11 @@ void PlaySfx(char *name, nuvec_s *position);
 
 // FUNCTION: LEGOBATMAN 0x0048f580
 GIZPANEL_s *FUN_0048f580(WORLDINFO_s *world, const char *name) {
-  if (world == NULL || world->sys == NULL) {
+  if (world == NULL || world->gizpanel_sys == NULL) {
     return NULL;
   }
-  GIZPANEL_s *panel = world->sys->panels;
-  for (i32 i = 0; i < world->sys->count; i++, panel++) {
+  GIZPANEL_s *panel = world->gizpanel_sys->panels;
+  for (i32 i = 0; i < world->gizpanel_sys->count; i++, panel++) {
     if (NuStrICmp(panel->name, name) == 0) {
       return panel;
     }
@@ -312,9 +312,9 @@ GIZPANEL_s *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, void *obj,
                            f32 *out_dist, i32 check) {
   f32 best = 1e9f;
   GIZPANEL_s *result = NULL;
-  if (world != NULL && world->sys != NULL) {
-    for (i32 i = 0; i < world->sys->count; i++) {
-      GIZPANEL_s *p = &world->sys->panels[i];
+  if (world != NULL && world->gizpanel_sys != NULL) {
+    for (i32 i = 0; i < world->gizpanel_sys->count; i++) {
+      GIZPANEL_s *p = &world->gizpanel_sys->panels[i];
       f32 d;
       if (obj != NULL) {
         if ((p->flags & 8) && (p->flags & 4) && !(p->flags & 3) &&
@@ -999,7 +999,7 @@ i32 FUN_004910e0(i16 *arg) {
   }
   for (i32 i = 0; i < 8; i++) {
     GameObject_s *p = (GameObject_s *)Player[i];
-    if (p && (p->flags1fc & 0x80) && p->character_54->data_24->f22b == 0xb) {
+    if (p && (p->flags1fc & 0x80) && p->character_data->cfg->f22b == 0xb) {
       f32 dist;
       GIZPANEL_s *panel =
           FUN_0048f5f0((WORLDINFO_s *)WORLD, &p->position, p, &dist, 0);

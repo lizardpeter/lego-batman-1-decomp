@@ -8,48 +8,24 @@
 struct ANIMPACKET_s {
   union {
     struct {
-      union {
-        f32 current_time; // 0x0
-        f32 field_0x00; // 0x0
-      };
+      f32 current_time; // 0x0
       union {
         struct {
-          union {
-            f32 previous_time; // 0x4
-            f32 field_0x04; // 0x4
-          };
+          f32 previous_time; // 0x4
           f32 blend_elapsed; // 0x8
           f32 blend_duration; // 0xc
-          union {
-            f32 blend_source_time; // 0x10
-            f32 time; // 0x10
-          };
-          union {
-            f32 blend_target_time; // 0x14
-            f32 time2; // 0x14
-          };
+          f32 blend_source_time; // 0x10
+          f32 blend_target_time; // 0x14
           u8 pad_18[0x20 - 0x18];
-          union {
-            f32 field_0x20; // 0x20
-            f32 time_secondary; // 0x20
-          };
+          f32 field_0x20; // 0x20
           u8 pad_24[0x30 - 0x24];
-          union {
-            u8 flags; // 0x30
-            u8 field_0x30; // 0x30
-          };
+          u8 flags; // 0x30
           u8 blending; // 0x31
           i16 blend_animation_a; // 0x32
           i16 blend_animation_b; // 0x34
           i16 animation_index; // 0x36
-          union {
-            i16 previous_animation; // 0x38
-            i16 field_0x38; // 0x38
-          };
-          union {
-            i16 requested_animation; // 0x3a
-            i16 field_0x3a; // 0x3a
-          };
+          i16 previous_animation; // 0x38
+          i16 requested_animation; // 0x3a
           u8 blend_source_reversed; // 0x3c
           u8 blend_target_reversed; // 0x3d
           u8 current_reversed; // 0x3e
@@ -93,27 +69,20 @@ struct CHARACTERMODEL_s {
   u8 loaded; // 0x3
   union {
     struct GRVHierarchy *hierarchy; // 0x4
-    GRVHierarchy *hierarchy_4; // 0x4
     Hier006125f0 *hierarchy_4_; // 0x4
     NUHGOBJ_EVAL *hierarchy_4__; // 0x4
   };
   union {
     void **model_data_a; // 0x8
-    PTH_Tab_s **p8; // 0x8
     PTH_Tab_s **animation_configs; // 0x8
     u32 **anims; // 0x8
     MoveCharData *p08; // 0x8
-    PTH_Tab_s **configs; // 0x8
     CutDrawAnimConfig **animation_configs_8; // 0x8
   };
   union {
     void **model_data_b; // 0xc
     i32 *tab; // 0xc
-    MoveCharData *inner; // 0xc
-    MoveCharData *p0c; // 0xc
-    MoveCharData *data; // 0xc
     MoveCharData *ext; // 0xc
-    MoveCharData *p0c_c; // 0xc
   };
   union {
     u8 pad10[0x6c - 0x10]; // 0x10

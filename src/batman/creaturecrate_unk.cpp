@@ -998,26 +998,26 @@ void PlayerTakeHit(GameObject_s *obj, GameObject_s *att) {
     void *d;
     if (((GameObject_s *)att) != 0 && ((GameObject_s *)att)->context_id == 0x26 &&
         ((GameObject_s *)att)->force_target == object) {
-      mask = ((GameObject_s *)att)->model->p8[((GameObject_s *)att)->s9d0]->f4 &
+      mask = ((GameObject_s *)att)->model->animation_configs[((GameObject_s *)att)->s9d0]->f4 &
              0x1c000000;
     } else {
       mask = 0;
     }
     p = object->model;
     a = p->model_data_b[0x3d];
-    if (a != 0 && (mask == 0 || (p->p8[0x3d]->f4 & mask & 0x1c000000))) {
+    if (a != 0 && (mask == 0 || (p->animation_configs[0x3d]->f4 & mask & 0x1c000000))) {
       list[n++] = 0x3d;
     }
     b = p->model_data_b[0x3e];
-    if (b != 0 && (mask == 0 || (p->p8[0x3e]->f4 & mask & 0x1c000000))) {
+    if (b != 0 && (mask == 0 || (p->animation_configs[0x3e]->f4 & mask & 0x1c000000))) {
       list[n++] = 0x3e;
     }
     c = p->model_data_b[0x165];
-    if (c != 0 && (mask == 0 || (p->p8[0x165]->f4 & mask & 0x1c000000))) {
+    if (c != 0 && (mask == 0 || (p->animation_configs[0x165]->f4 & mask & 0x1c000000))) {
       list[n++] = 0x165;
     }
     d = p->model_data_b[0xb8];
-    if (d != 0 && (mask == 0 || (p->p8[0xb8]->f4 & mask & 0x1c000000))) {
+    if (d != 0 && (mask == 0 || (p->animation_configs[0xb8]->f4 & mask & 0x1c000000))) {
       list[n++] = 0xb8;
     }
     if (n <= 0) {
@@ -1186,7 +1186,7 @@ i32 StunGameObject(GameObject_s *obj, GameObject_s *att, float duration,
       if (((ACTIONINFO_s *)g_unk00942cb0)[object->s9d0].flags & 0x100) {
         object->b9d9 = 1;
         if (object->model->model_data_b[object->s9d0] != 0 &&
-            !(object->model->p8[object->s9d0]->f4 & 2)) {
+            !(object->model->animation_configs[object->s9d0]->f4 & 2)) {
           object->f98c =
               AnimDuration(object->type15b0, object->s9d0, 0.0f, 0.0f, 1);
         } else {
@@ -1199,7 +1199,7 @@ i32 StunGameObject(GameObject_s *obj, GameObject_s *att, float duration,
               attacker->v80.x - object->v80.x, attacker->v80.z - object->v80.z);
         }
         if (object->model->model_data_b[object->s9d0] != 0 &&
-            (object->model->p8[object->s9d0]->f4 & 2)) {
+            (object->model->animation_configs[object->s9d0]->f4 & 2)) {
           if (object->f988 > 0.0f) {
             object->f98c = object->f988;
           } else {

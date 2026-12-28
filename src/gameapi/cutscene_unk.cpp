@@ -1604,13 +1604,13 @@ static i32 CutScenePlayOncePrivate(WORLDINFO_s *world, CUTINFO *cut) {
         index = i;
       }
     }
-    if (world->level_progress_134 != NULL) {
+    if (world->level_progress != NULL) {
       u32 bit = 1 << index;
       if (index != -1 && (cut->end_flags & 1) != 0 &&
-          (world->level_progress_134->progress_state & bit) != 0) {
+          (world->level_progress->progress_state & bit) != 0) {
         return 1;
       }
-      world->level_progress_134->progress_state |= bit;
+      world->level_progress->progress_state |= bit;
     }
   }
   return 0;
@@ -1670,7 +1670,7 @@ void PcSetFlag009d58f8(u8 v);
 // FUNCTION: LEGOBATMAN 0x0061b460
 i32 FUN_0061b460(i32 *key) {
   cutsys_s *list =
-      ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->list_2af0;
+      ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->cutscene_sys_2af0;
   if (list && key) {
     i32 found = -1;
     i32 count = list->count;
@@ -1685,7 +1685,7 @@ i32 FUN_0061b460(i32 *key) {
       }
     }
     if (found != -1) {
-      return (((WORLDINFO_s *)WorldInfo_CurrentlyActive())->inner_134->progress_state &
+      return (((WORLDINFO_s *)WorldInfo_CurrentlyActive())->level_progress->progress_state &
               (1 << found)) != 0;
     }
   }
@@ -2067,7 +2067,7 @@ void CutScene_Cb_0061b9d0(void *rigid, nuhspecial_s *instance, NUMTX *matrix) {
   if (index != -1) {
     index = LevelObject_GetReflection(index);
     if (index != -1) {
-      special = &world->level_objects[index].special;
+      special = &world->lev_objs[index].special;
     }
   }
   if (special == NULL) {
@@ -3567,8 +3567,8 @@ void CutScenes_Reset(WORLDINFO_s *world) {
   g_unk00acb75c = 0;
   if (world->cutscene_sys_2af0 != NULL && g_unk009c5a58 != 0 &&
       ((world->current_level->flags & 0xe0) != 0 ||
-       world->level_progress_134 == NULL ||
-       (world->level_progress_134->flags & 2) == 0)) {
+       world->level_progress == NULL ||
+       (world->level_progress->flags & 2) == 0)) {
     CUTINFO *cut = NULL;
     CUTSYS *system = world->cutscene_sys_2af0;
     if (CutScenePlayer != NULL) {

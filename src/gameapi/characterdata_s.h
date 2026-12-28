@@ -67,7 +67,6 @@ typedef struct CHARACTERDATA_s {
   };
   union {
     CHARACTERANIM_s *animations; // 0x10
-    CHARACTERANIM_s *items; // 0x10
     CCAnim00628a70 *animations_10; // 0x10
     i32 f10; // 0x10
   };
@@ -81,61 +80,26 @@ typedef struct CHARACTERDATA_s {
   void *post_animate_fn; // 0x20
   union {
     void *game_character; // 0x24
-    PushCharacter *info; // 0x24
     PushCharacter *cfg; // 0x24
-    PushCharacter *config; // 0x24
-    PushCharacter *inner; // 0x24
-    PushCharacter *game; // 0x24
-    PushCharacter *p24; // 0x24
     char *game_24; // 0x24
-    PushCharacter *game_24_; // 0x24
-    PushCharacter *game_24__; // 0x24
-    PushCharacter *cfg_24; // 0x24
-    PushCharacter *cfg_24_; // 0x24
-    PushCharacter *game_24___; // 0x24
-    PushCharacter *data; // 0x24
     struct {
     char pad[0x13c];
     u32 f13c;
   } *c; // 0x24
-    PushCharacter *data_24; // 0x24
-    PushCharacter *f; // 0x24
-    PushCharacter *data_24_; // 0x24
-    PushCharacter *data_24__; // 0x24
     u8 *f24; // 0x24, byte at +0x144
-    PushCharacter *game_character_24; // 0x24
-    PushCharacter *c_24; // 0x24
-    PushCharacter *rec; // 0x24
-    PushCharacter *info_24; // 0x24
-    PushCharacter *gc; // 0x24
     struct {
     u8 pad0[0x236];
     i8 type; // 0x236
   } *p24_24; // 0x24
-    PushCharacter *p24_24_; // 0x24
-    struct PushCharacter *sub24; // 0x24
     struct {
     char pad0[0x208];
     i8 f208;
   } *f24_24; // 0x24
-    PushCharacter *f24_24_; // 0x24
-    PushCharacter *info_24_; // 0x24
-    PushCharacter *p24_24__; // 0x24
-    PushCharacter *inner_24; // 0x24
-    PushCharacter *game_24____; // 0x24
-    PushCharacter *inner_24_; // 0x24
     SecChar_0062b680 *ch; // 0x24
-    PushCharacter *game_character_24_; // 0x24
-    PushCharacter *inner_24__; // 0x24
-    PushCharacter *info_24__; // 0x24
-    PushCharacter *info24; // 0x24
     struct {
     char pad0[0x14c];
     u8 f14c;
   } *f24_24__; // 0x24
-    PushCharacter *f24_24___; // 0x24
-    PushCharacter *character; // 0x24
-    PushCharacter *p24_24___; // 0x24
     Unk_GameObject54_24 *character_24; // 0x24
     CHARCONFIG_RUNTIME_s *runtime; // 0x24
     Unk4a84c0Cd2 *p24_24____; // 0x24

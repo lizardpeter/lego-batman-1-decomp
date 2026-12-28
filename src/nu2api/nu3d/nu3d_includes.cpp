@@ -15514,11 +15514,11 @@ Unk_029f2b30_s g_unk029f2b30;
 i32 FUN_00713a10(void) {
   g_unk029f2b30.f_8 = 0;
   g_unk029f2b30.f_40 = 0.0f;
-  g_unk029f2b30.f_4 = 0;
+  g_unk029f2b30.NuRndrFxClearFlags = 0;
   g_unk029f2b30.f_24 = 0;
   g_unk029f2b30.f_28 = 0;
   *(i32 *)&(*(Unk714980Block *)((u8 *)&g_unk029f2b30 + 0x58)) = 0;
-  g_unk029f2b30.f_38 = 0;
+  g_unk029f2b30.ShadowDirty = 0;
   g_unk029f2b30.f_3c = 0;
   g_unk029f2b30.f_4c = 0;
   g_unk029f2b30.f_50 = 0;
@@ -35538,7 +35538,7 @@ void FUN_0073b110(Unk73b110Item *item, Unk73b110Vis *vis, i32 param3) {
   vis = (Unk73b110Vis *)FUN_007380a0(item->vis, &param3);
   a = (vis != 0 && g_unk009a7270 != 0 && vis->f18 != 0 &&
        PCPortalsEnabled != 0);
-  b = (g_unk029f2b30.f_38 != 0 && g_unk029e6380.nuspecial_shadow_manager != 0);
+  b = (g_unk029f2b30.ShadowDirty != 0 && g_unk029e6380.nuspecial_shadow_manager != 0);
   if ((item->flags & 1) == 0 && g_unk029f4618 == 0) {
     p = item->vis;
     if (p == 0) {
@@ -35600,7 +35600,7 @@ void NuDisplaySceneRndr(nudisplay_list_s *scene) {
   }
   FUN_006eb810(scene->local_state);
   visibility = (Unk73b110Vis *)FUN_007380a0(scene->gscene, visibility_context);
-  if (g_unk029f2b30.f_38 != 0 && g_unk029e6380.nuspecial_shadow_manager != 0) {
+  if (g_unk029f2b30.ShadowDirty != 0 && g_unk029e6380.nuspecial_shadow_manager != 0) {
     if (visibility == 0 || (*((u8 *)visibility + 0x28) & 1) == 0) {
       FUN_00733bf0((ClipScene7338b0 *)scene);
     }
