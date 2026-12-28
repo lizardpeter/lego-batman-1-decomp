@@ -1737,24 +1737,24 @@ const char *LightFlickerOverlay::GetClassNameA() const {
 
 // FUNCTION: LEGOBATMAN 0x004f74d0
 i32 LightFlickerOverlay::Unk004f74d0() const {
-  if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area_130_____ != 0 &&
-      (((WORLDINFO_s *)WORLD)->area_130_____->f7c & 0x40))
+  if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area != 0 &&
+      (((WORLDINFO_s *)WORLD)->area->f7c & 0x40))
     return 1;
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004f7500
 i32 LightFlickerOverlay::ShouldUpdate() const {
-  if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area_130_____ != 0 &&
-      (((WORLDINFO_s *)WORLD)->area_130_____->f7c & 0x40))
+  if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area != 0 &&
+      (((WORLDINFO_s *)WORLD)->area->f7c & 0x40))
     return 1;
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004f7530
 i32 LightFlickerOverlay::IsVisible() const {
-  if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area_130_____ != 0 &&
-      (((WORLDINFO_s *)WORLD)->area_130_____->f7c & 0x40))
+  if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area != 0 &&
+      (((WORLDINFO_s *)WORLD)->area->f7c & 0x40))
     return 1;
   return 0;
 }

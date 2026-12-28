@@ -2455,7 +2455,7 @@ void UpdateStatusScreen(void) {
          (GamePad[1].buttons_pressed & button) != 0) ||
         (g_unk00ad18a8.f_bc & 2) != 0) {
       if ((g_unk00ad18a8.f_bc & 0x2000) == 0) {
-        stage = (StatusStage650df0 *)((void *)g_unk00ad18a8.f_138);
+        stage = (StatusStage650df0 *)((void *)g_unk00ad18a8.stage);
         if (stage != NULL && stage->skip != NULL) {
           stage->skip(stage, &(*(Unk_00ad18a8_s *)&g_unk00ad18a8));
         }
@@ -2463,7 +2463,7 @@ void UpdateStatusScreen(void) {
     }
   }
   g_unk00ad1270 = 0;
-  stage = (StatusStage650df0 *)((void *)g_unk00ad18a8.f_138);
+  stage = (StatusStage650df0 *)((void *)g_unk00ad18a8.stage);
   if (stage != NULL && stage->update != NULL) {
     if ((g_unk00ad18a8.f_bc & 0x2000) != 0) {
       stage->update(stage, &(*(Unk_00ad18a8_s *)&g_unk00ad18a8), 0.0f);

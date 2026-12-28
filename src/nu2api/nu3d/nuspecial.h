@@ -154,7 +154,6 @@ struct nugscn_s {
   union {
     struct nudisplay_list_s *display_list; // 0x110, non-zero once specials became display specials
     u8 *extra; // 0x110, flags dword at +0x74
-    nudisplay_list_s *display_list_110; // 0x110
   };
 };
 

@@ -2168,7 +2168,7 @@ void DrawPanel(void) {
       CHARACTERDATA_s *character =
           &((CHARACTERDATA_s *)CDataList)
               [((APICHARSYS_s *)apicharsys)
-                   ->models_18[((APICHARSYS_s *)apicharsys)->count - 1]
+                   ->chars[((APICHARSYS_s *)apicharsys)->count - 1]
                    .model_id];
       NuSPrintf(text, "Last Character Loaded: ''%s\\%s''", character->dir,
                 character->name);
@@ -2183,8 +2183,8 @@ void DrawPanel(void) {
     for (index = 0; index < ((APICHARSYS_s *)apicharsys)->count;
          ++index) {
       model_size +=
-          ((APICHARSYS_s *)apicharsys)->models_18[index].model_size;
-      anim_size += ((APICHARSYS_s *)apicharsys)->models_18[index].anim_size;
+          ((APICHARSYS_s *)apicharsys)->chars[index].model_size;
+      anim_size += ((APICHARSYS_s *)apicharsys)->chars[index].anim_size;
     }
     NuSPrintf(text, "Model Data Size: %.2fMB", (f32)model_size / 1048576.0);
     SmartTextEx(text, 0.0f, y, 1.0f, 0.5f, 0.5f, 0.5f, 0, red, green, 0, 1.7f,

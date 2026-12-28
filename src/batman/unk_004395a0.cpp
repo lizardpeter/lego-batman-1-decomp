@@ -414,8 +414,8 @@ void FUN_00434da0();
 // Hub build-it finish callback (saga-pc GizBuildIt_FinishFn_Game).
 // FUNCTION: LEGOBATMAN 0x004374e0
 void FUN_004374e0(void *buildit) {
-  if (((WORLDINFO_s *)WORLD)->area_130____ != NULL &&
-      (((WORLDINFO_s *)WORLD)->area_130____->flags & 0x40) != 0 &&
+  if (((WORLDINFO_s *)WORLD)->area != NULL &&
+      (((WORLDINFO_s *)WORLD)->area->flags & 0x40) != 0 &&
       buildit == LevBuildIt[0] && (*((u8 *)Game_ + 0x7bd8) & 0x80) == 0) {
     AddFancyMessageRGB(TTab[g_unk009cdaa0], 0.0f, 0.0f, 0.6f, 1.25f, 1, 255, 0,
                        0);

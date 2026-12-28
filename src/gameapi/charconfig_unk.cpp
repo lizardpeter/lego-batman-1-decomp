@@ -3125,21 +3125,21 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
   } else {
     CCS.named_layers = CCS.runtime->layer_count > 0;
   }
-  if (CCS.character->animations_10 == NULL && CCS.arena != NULL &&
+  if (CCS.character->animations == NULL && CCS.arena != NULL &&
       CCS.arena_end != NULL) {
-    if (copy_id != -1 && CCDATA[copy_id].animations_10 != NULL) {
+    if (copy_id != -1 && CCDATA[copy_id].animations != NULL) {
       CCS.source_id = (i16)copy_id;
-      CCS.character->animations_10 = CCDATA[copy_id].animations_10;
+      CCS.character->animations = CCDATA[copy_id].animations;
       CCS.character->animation_count_14 = CCDATA[copy_id].animation_count_14;
       CCS.character->effects_28 = CCDATA[copy_id].effects_28;
       CCS.flags &= ~0x40;
     } else {
       CCS.arena->addr = (CCS.arena->addr + 3) & ~3u;
-      CCS.character->animations_10 = (CHARACTERANIM_s *)CCS.arena->addr;
+      CCS.character->animations = (CHARACTERANIM_s *)CCS.arena->addr;
       CCS.flags |= 0x40;
     }
   }
-  CCS.animations = CCS.character->animations_10;
+  CCS.animations = CCS.character->animations;
   for (i = 0; i < 4; ++i) {
     CCS.runtime->awkward_locator[i] = -1;
   }
@@ -3173,10 +3173,10 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
                                 (float *)((char *)CCS.runtime + 0xd4));
   if ((CCS.flags & 0x40) != 0) {
     CCS.character->animation_count_14 = CCS.animation_count;
-    CCS.character->animations_10[CCS.animation_count].name = NULL;
-    CCS.character->animations_10[CCS.animation_count].animation_id = -1;
+    CCS.character->animations[CCS.animation_count].name = NULL;
+    CCS.character->animations[CCS.animation_count].animation_id = -1;
     CCS.animation_count++;
-    CCS.arena->addr = (u32)(character->animations_10 + CCS.animation_count);
+    CCS.arena->addr = (u32)(character->animations + CCS.animation_count);
     for (i = 0; i < CCS.animation_count - 1; ++i) {
       if (((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names == NULL) {
         ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names = (char *)CCS.arena->addr;
@@ -3184,11 +3184,11 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
       }
       char *name = GCData_FindName(CCS.animation_names[i]);
       if (name != NULL) {
-        CCS.character->animations_10[i].name = name;
+        CCS.character->animations[i].name = name;
       } else {
         NuStrCpy((char *)CCS.arena->addr, CCS.animation_names[i]);
-        CCS.character->animations_10[i].name = (char *)CCS.arena->addr;
-        i32 size = NuStrLen(CCS.character->animations_10[i].name) + 1;
+        CCS.character->animations[i].name = (char *)CCS.arena->addr;
+        i32 size = NuStrLen(CCS.character->animations[i].name) + 1;
         CCS.arena->addr += size;
         ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->name_count++;
       }

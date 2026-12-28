@@ -20,7 +20,6 @@ struct APICHARACTERMODEL {
   union {
     void *hierarchy; // 0x4
     Unk611640List *list; // 0x4
-    Unk611640List *p4; // 0x4
   };
   void **model_data_a; // 0x8
   union {

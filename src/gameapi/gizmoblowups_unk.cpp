@@ -3445,7 +3445,7 @@ void Unk_InlineUser_gizmoblowups_unk(f32 *v, f32 a, i32 i) {
 // FUNCTION: LEGOBATMAN 0x005dfba0
 i32 NoLayerKill(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
-  if ((o->f54_54_________->f24_24_->f148 & 8) && o->f24f_24f == 6) {
+  if ((o->character_data->runtime->f148 & 8) && o->f24f_24f == 6) {
     return 1;
   }
   return 0;

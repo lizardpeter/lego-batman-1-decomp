@@ -1732,11 +1732,11 @@ void EvilSlums_D_Reset(WORLDINFO_s *world) {
       (u32)GizObstacle_FindByName(world->giz_obstacle_sys, "HATCH2");
   (*(Unk_009ced8c_s *)&g_unk009cede8).f_4 =
       (u32)GizObstacle_FindByName(world->giz_obstacle_sys, "HATCH1");
-  (*(Unk_009ced8c_s *)&g_unk009ced8c).p8 =
+  (*(Unk_009ced8c_s *)&g_unk009ced8c).f_8 =
       (GIZMOBLOWUP_s *)GizmoBlowUp_FindByName(world, "Truck_blow_up3");
-  (*(Unk_009ced8c_s *)&g_unk009cefbc).p8 =
+  (*(Unk_009ced8c_s *)&g_unk009cefbc).f_8 =
       (GIZMOBLOWUP_s *)GizmoBlowUp_FindByName(world, "Truck_blow_up2");
-  (*(Unk_009ced8c_s *)&g_unk009cede8).p8 =
+  (*(Unk_009ced8c_s *)&g_unk009cede8).f_8 =
       (GIZMOBLOWUP_s *)GizmoBlowUp_FindByName(world, "Truck_blow_up1");
   (*(Unk_009ced8c_s *)&g_unk009ced8c).pc =
       (GIZMOBLOWUP_s *)GizmoBlowUp_FindByName(world, "truck_carcus1");
@@ -1841,7 +1841,7 @@ void FUN_00510a90(Unk_009ced8c_s *s, WORLDINFO_s *wi) {
   nuvec_s *v30;
   if (s == 0)
     return;
-  if (s->p8 == 0)
+  if (s->f_8 == 0)
     return;
   if (s->p10 == 0)
     return;
@@ -1860,14 +1860,14 @@ void FUN_00510a90(Unk_009ced8c_s *s, WORLDINFO_s *wi) {
   if (s->pc == 0)
     return;
   if (s->p10->value == 2.0f && s->p14->value == 1.0f)
-    s->p8->flags &= 0xff7fffff;
+    s->f_8->flags &= 0xff7fffff;
   if (s->p10->value == 2.0f && s->p14->value == 0.0f)
-    s->p8->flags |= 0x800000;
+    s->f_8->flags |= 0x800000;
   if (s->p10->value == 3.0f)
     GizmoSetVisibility(wi->gizmoSys2b0c, s->p24, 0, 1);
-  if (s->p10->value == 1.0f && (s->p8->flags & 1) == 0) {
-    s->p8->flags |= 0x10000;
-    GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)s->p8, 1);
+  if (s->p10->value == 1.0f && (s->f_8->flags & 1) == 0) {
+    s->f_8->flags |= 0x10000;
+    GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)s->f_8, 1);
     GizmoSetVisibility(wi->gizmoSys2b0c, s->p24, 1, 1);
     s->p10->value = 2.0f;
   }
@@ -1898,11 +1898,11 @@ void FUN_00510d90(WORLDINFO_s *wi) {
   if (g_unk009ca264.f_0_2 != NULL &&
       ((GIZAIMESSAGE_s *)g_unk009ca264.f_0_2)->value == 0.0f) {
     GizmoBlowup_SetVisibility(
-        (GIZMOBLOWUP_s *)(*(Unk_009ced8c_s *)&g_unk009ced8c).p8, 0);
+        (GIZMOBLOWUP_s *)(*(Unk_009ced8c_s *)&g_unk009ced8c).f_8, 0);
     GizmoBlowup_SetVisibility(
-        (GIZMOBLOWUP_s *)(*(Unk_009ced8c_s *)&g_unk009cefbc).p8, 0);
+        (GIZMOBLOWUP_s *)(*(Unk_009ced8c_s *)&g_unk009cefbc).f_8, 0);
     GizmoBlowup_SetVisibility(
-        (GIZMOBLOWUP_s *)(*(Unk_009ced8c_s *)&g_unk009cede8).p8, 0);
+        (GIZMOBLOWUP_s *)(*(Unk_009ced8c_s *)&g_unk009cede8).f_8, 0);
     GizmoBlowup_SetVisibility(
         (GIZMOBLOWUP_s *)(*(Unk_009ced8c_s *)&g_unk009ced8c).pc, 0);
     GizmoBlowup_SetVisibility(

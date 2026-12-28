@@ -80,10 +80,7 @@ struct GIZAIMESSAGE_s;
 typedef struct Unk_009ced8c_s { // size 0x28
   AILOCATOR_s *p0; // 0x0
   u32 f_4; // 0x4
-  union {
-    GIZMOBLOWUP_s *f_8; // 0x8
-    GIZMOBLOWUP_s *p8; // 0x8
-  };
+  GIZMOBLOWUP_s *f_8; // 0x8
   GIZMOBLOWUP_s *pc; // 0xc
   GIZAIMESSAGE_s *p10; // 0x10
   GIZAIMESSAGE_s *p14; // 0x14

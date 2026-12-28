@@ -586,7 +586,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
           memcard_autosaveenabled = 0;
         }
       } else if (world != 0 && world->current_level_12c_->bits.status) {
-        if (g_unk00ad18a8.f_138->type == 0xb) {
+        if (g_unk00ad18a8.stage->type == 0xb) {
           NewMenuBatte(0x3f3, 0, -1);
         }
       } else if (Paused == 0) {

@@ -1658,7 +1658,7 @@ void FUN_006125f0(i32 list, void *buf, u32 buf_end, i32 mode) {
     {
       model =
           &((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
-               ->models_18[((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
+               ->chars[((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
                             ->playermodelids[id]];
       Res006125f0 *res =
           ((Res006125f0(*)[11])((Res00610df0 *)&g_unkaca988))[side];

@@ -41,10 +41,10 @@ extern nugscn_s *things_scene;
 // FUNCTION: LEGOBATMAN 0x0060ea60
 void LevelObjects_InitForLevel(WORLDINFO_s *world) {
   world->buf104.addr = (world->buf104.addr + 3) & ~3;
-  world->lev_objs_2b04 = (LEVEL_OBJECT_RUNTIME_s *)world->buf104.addr;
+  world->lev_objs = (LEVEL_OBJECT_RUNTIME_s *)world->buf104.addr;
   u32 size = LEVELOBJECTCOUNT * sizeof(LEVEL_OBJECT_RUNTIME_s);
   world->buf104.addr += size;
-  memset(world->lev_objs_2b04, 0, size);
+  memset(world->lev_objs, 0, size);
 
   if (((LEVELOBJECT *)ObjTabList) == 0) {
     return;
@@ -67,7 +67,7 @@ void LevelObjects_InitForLevel(WORLDINFO_s *world) {
         for (id = 0; !found && id < CHARCOUNT; ++id) {
           scene = IconScene_FindById(id);
           if (scene != 0 &&
-              NuSpecialFind(scene, &world->lev_objs_2b04[i].special,
+              NuSpecialFind(scene, &world->lev_objs[i].special,
                             ((LEVELOBJECT *)ObjTabList)[i].name,
                             1) != 0) {
             found = 1;
@@ -85,8 +85,8 @@ void LevelObjects_InitForLevel(WORLDINFO_s *world) {
         scene = vehicle_scene;
         break;
       default:
-        if (area_scene != 0 && world->area_130______ != 0 &&
-            (world->area_130______->flags & 0x400) != 0) {
+        if (area_scene != 0 && world->area != 0 &&
+            (world->area->flags & 0x400) != 0) {
           scene = area_scene;
           overridden = 1;
         } else {
@@ -96,18 +96,18 @@ void LevelObjects_InitForLevel(WORLDINFO_s *world) {
       }
 
       if (scene != 0) {
-        if (NuSpecialFind(scene, &world->lev_objs_2b04[i].special,
+        if (NuSpecialFind(scene, &world->lev_objs[i].special,
                           ((LEVELOBJECT *)ObjTabList)[i].name,
                           1) == 0 &&
             overridden) {
-          NuSpecialFind(things_scene, &world->lev_objs_2b04[i].special,
+          NuSpecialFind(things_scene, &world->lev_objs[i].special,
                         ((LEVELOBJECT *)ObjTabList)[i].name, 1);
         }
       resolved:
-        world->lev_objs_2b04[i].active =
-            (u8)NuSpecialExistsFn(&world->lev_objs_2b04[i].special);
-        if (world->lev_objs_2b04[i].active != 0) {
-          NuSpecialSetVisibility(&world->lev_objs_2b04[i].special, 0);
+        world->lev_objs[i].active =
+            (u8)NuSpecialExistsFn(&world->lev_objs[i].special);
+        if (world->lev_objs[i].active != 0) {
+          NuSpecialSetVisibility(&world->lev_objs[i].special, 0);
         }
       }
     }

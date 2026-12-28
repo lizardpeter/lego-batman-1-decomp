@@ -6569,16 +6569,16 @@ int FUN_00675ab0(GameObject_s *obj, void **out, int *flags, f32 *vals,
   do {
     if (n >= count)
       break;
-    char *d = obj->p54_54___________->game_24;
+    char *d = obj->character_data->game_24;
     int idx = d[j + 0x30];
     if (idx == -1)
       break;
     if (obj->slots_50[idx + 5] != 0) {
       out[n] = (char *)obj + idx * 64 + 0xbc8;
       if (flags)
-        flags[n] = (unsigned char)obj->p54_54___________->game_24[j + 0x34];
+        flags[n] = (unsigned char)obj->character_data->game_24[j + 0x34];
       if (vals)
-        vals[n] = *(f32 *)(obj->p54_54___________->game_24 + off);
+        vals[n] = *(f32 *)(obj->character_data->game_24 + off);
       n++;
     }
     j++;

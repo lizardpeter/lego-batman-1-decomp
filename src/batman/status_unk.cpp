@@ -347,7 +347,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
       i32 found = (1 << i) & g_unk009c61f8;
       i32 id;
       if (found) {
-        if (((ItemTable *)g_itemTable)->items_0_[i].type == 0x62) {
+        if (((ItemTable *)g_itemTable)->items_0[i].type == 0x62) {
           id = g_unk009363bc;
         } else {
           id = g_unk009363c0;
@@ -367,13 +367,13 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
         turn = i / 10.0;
         x = NuSinApprox((i32)(turn * 65536.0)) * radius;
         y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * radius;
-        FUN_0061f8f0(id, found ? &((ItemTable *)g_itemTable)->items_0_[i] : 0,
+        FUN_0061f8f0(id, found ? &((ItemTable *)g_itemTable)->items_0[i] : 0,
                      x, y, 0.0f, alpha * 0.2f, 0x86, alpha, alpha, 1, 0);
       } else {
         turn = i / 10.0;
         x = NuSinApprox((i32)(turn * 65536.0)) * g_unk0093dd60;
         y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * g_unk0093dd60;
-        FUN_0061f8f0(id, found ? &((ItemTable *)g_itemTable)->items_0_[i] : 0,
+        FUN_0061f8f0(id, found ? &((ItemTable *)g_itemTable)->items_0[i] : 0,
                      x, y, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
       }
     }
@@ -384,7 +384,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
       i32 found = (1 << i) & g_unk009c61f8;
       i32 id;
       if (found) {
-        if (((ItemTable *)g_itemTable)->items_0_[i].type == 0x62) {
+        if (((ItemTable *)g_itemTable)->items_0[i].type == 0x62) {
           id = g_unk009363bc;
         } else {
           id = g_unk009363c0;
@@ -396,13 +396,13 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
       x = NuSinApprox((i32)(turn * 65536.0)) * radius;
       y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * radius;
       if (i != g_unk009c6210 || stage->timer < 2.5f) {
-        FUN_0061f8f0(id, found ? &((ItemTable *)g_itemTable)->items_0_[i] : 0,
+        FUN_0061f8f0(id, found ? &((ItemTable *)g_itemTable)->items_0[i] : 0,
                      x, y, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
       }
     }
     i32 id;
-    IconDrawName *item = &((ItemTable *)g_itemTable)->items_0_[g_unk009c6210];
-    if (((ItemTable *)g_itemTable)->items_0_[g_unk009c6210].type == 0x62) {
+    IconDrawName *item = &((ItemTable *)g_itemTable)->items_0[g_unk009c6210];
+    if (((ItemTable *)g_itemTable)->items_0[g_unk009c6210].type == 0x62) {
       id = g_unk009363bc;
     } else {
       id = g_unk009363c0;
@@ -414,7 +414,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
       FUN_0061f8f0(id, item, 0.0f, 0.0f, 0.0f, scale * 0.2f, 0x86, alpha, alpha,
                    1, 0);
       SmartTextEx(TTab[((ItemTable *)g_itemTable)
-                           ->items_0_[g_unk009c6210]
+                           ->items_0[g_unk009c6210]
                            .name->text],
                   0.0f, -0.25f, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00966b58,
                   g_unk00966b5c, g_unk00ad1a08, 1.7f, 1, 0, 0,
@@ -422,7 +422,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
     } else if (stage->timer < 2.0f) {
       FUN_0061f8f0(id, item, 0.0f, 0.0f, 0.0f, 0.2f, 0x86, 1.0f, 1.0f, 1, 0);
       SmartTextEx(TTab[((ItemTable *)g_itemTable)
-                           ->items_0_[g_unk009c6210]
+                           ->items_0[g_unk009c6210]
                            .name->text],
                   0.0f, -0.25f, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00966b58,
                   g_unk00966b5c, g_unk00ad1a08, 1.7f, 1, 0, 0, 0x80);
@@ -446,7 +446,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
       time =
           NuSinApprox((i32)((1.0f - time) * 16384.0 + 32768.0) + 0x4000) + 1.0;
       SmartTextEx(TTab[((ItemTable *)g_itemTable)
-                           ->items_0_[g_unk009c6210]
+                           ->items_0[g_unk009c6210]
                            .name->text],
                   0.0f, -0.25f, kPanelZ, 0.5f, 0.5f, 0.5f, 0, g_unk00966b58,
                   g_unk00966b5c, g_unk00ad1a08, 1.7f, 1, 0, 0,
@@ -467,7 +467,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
         PlaySfx("Char_Icon_App", 0);
         g_unk009c6214 = 1;
       }
-      FUN_0061f8f0(id, &((ItemTable *)g_itemTable)->items_0_[g_unk009c6210],
+      FUN_0061f8f0(id, &((ItemTable *)g_itemTable)->items_0[g_unk009c6210],
                    x, y, 0.0f, scale, 0x86, 1.0f, 1.0f, 1, 0);
     }
     break;
@@ -477,7 +477,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
       i32 found = (1 << i) & g_unk009c61f8;
       i32 id;
       if (found) {
-        if (((ItemTable *)g_itemTable)->items_0_[i].type == 0x62) {
+        if (((ItemTable *)g_itemTable)->items_0[i].type == 0x62) {
           id = g_unk009363bc;
         } else {
           id = g_unk009363c0;
@@ -489,7 +489,7 @@ void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw) {
       turn = i / 10.0;
       x = NuSinApprox((i32)(turn * 65536.0)) * g_unk0093dd60;
       y = NuSinApprox(0x4000 - (i32)(turn * -65536.0)) * g_unk0093dd60;
-      FUN_0061f8f0(id, found ? &((ItemTable *)g_itemTable)->items_0_[i] : 0,
+      FUN_0061f8f0(id, found ? &((ItemTable *)g_itemTable)->items_0[i] : 0,
                    x, y, 0.0f, 0.2f, 0x86, alpha, alpha, 1, 0);
     }
     break;
@@ -2296,7 +2296,7 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
   if (step <= 0) {
     return;
   }
-  if (world->p130_130_->flags & 0x4000) {
+  if (world->area->flags & 0x4000) {
     NuStrCpy(text, (char *)((void **)TTab)[g_unk009cd6ec]);
   } else {
     NuStrCpy(text, (char *)((void **)TTab)[g_unk009cd6f0]);

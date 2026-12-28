@@ -324,7 +324,7 @@ static void FUN_0043d9d0(Unk43d9d0Obj *o, f32 f) {
   o->px = t[0];
   o->py = t[1];
   o->pz = t[2];
-  AddVariableShotDebrisEffectTimed1(((WORLDINFO_s *)WORLD)->p138_138_____->p8->f960,
+  AddVariableShotDebrisEffectTimed1(((WORLDINFO_s *)WORLD)->game_debris_sys_138->p8->f960,
                                     (nuvec_s *)t, 10, FRAMETIME, 0, 0, 0);
 }
 
@@ -343,7 +343,7 @@ void FUN_0043da90(Unk43d9d0Obj *o, f32 f) {
   v[0] = o->dx * g_unk0093af4c;
   v[1] = o->dy * g_unk0093af4c;
   v[2] = o->dz * g_unk0093af4c;
-  AddVariableShotDebrisEffectTimed3(((WORLDINFO_s *)WORLD)->p138_138_____->p8->f960,
+  AddVariableShotDebrisEffectTimed3(((WORLDINFO_s *)WORLD)->game_debris_sys_138->p8->f960,
                                     (nuvec_s *)&o->px, (nuvec_s *)v, 10,
                                     FRAMETIME, 0, 0);
 }
@@ -742,7 +742,7 @@ i32 FUN_0043eb20(u32 flags, GameObject_s *o, GameObject_s *t) {
       if (g_unk00960578 == -1 ||
           (c != g_unk00960578 && (o->flags1418 & 0x4000) == 0)) {
         f32 r = (f32)(qrand() * 1.52587890625e-05 * 100.0);
-        if (!(r > t->hold->stat->thresh)) {
+        if (!(r > t->character_data->stat->thresh)) {
           return 1;
         }
       }
@@ -1801,7 +1801,7 @@ void CollideGameObjects(WORLDINFO_s *world) {
     if (object->player_index != -1) {
       player_slot_mask |= bit;
     }
-    data = object->character_data_54________->game_character;
+    data = object->character_data->game_character;
     if (data->hover_height > 0.0f) {
       hover_mask |= bit;
     } else {
@@ -1836,7 +1836,7 @@ void CollideGameObjects(WORLDINFO_s *world) {
           !(context == LEGOCONTEXT_SPECIALMOVE2 &&
             object->b9de != -1) &&
           !(context == 0x1f && object->b9d9 == 1)) {
-        data = object->character_data_54________->game_character;
+        data = object->character_data->game_character;
         if (!(data->flags13c & 0x8000) && !object->no_object_collision &&
             !(data->flags14c & 0x8000000) && !(object->flags130c & 0x20) &&
             !(context == 0x47 && (object->context_target->be8 & 1)) &&
@@ -1846,13 +1846,13 @@ void CollideGameObjects(WORLDINFO_s *world) {
           *object_cursor++ = (APIOBJECT_s *)object;
           ++collision_count;
           object->collision_exclusion_bits = 0;
-          data = object->character_data_54________->game_character;
+          data = object->character_data->game_character;
           if (data->flags13c & 0x1000) {
             object->collision_exclusion_bits = flattened_mask;
           }
           if (object->platform_id != -1) {
             i8 locator =
-                object->character_data_54________->game_character->platform_locator;
+                object->character_data->game_character->platform_locator;
             if (locator == -1 || object->p50->locator_present[locator] == 0) {
               object->collision_exclusion_bits |= player_collision_mask;
               for (player = 0; player < 8; ++player) {
@@ -1906,7 +1906,7 @@ void CollideGameObjects(WORLDINFO_s *world) {
           }
           if (VehicleArea != 0) {
             if (object->player_index != -1) {
-              if (object->character_data_54________->game_character->hover_height !=
+              if (object->character_data->game_character->hover_height !=
                   0.0f) {
                 object->collision_exclusion_bits |= hover_mask;
               } else {
@@ -1914,7 +1914,7 @@ void CollideGameObjects(WORLDINFO_s *world) {
                     ~player_slot_mask & hover_mask;
               }
             } else {
-              if (object->character_data_54________->game_character->hover_height !=
+              if (object->character_data->game_character->hover_height !=
                   0.0f) {
                 object->collision_exclusion_bits |=
                     (hover_mask & player_slot_mask) | no_hover_mask;
@@ -1925,7 +1925,7 @@ void CollideGameObjects(WORLDINFO_s *world) {
             }
           }
           if (object->context_id == 0x26 &&
-              !(object->character_data_54________->game_character->flags13c & 0x1000)) {
+              !(object->character_data->game_character->flags13c & 0x1000)) {
             object->flags1f8 |= 0x100000;
           }
         }
@@ -3800,7 +3800,7 @@ i32 CanPullLevers(i32 character_id) {
   if (g_unk00961a44 != 0) {
     i16 entry = ((APICHARSYS_s *)apicharsys)->playermodelids[character_id];
     if (entry != -1 &&
-        ((APICHARSYS_s *)apicharsys)->entries_18[entry].tab[g_unk00961a44] !=
+        ((APICHARSYS_s *)apicharsys)->chars[entry].tab[g_unk00961a44] !=
             0)
       return 1;
   }
@@ -4210,7 +4210,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   i32 i;
 
   FULLDEBUGTOGGLE = 0;
-  if ((world->area_130_______ != NULL && (world->area_130_______->f7c & 0x40) &&
+  if ((world->area != NULL && (world->area->f7c & 0x40) &&
        Customiser_GetSlotState_00610300(0) != 2 &&
        Customiser_GetSlotState_00610300(1) != 2) ||
       g_unk00a97d6c.FadeSysFade != 0.0f ||

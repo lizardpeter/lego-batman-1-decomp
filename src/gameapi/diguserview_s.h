@@ -17,10 +17,7 @@ struct DigUserView_s {
       nuvec_s v28; // 0x28
     };
   };
-  union {
-    GAMEANIMSET_s *anim_set; // 0x34
-    GAMEANIMSET_s *anim; // 0x34
-  };
+  GAMEANIMSET_s *anim_set; // 0x34
   void *p38; // 0x38
   union {
     i32 f3c; // 0x3c

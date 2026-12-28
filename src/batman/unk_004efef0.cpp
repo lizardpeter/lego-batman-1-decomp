@@ -480,7 +480,7 @@ static void Signal_ResetAnim(SIGNAL_s *signal) {
   i32 anim = 0x154;
   i32 id = ids[signal->sae];
   if (id != -1) {
-    model = &sys->models_18[id];
+    model = &sys->chars[id];
     if (model->ext->f550 == 0)
       anim = 1;
   }
@@ -558,7 +558,7 @@ void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
             if (m != -1) {
               UpdateMiniAnimPacket(
                   (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)
-                      ->models_18[m],
+                      ->chars[m],
                   (MINIANIMPACKET_s *)((char *)s + 0x3ac), FRAMETIME * 30.0,
                   1.0f, FRAMETIME);
             }
@@ -567,7 +567,7 @@ void Signals_LateUpdate(WORLDINFO_s *world, void *, f32) {
             if (m != -1) {
               UpdateMiniAnimPacket(
                   (PoiLayersAt59a2c0 *)&((APICHARSYS_s *)apicharsys)
-                      ->models_18[m],
+                      ->chars[m],
                   (MINIANIMPACKET_s *)((char *)s + 0x3ac), FRAMETIME * 30.0,
                   1.0f, FRAMETIME);
             }
@@ -708,20 +708,20 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
         (i16)(t = ((APICHARSYS_s *)apicharsys)->playermodelids[a]) != -1) {
       cd = ((char *)CDataList) + a * 0x48;
       h = *(f32 *)(cd + 0x38) - *(f32 *)(cd + 0x34);
-      model = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)t * 0x6c;
+      model = (char *)((APICHARSYS_s *)apicharsys)->chars + (i16)t * 0x6c;
     } else {
       a = g_unk009364e8;
       if (a != -1 &&
           (i16)(t = ((APICHARSYS_s *)apicharsys)->playermodelids[a]) != -1) {
         cd = ((char *)CDataList) + a * 0x48;
         h = *(f32 *)(cd + 0x38) - *(f32 *)(cd + 0x34);
-        model = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)t * 0x6c;
+        model = (char *)((APICHARSYS_s *)apicharsys)->chars + (i16)t * 0x6c;
       }
     }
     if (*(u8 *)(s->item8c + 0x14) & 2) {
       u16 u = ((APICHARSYS_s *)apicharsys)->playermodelids[g_unk009363d4];
       if ((i16)u != -1) {
-        model2 = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)u * 0x6c;
+        model2 = (char *)((APICHARSYS_s *)apicharsys)->chars + (i16)u * 0x6c;
       }
     }
     u8 kind = *(u8 *)(s->item8c + 0x4c);
@@ -738,7 +738,7 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
       cd = ((char *)CDataList) + g_unk009363bc * 0x48;
       h = *(f32 *)(((char *)CDataList) + (i16)a * 0x48 + 0x38) -
           *(f32 *)(((char *)CDataList) + (i16)a * 0x48 + 0x34);
-      model = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)t * 0x6c;
+      model = (char *)((APICHARSYS_s *)apicharsys)->chars + (i16)t * 0x6c;
       if (*(u8 *)(s->item8c + 0x4c) == 9) {
         special = 0x4a;
       }
@@ -753,7 +753,7 @@ static void FUN_004f1550(SIGNAL *s, f32 scale) {
       }
       cd = ((char *)CDataList) + (i16)a * 0x48;
       h = *(f32 *)(cd + 0x38) - *(f32 *)(cd + 0x34);
-      model = (char *)((APICHARSYS_s *)apicharsys)->models_18 + (i16)t * 0x6c;
+      model = (char *)((APICHARSYS_s *)apicharsys)->chars + (i16)t * 0x6c;
       if (*(u8 *)(s->item8c + 0x4c) == 9) {
         special = 0x4b;
       }

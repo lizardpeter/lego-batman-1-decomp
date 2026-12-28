@@ -68,7 +68,6 @@ typedef struct CHARACTERDATA_s {
   };
   union {
     CHARACTERANIM_s *animations; // 0x10
-    CHARACTERANIM_s *animations_10; // 0x10
     i32 f10; // 0x10
   };
   union {
@@ -103,8 +102,6 @@ typedef struct CHARACTERDATA_s {
   } *f24_24__; // 0x24
     Unk_GameObject54_24 *character_24; // 0x24
     CHARCONFIG_RUNTIME_s *runtime; // 0x24
-    CHARCONFIG_RUNTIME_s *p24_24____; // 0x24
-    CHARCONFIG_RUNTIME_s *f24_24_; // 0x24
   };
   union {
     void *effects; // 0x28

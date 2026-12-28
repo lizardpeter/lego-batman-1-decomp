@@ -798,8 +798,8 @@ i32 Unk0063c2e0(DigUserView_s *a, Unk0063c2e0B *b) {
   if (a->flags9c & 0x200) {
     u16 id = b->id;
     if ((i16)id != -1) {
-      for (GAMEANIMOBJ_s *n = a->anim->head; n != 0; n = n->next) {
-        if (n->data_24->id == id) {
+      for (GAMEANIMOBJ_s *n = a->anim_set->objects; n != 0; n = n->next) {
+        if (n->data->id == id) {
           return 1;
         }
       }

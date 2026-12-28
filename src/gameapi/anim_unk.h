@@ -70,7 +70,6 @@ struct CHARACTERMODEL_s {
   union {
     struct GRVHierarchy *hierarchy; // 0x4
     NUHGOBJ_EVAL *hierarchy_4_; // 0x4
-    NUHGOBJ_EVAL *hierarchy_4__; // 0x4
     void *ptr; // 0x4
   };
   union {
@@ -78,7 +77,6 @@ struct CHARACTERMODEL_s {
     PTH_Tab_s **animation_configs; // 0x8
     u32 **anims; // 0x8
     MoveCharData *p08; // 0x8
-    PTH_Tab_s **animation_configs_8; // 0x8
   };
   union {
     void **model_data_b; // 0xc

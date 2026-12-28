@@ -747,7 +747,7 @@ void ChemicalWorks_A_Reset(WORLDINFO_s *world_) {
           (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "GoopCount", 0);
   i32 idx = ((APICHARSYS_s *)apicharsys)->playermodelids[g_unk00936544];
   if (idx != -1) {
-    CHARACTERMODEL_s *model = &((APICHARSYS_s *)apicharsys)->models_18[idx];
+    CHARACTERMODEL_s *model = &((APICHARSYS_s *)apicharsys)->chars[idx];
     if (model->ext->p0c != 0) {
       g_unk00945724 = AnimEndFrame((CHARACTERMODEL_s *)model, 3);
     }

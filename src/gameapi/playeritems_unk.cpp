@@ -4340,13 +4340,13 @@ void FUN_005f4e00(GameObject_s *obj) {
         if (n->f20 <= 0.0f) {
           n->f20 = 0.0f;
           FUN_005f2190((GameObject_s *)obj, (Unk005f2190Item2 *)n, &loc);
-          u64 tf = n->type_8->flags;
+          u64 tf = n->type->flags;
           if (tf & 0x1000) {
             PlayerItem_ReleaseBlowup(&n->fc, 1);
             if ((*(void (**)(Unk5f2ad0Type *, Unk5f2ad0Obj *, i32)) &
                  g_unk00aca004) != 0)
               (*(void (**)(Unk5f2ad0Type *, Unk5f2ad0Obj *, i32)) &
-               g_unk00aca004)((Unk5f2ad0Type *)n->type_8, (Unk5f2ad0Obj *)&loc,
+               g_unk00aca004)((Unk5f2ad0Type *)n->type, (Unk5f2ad0Obj *)&loc,
                               0);
             PlayerItems_RemoveItem(obj, (PLAYERITEM_s *)n, 1);
           } else if (tf & 0x80) {
@@ -4359,7 +4359,7 @@ void FUN_005f4e00(GameObject_s *obj) {
          n = next) {
       next = (PLAYERITEM_s *)NuListGetNext((NULISTHDR *)(o + 0xb18),
                                             (NULISTLNK *)n);
-      u64 busy = n->type_8->flags & 0x8000;
+      u64 busy = n->type->flags & 0x8000;
       if (busy != 0 && (i32)ob->b9db != *(i32 *)(i8 *)&g_unk00960584b) {
         PlayerItems_DropItem(obj, (PLAYERITEM_s *)n, 0, 0);
         continue;
@@ -4384,7 +4384,7 @@ void FUN_005f4e00(GameObject_s *obj) {
       }
     seek_done:
       if (g_unk00aca000 != 0)
-        g_unk00aca000((i32)obj, (i32)n, o + 0xb8, n->type_8, n->f20, 0, count);
+        g_unk00aca000((i32)obj, (i32)n, o + 0xb8, n->type, n->f20, 0, count);
       if (flag != 0)
         continue;
       switch (n->b26) {
@@ -4399,23 +4399,23 @@ void FUN_005f4e00(GameObject_s *obj) {
         break;
       case 2:
         if (g_unk00aca8f8 != 0 &&
-            ((n->flags25 & 1) || (n->type_8->flags & 0x2020001))) {
+            ((n->flags25 & 1) || (n->type->flags & 0x2020001))) {
           Unk_005f3ca0((GameObject_s *)obj, (PLAYERITEM_s *)n, 1, 1);
           break;
         }
-        if (g_playeritem_962148 > 0.0f && (n->type_8->flags & 1) &&
+        if (g_playeritem_962148 > 0.0f && (n->type->flags & 1) &&
             !(n->flags25 & 1) && n->b24 == 0) {
           n->f18 -= FRAMETIME;
           if (n->f18 <= 0.0f)
             PlayerItems_DropItem(obj, (PLAYERITEM_s *)n, 0, 0);
           break;
         }
-        if (ob->b24c != 0xff && n->type_8->f38 > 0.0f) {
+        if (ob->b24c != 0xff && n->type->f38 > 0.0f) {
           n->f18 -= FRAMETIME;
           if (n->f18 <= 0.0f &&
               (((u32 *)((Unk63a200Ent *)g_unk00942cb0))[ob->s3e * 2 + 1] &
                0x200) &&
-              g_unk00962150 != 0 && n->type_8->f40 == 0.0f) {
+              g_unk00962150 != 0 && n->type->f40 == 0.0f) {
             n->f18 = 0.0f;
             Unk_005f3ca0((GameObject_s *)obj, (PLAYERITEM_s *)n, 1, 0);
           }
@@ -4427,13 +4427,13 @@ void FUN_005f4e00(GameObject_s *obj) {
           break;
         n->b26 = 2;
         FUN_005f11e0(o);
-        n->p14 = &n->type_8->f5c;
-        n->f18 = n->type_8->f38;
+        n->p14 = &n->type->f5c;
+        n->f18 = n->type->f38;
         break;
       }
     }
     if (ob->pb20 != 0) {
-      if (ob->pb20->type_8 == 0 || ob->pb20->b26 == 0)
+      if (ob->pb20->type == 0 || ob->pb20->b26 == 0)
         ob->pb20 = 0;
     }
     if (ob->pb20 == 0) {

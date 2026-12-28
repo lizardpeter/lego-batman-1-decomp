@@ -1090,11 +1090,11 @@ void FUN_00432ff0(f32 *alpha) {
     if ((*(u32 *)(((WORLDINFO_s *)((char *)WORLD))->p12c_12c + 0x64) & 0x400) !=
             0 &&
         g_unk00ad18a8.f_c0 != 0 &&
-        ((Unk432ff0Stage *)g_unk00ad18a8.f_138)->type == 0xc &&
+        ((Unk432ff0Stage *)g_unk00ad18a8.stage)->type == 0xc &&
         (g_unk00ad18a8.f_bc & 0x1000) == 0) {
-      if (((Unk432ff0Stage *)g_unk00ad18a8.f_138)->step_time < 0.5f) {
+      if (((Unk432ff0Stage *)g_unk00ad18a8.stage)->step_time < 0.5f) {
         *alpha =
-            1.0f - ((Unk432ff0Stage *)g_unk00ad18a8.f_138)->step_time * 2.0f;
+            1.0f - ((Unk432ff0Stage *)g_unk00ad18a8.stage)->step_time * 2.0f;
       } else {
         *alpha = 0.0f;
       }
@@ -3046,18 +3046,18 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
         if ((api->character_data->model_flags & 0x2000) == 0) {
           continue;
         }
-        if (object->torpedo_114c_ == 0) {
+        if (object->torpedo == 0) {
           continue;
         }
-        count = object->torpedo_114c_->count;
-        torpedo = object->torpedo_114c_;
+        count = object->torpedo->count;
+        torpedo = object->torpedo;
         if (count < getMaxTorpedos((Unk004fc450Obj *)object)) {
           torpedo->positions[count] = part->pos;
-          object->torpedo_114c_->data[object->torpedo_114c_->count] = part->pickup_data;
-          object->torpedo_114c_->flags[object->torpedo_114c_->count] = part->pickup_flags;
-          ++object->torpedo_114c_->count;
-          object->torpedo_114c_->field_08 = 0.0f;
-          object->torpedo_114c_->field_03 = 0;
+          object->torpedo->data[object->torpedo->count] = part->pickup_data;
+          object->torpedo->flags[object->torpedo->count] = part->pickup_flags;
+          ++object->torpedo->count;
+          object->torpedo->field_08 = 0.0f;
+          object->torpedo->field_03 = 0;
           KillPart(part, 2);
         }
       } else {

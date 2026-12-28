@@ -957,7 +957,7 @@ void SecurityDoors_Draw(void *world_ptr, void *sys_ptr, f32 dt) {
             door, &UNK62ADF0_SYS->char_data[door->character_id], flags);
       if (GameDrawCharacterModel(
               (CHARACTERMODEL_s
-                   *)(&UNK62ADF0_SYS->models_18
+                   *)(&UNK62ADF0_SYS->chars
                            [UNK62ADF0_SYS->playermodelids[door->character_id]]),
               (ANIMPACKET_s *)&packet, &mtx, NULL, NULL, locators, NULL, flags,
               (CHARACTERDATA_s *)&UNK62ADF0_SYS->char_data[door->character_id]))
@@ -1191,21 +1191,21 @@ static i32 FUN_0062b540(SecDoorView_0062b540 *door, SecObj_0062b540 *a,
   if (door->type == SecurityDoor_FindTypeIX("LoveHearts")) {
     if (g_unk00961b00 != -1 && door->c1b8 >= 0 &&
         ((APICHARSYS_s *)apicharsys)
-                ->models_18[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
+                ->chars[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
                 .tab[g_unk00961b00] != 0) {
       *out1 = g_unk00961b00;
     }
   } else if (door->type == SecurityDoor_FindTypeIX("NoDoor")) {
     if (DAT_00961af8 != -1 && door->c1b8 >= 0 &&
         ((APICHARSYS_s *)apicharsys)
-                ->models_18[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
+                ->chars[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
                 .tab[DAT_00961af8] != 0) {
       *out1 = DAT_00961af8;
     }
   }
   if (*out1 == -1 && g_unk00961ae4 != -1 && door->c1b8 >= 0 &&
       ((APICHARSYS_s *)apicharsys)
-              ->models_18[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
+              ->chars[((APICHARSYS_s *)apicharsys)->playermodelids[door->c1b8]]
               .tab[g_unk00961ae4] != 0) {
     *out1 = g_unk00961ae4;
   }

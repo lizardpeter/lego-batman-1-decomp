@@ -1920,7 +1920,7 @@ i32 g_unk0095fc20 = 1;
 
 // FUNCTION: LEGOBATMAN 0x005abb10
 static void Unk_005abb10(GameObject_s *obj) {
-  if (obj->p112c_112c_->input_magnitude > 0.0f || (obj->velocity.x == 0.0f && obj->velocity.z == 0.0f)) {
+  if (obj->aux->input_magnitude > 0.0f || (obj->velocity.x == 0.0f && obj->velocity.z == 0.0f)) {
     obj->start_angle = obj->move_angle;
   } else {
     obj->start_angle = NuAtan2D(obj->velocity.x, obj->velocity.z);
@@ -2050,7 +2050,7 @@ void Unk_InlineUser_005abdf0(GameObject_s *o, f32 *a, f32 *b) {
 
 // FUNCTION: LEGOBATMAN 0x005abf20
 static u16 Grapple_SelectAngle(GameObject_s *obj, u16 angle) {
-  u32 base = obj->b_112c->input_angle;
+  u32 base = obj->aux->input_angle;
   GrappleSelA *a = obj->a_9bc;
   if (a->flags & 8) {
     if (RotDiff(angle, a->target) < 0) {

@@ -1234,9 +1234,9 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
         speed = 0.0f;
         if (g_unk009ca96c->f10 != 0) {
           if (g_unk009ca96c->model_flags & 0x2000) {
-            speed = g_unk009ca96c->p24_24____->tiptoe_speed;
+            speed = g_unk009ca96c->runtime->tiptoe_speed;
           } else {
-            speed = g_unk009ca96c->p24_24____->walk_speed;
+            speed = g_unk009ca96c->runtime->walk_speed;
           }
         }
         UpdateAnimPacket((PoiLayersAt59a2c0 *)g_unk009ca968,
@@ -1253,7 +1253,7 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
                 : ClimbDefault;
         UpdateAnimPacket((PoiLayersAt59a2c0 *)g_unk009ca97c,
                          (ANIMPACKET_s *)g_unk009c9f78.f_0, FRAMETIME * 30.0f,
-                         g_unk009ca96c->p24_24____->walk_speed, FRAMETIME, 0.0f);
+                         g_unk009ca96c->runtime->walk_speed, FRAMETIME, 0.0f);
       }
       if ((g_unk009ca96c->model_flags & 0x2000) || g_unk0093fa60 == g_unk009363fc) {
         sy = sz = sx = 0.175f;
@@ -1279,7 +1279,7 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
       NuMtxRotateY(&mtx, yrot);
       NuMtxRotateZ(&mtx, 0);
       NuMtxTranslate(&mtx, &pos);
-      g_unk009ca968->p4->f1a0 = 1;
+      g_unk009ca968->list->f1a0 = 1;
       (*(i32 *)&MakeLayerList) = g_unk009ca970->make_layer_list;
       layers = g_unk009ca970->f158;
       NuVecScale((nuvec_s *)&ambient, (nuvec_s *)&ambient, 0.1f);
@@ -1311,7 +1311,7 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
       if (g_unk0093fa60 == g_unk00936438 && g_unk009ca97c != NULL &&
           g_unk009ca97c->field_0x3 != 0) {
         FUN_0042aaf0((Unk42a990Obj *)&obj, g_unk0093643c,
-                     g_unk009ca96c->p24_24____->extra_character_locator, (numtx_s *)locators, 0, 0, 0,
+                     g_unk009ca96c->runtime->extra_character_locator, (numtx_s *)locators, 0, 0, 0,
                      (i32)g_unk009c9f78.f_0);
       }
       if (fading != 0) {
@@ -1591,15 +1591,15 @@ void LoadAreaData(bgprocinfo_s *) {
              ((APICHARSYS_s *)apicharsys)->count > 0) {
         characterbuffer_ptr.void_ptr =
             ((APICHARSYS_s *)apicharsys)
-                ->entries[((APICHARSYS_s *)apicharsys)->count - 1]
+                ->chars[((APICHARSYS_s *)apicharsys)->count - 1]
                 .ptr;
         NuHGobjDestroy(
             ((APICHARSYS_s *)apicharsys)
-                ->entries[((APICHARSYS_s *)apicharsys)->count - 1]
+                ->chars[((APICHARSYS_s *)apicharsys)->count - 1]
                 .ptr);
         ((APICHARSYS_s *)apicharsys)
             ->playermodelids[((APICHARSYS_s *)apicharsys)
-                        ->entries[((APICHARSYS_s *)apicharsys)->count - 1]
+                        ->chars[((APICHARSYS_s *)apicharsys)->count - 1]
                         .model_id] = -1;
         ((APICHARSYS_s *)apicharsys)->count--;
       }
@@ -1904,8 +1904,8 @@ void FUN_004aa1b0(WORLDINFO_s *world) {
     nuvec_s box_minimum;
     nuvec_s box_maximum;
 
-    if (GSCN(world)->display_list_110 != NULL &&
-        GSCN(world)->display_list_110->center_extent_bounds > 0) {
+    if (GSCN(world)->display_list != NULL &&
+        GSCN(world)->display_list->center_extent_bounds > 0) {
       box_minimum.x = (&GSCN(world)->portal_boxes->center)[index].x -
                       (&GSCN(world)->portal_boxes->center)[index + 1].x;
       box_minimum.y = (&GSCN(world)->portal_boxes->center)[index].y -

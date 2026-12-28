@@ -540,21 +540,13 @@ struct GameObject_s {
     };
     struct {
       u8 pad_8_____________[0x54 - 0x8];
-      CHARACTERDATA_s *f54_54_________; // 0x54
-    };
-    struct {
-      u8 pad_8______________[0x54 - 0x8];
-      CHARACTERDATA_s *p54_54___________; // 0x54
-    };
-    struct {
-      u8 pad_8_______________[0x54 - 0x8];
       struct {
     char pad0[0x3c];
     f32 model_scale;
   } *character_data_54______; // 0x54
     };
     struct {
-      u8 pad_8________________[0x54 - 0x8];
+      u8 pad_8______________[0x54 - 0x8];
       struct {
     char pad0[0x24];
     struct {
@@ -562,14 +554,6 @@ struct GameObject_s {
       f32 run_speed;
     } *game_character;
   } *character_data_54_______; // 0x54
-    };
-    struct {
-      u8 pad_8_________________[0x54 - 0x8];
-      CHARACTERDATA_s *character_data_54________; // 0x54
-    };
-    struct {
-      u8 pad_8__________________[0x54 - 0x8];
-      CHARACTERDATA_s *hold; // 0x54
     };
   };
   union {
@@ -1391,9 +1375,7 @@ struct GameObject_s {
       Unk5fead0Locator locators_b98[1]; // 0xb98
       u8 pad_bd8_[0x1120 - 0xbd8];
       nuvec_s suspension_normal; // 0x1120
-      u8 pad_112c[0x114c - 0x112c];
-      TORPEDOPACKET_s *torpedo_114c_; // 0x114c
-      u8 pad_1150_[0x1160 - 0x1150];
+      u8 pad_112c[0x1160 - 0x112c];
       void *f1160; // 0x1160
       u8 pad_1164[0x130c - 0x1164];
       u32 pad130c : 19; // 0x130c:0
@@ -1418,21 +1400,13 @@ struct GameObject_s {
     };
     struct {
       u8 pad_b98_______[0x112c - 0xb98];
-      struct GAMEPAD_s *b_112c; // 0x112c
-    };
-    struct {
-      u8 pad_b98________[0x112c - 0xb98];
-      GAMEPAD_s *p112c_112c_; // 0x112c
-    };
-    struct {
-      u8 pad_b98_________[0x112c - 0xb98];
       struct {
     char pad[0x28];
     f32 f28;
   } *p112c_112c__; // 0x112c
     };
     struct {
-      u8 pad_b98__________[0x112c - 0xb98];
+      u8 pad_b98________[0x112c - 0xb98];
       struct {
     char pad0[0x28];
     f32 input_magnitude;

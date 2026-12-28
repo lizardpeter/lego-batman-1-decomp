@@ -82,21 +82,21 @@ struct EntryList00632630 {
 
 // FUNCTION: LEGOBATMAN 0x00632110
 void FUN_00632110(WORLDINFO_s *w) {
-  w->sys_528c = 0;
+  w->rails = 0;
   if ((u8)w->p12c_12c[0x11b] > 0) {
-    w->sys_528c = (PunchRails *)GameBufferAlloc((variptr_u *)w->buf104_104_,
+    w->rails = (PunchRails *)GameBufferAlloc((variptr_u *)w->buf104_104_,
                                                  (variptr_u *)w->buf108, 8);
-    w->sys_528c->count = 0;
-    w->sys_528c->count_4 = (u8)w->p12c_12c[0x11b];
-    w->sys_528c->forces = (char *)GameBufferAlloc(
-        (variptr_u *)w->buf104_104_, (variptr_u *)w->buf108, w->sys_528c->count_4 * 0xa84);
-    for (i32 i = 0; i < w->sys_528c->count_4; i++) {
-      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa64) = -1;
-      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa68) = -1;
-      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa6c) = -1;
-      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa64) = -1;
-      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa68) = -1;
-      *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa6c) = -1;
+    w->rails->count = 0;
+    w->rails->count_4 = (u8)w->p12c_12c[0x11b];
+    w->rails->forces = (char *)GameBufferAlloc(
+        (variptr_u *)w->buf104_104_, (variptr_u *)w->buf108, w->rails->count_4 * 0xa84);
+    for (i32 i = 0; i < w->rails->count_4; i++) {
+      *(i32 *)(w->rails->forces + i * 0xa84 + 0xa64) = -1;
+      *(i32 *)(w->rails->forces + i * 0xa84 + 0xa68) = -1;
+      *(i32 *)(w->rails->forces + i * 0xa84 + 0xa6c) = -1;
+      *(i32 *)(w->rails->forces + i * 0xa84 + 0xa64) = -1;
+      *(i32 *)(w->rails->forces + i * 0xa84 + 0xa68) = -1;
+      *(i32 *)(w->rails->forces + i * 0xa84 + 0xa6c) = -1;
     }
   }
 }

@@ -2256,7 +2256,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
     scene_object = (CutDrawObject *)instance->model;
     model = scene_object->character_model;
   }
-  NUHGOBJ_EVAL *hierarchy = model->hierarchy_4__;
+  NUHGOBJ_EVAL *hierarchy = model->hierarchy_4_;
   if (hierarchy == NULL) {
     return;
   }
@@ -2299,7 +2299,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
             } else if ((object->suit->flags & 2) != 0) {
               if (g_unk00966470 != -1) {
                 extra_id = ((ItemTable *)g_itemTable)
-                               ->items_0__[g_unk00966470]
+                               ->items_0[g_unk00966470]
                                .model_id;
               }
             }
@@ -2448,7 +2448,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
       instance->frame_b += FRAMETIME * 60.0f * animation_rate;
       if (instance->frame_b > end_frame) {
         PTH_Tab_s *animation_info =
-            model->animation_configs_8[current_animation];
+            model->animation_configs[current_animation];
         if ((animation_info->flags & 2) != 0) {
           instance->frame_b = instance->frame_b - end_frame + 1.0f;
         } else {
@@ -2488,7 +2488,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
     instance->frame_a += FRAMETIME * 60.0f * animation_rate;
     if (instance->frame_a > end_frame) {
       PTH_Tab_s *animation_info =
-          model->animation_configs_8[current_animation];
+          model->animation_configs[current_animation];
       if ((animation_info->flags & 2) != 0) {
         instance->frame_a = instance->frame_a - end_frame + 1.0f;
       } else {
@@ -2682,7 +2682,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
       i32 count = ((GAMECHARACTERDATA_s *)GCDataList)[extra_id].make_layer_list_0(
           extra_model, render_indices, layer_mask);
       if (count > 0) {
-        NuHGobjRndr((NUHGOBJ_EVAL *)extra_model->hierarchy_4__, &world_matrix,
+        NuHGobjRndr((NUHGOBJ_EVAL *)extra_model->hierarchy_4_, &world_matrix,
                     count, render_indices);
       }
     }

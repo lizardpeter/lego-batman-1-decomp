@@ -325,10 +325,7 @@ struct Unk5f4e00Seek;
 struct PLAYERITEMTYPE_s;
 struct PLAYERITEM_s {
   NULISTLNK link; // 0x0
-  union {
-    PLAYERITEMTYPE_s *type; // 0x8
-    PLAYERITEMTYPE_s *type_8; // 0x8
-  };
+  PLAYERITEMTYPE_s *type; // 0x8
   union {
     nuvec_s pos; // 0xc
     u32 fc; // 0xc

@@ -318,11 +318,11 @@ void FUN_00431190(Sys004316f0 *l) {
 Sys004316f0 *Unk004316f0(WORLDINFO_s *o, variptr_u *buf, variptr_u *buf_end,
                          u32 count) {
   if (o && buf && buf_end && count > 0) {
-    o->sys_5300 = (Sys004316f0 *)GameBufferAlloc(buf, buf_end, 8);
-    o->sys_5300->items = GameBufferAlloc(buf, buf_end, count * 0x48);
-    o->sys_5300->count = count;
+    o->f5300 = (Sys004316f0 *)GameBufferAlloc(buf, buf_end, 8);
+    o->f5300->items = GameBufferAlloc(buf, buf_end, count * 0x48);
+    o->f5300->count = count;
   }
-  return o->sys_5300;
+  return o->f5300;
 }
 
 // FUNCTION: LEGOBATMAN 0x00431770

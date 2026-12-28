@@ -29,19 +29,7 @@ struct APICHARSYS_s {
     };
     struct {
       u8 pad_0[0x18 - 0x0];
-      CHARACTERMODEL_s *models_18; // 0x18
-    };
-    struct {
-      u8 pad_0_[0x18 - 0x0];
       CHARACTERMODEL_s *chars; // 0x18
-    };
-    struct {
-      u8 pad_0__[0x18 - 0x0];
-      CHARACTERMODEL_s *entries; // 0x18
-    };
-    struct {
-      u8 pad_0___[0x18 - 0x0];
-      CHARACTERMODEL_s *entries_18; // 0x18
     };
   };
   union {
