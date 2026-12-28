@@ -209,14 +209,9 @@ void Collection_Init(void *a, void *b, Unk640420View *c, u16 count, f32 f) {
   }
 }
 
-struct APICHARDATA_s {
-  u8 pad0[4];
-  u32 model_flags; // 0x04
-  u8 pad8[0x48 - 8];
-};
 struct APICHARSYS_s {
   u8 pad0[0x20];
-  APICHARDATA_s *char_data; // 0x20
+  CHARACTERDATA_s *char_data; // 0x20
 };
 struct CHARACTERDATA_s;
 extern i32 CHARCOUNT;

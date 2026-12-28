@@ -45,8 +45,22 @@ struct AIPATHROUTE_s {   // size 0x28
 };
 
 struct AIPATHCNX_s {               // size 0x28
-  u32 traversal_flags[2]; // 0x0
-  u32 original_traversal_flags[2]; // 0x8
+  union {
+    u32 traversal_flags[2]; // 0x0
+    u32 cur0; // 0x0
+    struct {
+      u8 pad_0[0x4 - 0x0];
+      u32 cur1; // 0x4
+    };
+  };
+  union {
+    u32 original_traversal_flags[2]; // 0x8
+    u32 src0; // 0x8
+    struct {
+      u8 pad_8[0xc - 0x8];
+      u32 src1; // 0xc
+    };
+  };
   union {
     u8 node_indices[2]; // 0x10
     u8 node_index0; // 0x10
@@ -98,7 +112,8 @@ struct AIPATHNODE_s {          // size 0x5c
 };
 
 struct AIPATHNODE_s;
-struct AiMaskEntry;
+struct AIPATHCNX_s;
+struct Unk5e1f10Node;
 struct AIPATH_s {                   // size 0xa8
   char name[0x10]; // 0x0
   u8 node_count; // 0x10
@@ -130,11 +145,12 @@ struct AIPATH_s {                   // size 0xa8
     AIPATHNODE_s *nodes; // 0x7c
     u8 *nodes_7c; // 0x7c, stride 0x5c
     AIPATHNODE_s *entries; // 0x7c
+    Unk5e1f10Node *nodes_7c_; // 0x7c
   };
   union {
     AIPATHCNX_s *connections; // 0x80
     u8 *connections_80; // 0x80, stride 0x28, node indices at +0x10/+0x11
-    AiMaskEntry *entries_80; // 0x80
+    AIPATHCNX_s *entries_80; // 0x80
   };
   u8 **route_matrix; // 0x84
   union {
@@ -158,7 +174,7 @@ struct AIPATHSPECIALROUTE_s { // size 0x8
 struct AIPATH_s;
 struct AIPATH_s;
 struct AIPATHSPECIALROUTE_s;
-struct Unk5e1f10Tbl;
+struct AIPATH_s;
 struct AIPATHSYS_s {                    // size 0x10
   u8 path_count; // 0x0
   u8 pad_1[0x2 - 0x1];
@@ -173,7 +189,7 @@ struct AIPATHSYS_s {                    // size 0x10
     AIPATH_s *active_path; // 0x8
     AIPATH_s *inner; // 0x8
     char *current; // 0x8
-    Unk5e1f10Tbl *tbl; // 0x8
+    AIPATH_s *tbl; // 0x8
   };
   union {
     AIPATHSPECIALROUTE_s *special_routes; // 0xc

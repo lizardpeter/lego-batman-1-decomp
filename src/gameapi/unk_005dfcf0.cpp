@@ -1235,10 +1235,6 @@ struct Unk5e1f10Node {
   f32 f20;
   u8 pad24[0x5c - 0x24];
 };
-struct Unk5e1f10Tbl {
-  u8 pad0[0x7c];
-  Unk5e1f10Node *nodes;
-};
 struct Unk5e1f10Link {
   u8 pad0[0x10];
   u8 a10;
@@ -1269,7 +1265,7 @@ void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, i32 a,
   Unk5e1f10Node *nodes, *n1, *n0;
   Unk5e2220Entry *e;
   if (link != 0) {
-    nodes = world->ai->mid_21c->tbl->nodes;
+    nodes = world->ai->mid_21c->tbl->nodes_7c_;
     n0 = &nodes[link->a10];
     n1 = &nodes[link->a11];
     pos.x = (n1->f4 + n0->f4) * 0.5;

@@ -8292,6 +8292,7 @@ i32 Unk_InlineUser_jumping_unk(JObj *o, i32 a, i32 *b, i32 *c) {
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
 #include "../gameapi/characterdata_s.h"
+#include "../gameapi/pushcharacter.h"
 
 // GLOBAL: LEGOBATMAN 0x009cb09c
 static GameObject_s *ForceBackObj = NULL;
@@ -8310,12 +8311,6 @@ static i32 ForceBackType = 0;
 
 struct GameObject_s;
 
-struct MvInner {
-  char pad0[0x13c];
-  u8 b13c;
-  char pad13d[0x144 - 0x13d];
-  u32 f144;
-};
 struct GameObject_s;
 
 // FUNCTION: LEGOBATMAN 0x004c8d40
@@ -8324,8 +8319,8 @@ static u32 Move_CanGrab(GameObject_s *o, GameObject_s *a, GameObject_s *b) {
       o->b24c_24c == 0xff && !(o->flags140c & 0x80000000) &&
       CannotKill((GameObject_s *)o) == 0) {
     CHARACTERDATA_s *l = o->p54_54__________;
-    if ((l->model_flags & 0x4002010) == 0x10 && !(l->p24_24___->b13c & 0x40)) {
-      return ~(l->p24_24___->f144 >> 21) & 1;
+    if ((l->model_flags & 0x4002010) == 0x10 && !(l->p24_24___->f13c & 0x40)) {
+      return ~(l->p24_24___->flags_144 >> 21) & 1;
     }
   }
   return 0;
@@ -8479,7 +8474,6 @@ extern u16 g_unk00936490;
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/nu3d/nucamera.h"
 #include "movechardata.h"
-#include "../gameapi/pushcharacter.h"
 
 typedef numtx_s MoveMtx;
 struct MoveGameCam {
