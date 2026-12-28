@@ -12,7 +12,7 @@ struct Unk5e5a20Obj;
 struct Unk5e7600Ent;
 struct Unk5e7600Obj;
 struct Unk5e76b0Obj;
-struct Unk5e7900Obj;
+struct GameObject_s;
 struct WORLDINFO_s;
 struct nuvec_s;
 
@@ -29,4 +29,4 @@ i32 CollectMatching(Unk5e7600Obj *obj, Unk5e7600Ent *ents, i32 n, u32 mask,
                     i16 *out, i32 max);
 i32 FUN_005e76b0(Unk5e76b0Obj *o);
 i32 FUN_005e7810(Unk5e76b0Obj *o);
-i32 Unk_AnimState(Unk5e7900Obj *c, f32 *out);
+i32 Unk_AnimState(GameObject_s *c, f32 *out);

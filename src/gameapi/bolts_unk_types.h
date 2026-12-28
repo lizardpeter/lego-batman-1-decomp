@@ -18,6 +18,7 @@ struct BTSys_s {
   union {
     void (*stop_targeting)(struct BoltObj_s *, NUVEC *, i32); // 0xc
     void (*stop_targeting_c)(GameObject_s *object, nuvec_s *points, i32 a); // 0xc
+    void (*stop_targeting_c_)(void *object, nuvec_s *points, i32 a); // 0xc
   };
   union {
     void (*debris)(struct bolt_s *, NUVEC *, i32, NUVEC *, i32); // 0x10

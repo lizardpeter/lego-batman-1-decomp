@@ -713,7 +713,7 @@ void FUN_006158f0(WORLDINFO_s *world, DOOR_s *door, GameObject_s *object,
 }
 
 typedef struct MISSIONSYS_s MISSIONSYS;
-typedef struct MISSIONDATA_s MISSIONDATA;
+typedef struct MISSIONDATA_s MISSIONDATA_s;
 i32 NuPtInPoly(NUVEC *pnt, NUVEC *t0, NUVEC *t1, NUVEC *t2, NUPLANE *plane);
 
 typedef i32 (*DoorCheckCallback)(WORLDINFO_s *world, DOOR_s *door,

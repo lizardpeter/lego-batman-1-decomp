@@ -5,14 +5,14 @@
 
 struct GameObject_s;
 struct Unk4b5eb0View;
-struct Unk4b5ed0Obj;
+struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
 struct WORLDINFO_s;
 struct nuvec_s;
 
 i32 GetUnk4b5eb0Flag(Unk4b5eb0View *p);
-void GetUnk4b5ed0Pos(Unk4b5ed0Obj *obj, nuvec_s *out);
+void GetUnk4b5ed0Pos(GameObject_s *obj, nuvec_s *out);
 void FUN_004b5f50(WORLDINFO_s *world, GameObject_s *obj, nuvec_s *a, nuvec_s *b,
                   f32 prob);
 i32 FUN_004b6410(GameObject_s *a, GameObject_s *b, i32, i32);

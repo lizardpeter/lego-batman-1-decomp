@@ -1908,30 +1908,24 @@ struct CustItem00612c20 {
   i32 p14;
   char pad18[0xc];
 };
-struct CustOwner00612c20 {
-  char pad0[0x5294];
-  CustItem00612c20 *items[0xb];
-  i32 slots[0xb];
-  i32 f52ec;
-};
 extern i32 g_unk00acacf0;
 void FUN_00611640();
 
 // FUNCTION: LEGOBATMAN 0x00612c20
-void FUN_00612c20(CustOwner00612c20 *owner) {
+void FUN_00612c20(WORLDINFO_s *owner) {
   if (g_customiserInternal.data != NULL && (g_unk00acacf4 & 2)) {
     g_unk00acacf4 &= ~2;
     if (g_unk00acacf4 == 0) {
       FUN_00611640();
     }
     if (owner == NULL) {
-      owner = (CustOwner00612c20 *)g_unk00acacf0;
+      owner = (WORLDINFO_s *)g_unk00acacf0;
       if (owner == NULL) {
         return;
       }
     }
     for (i32 i = 0; i < 0xb; i++) {
-      CustItem00612c20 *it = owner->items[i];
+      CustItem00612c20 *it = owner->items_5294[i];
       if (it != NULL) {
         for (i32 j = 0;
              j < ((CustomiserData *)g_customiserInternal.data)->counts[i];

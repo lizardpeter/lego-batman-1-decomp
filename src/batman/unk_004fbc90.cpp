@@ -254,6 +254,7 @@ extern WORLDINFO_s *WORLD;
 #include "../gameapi/bolt_unk.h"
 #include "../gameapi/gameapi_types.h"
 #include "../gameapi/bolts_unk_types.h"
+#include "../gameapi/bolttypekw_s.h"
 
 // FUNCTION: LEGOBATMAN 0x004fc520
 static void FUN_004fc520(void *obj, void *pos, void *dir, u8 type) {
@@ -578,28 +579,18 @@ void *Unk_004fcca0(WORLDINFO_s *world, nuvec_s *pos, f32 radius,
 
 void FUN_006858d0(numtx_s *m, i32 angle, NUVEC *axis);
 
-struct BoltTypeKw_s {
-  union {
-    u8 pad0[0x20]; // 0x0
-    struct {
-      u8 pad_0[0x14 - 0x0];
-      f32 lifetime; // 0x14
-    };
-  };
-  f32 scale; // 0x20
-};
 
 float SeekLinearF(float current, float target, float step);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 u16 SeekRot(u16 current, u16 target, f32 rate);
-struct BoltTypeKw_s *BoltType_FindByName(char *name, struct BTWorld_s *world);
+struct BoltTypeKw_s *BoltType_FindByName(char *name, struct WORLDINFO_s *world);
 // GLOBAL: LEGOBATMAN 0x009450dc
 f32 g_unk009450dc = 10.0f;
 
 // FUNCTION: LEGOBATMAN 0x004fd180
 void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET *packet) {
   BoltTypeKw_s *type = (BoltTypeKw_s *)BoltType_FindByName(
-      *(char **)bolt, (struct BTWorld_s *)WORLD);
+      *(char **)bolt, (struct WORLDINFO_s *)WORLD);
   u16 target_y;
   u16 target_x;
   void *target;
@@ -666,7 +657,7 @@ void HomeNearestTorpTarget(bolt_s *bolt, TORPEDOPACKET *packet) {
       delta.y = height;
       NuVecNorm(&delta, &delta);
       FindAnglesXY(&delta, &target_x, &target_y);
-      seek = (f32)((NuCosApprox((i32)(bolt->time / type->lifetime * 16384.0 +
+      seek = (f32)((NuCosApprox((i32)(bolt->time / type->duration * 16384.0 +
                                       32768.0)) +
                     1.0) *
                    (bolt->time * 25.0));
@@ -973,8 +964,8 @@ int Unk_004fdf00(numtx_s *mtx) {
 }
 
 struct nuvec_s;
-struct BTWorld_s;
-BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
+struct WORLDINFO_s;
+BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 i32 RotDiff(u16 current, u16 target);
 i32 FUN_0073c990(f64 v);
 
@@ -1001,13 +992,13 @@ extern i32 g_unk00961c40;
 // GLOBAL: LEGOBATMAN 0x00961c44
 extern i32 g_unk00961c44;
 
-struct BoltSlotFind;
-BoltSlotFind *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
+struct bolt_s;
+bolt_s *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
 struct nupad_s;
 struct CHEAT_s;
 // GLOBAL: LEGOBATMAN 0x00961c0c
 extern i32 g_unk00961c0c;
-struct Owner004919b0;
+struct WORLDINFO_s;
 struct Entry004919b0 {
   char pad0[0x10];
   nuvec_s pos; // 0x10
@@ -1018,7 +1009,7 @@ struct Entry004919b0 {
   u8 flags; // 0x2d
   char pad2e[2];
 };
-Entry004919b0 *GizTorpMachine_FindNearest(Owner004919b0 *owner, nuvec_s *pos,
+Entry004919b0 *GizTorpMachine_FindNearest(WORLDINFO_s *owner, nuvec_s *pos,
                                           f32 *out_dist);
 // GLOBAL: LEGOBATMAN 0x0093e824
 extern f32 g_unk0093e824;
@@ -1178,7 +1169,7 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
     obj->packet_114c->pickup_state = 0;
   } else if (obj->packet_114c->count < maximum && (obj->f54_54_54->f24[0x144] & 4) != 0) {
     Entry004919b0 *machine = GizTorpMachine_FindNearest(
-        (Owner004919b0 *)WORLD, &obj->v80, &distance);
+        (WORLDINFO_s *)WORLD, &obj->v80, &distance);
     if (machine != NULL && (machine->flags & 1) != 0 &&
         (machine->type == 0 ||
          (machine->type == 1 && (obj->f54_54_54->f4 & 4) == 0) ||
@@ -1210,18 +1201,18 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
   }
   BoltTypeKw_s *type;
   if (obj->s1600 >= 0) {
-    type = BoltType_FindByID(obj->s1600, (BTWorld_s *)WORLD);
+    type = BoltType_FindByID(obj->s1600, (WORLDINFO_s *)WORLD);
   } else if (WORLD != 0 && WORLD->area != 0 &&
              (*((u8 *)WORLD->area + 0x7c) & 4) != 0) {
-    type = BoltType_FindByID(g_unk00961c0c, (BTWorld_s *)WORLD);
+    type = BoltType_FindByID(g_unk00961c0c, (WORLDINFO_s *)WORLD);
   } else if (obj->s15b0 == g_unk009364c0) {
-    type = BoltType_FindByID(g_unk00961c38, (BTWorld_s *)WORLD);
+    type = BoltType_FindByID(g_unk00961c38, (WORLDINFO_s *)WORLD);
   } else if (obj->s15b0 == g_unk00936474) {
-    type = BoltType_FindByID(g_unk00961c3c, (BTWorld_s *)WORLD);
+    type = BoltType_FindByID(g_unk00961c3c, (WORLDINFO_s *)WORLD);
   } else if (obj->s15b0 == g_unk0093648c) {
-    type = BoltType_FindByID(g_unk00961c40, (BTWorld_s *)WORLD);
+    type = BoltType_FindByID(g_unk00961c40, (WORLDINFO_s *)WORLD);
   } else if (obj->s15b0 == g_unk009364c4 || obj->s15b0 == g_unk00936548) {
-    type = BoltType_FindByID(g_unk00961c44, (BTWorld_s *)WORLD);
+    type = BoltType_FindByID(g_unk00961c44, (WORLDINFO_s *)WORLD);
   } else {
     return;
   }
@@ -1361,7 +1352,7 @@ void Unk_004fecd0(Unk004fecd0Obj *obj) {
     } else {
       id = g_unk00961c34;
     }
-    bolt = BoltType_FindByID(id, (BTWorld_s *)WORLD);
+    bolt = BoltType_FindByID(id, (WORLDINFO_s *)WORLD);
     scale = bolt ? bolt->scale : 1.0f;
     NuMtxPreScaleU(&matrix, scale);
     if (WORLD->lev_objs[0x68].active && obj->f15b0 == g_unk009364c0) {

@@ -149,61 +149,13 @@ void CNuConsole::SendWarning(char *fmt, ...) {
     NuFileWriteString((i32)output, g_error_msg);
 }
 
-// TCS layout, from saga-pc nu2api/nuerror_gen.h
-typedef struct PC_NATIVE_DEBUG_VERTEX { // size 0x14
-  f32 x;                                // 0x00
-  f32 y;                                // 0x04
-  f32 z;                                // 0x08
-  f32 w;                                // 0x0c
-  u32 colour;                           // 0x10
-} PC_NATIVE_DEBUG_VERTEX;
 
-// TCS layout, from saga-pc nu2api/nuerror_gen.h
-typedef struct PC_NATIVE_DEBUG_HEADER { // size 0xa4
-  i32 first;                            // 0x00
-  i32 second;                           // 0x04
-  i32 third;                            // 0x08
-  i32 font_size;                        // 0x0c
-  char label[128];                      // 0x10
-  u32 shadow_colour;                    // 0x90
-  u32 face_colour;                      // 0x94
-  u32 high_colour;                      // 0x98
-  u32 low_colour;                       // 0x9c
-  u32 inner_colour;                     // 0xa0
-} PC_NATIVE_DEBUG_HEADER;
 
-// TCS layout, from saga-pc nu2api/nuerror_gen.h
-typedef struct PC_NATIVE_DEBUG_STATE {    // size 0x508
-  u8 initialised;                         // 0x000
-  u8 enabled;                             // 0x001
-  u8 unknown_002[2];                      // 0x002
-  i32 cursor_x;                           // 0x004
-  i32 cursor_y;                           // 0x008
-  i32 line_count;                         // 0x00c
-  PC_NATIVE_DEBUG_HEADER header;          // 0x010
-  PC_NATIVE_DEBUG_HEADER *current_header; // 0x0b4
-  f32 top;                                // 0x0b8
-  f32 left;                               // 0x0bc
-  f32 right;                              // 0x0c0
-  f32 bottom;                             // 0x0c4
-  PC_NATIVE_DEBUG_VERTEX vertices[54];    // 0x0c8
-  i32 log_file;                           // 0x500
-  u8 write_log;                           // 0x504
-  u8 unknown_505[3];                      // 0x505
-#ifdef __cplusplus
-  void InitializeHeader();
-  void UpdateGeometry();
-  void Initialize();
-  void Shutdown();
-  PC_NATIVE_DEBUG_STATE *DebugState();
-  void SetDebugEnabled(u8 value);
-#endif
-} PC_NATIVE_DEBUG_STATE;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nudebug_pc.cpp
 // FUNCTION: LEGOBATMAN 0x0052e820
-extern "C" void PCNativeDebugPrintAt(PC_NATIVE_DEBUG_STATE *state, i32 x, i32 y,
+extern "C" void PCNativeDebugPrintAt(CNuConsole *state, i32 x, i32 y,
                                      u32 colour, const char *format, ...) {
   va_list arguments;
   if (format != NULL) {
@@ -216,7 +168,7 @@ extern "C" void PCNativeDebugPrintAt(PC_NATIVE_DEBUG_STATE *state, i32 x, i32 y,
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc nu2api/nudebug_pc.cpp
 // FUNCTION: LEGOBATMAN 0x0052e840
-extern "C" void PCNativeDebugFormat(PC_NATIVE_DEBUG_STATE *state,
+extern "C" void PCNativeDebugFormat(CNuConsole *state,
                                     const char *format, ...) {
   va_list arguments;
   if (format != NULL) {
@@ -282,14 +234,14 @@ static void DebugPoint(PC_NATIVE_DEBUG_VERTEX *vertex, f32 x, f32 y) {
 
 // FUNCTION: LEGOBATMAN 0x0052e8e0
 void CNuConsole::FUN_0052e8e0() {
-  PC_NATIVE_DEBUG_STATE *self = (PC_NATIVE_DEBUG_STATE *)this;
+  CNuConsole *self = (CNuConsole *)this;
   PC_NATIVE_DEBUG_VERTEX *vertex = self->vertices;
-  DEBUG_RECT(&vertex[0], self->left + 1, self->top + 1, self->right,
-             self->bottom);
-  DEBUG_RECT(&vertex[6], self->left, self->top, self->right - 1,
-             self->bottom - 1);
-  DEBUG_RECT(&vertex[12], self->left + 1, self->top + 1, self->right - 1,
-             self->bottom - 1);
+  DEBUG_RECT(&vertex[0], self->fbc + 1, self->fb8 + 1, self->fc0,
+             self->fc4);
+  DEBUG_RECT(&vertex[6], self->fbc, self->fb8, self->fc0 - 1,
+             self->fc4 - 1);
+  DEBUG_RECT(&vertex[12], self->fbc + 1, self->fb8 + 1, self->fc0 - 1,
+             self->fc4 - 1);
   for (i32 i = 0; i < 6; i++) {
     self->vertices[i].colour = self->current_header->low_colour;
   }
@@ -299,12 +251,12 @@ void CNuConsole::FUN_0052e8e0() {
   for (i32 i = 12; i < 18; i++) {
     self->vertices[i].colour = self->current_header->face_colour;
   }
-  DEBUG_RECT(&vertex[18], self->left + 5, self->top + 15, (self->right - 5) - 1,
-             (self->bottom - 40) - 1);
-  DEBUG_RECT(&vertex[24], (self->left + 5) + 1, (self->top + 15) + 1,
-             self->right - 5, self->bottom - 40);
-  DEBUG_RECT(&vertex[30], (self->left + 5) + 1, (self->top + 15) + 1,
-             (self->right - 5) - 1, (self->bottom - 40) - 1);
+  DEBUG_RECT(&vertex[18], self->fbc + 5, self->fb8 + 15, (self->fc0 - 5) - 1,
+             (self->fc4 - 40) - 1);
+  DEBUG_RECT(&vertex[24], (self->fbc + 5) + 1, (self->fb8 + 15) + 1,
+             self->fc0 - 5, self->fc4 - 40);
+  DEBUG_RECT(&vertex[30], (self->fbc + 5) + 1, (self->fb8 + 15) + 1,
+             (self->fc0 - 5) - 1, (self->fc4 - 40) - 1);
   for (i32 i = 18; i < 24; i++) {
     self->vertices[i].colour = self->current_header->low_colour;
   }
@@ -314,12 +266,12 @@ void CNuConsole::FUN_0052e8e0() {
   for (i32 i = 30; i < 36; i++) {
     self->vertices[i].colour = self->current_header->inner_colour;
   }
-  DEBUG_RECT(&vertex[36], (self->left + 5) + 1, (self->bottom - 35) + 1,
-             self->right - 5, self->bottom - 5);
-  DEBUG_RECT(&vertex[42], self->left + 5, self->bottom - 35,
-             (self->right - 5) - 1, (self->bottom - 5) - 1);
-  DEBUG_RECT(&vertex[48], (self->left + 5) + 1, (self->bottom - 35) + 1,
-             (self->right - 5) - 1, (self->bottom - 5) - 1);
+  DEBUG_RECT(&vertex[36], (self->fbc + 5) + 1, (self->fc4 - 35) + 1,
+             self->fc0 - 5, self->fc4 - 5);
+  DEBUG_RECT(&vertex[42], self->fbc + 5, self->fc4 - 35,
+             (self->fc0 - 5) - 1, (self->fc4 - 5) - 1);
+  DEBUG_RECT(&vertex[48], (self->fbc + 5) + 1, (self->fc4 - 35) + 1,
+             (self->fc0 - 5) - 1, (self->fc4 - 5) - 1);
   for (i32 i = 36; i < 42; i++) {
     self->vertices[i].colour = self->current_header->high_colour;
   }

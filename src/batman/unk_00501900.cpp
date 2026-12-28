@@ -51,9 +51,15 @@ struct Unk00501a40Obj {
   char pad[0xd8];
   void *f_d8;
 };
-struct Unk00501a40World {
-  char pad[0x2b0c];
-  void *gizmoSys;
+struct WORLDINFO_s {
+  union {
+    char pad0[0x47b4]; // 0x0
+    struct {
+      u8 pad_0[0x2b0c - 0x0];
+      void *gizmoSys; // 0x2b0c
+    };
+  };
+  struct GIZOBSTACLESYS_s *giz_obstacle_sys; // 0x47b4
 };
 struct GameObject_s;
 struct WORLDINFO_s;
@@ -73,15 +79,15 @@ void Cathedral_A_Reset(WORLDINFO_s *world) {
   NuSpecialSetVisibility(LevHSpecial, 0);
   ((GIZMO_s **)&g_unk009ca180.f_0_2)[0] =
       (GIZMO_s *)GizmoFindByName(
-          (GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
+          (GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
           blowup_gizmotype_id, "Police_van31");
   ((GIZMO_s **)&g_unk009ca180.f_0_2)[1] =
       (GIZMO_s *)GizmoFindByName(
-          (GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
+          (GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
           blowup_gizmotype_id, "Police_van32");
   for (i32 i = 0; i < 2; i++) {
     if (((GIZMO_s **)&g_unk009ca180.f_0_2)[i] != 0) {
-      GizmoActivate((GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
+      GizmoActivate((GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
                     (GIZMO_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i],
                     0, 1);
     }
@@ -100,7 +106,7 @@ void Unk00501a40(Unk00501a40Obj *obj, i32) {
   for (i32 i = 0; i < 2; i++) {
     if (((GIZMO_s **)&g_unk009ca180.f_0_2)[i] != 0 &&
         ((GIZMO_s **)&g_unk009ca180.f_0_2)[i]->object == v) {
-      GizmoActivate((GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
+      GizmoActivate((GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmoSys,
                     (GIZMO_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i],
                     1, 1);
       GizmoBlowupBlowup(
@@ -131,10 +137,6 @@ void Cathedral_A_Draw(WORLDINFO_s *world) {
 // FUNCTION: LEGOBATMAN 0x00501b70
 void Unk_00501b70(void) {}
 
-struct WORLDINFO_s {
-  char pad0[0x47b4];
-  struct GIZOBSTACLESYS_s *giz_obstacle_sys; // 0x47b4
-};
 
 // FUNCTION: LEGOBATMAN 0x00501b80
 void Cathedral_C_Reset(WORLDINFO_s *world) {

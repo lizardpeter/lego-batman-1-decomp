@@ -384,11 +384,11 @@ void Players_Init() {
 
 // GLOBAL: LEGOBATMAN 0x009cac1c
 extern i32 g_unk009cac1c;
-struct Slot006a7200;
+struct AIGROUP_s;
 struct AIGROUP_s;
 struct APIOBJECT_s;
 typedef struct APIOBJECT_s APIOBJECT;
-Slot006a7200 *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c);
+AIGROUP_s *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c);
 void AddToAIGroup(AIGROUP_s *group, APIOBJECT_s *object);
 
 // FUNCTION: LEGOBATMAN 0x0042d990
@@ -400,7 +400,7 @@ void InitAICreatures(AISYS_s *system_) {
   }
   for (i32 i = 0; i < system->creature_count; ++i) {
     AICREATURE_s *creature = &system->creatures[i];
-    Slot006a7200 *group = 0;
+    AIGROUP_s *group = 0;
     for (i32 member = 0; member < creature->count; ++member) {
       if (((u64)creature->active_mask_58 & ((u64)1 << member)) == 0) {
         continue;
@@ -569,13 +569,19 @@ struct Unk42e480 {
   char kind;
 };
 
-struct Unk42def0Fl {
-  char pad0[0xbc];
-  f32 f_bc;
+struct Unk42def0Fl148 {
+  union {
+    char pad0[0x148]; // 0x0
+    struct {
+      u8 pad_0[0xbc - 0x0];
+      f32 f_bc; // 0xbc
+    };
+  };
+  u32 flags148; // 0x148
 };
 struct Unk42def0Mid {
   char pad0[0x24];
-  Unk42def0Fl *p24;
+  Unk42def0Fl148 *p24;
 };
 struct Unk42def0B {
   char pad0[0x54];
@@ -752,10 +758,6 @@ f32 FUN_0042e480(Unk42e480 *o) {
   return 1.0f;
 }
 
-struct Unk42def0Fl148 {
-  char pad0[0x148];
-  u32 flags148;
-};
 #include "../gameapi/timer_unk.h"
 struct MENU_s;
 struct Unk486120View;

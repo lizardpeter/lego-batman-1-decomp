@@ -7,6 +7,7 @@
 
 struct Unk5e9370Inner;
 struct GameObject_s;
+struct BoltHitOwner;
 typedef struct bolt_s {        // size 0x138
   union {
     struct BoltTypeKw_s *type; // 0x0
@@ -17,6 +18,8 @@ typedef struct bolt_s {        // size 0x138
     char *owner_4; // 0x4
     Unk5e9370Inner *inner; // 0x4
     GameObject_s *owner_4_; // 0x4
+    BoltHitOwner *owner_4__; // 0x4
+    void *owner_4___; // 0x4
   };
   NUMTX orientation; // 0x8
   NUMTX effect_orientation; // 0x48
@@ -52,7 +55,10 @@ typedef struct bolt_s {        // size 0x138
   u32 hit_flags; // 0xf8
   u16 surface_x_rotation; // 0xfc
   u16 surface_z_rotation; // 0xfe
-  i16 hit_platform; // 0x100
+  union {
+    i16 hit_platform; // 0x100
+    u16 platform_id; // 0x100
+  };
   u8 active; // 0x102
   u8 type_id; // 0x103
   u8 drawn; // 0x104

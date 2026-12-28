@@ -1010,7 +1010,7 @@ struct PlayerCoinPacket_004de8f0 {
 };
 struct GameObject_s;
 struct IconDrawName;
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 struct MISSIONSYS;
 struct WORLDINFO_s;
 i32 Arcade_GetMode(u32 *flags);
@@ -1340,7 +1340,7 @@ void FUN_004de8f0(i32 paused) {
         FUN_004dda50(0.0f, y, g_unk00ab0854 != 0 ? maximum : g_unk00ab086c,
                      maximum, 1.0f, BuildUpScale, 1.0f, 0);
       }
-      if (SuperStory == 0 && (MISSIONDATA *)Mission_Active(NULL) == NULL &&
+      if (SuperStory == 0 && (MISSIONDATA_s *)Mission_Active(NULL) == NULL &&
           Arcade == 0 &&
           ((((WorldView04de700 *)WORLD)->f130->flags & 0x10) != 0 ||
            ((((WorldView04de700 *)WORLD)->f12c->flags & 0x200) != 0 &&
@@ -1353,7 +1353,7 @@ void FUN_004de8f0(i32 paused) {
         }
       }
       if (SuperStory == 0 && ChallengeMode == 0 &&
-          (MISSIONDATA *)Mission_Active(NULL) == NULL && Arcade == 0 &&
+          (MISSIONDATA_s *)Mission_Active(NULL) == NULL && Arcade == 0 &&
           (((WorldView04de700 *)WORLD)->f130->flags & 0x10) != 0 &&
           (g_unkaca420 == 2 ||
            ((Unk4dbe70Save *)((char *)Game_))
@@ -2100,7 +2100,7 @@ void DrawPanel(void) {
                        NuSinApprox((i32)(statstime * 16384.0)) +
                    g_unk0094380c,
                1.0f, 0.6f, 0.6f, 0.6f, 0, 255, 191, 0);
-      } else if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
+      } else if ((MISSIONDATA_s *)Mission_Active(NULL) != NULL) {
         y = (STATSPOSY - g_unk0094380c) *
                 NuSinApprox((i32)(statstime * 16384.0)) +
             g_unk0094380c;

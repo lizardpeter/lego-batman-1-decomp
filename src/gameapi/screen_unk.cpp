@@ -485,11 +485,6 @@ static void *GameFogSet;
 // GLOBAL: LEGOBATMAN 0x00a97bf0
 static f32 GameFogTime;
 
-struct Unk005a46b0Obj {
-  char pad0[0x53b8];
-  i32 count;
-  char *specials;
-};
 
 struct Unk005a4620Obj {
   char pad0[0x104];
@@ -525,10 +520,10 @@ void Unk_LoadSpecials(Unk005a4620Obj *obj, i32 arg) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005a46b0
-void HideAllSpecials(Unk005a46b0Obj *obj) {
-  if (obj->specials != 0) {
-    for (i32 i = 0; i < obj->count; i++) {
-      NuSpecialSetVisibility(obj->specials + i * 12, 0);
+void HideAllSpecials(WORLDINFO_s *obj) {
+  if (obj->specials_53bc != 0) {
+    for (i32 i = 0; i < obj->count_53b8; i++) {
+      NuSpecialSetVisibility(obj->specials_53bc + i * 12, 0);
     }
   }
 }

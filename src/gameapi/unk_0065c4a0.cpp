@@ -469,7 +469,7 @@ void FUN_0065cc60(char *o) {
           *(f32 *)(o + 0x6c) = g_unk00ad1dbc;
         *(u32 *)(o + 0x1310) |= 0x8000;
         O65_DEBRIS(hang ? g_unk009665f0 : g_unk009665f8);
-        FUN_00439bf0((SplashObjView *)o, (nuvec_s *)(o + 0x80), 1);
+        FUN_00439bf0((GameObject_s *)o, (nuvec_s *)(o + 0x80), 1);
         if (g_unk00ad1dc0 != 0 && g_unk00ad1dc0(o) != 0)
           *(u32 *)(o + 0x9e4) |= 0x40000;
       } else {

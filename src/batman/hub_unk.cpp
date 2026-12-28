@@ -75,6 +75,7 @@
 #include "unk_0051e910_api.h"
 #include "worldinfo_unk.h"
 #include "worldmap.h"
+#include "../gameapi/hubareainfo_unk_types.h"
 #include <stddef.h>
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -966,7 +967,7 @@ static void Hub_MakeFreePlayList(i32 first_model, i32 second_model) {
   }
 }
 
-struct HUBAREAINFO;
+struct HUBAREAINFO_s;
 i32 HubMiniKitArea;
 i32 g_unk009c96f4;
 
@@ -1637,7 +1638,7 @@ static i32 Unk_004961e0(i32 idx, HubMkWorld *w) {
     return 0;
   }
   HubMiniKit *kit = &((HubMiniKit *)w->area_entries)[idx];
-  HUBAREAINFO *info = (HUBAREAINFO *)HubAreaInfo_FindFromAreaIndex(idx);
+  HUBAREAINFO_s *info = (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(idx);
   const f32 bottom = *(f32 *)((*(char **)&CDataList) + id * 0x48 + 0x34);
   const f32 top = *(f32 *)((*(char **)&CDataList) + id * 0x48 + 0x38);
   const f32 radius = *(f32 *)((*(char **)&CDataList) + id * 0x48 + 0x30);
@@ -1667,8 +1668,8 @@ i32 Unk_004963e0(void) {
   if (g_unk009c9130 != 0) {
     return g_unk009c96f4;
   }
-  HUBAREAINFO *info =
-      (HUBAREAINFO *)HubAreaInfo_FindFromAreaIndex(HubMiniKitArea);
+  HUBAREAINFO_s *info =
+      (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(HubMiniKitArea);
   if (info) {
     return *(i32 *)((char *)info + 0x3c);
   }
@@ -2349,12 +2350,6 @@ struct Hub4988f0Inner {
   u8 count;   // 0x19
   u8 episode; // 0x1a
 };
-struct Hub4988f0Obj {
-  char pad0[0x15];
-  u8 cursor; // 0x15
-  char pad16[2];
-  Hub4988f0Inner *inner; // 0x18
-};
 i32 Episode_CountOpenAreas(i32 episode, i32 area);
 void MakeMenuPacket();
 struct HUBEPISODEINFO_s;
@@ -2411,10 +2406,10 @@ i32 Unk_00498890(HINT *hint) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004988f0
-void Unk_004988f0(Hub4988f0Obj *obj) {
+void Unk_004988f0(HUBEPISODEINFO_s *obj) {
   if (obj && obj->inner && Episode_CountOpenAreas(obj->inner->episode, -1)) {
     MakeMenuPacket();
-    (*(Hub4988f0Obj **)&g_unk00acb6c8) = obj;
+    (*(HUBEPISODEINFO_s **)&g_unk00acb6c8) = obj;
     NewMenuBatte(0x10, -1, -1);
     Hint_CancelCurrent();
   }
@@ -2597,7 +2592,7 @@ AREADATA_s *g_unk009c9768;
 void Unk_00499220(void) {
   g_unk009c9764 = 0.0f;
   if (g_unk009c5870 != 0) {
-    ((Hub4988f0Obj *)g_unk00acb6c8)->cursor = 0;
+    ((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor = 0;
   } else {
     g_unk009c9768 = 0;
   }
@@ -2701,14 +2696,14 @@ void Unk_00499250(void) {
       FUN_00496b60(g_unk009c98d0, g_unk009c9768->index, -1);
     }
   } else {
-    f32 y = (f32)(0.0 - (((Hub4988f0Obj *)g_unk00acb6c8)->inner->count - 1) *
+    f32 y = (f32)(0.0 - (((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner->count - 1) *
                             -0.20000000298023224 * 0.5);
-    for (i32 i = 0; i < ((Hub4988f0Obj *)g_unk00acb6c8)->inner->count;
+    for (i32 i = 0; i < ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner->count;
          i++, y = (f32)(y - 0.20000000298023224)) {
       i32 red;
       i32 green;
       i32 blue;
-      if (((Hub4988f0Obj *)g_unk00acb6c8)->cursor == i) {
+      if (((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor == i) {
         if (menu_flash != 0) {
           red = MENUFLASH0R;
           green = MENUFLASH0G;
@@ -2731,7 +2726,7 @@ void Unk_00499250(void) {
         green = MENUENTRYG;
         blue = MENUENTRYB;
       }
-      i32 a = ((Hub4988f0Obj *)g_unk00acb6c8)->inner->areas[i];
+      i32 a = ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner->areas[i];
       i32 id = *(i16 *)(((HubFreeArea *)((char *)ADataList))[a].pad0 + 0x78);
       char *text =
           (id != -1 && TTab[id] != 0)
@@ -3003,13 +2998,13 @@ i32 Unk_00499e60(i32 area) {
 
 // FUNCTION: LEGOBATMAN 0x00499e80
 i32 Hub_GetAreaValue(i32 area) {
-  HUBAREAINFO *info;
+  HUBAREAINFO_s *info;
   i32 flags;
   i32 bit;
   if (((HubAreaSaveView *)Game_AreaSave)[area].flags7 & 4) {
     return 10;
   }
-  info = (HUBAREAINFO *)HubAreaInfo_FindFromAreaIndex(area);
+  info = (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(area);
   if (info != NULL) {
     flags = *(i32 *)(*(char **)((char *)info + 0x20) + 0x7c);
     bit = flags & 4;
@@ -3398,11 +3393,11 @@ void HubDrawBonusModeMenu(i32 selected, f32 alpha) {
     NuStrCpy(text[1], TTab[g_unk009cd744]);
     NuStrCpy(text[2], TTab[g_unk009cd748]);
     const i32 character_area =
-        FUN_00648d80((Unk00648d80Obj *)(*(char **)&(*(char **)&EDataList) +
+        FUN_00648d80((EDATA_s *)(*(char **)&(*(char **)&EDataList) +
                                         g_unk009c9088 * 0x20),
                      5, 4);
     const i32 vehicle_area =
-        FUN_00648d80((Unk00648d80Obj *)(*(char **)&(*(char **)&EDataList) +
+        FUN_00648d80((EDATA_s *)(*(char **)&(*(char **)&EDataList) +
                                         g_unk009c9088 * 0x20),
                      5, 5);
     if (character_area != -1) {
@@ -3639,10 +3634,10 @@ static void HubDrawBonusStats(f32 alpha, i32 area, i32 episode, i32 mode) {
   }
   const i32 opacity = (i32)(alpha * 128.0);
   const i32 character_area = FUN_00648d80(
-      (Unk00648d80Obj *)(*(char **)&(*(char **)&EDataList) + episode * 0x20), 5,
+      (EDATA_s *)(*(char **)&(*(char **)&EDataList) + episode * 0x20), 5,
       4);
   const i32 vehicle_area = FUN_00648d80(
-      (Unk00648d80Obj *)(*(char **)&(*(char **)&EDataList) + episode * 0x20), 5,
+      (EDATA_s *)(*(char **)&(*(char **)&EDataList) + episode * 0x20), 5,
       5);
   SmartTextEx(TTab[-1], 0.0f, HubEpisodeSubtitleY, 1.0f, HubEpisodeSubtitleSize,
               HubEpisodeSubtitleSize, HubEpisodeSubtitleSize, 0, HubEpisodeRed,
@@ -4468,7 +4463,7 @@ void Hub_UpdateMiniKits(WORLDINFO_s *wi) {
     if (count[i] > pieces->piece_count) {
       count[i] = pieces->piece_count;
     }
-    HUBAREAINFO *info = (HUBAREAINFO *)HubAreaInfo_FindFromAreaIndex(i);
+    HUBAREAINFO_s *info = (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(i);
     const i32 visible = count[i];
     if (visible == 0xf && info != 0 && *(i32 *)((char *)info + 0x38) != 0) {
       ((u8 *)Game_AreaSave)[i * 12 + 2] = 1;
@@ -4735,7 +4730,7 @@ void Hub_DrawMiniKits(WORLDINFO_s *wi) {
         ((AREADATA *)((char *)ADataList))[area].minikit_id == -1) {
       continue;
     }
-    HUBAREAINFO *info = (HUBAREAINFO *)HubAreaInfo_FindFromAreaIndex(area);
+    HUBAREAINFO_s *info = (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(area);
     kit = &((HubMiniKit *)world->area_entries)[area];
     NUVEC position;
     if (g_unk009c9130 != 0) {
@@ -5807,11 +5802,11 @@ void Hub_Update(WORLDINFO_s *world) {
   }
   if (g_unk009c9114 != 0) {
     g_unk009c9114->f28 = -1.0f;
-    if (((Hub4988f0Obj *)g_unk00acb6c8) != 0 &&
-        ((Hub4988f0Obj *)g_unk00acb6c8)->inner != 0) {
+    if (((HUBEPISODEINFO_s *)g_unk00acb6c8) != 0 &&
+        ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner != 0) {
       if (GetMenuID() == 0x10 || MenuHasParentWithId(0x10)) {
         g_unk009c9114->f28 =
-            (f32)((Hub4988f0Obj *)g_unk00acb6c8)->inner->episode;
+            (f32)((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner->episode;
       }
     }
   }
@@ -5911,8 +5906,8 @@ void Hub_Update(WORLDINFO_s *world) {
   } else if (LevTime[1] > 0.0f) {
     LevTime[1] -= FRAMETIME;
   } else if (GetMenuID() == -1 && can) {
-    Hub4988f0Obj *nearest =
-        (Hub4988f0Obj *)HubEpisodeInfo_FindNearestMapToPlayers(can);
+    HUBEPISODEINFO_s *nearest =
+        (HUBEPISODEINFO_s *)HubEpisodeInfo_FindNearestMapToPlayers(can);
     Unk_004988f0(nearest);
   }
 
@@ -6327,7 +6322,7 @@ void Unk_004a1e10(void) {
         return;
       }
     } else {
-      Hub4988f0Inner *inner = ((Hub4988f0Obj *)g_unk00acb6c8)->inner;
+      Hub4988f0Inner *inner = ((HUBEPISODEINFO_s *)g_unk00acb6c8)->inner;
       i32 last = inner->count - 1;
       for (; i < 2 && enter == 0 && back == 0; i++) {
         if (HubFreePlayModel.active[i] != 0) {
@@ -6347,8 +6342,8 @@ void Unk_004a1e10(void) {
       if (enter != 0) {
         GameAudio_PlaySfx(0x43, NULL, 0, 0);
         last_hub_area =
-            ((Hub4988f0Obj *)g_unk00acb6c8)
-                ->inner->areas[((Hub4988f0Obj *)g_unk00acb6c8)->cursor];
+            ((HUBEPISODEINFO_s *)g_unk00acb6c8)
+                ->inner->areas[((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor];
         hub_new_level =
             *(i16 *)(((char *)ADataList) + last_hub_area * 0xbc + 0x60);
         hub_episode_time = 0.0f;
@@ -6363,17 +6358,17 @@ void Unk_004a1e10(void) {
         LevLock.f_1 = 1;
         return;
       }
-      u32 cur = ((Hub4988f0Obj *)g_unk00acb6c8)->cursor;
+      u32 cur = ((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor;
       if (left != 0) {
-        if (((Hub4988f0Obj *)g_unk00acb6c8)->cursor > 0) {
-          ((Hub4988f0Obj *)g_unk00acb6c8)->cursor--;
+        if (((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor > 0) {
+          ((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor--;
         }
       } else if (right != 0 && (i32)cur < last &&
                  *(u8 *)(((char *)Game_) + 0x77da +
                          inner->areas[cur + 1] * 12) != 0) {
-        ((Hub4988f0Obj *)g_unk00acb6c8)->cursor++;
+        ((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor++;
       }
-      if (((Hub4988f0Obj *)g_unk00acb6c8)->cursor != cur) {
+      if (((HUBEPISODEINFO_s *)g_unk00acb6c8)->cursor != cur) {
         GameAudio_PlaySfx(0x42, NULL, 0, 0);
       }
     }
@@ -6758,7 +6753,7 @@ void HubUpdateBonusMode(void) {
       case 1:
         if (g_unk009c9088 != -1) {
           const i32 area = FUN_00648d80(
-              (Unk00648d80Obj *)(*(char **)&(*(char **)&EDataList) +
+              (EDATA_s *)(*(char **)&(*(char **)&EDataList) +
                                  g_unk009c9088 * 0x20),
               5, 4);
           if (area != -1) {
@@ -6782,7 +6777,7 @@ void HubUpdateBonusMode(void) {
           return;
         }
         const i32 area =
-            FUN_00648d80((Unk00648d80Obj *)(*(char **)&(*(char **)&EDataList) +
+            FUN_00648d80((EDATA_s *)(*(char **)&(*(char **)&EDataList) +
                                             SuperStoryEpisode * 0x20),
                          5, 5);
         if (area == -1) {

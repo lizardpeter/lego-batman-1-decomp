@@ -84,6 +84,7 @@ void Unk_InlineUser_2_unk_005b2ce0(f32 *v, f32 a, i32 i) {
 #include "utilities_unk_vars.h"
 #include "spinner_s.h"
 #include "bolt_s.h"
+#include "bolttypekw_s.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -1098,17 +1099,6 @@ i32 GizSpinner_UsingSpecial(GIZMO **out, void *world_ptr, i32 max, char *name) {
   return count;
 }
 
-// The bolt-type fields the spinners' bolt hit and auto-aim read.
-struct BoltTypeKw_s {
-  u8 pad0[0x58];
-  u64 flags58; // 0x58
-  u8 pad60[0x64 - 0x60];
-  f32 near_distance_squared; // 0x64
-  f32 mid_distance_squared;  // 0x68
-  u16 near_angle;            // 0x6c
-  u16 mid_angle;             // 0x6e
-  u16 far_angle;             // 0x70
-};
 
 
 // FUNCTION: LEGOBATMAN 0x005b5230
@@ -1153,8 +1143,8 @@ i32 GizSpinner_BoltHitPlat(WORLDINFO_s *world, void *unused, BOLT_s *bolt,
   return 0;
 }
 
-struct BTWorld_s;
-BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
+struct WORLDINFO_s;
+BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 
 extern nuvec_s v001;
 extern i32 spinner_gizmotype_id;
@@ -1168,7 +1158,7 @@ i32 *GizSpinner_GetBestBoltTarget(void *unused_set, f32 *unused_point,
                                   i32 directional, i32 unused_a, i32 bolt_id) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   GIZMO *result = NULL;
-  BoltTypeKw_s *bolt_type = BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
+  BoltTypeKw_s *bolt_type = BoltType_FindByID(bolt_id, (WORLDINFO_s *)WORLD);
   nuvec_s target_position = g_unk00ab056c.v000_2;
   nuvec_s aim = *direction;
   if (world->spinners == NULL || bolt_type == NULL) {
@@ -1235,12 +1225,12 @@ i32 *GizSpinner_GetBestBoltTarget(void *unused_set, f32 *unused_point,
       NuVecNorm(&delta, &delta);
       f32 dot = NuVecDot(&delta, &aim);
       u16 target_angle;
-      if (distance < bolt_type->near_distance_squared && directional != 0) {
-        target_angle = bolt_type->near_angle;
-      } else if (bolt_type->mid_distance_squared > distance) {
-        target_angle = bolt_type->mid_angle;
+      if (distance < bolt_type->target_dist_near && directional != 0) {
+        target_angle = bolt_type->target_deg_near;
+      } else if (bolt_type->target_dist_mid > distance) {
+        target_angle = bolt_type->target_deg_mid;
       } else {
-        target_angle = bolt_type->far_angle;
+        target_angle = bolt_type->target_deg_far;
       }
       if (!(dot > NuCosApprox(target_angle))) {
         continue;

@@ -1033,11 +1033,11 @@ extern i16 (*g_unk00960bd8)(char *);
 void (*g_unk00abe2e0)(char *);
 // GLOBAL: LEGOBATMAN 0x009ca98c
 extern f32 g_unk009ca98c;
-struct SplashObjView;
+struct GameObject_s;
 struct GameObject_s;
 struct Unk5a6520Obj;
-struct Unk5e7900Obj;
-struct Unk5f9090View;
+struct GameObject_s;
+struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
 struct APIDEBRISSYS_s;
@@ -1202,7 +1202,7 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
       }
     } else if (object->character_context == g_unk00960520 &&
                object->context_phase == 0) {
-      if ((f32)Unk_AnimState((Unk5e7900Obj *)object, &frame) == 2.0f) {
+      if ((f32)Unk_AnimState((GameObject_s *)object, &frame) == 2.0f) {
         object->context_phase = 1;
       }
     }
@@ -1893,12 +1893,12 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
     if (object->ground_layer >= 0 && object->ground_layer < 0x11 &&
         (TerLayer[object->ground_layer].flags & 8) != 0 &&
         object->collision_min_y < object->water_height && object->b253 != 0) {
-      FUN_00439bf0((SplashObjView *)object,
+      FUN_00439bf0((GameObject_s *)object,
                    (nuvec_s *)&object->collision_position, 1);
     } else if (object->ground_layer == 6 &&
                (object->flags_1418 & 0x10000000) != 0 &&
                (object->character_data->config->flags_13c & 0x4000000) != 0) {
-      FUN_005f9090((Unk5f9090View *)object, 1);
+      FUN_005f9090((GameObject_s *)object, 1);
     }
   }
 }

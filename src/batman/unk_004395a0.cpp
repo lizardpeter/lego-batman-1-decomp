@@ -243,7 +243,7 @@ struct GameObject_s;
 struct Unk009cac90Area;
 extern Unk009cac90Area *g_unk009ca8e4;
 extern i16 g_unk00936408;
-struct NURAND_s;
+struct Unk_0095fd58_s;
 struct nuvec_s;
 extern nuvec_s v010;
 
@@ -263,7 +263,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   }
   choice = qrand() * (1.0f / 65535.0f) * 100.0f;
   if (choice < 50.0f) {
-    coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+    coins = ((i32)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                    1000.0f) /
              100) *
             100;
@@ -279,11 +279,11 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   }
   choice -= 50.0f;
   if (choice < 50.0f) {
-    count = 1 - (i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+    count = 1 - (i32)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                       -3.0f);
     for (i = 0; i < count; ++i) {
       u16 angle =
-          (u16)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+          (u16)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                 65536.0f);
       BLOWUPOBJ_s *object = (BLOWUPOBJ_s *)AddDynamicCreature(
           model, &blowup->mid_position, angle, script, NULL, NULL, 1, NULL,
@@ -293,7 +293,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
         object->collision_scale = 0.0f;
         object->origin_scale = 0.0f * object->character_data->model_scale;
       } else {
-        coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+        coins = ((i32)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                        1000.0f) /
                  100) *
                 100;
@@ -313,7 +313,7 @@ void GizmoBlowupCreateStuff(GIZMOBLOWUP_s *blowup) {
   if (choice < 0.0f) {
     return;
   }
-  coins = ((i32)(NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) *
+  coins = ((i32)(NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) *
                  1000.0f) /
            100) *
           100;
@@ -1820,9 +1820,9 @@ extern i32 (*ClimbCheckFn)(char *);
 extern f32 g_unk00ac74f8;
 // GLOBAL: LEGOBATMAN 0x00ac757c
 extern i32 (*g_unk00ac757c)(char *, i32);
-struct Unk5f04d0Obj;
+struct PART_s;
 // GLOBAL: LEGOBATMAN 0x00ac9ff4
-extern i32 (*g_unk00ac9ff4)(Unk5f04d0Obj *, i32);
+extern i32 (*g_unk00ac9ff4)(PART_s *, i32);
 // GLOBAL: LEGOBATMAN 0x00ac9ff8
 extern void *g_unk00ac9ff8;
 struct numtx_s;
@@ -3078,17 +3078,6 @@ void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 struct SplashPadView {
   nupad_s *pad;
 };
-struct SplashObjView {
-  char pad0[0x80];
-  nuvec_s pos80;
-  char pad1[0x1e0 - 0x8c];
-  f32 f1e0;
-  char pad2[0x21c - 0x1e4];
-  f32 f21c;
-  f32 f220;
-  char pad3[0x112c - 0x224];
-  SplashPadView *p112c;
-};
 struct ShadowEd00439fd0;
 extern WORLDINFO_s *WORLD;
 extern i32 g_unk009665f0;
@@ -3126,7 +3115,7 @@ void FUN_004396c0(void) {
     GameObject_s *p = *pp;
     if (p && (p->flags1fc & 0x1000) && p->dead == 0 && p->flicker_time <= z &&
         !(p->f1534 > z) && !(p->flags1410 & 0x4000000) &&
-        CannotKill((Obj005dfb50 *)p) == 0 &&
+        CannotKill((GameObject_s *)p) == 0 &&
         Player_HasInvincibility((GameObject_s *)p) == 0 &&
         !(p->a_54->c->f13c & 0x4008000)) {
       if (DebrisCollisionCheck3(&p->v80, p->collision_radius, p->collision_y_scale) != -1) {
@@ -3219,16 +3208,16 @@ void FUN_00439850(char *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00439bf0
-void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag) {
+void FUN_00439bf0(GameObject_s *obj, nuvec_s *pos, i32 flag) {
   f32 diff = obj->f220 - obj->f21c;
-  i32 c = diff >= 0.0f && diff < obj->f1e0 * 0.6666666865348816;
+  i32 c = diff >= 0.0f && diff < obj->height * 0.6666666865348816;
   i32 type = g_unk009665f0;
   i32 s2 = flag == 0 ? (c ? 0x63 : 0x61) : (c ? 0x64 : 0x62);
   AddGameDebrisXYZ((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, type,
                    pos->x, obj->f220, pos->z);
-  GameAudio_PlaySfx(s2, &obj->pos80, 0, 0);
-  NewRumble((nupad_s *)obj->p112c->pad, 0.3f, 0);
-  NewBuzzFrames((nupad_s *)obj->p112c->pad, 1, 0);
+  GameAudio_PlaySfx(s2, &obj->v80, 0, 0);
+  NewRumble((nupad_s *)obj->p112c_112c->pad, 0.3f, 0);
+  NewBuzzFrames((nupad_s *)obj->p112c_112c->pad, 1, 0);
 }
 
 struct GameObject_s;

@@ -1022,7 +1022,7 @@ void ChemicalWorks_C_Reset(WORLDINFO_s *world) {
   g_unk009cefe4 = g_unk0085eb1c;
 }
 
-struct Unk4b5ed0Obj;
+struct GameObject_s;
 struct Unk4b5ed0Vec;
 struct GameObject_s;
 struct GAMEANIMSET_s;
@@ -1095,7 +1095,7 @@ void ChemicalWorks_C_Update(WORLDINFO_s *world) {
           pos = hatter->upper_position;
         }
         nuvec_s target;
-        GetUnk4b5ed0Pos((Unk4b5ed0Obj *)Player[found], (nuvec_s *)&target);
+        GetUnk4b5ed0Pos((GameObject_s *)Player[found], (nuvec_s *)&target);
         FUN_004b5f50(world, (GameObject_s *)hatter, &pos, &target, dist);
       } else {
         *(u16 *)((char *)hatter + 0x1644) += FRAMETIME * 65536.0;

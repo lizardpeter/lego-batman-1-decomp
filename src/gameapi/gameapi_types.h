@@ -487,9 +487,13 @@ typedef struct LEVELPROGRESS_s { // size 0x2e90
     u32 flags; // 0x2800, 1 completed
     u8 flags2800; // 0x2800, bit 0 = completed
   };
-  u8 pad_2804[0x2814 - 0x2804];
+  u8 pad_2804[0x2810 - 0x2804];
+  f32 x; // 0x2810
   f32 f_2814; // 0x2814
-  u8 pad_2818[0x2824 - 0x2818];
+  f32 z; // 0x2818
+  u8 b281c; // 0x281c
+  u8 b281d; // 0x281d
+  u8 pad_281e[0x2824 - 0x281e];
   u32 f_2824; // 0x2824
   u8 pad_2828[0x2e7c - 0x2828];
   u32 debris_off[4]; // 0x2e7c

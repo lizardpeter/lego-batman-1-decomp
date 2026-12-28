@@ -721,7 +721,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
       return;
     if (!ObjLandReady((GameObject_s *)o)) {
       if (g_unk009604a4 == -1 || O66D(i8, 0x9db) != g_unk009604a4) {
-        if (!NetCharMatches((NetCharView *)o, g_unk00960544))
+        if (!NetCharMatches((GizPanelMoveObject *)o, g_unk00960544))
           return;
       }
     }
@@ -737,7 +737,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
     tgt = (char *)FUN_0066cc20((GameObject_s *)o, 0.0f, (TELEPORT_s *)target);
     if (!tgt)
       return;
-    if (NetCharMatches((NetCharView *)o, g_unk00960544)) {
+    if (NetCharMatches((GizPanelMoveObject *)o, g_unk00960544)) {
       f32 rem = O66D(f32, 0x98c) - FRAMETIME;
       O66D(f32, 0x98c) = rem;
       if (rem <= 0.0f) {
@@ -745,7 +745,7 @@ void FUN_0066d190(GameObject_s *o_, i32 arg2) {
         O66D(i32, 0x9c4) = 0;
       }
     }
-    if (!arg2 && !(NetCharMatches((NetCharView *)o, g_unk00960544) &&
+    if (!arg2 && !(NetCharMatches((GizPanelMoveObject *)o, g_unk00960544) &&
                    O66D(i32, 0x9c4))) {
       if (O66D(u8, 0x1fc) & 0x80)
         O66D(u32, 0x1310) |= 0x80;

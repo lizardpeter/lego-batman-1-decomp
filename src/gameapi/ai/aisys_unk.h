@@ -82,6 +82,7 @@ struct AIPATHNODE_s {          // size 0x5c
   union {
     AIPATHCNX_s **connections; // 0x34
     UnkCnxView **connections_34; // 0x34
+    u32 **flags_list; // 0x34, entries whose words 0 and 1 may carry bit 0x4000
   };
   f32 distance_cache[2]; // 0x38
   union {
@@ -456,6 +457,8 @@ struct AiMaskHolder;
 struct Unk6a42c0Pos;
 struct BugRouteMap6ac580;
 struct Unk6a63a0List;
+struct Ai446990PathSys;
+struct Unk4467c0Area;
 struct AISYS_s {                // size 0x16a4
   void *storage; // 0x0
   VARIPTR storage_end; // 0x4
@@ -496,6 +499,10 @@ struct AISYS_s {                // size 0x16a4
       u8 pad_10___[0x21c - 0x10];
       Unk6a63a0List *list_21c; // 0x21c
     };
+    struct {
+      u8 pad_10____[0x21c - 0x10];
+      Ai446990PathSys *path_sys_21c_; // 0x21c
+    };
   };
   union {
     NULISTHDR scripts; // 0x228
@@ -513,11 +520,12 @@ struct AISYS_s {                // size 0x16a4
     AIAREA_s *areas; // 0x244
     MGO_Area_s *areas_244; // 0x244
     char *f244; // 0x244
+    Unk4467c0Area *areas_244_; // 0x244
   };
   AIGROUP_s groups[16]; // 0x248
   i32 antinode_count; // 0x1688
   AIANTINODE *antinodes; // 0x168c
-  u8 pad_1690[0x1691 - 0x1690];
+  u8 next_area_check; // 0x1690
   u8 goody_idx; // 0x1691
   i16 reset_flags; // 0x1692
   u8 pad_1694[0x1698 - 0x1694];

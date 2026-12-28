@@ -1109,7 +1109,7 @@ static i32 PlayerTargetCheck(PlayerCheckA *a, PlayerCheckB *b) {
 }
 
 struct ANIMPACKET_s;
-struct NetCharView;
+struct GizPanelMoveObject;
 void Unk005cf920(char *obj);
 struct nupad_s;
 
@@ -1235,7 +1235,7 @@ void Signal_MoveCode(char *world, SignalObject *object) {
         signal->f3d0 = distance;
       }
     } else if (object->flags1fc & 0x80) {
-      if (!NetCharMatches((NetCharView *)object, 0x4c) ||
+      if (!NetCharMatches((GizPanelMoveObject *)object, 0x4c) ||
           object->f9c4 != signal) {
         if (!(distance < 0.1224999949336052) &&
             !(object->f24d != 0 &&

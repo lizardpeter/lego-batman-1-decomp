@@ -237,7 +237,7 @@ void InitSuperStory(i32 episode) {
 }
 
 typedef struct MISSIONSYS_s MISSIONSYS;
-typedef struct MISSIONDATA_s MISSIONDATA;
+typedef struct MISSIONDATA_s MISSIONDATA_s;
 
 // GLOBAL: LEGOBATMAN 0x00ab084c
 i32 ChallengeMode;

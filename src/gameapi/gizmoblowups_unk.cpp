@@ -51,6 +51,7 @@
 #include "utilities_unk_api.h"
 #include "utilities_unk_vars.h"
 #include "playeritemtype_s.h"
+#include "bolttypekw_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005d8680
@@ -1961,20 +1962,10 @@ GIZMOBLOWUP_s *FUN_005dda90(f32 *pos, f32 *dir, f32 radius, i32 angle, i32 xz,
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 struct GameObject_s;
-struct BTWorld_s;
+struct WORLDINFO_s;
 
-struct BoltTypeKw_s {
-  u8 pad0[0x58];
-  u64 flags; // 0x58
-  u8 pad60[0x64 - 0x60];
-  f32 near_dist;  // 0x64
-  f32 mid_dist;   // 0x68
-  u16 near_angle; // 0x6c
-  u16 mid_angle;  // 0x6e
-  u16 far_angle;  // 0x70
-};
 
-BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
+BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 
 // GLOBAL: LEGOBATMAN 0x00ac73b0
 i32 (*g_unk00ac73b0)(WORLDINFO_s *world, GameObject_s *object);
@@ -1987,7 +1978,7 @@ void *FUN_005ddcd0(GameObject_s *object, nuvec_s *position, nuvec_s *direction,
                    f32 radius, f32 range_squared, i32 directional, i32 planar,
                    i32 bolt_id, i32 require) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  BoltTypeKw_s *bolt = BoltType_FindByID(bolt_id, (BTWorld_s *)world);
+  BoltTypeKw_s *bolt = BoltType_FindByID(bolt_id, (WORLDINFO_s *)world);
   GIZMOBLOWUP_s *blowup = world->gizmo_blowups;
   GIZMOBLOWUP_s *nearest;
   GIZMOBLOWUP_s *fallback;
@@ -2057,12 +2048,12 @@ void *FUN_005ddcd0(GameObject_s *object, nuvec_s *position, nuvec_s *direction,
       delta.y = 0.0f;
     NuVecNorm(&delta, &delta);
     dot = NuVecDot(&delta, &aim);
-    if (distance < bolt->near_dist && directional != 0)
-      angle = bolt->near_angle;
-    else if (distance < bolt->mid_dist)
-      angle = bolt->mid_angle;
+    if (distance < bolt->target_dist_near && directional != 0)
+      angle = bolt->target_deg_near;
+    else if (distance < bolt->target_dist_mid)
+      angle = bolt->target_deg_mid;
     else
-      angle = bolt->far_angle;
+      angle = bolt->target_deg_far;
     if (!(dot > NuCosApprox(angle)) || !(distance < nearest_distance))
       continue;
     if (object != NULL &&
@@ -3550,22 +3541,14 @@ struct Sub54_005dfb50 {
   char pad0[0x24];
   Sub24_005dfb50 *p24;
 };
-struct Obj005dfb50 {
-  char pad0[0x54];
-  Sub54_005dfb50 *p54;
-  char pad58[0x24c - 0x58];
-  u8 b24c;
-  char pad24d[0x9db - 0x24d];
-  signed char b9db;
-};
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 
 // FUNCTION: LEGOBATMAN 0x005dfb50
-i32 CannotKill(Obj005dfb50 *obj) {
-  if (((CHARCONTEXTINFO_s *)CInfo)[obj->b9db].flags & 0x2000000)
+i32 CannotKill(GameObject_s *obj) {
+  if (((CHARCONTEXTINFO_s *)CInfo)[obj->context_id].flags & 0x2000000)
     return 1;
-  if ((obj->p54->p24->f144 & 0x800000) && obj->b24c == 0xff)
+  if ((obj->p54_54________->p24->f144 & 0x800000) && obj->b24c_24c == 0xff)
     return 1;
   return 0;
 }

@@ -4126,32 +4126,22 @@ static AIPATHSYS_s *AISysLoadPaths(VARIPTR *cursor, i32 version,
 // GLOBAL: LEGOBATMAN 0x00ad52d0
 AIANTINODE dynamic_antinodes[64];
 
-struct Slot006a7200 {
-  char pad0[8];
-  u8 type;
-  char pad1[0x50 - 9];
-  u32 flags;
-  char pad2[0x138 - 0x54];
-  f32 a;
-  f32 b;
-  f32 c;
-};
 
 // FUNCTION: LEGOBATMAN 0x006a7200
-Slot006a7200 *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c) {
+AIGROUP_s *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c) {
   if (obj != 0 && type != 0) {
-    Slot006a7200 *s = (Slot006a7200 *)(obj + 0x248);
+    AIGROUP_s *s = (AIGROUP_s *)(obj + 0x248);
     for (i32 i = 0; i < 16; i++) {
       if ((s->flags & 1) == 0) {
         *(u32 *)(obj + 0x298 + i * 0x144) |= 1;
         s->flags &= ~8;
-        s->a = a;
-        s->type = (u8)type;
-        s->b = b;
-        s->c = c;
+        s->x_spacing = a;
+        s->count_across = (u8)type;
+        s->z_spacing = b;
+        s->max_speed = c;
         return s;
       }
-      s = (Slot006a7200 *)((char *)s + 0x144);
+      s = (AIGROUP_s *)((char *)s + 0x144);
     }
   }
   return 0;

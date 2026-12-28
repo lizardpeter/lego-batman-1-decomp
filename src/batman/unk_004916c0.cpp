@@ -152,19 +152,15 @@ struct List004919b0 {
   Entry004919b0 *data;
   i32 count;
 };
-struct Owner004919b0 {
-  char pad0[0x5274];
-  List004919b0 *list;
-};
 
 // FUNCTION: LEGOBATMAN 0x004919b0
-Entry004919b0 *GizTorpMachine_FindNearest(Owner004919b0 *owner, nuvec_s *pos,
+Entry004919b0 *GizTorpMachine_FindNearest(WORLDINFO_s *owner, nuvec_s *pos,
                                           f32 *out_dist) {
   Entry004919b0 *best = NULL;
   f32 best_dist = 1e9f;
-  if (owner != NULL && owner->list != NULL) {
-    for (i32 i = 0; i < owner->list->count; i++) {
-      Entry004919b0 *e = &owner->list->data[i];
+  if (owner != NULL && owner->list_5274 != NULL) {
+    for (i32 i = 0; i < owner->list_5274->count; i++) {
+      Entry004919b0 *e = &owner->list_5274->data[i];
       if ((e->flags & 1) && (e->flags & 2)) {
         f32 d = NuVecDistSqr(pos, &e->pos, NULL);
         if (d < best_dist) {

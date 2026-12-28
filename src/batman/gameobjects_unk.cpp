@@ -549,7 +549,7 @@ struct Obj4a36c0 {
 struct AILOCATOR_s;
 struct AISYS_s;
 struct WORLDINFO_s;
-struct Ai446990Sys;
+struct AISYS_s;
 struct Unk486120View;
 struct GameObject_s;
 struct Unk0062bf20;
@@ -558,7 +558,7 @@ void SetWeaponIn(struct GameObject_s *object);
 i32 GetMaxHitPoints(struct GameObject_s *obj);
 struct World4a36c0 {
   u8 pad0[0x2bf8];
-  Ai446990Sys *ai_sys; // 0x2bf8
+  AISYS_s *ai_sys; // 0x2bf8
 };
 extern WORLDINFO_s *WORLD;
 struct GAMECAMERA_s;
@@ -939,7 +939,7 @@ struct AILOCATOR_s;
 struct AIPACKET_s;
 struct APIOBJECT_s;
 struct WORLDINFO_s;
-struct Ai446990Sys;
+struct AISYS_s;
 void FUN_004b62e0(GameObject_s *obj);
 void FUN_00638420(char *obj, char *target);
 AILOCATOR_s *AIPathFindLocator(AISYS_s *sys, char *name);
@@ -1571,7 +1571,7 @@ struct Tag4a54c0Areas {
   u8 *areas; // 0x244
 };
 
-struct HINT_s;
+struct HINT;
 struct GIZMOSYS_s;
 struct GIZMO;
 struct HINT;
@@ -1603,7 +1603,7 @@ extern i32 g_unk009ca7c0;
 extern i32 buildit_gizmotype_id;
 
 // FUNCTION: LEGOBATMAN 0x004a54c0
-i32 Tag_UpdateHint(HINT_s *hint) {
+i32 Tag_UpdateHint(HINT *hint) {
   if (*(i16 *)hint == -1) {
     return 0;
   }
@@ -1758,7 +1758,7 @@ i32 Tag_UpdateHint(HINT_s *hint) {
 struct GameObject_s;
 struct COLLECTID;
 struct GameObject_s;
-struct Unk006380a0Player;
+struct GameObject_s;
 struct CamResetView;
 struct TIMER_s;
 int FUN_00664920(void *unused, GameObject_s *o);
@@ -1768,7 +1768,7 @@ char *Tag_FindGameObject_HUBTOGGLE(char *src);
 i32 Tag_FindGameObject_TOGGLE(char *obj);
 i32 GetUnk00ace070();
 void Tag_SetDone(char *obj);
-void FUN_006380a0(GameObject_s *s, Unk006380a0Player *p);
+void FUN_006380a0(GameObject_s *s, GameObject_s *p);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
 
 // GLOBAL: LEGOBATMAN 0x00ad1178
@@ -2022,7 +2022,7 @@ check:
                       ((Tag4a54c0Obj *)Player[1]) != NULL
                           ? ((GameObject_s *)Player[1])->type15b0
                           : -1);
-    FUN_006380a0((GameObject_s *)from, (Unk006380a0Player *)to);
+    FUN_006380a0((GameObject_s *)from, (GameObject_s *)to);
     Tag_SetDone((char *)to);
     if ((from->b24c == 0 || from->b24c == 1) &&
         (to->b24c == 0 || to->b24c == 1)) {

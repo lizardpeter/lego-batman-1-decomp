@@ -498,10 +498,14 @@ Unk00591bc0Obj *Unk00591bc0Obj::Copy(Unk00591bc0Obj *src) {
 }
 
 struct Unk00591c70Obj {
-  i32 len;
-  i32 cap;
-  char *data;
-  char tail[0x100];
+  i32 len; // 0x0
+  i32 cap; // 0x4
+  union {
+    char *data; // 0x8
+    const char *name; // 0x8
+  };
+  char tail[0x100]; // 0xc
+
   Unk00591c70Obj *Copy(Unk00591c70Obj *src);
   void Read(struct Unk00591c40Reader *reader);
 };
@@ -1513,10 +1517,6 @@ struct Unk00592d30Node {
   char pad0[0x38];
   Unk00592d30Child *child;
 };
-struct Unk00592d30Key {
-  char pad0[8];
-  const char *name;
-};
 struct Unk00592d30Obj;
 struct Unk00592d30Obj {
   virtual void v0();
@@ -1527,15 +1527,15 @@ struct Unk00592d30Obj {
   virtual void v5();
   virtual void v6();
   virtual void v7();
-  virtual void *Lookup(Unk00592d30Key *k, i32 z);
+  virtual void *Lookup(Unk00591c70Obj *k, i32 z);
   char pad4[0x334];
   char defnode[0x14];
   const char *defname;
-  Unk00592d30Node *Get(Unk00592d30Key *k, ParseNode *list);
+  Unk00592d30Node *Get(Unk00591c70Obj *k, ParseNode *list);
 };
 
 // FUNCTION: LEGOBATMAN 0x00592d30
-Unk00592d30Node *Unk00592d30Obj::Get(Unk00592d30Key *k, ParseNode *list) {
+Unk00592d30Node *Unk00592d30Obj::Get(Unk00591c70Obj *k, ParseNode *list) {
   Unk00592d30Node *n;
   void *r = Lookup(k, 0);
   if (r) {
@@ -1547,7 +1547,7 @@ Unk00592d30Node *Unk00592d30Obj::Get(Unk00592d30Key *k, ParseNode *list) {
   if (NuStrCmp(k->name, defname) == 0) {
     n = (Unk00592d30Node *)defnode;
   } else {
-    k = (Unk00592d30Key *)k->name;
+    k = (Unk00591c70Obj *)k->name;
     n = (Unk00592d30Node *)list->Add((const char *)k);
   }
 done:
@@ -1668,7 +1668,7 @@ struct Unk00593080Node {
 void Unk00592df0Obj::FUN_00593080(void *list) {
   FUN_00592b00(0);
   Unk00593080Node *node = (Unk00593080Node *)((Unk00592d30Obj *)this)
-                              ->Get((Unk00592d30Key *)&buf, (ParseNode *)list);
+                              ->Get((Unk00591c70Obj *)&buf, (ParseNode *)list);
   FUN_00592b00(0);
   while (NuStrCmp(buf.data, "begin") == 0) {
     FUN_00593080(node);

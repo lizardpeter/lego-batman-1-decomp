@@ -41,19 +41,30 @@ u32 CRC16TablePC[256];
 
 // SYNTHETIC: LEGOBATMAN 0x006951d0 HLSLShaderBuilder::`scalar deleting destructor'
 
-struct Obj00694660;
-void FUN_00694660(Obj00694660 *o) throw();
+struct ShaderSlotEntry;
+void FUN_00694660(ShaderSlotEntry *o) throw();
 
+struct PC_SHADER_PARAMETER_LOCAL;
 // The vector iterators construct and destroy these with 0x694b70/0x694b80.
 struct NuShaderObject {
-  i32 state;
-  i32 refs;
-  u32 key;
-  char pad[0x5a4];
+  i32 state; // 0x0
+  i32 refs; // 0x4
+  u32 key; // 0x8
+  union {
+    char pad[0x5a4]; // 0xc
+    i32 field3; // 0xc
+    struct {
+      u8 pad_c[0x10 - 0xc];
+      PC_SHADER_PARAMETER_LOCAL *active_parameters; // 0x10
+      i32 version; // 0x14
+      u32 compiled_state; // 0x18
+    };
+  };
+
   NuShaderObject();
   ~NuShaderObject();
   void AddRef() { refs++; }
-  void ShaderUnInit() { FUN_00694660((Obj00694660 *)this); }
+  void ShaderUnInit() { FUN_00694660((ShaderSlotEntry *)this); }
   i32 GetMarker();
   u32 *GetKeyAddress();
 };
@@ -159,7 +170,7 @@ ShaderManagerHLSL::ShaderManagerHLSL(VirtualStackAllocator &allocator)
 ShaderManagerHLSL::~ShaderManagerHLSL() {
   for (i32 i = 0; i < 1000; i++) {
     if (slots[i].state >= 0) {
-      FUN_00694660((Obj00694660 *)&slots[i]);
+      FUN_00694660((ShaderSlotEntry *)&slots[i]);
     }
   }
 }
@@ -182,16 +193,16 @@ struct ShaderSlotsRetr {
   char pad0[4];
   NuShaderObject slots[1000];
   int cur; // 0x163784
-  Obj00694660 *FUN_00692f20(int *out_index);
+  ShaderSlotEntry *FUN_00692f20(int *out_index);
 };
-inline Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
+inline ShaderSlotEntry *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
   i32 i;
   for (i = cur + 1; i < 1000; ++i) {
     if (slots[i].refs <= 0) {
       cur = i;
       slots[i].ShaderUnInit();
       *out_index = i;
-      return (Obj00694660 *)&slots[i];
+      return (ShaderSlotEntry *)&slots[i];
     }
   }
   for (i = 0; i < cur; ++i) {
@@ -199,12 +210,12 @@ inline Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
       cur = i;
       slots[i].ShaderUnInit();
       *out_index = i;
-      return (Obj00694660 *)&slots[i];
+      return (ShaderSlotEntry *)&slots[i];
     }
   }
   return 0;
 }
-void PCShaderObjectInitHLSLPc(struct nushaderobject_s *shader, const u32 *key,
+void PCShaderObjectInitHLSLPc(struct NuShaderObject *shader, const u32 *key,
                               i32 index, const char *vertex_source,
                               i32 vertex_length, const char *pixel_source,
                               i32 pixel_length, i32 version);
@@ -232,7 +243,7 @@ void ShaderManagerHLSL::BuildPrecompiledShader(PC_SHADER_LAYER_WORD layers,
   } else {
     shader = (NuShaderObject *)((ShaderSlotsRetr *)this)->FUN_00692f20(&index);
   }
-  PCShaderObjectInitHLSLPc((struct nushaderobject_s *)shader, &key, index,
+  PCShaderObjectInitHLSLPc((struct NuShaderObject *)shader, &key, index,
                            vertex_text, vertex_length, pixel_text, pixel_length,
                            compiler->interpretor.version);
 }
@@ -551,18 +562,7 @@ i32 __fastcall FUN_00695c40(Unk00695c40Obj *obj, u8 layer) {
 // FUNCTION: LEGOBATMAN 0x00695c70
 i32 PC_SHADER_PARAMETER_LOCAL::GetRegisterIndex() { return register_index; }
 
-// TCS layout, from saga-pc nu2api/nu3d/ShaderManager.h (only the fields up
-// to 0x18, which is what's written here; full size 0x4d8)
-struct nushaderobject_s {
-  i32 field0;                                   // 0x00
-  i32 field1;                                   // 0x04
-  u32 key;                                      // 0x08
-  i32 field3;                                   // 0x0c
-  PC_SHADER_PARAMETER_LOCAL *active_parameters; // 0x10
-  i32 version;                                  // 0x14
-  u32 compiled_state;                           // 0x18
-};
-typedef nushaderobject_s NUSHADEROBJECT;
+typedef NuShaderObject NUSHADEROBJECT;
 
 struct nushaderobjectbase_s; // defined in unk_0069c950.cpp
 typedef struct nushaderobjectbase_s NUSHADEROBJECTBASE;

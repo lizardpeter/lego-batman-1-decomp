@@ -11826,7 +11826,7 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         object->p112c->buttons8 |= ((u32)GAMEPAD_JUMP);
       }
     } else if (gizmo->type_id == techno_gizmotype_id) {
-      GizTechno_CanUseTechno((TechnoViewWorld *)object,
+      GizTechno_CanUseTechno((GameObject_s *)object,
                              (TechnoViewTech *)gizmo->object);
       if (*(void **)((u8 *)object->p50->p0c + 0x174) != NULL) {
         TECHNO_s *techno = (TECHNO_s *)set->triggers[trigger_index]->object;
@@ -11849,7 +11849,7 @@ i32 Action_HelpWithTriggers(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 }
 
 i32 RotDiff(u16 current, u16 target);
-struct CableTargetView;
+struct TubeObj;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab364c
 extern GameObject_s *Obj;
@@ -12107,7 +12107,7 @@ i32 Action_UseTechno(AISYS_s *sys, AISCRIPTPROCESS_s *process,
     return 1;
   AIMoveInstruction(packet, &process->action_pos, 0.0f, &process->path_info, 1,
                     0.0f);
-  if (GizTechno_CanUseTechno((TechnoViewWorld *)obj,
+  if (GizTechno_CanUseTechno((GameObject_s *)obj,
                              (TechnoViewTech *)techno) == 0) {
     if (FreePlay != 0) {
       process->action_timer -= time;
@@ -12722,14 +12722,14 @@ i32 Action_UpdatePathInfo(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 struct Unk6af250Obj;
 struct AILOCATORSET_s;
 struct GameObject_s;
-struct Slot006a7200;
+struct AIGROUP_s;
 struct Obj00663ec0;
 struct Unk663db0Entry;
 struct ANIMPACKET_s;
 void AILocatorSet_CheckLocatorsStillAssigned(Unk6af250Obj *obj,
                                              AILOCATORSET_s *arg);
 extern "C" f32 NuFsqrt(f32 f);
-Slot006a7200 *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c);
+AIGROUP_s *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c);
 void CreateCrateDebrisPart(GameObject_s *obj, f32 y_offset, f32 arg3);
 Unk663db0Entry *FUN_00663ec0(Obj00663ec0 *obj, void *key);
 i32 NuCameraClipTestSphere(nuvec_s *pos, f32 radius, numtx_s *mtx);
@@ -13167,7 +13167,7 @@ i32 Action_CreateCreatures(AISYS_s *sys, AISCRIPTPROCESS_s *process,
         offset_applied = 1;
       }
       if (count > 0) {
-        Slot006a7200 *group = NULL;
+        AIGROUP_s *group = NULL;
         i32 member;
         i32 members = grouped != 0 ? count : 1;
         count -= members;

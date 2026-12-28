@@ -15,6 +15,7 @@
 #include "playeritems_unk_api.h"
 #include "terrain_unk_api.h"
 #include "timer_unk.h"
+#include "gameobject_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00636e70
 static f32 NuSinApprox(i32 angle);
@@ -39,15 +40,6 @@ struct Unk006371b0Aux {
   f32 value;
 };
 
-struct Unk006371b0 {
-  char pad0[0x24d];
-  u8 flag;
-  char pad24e[0x9d0 - 0x24e];
-  i16 result;
-  char pad9d2[0x112c - 0x9d2];
-  Unk006371b0Aux *aux;
-  void Update();
-};
 
 struct Unk00637020Entry {
   u32 x, y, z;
@@ -67,7 +59,6 @@ struct Unk636f40V3 {
 #include "../nu2api/numath/nuvec.h"
 #include "terrsurface.h"
 #include "unk_005cf5c0_vars.h"
-#include "gameobject_unk.h"
 #include "../batman/worldinfo_unk.h"
 #include "anim_unk.h"
 struct Unk636f40Aux {
@@ -184,15 +175,15 @@ i32 Unk_006370f0(f32 *pos, GameObject_s *o) {
   return 0;
 }
 // FUNCTION: LEGOBATMAN 0x006371b0
-void Unk006371b0::Update() {
-  if (flag) {
+void GameObject_s::Update() {
+  if (ground_flags) {
     if (aux->value > 0.0f) {
-      result = g_unk00961a68;
+      s9d0 = g_unk00961a68;
     } else {
-      result = g_unk00961a64;
+      s9d0 = g_unk00961a64;
     }
   } else {
-    result = LEGOACT_FALL;
+    s9d0 = LEGOACT_FALL;
   }
 }
 
@@ -261,7 +252,7 @@ void FUN_00637200(GameObject_s *o) {
       o->context_id = -1;
     } else if (near != 0 && Unk_006370f0((f32 *)((u8 *)o + 0x5c),
                                          (GameObject_s *)o) == 0) {
-      ((Unk006371b0 *)o)->Update();
+      ((GameObject_s *)o)->Update();
       return;
     } else {
       o->context_id = -1;
@@ -280,7 +271,7 @@ void FUN_00637200(GameObject_s *o) {
     if (Unk_006370f0((f32 *)((u8 *)o + 0x5c), (GameObject_s *)o) == 0) {
       Player_ClearContext((struct GameObject_s *)o, 0);
       o->context_id = (u8)g_unk00960554;
-      ((Unk006371b0 *)o)->Update();
+      ((GameObject_s *)o)->Update();
       i16 sfx = o->mid->info->sfx;
       if (sfx != -1) {
         PlaySfxById(sfx, (nuvec_s *)&o->v80.x);

@@ -554,7 +554,7 @@ struct Byte9e1View {
   char v;
 };
 
-struct GIZOBSTACLE;
+struct GIZOBSTACLE_s;
 
 struct WhipperObstacleData {
   char pad0[0x6f];
@@ -563,7 +563,7 @@ struct WhipperObstacleData {
   f32 f74;
   f32 f78;
   char pad2[0x8c - 0x7c];
-  GIZOBSTACLE *obstacle;
+  GIZOBSTACLE_s *obstacle;
 };
 
 
@@ -748,39 +748,6 @@ i16 g_unk00961a38 = -1;
 // GLOBAL: LEGOBATMAN 0x00961a3c
 i16 g_unk00961a3c = -1;
 
-struct Unk606640Target {
-  u8 pad_0[0x10 - 0x0];
-  nuvec_s pos; // 0x10
-  u8 pad_1c[0x20 - 0x1c];
-  f32 x20; // 0x20
-  u8 pad_24[0x28 - 0x24];
-  f32 z28; // 0x28
-  u8 pad_2c[0x30 - 0x2c];
-  f32 x30; // 0x30
-  u8 pad_34[0x38 - 0x34];
-  f32 z38; // 0x38
-  u8 pad_3c[0x58 - 0x3c];
-  f32 x58; // 0x58
-  u8 pad_5c[0x60 - 0x5c];
-  f32 z60; // 0x60
-  u8 pad_64[0x6f - 0x64];
-  u8 flags6f; // 0x6f
-  u8 pad_70[0x80 - 0x70];
-  f32 x80; // 0x80
-  u8 pad_84[0x88 - 0x84];
-  f32 z88; // 0x88
-  u8 pad_8c[0xa0 - 0x8c];
-  u32 flagsa0; // 0xa0
-  u8 pad_a4[0xa8 - 0xa4];
-  u16 kind_flags; // 0xa8, 1 = throw, 4 = pull
-  u8 pad_aa[0xb0 - 0xaa];
-  char *special; // 0xb0
-  u8 pad_b4[0x148 - 0xb4];
-  u8 flags148; // 0x148
-  u8 pad_149[0x21a - 0x149];
-  u8 flags21a; // 0x21a
-  u8 pad_21b[0x21c - 0x21b];
-};
 struct nupad_s;
 struct ANIMPACKET_s;
 
@@ -788,8 +755,8 @@ struct ANIMPACKET_s;
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
 // FUNCTION: LEGOBATMAN 0x00606640
-static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
-                         Unk606640Target *b) {
+static void FUN_00606640(GameObject_s *o, GameObject_s *a,
+                         GameObject_s *b) {
   i8 m = o->b9e1_9e1;
   switch (m) {
   case 7:
@@ -809,7 +776,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
           o->f998 = AnimDuration(o->type15b0, o->s9d0, 0.0f, 0.0f, 1);
         }
         o->flags9e4 &= ~0x40;
-        GameAudio_PlaySfx(0x70, &o->p9bc_9bc->pos, GameAudio_GetPlrSfxBits(o), 0);
+        GameAudio_PlaySfx(0x70, &o->p9bc_9bc->pos_10, GameAudio_GetPlrSfxBits(o), 0);
         NewBuzzFrames(*o->f_112c__, 2, 0);
         return;
       } else {
@@ -826,7 +793,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
           o->f998 = AnimDuration(o->type15b0, o->s9d0, 0.0f, 0.0f, 1);
         }
         o->flags9e4 &= ~0x40;
-        GameAudio_PlaySfx(0x70, &o->p9bc_9bc->pos, GameAudio_GetPlrSfxBits(o), 0);
+        GameAudio_PlaySfx(0x70, &o->p9bc_9bc->pos_10, GameAudio_GetPlrSfxBits(o), 0);
         NewBuzzFrames(*o->f_112c__, 2, 0);
         return;
       }
@@ -834,8 +801,8 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
     o->b9e1_9e1 = 1;
     break;
   case 5:
-    if (o->p9bc_9bc && (o->p9bc_9bc->flagsa0 & 0x4000) &&
-        (o->p9bc_9bc->flagsa0 & 0x800000)) {
+    if (o->p9bc_9bc && (o->p9bc_9bc->v98.z_8 & 0x4000) &&
+        (o->p9bc_9bc->v98.z_8 & 0x800000)) {
       if (!FUN_00606520((GameObject_s *)o)) {
         o->s9d0 = g_unk00961a10;
       }
@@ -849,8 +816,8 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
     o->b9e1_9e1 = 1;
     break;
   case 6:
-    if (o->p9bc_9bc && (o->p9bc_9bc->flagsa0 & 0x4000) &&
-        (o->p9bc_9bc->flagsa0 & 0x800000)) {
+    if (o->p9bc_9bc && (o->p9bc_9bc->v98.z_8 & 0x4000) &&
+        (o->p9bc_9bc->v98.z_8 & 0x800000)) {
       if (!FUN_00606520((GameObject_s *)o)) {
         o->s9d0 = g_unk00961a10;
       }
@@ -858,7 +825,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
       o->b9d9 = o->b9e1_9e1;
       o->f998 = AnimDuration(o->type15b0, o->s9d0, 0.0f, 0.0f, 1);
       o->flags9e4 &= ~0x40;
-      o->move_angle = NuAtan2D(o->p9bc_9bc->x58 - o->position.x, o->p9bc_9bc->z60 - o->position.z);
+      o->move_angle = NuAtan2D(o->p9bc_9bc->x58 - o->position.x, o->p9bc_9bc->position.y - o->position.z);
       return;
     }
     o->b9e1_9e1 = 1;
@@ -878,8 +845,8 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
     o->b9e1_9e1 = 1;
     break;
   case 3:
-    if (o->p9bc_9bc && (o->p9bc_9bc->flagsa0 & 0x4000) &&
-        (o->p9bc_9bc->flagsa0 & 0x800000)) {
+    if (o->p9bc_9bc && (o->p9bc_9bc->v98.z_8 & 0x4000) &&
+        (o->p9bc_9bc->v98.z_8 & 0x800000)) {
       if ((o->flags9e4 & 0x100) && g_unk00961a18 != -1 &&
           o->model->tab[g_unk00961a18] != 0) {
         o->s9d0 = g_unk00961a18;
@@ -907,7 +874,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
       o->b9d9 = o->b9e1_9e1;
       o->f998 = AnimDuration(o->type15b0, o->s9d0, 0.0f, 0.0f, 1);
       o->flags9e4 &= ~0x40;
-      nuvec_s *pos = (nuvec_s *)&o->p9a8_9a8_->x80;
+      nuvec_s *pos = (nuvec_s *)&o->p9a8_9a8_->v80.x;
       o->move_angle = NuAtan2D(pos->x - o->position.x, pos->z - o->position.z);
       return;
     }
@@ -947,7 +914,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
 
 // Keeps FUN_00606640 alive and static until its caller (0x006073a0) is in this
 // file.
-void Unk_InlineUser_00606640(GameObject_s *o, Unk606640Target *t, i32 mode) {
+void Unk_InlineUser_00606640(GameObject_s *o, GameObject_s *t, i32 mode) {
   if (mode == 0) {
     FUN_00606640(o, o->p9a8_9a8_, o->p9bc_9bc);
   } else {
@@ -1303,8 +1270,8 @@ void FUN_006071b0(WhipDrawObj *o) {
 struct CHARACTERMODEL_s;
 
 struct Unk0062bf50;
-struct Unk0062c1d0Obj;
-struct Unk0062c1d0Target;
+struct GameObject_s;
+struct WHIPPER_s;
 struct Unk0062bf60Obj;
 struct Unk0062c0f0Target;
 struct Unk0062bf60Obj;
@@ -1312,10 +1279,10 @@ struct Unk0062bff0Target;
 struct Unk0062bf60Obj;
 struct Unk0062bf60Target;
 struct V5f1620;
-struct Unk5f0ec0Obj;
+struct GameObject_s;
 struct Unk5f3520Target;
 struct Unk5f3520Res;
-struct Src005f1580;
+struct GameObject_s;
 struct Dst005f1580;
 struct GIZMOBLOWUP_s;
 struct GAMEPAD_s;
@@ -1341,12 +1308,12 @@ extern nuvec_s v001;
 
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
-Unk5f3520Res *FUN_005f3520(Unk5f0ec0Obj *src, Unk5f3520Target *dst);
+Unk5f3520Res *FUN_005f3520(GameObject_s *src, Unk5f3520Target *dst);
 void SuperCarry_PickUpBlowUp(GameObject_s *obj);
-i32 FUN_005f1580(Src005f1580 *src, Dst005f1580 *dst);
+i32 FUN_005f1580(GameObject_s *src, Dst005f1580 *dst);
 i32 FUN_005cfdc0(char *obj);
 __int64 PlayerItems_GetField64(char *p);
-Unk0062c1d0Target *FUN_0062c1d0(Unk0062c1d0Obj *o);
+WHIPPER_s *FUN_0062c1d0(GameObject_s *o);
 V5f1620 *FUN_005f1620(V5f1620 *ref, f32 range, f32 extra, V5f1620 *only);
 Unk0062c0f0Target *FUN_0062c0f0(Unk0062bf60Obj *o);
 i32 FUN_00644560(char *obj, i32 flag);
@@ -1396,8 +1363,8 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         WHIP(object)->f98c += FRAMETIME;
         if (WHIP(object)->f98c >= WHIP(object)->f998) {
           FUN_00606640((GameObject_s *)object,
-                       (Unk606640Target *)WHIP(object)->force_target,
-                       (Unk606640Target *)WHIP(object)->grapple);
+                       (GameObject_s *)WHIP(object)->force_target,
+                       (GameObject_s *)WHIP(object)->grapple);
         }
       }
       return;
@@ -1408,7 +1375,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
       if (WHIP(object)->force_target != NULL) {
         at = &WHIP(object)->force_target->position;
       } else if (WHIP(object)->grapple != NULL) {
-        at = (nuvec_s *)&((Unk606640Target *)WHIP(object)->grapple)->x30;
+        at = (nuvec_s *)&((GameObject_s *)WHIP(object)->grapple)->x30;
       }
       break;
     case 10:
@@ -1473,7 +1440,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           break;
         case 5:
           hit = 1;
-          if (FUN_005f3520((Unk5f0ec0Obj *)object,
+          if (FUN_005f3520((GameObject_s *)object,
                            (Unk5f3520Target *)WHIP(object)->grapple)) {
             hit = 2;
             FUN_00606cf0(0, (i32)WHIP(object)->grapple);
@@ -1486,16 +1453,16 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           WHIP(object)->f988 = WHIP(object)->f98c;
           {
             FUN_00642c00((char *)object,
-                         ((Unk606640Target *)WHIP(object)->grapple)->special + 0x30,
-                         NuAtan2D(((Unk606640Target *)WHIP(object)->grapple)->x20,
-                                  ((Unk606640Target *)WHIP(object)->grapple)->z28),
+                         ((GameObject_s *)WHIP(object)->grapple)->special + 0x30,
+                         NuAtan2D(((GameObject_s *)WHIP(object)->grapple)->x20,
+                                  ((GameObject_s *)WHIP(object)->grapple)->anim_packet.field_0x20),
                          &WHIP(object)->ledge_attach.x, &WHIP(object)->v958.x,
                          (i16 *)&WHIP(object)->start_angle, &size);
           }
           break;
         case 4:
           hit = 1;
-          if (FUN_005f1580((Src005f1580 *)object,
+          if (FUN_005f1580((GameObject_s *)object,
                            (Dst005f1580 *)WHIP(object)->grapple)) {
             hit = 2;
             FUN_00606cf0(1, (i32)WHIP(object)->grapple);
@@ -1607,7 +1574,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
     V5f1620 *item = NULL;
     i32 whole = 0;
     i32 strong = 0;
-    Unk606640Target *blowup = NULL;
+    GameObject_s *blowup = NULL;
     if (g_unk009619f0 == -1 || WHIP(object)->model->tab[anim] == 0) {
       strong = 1;
     }
@@ -1636,7 +1603,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
       if (pressed) {
         whipper = NULL;
         if (WHIP(object)->glow.glow_object != NULL && WHIP(object)->glow.glow_kind == 0x13) {
-          whipper = (WHIPPER *)FUN_0062c1d0((Unk0062c1d0Obj *)object);
+          whipper = (WHIPPER *)FUN_0062c1d0((GameObject_s *)object);
           if (whipper != NULL) {
             if (whipper->b6e == 0) {
               kind = 7;
@@ -1682,7 +1649,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
       if (kind == -1 && g_unk00961a10 != -1 &&
           WHIP(object)->model->tab[g_unk00961a10] != 0) {
         if (IsUnk0062bf50Clear((Unk0062bf50 *)object, 0x10)) {
-          blowup = (Unk606640Target *)GizmoBlowUpOpponent(object, 2.0f, 1.0f, 0.24f,
+          blowup = (GameObject_s *)GizmoBlowUpOpponent(object, 2.0f, 1.0f, 0.24f,
                                                      5, 0, 0, 4, 0x42, 0,
                                                      (BlowupTarget_s *)0);
           if (blowup != NULL) {
@@ -1692,9 +1659,9 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (pressed) {
-          blowup = (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
+          blowup = (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
           if (blowup != NULL) {
-            blowup = (Unk606640Target *)GizmoBlowUpOpponent(
+            blowup = (GameObject_s *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.0f, 0.24f, 5, 0, 0, 4, 0x42, 0,
                 (BlowupTarget_s *)blowup);
             if (blowup != NULL) {
@@ -1707,7 +1674,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           WHIP(object)->model->tab[g_unk00961a10] != 0 &&
           FUN_00644560((char *)object, 0)) {
         if (IsUnk0062bf50Clear((Unk0062bf50 *)object, 0x11)) {
-          blowup = (Unk606640Target *)GizmoBlowUpOpponent(object, 2.0f, 1.0f, 0.24f,
+          blowup = (GameObject_s *)GizmoBlowUpOpponent(object, 2.0f, 1.0f, 0.24f,
                                                      5, 0, 0, 1, 0x42, 0,
                                                      (BlowupTarget_s *)0);
           if (blowup != NULL) {
@@ -1717,9 +1684,9 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (pressed) {
-          blowup = (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
+          blowup = (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
           if (blowup != NULL) {
-            blowup = (Unk606640Target *)GizmoBlowUpOpponent(
+            blowup = (GameObject_s *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.0f, 0.24f, 5, 0, 0, 1, 0x42, 0,
                 (BlowupTarget_s *)blowup);
             if (blowup != NULL) {
@@ -1807,7 +1774,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         }
         if (kind == -1) {
           if (IsUnk0062bf50Clear((Unk0062bf50 *)object, 0x17)) {
-            Unk606640Target *near_blowup = (Unk606640Target *)GizmoBlowUpOpponent(
+            GameObject_s *near_blowup = (GameObject_s *)GizmoBlowUpOpponent(
                 object, 2.0f, 0.34f, 0.0f, 5, 0x18080, 0, 0, 0x42, 0,
                 (BlowupTarget_s *)0);
             if (near_blowup != NULL) {
@@ -1815,10 +1782,10 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             }
           }
           if (pressed) {
-            Unk606640Target *near_blowup =
-                (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
+            GameObject_s *near_blowup =
+                (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
             if (near_blowup != NULL) {
-              blowup = (Unk606640Target *)GizmoBlowUpOpponent(
+              blowup = (GameObject_s *)GizmoBlowUpOpponent(
                   object, 2.0f, 0.34f, 0.0f, 5, 0x18080, 0, 0, 0x42, 0,
                   (BlowupTarget_s *)near_blowup);
               if (blowup != NULL) {
@@ -1832,7 +1799,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         }
         if (kind == -1) {
           if (IsUnk0062bf50Clear((Unk0062bf50 *)object, 0x18)) {
-            Unk606640Target *near_blowup = (Unk606640Target *)GizmoBlowUpOpponent(
+            GameObject_s *near_blowup = (GameObject_s *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.0f, 0.24f, 5, 0x18080, 0, 0, 0x42, 0,
                 (BlowupTarget_s *)0);
             if (near_blowup != NULL) {
@@ -1840,10 +1807,10 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             }
           }
           if (pressed) {
-            Unk606640Target *near_blowup =
-                (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
+            GameObject_s *near_blowup =
+                (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
             if (near_blowup != NULL) {
-              blowup = (Unk606640Target *)GizmoBlowUpOpponent(
+              blowup = (GameObject_s *)GizmoBlowUpOpponent(
                   object, 2.0f, 1.0f, 0.24f, 5, 0x18080, 0, 0, 0x42, 0,
                   (BlowupTarget_s *)near_blowup);
               if (blowup != NULL) {
@@ -1862,7 +1829,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             g_unk00961a08 != -1 &&
             WHIP(object)->model->tab[g_unk00961a08] != 0) {
           if (IsUnk0062bf50Clear((Unk0062bf50 *)object, 0x19)) {
-            Unk606640Target *near_blowup = (Unk606640Target *)GizmoBlowUpOpponent(
+            GameObject_s *near_blowup = (GameObject_s *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.8f, 0.75f, 5, 0x18080, 0, 0, 0x42, 1,
                 (BlowupTarget_s *)0);
             if (near_blowup != NULL) {
@@ -1870,10 +1837,10 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             }
           }
           if (pressed) {
-            Unk606640Target *near_blowup =
-                (Unk606640Target *)FUN_0062bff0((Unk0062bf60Obj *)object);
+            GameObject_s *near_blowup =
+                (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
             if (near_blowup != NULL) {
-              blowup = (Unk606640Target *)GizmoBlowUpOpponent(
+              blowup = (GameObject_s *)GizmoBlowUpOpponent(
                   object, 2.0f, 1.8f, 0.75f, 5, 0x18080, 0, 0, 0x42, 1,
                   (BlowupTarget_s *)near_blowup);
               if (blowup != NULL && !(blowup->kind_flags & 5)) {
@@ -1975,7 +1942,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         WHIP(object)->grapple = blowup;
         if (blowup != NULL) {
           WHIP(object)->move_angle = NuAtan2D(blowup->x58 - WHIP(object)->position.x,
-                                         blowup->z60 - WHIP(object)->position.z);
+                                         blowup->position.y - WHIP(object)->position.z);
         }
       } else if (WHIP(object)->b9e1 == 3 || WHIP(object)->b9e1 == 5) {
         WHIP(object)->grapple = blowup;
@@ -1987,8 +1954,8 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         WHIP(object)->grapple = item;
         if (item != NULL) {
           WHIP(object)->move_angle =
-              NuAtan2D(((Unk606640Target *)item)->x30 - WHIP(object)->position.x,
-                       ((Unk606640Target *)item)->z38 - WHIP(object)->position.z);
+              NuAtan2D(((GameObject_s *)item)->x30 - WHIP(object)->position.x,
+                       ((GameObject_s *)item)->z38 - WHIP(object)->position.z);
         }
       } else if (WHIP(object)->b9e1 == 9) {
         WHIP(object)->force_target = target;
@@ -1997,8 +1964,8 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
                      target->v80.z - WHIP(object)->position.z);
       }
       if (strong) {
-        FUN_00606640((GameObject_s *)object, (Unk606640Target *)target,
-                     (Unk606640Target *)blowup);
+        FUN_00606640((GameObject_s *)object, (GameObject_s *)target,
+                     (GameObject_s *)blowup);
       }
     }
   }

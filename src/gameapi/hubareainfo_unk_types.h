@@ -29,18 +29,24 @@ typedef struct HUBAREAINFO_s {
 } HUBAREAINFO;
 
 struct EDATA_s;
+struct Hub4988f0Inner;
 // 0x3c bytes, terminated by episode -1.
 typedef struct HUBEPISODEINFO_s {
-  i16 episode; // 0x00
-  i16 f_2;
-  char *gizmo;    // 0x04
-  char *special;  // 0x08
-  char *special2; // 0x0c
-  char *spline;   // 0x10
-  u8 pad14[0x18 - 0x14];
-  EDATA_s *level;    // 0x18
-  GIZMO_s *gizmo_ptr;      // 0x1c
-  u32 sp[3];               // 0x20, an nuhspecial_s
-  u32 sp2[3];              // 0x2c, an nuhspecial_s
+  i16 episode; // 0x0
+  i16 f_2; // 0x2
+  char *gizmo; // 0x4
+  char *special; // 0x8
+  char *special2; // 0xc
+  char *spline; // 0x10
+  u8 pad_14[0x15 - 0x14];
+  u8 cursor; // 0x15
+  u8 pad_16[0x18 - 0x16];
+  union {
+    EDATA_s *level; // 0x18
+    Hub4988f0Inner *inner; // 0x18
+  };
+  GIZMO_s *gizmo_ptr; // 0x1c
+  u32 sp[3]; // 0x20, an nuhspecial_s
+  u32 sp2[3]; // 0x2c, an nuhspecial_s
   nugspline_s *spline_ptr; // 0x38
 } HUBEPISODEINFO;

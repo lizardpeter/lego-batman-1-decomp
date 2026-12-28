@@ -43,6 +43,7 @@ void Unk_InlineUser_005e23d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "anim_unk.h"
 #include "gameobject_unk.h"
 #include "climbobj_s.h"
+#include "../batman/worldinfo_unk.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -385,18 +386,14 @@ struct Unk5e2de0P138 {
   char pad0[8];
   i32 *effects;
 };
-struct Unk5e2de0A {
-  char pad0[0x138];
-  Unk5e2de0P138 *p138;
-};
 
 // FUNCTION: LEGOBATMAN 0x005e2de0
-void FUN_005e2de0(Unk5e2de0A *a, GameObject_s *b, f32 rate) {
+void FUN_005e2de0(WORLDINFO_s *a, GameObject_s *b, f32 rate) {
   f32 t = FRAMETIME / (f64)(1.0f / 60.0f);
   if (NuRandFloat() < t * rate) {
     for (i32 i = 0; i < 20; i++) {
       if ((b->mid_54___->inner->mask & (1 << i)) && b->slots_50[i + 5] != 0) {
-        AddVariableShotDebrisEffectTimed1(a->p138->effects[g_unk00966648 * 5],
+        AddVariableShotDebrisEffectTimed1(a->p138_138___->effects[g_unk00966648 * 5],
                                           (nuvec_s *)b->pos_bc8[i], 0x5f, FRAMETIME,
                                           0, 0, 0);
       }
@@ -482,17 +479,9 @@ struct Unk5e3410Ent {
   nuvec_s *pts; // 0x4c
   i32 n;        // 0x50
 };
-struct Unk5e30f0World {
-  char pad0[0x481c];
-  Unk5e2e90Ent *ents; // 0x481c
-  i32 count;          // 0x4820
-  u32 pad4824[(0x53a4 - 0x4824) / 4];
-  Unk5e3410Ent *tbl; // 0x53a4
-  i32 tblcount;      // 0x53a8
-};
 
 // FUNCTION: LEGOBATMAN 0x005e30f0
-void FUN_005e30f0(Unk5e30f0World *w, u32 *mem, void **) {
+void FUN_005e30f0(WORLDINFO_s *w, u32 *mem, void **) {
   f32 buf[384];
   SPLINEPOS_s pos;
   nuvec_s best;
@@ -503,20 +492,20 @@ void FUN_005e30f0(Unk5e30f0World *w, u32 *mem, void **) {
   i32 total = 0;
   i32 a;
   f32 *out;
-  if (w->tbl == 0) {
+  if (w->tbl_53a4 == 0) {
     *mem = (*mem + 3) & 0xfffffffc;
-    w->tbl = (Unk5e3410Ent *)*mem;
+    w->tbl_53a4 = (Unk5e3410Ent *)*mem;
     *mem += 0x2a0;
-    memset(w->tbl, 0, 0x2a0);
+    memset(w->tbl_53a4, 0, 0x2a0);
     w->tblcount = 0;
-    for (i = 0; i < w->count; i++) {
-      if (w->ents[i].id == LEGO_SPLINETYPE_CLIMBGUIDE &&
-          NuSpecialExistsFn((nuhspecial_s *)w->ents[i].sp) == 0) {
-        i16 *sp = (i16 *)w->ents[i].spline;
+    for (i = 0; i < w->count_4820; i++) {
+      if (w->ents_481c[i].id == LEGO_SPLINETYPE_CLIMBGUIDE &&
+          NuSpecialExistsFn((nuhspecial_s *)w->ents_481c[i].sp) == 0) {
+        i16 *sp = (i16 *)w->ents_481c[i].spline;
         if (sp != 0 && *sp >= 1) {
           n = 0;
           memset(buf, 0, 0x600);
-          InitSplinePosition(&pos, (nugspline_s *)w->ents[i].spline, 0.0f, 0);
+          InitSplinePosition(&pos, (nugspline_s *)w->ents_481c[i].spline, 0.0f, 0);
           if (pos.finished == 0) {
             out = buf;
             do {
@@ -552,11 +541,11 @@ void FUN_005e30f0(Unk5e30f0World *w, u32 *mem, void **) {
             } while (pos.finished == 0);
             if (n != 0) {
               i32 size = n * 0xc;
-              *(u32 *)((char *)w->tbl + w->tblcount * 0x54 + 0x4c) = *mem;
+              *(u32 *)((char *)w->tbl_53a4 + w->tblcount * 0x54 + 0x4c) = *mem;
               *mem += size;
-              NuMemCpy(*(void **)((char *)w->tbl + w->tblcount * 0x54 + 0x4c),
+              NuMemCpy(*(void **)((char *)w->tbl_53a4 + w->tblcount * 0x54 + 0x4c),
                        buf, size);
-              *(i32 *)((char *)w->tbl + w->tblcount * 0x54 + 0x50) = n;
+              *(i32 *)((char *)w->tbl_53a4 + w->tblcount * 0x54 + 0x50) = n;
               w->tblcount++;
             }
           }
@@ -586,7 +575,7 @@ f32 g_unk00961728 = 1.0f;
 f32 g_unk0096172c = 0.4f;
 
 // FUNCTION: LEGOBATMAN 0x005e3410
-void FUN_005e3410(Unk5e30f0World *w) {
+void FUN_005e3410(WORLDINFO_s *w) {
   f32 rate = FRAMETIME / (1.0f / 60.0f);
   nuvec_s tmp;
   if (CUTSTOPGAME != 0)
@@ -595,11 +584,11 @@ void FUN_005e3410(Unk5e30f0World *w) {
   if (w->tblcount == 0)
     return;
   for (i32 i = 0; i < w->tblcount; i++) {
-    if (NuRandFloat() < w->tbl[i].n * (1.0f / 128.0f) * 0.8f * rate) {
-      i32 k = (i32)(NuRandFloat() * w->tbl[i].n);
+    if (NuRandFloat() < w->tbl_53a4[i].n * (1.0f / 128.0f) * 0.8f * rate) {
+      i32 k = (i32)(NuRandFloat() * w->tbl_53a4[i].n);
       AddVariableShotDebrisEffectTimed1(
           ((Unk5e2e90World *)w)->p138->effects[g_unk0096664c * 5],
-          (nuvec_s *)&w->tbl[i].pts[k], 0x35, FRAMETIME, 0, 0, 0);
+          (nuvec_s *)&w->tbl_53a4[i].pts[k], 0x35, FRAMETIME, 0, 0, 0);
     }
   }
   for (i32 j = 0; j < 8; j++) {
@@ -609,12 +598,12 @@ void FUN_005e3410(Unk5e30f0World *w) {
         ClimbCheckFn != 0 && ClimbCheckFn((char *)Player[j]) != 0) {
       f32 best = 1000000000.0f;
       for (i32 i = 0; i < w->tblcount; i++) {
-        f32 d = NuVecDist(w->tbl[i].pts,
+        f32 d = NuVecDist(w->tbl_53a4[i].pts,
                           (nuvec_s *)(((char *)Player[j]) + 0x80), &tmp);
         if (d < best)
           best = d;
-        if (w->tbl[i].n != 1) {
-          d = NuVecDist(&w->tbl[i].pts[w->tbl[i].n - 1],
+        if (w->tbl_53a4[i].n != 1) {
+          d = NuVecDist(&w->tbl_53a4[i].pts[w->tbl_53a4[i].n - 1],
                         (nuvec_s *)(((char *)Player[j]) + 0x80), &tmp);
           if (d < best)
             best = d;
@@ -623,7 +612,7 @@ void FUN_005e3410(Unk5e30f0World *w) {
       if (best < g_unk00961724) {
         if (best <= 0.0f)
           best = 0.0001f;
-        FUN_005e2de0((Unk5e2de0A *)w, (GameObject_s *)Player[j],
+        FUN_005e2de0((WORLDINFO_s *)w, (GameObject_s *)Player[j],
                      NuFmin(0.2f, NuFmax(0.05f / best, 0.001f)));
         if (best < g_unk00961728)
           ConstantRumble((GameObject_s *)Player[j],
@@ -785,7 +774,7 @@ void FUN_005e3850(GameObject_s *o) {
       return;
     }
     if (o->context_variant == 5) {
-      FUN_005e2de0((Unk5e2de0A *)WorldInfo_CurrentlyActive(), (GameObject_s *)o,
+      FUN_005e2de0((WORLDINFO_s *)WorldInfo_CurrentlyActive(), (GameObject_s *)o,
                    g_unk00961720);
       ClimbObj_SelectAnim((ClimbObj_s *)o);
       Unk_AdjustVec_005e3770((char *)o, &o->ledge_body_offset);
@@ -1094,43 +1083,6 @@ struct Unk5e4500Ref {
   char pad0[0x14];
   u8 b14;
 };
-struct Unk5e4500Obj {
-  char pad0[0x6c];
-  f32 vel_y; // 0x6c
-  char pad70[0x80 - 0x70];
-  nuvec_s pos; // 0x80
-  char pad8c[0x24d - 0x8c];
-  u8 b24d;
-  char pad24e[0x250 - 0x24e];
-  u8 b250;
-  char pad251[0x8b4 - 0x251];
-  nuvec_s normal; // 0x8b4
-  u8 b8c0;
-  char pad8c1[0x94c - 0x8c1];
-  nuvec_s v94c; // 0x94c
-  char pad958[0x964 - 0x958];
-  nuvec_s v964; // 0x964
-  char pad970[0x98c - 0x970];
-  f32 f98c;
-  char pad990[0x998 - 0x990];
-  f32 f998;
-  char pad99c[0x9c8 - 0x99c];
-  u16 a9c8;
-  char pad9ca[0x9d0 - 0x9ca];
-  i16 anim; // 0x9d0
-  char pad9d2[0x9db - 0x9d2];
-  i8 b9db;
-  char pad9dc;
-  u8 b9dd;
-  char pad9de[0x112c - 0x9de];
-  ClimbInfo_s *input; // 0x112c, ClimbInfo_s in the other views
-  char pad1130[0x1144 - 0x1130];
-  Unk5e4500Ref *p1144;
-  char pad1148[0x1578 - 0x1148];
-  void *surf; // 0x1578
-  char pad157c[0x15c0 - 0x157c];
-  u8 b15c0;
-};
 
 // GLOBAL: LEGOBATMAN 0x00960498
 extern i32 g_unk00960498;
@@ -1138,11 +1090,11 @@ extern i32 g_unk00960498;
 i16 g_unk00961908 = -1;
 
 // FUNCTION: LEGOBATMAN 0x005e4500
-void FUN_005e4500(Unk5e4500Obj *o) {
+void FUN_005e4500(ClimbObj_s *o) {
   if (g_unk00960498 == -1)
     return;
   if (o->b9db == g_unk00960498) {
-    if ((o->input->buttons & ((u32)GAMEPAD_JUMP)) != 0) {
+    if ((o->info->buttons & ((u32)GAMEPAD_JUMP)) != 0) {
       o->vel_y = 0.0f;
       o->b9db = -1;
       return;
@@ -1162,10 +1114,10 @@ void FUN_005e4500(Unk5e4500Obj *o) {
       Unk_AdjustVec_005e3730((char *)o, &o->v964);
       return;
     }
-    if (((ClimbInfo_s *)o->input)->f28 > 0.0f && g_unk0096190c != -1)
-      o->anim = g_unk0096190c;
+    if (((ClimbInfo_s *)o->info)->f28 > 0.0f && g_unk0096190c != -1)
+      o->s9d0 = g_unk0096190c;
     else
-      o->anim = g_unk00961908;
+      o->s9d0 = g_unk00961908;
     if (o->b15c0 != 0 && o->b8c0 == o->b9dd) {
       o->f998 = 0.25f;
       o->v94c = o->normal;
@@ -1184,7 +1136,7 @@ void FUN_005e4500(Unk5e4500Obj *o) {
     return;
   o->b9db = g_unk00960498;
   o->f998 = 0.25f;
-  o->anim = g_unk00961908;
+  o->s9d0 = g_unk00961908;
   o->b9dd = o->b8c0;
   o->v94c = o->normal;
   f32 dist;

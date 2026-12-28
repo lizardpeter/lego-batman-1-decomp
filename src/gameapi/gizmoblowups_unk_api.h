@@ -9,7 +9,7 @@ struct GIZMOBLOWUPTYPE_s;
 struct GIZMOBLOWUP_s;
 struct GameObject_s;
 struct GameObject_s;
-struct Obj005dfb50;
+struct GameObject_s;
 struct Obj005dfba0;
 struct Unk5dec50Obj;
 struct Unk5dec50World;
@@ -49,5 +49,5 @@ char *FUN_005de890(WORLDINFO_s *world, nuvec_s *position, f32 range,
 Unk5dec50Obj *FindNearestGizmoBlowUpRadius(Unk5dec50World *world, f32 *pos,
                                            f32 radius);
 i32 ObjHitObj_Flags(GameObject_s *object);
-i32 CannotKill(Obj005dfb50 *obj);
+i32 CannotKill(GameObject_s *obj);
 i32 NoLayerKill(GameObject_s *o);

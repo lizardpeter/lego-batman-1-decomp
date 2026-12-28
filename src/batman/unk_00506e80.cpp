@@ -226,7 +226,7 @@ struct Obj00507520 {
   char *z;
   void *w;
 };
-struct BoltSlotFind *Bolt_Find(i32 type, struct nuvec_s *pos, void *owner);
+struct bolt_s *Bolt_Find(i32 type, struct nuvec_s *pos, void *owner);
 
 // FUNCTION: LEGOBATMAN 0x00507520
 static void SearchLight_UpdateTarget(Obj00507520 *self, WORLDINFO_s *o) {

@@ -649,11 +649,11 @@ struct Unk_00692bf0_s {
   i32 Get();
 };
 
-struct Obj00694660;
-void FUN_00694660(Obj00694660 *o);
+struct ShaderSlotEntry;
+void FUN_00694660(ShaderSlotEntry *o);
 
 // FUNCTION: LEGOBATMAN 0x00692be0
-void __fastcall Unk_00692be0(Obj00694660 *o) { FUN_00694660(o); }
+void __fastcall Unk_00692be0(ShaderSlotEntry *o) { FUN_00694660(o); }
 
 // FUNCTION: LEGOBATMAN 0x00692bf0
 i32 Unk_00692bf0_s::Get() { return value >= 0; }
@@ -681,8 +681,8 @@ void Unk00692c00Obj::Unk00692c00() {
   PCDeviceSetPixelShader((IDirect3DPixelShader9 *)pixel_shader);
 }
 
-struct Obj00694660;
-void FUN_00694660(Obj00694660 *o);
+struct ShaderSlotEntry;
+void FUN_00694660(ShaderSlotEntry *o);
 
 struct Unk00692f20Slot {
   int marker; // 0x0, < 0 = unused
@@ -705,7 +705,7 @@ struct ShaderSlotsRetr {
   virtual bool v1(ShaderMtlDescFilter *filter, char c, ShaderSlotEntry *slot,
                   u32 key);
   virtual void v2(nushadermtldesc_s const *desc, numtl_s const *mtl);
-  struct Obj00694660 *FUN_00692f20(i32 *out);
+  struct ShaderSlotEntry *FUN_00692f20(i32 *out);
   ShaderSlotEntry *Retrieve(nushadermtldesc_s const *desc, numtl_s const *mtl,
                             i32 a, i32 b, char c);
   void DestroyShaders();
@@ -828,7 +828,7 @@ void ShaderSlotsRetr::DestroyShaders() {
   Unk00692f20Slot *slot = slots;
   for (i32 i = 0; i < 1000; ++i, ++slot) {
     if (slot->marker >= 0) {
-      FUN_00694660((Obj00694660 *)slot);
+      FUN_00694660((ShaderSlotEntry *)slot);
     }
   }
 }
@@ -838,7 +838,7 @@ void ShaderSlotsRetr::DestroyShader(u32 index) {
   if (index <= 999) {
     Unk00692f20Slot *slot = &slots[index];
     if (slot->marker >= 0) {
-      FUN_00694660((Obj00694660 *)slot);
+      FUN_00694660((ShaderSlotEntry *)slot);
     }
   }
 }
@@ -901,22 +901,22 @@ Unk00692f20Slot *ShaderSlotsRetr::FindShader(const u32 *key) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00692f20
-inline Obj00694660 *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
+inline ShaderSlotEntry *ShaderSlotsRetr::FUN_00692f20(int *out_index) {
   i32 i;
   for (i = cur + 1; i < 1000; ++i) {
     if (slots[i].count <= 0) {
       cur = i;
-      FUN_00694660((Obj00694660 *)&slots[i]);
+      FUN_00694660((ShaderSlotEntry *)&slots[i]);
       *out_index = i;
-      return (Obj00694660 *)&slots[i];
+      return (ShaderSlotEntry *)&slots[i];
     }
   }
   for (i = 0; i < cur; ++i) {
     if (slots[i].count <= 0) {
       cur = i;
-      FUN_00694660((Obj00694660 *)&slots[i]);
+      FUN_00694660((ShaderSlotEntry *)&slots[i]);
       *out_index = i;
-      return (Obj00694660 *)&slots[i];
+      return (ShaderSlotEntry *)&slots[i];
     }
   }
   return 0;
@@ -956,7 +956,7 @@ void FUN_00693050(u32 index) {
   if (index <= 999) {
     i32 *slot = (i32 *)(((char *)PCShaderSlots) + index * 0x5b0 + 4);
     if (*slot >= 0)
-      FUN_00694660((Obj00694660 *)slot);
+      FUN_00694660((ShaderSlotEntry *)slot);
   }
 }
 

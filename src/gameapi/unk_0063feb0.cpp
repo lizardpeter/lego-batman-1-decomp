@@ -32,15 +32,15 @@
 // GLOBAL: LEGOBATMAN 0x00ad0bf0
 i32 g_unk00ad0bf0;
 
-struct AREADATA;
+struct AREADATA_s;
 
-struct AREADATA;
+struct AREADATA_s;
 
-struct AREADATA;
+struct AREADATA_s;
 
-struct AREADATA;
+struct AREADATA_s;
 
-struct AREADATA;
+struct AREADATA_s;
 
 // FUNCTION: LEGOBATMAN 0x0063feb0
 static f32 NuSinApprox(i32 angle);
@@ -119,7 +119,7 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
         entry->type = 1;
       } else if (NuStrICmp(parser->word_buf, "area_complete") == 0) {
         if (NuFParGetWord(parser) != 0 &&
-            (AREADATA *)Area_FindByName(parser->word_buf, &area) != 0) {
+            (AREADATA_s *)Area_FindByName(parser->word_buf, &area) != 0) {
           entry->type = 2;
           entry->area_index = (u8)area;
         }

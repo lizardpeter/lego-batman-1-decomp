@@ -27,25 +27,41 @@ struct MISSIONDATA_s;
 struct STATUS_STAGE_s;
 struct EpLevelEntry;
 typedef struct Unk_00ad18a8_s { // size 0x160
-  void *lsw_packet; // 0x0
+  union {
+    void *lsw_packet; // 0x0
+    int f0; // 0x0
+  };
   union {
     u32 f_4; // 0x4
     i32 (*init_callback)(void *world, Unk_00ad18a8_s *p); // 0x4
+    int f4; // 0x4
   };
-  u32 f_8; // 0x8
-  u32 f_c; // 0xc
-  u32 f_10; // 0x10
+  union {
+    u32 f_8; // 0x8
+    int f8; // 0x8
+  };
+  union {
+    u32 f_c; // 0xc
+    void (*cb)(Unk_00ad18a8_s *); // 0xc
+  };
+  union {
+    u32 f_10; // 0x10
+    int f10; // 0x10
+  };
   union {
     u32 f_14; // 0x14
     void (*area_callback)(AREADATA_s *area); // 0x14
+    int f14; // 0x14
   };
   union {
     u32 f_18; // 0x18
     void (*completed_callback)(Unk_00ad18a8_s *p); // 0x18
+    int f18; // 0x18
   };
   union {
     u32 f_1c; // 0x1c
     void (*final_callback)(Unk_00ad18a8_s *p); // 0x1c
+    int f1c; // 0x1c
   };
   AREADATA_s *f_20; // 0x20
   EpLevelEntry *episode; // 0x24

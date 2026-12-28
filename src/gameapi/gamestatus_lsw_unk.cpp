@@ -482,32 +482,24 @@ f32 g_unk00966b4c = 0.25f;
 int g_unk00ad1274;
 f32 g_unk00ad1278, g_unk00ad1280;
 
-struct Unk0064d220Obj {
-  int f0, f4, f8;
-  void (*cb)(Unk0064d220Obj *);
-  int f10, f14, f18, f1c;
-  char pad20[0x74 - 0x20];
-  f32 f74;
-  char pad78[0x160 - 0x78];
-};
 
 // FUNCTION: LEGOBATMAN 0x0064d220
-void Unk_ResetObj(Unk0064d220Obj *o) {
+void Unk_ResetObj(Unk_00ad18a8_s *o) {
   int f0 = o->f0, f4 = o->f4, f8 = o->f8;
   struct {
     int f10, f14, f18, f1c;
     f32 f74;
   } s;
-  s.f74 = o->f74;
+  s.f74 = o->f_74;
   s.f10 = o->f10;
   s.f14 = o->f14;
   s.f18 = o->f18;
   s.f1c = o->f1c;
-  void (*cb)(Unk0064d220Obj *) = o->cb;
+  void (*cb)(Unk_00ad18a8_s *) = o->cb;
   if (cb != 0)
     cb(o);
   memset(o, 0, 0x160);
-  o->f74 = s.f74;
+  o->f_74 = s.f74;
   o->f8 = f8;
   o->f10 = s.f10;
   o->cb = cb;
@@ -543,9 +535,9 @@ struct StatusMissionSave64d2c0 {
 };
 #include "timer_unk.h"
 struct MISSIONSYS;
-typedef struct MISSIONDATA_s MISSIONDATA;
+typedef struct MISSIONDATA_s MISSIONDATA_s;
 struct EpLevelEntry;
-struct Unk00648d80Obj;
+struct EDATA_s;
 void FUN_00647f80(i32 idx);
 void FUN_005fcbd0(i32 v);
 void IncreaseScore(u32 *total, unsigned __int64 amount, i32 apply_multiplier);
@@ -672,7 +664,7 @@ void FUN_0064d2c0(void *world) {
   for (i = 0; g_unk00ad1880[i].type != -1; ++i) {
     StatusStage_Reset64(&g_unk00ad1880[i]);
   }
-  Unk_ResetObj((Unk0064d220Obj *)p);
+  Unk_ResetObj((Unk_00ad18a8_s *)p);
   g_unk00ad1258 = STATSPOSY;
   p->flags.init = 0;
   g_unk00ad127c = 0.0f;
@@ -1057,8 +1049,8 @@ void FUN_0064d2c0(void *world) {
       if (p->flags.next_in_chapter) {
         STATUS_SAVE[p->f_12a].complete = 1;
       } else if (p->episode != 0) {
-        i32 bonus = FUN_00648d80((Unk00648d80Obj *)p->episode, 5, 4);
-        i32 bonus2 = FUN_00648d80((Unk00648d80Obj *)p->episode, 5, 5);
+        i32 bonus = FUN_00648d80((EDATA_s *)p->episode, 5, 4);
+        i32 bonus2 = FUN_00648d80((EDATA_s *)p->episode, 5, 5);
         if (bonus != -1) {
           STATUS_SAVE[bonus].complete = 1;
         }
@@ -1556,7 +1548,7 @@ struct AREADATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca554
 extern AREADATA_s *ADataList;
 struct TextFontView;
-struct TextResetView;
+struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00a95854
 extern i16 *g_unk00a95854;
 // GLOBAL: LEGOBATMAN 0x00a95830
@@ -1603,7 +1595,7 @@ extern "C" void SmartTextEx(char *text, f32 x, f32 y, f32 z, f32 x_scale,
 void Hint_SetHintFromId(i32 hint_id, i32 force, i32 allow_completed);
 void Hint_Draw(i32 viewport);
 i32 Text_SelectFont(TextFontView *t);
-void TextResetState_0059ef00(TextResetView *view);
+void TextResetState_0059ef00(WORLDINFO_s *view);
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
@@ -1726,7 +1718,7 @@ void FUN_0064f500(StatusPacket64 *packet, i32 selected, f32 alpha) {
                   (*(u8 *)&g_unk00ad1a08), 1.7f, 1, 0, 0, (i32)(shade * alpha));
       y = y + step;
     }
-    TextResetState_0059ef00((TextResetView *)WORLD);
+    TextResetState_0059ef00((WORLDINFO_s *)WORLD);
   } else {
     for (i32 row = 0; row < count; ++row) {
       i32 red;

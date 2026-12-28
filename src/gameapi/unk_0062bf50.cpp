@@ -30,6 +30,8 @@
 #include "unk_0063feb0_api.h"
 #include "utilities_unk_api.h"
 #include "diguserview_s.h"
+#include "gameobject_unk.h"
+#include "whipper_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0062be60
@@ -66,12 +68,12 @@ void Unk0062bf20_Init(Unk0062bf20 *p) {
 // FUNCTION: LEGOBATMAN 0x0062bf50
 i32 IsUnk0062bf50Clear(Unk0062bf50 *p, i32) { return p->field_b68 == 0; }
 
-typedef struct MISSIONDATA_s MISSIONDATA;
+typedef struct MISSIONDATA_s MISSIONDATA_s;
 
 struct UnkMissionEntry;
 typedef struct MISSIONSYS_s {
   UnkMissionEntry *missions; // 0x0
-  MISSIONDATA *mission; // 0x4
+  MISSIONDATA_s *mission; // 0x4
   union {
     unsigned char timer[0x1d - 8]; // 0x8, TIMER_s
     struct {
@@ -157,18 +159,6 @@ struct Unk0062c070Target {
   char pad38[0xc8 - 0x38];
   u32 flags;
 };
-struct Unk0062c070Obj {
-  char pad0[0xb64];
-  Unk0062c070Target *target;
-  i32 fb68;
-  f32 fb6c;
-  f32 fb70;
-  f32 fb74;
-  char padb78[4];
-  f32 fb7c;
-  char padb80[2];
-  u8 index;
-};
 
 struct Unk0062bff0Target {
   char pad0[0xa0];
@@ -240,17 +230,17 @@ Unk0062bff0Target *FUN_0062bff0(Unk0062bf60Obj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062c070
-Unk0062c070Target *FUN_0062c070(Unk0062c070Obj *o) {
-  Unk0062c070Target *t = o->target;
-  if (t != 0 && g_unk0062c340Table[o->index].a == 6) {
+Unk0062c070Target *FUN_0062c070(GameObject_s *o) {
+  Unk0062c070Target *t = o->target_b64;
+  if (t != 0 && g_unk0062c340Table[o->glow.glow_kind].a == 6) {
     u32 f = t->flags;
     if ((f & 1) == 0 || (f & 2) == 0 || t->inner->v18 == 2) {
-      o->target = 0;
-      o->fb6c = 0.0f;
-      o->fb68 = 0;
-      o->fb70 = 0.0f;
-      o->fb7c = 0.0f;
-      o->fb74 = 0.2f;
+      o->target_b64 = 0;
+      o->glow.glow_alpha = 0.0f;
+      o->b68 = 0;
+      o->glow.glow_target = 0.0f;
+      o->glow.glow_hold = 0.0f;
+      o->glow.glow_recovery = 0.2f;
       return 0;
     }
     return t;
@@ -294,35 +284,19 @@ struct Unk0062c540Obj {
   u8 index;
 };
 
-struct Unk0062c1d0Target {
-  char pad0[0x6f];
-  u8 flags;
-};
-struct Unk0062c1d0Obj {
-  char pad0[0xb64];
-  Unk0062c1d0Target *target;
-  i32 fb68;
-  f32 fb6c;
-  f32 fb70;
-  f32 fb74;
-  char padb78[4];
-  f32 fb7c;
-  char padb80[2];
-  u8 index;
-};
 
 // FUNCTION: LEGOBATMAN 0x0062c1d0
-Unk0062c1d0Target *FUN_0062c1d0(Unk0062c1d0Obj *o) {
-  Unk0062c1d0Target *t = o->target;
-  if (t != 0 && g_unk0062c340Table[o->index].a == 7) {
+WHIPPER_s *FUN_0062c1d0(GameObject_s *o) {
+  WHIPPER_s *t = o->target_b64__;
+  if (t != 0 && g_unk0062c340Table[o->glow.glow_kind].a == 7) {
     u8 f = t->flags;
     if ((f & 1) == 0 || (f & 2) == 0 || (f & 0xc) != 0) {
-      o->target = 0;
-      o->fb6c = 0.0f;
-      o->fb68 = 0;
-      o->fb70 = 0.0f;
-      o->fb7c = 0.0f;
-      o->fb74 = 0.2f;
+      o->target_b64__ = 0;
+      o->glow.glow_alpha = 0.0f;
+      o->b68 = 0;
+      o->glow.glow_target = 0.0f;
+      o->glow.glow_hold = 0.0f;
+      o->glow.glow_recovery = 0.2f;
       return 0;
     }
     return t;
@@ -385,18 +359,6 @@ struct Unk0062c240Obj {
   char padb80[2];
   u8 index;
 };
-struct Unk0062c240Player {
-  char pad0[0x1fc];
-  u32 flags;
-  char pad200[0x57];
-  u8 b257;
-  char pad258[0x764];
-  Unk0062c240Target *p9bc;
-  char pad9c0[0x1b];
-  i8 b9db;
-  char pad9dc[0xb68];
-  f32 f1544;
-};
 extern i32 g_unk009604c8;
 struct GameObject_s;
 struct GameObject_s;
@@ -412,9 +374,9 @@ Unk0062c240Target *FUN_0062c240(Unk0062c240Obj *o) {
       if (b != -1) {
         i32 n = PLAYERCOUNT;
         for (i32 i = 0; i < n; i++) {
-          Unk0062c240Player *p = (Unk0062c240Player *)Player[i];
-          if (p != 0 && (p->flags & 1) && (p->flags & 0x1000) && p->b257 == 0 &&
-              !(p->f1544 > 0.0f) && p->b9db == b && p->p9bc == r) {
+          GameObject_s *p = (GameObject_s *)Player[i];
+          if (p != 0 && (p->flags1fc & 1) && (p->flags1fc & 0x1000) && p->dead == 0 &&
+              !(p->f1544 > 0.0f) && p->context_id == b && p->p9bc_9bc_ == r) {
             r = 0;
             break;
           }
@@ -452,34 +414,22 @@ Unk0062c340Target *Unk0062c340_Func(Unk0062c340 *p) {
 }
 
 
-struct Unk0062c3c0Obj {
-  char pad0[0xb64];
-  DigUserView_s *target;
-  i32 fb68;
-  f32 fb6c;
-  f32 fb70;
-  f32 fb74;
-  f32 fb78;
-  f32 fb7c;
-  char pad80[2];
-  u8 index;
-};
 
 // FUNCTION: LEGOBATMAN 0x0062c3c0
-DigUserView_s *FUN_0062c3c0(Unk0062c3c0Obj *o) {
-  DigUserView_s *t = o->target;
-  if (t != 0 && g_unk0062c340Table[o->index].a == 0xa) {
+DigUserView_s *FUN_0062c3c0(GameObject_s *o) {
+  DigUserView_s *t = o->target_b64_;
+  if (t != 0 && g_unk0062c340Table[o->glow.glow_kind].a == 0xa) {
     u32 f = t->flags9c;
     if ((f & 1) && (f & 2) && t->f70 == 0 && t->f3c == 0 && t->f40 == 0 &&
         GizDig_ObjAnimComplete((DigUserView_s *)t) == 0) {
       return t;
     }
-    o->target = 0;
-    o->fb6c = 0.0f;
-    o->fb68 = 0;
-    o->fb70 = 0.0f;
-    o->fb7c = 0.0f;
-    o->fb74 = 0.2f;
+    o->target_b64_ = 0;
+    o->glow.glow_alpha = 0.0f;
+    o->b68 = 0;
+    o->glow.glow_target = 0.0f;
+    o->glow.glow_hold = 0.0f;
+    o->glow.glow_recovery = 0.2f;
   }
   return 0;
 }
@@ -637,7 +587,7 @@ static char *FUN_0062c5e0(char *obj) {
       break;
     }
     case 6: {
-      char *t = (char *)FUN_0062c070((Unk0062c070Obj *)obj);
+      char *t = (char *)FUN_0062c070((GameObject_s *)obj);
       if (t != 0)
         return t + 0x28;
       break;
@@ -1214,7 +1164,7 @@ void Mission_Clear(MISSIONSYS *ms) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062dba0
-MISSIONDATA *Mission_Active(MISSIONSYS *ms) {
+MISSIONDATA_s *Mission_Active(MISSIONSYS *ms) {
   if (ms == 0) {
     ms = MissionSys;
     if (ms == 0) {

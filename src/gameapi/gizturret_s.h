@@ -4,15 +4,26 @@
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/nuvec.h"
 
-struct TurretCandidate;
+struct GameObject_s;
 
 struct nuvec_s;
+struct GAMEANIMSET_s;
+struct TurretResetObj;
 typedef struct GIZTURRET_s {
   u32 pad0[2]; // 0x0
   char name[0x10]; // 0x8
-  void *parts; // 0x18
-  char *anim1c; // 0x1c, primary anim object (special at +4)
-  char *anim20; // 0x20, secondary anim object
+  union {
+    void *parts; // 0x18
+    GAMEANIMSET_s *set; // 0x18
+  };
+  union {
+    char *anim1c; // 0x1c, primary anim object (special at +4)
+    TurretResetObj *obj1c; // 0x1c
+  };
+  union {
+    char *anim20; // 0x20, secondary anim object
+    TurretResetObj *obj20; // 0x20
+  };
   nuvec_s position; // 0x24
   nuvec_s v30; // 0x30
   nuvec_s v3c; // 0x3c
@@ -26,13 +37,16 @@ typedef struct GIZTURRET_s {
   i32 i6c; // 0x6c
   i32 i70; // 0x70
   nuvec_s v74[4]; // 0x74, muzzle offsets
-  numtx_s mtxa4; // 0xa4, primary relative to secondary
+  union {
+    numtx_s mtxa4; // 0xa4, primary relative to secondary
+    u8 mtx[0x40]; // 0xa4
+  };
   union {
     void *opponent; // 0xe4
-    TurretCandidate *opponent_e4; // 0xe4
+    GameObject_s *opponent_e4; // 0xe4
     nuvec_s *pe4; // 0xe4
   };
-  struct TurretCandidate *controller; // 0xe8
+  struct GameObject_s *controller; // 0xe8
   f32 fec; // 0xec
   f32 ff0; // 0xf0
   f32 ff4; // 0xf4
@@ -42,7 +56,7 @@ typedef struct GIZTURRET_s {
   f32 f104; // 0x104
   u32 flags108; // 0x108
   i16 s10c; // 0x10c
-  u8 pad_10e[0x110 - 0x10e];
+  i16 s10e; // 0x10e
   i16 s110; // 0x110
   i16 s112; // 0x112
   nuvec_s v114; // 0x114

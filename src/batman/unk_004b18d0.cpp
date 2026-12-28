@@ -54,13 +54,13 @@
 #include "levels_unk_vars.h"
 #include "credits_unk_vars.h"
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x004b18d0
 static f32 NuSinApprox(i32 angle);
@@ -99,6 +99,7 @@ i32 g_unk009cadf0[15];
 #include "../gameapi/area_unk.h"
 #include "worldinfo_unk.h"
 #include "optionssave_s.h"
+#include "edata_s.h"
 
 // GLOBAL: LEGOBATMAN 0x0094105a
 u8 g_unk0094105a = 191;
@@ -911,16 +912,6 @@ f32 g_unk009cae5c;
 static f32 g_unk00941054 = -0.5f;
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 extern i32 EPISODECOUNT;
-struct Unk00ad11c0 {
-  i32 unk00;
-  i16 area; // 0x4
-  char pad06[0x24 - 6];
-  i16 area_24; // 0x24
-  char pad26[0x66 - 0x26];
-  i16 area_66; // 0x66
-  char pad68[0xa4 - 0x68];
-  i16 area_a4; // 0xa4
-};
 struct EDATA_s;
 // GLOBAL: LEGOBATMAN 0x00aca554
 struct AREADATA_s;
@@ -960,7 +951,7 @@ void FUN_004b32d0(MENU *menu) {
       menu,
       TTab[GAMEDEMO != 0 && EPISODECOUNT > 0
                ? (i32)((AREADATA_s *)
-                           ADataList)[((Unk00ad11c0 *)EDataList)->area]
+                           ADataList)[((EDATA_s *)EDataList)->area]
                      .s78
                : (i32)g_unk009cd858],
       alpha);
@@ -1422,7 +1413,7 @@ void FUN_004b3e80(MENU *menu) {
   if (!GAMEDEMO) {
     next = 3;
     if (item == 2) {
-      if (SuperStory || ChallengeMode || ((MISSIONDATA *)Mission_Active(0))) {
+      if (SuperStory || ChallengeMode || ((MISSIONDATA_s *)Mission_Active(0))) {
         GameAudio_PlaySfx(0x45, 0, 0, 0);
       } else {
         NewMenuBatte(5, -1, -1);
@@ -1467,7 +1458,7 @@ void FUN_004b40f0(MENU *menu) {
   GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd884]);
   if (GAMEDEMO == 0) {
     if (SuperStory == 0 && ChallengeMode == 0 &&
-        (MISSIONDATA *)Mission_Active(0) == 0) {
+        (MISSIONDATA_s *)Mission_Active(0) == 0) {
       GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd948]);
     } else {
       _DrawMenuEntryEx(menu, TTab[g_unk009cd948], (u8)(i32)(MenuA * 0.5));
@@ -2128,17 +2119,17 @@ void FUN_004b5a70(MENU *menu) {
   menu->draw_y = g_unk00941054 - menu->centre_offset;
   _DrawMenuEntryEx(
       menu,
-      TTab[((AREADATA_s *)ADataList)[((Unk00ad11c0 *)EDataList)->area_24]
+      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)->area_24]
                .s78],
       alpha);
   _DrawMenuEntryEx(
       menu,
-      TTab[((AREADATA_s *)ADataList)[((Unk00ad11c0 *)EDataList)->area_66]
+      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)->area_66]
                .s78],
       alpha);
   _DrawMenuEntryEx(
       menu,
-      TTab[((AREADATA_s *)ADataList)[((Unk00ad11c0 *)EDataList)->area_a4]
+      TTab[((AREADATA_s *)ADataList)[((EDATA_s *)EDataList)->area_a4]
                .s78],
       alpha);
 }

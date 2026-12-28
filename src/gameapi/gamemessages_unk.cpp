@@ -1452,14 +1452,10 @@ struct Unk005d6c10Data {
   u8 pad0[0xc];
   i32 *values;
 };
-struct Unk005d6c10Obj {
-  u8 pad0[0x50];
-  Unk005d6c10Data *data;
-};
 
 // FUNCTION: LEGOBATMAN 0x005d6c10
-static i32 FUN_005d6c10(Unk005d6c10Obj *obj) {
-  if (g_unk00961a90 != 0xffff && obj->data->values[(i16)g_unk00961a90])
+static i32 FUN_005d6c10(GameObject_s *obj) {
+  if (g_unk00961a90 != 0xffff && obj->data_50->values[(i16)g_unk00961a90])
     return 1;
   return 0;
 }
@@ -1632,7 +1628,7 @@ void FUN_005d6d10(DETWORLD_s *world, GameObject_s *o) {
             Hint_SetComplete(g_unk00960dbc);
           }
         }
-      } else if (FUN_005d6c10((Unk005d6c10Obj *)o) && oldest != 0 &&
+      } else if (FUN_005d6c10((GameObject_s *)o) && oldest != 0 &&
                  (o->f_112c_________->held & ((u32)GAMEPAD_SPECIAL)) == 0 &&
                  (o->flags130c & 0x20000) != 0 && o->f126c > 0.0f &&
                  o->f126c < g_unk00960f94 &&

@@ -296,7 +296,7 @@ struct RotationSuspension {
 };
 struct Unk63ca10Info;
 struct Unk63ca10Pad;
-struct Unk63ca10Target;
+struct DigUserView_s;
 struct Unk48bf70Packet;
 struct Unk5fead0Mid;
 struct Unk5fead0Tbl;
@@ -310,13 +310,51 @@ struct Unk601a40Sub;
 struct DETONATOR_s;
 struct Unk5d6d10Pad;
 struct Unk5d6d10Type;
-struct Unk606640Target;
+struct GameObject_s;
 struct PickSub00606430;
 struct DcoModel;
 struct PlayerCoinPacket_004de8f0;
 struct CharData00436170;
 struct Torpedo00436170;
 struct Unk432230Char;
+struct Unk006371b0Aux;
+struct Unk4b5ed0Mid;
+struct Unk4b5ed0Slot {
+  nuvec_s pos;
+  char pad[0x40 - 12];
+};
+struct Unk0042f410Inner;
+struct Unk0042f410Ref;
+struct Unk42f3a0Tab;
+struct Unk42fe30Ref;
+struct Unk42f3a0Ref;
+struct FzChar;
+struct Unk0062c070Target;
+struct Unk0062c240Target;
+struct TechnoViewExtra;
+struct TechnoViewOwner;
+struct Unk63c870Tbl;
+struct Unk5fd7a0Ent;
+struct Unk005d6c10Data;
+struct Unk5f3520Sub;
+struct Sub50;
+struct Sub54;
+struct WHIPPER_s;
+struct Sub54_005dfb50;
+struct SplashPadView;
+struct TurretCandidateData;
+struct TurretPad;
+struct Unk661d60Pad;
+struct Unk487ca0Pad;
+struct GAMEANIMOBJ_s;
+struct Unk489c60CharData;
+struct Unk489c60Los;
+struct Unk63a200Fl;
+struct GrappleMoveCharacter;
+struct GrappleMovePad;
+struct GrappleMoveTarget;
+struct Unk5abbd0Inner1;
+struct Unk5abbd0Target;
 struct GameObject_s {
   union {
     GameObject_s *objptr; // 0x0, AddGameObject: itself
@@ -378,7 +416,15 @@ struct GameObject_s {
     char anim[0x58 - 8]; // 0x8
     struct {
       u32 packet_8[1]; // 0x8
-      u8 pad_c[0x50 - 0xc];
+      u8 pad_c[0x10 - 0xc];
+      nuvec_s pos_10; // 0x10
+      u8 pad_1c[0x20 - 0x1c];
+      f32 x20; // 0x20
+      u8 pad_24[0x30 - 0x24];
+      f32 x30; // 0x30
+      u8 pad_34[0x38 - 0x34];
+      f32 z38; // 0x38
+      u8 pad_3c[0x50 - 0x3c];
       GRVVicModel *vmodel; // 0x50
       SecLink_0062b680 *l54; // 0x54
     };
@@ -394,17 +440,18 @@ struct GameObject_s {
       Unk4199a0Def *def_54; // 0x54
     };
     struct {
-      u8 pad_8_[0x50 - 0x8];
+      char packet_start[4]; // 0x8, the animation packet
+      u8 pad_c_[0x50 - 0xc];
       Unk4cdfd0Info *info_50; // 0x50
       Unk432480Char *chr; // 0x54
     };
     struct {
-      u8 pad_8__[0x50 - 0x8];
+      u8 pad_8_[0x50 - 0x8];
       Unk631670Tab *tab; // 0x50
       Fun4396c0Inner *a_54; // 0x54
     };
     struct {
-      u8 pad_8___[0x50 - 0x8];
+      u8 pad_8__[0x50 - 0x8];
       struct {
     char pad0[8];
     Tf590Anim **anims;
@@ -416,27 +463,27 @@ struct GameObject_s {
   } *cfg; // 0x54
     };
     struct {
-      u8 pad_8____[0x50 - 0x8];
+      u8 pad_8___[0x50 - 0x8];
       ShockModel *model_50__; // 0x50
       Pk6352d0Char *cd; // 0x54
     };
     struct {
-      u8 pad_8_____[0x50 - 0x8];
+      u8 pad_8____[0x50 - 0x8];
       Unk0062d160Model *character_model; // 0x50
       Ai445230Data *data_54; // 0x54
     };
     struct {
-      u8 pad_8______[0x50 - 0x8];
+      u8 pad_8_____[0x50 - 0x8];
       TechnoHoldAnims *model_50___; // 0x50
       Unk00637080Mid *mid54; // 0x54
     };
     struct {
-      u8 pad_8_______[0x50 - 0x8];
+      u8 pad_8______[0x50 - 0x8];
       Unk5e3850Model *model_50____; // 0x50
       Unk631670Mid *mid_54_; // 0x54
     };
     struct {
-      u8 pad_8________[0x50 - 0x8];
+      u8 pad_8_______[0x50 - 0x8];
       HeadModel *model_50_____; // 0x50
       struct {
     char pad0[0x24];
@@ -444,67 +491,77 @@ struct GameObject_s {
   } *f54_54_; // 0x54
     };
     struct {
-      u8 pad_8_________[0x50 - 0x8];
+      u8 pad_8________[0x50 - 0x8];
       char *f50; // 0x50
       ShockChar *ch; // 0x54
     };
     struct {
-      u8 pad_8__________[0x50 - 0x8];
+      u8 pad_8_________[0x50 - 0x8];
       Unk5fead0Tbl *tbl; // 0x50
       Zap4e0Char *ch_54; // 0x54
     };
     struct {
-      u8 pad_8___________[0x50 - 0x8];
+      u8 pad_8__________[0x50 - 0x8];
       Unk0050db90Mid *p50_50_; // 0x50
       char *character_data_54_; // 0x54
     };
     struct {
-      u8 pad_8____________[0x50 - 0x8];
+      u8 pad_8___________[0x50 - 0x8];
       PickSub00606430 *p50_50__; // 0x50
       WMCHARMODEL_s *p54_54_; // 0x54
     };
     struct {
-      u8 pad_8_____________[0x50 - 0x8];
+      u8 pad_8____________[0x50 - 0x8];
       DcoModel *model_50______; // 0x50
       Unk0062d160Char *character_data_54__; // 0x54
     };
     struct {
-      u8 pad_8______________[0x54 - 0x8];
+      u8 pad_8_____________[0x50 - 0x8];
+      Unk0042f410Inner *inner_50; // 0x50
       Unk42ddb0Fl *f54_54__; // 0x54
     };
     struct {
-      u8 pad_8_______________[0x54 - 0x8];
+      u8 pad_8______________[0x50 - 0x8];
+      Unk42f3a0Tab *tab_50; // 0x50
       Unk5a73d0PlayerMid *mid_54__; // 0x54
     };
     struct {
-      u8 pad_8________________[0x54 - 0x8];
+      u8 pad_8_______________[0x50 - 0x8];
+      Unk63c870Tbl *tbl_50; // 0x50
       Unk659d40Part *f54_54___; // 0x54
     };
     struct {
-      u8 pad_8_________________[0x54 - 0x8];
+      u8 pad_8________________[0x50 - 0x8];
+      Unk005d6c10Data *data_50; // 0x50
       PushCharacterData *data_54_; // 0x54
     };
     struct {
-      u8 pad_8__________________[0x54 - 0x8];
+      u8 pad_8_________________[0x50 - 0x8];
+      struct {
+    char pad0[0x14];
+    u32 f14[1];
+  } *f50_50; // 0x50
       Unk65a100Part *f54_54____; // 0x54
     };
     struct {
-      u8 pad_8___________________[0x54 - 0x8];
+      u8 pad_8__________________[0x50 - 0x8];
+      Sub50 *f50_50_; // 0x50
       struct {
     char pad0[0x24];
     Unk5e3850Flags *flags; // 0x24
   } *p54_54__; // 0x54
     };
     struct {
-      u8 pad_8____________________[0x54 - 0x8];
+      u8 pad_8___________________[0x50 - 0x8];
+      Unk63a200Fl *p50_50___; // 0x50
       Unk5e2de0Mid *mid_54___; // 0x54
     };
     struct {
-      u8 pad_8_____________________[0x54 - 0x8];
+      u8 pad_8____________________[0x54 - 0x8];
       Unk5e25e0Data *data_54__; // 0x54
     };
     struct {
-      u8 pad_8______________________[0x54 - 0x8];
+      u8 pad_8_____________________[0x54 - 0x8];
       struct {
     char pad0[0x24];
     struct {
@@ -514,31 +571,31 @@ struct GameObject_s {
   } *p54_54___; // 0x54
     };
     struct {
-      u8 pad_8_______________________[0x54 - 0x8];
+      u8 pad_8______________________[0x54 - 0x8];
       HeadCharData *cdata; // 0x54
     };
     struct {
-      u8 pad_8________________________[0x54 - 0x8];
+      u8 pad_8_______________________[0x54 - 0x8];
       Unk5e6220Inner *p54_54____; // 0x54
     };
     struct {
-      u8 pad_8_________________________[0x54 - 0x8];
+      u8 pad_8________________________[0x54 - 0x8];
       Unk004fcca0Info *f54_54_____; // 0x54
     };
     struct {
-      u8 pad_8__________________________[0x54 - 0x8];
+      u8 pad_8_________________________[0x54 - 0x8];
       Unk004fe0c0Info *f54_54_54; // 0x54
     };
     struct {
-      u8 pad_8___________________________[0x54 - 0x8];
+      u8 pad_8__________________________[0x54 - 0x8];
       RotationCharacterData *character_data_54___; // 0x54
     };
     struct {
-      u8 pad_8____________________________[0x54 - 0x8];
+      u8 pad_8___________________________[0x54 - 0x8];
       Unk63ca10Info *info_54; // 0x54
     };
     struct {
-      u8 pad_8_____________________________[0x54 - 0x8];
+      u8 pad_8____________________________[0x54 - 0x8];
       struct {
     char pad0[0x24];
     struct {
@@ -548,23 +605,23 @@ struct GameObject_s {
   } *p54_54_____; // 0x54
     };
     struct {
-      u8 pad_8______________________________[0x54 - 0x8];
+      u8 pad_8_____________________________[0x54 - 0x8];
       Unk5fead0Mid *mid_54____; // 0x54
     };
     struct {
-      u8 pad_8_______________________________[0x54 - 0x8];
+      u8 pad_8______________________________[0x54 - 0x8];
       Unk601a40Sub *sub54; // 0x54
     };
     struct {
-      u8 pad_8________________________________[0x54 - 0x8];
+      u8 pad_8_______________________________[0x54 - 0x8];
       Unk5d6d10Type *p54_54______; // 0x54
     };
     struct {
-      u8 pad_8_________________________________[0x54 - 0x8];
+      u8 pad_8________________________________[0x54 - 0x8];
       u32 *data_54___; // 0x54
     };
     struct {
-      u8 pad_8__________________________________[0x54 - 0x8];
+      u8 pad_8_________________________________[0x54 - 0x8];
       struct {
     u8 pad0[0x24];
     struct {
@@ -574,21 +631,96 @@ struct GameObject_s {
   } *p54_54_______; // 0x54
     };
     struct {
-      u8 pad_8___________________________________[0x54 - 0x8];
+      u8 pad_8__________________________________[0x54 - 0x8];
       CharData00436170 *data_54____; // 0x54
     };
     struct {
-      u8 pad_8____________________________________[0x54 - 0x8];
+      u8 pad_8___________________________________[0x54 - 0x8];
       Unk432230Char *chr_54; // 0x54
+    };
+    struct {
+      u8 pad_8____________________________________[0x54 - 0x8];
+      Unk4b5ed0Mid *mid_54_____; // 0x54
+    };
+    struct {
+      u8 pad_8_____________________________________[0x54 - 0x8];
+      Unk0042f410Ref *ref; // 0x54
+    };
+    struct {
+      u8 pad_8______________________________________[0x54 - 0x8];
+      Unk42fe30Ref *ref_54; // 0x54
+    };
+    struct {
+      u8 pad_8_______________________________________[0x54 - 0x8];
+      Unk42f3a0Ref *ref_54_; // 0x54
+    };
+    struct {
+      u8 pad_8________________________________________[0x54 - 0x8];
+      struct {
+    char pad0[0x24];
+    FzChar *ch;
+  } *f54_54______; // 0x54
+    };
+    struct {
+      u8 pad_8_________________________________________[0x54 - 0x8];
+      TechnoViewOwner *owner; // 0x54
+    };
+    struct {
+      u8 pad_8__________________________________________[0x54 - 0x8];
+      struct {
+    u8 pad0[4];
+    u32 model_flags; // 0x04
+    u8 pad8[0x24 - 8];
+    struct {
+      u8 pad0[0xc4];
+      f32 jump_duration; // 0xc4
+      u8 padc8[0x144 - 0xc8];
+      u32 flags144;
+      u32 flags148;
+    } *game_character; // 0x24
+  } *character_data_54____; // 0x54
+    };
+    struct {
+      u8 pad_8___________________________________________[0x54 - 0x8];
+      Unk5f3520Sub *f54_54_______; // 0x54
+    };
+    struct {
+      u8 pad_8____________________________________________[0x54 - 0x8];
+      Sub54 *f54_54________; // 0x54
+    };
+    struct {
+      u8 pad_8_____________________________________________[0x54 - 0x8];
+      Sub54_005dfb50 *p54_54________; // 0x54
+    };
+    struct {
+      u8 pad_8______________________________________________[0x54 - 0x8];
+      TurretCandidateData *data_54_____; // 0x54
+    };
+    struct {
+      u8 pad_8_______________________________________________[0x54 - 0x8];
+      Unk489c60CharData *character_data_54_____; // 0x54
+    };
+    struct {
+      u8 pad_8________________________________________________[0x54 - 0x8];
+      GrappleMoveCharacter *character_54_; // 0x54
+    };
+    struct {
+      u8 pad_8_________________________________________________[0x54 - 0x8];
+      Unk5abbd0Inner1 *p54_54_________; // 0x54
     };
   };
   union {
-    u16 yaw58; // 0x58, Action_SetCurrentSpeed rotates velocity by it
-    i16 s58; // 0x58
-  };
-  union {
-    i16 facing_angle; // 0x5a
-    u16 move_angle; // 0x5a
+    struct {
+      union {
+        u16 yaw58; // 0x58, Action_SetCurrentSpeed rotates velocity by it
+        i16 s58; // 0x58
+      };
+      union {
+        i16 facing_angle; // 0x5a
+        u16 move_angle; // 0x5a
+      };
+    };
+    f32 x58; // 0x58
   };
   union {
     nuvec_s position; // 0x5c
@@ -597,6 +729,10 @@ struct GameObject_s {
   union {
     nuvec_s velocity; // 0x68
     f32 vel[3]; // 0x68
+    struct {
+      u8 pad_68[0x6f - 0x68];
+      u8 flags6f; // 0x6f
+    };
   };
   nuvec_s previous_velocity; // 0x74, GameObjectOrigin: times FRAMETIME
   union {
@@ -615,7 +751,9 @@ struct GameObject_s {
       f32 collision_radius; // 0xac, ScaleGameObject
       f32 collision_height; // 0xb0, ScaleGameObject
       f32 scaled_height; // 0xb4, ScaleGameObject
-      u8 pad_b8[0x178 - 0xb8];
+      u8 pad_b8[0x148 - 0xb8];
+      u8 flags148; // 0x148
+      u8 pad_149[0x178 - 0x149];
       // GameObjectOrigin: v80 -/+ radius and height, then the three points below
       // (saga names).
       nuvec_s collision_min; // 0x178
@@ -670,7 +808,6 @@ struct GameObject_s {
         };
       };
       union {
-        u8 pad3[0x21c - 0x200]; // 0x200
         f32 movement_direction_x; // 0x200
         struct {
           u8 pad_200[0x208 - 0x200];
@@ -678,6 +815,9 @@ struct GameObject_s {
         };
         nuvec_s velocity_200; // 0x200
       };
+      u8 pad_20c[0x21a - 0x20c];
+      u8 flags21a; // 0x21a
+      u8 pad_21b[0x21c - 0x21b];
       f32 f21c; // 0x21c, AddGameObject: 2000000
       f32 f220; // 0x220, AddGameObject: 2000000
       f32 f224; // 0x224, AddGameObject: 2000000
@@ -893,7 +1033,12 @@ struct GameObject_s {
     };
     char pos_80_[0x908]; // 0x80
     struct {
-      u8 pad_80[0x1fc - 0x80];
+      char v80_80[0xc]; // 0x80
+      u8 pad_8c[0xa8 - 0x8c];
+      u16 kind_flags; // 0xa8, 1 = throw, 4 = pull
+      u8 pad_aa[0xb0 - 0xaa];
+      char *special; // 0xb0
+      u8 pad_b4[0x1fc - 0xb4];
       u32 : 13;
       u32 b1fc_13 : 1; // 0x1fc:13
       u8 pad_200_[0x246 - 0x200];
@@ -903,7 +1048,9 @@ struct GameObject_s {
       u8 pad_250[0x252 - 0x250];
       u8 in_water; // 0x252
       u8 water_intersects; // 0x253
-      u8 pad_254[0x270 - 0x254];
+      u8 pad_254[0x258 - 0x254];
+      char enabled; // 0x258
+      u8 pad_259[0x270 - 0x259];
       i32 awareness; // 0x270
       i32 seen_opponents; // 0x274
       u8 pad_278[0x338 - 0x278];
@@ -930,7 +1077,8 @@ struct GameObject_s {
       nuvec_s rows[4]; // 0x94c
     };
     struct {
-      u8 pad_80_[0x290 - 0x80];
+      char base[0x258 - 0x80]; // 0x80
+      u8 pad_258[0x290 - 0x258];
       char name[0x94c - 0x290]; // 0x290
     };
   };
@@ -946,7 +1094,7 @@ struct GameObject_s {
     GameObject_s *force_target; // 0x9a8
     void *p9a8; // 0x9a8
     MvObj *p9a8_9a8; // 0x9a8
-    Unk606640Target *p9a8_9a8_; // 0x9a8
+    GameObject_s *p9a8_9a8_; // 0x9a8
   };
   BlowupTarget_s *blowup_target; // 0x9ac
   void *p9b0; // 0x9b0, Action_ThrowDetonator clears
@@ -973,13 +1121,20 @@ struct GameObject_s {
     SPINNER_s *spinner; // 0x9bc
     Unk659c10Inner *f9bc_9bc__; // 0x9bc
     RotationTechno *techno_9bc_; // 0x9bc
-    Unk63ca10Target *target_9bc; // 0x9bc
+    DigUserView_s *target_9bc; // 0x9bc
     DETONATOR_s *det; // 0x9bc
-    Unk606640Target *p9bc_9bc; // 0x9bc
+    GameObject_s *p9bc_9bc; // 0x9bc
+    Unk0062c240Target *p9bc_9bc_; // 0x9bc
+    Unk5fd7a0Ent *zipup; // 0x9bc
+    GrappleMoveTarget *target_9bc_; // 0x9bc
+    Unk5abbd0Target *p9bc_9bc__; // 0x9bc
   };
-  u8 pad_9c0[0x9c4 - 0x9c0];
+  i32 f_9c0; // 0x9c0
   i32 d9c4; // 0x9c4
-  u16 a9c8; // 0x9c8
+  union {
+    u16 a9c8; // 0x9c8
+    i16 saved_pitch; // 0x9c8
+  };
   u16 start_angle; // 0x9ca
   u16 h9cc; // 0x9cc
   u8 pad_9ce[0x9d0 - 0x9ce];
@@ -1048,6 +1203,18 @@ struct GameObject_s {
       u32 placed : 1; // 0x9e4:20
       u32 b21 : 11; // 0x9e4:21
     };
+    struct {
+      u32 b9e4_0 : 5; // 0x9e4:0
+      u32 on_zipup : 1; // 0x9e4:5
+      u32 : 1;
+      u32 b9e4_7 : 2; // 0x9e4:7
+      u32 : 1;
+      u32 b9e4_10 : 22; // 0x9e4:10
+    };
+    struct {
+      u32 pad_bits : 23; // 0x9e4:0
+      u32 swing_forward : 1; // 0x9e4:23
+    };
   };
   f32 f9e8; // 0x9e8
   char b9ec; // 0x9ec
@@ -1085,8 +1252,17 @@ struct GameObject_s {
       i32 b68; // 0xb68
     };
     struct {
-      u8 pad_b58_[0xb68 - 0xb58];
+      u8 pad_b58_[0xb64 - 0xb58];
+      Unk0062c070Target *target_b64; // 0xb64
       f32 glow_radius_unused; // 0xb68
+    };
+    struct {
+      u8 pad_b58__[0xb64 - 0xb58];
+      DigUserView_s *target_b64_; // 0xb64
+    };
+    struct {
+      u8 pad_b58___[0xb64 - 0xb58];
+      WHIPPER_s *target_b64__; // 0xb64
     };
   };
   u8 pad_b84[0xb88 - 0xb84];
@@ -1104,6 +1280,7 @@ struct GameObject_s {
   union {
     i32 fb8c; // 0xb8c
     void *fb8c_b8c; // 0xb8c
+    Unk489c60Los *los; // 0xb8c
   };
   u8 pad_b90[0xb94 - 0xb90];
   void *fb94; // 0xb94
@@ -1371,16 +1548,46 @@ struct GameObject_s {
       u8 pad_bd8_[0x1120 - 0xbd8];
       nuvec_s suspension_normal; // 0x1120
       Unk63ca10Pad *f_112c________; // 0x112c
-      u8 pad_1130_____[0x114c - 0x1130];
+      u8 pad_1130_____[0x1144 - 0x1130];
+      TechnoViewExtra *extra; // 0x1144
+      u8 pad_1148___[0x114c - 0x1148];
       Torpedo00436170 *torpedo_114c_; // 0x114c
     };
     struct {
-      u8 pad_b98_________[0x112c - 0xb98];
+      u8 pad_b98_________[0xbc8 - 0xb98];
+      Unk4b5ed0Slot slots_bc8[1]; // 0xbc8
+      u8 pad_c08[0x112c - 0xc08];
       Unk5d6d10Pad *f_112c_________; // 0x112c
     };
     struct {
-      u8 pad_b98__________[0x112c - 0xb98];
+      u8 pad_b98__________[0xbc8 - 0xb98];
+      char fbc8[1]; // 0xbc8
+      u8 pad_bc9[0x112c - 0xbc9];
       void **f_112c__________; // 0x112c
+    };
+    struct {
+      u8 pad_b98___________[0x112c - 0xb98];
+      Unk006371b0Aux *aux; // 0x112c
+    };
+    struct {
+      u8 pad_b98____________[0x112c - 0xb98];
+      SplashPadView *p112c_112c; // 0x112c
+    };
+    struct {
+      u8 pad_b98_____________[0x112c - 0xb98];
+      TurretPad *f_112c___________; // 0x112c
+    };
+    struct {
+      u8 pad_b98______________[0x112c - 0xb98];
+      Unk661d60Pad *f_112c____________; // 0x112c
+    };
+    struct {
+      u8 pad_b98_______________[0x112c - 0xb98];
+      Unk487ca0Pad *f_112c_____________; // 0x112c
+    };
+    struct {
+      u8 pad_b98________________[0x112c - 0xb98];
+      GrappleMovePad *f_112c______________; // 0x112c
     };
   };
   nuvec_s movement_spline_offset; // 0x139c
@@ -1575,10 +1782,16 @@ struct GameObject_s {
       u32 near_techno : 1; // 0x1418:21
       u32 bits1418b : 10; // 0x1418:22
     };
+    struct {
+      u32 b1418_0 : 22; // 0x1418:0
+      u32 : 1;
+      u32 b1418_23 : 9; // 0x1418:23
+    };
   };
   union {
     u32 u141c; // 0x141c, ResetPlayerAI: 0
     void *can_use_object; // 0x141c, GameObjectSetCanUse
+    GrappleMoveTarget *ai_target; // 0x141c
   };
   union {
     u32 u1420; // 0x1420, ResetPlayerAI: 0
@@ -1687,7 +1900,13 @@ struct GameObject_s {
   i16 s15b8; // 0x15b8, platform id compared with LevSafePlatID
   i16 excluded_platform_id; // 0x15ba
   i16 platform_id; // 0x15bc, -1 = none (PlatOnOff index)
-  u8 pad_15be[0x15bf - 0x15be];
+  union {
+    u8 f_15be; // 0x15be
+    struct {
+      u8 unk15be_bit0 : 1; // 0x15be:0
+      u8 unk15be_bit1 : 1; // 0x15be:1
+    };
+  };
   u8 dont_draw_frames; // 0x15bf
   u8 contact_count; // 0x15c0
   u8 b15c1; // 0x15c1, GameObjectDimensions
@@ -1736,9 +1955,12 @@ struct GameObject_s {
     struct GIZFORCE_s *gizforce_target; // 0x1618
     MoveThrowForce *gizforce_target_1618; // 0x1618
   };
-  struct GIZDIG_s *dig; // 0x161c
+  struct DigUserView_s *dig; // 0x161c
   u8 pad_1620[0x1624 - 0x1620];
-  void *gizforce_target_object; // 0x1624
+  union {
+    void *gizforce_target_object; // 0x1624
+    GAMEANIMOBJ_s *gizforce_target_object_1624; // 0x1624
+  };
   union {
     struct AITRIGGERSET_s *active_trigger_set; // 0x1628, Action_UseTriggerSet
     struct TriggerSet00409a20 *active_trigger_set_1628; // 0x1628
@@ -1756,13 +1978,17 @@ struct GameObject_s {
       i16 shoot_anim; // 0x1638
       u8 pad_163a[0x1640 - 0x163a];
       i16 anim_1640; // 0x1640
+      i16 land_animation; // 0x1642
     };
   };
+
+  void Update();
 };
 
 struct GIZMOBLOWUP_s;
 struct Unk5f0c80Type;
 struct nuhspecial_s;
+struct Unk5f04d0Inner;
 // PART_s: +0x30 position, +0x80 vector passed to NuVecMag, +0xd4 owner.
 struct PART_s {
   union {
@@ -1776,10 +2002,13 @@ struct PART_s {
   f32 f30[3]; // 0x40
   u8 pad_4c[0x80 - 0x4c];
   nuvec_s v80; // 0x80
-  u8 pad_8c[0xa4 - 0x8c];
+  NUVEC collision_min; // 0x8c
+  NUVEC collision_max; // 0x98
   nuvec_s impact_position; // 0xa4
   nuvec_s impact_normal; // 0xb0
-  u8 pad_bc[0xd4 - 0xbc];
+  u8 pad_bc[0xcc - 0xbc];
+  i32 fcc; // 0xcc
+  u8 pad_d0[0xd4 - 0xd0];
   GameObject_s *objd4; // 0xd4
   u8 pad_d8[0xe0 - 0xd8];
   f32 radius; // 0xe0
@@ -1787,7 +2016,8 @@ struct PART_s {
   u8 pad_e8[0xfc - 0xe8];
   f32 scale_time; // 0xfc
   f32 f100; // 0x100, ThermalDetonator: beep while in (0, 1)
-  u8 pad_104[0x10c - 0x104];
+  i32 f104; // 0x104
+  u8 pad_108[0x10c - 0x108];
   u32 flags10c; // 0x10c, KillPart: 0x20000 = owns debris
   i32 pickup_data; // 0x110
   i32 pickup_flags; // 0x114
@@ -1814,7 +2044,9 @@ struct PART_s {
     nuhspecial_s *f150; // 0x150
     i32 special_150; // 0x150
   };
-  u8 pad_15c[0x1b4 - 0x15c];
+  u8 pad_15c[0x1ac - 0x15c];
+  i32 f1ac; // 0x1ac
+  u8 pad_1b0[0x1b4 - 0x1b0];
   u32 f1b4; // 0x1b4
   void (*deflect_callback)(struct PART_s *part); // 0x1b8
   u8 pad_1bc[0x1c4 - 0x1bc];
@@ -1829,7 +2061,10 @@ struct PART_s {
   u8 pad_1e8[0x1fc - 0x1e8];
   i32 kill_effect; // 0x1fc
   u8 pad_200[0x20c - 0x200];
-  f32 kill_effect_scale; // 0x20c
+  union {
+    f32 kill_effect_scale; // 0x20c
+    u16 f20c; // 0x20c
+  };
   i32 f210; // 0x210
   u16 damage; // 0x214
   union {
@@ -1842,7 +2077,11 @@ struct PART_s {
   u8 state21a; // 0x21a
   u8 pad_21b[0x21c - 0x21b];
   f32 f21c; // 0x21c
-  GIZMOBLOWUP_s *carried_blowup; // 0x220
+  union {
+    GIZMOBLOWUP_s *carried_blowup; // 0x220
+    void *blowup; // 0x220
+    i32 f220; // 0x220
+  };
   u8 pad_224[0x228 - 0x224];
   union {
     i32 force_flags; // 0x228
@@ -1850,10 +2089,18 @@ struct PART_s {
     f32 f228_228; // 0x228
   };
   f32 reflection_height; // 0x22c
-  f32 f230; // 0x230
-  u8 pad_234[0x240 - 0x234];
+  union {
+    f32 f230; // 0x230
+    i32 f230_230; // 0x230
+  };
+  i32 f234; // 0x234
+  i32 f238; // 0x238
+  u8 pad_23c[0x240 - 0x23c];
   u32 f240; // 0x240
-  Unk5f0c80Type *type_244; // 0x244
+  union {
+    Unk5f0c80Type *type_244; // 0x244
+    Unk5f04d0Inner *f244; // 0x244
+  };
   u8 pad_248[0x250 - 0x248];
 };
 

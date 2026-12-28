@@ -66,13 +66,13 @@ f32 g_unk00965310 = 0.05f;
 // GLOBAL: LEGOBATMAN 0x00965308
 f32 g_unk00965308 = 0.5f;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 struct PLAYERITEMTYPE_s;
 
@@ -372,7 +372,7 @@ void FUN_005edec0(PIItemId *src) {
   }
 }
 
-struct BTWorld_s;
+struct WORLDINFO_s;
 
 struct Unk5edf00Type {
   char pad0[0x20];
@@ -384,7 +384,7 @@ struct Unk5edf00Type {
 };
 
 // FUNCTION: LEGOBATMAN 0x005edf00
-void FUN_005edf00(BTWorld_s *world) {
+void FUN_005edf00(WORLDINFO_s *world) {
   if (g_unk009629c4 != -1) {
     PLAYERITEMTYPESYS_s *area =
         *(PLAYERITEMTYPESYS_s **)((u8 *)&ADataList[g_unk009629c4] + 0xb0);
@@ -1224,31 +1224,13 @@ struct Unk5f04d0Inner {
   u8 pad34[0xe8 - 0x34];
   u16 fe8;
 };
-struct Unk5f04d0Obj {
-  u8 pad0[0xcc];
-  i32 fcc;
-  u8 pad0d0[0x104 - 0xd0];
-  i32 f104;
-  u8 pad108[0x1ac - 0x108];
-  i32 f1ac;
-  u8 pad1b0[0x20c - 0x1b0];
-  u16 f20c;
-  u8 pad20e[0x220 - 0x20e];
-  i32 f220;
-  u8 pad224[0x230 - 0x224];
-  i32 f230;
-  i32 f234;
-  i32 f238;
-  u8 pad23c[0x244 - 0x23c];
-  Unk5f04d0Inner *f244;
-};
 
-i32 (*g_unk00ac9ff4)(Unk5f04d0Obj *, i32);
+i32 (*g_unk00ac9ff4)(PART_s *, i32);
 extern const f64 g_unk008513a0;
 static f32 NuFabs(f32 f);
 
 // FUNCTION: LEGOBATMAN 0x005f04d0
-i32 FUN_005f04d0(Unk5f04d0Obj *p, i32 v) {
+i32 FUN_005f04d0(PART_s *p, i32 v) {
   if (p->f238 == v)
     return 1;
   u64 flags = *(u64 *)((u8 *)p->f244 + 0x30);
@@ -1516,7 +1498,7 @@ void FUN_005f08a0(Unk5f08a0Obj *o) {
         }
         o->f148 &= ~1;
         if (g_unk00ac9ff4)
-          g_unk00ac9ff4((Unk5f04d0Obj *)o, 0);
+          g_unk00ac9ff4((PART_s *)o, 0);
       }
     }
   done:
@@ -1557,18 +1539,6 @@ struct Unk5f0ec0Type {
   i16 sfx; // 0xe6
 };
 struct Unk5f3520Sub;
-struct Unk5f0ec0Obj {
-  u8 pad_0[0x50 - 0x0];
-  struct {
-    char pad0[0x14];
-    u32 f14[1];
-  } *f50; // 0x50
-  Unk5f3520Sub *f54; // 0x54
-  u8 pad_58[0x80 - 0x58];
-  nuvec_s pos; // 0x80
-  u8 pad_8c[0x112c - 0x8c];
-  nupad_s **pad; // 0x112c
-};
 struct nuhspecial_s;
 struct GAMECAMERA_s;
 struct numtx_s;
@@ -1634,22 +1604,22 @@ i32 FUN_005f0c80(PART_s *p) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f0ec0
-static void Unk_005f0ec0(Unk5f0ec0Obj *obj, Unk5f0ec0Type *type) {
+static void Unk_005f0ec0(GameObject_s *obj, Unk5f0ec0Type *type) {
   if (type == 0 || type->sfx == -1)
-    GameAudio_PlaySfx(0x92, &obj->pos, GameAudio_GetPlrSfxBits(obj), 0);
+    GameAudio_PlaySfx(0x92, &obj->v80, GameAudio_GetPlrSfxBits(obj), 0);
   else
-    GameAudio_PlaySfxById(type->sfx, &obj->pos, 0, 0);
-  NewBuzzFrames(*obj->pad, 1, 0);
+    GameAudio_PlaySfxById(type->sfx, &obj->v80, 0, 0);
+  NewBuzzFrames(*obj->f_112c__, 1, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x005f0f20
-static void Unk_005f0f20(Unk5f0ec0Obj *obj) {
-  GameAudio_PlaySfx(0x91, &obj->pos, GameAudio_GetPlrSfxBits(obj), 0);
-  NewBuzzFrames(*obj->pad, 1, 0);
+static void Unk_005f0f20(GameObject_s *obj) {
+  GameAudio_PlaySfx(0x91, &obj->v80, GameAudio_GetPlrSfxBits(obj), 0);
+  NewBuzzFrames(*obj->f_112c__, 1, 0);
 }
 
 // Keeps Unk_005f0f20 alive and static until its caller is in this file.
-void Unk_InlineUser_005f0f20(Unk5f0ec0Obj **objs) {
+void Unk_InlineUser_005f0f20(GameObject_s **objs) {
   Unk_005f0f20(objs[0]);
   Unk_005f0f20(objs[1]);
 }
@@ -2016,15 +1986,6 @@ struct Sub50 {
   char pad0[0x14];
   i32 f14[1];
 };
-struct Src005f1580 {
-  char pad0[0x50];
-  Sub50 *f50;
-  Sub54 *f54;
-  char pad1[0x80 - 0x58];
-  nuvec_s f80;
-  char pad2[0xbc8 - 0x8c];
-  char fbc8[1];
-};
 struct Dst005f1580 {
   char pad0[0x30];
   nuvec_s f30;
@@ -2035,7 +1996,7 @@ struct Dst005f1580 {
   char pad3[0x148 - 0x110];
   u32 f148;
   char pad4[0x238 - 0x14c];
-  Src005f1580 *f238;
+  GameObject_s *f238;
   char pad5;
   u8 f23d;
   char pad6[0x248 - 0x23e];
@@ -2043,16 +2004,16 @@ struct Dst005f1580 {
 };
 
 // FUNCTION: LEGOBATMAN 0x005f1580
-i32 FUN_005f1580(Src005f1580 *src, Dst005f1580 *dst) {
+i32 FUN_005f1580(GameObject_s *src, Dst005f1580 *dst) {
   if (src == 0 || dst == 0) {
     return 0;
   }
-  i32 idx = src->f54->f24->f208;
+  i32 idx = src->f54_54________->f24->f208;
   nuvec_s *p;
-  if (idx != -1 && src->f50->f14[idx] != 0) {
+  if (idx != -1 && src->f50_50_->f14[idx] != 0) {
     p = (nuvec_s *)(src->fbc8 + idx * 0x40);
   } else {
-    p = &src->f80;
+    p = &src->v80;
   }
   dst->f23d = 0;
   if (FUN_005f14c0(&dst->f30, p, &dst->f80) == 0) {
@@ -2784,7 +2745,7 @@ struct FLICKER_s {
 // GLOBAL: LEGOBATMAN 0x0096217c
 FLICKER_s g_unk0096217c[4] = {
     {0.0f, 0.0f}, {0.25f, 0.25f}, {0.5f, 0.5f}, {0.75f, 0.75f}};
-struct NURAND_s;
+struct Unk_0095fd58_s;
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 
 // FUNCTION: LEGOBATMAN 0x005f2a00
@@ -2792,7 +2753,7 @@ void FUN_005f2a00(f32 step) {
   for (i32 i = 0; i < 4; i++) {
     if (g_unk0096217c[i].target == g_unk0096217c[i].current) {
       g_unk0096217c[i].target =
-          NuFloatRand((nurand_s *)((char *)&(*(NURAND_s *)&g_unk0095fd58)));
+          NuFloatRand((nurand_s *)((char *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)));
     }
     g_unk0096217c[i].current =
         SeekLinearF(g_unk0096217c[i].current, g_unk0096217c[i].target, step);
@@ -3334,16 +3295,16 @@ struct Unk5f3520Sub {
 
 
 // FUNCTION: LEGOBATMAN 0x005f3520
-Unk5f3520Res *FUN_005f3520(Unk5f0ec0Obj *src, Unk5f3520Target *dst) {
+Unk5f3520Res *FUN_005f3520(GameObject_s *src, Unk5f3520Target *dst) {
   Unk5edb90Id id;
   nuvec_s vec;
   Unk5f0ec0Type *type;
   if (src && dst && dst->fb0 && dst->fb0->f106 != 0xff) {
     type = (Unk5f0ec0Type *)PlayerItemType_FindFromIx((i8)dst->fb0->f106);
     if (type && FUN_005edb90(&id, (WORLDINFO_s *)WORLD, (char *)dst)) {
-      i32 ix = src->f54->f24->f208;
+      i32 ix = src->f54_54_______->f24->f208;
       nuvec_s *from;
-      if (ix != -1 && src->f50->f14[ix] != 0)
+      if (ix != -1 && src->f50_50->f14[ix] != 0)
         from = (nuvec_s *)((char *)src + ix * 64 + 0xbc8);
       else
         from = (nuvec_s *)((char *)src + 0x80);
@@ -3351,7 +3312,7 @@ Unk5f3520Res *FUN_005f3520(Unk5f0ec0Obj *src, Unk5f3520Target *dst) {
         Unk5f3520Res *r =
             FUN_005f2d70(0, dst, &vec, type, &id, 1, 0, src, type->f40);
         if (r) {
-          Unk_005f0ec0((Unk5f0ec0Obj *)src, (Unk5f0ec0Type *)type);
+          Unk_005f0ec0((GameObject_s *)src, (Unk5f0ec0Type *)type);
           r->f248 = 0.5f;
           r->f10c |= 0x400;
           r->f23d = 1;
@@ -5030,7 +4991,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                   if (PIOBJ(obj)->f9e4 & 0x8000000) {
                     PlayerItem_ReleaseBlowup(&item->id.flags, 1);
                   }
-                  Unk_005f0ec0((Unk5f0ec0Obj *)obj, (Unk5f0ec0Type *)type);
+                  Unk_005f0ec0((GameObject_s *)obj, (Unk5f0ec0Type *)type);
                   item->b27 |= 4;
                 }
               }
@@ -5051,7 +5012,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                 ((PIPart *)PIOBJ(obj)->item)->f1c4 = NULL;
                 KillPart((PART_s *)PIOBJ(obj)->item, 2);
                 PIOBJ(obj)->item = NULL;
-                Unk_005f0ec0((Unk5f0ec0Obj *)obj, (Unk5f0ec0Type *)type);
+                Unk_005f0ec0((GameObject_s *)obj, (Unk5f0ec0Type *)type);
                 item->b27 |= 4;
               }
             }
@@ -6130,7 +6091,7 @@ void SetBonusCoinTarget(Obj00636110 *w) {
 i32 CanDrawCoins(u32 arg) {
   void *p = *(void **)(arg + 0x130);
   if ((p == 0 || (*(u32 *)((u8 *)p + 0x7c) & 0x140) == 0) && SuperStory == 0 &&
-      ChallengeMode == 0 && (MISSIONDATA *)Mission_Active(0) == 0 &&
+      ChallengeMode == 0 && (MISSIONDATA_s *)Mission_Active(0) == 0 &&
       Arcade_GetMode(&arg) != 0) {
     return 0;
   }
@@ -7059,14 +7020,6 @@ struct Unk63a200Fl {
   char pad0[0xc];
   i32 *flags;
 };
-struct Unk63a200Obj {
-  char pad0[0x50];
-  Unk63a200Fl *p50;
-  char pad54[0x9d0 - 0x54];
-  i16 s9d0;
-  char pad9d2[0x12fc - 0x9d2];
-  i16 s12fc;
-};
 struct APICHARSYS_s;
 struct ACTIONINFO_s;
 extern ACTIONINFO_s *g_unk00942cb0;
@@ -7259,13 +7212,13 @@ void FUN_0063a020(GameObject_s *object) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0063a200
-i32 NewBlockAction(Unk63a200Obj *obj) {
+i32 NewBlockAction(GameObject_s *obj) {
   i32 list[3];
   i32 n = 0;
   i32 i;
   for (i = 0; n < 3 && i < ((APICHARSYS_s *)apicharsys)->model_id_capacity; i++) {
     if ((((Unk63a200Ent *)g_unk00942cb0)[i].flags & 8) &&
-        obj->p50->flags[i] != 0) {
+        obj->p50_50___->flags[i] != 0) {
       list[n] = i;
       n++;
     }
@@ -7425,7 +7378,7 @@ void FUN_0063a620(char *obj) {
       *(f32 *)(obj + 0x1270) = 0.0f;
       *(u8 *)(obj + 0x9db) = 0xff;
     } else if (g_unk00960480 != -1 &&
-               NewBlockAction((Unk63a200Obj *)obj) != 0) {
+               NewBlockAction((GameObject_s *)obj) != 0) {
       u8 c = (u8)g_unk00960480;
       *(f32 *)(obj + 0x98c) = 0.3f;
       *(u8 *)(obj + 0x9db) = c;
@@ -7551,7 +7504,7 @@ struct Unk63a750Obj {
 };
 
 struct JObj;
-struct Obj005dfb50;
+struct GameObject_s;
 struct AiAlertObj;
 i32 ObjOpponentStillThere(GameObject_s *object, GameObject_s *opponent,
                           f32 gap);
@@ -7597,7 +7550,7 @@ nuvec_s *FUN_0063a750(Unk63a750Obj *attacker, Unk63a750Obj *target, f32 unused,
         !(attacker->max_y < target->min_y) &&
         !(attacker->min_y > target->max_y)) {
       if (g_unk00960480 != -1 && target->context == g_unk00960480) {
-        NewBlockAction((Unk63a200Obj *)target);
+        NewBlockAction((GameObject_s *)target);
         hit_position = &target->position;
         if (g_unk00ace0a8 != NULL) {
           g_unk00ace0a8(attacker, target);
@@ -7625,7 +7578,7 @@ nuvec_s *FUN_0063a750(Unk63a750Obj *attacker, Unk63a750Obj *target, f32 unused,
         }
         if (!(((CHARCONTEXTINFO_s *)CInfo)[target->context].flags & 0x80)) {
           if (!ObjBlocking((JObj *)target) &&
-              !CannotKill((Obj005dfb50 *)target)) {
+              !CannotKill((GameObject_s *)target)) {
             if (attacker->def->data->sfx != 0xffff) {
               GameAudio_PlaySfxById((i16)attacker->def->data->sfx,
                                     &target->position, 0, 0);

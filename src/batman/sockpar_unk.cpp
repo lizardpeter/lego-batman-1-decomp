@@ -9,6 +9,7 @@
 #include "../nu2api/numath/nuinline_unk.h"
 
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "worldinfo_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00415940
@@ -66,10 +67,6 @@ struct SockSlotView {
   unsigned short bits;
   char pad4[0x184 - 4];
 };
-struct SockOwnerView {
-  char pad0[0x29cc];
-  SockSlotView **slots;
-};
 struct GameObject_s;
 extern GameObject_s *player2;
 
@@ -89,10 +86,10 @@ static void SockSlotApply(SockSlotView *e) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00415a00
-void SockSlotsFixup(SockOwnerView *owner) {
-  if (owner == 0 || owner->slots == 0)
+void SockSlotsFixup(WORLDINFO_s *owner) {
+  if (owner == 0 || owner->slots_29cc == 0)
     return;
-  SockSlotView *e = (SockSlotView *)((char *)*owner->slots + 0x68);
+  SockSlotView *e = (SockSlotView *)((char *)*owner->slots_29cc + 0x68);
   for (i32 i = 8; i != 0; i--) {
     SockSlotApply(&e[0]);
     SockSlotApply(&e[1]);

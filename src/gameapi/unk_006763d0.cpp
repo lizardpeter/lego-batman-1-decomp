@@ -134,6 +134,8 @@ typedef struct PUZZLE_s {
     u8 b91; // 0x91
   };
   u8 pad_92[0x94 - 0x92];
+
+  i32 Check();
 } PUZZLE;
 
 typedef struct PUZZLESYS_s {
@@ -190,13 +192,6 @@ void Unk_006764f0(void *unused, PUZZLE_s *o) {
   o->f54 |= 4;
 }
 
-struct Unk676750Obj {
-  char pad0[0x62];
-  signed char b62[9];
-  char pad6b[0x8a - 0x6b];
-  signed char f8a;
-  i32 Check();
-};
 
 
 // FUNCTION: LEGOBATMAN 0x00676520
@@ -306,12 +301,12 @@ static void Unk_00676740(PuzzleItemView0094 *item) { item->flags54 |= 4; }
 void Unk_InlineUser_00676740(PuzzleItemView0094 *item) { Unk_00676740(item); }
 
 // FUNCTION: LEGOBATMAN 0x00676750
-i32 Unk676750Obj::Check() {
+i32 PUZZLE_s::Check() {
   if (this == 0) {
     return 0;
   }
   for (i32 i = 0; i < 9; i++) {
-    if (i != f8a && b62[i] != i) {
+    if (i != f8a && grid[i] != i) {
       return 0;
     }
   }
@@ -592,7 +587,7 @@ static void FUN_00676a00(char *obj, PUZZLE_s *part) {
             part->grid[part->f8a] = -1;
             part->f50 = 0.0f;
             part->b91 = 0xff;
-            if (((Unk676750Obj *)part)->Check()) {
+            if (((PUZZLE_s *)part)->Check()) {
               part->solved = 1;
               part->f50 = g_unk00968a6c;
             }

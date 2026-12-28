@@ -26,14 +26,14 @@ void Unk_InlineUser_0062d7c0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "missiondata_s.h"
 
 struct MISSIONSAVE_s;
-typedef struct MISSIONDATA_s MISSIONDATA;
+typedef struct MISSIONDATA_s MISSIONDATA_s;
 typedef struct MISSIONSAVE_s MISSIONSAVE;
 
 #include "timer_unk.h"
 
 struct MISSIONSYS_s {
-  MISSIONDATA *missions;       // mission table
-  MISSIONDATA *active_mission; // 0x04 (pointer to the active mission entry)
+  MISSIONDATA_s *missions;       // mission table
+  MISSIONDATA_s *active_mission; // 0x04 (pointer to the active mission entry)
   TIMER timer;                 // 0x08
   MISSIONSAVE *mission_save;   // 0x18
   u8 count;                    // 0x1c
@@ -55,7 +55,7 @@ MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,
   NUFPAR *parser;
   MISSIONSYS temporary;
   MISSIONSYS *destination;
-  MISSIONDATA *mission;
+  MISSIONDATA_s *mission;
   i32 character;
   parser = NuFParCreate(file);
   if (parser == 0) {
@@ -65,7 +65,7 @@ MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,
   memset(&temporary, 0, sizeof(temporary));
   temporary.flags |= 1;
   buffer_start->addr = (buffer_start->addr + 3) & ~3u;
-  temporary.missions = (MISSIONDATA *)buffer_start->void_ptr;
+  temporary.missions = (MISSIONDATA_s *)buffer_start->void_ptr;
   mission = temporary.missions;
   temporary.mission_save = save;
   while (temporary.count < 20 && NuFParGetLine(parser) != 0) {
@@ -122,7 +122,7 @@ MISSIONSYS *Missions_Configure(char *file, VARIPTR *buffer_start,
       if (mission->find_character != -1 && mission->level != -1) {
         ++temporary.count;
         ++mission;
-        buffer_start->addr += sizeof(MISSIONDATA);
+        buffer_start->addr += sizeof(MISSIONDATA_s);
       }
     }
   }

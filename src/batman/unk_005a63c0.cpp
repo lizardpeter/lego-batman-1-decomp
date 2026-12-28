@@ -313,12 +313,6 @@ struct TechnoViewExtra {
   char pad0[0x14];
   u8 f14;
 };
-struct TechnoViewWorld {
-  char pad0[0x54];
-  TechnoViewOwner *owner;
-  char pad58[0x1144 - 0x58];
-  TechnoViewExtra *extra;
-};
 
 struct Unk5a7010World {
   char pad0[0x51ec];
@@ -346,7 +340,7 @@ void Technos_Reset(Unk5a7010World *world, i32 unused, u32 *mask) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005a70e0
-i32 GizTechno_CanUseTechno(TechnoViewWorld *world, TechnoViewTech *techno) {
+i32 GizTechno_CanUseTechno(GameObject_s *world, TechnoViewTech *techno) {
   if (world && techno) {
     u16 flags = techno->type->flags;
     if (flags & 2) {
@@ -414,7 +408,7 @@ struct Unk5a7140World {
 
 // FUNCTION: LEGOBATMAN 0x005a7140
 Unk5a7140Ent *FindNearestTechno(Unk5a7140World *world, f32 *pos,
-                                TechnoViewWorld *tw, f32 *out) {
+                                GameObject_s *tw, f32 *out) {
   Unk5a7140Ent *res = 0;
   Unk5a7140Ent *e = world->ents;
   f32 d;
@@ -1069,7 +1063,7 @@ void FUN_005a8400(Unk5a7140World *world, GameObject_s *player) {
         GameAudio_PlaySfx(0xb3, &player->v80, 0, 0);
         if (!(player->f_112c______->pressed & ((u32)GAMEPAD_TAG))) {
           techno = player->techno_9bc;
-          if (GizTechno_CanUseTechno((TechnoViewWorld *)player,
+          if (GizTechno_CanUseTechno((GameObject_s *)player,
                                      (TechnoViewTech *)techno) &&
               techno->in_use) {
             FUN_005a6750((char *)techno, (char *)player);
@@ -1091,7 +1085,7 @@ void FUN_005a8400(Unk5a7140World *world, GameObject_s *player) {
   if (IsUnk0062bf50Clear((Unk0062bf50 *)player, 0x20)) {
     techno = (Unk5a7140Ent *)FindNearestTechno(
         (Unk5a7140World *)world, &player->lower_position.x,
-        (TechnoViewWorld *)player, &dist);
+        (GameObject_s *)player, &dist);
     if (techno != NULL && dist < near_radius * near_radius) {
       techno->near_player = 1;
       player->near_techno = 1;

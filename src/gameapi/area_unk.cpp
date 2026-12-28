@@ -95,6 +95,7 @@ extern NUGSCN *vehicle_scene;
 #include "../batman/gamecharacterdata_s.h"
 #include "bolttypekw_s.h"
 #include "kpobj.h"
+#include "kpmodel.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca894
 extern LEVELDATA *LDataList;
@@ -335,13 +336,13 @@ static f32 g_unk00962244 = 2.0f;
 
 struct APIDEBRISSYS_s;
 struct BoltTypeKw_s;
-struct BTWorld_s;
-BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
+struct WORLDINFO_s;
+BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 extern WORLDINFO_s *WORLD;
 struct BoltObj_s;
 struct BOLT_s;
 typedef struct bolt_s BOLT;
-struct BoltPart_s;
+struct PART_s;
 
 i32 ParticlesPerSecond(f32 particles_per_second, f32 frame_time);
 i32 AddGameDebrisRot(APIDEBRISSYS_s *system, i32 type, nuvec_s *position,
@@ -354,8 +355,8 @@ i32 Arcade_GetMode(u32 *flags);
 void Arcade_PlayerKilled(i32 player_index, i32 extra);
 void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
                   BOLT_s *bolt);
-struct Obj005dfb50;
-BoltPart_s *Bolt_HitParts(BOLT *bolt, nuvec_s *points, nuvec_s *minimum,
+struct GameObject_s;
+PART_s *Bolt_HitParts(BOLT *bolt, nuvec_s *points, nuvec_s *minimum,
                           nuvec_s *maximum, f32 radius, i32 reason);
 
 // FUNCTION: LEGOBATMAN 0x005f6f10
@@ -500,7 +501,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
           vulnerable = 0;
         }
       }
-      if (vulnerable && !CannotKill((Obj005dfb50 *)target)) {
+      if (vulnerable && !CannotKill((GameObject_s *)target)) {
         if ((object->b1fc & 0x80) != 0 && Player_HasInvincibility(target)) {
           damage = 0;
         } else if ((explosion->field_0x24 & 0x800) != 0 &&
@@ -574,7 +575,7 @@ void UpdateExplosion_Generic(EXPLOSION *explosion) {
   points[1] = explosion->position;
   bolt.position = explosion->position;
   bolt.type_id = 1;
-  bolt.type = BoltType_FindByID(1, (BTWorld_s *)WORLD);
+  bolt.type = BoltType_FindByID(1, (WORLDINFO_s *)WORLD);
   if (Bolt_HitParts(&bolt, points, &minimum, &maximum, radius, 0) != 0) {
     FUN_005f6eb0((EXPLOSION *)explosion);
   }
@@ -629,24 +630,20 @@ i32 AddFiniteShotPART(i32 effect, nuvec_s *position, i32 count);
 
 void edpartStartPage(char page);
 
-struct Unk005f7b30View {
-  char pad0[0x2ae0];
-  i32 page;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f7b30
-void FUN_005f7b30(Unk005f7b30View *a) {
-  if (a->page != -1) {
-    edpartStartPage((char)a->page);
+void FUN_005f7b30(WORLDINFO_s *a) {
+  if (a->page_part != -1) {
+    edpartStartPage((char)a->page_part);
   }
 }
 
 void edpartStopPage(char page);
 
 // FUNCTION: LEGOBATMAN 0x005f7b50
-void FUN_005f7b50(Unk005f7b30View *a) {
-  if (a->page != -1) {
-    edpartStopPage((char)a->page);
+void FUN_005f7b50(WORLDINFO_s *a) {
+  if (a->page_part != -1) {
+    edpartStopPage((char)a->page_part);
   }
 }
 
@@ -847,7 +844,7 @@ Part8380 *FUN_005f80c0(TargeterView *object, nuvec_s *position,
   nuvec_s minimum;
   nuvec_s maximum;
   BoltTypeKw_s *bolt =
-      (BoltTypeKw_s *)BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
+      (BoltTypeKw_s *)BoltType_FindByID(bolt_id, (WORLDINFO_s *)WORLD);
   Part8380 *part = (Part8380 *)Part;
   Part8380 *best = 0;
   f32 nearest_distance = range_squared;
@@ -954,10 +951,6 @@ struct KpHierarchy {
   i32 joint_count; // 0x168
   u32 pad16c[(0x194 - 0x16c) / 4];
   KpRenderPart *render_parts; // 0x194
-};
-struct KpModel {
-  u32 pad0;
-  KpHierarchy *hier; // 0x04
 };
 
 i32 VehicleArea;

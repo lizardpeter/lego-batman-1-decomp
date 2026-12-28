@@ -20,6 +20,7 @@ void Unk_InlineUser_005010c0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/nuvec.h"
 #include "worldinfo_unk.h"
+#include "../nu2api/nu3d/nu3d_types.h"
 struct Slot005010c0 {
   i32 i0;
   u8 pad4;
@@ -149,9 +150,6 @@ void FUN_00501270(void) {
   }
 }
 
-struct NuDynamicLight {
-  static void destroy(NuDynamicLight *light);
-};
 
 // FUNCTION: LEGOBATMAN 0x00501370
 void FUN_00501370(void) {

@@ -28,9 +28,9 @@ void Unk_InlineUser_004e3870(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 // The structs below name only the fields this file uses.
 struct GIZMOSYS_s;
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 struct MISSIONSYS;
-struct LEVEL_SFX_PULSE;
+struct level_sfx_pulse_prefix_s;
 
 #include "../gameapi/anim_unk.h"
 #include "leveldata_unk.h"
@@ -107,7 +107,7 @@ struct WORLDINFO_s {
   u8 pad4c20[4];
   i32 level_sfx_count; // 0x4c24
   u8 pad4c28[0x51c4 - 0x4c28];
-  LEVEL_SFX_PULSE *pulses_sys; // 0x51c4
+  level_sfx_pulse_prefix_s *pulses_sys; // 0x51c4
   u8 pad51c8[0x51d0 - 0x51c8];
   i32 unk51d0;              // 0x51d0
   LevelTerrainObj *unk51d4; // 0x51d4
@@ -415,7 +415,7 @@ void SetLevelSfxBits(WORLDINFO_s *world) {
       AddSfxIdUnique0059f2d0(0xc5, sfx_ids, &sfx_count, 0x400);
     }
   }
-  if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
+  if ((MISSIONDATA_s *)Mission_Active(NULL) != NULL) {
     AddLevelSfxFromName("Victory", sfx_ids, &sfx_count, 0x400);
   }
   if (Arcade != 0) {

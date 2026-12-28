@@ -43,7 +43,7 @@ struct DOOR_s {
   nugspline_s *spline; // 0xa0
 };
 struct nugscn_s;
-struct SOCKSYS;
+struct SOCKSYS_s;
 struct WORLDINFO_s {
   u8 pad0[0x124];
   i32 area_index; // 0x124
@@ -52,7 +52,7 @@ struct WORLDINFO_s {
   u8 pad134[0x140 - 0x134];
   nugscn_s *current_gscn; // 0x140
   u8 pad144[0x29cc - 0x144];
-  SOCKSYS *sock_sys; // 0x29cc
+  SOCKSYS_s *sock_sys; // 0x29cc
   u8 pad29d0[0x2b08 - 0x29d0];
   nugspline_s **camera_splines; // 0x2b08
   u8 pad2b0c[0x47b0 - 0x2b0c];
@@ -67,7 +67,7 @@ union PLAYER_POSITION_SOCK {
   PLAYER_SOCK_START start;
 };
 struct SOCKPOSITION;
-struct Unk00648d80Obj;
+struct EDATA_s;
 
 // GLOBAL: LEGOBATMAN 0x00963194
 i32 PlayerStartSplineIndex = -1;
@@ -161,7 +161,7 @@ void Players_InitPositions(WORLDINFO_s *world) {
     void *door = NULL;
     if (hub_from_superstory != -1) {
       i32 area =
-          FUN_00648d80((Unk00648d80Obj *)&EDataList[hub_from_superstory], 5, 5);
+          FUN_00648d80((EDATA_s *)&EDataList[hub_from_superstory], 5, 5);
       door = FindDoorEntry_00615490(world, area, -1, NULL);
     } else if (g_unk009638a0 != -1) {
       door = Door_FindByName(world, "mission_door");
@@ -177,7 +177,7 @@ void Players_InitPositions(WORLDINFO_s *world) {
       i32 episode;
       if ((ADataList[g_unk00aca34c].flags & 4) != 0 &&
           (episode = ADataList[g_unk00aca34c].episode_index) != -1) {
-        area = FUN_00648d80((Unk00648d80Obj *)&EDataList[episode], 5, 5);
+        area = FUN_00648d80((EDATA_s *)&EDataList[episode], 5, 5);
         if (area == -1) {
           area = g_unk00aca34c;
         }

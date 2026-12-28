@@ -86,13 +86,13 @@
 // GLOBAL: LEGOBATMAN 0x009cabdc
 char g_unk009cabdc[16];
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x00431950
 static f32 NuSinApprox(i32 angle);
@@ -668,7 +668,7 @@ void GameObject_Release_00432420(GameObject_s *obj, i32 flag) {
 }
 
 struct AISYS_s;
-struct AISCRIPT;
+struct AISCRIPT_s;
 struct Unk432480Char {
   char pad0[4];
   u32 flags4;
@@ -691,36 +691,36 @@ void InitPartyCharacterScript(GameObject_s *obj, i32 flag) {
   if (obj->b24c_24c == 0xff)
     return;
   if (flag != 0 && (obj->flags1fc & 0x80) != 0 &&
-      (AISCRIPT *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8,
+      (AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8,
                                "PlayerControl", 0, 1, 0) != 0) {
     sprintf(buf, "PlayerControl");
     obj->flags1418 |= 0x8000;
     goto init;
   }
   if (FreePlay != 0) {
-    if ((AISCRIPT *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "Freeplay",
+    if ((AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "Freeplay",
                                  0, 1, 0) != 0) {
       sprintf(buf, "Freeplay");
     } else {
-      if ((AISCRIPT *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "party", 0,
+      if ((AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "party", 0,
                                    1, 0) != 0)
         sprintf(buf, "party");
       else
         sprintf(buf, "GeneralParty");
     }
-  } else if ((MISSIONDATA *)Mission_Active(0) != 0) {
-    if ((AISCRIPT *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "Mission", 0,
+  } else if ((MISSIONDATA_s *)Mission_Active(0) != 0) {
+    if ((AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "Mission", 0,
                                  1, 0) != 0) {
       sprintf(buf, "Mission");
     } else {
-      if ((AISCRIPT *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "party", 0,
+      if ((AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "party", 0,
                                    1, 0) != 0)
         sprintf(buf, "party");
       else
         sprintf(buf, "GeneralParty");
     }
   } else {
-    if ((AISCRIPT *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8,
+    if ((AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8,
                                  obj->chr->scriptName, 0, 1, 0) != 0) {
       sprintf(buf, obj->chr->scriptName);
     } else {
@@ -731,9 +731,9 @@ void InitPartyCharacterScript(GameObject_s *obj, i32 flag) {
         sprintf(buf, "Blaster");
       else
         sprintf(buf, "NoWeapon");
-      if ((AISCRIPT *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, buf, 0, 1,
+      if ((AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, buf, 0, 1,
                                    0) == 0) {
-        if ((AISCRIPT *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "party",
+        if ((AISCRIPT_s *)AIScriptFind(((WORLDINFO_s *)WORLD)->aiSys2bf8, "party",
                                      0, 1, 0) != 0)
           sprintf(buf, "party");
         else
@@ -2297,7 +2297,7 @@ void FUN_00434f60() {
 struct RS_SCN;
 struct RS_PROG;
 struct WORLDINFO_s;
-struct CutWorld;
+struct WORLDINFO_s;
 struct CamResetView;
 struct Unk63fd30Owner;
 struct List00656910 {
@@ -2473,7 +2473,7 @@ void FUN_004a77e0(i32 index, char *src);
 void ResetScene(RS_SCN *scene, RS_PROG *progress);
 void GizmoBlowupVisibilityOverrides(WORLDINFO_s *world);
 void SetTexAnimSignals(void);
-void CutScenes_Reset(CutWorld *world);
+void CutScenes_Reset(WORLDINFO_s *world);
 void NuSound3Update();
 void Rail_Reset(List006323a0 *list);
 void FUN_00612090();
@@ -2545,7 +2545,7 @@ void CheckResetBits() {
   texanimbits = 0;
   SetTexAnimSignals();
   SetTexAnimSignals();
-  CutScenes_Reset((CutWorld *)((char *)WORLD));
+  CutScenes_Reset((WORLDINFO_s *)((char *)WORLD));
   if (g_unk00a28b4c == 0) {
     NuSound3Update();
   }
@@ -2658,7 +2658,7 @@ void CheckResetBits() {
       PlayerItems_RemoveItems(Player[i], 1, 1, 0, 0);
       FUN_005f52c0(Player[i], 1);
       InitPartyCharacterScript((GameObject_s *)Player[i], 0);
-      if (FreePlay == 0 && (MISSIONDATA *)Mission_Active(0) == 0 &&
+      if (FreePlay == 0 && (MISSIONDATA_s *)Mission_Active(0) == 0 &&
           PLAYERS00435140[i]->rider == 0 &&
           AIScriptSetBaseScriptStateByName(
               (AISCRIPTPROCESS_s *)(((char *)Player[i] + 0x290)), "InActive") !=
@@ -2799,8 +2799,8 @@ struct PART_s;
 
 
 void PartCollide_3D(PART_s *part);
-struct Unk63a200Obj;
-i32 NewBlockAction(Unk63a200Obj *obj);
+struct GameObject_s;
+i32 NewBlockAction(GameObject_s *obj);
 void FUN_004c3920(char *p);
 struct Unk004fc450Obj;
 
@@ -2851,7 +2851,7 @@ void DeflectPart(PART_s *part, GameObject_s *object, f32 speed,
   }
   if (object != 0) {
     if (object->context_id == 0x18) {
-      NewBlockAction((Unk63a200Obj *)object);
+      NewBlockAction((GameObject_s *)object);
     }
     NewRumble((nupad_s *)*object->f_112c__________, 0.75f, 0);
     GameCam_Judder((GAMECAMERA_s *)((void *)GameCam), -0.2f, 0, 0);
@@ -2912,13 +2912,13 @@ extern f32 ForceThrowGravity;
 extern CHARCONTEXTINFO *CInfo;
 
 struct JObj;
-struct Unk5f04d0Obj;
+struct PART_s;
 struct GameObject_s;
-struct Obj005dfb50;
+struct GameObject_s;
 struct PowerObjView;
 struct CoinRuntimeView;
 struct BOLT_s;
-i32 FUN_005f04d0(Unk5f04d0Obj *p, i32 v);
+i32 FUN_005f04d0(PART_s *p, i32 v);
 void FUN_0065bac0(char *p);
 void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
                   BOLT_s *bolt);
@@ -2998,7 +2998,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
       }
     }
     if ((part->state21a & 4) != 0) {
-      FUN_005f04d0((Unk5f04d0Obj *)part, (i32)object);
+      FUN_005f04d0((PART_s *)part, (i32)object);
       continue;
     }
     if ((part->state21a & 0x20) != 0) {
@@ -3033,7 +3033,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
           if (object->f11cc >= 1.0f) {
             ObjHitShield((GameObject_s *)part->objd4, (GameObject_s *)object,
                          object->shield_hitpoints, 0);
-          } else if (CannotKill((Obj005dfb50 *)object)) {
+          } else if (CannotKill((GameObject_s *)object)) {
             NewRumble((nupad_s *)*((GameObject_s *)part->objd4)->f_112c__________, 0.5f,
                       0);
             NewRumble((nupad_s *)*object->f_112c__________, 0.5f, 0);

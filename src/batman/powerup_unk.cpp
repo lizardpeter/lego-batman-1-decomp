@@ -46,13 +46,13 @@
 #include "gizforce_unk_api.h"
 #include "players_unk_api.h"
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0048b650
@@ -1587,7 +1587,7 @@ void FUN_0048e9e0(i32 coins, nuvec_s *position, i32 player, f32 unused,
   if (coins == 0) {
     return;
   }
-  if (ChallengeMode != 0 || (MISSIONDATA *)Mission_Active(NULL) != NULL) {
+  if (ChallengeMode != 0 || (MISSIONDATA_s *)Mission_Active(NULL) != NULL) {
     coins = 0;
   }
   memset(counts, 0, sizeof(counts));

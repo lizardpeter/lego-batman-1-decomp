@@ -928,7 +928,7 @@ struct TORPEDOPACKET;
 struct adaptivedifficulty_vars;
 struct GameObject_s;
 struct Unk4c6980Obj;
-struct Unk63a200Obj;
+struct GameObject_s;
 struct Unk5ccee0Obj;
 struct Unk5f1330Obj;
 struct ANIMPACKET_s;
@@ -948,7 +948,7 @@ struct Unk5f1330Mid {
 
 
 i32 RotDiff(u16 current, u16 target);
-i32 NewBlockAction(Unk63a200Obj *obj);
+i32 NewBlockAction(GameObject_s *obj);
 i32 GetUnk0093618c(void);
 void PlayerTakeHit(GameObject_s *obj, GameObject_s *att);
 i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by);
@@ -1270,7 +1270,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
           NewRumble(target->p112c->pad0, 0.75f, 0);
         }
         if (g_unk00960480 != -1 && target->b9db == g_unk00960480) {
-          NewBlockAction((Unk63a200Obj *)target);
+          NewBlockAction((GameObject_s *)target);
         }
         return 0;
       }
@@ -2374,7 +2374,7 @@ struct TECHNO_s;
 struct SOCKSYS_s;
 struct SOCKPOSITION_s;
 typedef struct MISSIONSYS_s MISSIONSYS;
-typedef struct MISSIONDATA_s MISSIONDATA;
+typedef struct MISSIONDATA_s MISSIONDATA_s;
 void FUN_004b7950(Unk4b7950Arg *self);
 void SetPlayer(void);
 void FUN_00449ff0(void);
@@ -3092,7 +3092,7 @@ i32 DeactivatePlayer(GameObject_s *obj, f32 time, GameObject_s *by) {
 }
 
 typedef struct MISSIONSYS_s MISSIONSYS;
-typedef struct MISSIONDATA_s MISSIONDATA;
+typedef struct MISSIONDATA_s MISSIONDATA_s;
 
 // GLOBAL: LEGOBATMAN 0x00ab0894
 extern i32 FreePlay;

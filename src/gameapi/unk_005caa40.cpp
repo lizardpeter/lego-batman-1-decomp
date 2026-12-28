@@ -1933,7 +1933,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
     return;
   }
   if (ObjLandReady((GameObject_s *)player) == 0 &&
-      NetCharMatches((NetCharView *)player, g_unk009604c8) == 0) {
+      NetCharMatches((GizPanelMoveObject *)player, g_unk009604c8) == 0) {
     return;
   }
   if (IsUnk0062bf50Clear((Unk0062bf50 *)player, 0x1c)) {
@@ -1947,7 +1947,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
       BI_OFS(u8, player, 0xb82) == 0x1c) {
     buildit = (GIZBUILDIT_s *)FUN_0062c240((Unk0062c240Obj *)player);
   }
-  if (NetCharMatches((NetCharView *)player, g_unk009604c8) != 0) {
+  if (NetCharMatches((GizPanelMoveObject *)player, g_unk009604c8) != 0) {
     timer = (f64)player->f98c - FRAMETIME;
     player->f98c = timer;
     if (timer <= 0.0f) {
@@ -1965,7 +1965,7 @@ void BuildIt_MoveCode(GameObject_s *player) {
   FUN_005caf40((GIZBUILDIT_s *)buildit, player);
   BI_OFS(u16, buildit, 0x7e) |= 4;
   if ((BI_OFS(u32, player->p112c, 8) & ((u32)GAMEPAD_SPECIAL)) ||
-      (NetCharMatches((NetCharView *)player, g_unk009604c8) != 0 &&
+      (NetCharMatches((GizPanelMoveObject *)player, g_unk009604c8) != 0 &&
        (BI_OFS(u32, player->p112c, 4) & ((u32)GAMEPAD_SPECIAL)))) {
     if (GizBuildIt_CanStartBuildingFn != NULL &&
         GizBuildIt_CanStartBuildingFn(buildit, player) == 0) {

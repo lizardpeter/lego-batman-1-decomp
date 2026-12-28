@@ -334,27 +334,18 @@ i32 FUN_005f9060(GameObject_s *o) {
   return 0;
 }
 
-struct Unk5f9090View {
-  char pad0[0x80];
-  char v80[0xc];
-  char pad8c[0x1e0 - 0x8c];
-  f32 f1e0;
-  char pad1e4[0x21c - 0x1e4];
-  f32 f21c;
-  f32 f220;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f9090
-void FUN_005f9090(Unk5f9090View *o, i32 flag) {
+void FUN_005f9090(GameObject_s *o, i32 flag) {
   f32 d = o->f220 - o->f21c;
   i32 r;
-  if (d >= 0.0f && o->f1e0 * 0.6666667f > d) {
+  if (d >= 0.0f && o->height * 0.6666667f > d) {
     r = 1;
   } else {
     r = 0;
   }
   GameAudio_PlaySfx(flag == 0 ? (r ? 0x67 : 0x65) : (r ? 0x68 : 0x66),
-                    (nuvec_s *)o->v80, 0, 0);
+                    (nuvec_s *)o->v80_80, 0, 0);
 }
 
 extern f32 FRAMETIME;

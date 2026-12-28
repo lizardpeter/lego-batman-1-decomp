@@ -209,30 +209,45 @@ int LightningManager::Add(void *id, nuhspecial_s *sp) {
 
 extern i32 g_unk00967214;
 
-struct ParticleView {
-  u8 b0;
-  u8 flags;
-  char pad2[0x3c6];
-  f32 f3c8;
-  char pad3cc[4];
-  f32 f3d0;
-  f32 f3d4;
-  f32 f3d8;
+struct Obj00656ce0 {
+  u8 b0; // 0x0
+  u8 flags; // 0x1
+  char n; // 0x2
+  char count; // 0x3
+  nuhspecial_s *cur; // 0x4
+  union {
+    char pad8[0xc8 - 8]; // 0x8
+    char slots[1][12]; // 0x8
+  };
+  struct {
+    u8 on;
+    char pad1[3];
+    i32 value;
+    nuhspecial_s sp;
+    char pad14[4];
+  } e[16]; // 0xc8
+  char pad248[0x3c8 - 0xc8 - 0x18 * 16]; // 0x248
+  f32 f3c8; // 0x3c8
+  f32 f3cc; // 0x3cc
+  f32 f3d0; // 0x3d0
+  f32 f3d4; // 0x3d4
+  f32 f3d8; // 0x3d8
+  void *f3dc; // 0x3dc
+  void *f3e0; // 0x3e0
+
+  i32 Unk_00656c00();
+  void Trigger();
+  void Unk_00656db0();
+  void Unk_00656f60();
   void Init(i32 flag, i32 bit);
   void Update();
   void SetFlag10(i32 on);
-};
-
-struct Pick00656a70 {
-  char pad0[2];
-  char n;
-  char pad3[5];
-  char slots[1][12];
   char *Pick();
 };
 
+
 // FUNCTION: LEGOBATMAN 0x00656a70
-char *Pick00656a70::Pick() {
+char *Obj00656ce0::Pick() {
   if (n == 0)
     return 0;
   return slots[(int)(NuRandFloat() * n)];
@@ -267,7 +282,7 @@ void Obj00656ab0::Start(Obj00656ab0Arg *arg) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00656b10
-void ParticleView::Init(i32 flag, i32 bit) {
+void Obj00656ce0::Init(i32 flag, i32 bit) {
   g_unk00967214 = 1;
   u8 r = (u8)(NuRandFloat() * -3.0);
   flags |= 1;
@@ -295,33 +310,6 @@ void Obj00656ba0::Set(i32 unused, i32 randomise, i32 flag) {
   f5 = flag;
 }
 
-struct Obj00656ce0 {
-  u8 b0;
-  u8 flags;
-  char pad2;
-  char count;
-  nuhspecial_s *cur;
-  char pad8[0xc8 - 8];
-  struct {
-    u8 on;
-    char pad1[3];
-    i32 value;
-    nuhspecial_s sp;
-    char pad14[4];
-  } e[16];
-  char pad248[0x3c8 - 0xc8 - 0x18 * 16];
-  f32 f3c8;
-  f32 f3cc;
-  f32 f3d0;
-  f32 f3d4;
-  u32 pad3d8;
-  void *f3dc;
-  void *f3e0;
-  i32 Unk_00656c00();
-  void Trigger();
-  void Unk_00656db0();
-  void Unk_00656f60();
-};
 
 // FUNCTION: LEGOBATMAN 0x00656c00
 i32 Obj00656ce0::Unk_00656c00() {
@@ -331,7 +319,7 @@ i32 Obj00656ce0::Unk_00656c00() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00656c30
-void ParticleView::SetFlag10(i32 on) {
+void Obj00656ce0::SetFlag10(i32 on) {
   if (on) {
     flags |= 0x10;
   } else {
@@ -342,7 +330,7 @@ void ParticleView::SetFlag10(i32 on) {
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x00656c50
-void ParticleView::Update() {
+void Obj00656ce0::Update() {
   if ((flags & 0x10) && b0 == 0) {
     if (f3c8 <= 0.0f && f3d0 <= 0.0f) {
       if (f3d8 <= 0.0f) {
@@ -410,10 +398,10 @@ void Obj00656ce0::Trigger() {
 // steps the fade timers (f3c8 fade-in, f3d0 hold) and the pick visibility.
 // FUNCTION: LEGOBATMAN 0x00656db0
 void Obj00656ce0::Unk_00656db0() {
-  ((ParticleView *)this)->Update();
+  ((Obj00656ce0 *)this)->Update();
   Trigger();
   if (g_unk00967214 == 0) {
-    ((ParticleView *)this)->Init(1, 1);
+    ((Obj00656ce0 *)this)->Init(1, 1);
   }
   if ((flags & 2) && f3c8 <= 0.0f) {
     f32 r = (f32)(NuRandFloat() + 2.0);
@@ -449,7 +437,7 @@ void Obj00656ce0::Unk_00656db0() {
   }
   if (f3c8 > 0.0f) {
     if (f3c8 == f3cc) {
-      cur = (nuhspecial_s *)((Pick00656a70 *)this)->Pick();
+      cur = (nuhspecial_s *)((Obj00656ce0 *)this)->Pick();
       if (cur != 0) {
         NuSpecialSetVisibility(cur, 1);
       }
@@ -490,7 +478,7 @@ void Obj00656ce0::Unk_00656f60() {
 
 // FUNCTION: LEGOBATMAN 0x00657110
 void Unk_00657110(void) {
-  ((ParticleView *)((WORLDINFO_s *)WorldInfo_CurrentlyLoading())->hidden)
+  ((Obj00656ce0 *)((WORLDINFO_s *)WorldInfo_CurrentlyLoading())->hidden)
       ->flags |= 0x10;
 }
 

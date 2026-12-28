@@ -5,6 +5,7 @@
 
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
+#include "gizpanelmoveobject.h"
 
 // FUNCTION: LEGOBATMAN 0x004db8b0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -38,26 +39,20 @@ void *SetLevelHack(i32 size) {
 
 extern i32 g_unk0096053c;
 
-struct NetCharView {
-  char pad0[0x9d0];
-  i16 v9d0;
-  char pad1[0x9db - 0x9d2];
-  char v9db;
-};
 
 // FUNCTION: LEGOBATMAN 0x004db940
-i32 NetCharMatches(NetCharView *p, i32 v) {
-  if (g_unk0096053c != -1 && p && p->v9db == g_unk0096053c && p->v9d0 == v) {
+i32 NetCharMatches(GizPanelMoveObject *p, i32 v) {
+  if (g_unk0096053c != -1 && p && p->v9db == g_unk0096053c && p->context_animation == v) {
     return 1;
   }
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x004db990
-void Unk_004db990(NetCharView *p, i32 v) {
+void Unk_004db990(GizPanelMoveObject *p, i32 v) {
   if (p) {
     p->v9db = g_unk0096053c;
-    p->v9d0 = v;
+    p->context_animation = v;
   }
 }
 

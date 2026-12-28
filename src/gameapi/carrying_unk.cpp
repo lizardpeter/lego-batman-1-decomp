@@ -1378,25 +1378,15 @@ struct Unk647660Flags {
   char pad0[0x7c];
   u32 flags;
 };
-struct Unk647660Obj {
-  char pad0[0x130];
-  Unk647660Flags *f130;
-  char pad134[0x297c - 0x134];
-  void *p297c;
-  i32 i2980;
-  u8 b2984;
-  char pad2985[0x29c8 - 0x2985];
-  i32 **p29c8;
-};
 
 // FUNCTION: LEGOBATMAN 0x00647660
-void CharacterMiniKits_Dump(Unk647660Obj *o) {
+void CharacterMiniKits_Dump(WORLDINFO_s *o) {
   i32 i;
-  if (o->p297c) {
-    NuGScnRemove((Unk007325c0Obj *)o->p297c);
-    o->p297c = 0;
+  if (o->scene) {
+    NuGScnRemove((Unk007325c0Obj *)o->scene);
+    o->scene = 0;
     o->i2980 = 0;
-    o->b2984 = 0;
+    o->piece_count = 0;
   }
   if (o->p29c8) {
     if (o->f130 && (o->f130->flags & 5) == 5) {
@@ -1682,25 +1672,15 @@ void FUN_00647f80(i32 idx) {
   }
 }
 
-struct Unk00648040Ent {
-  void *ptr;
-  i32 val;
-  u8 flag;
-  char pad[0x0f];
-};
-struct Unk00648040Obj {
-  char pad[0x2994];
-  Unk00648040Ent ents[2];
-};
 
 // FUNCTION: LEGOBATMAN 0x00648040
-void FUN_00648040(Unk00648040Obj *o) {
+void FUN_00648040(WORLDINFO_s *o) {
   for (i32 i = 0; i < 2; i++) {
-    if (o->ents[i].ptr != 0) {
-      NuGScnRemove((Unk007325c0Obj *)o->ents[i].ptr);
-      o->ents[i].ptr = 0;
-      o->ents[i].val = 0;
-      o->ents[i].flag = 0;
+    if (o->ents_2994[i].ptr != 0) {
+      NuGScnRemove((Unk007325c0Obj *)o->ents_2994[i].ptr);
+      o->ents_2994[i].ptr = 0;
+      o->ents_2994[i].val = 0;
+      o->ents_2994[i].flag = 0;
     }
   }
 }

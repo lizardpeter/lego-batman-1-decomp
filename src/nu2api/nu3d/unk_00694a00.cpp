@@ -12,6 +12,7 @@
 #include "unk_00528e10_api.h"
 #include "unk_00693bf0_api.h"
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../numath/shaderslotentry.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00694350
@@ -86,11 +87,6 @@ struct ComLike {
   } *vt;
 };
 
-struct Obj00694660 {
-  char pad0[0x5a4];
-  ComLike *a;
-  ComLike *b;
-};
 
 struct D3dxUnknown {
   virtual long __stdcall QueryInterface(const void *iid, void **object);
@@ -241,7 +237,7 @@ void PCShaderObjectInitHLSLPc(NUSHADEROBJECT *shader, const u32 *key, i32 index,
 }
 
 // FUNCTION: LEGOBATMAN 0x00694660
-void FUN_00694660(Obj00694660 *o) {
+void FUN_00694660(ShaderSlotEntry *o) {
   NudxFw_D3DBeginCriticalSection();
   if (o->a) {
     o->a->vt->release(o->a);

@@ -149,7 +149,7 @@ extern "C" void InitPadDescriptors(const u16 *first, const u16 *second,
                                    const i8 *order);
 void InitGameBeforeConfig(void);
 void NuTimeBarInit(void);
-struct NUCAMERA;
+struct nucamera_s;
 i32 NuTimeBarCreateSet(i32 *colours);
 struct OPTIONSSAVE_s {
   u8 pad0[4];
@@ -240,7 +240,7 @@ extern "C" void InitOnce(i32 argc, char **argv) {
   }
   ((Unk408900Game *)Game_)->options_save.widescreen = (m != 0);
   NuTimeBarInit();
-  (*(NUCAMERA **)(nucamera_s **)&pNuCam) = (NUCAMERA *)NuCameraCreate();
+  (*(nucamera_s **)(nucamera_s **)&pNuCam) = (nucamera_s *)NuCameraCreate();
   InitPanel(((Unk408900Game *)Game_)->options_save.widescreen);
   g_unk00a95fe8 = NuTimeBarCreateSet(NULL);
   g_unk00a95fb4 = NuTimeBarCreateSet(NULL);
@@ -606,6 +606,7 @@ void IntroText_Draw(f32 alpha) {
 #include "../gameapi/area_unk.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/missiondata_s.h"
+#include "worldinfo_unk.h"
 
 // TCS layout, from saga-pc legoapi/menus/core/text.h
 typedef struct textcrawl_s { // size 0x10
@@ -1064,10 +1065,6 @@ void MenuDrawViewTextStrings(MENU_s *menu) {
   }
 }
 
-struct TextResetView {
-  char pad0[0x53ac];
-  i32 enabled;
-};
 struct vufnt_s;
 extern vufnt_s *QFont2D;
 f32 g_unk0095ebcc = 1.0f;
@@ -1105,8 +1102,8 @@ i32 Text_SelectFont(TextFontView *t) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0059ef00
-void TextResetState_0059ef00(TextResetView *view) {
-  if (view->enabled != 0) {
+void TextResetState_0059ef00(WORLDINFO_s *view) {
+  if (view->enabled_53ac != 0) {
     SetUnk00ad7448((i32)QFont2D);
     SetQFont2D();
     TextScaleX = g_unk0095ebcc;

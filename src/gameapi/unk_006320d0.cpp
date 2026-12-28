@@ -134,7 +134,7 @@ struct RailSys00632230 {
   u16 count;
   i16 used;
 };
-struct Rail00632230World;
+struct WORLDINFO_s;
 struct GameObject_s;
 struct GameObject_s;
 extern GameObject_s *Obj;
@@ -142,7 +142,7 @@ extern GameObject_s *Obj;
 // FUNCTION: LEGOBATMAN 0x00632230
 i32 RailSys_CreateRailCreature(RailSys00632230 *sys, char *obj, i32 arg) {
   char name[32];
-  Rail00632230World *world = (Rail00632230World *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   if (sys != 0 && sys->count != 0 && obj != 0) {
     i32 i;
     char *e = 0;

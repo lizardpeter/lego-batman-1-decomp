@@ -46,42 +46,46 @@ typedef struct GIZPANEL_s {
 } GIZPANEL;
 
 struct GizPanelMoveObject {
-  u8 pad0[0x50];
+  u8 pad0[0x50]; // 0x0
   GizPanelMoveModel *model; // 0x50
-  GizPanelMoveFlags *f54;   // 0x54
-  u8 pad58[0x5a - 0x58];
+  GizPanelMoveFlags *f54; // 0x54
+  u8 pad_58[0x5a - 0x58];
   u16 h5a; // 0x5a
-  nuvec_s position;
-  u8 pad68[0x80 - 0x68];
+  nuvec_s position; // 0x5c
+  u8 pad68[0x80 - 0x68]; // 0x68
   nuvec_s coll_pos; // 0x80
-  u8 pad8c[0x1dc - 0x8c];
+  u8 pad_8c[0x1dc - 0x8c];
   f32 radius; // 0x1dc
-  u8 pad1e0[0x1fc - 0x1e0];
+  u8 pad_1e0[0x1fc - 0x1e0];
   u32 flags1fc; // 0x1fc
-  u8 pad200[0x24c - 0x200];
+  u8 pad_200[0x24c - 0x200];
   u8 player_index; // 0x24c
-  u8 pad24d[0x988 - 0x24d];
-  f32 use_time;  // 0x988
+  u8 pad_24d[0x988 - 0x24d];
+  f32 use_time; // 0x988
   f32 anim_time; // 0x98c
-  u8 pad990[0x9bc - 0x990];
+  u8 pad_990[0x9bc - 0x990];
   GIZPANEL *panel; // 0x9bc
-  i32 f9c0;        // 0x9c0
-  i32 f9c4;        // 0x9c4
-  u8 pad9c8[0x9d0 - 0x9c8];
+  i32 f9c0; // 0x9c0
+  i32 f9c4; // 0x9c4
+  u8 pad_9c8[0x9d0 - 0x9c8];
   i16 context_animation; // 0x9d0
-  u8 pad9d2[0x9d9 - 0x9d2];
+  u8 pad_9d2[0x9d9 - 0x9d2];
   u8 f9d9; // 0x9d9
-  u8 pad9da;
-  signed char context; // 0x9db
-  u8 pad9dc[0x112c - 0x9dc];
+  u8 pad_9da[0x9db - 0x9da];
+  union {
+    signed char context; // 0x9db
+    char v9db; // 0x9db
+  };
+  u8 pad_9dc[0x112c - 0x9dc];
   GizPanelMovePad *pad; // 0x112c
-  u8 pad1130[0x11e4 - 0x1130];
+  u8 pad_1130[0x11e4 - 0x1130];
   f32 f11e4; // 0x11e4
-  u8 pad11e8[0x1240 - 0x11e8];
+  u8 pad_11e8[0x1240 - 0x11e8];
   f32 panel_delay; // 0x1240
-  u8 pad1244[0x130c - 0x1244];
+  u8 pad_1244[0x130c - 0x1244];
   u32 flags130c; // 0x130c
   u32 flags1310; // 0x1310
-  u8 pad1314[0x15b0 - 0x1314];
+  u8 pad_1314[0x15b0 - 0x1314];
   i16 character_id; // 0x15b0
+  u8 pad_15b2[0x15b4 - 0x15b2];
 };

@@ -657,8 +657,8 @@ void GizActions_GetNextSignalSuit(void *flow, void *box, char **params,
 }
 
 struct HUBEPISODEINFO_s;
-struct Hub4988f0Obj;
-void Unk_004988f0(Hub4988f0Obj *obj);
+struct HUBEPISODEINFO_s;
+void Unk_004988f0(HUBEPISODEINFO_s *obj);
 
 // FUNCTION: LEGOBATMAN 0x00484090
 void GizActions_ActivateEpisodeLevelSelect(GIZFLOW_s *flow, FLOWBOX_s *box,
@@ -671,7 +671,7 @@ void GizActions_ActivateEpisodeLevelSelect(GIZFLOW_s *flow, FLOWBOX_s *box,
       episode = NuAToI(value);
     }
   }
-  Unk_004988f0((Hub4988f0Obj *)HubEpisodeInfo_FindFromEpisodeIndex(episode));
+  Unk_004988f0((HUBEPISODEINFO_s *)HubEpisodeInfo_FindFromEpisodeIndex(episode));
 }
 
 enum HubSwitchMode {};
@@ -1303,10 +1303,10 @@ struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
 extern BTSys_s *BoltSys;
 struct BoltTypeKw_s;
-struct BTWorld_s;
+struct WORLDINFO_s;
 struct BOLT_s;
 typedef nuvec_s NUVEC;
-BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
+BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 i32 Player_HasDoubleBoltDamage_FromBolt(BOLT_s *bolt);
 i32 SphereSphereOverlap(NUVEC *a, f32 radius_a, NUVEC *b, f32 radius_b);
 void GameCam_HitJudder(void);

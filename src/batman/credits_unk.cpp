@@ -82,13 +82,13 @@
 // GLOBAL: LEGOBATMAN 0x00ab086c
 i32 g_unk00ab086c;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x004a6270
@@ -1452,14 +1452,14 @@ static void FUN_004a9250(i32 area, APICHARACTERMODELLIST_s **list,
     *list = ((APICHARACTERMODELLIST_s *)&Hub_ModelList);
   } else if (FreePlay != 0) {
     *list = FreePlayModelList;
-  } else if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
+  } else if ((MISSIONDATA_s *)Mission_Active(NULL) != NULL) {
     *list = ((APICHARACTERMODELLIST_s *)&Area_MissionModelList);
   } else {
     *list = ((APICHARACTERMODELLIST_s *)&Area_StoryModelList);
   }
   if (area != -1 && (((AREADATA_s *)ADataList)[area].flags & 0x40)) {
     *story = ((APICHARACTERMODELLIST_s *)&Hub_ModelList);
-  } else if ((MISSIONDATA *)Mission_Active(NULL) != NULL) {
+  } else if ((MISSIONDATA_s *)Mission_Active(NULL) != NULL) {
     *story = ((APICHARACTERMODELLIST_s *)&Area_MissionModelList);
   } else {
     *story = ((APICHARACTERMODELLIST_s *)&Area_StoryModelList);
@@ -4839,7 +4839,7 @@ void FUN_004ac000(void) {
 
 union AntVari_s;
 struct BDWORLD_s;
-struct BTWorld_s;
+struct WORLDINFO_s;
 struct CSWORLD;
 struct CS_WORLDINFO_s;
 struct CUTSYS;
@@ -4914,7 +4914,7 @@ GAMEANIMSYS_s *GameAnimSys_Create(variptr_u *buf, variptr_u *buf_end);
 void Particles_Load(WORLDINFO_s *world, char **debris_name, i32 count,
                     i32 flags);
 void LoadPartFile(WORLDINFO_s *world);
-void BoltTypes_Configure(BTWorld_s *world, char *config);
+void BoltTypes_Configure(WORLDINFO_s *world, char *config);
 void *GameAntnode_CreateSys(void *world, AntVari_s *buffer, AntVari_s *end,
                             i32 count);
 GIZMOSYS_s *CreateGizmoSys(void *world, variptr_u *buf, variptr_u *buf_end);
@@ -5049,7 +5049,7 @@ void WorldInfo_Load(WORLDINFO_s *world) {
   if (g_unk00ab39d0.f_0 != 0)
     goto abort;
   if (world->config_count > 0)
-    BoltTypes_Configure((BTWorld_s *)world, ConfigBuffer);
+    BoltTypes_Configure((WORLDINFO_s *)world, ConfigBuffer);
   WF(0x5280, void *) = GameAntnode_CreateSys(
       world, (AntVari_s *)&world->buf104, (AntVari_s *)&world->bufEnd108,
       (u16)world->current_level->max_gameantinodes);

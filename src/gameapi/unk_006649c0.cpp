@@ -29,15 +29,15 @@
 #include "utilities_unk_vars.h"
 #include "addpart_unk.h"
 
-struct WORLDINFO;
+struct WORLDINFO_s;
 
-struct WORLDINFO;
+struct WORLDINFO_s;
 
-struct WORLDINFO;
+struct WORLDINFO_s;
 
-struct WORLDINFO;
+struct WORLDINFO_s;
 
-struct WORLDINFO;
+struct WORLDINFO_s;
 
 // FUNCTION: LEGOBATMAN 0x006649c0
 static f32 NuFabs(f32 f);
@@ -336,7 +336,7 @@ void FUN_00665380(GameObject_s *o_) {
   if ((st == -1 || st == *(i32 *)(u8 *)&g_unk009605a4) &&
       (*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) & 0x800000)) {
     if (st == -1) {
-      void *p = FUN_00664ab0(((WORLDINFO *)WorldInfo_CurrentlyActive()), o);
+      void *p = FUN_00664ab0(((WORLDINFO_s *)WorldInfo_CurrentlyActive()), o);
       if (p != 0) {
         if (*(u32 *)(*(char **)(o + 0x112c) + 4) & ((u32)GAMEPAD_SPECIAL)) {
           Unk_00664c20(o, (i32)p, 0);

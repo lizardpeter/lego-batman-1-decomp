@@ -867,9 +867,9 @@ struct ANIMPACKET_s;
 struct nupad_s;
 struct GameObject_s;
 void FastWeaponIn(GameObject_s *object, i32 force_sound);
-struct NetCharView;
-struct Unk42fe30;
-char *FUN_0042fe30(Unk42fe30 *o);
+struct GizPanelMoveObject;
+struct GameObject_s;
+char *FUN_0042fe30(GameObject_s *o);
 
 struct GizPanelMoveModel {
   u8 pad0[0xc];
@@ -940,7 +940,7 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
         qrand();
         static nuvec_s offset = g_unk00ab056c.v000_2;
         nuvec_s target = object->panel->position;
-        nuvec_s origin = *(nuvec_s *)FUN_0042fe30((Unk42fe30 *)object);
+        nuvec_s origin = *(nuvec_s *)FUN_0042fe30((GameObject_s *)object);
         nuvec_s delta;
         f32 length = NuVecDist(&target, &origin, &delta);
         NuLgtLaser(g_unk009c59c8, g_unk00936c64, g_unk00936c68, g_unk00936c6c,
@@ -958,7 +958,7 @@ void GizPanel_MoveCode(WORLDINFO_s *world, GameObject_s *game_object, i32 use) {
     return;
   }
   if (object->context != -1 && object->context != 1 && object->context != 2 &&
-      !NetCharMatches((NetCharView *)object, 0xb)) {
+      !NetCharMatches((GizPanelMoveObject *)object, 0xb)) {
     return;
   }
   f32 distance;

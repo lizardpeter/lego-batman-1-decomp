@@ -85,7 +85,7 @@ i32 getqseed(void) { return qseed; }
 
 typedef struct nurand_s NURAND;
 
-struct NURAND_s;
+struct Unk_0095fd58_s;
 // GLOBAL: LEGOBATMAN 0x0095fd58
 Unk_0095fd58_s g_unk0095fd58 = {{127, 210, 58, 31}};
 
@@ -99,7 +99,7 @@ void NuRandSetSeed(NURAND *rand, int seed);
 void ResetSeeds(void) {
   srand(0);
   qseed = 0x3039;
-  (*(i32 *)&(*(NURAND_s *)&g_unk0095fd58)) = 0x1f3ad27f;
+  (*(i32 *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) = 0x1f3ad27f;
   NuRandSeed(0);
   DebrisSetSeed(0);
   NuRandSetSeed(NULL, 0);

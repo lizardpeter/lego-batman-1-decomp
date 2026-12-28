@@ -575,7 +575,7 @@ struct GAMECHARACTERDATA_s {
   u32 flags144;
   u8 pad148[0x240 - 0x148];
 };
-struct CableTargetView;
+struct TubeObj;
 extern i32 HIGHGAMEOBJECT;
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
@@ -608,7 +608,7 @@ void Tubes_Update(void *world_ptr, void *unused, f32 dt) {
     if (tube->b2 && tube->active && tube->visible) {
       TubeObj *object;
       GameAudio_PlaySfx(0x41, &tube->position, 0, 0);
-      object = (TubeObj *)((CableTargetView *)Obj);
+      object = (TubeObj *)((TubeObj *)Obj);
       for (j = 0; j < HIGHGAMEOBJECT; ++j, ++object) {
         f32 distance;
         f32 tx;
@@ -1374,13 +1374,6 @@ struct Unk005e7ab0Entry {
 Unk005e7ab0Entry *g_unk00ac7580;
 int g_unk00ac7584;
 
-struct Unk5e7900Obj {
-  char pad0[8];
-  char packet[0x50 - 8];
-  void *model;
-  char pad54[0x9d0 - 0x54];
-  i16 anim;
-};
 
 struct Unk5e76b0Ent {
   i16 f0;
@@ -1473,14 +1466,14 @@ i32 FUN_005e7810(Unk5e76b0Obj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005e7900
-i32 Unk_AnimState(Unk5e7900Obj *c, f32 *out) {
-  f32 frame = AnimListFrame((CHARACTERMODEL_s *)c->model, c->anim, 2);
+i32 Unk_AnimState(GameObject_s *c, f32 *out) {
+  f32 frame = AnimListFrame((CHARACTERMODEL_s *)c->model_50, c->s9d0, 2);
   f32 *p;
   if (out != NULL) {
     *out = frame;
   }
   if (frame > 0.0f) {
-    p = AnimPlaying((ANIMPACKET_s *)c->packet, c->anim, 1, 0);
+    p = AnimPlaying((ANIMPACKET_s *)c->packet, c->s9d0, 1, 0);
     if (p != NULL && *p >= frame) {
       return 2;
     }

@@ -129,23 +129,23 @@ struct ShaderMtlFilterMtl {
 
 struct ShaderMtlFilterView {
   ShaderMtlFilterDesc *descriptor; // 0x0
-  ShaderMtlFilterMtl *material;    // 0x4
-  i32 profile;                     // 0x8
-  u8 flags;                        // 0xc
-  u8 padd[0x10 - 0xd];
-  u8 variant10;     // 0x10
-  u8 unk11;         // 0x11
-  u8 normal_path;   // 0x12
-  u8 motion_path;   // 0x13
-  u8 depth_path;    // 0x14
+  ShaderMtlFilterMtl *material; // 0x4
+  i32 profile; // 0x8
+  u8 flags; // 0xc
+  u8 pad_d[0x10 - 0xd];
+  u8 variant10; // 0x10
+  u8 unk11; // 0x11
+  u8 normal_path; // 0x12
+  u8 motion_path; // 0x13
+  u8 depth_path; // 0x14
   u8 deferred_path; // 0x15
-  u8 variant16;     // 0x16
-  u8 blended_path;  // 0x17
-  i8 target_count;  // 0x18
-  u8 pad19[3];
+  u8 variant16; // 0x16
+  u8 blended_path; // 0x17
+  i8 target_count; // 0x18
+  u8 pad_19[0x1c - 0x19];
   i32 parameter; // 0x1c
-  bool LacksVariantAndLayerFlag12() const;
 
+  bool LacksVariantAndLayerFlag12() const;
   u8 HasAniso() const {
     return variant10 != 0 || variant16 != 0 ? 0 : descriptor->layer.aniso;
   }
@@ -269,6 +269,7 @@ struct ShaderMtlFilterView {
   bool HasWaterCoefAmplitude() const { return descriptor->vertex.water; }
   bool HasVertexPlant() const { return descriptor->vertex.plant; }
   u8 HasVertexFastBlend() const { return descriptor->vertex.fast_blend; }
+  bool Check(i32 idx);
 };
 
 #define SHADER_FILTER_LAYER_BIT(filter, bit)                                   \
@@ -293,9 +294,6 @@ public:
   i32 HasEnoughLayers(i32 layer);
 };
 
-struct LayerCheck {
-  bool Check(i32 idx);
-};
 
 struct Unk_0069a060 : ShaderMtlFilterView {
   u8 FUN_0069a060() {
@@ -566,7 +564,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
   }
   if (((PC_SHADER_MATERIAL_FILTER *)filter)->HasLayer(0)) {
     interp.addSymbol("COMBINE_OP_0", "COMBINE_BASE", false);
-    if (((LayerCheck *)filter)->Check(0)) {
+    if (((ShaderMtlFilterView *)filter)->Check(0)) {
       interp.addSymbol("LAYER0_UVSET", "varying_uvSet0", true);
       used_uvs[0] = 1;
       if (filter->descriptor->extra_texture > 0 &&
@@ -583,7 +581,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
       interp.addSymbol("LAYER1_ALPHA", NULL, false);
       interp.addSymbol("LAYER1_COLORSET", "varying_colorSet1", true);
     }
-    if (((LayerCheck *)filter)->Check(1)) {
+    if (((ShaderMtlFilterView *)filter)->Check(1)) {
       interp.addSymbol("LAYER1_UVSET", uv_names[desc->sampler_indices[2] - 1],
                        true);
       used_uvs[desc->sampler_indices[2] - 1] = 1;
@@ -597,7 +595,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
       interp.addSymbol("LAYER2_ALPHA", NULL, false);
       interp.addSymbol("LAYER1_COLORSET", "varying_colorSet1", true);
     }
-    if (((LayerCheck *)filter)->Check(2)) {
+    if (((ShaderMtlFilterView *)filter)->Check(2)) {
       interp.addSymbol("LAYER2_UVSET", uv_names[desc->sampler_indices[3] - 1],
                        true);
       used_uvs[desc->sampler_indices[3] - 1] = 1;
@@ -611,7 +609,7 @@ void ShaderBuilderGen::buildHeader(ShaderMtlDescFilter const *filter_,
       interp.addSymbol("LAYER3_ALPHA", NULL, false);
       interp.addSymbol("LAYER1_COLORSET", "varying_colorSet1", true);
     }
-    if (((LayerCheck *)filter)->Check(3)) {
+    if (((ShaderMtlFilterView *)filter)->Check(3)) {
       interp.addSymbol("LAYER3_UVSET", uv_names[desc->sampler_indices[4] - 1],
                        true);
       used_uvs[desc->sampler_indices[4] - 1] = 1;

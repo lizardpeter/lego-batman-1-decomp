@@ -433,10 +433,6 @@ struct ShadowModeView {
   char pad0[0xd4];
   int mode;
 };
-struct ShadowObjView {
-  char pad0[0x12c];
-  ShadowModeView *info;
-};
 
 struct GameObject_s;
 struct GameObject_s;
@@ -1100,7 +1096,7 @@ void SetShadowLight(void) {
 #undef SHADOW_LIGHT
 
 // FUNCTION: LEGOBATMAN 0x0063f540
-void ShadowLightSetFlag(ShadowObjView *obj) {
+void ShadowLightSetFlag(WORLDINFO_s *obj) {
   switch (obj->info->mode) {
   case 0: {
     ShadowLightView *l = (ShadowLightView *)PCShadowCurrentLight;
@@ -1765,18 +1761,12 @@ void Particles_DumpAreaPage() {
 
 extern "C" i32 LookupDebrisEffectPageOnly(char *name, char page);
 
-struct UnkWorldPage2 {
-  char pad0[0x2adc];
-  u8 page;
-  char pad1[7];
-  i32 startPage;
-};
 void FUN_005818d0(i32 v);
 void SetUnk00a28cd0(i32 v);
 extern "C" void edanimStartPage(i32 page);
 
 // FUNCTION: LEGOBATMAN 0x006424c0
-void FUN_006424c0(UnkWorldPage2 *w) {
+void FUN_006424c0(WORLDINFO_s *w) {
   if (DEBPAGE_AREA != -1) {
     FUN_005818d0(DEBPAGE_AREA);
   }
@@ -1795,7 +1785,7 @@ i32 g_unk009665e8 = -1;
 i32 g_unk009665e4 = -1;
 
 // FUNCTION: LEGOBATMAN 0x00642510
-void FUN_00642510(UnkWorldPage2 *w) {
+void FUN_00642510(WORLDINFO_s *w) {
   if (w->startPage != -1) {
     edanimStopPage(w->startPage);
   }
@@ -1834,19 +1824,10 @@ struct Unk6425e0P138 {
   char pad0[8];
   i32 *effects;
 };
-struct Unk6425e0Obj {
-  char pad0[0x12c];
-  struct {
-    char pad0[0x64];
-    u32 flags;
-  } *p12c;
-  char pad1[8];
-  Unk6425e0P138 *p138;
-};
 
 // FUNCTION: LEGOBATMAN 0x006425e0
-void FUN_006425e0(Unk6425e0Obj *o, i32 i) {
-  if (o->p12c->flags & 0x4000) {
+void FUN_006425e0(WORLDINFO_s *o, i32 i) {
+  if (o->p12c_12c_->flags & 0x4000) {
     f32 t[3];
     ((u32 *)t)[0] = ((GAMECAMERA_s *)GameCam)->v[0];
     ((u32 *)t)[1] = ((GAMECAMERA_s *)GameCam)->v[1];
@@ -1854,7 +1835,7 @@ void FUN_006425e0(Unk6425e0Obj *o, i32 i) {
     t[0] = ((GAMECAMERA_s *)GameCam)->dir.x * 2.0 + t[0];
     t[1] = ((GAMECAMERA_s *)GameCam)->dir.y * 2.0 + t[1];
     t[2] = ((GAMECAMERA_s *)GameCam)->dir.z * 2.0 + t[2];
-    AddVariableShotDebrisEffectTimed1(o->p138->effects[i * 5], (nuvec_s *)t,
+    AddVariableShotDebrisEffectTimed1(o->p138_138____->effects[i * 5], (nuvec_s *)t,
                                       0x3c, FRAMETIME, 0, 0, 0);
   }
 }

@@ -11,6 +11,7 @@
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "players_unk_api.h"
 #include "text_unk_vars.h"
+#include "../gameapi/bolttypekw_s.h"
 
 struct nugscn_s;
 struct GIZMOSYS_s;
@@ -161,6 +162,31 @@ struct ShadowArea_s;
 struct ShadowEditor_s;
 struct ShadowLevel_s;
 struct CamObj00611d20;
+struct FzList;
+struct TdInner;
+struct Tf590Item;
+struct CustItem00612c20;
+struct Unk6665f10Inner;
+struct Unk647660Flags;
+struct Unk00648040Ent {
+  void *ptr;
+  i32 val;
+  u8 flag;
+  char pad[0x0f];
+};
+struct CutsceneEntry_s;
+struct ShadowModeView;
+struct Unk5e2e90Ent;
+struct Unk5e3410Ent;
+struct Unk5e2de0P138;
+struct List004919b0;
+struct Unk6014c0Grab;
+struct Unk6425e0P138;
+struct CutLevelProgress;
+struct Unk0060efa0Vt;
+struct Unk0060ef10Vt;
+struct SockSlotView;
+struct Unk00487280Cam;
 struct WORLDINFO_s {
   union {
     u8 pad0[0x80]; // 0x0
@@ -207,6 +233,13 @@ struct WORLDINFO_s {
     f32 f_d0;
   } *level_12c__; // 0x12c
     void *level_12c___; // 0x12c
+    ShadowModeView *info; // 0x12c
+    struct {
+    char pad0[0x64];
+    u32 flags;
+  } *p12c_12c_; // 0x12c
+    Unk0060efa0Vt *vt; // 0x12c
+    Unk0060ef10Vt *vt_12c; // 0x12c
   };
   union {
     struct AREADATA_s *area; // 0x130
@@ -220,10 +253,13 @@ struct WORLDINFO_s {
     WorldArea_unk *area_130_; // 0x130
     ShadowArea_s *area_130__; // 0x130
     void *area_130___; // 0x130
+    Unk647660Flags *f130; // 0x130
+    Unk00487280Cam *cam_130; // 0x130
   };
   union {
     Unk0061b460Inner *inner_134; // 0x134
     AILevelProgressView *level_progress; // 0x134
+    CutLevelProgress *level_progress_134; // 0x134
   };
   union {
     void *p138; // 0x138
@@ -234,6 +270,10 @@ struct WORLDINFO_s {
     char *p138_138_; // 0x138
     DrawBeamP138 *p138_138__; // 0x138
     DebrisSys004aee90 *game_debris_sys; // 0x138
+    TdInner *inner_138; // 0x138
+    Unk5e2de0P138 *p138_138___; // 0x138
+    Unk6425e0P138 *p138_138____; // 0x138
+    i32 i138; // 0x138
   };
   union {
     void *part_debris; // 0x13c
@@ -244,7 +284,7 @@ struct WORLDINFO_s {
     TrafficGScene *current_gscn; // 0x140
     LgoWorld140 *p140; // 0x140
   };
-  u8 pad3[0x148 - 0x144]; // 0x144
+  u8 pad_144[0x148 - 0x144];
   nugscn_s *scn148; // 0x148
   u8 pad4[0x2964 - 0x14c]; // 0x14c
   void *terrain; // 0x2964
@@ -253,14 +293,22 @@ struct WORLDINFO_s {
   i32 i2974; // 0x2974
   u8 pad_2978[0x297c - 0x2978];
   void *scene; // 0x297c
-  StatusPiece64 *pieces; // 0x2980
+  union {
+    StatusPiece64 *pieces; // 0x2980
+    i32 i2980; // 0x2980
+  };
   u8 piece_count; // 0x2984
   u8 pad_2985[0x2994 - 0x2985];
-  StatusMiniKitSet64 minikit[1]; // 0x2994
-  u8 pad_29ac[0x29cc - 0x29ac];
+  union {
+    StatusMiniKitSet64 minikit[1]; // 0x2994
+    Unk00648040Ent ents_2994[2]; // 0x2994
+  };
+  u8 pad_29c4[0x29c8 - 0x29c4];
+  i32 **p29c8; // 0x29c8
   union {
     struct SOCKSYS_s *sock_sys; // 0x29cc
     DynSockSys *sock_sys_29cc; // 0x29cc
+    SockSlotView **slots_29cc; // 0x29cc
   };
   union {
     struct Unk_WorldApiObjSys *api_object_sys; // 0x29d0, APIOBJECTSYS_s
@@ -282,7 +330,7 @@ struct WORLDINFO_s {
     u8 page; // 0x2adc
   };
   i32 page_part; // 0x2ae0
-  u8 pad_2ae4[0x2ae8 - 0x2ae4];
+  i32 startPage; // 0x2ae4
   i32 page_grass; // 0x2ae8
   void *burnset; // 0x2aec
   union {
@@ -368,6 +416,7 @@ struct WORLDINFO_s {
     struct GIZOBSTACLESYS_s *giz_obstacle_sys; // 0x47b4
     Unk418870Table *table; // 0x47b4
     void *obstacles; // 0x47b4
+    FzList *list_47b4; // 0x47b4
   };
   struct GIZBUILDITSYS_s *giz_buildit_sys; // 0x47b8
   struct GIZFORCESYS_s *giz_force_sys; // 0x47bc
@@ -396,6 +445,7 @@ struct WORLDINFO_s {
   union {
     struct GRABBERSYS_s *grabber_sys; // 0x4800
     Unk4d1100Grabber *grabber; // 0x4800
+    Unk6014c0Grab *grabber_4800; // 0x4800
   };
   u8 pad_4804[0x4808 - 0x4804];
   struct RIPPLEEFFECT_s *ripple_effects; // 0x4808
@@ -408,8 +458,14 @@ struct WORLDINFO_s {
       i32 sabre_ripple_effect; // 0x4814
     };
   };
-  struct sGizFlockSys *gizflock_sys; // 0x4818
-  u8 pad_481c[0x51a8 - 0x481c];
+  union {
+    struct sGizFlockSys *gizflock_sys; // 0x4818
+    Unk6665f10Inner *inner_4818; // 0x4818
+  };
+  Unk5e2e90Ent *ents_481c; // 0x481c
+  i32 count_4820; // 0x4820
+  u8 pad_4824[0x4c28 - 0x4824];
+  BoltTypeKw_s bolt_types[8]; // 0x4c28
   struct FADER_s *faders; // 0x51a8
   i32 fader_count; // 0x51ac
   u8 pad_51b0[0x51bc - 0x51b0];
@@ -469,6 +525,7 @@ struct WORLDINFO_s {
     Blowup40d7a0 *blowups; // 0x5230
     char *ents_5230; // 0x5230
     Unk004fcca0Ent *list_5230; // 0x5230
+    Tf590Item *items_5230; // 0x5230
   };
   i32 list_count; // 0x5234
   GIZMOBLOWUP_s **list_5238; // 0x5238
@@ -482,7 +539,10 @@ struct WORLDINFO_s {
   i32 minicut_count; // 0x5268
   struct GIZTIMER_s *giz_timers; // 0x526c
   i32 giz_timer_count; // 0x5270
-  struct GIZTORPMACHINESYS_s *giz_torp_machine_sys; // 0x5274, saga name
+  union {
+    struct GIZTORPMACHINESYS_s *giz_torp_machine_sys; // 0x5274, saga name
+    List004919b0 *list_5274; // 0x5274
+  };
   struct GIZRANDOMSYS_s *giz_randoms; // 0x5278
   struct GIZSPECIALSYS_s *giz_special_sys; // 0x527c
   struct GAMEANTINODESYS_s *game_antinode_sys; // 0x5280
@@ -503,9 +563,16 @@ struct WORLDINFO_s {
     Res006111a0 *res[11]; // 0x5294
     Res006137e0 *specials_5294[11]; // 0x5294
     char *res_5294[11]; // 0x5294
+    CustItem00612c20 *items_5294[0xb]; // 0x5294
   };
-  void *shared[11]; // 0x52c0
-  void *pack; // 0x52ec
+  union {
+    void *shared[11]; // 0x52c0
+    i32 slots[0xb]; // 0x52c0
+  };
+  union {
+    void *pack; // 0x52ec
+    i32 f52ec; // 0x52ec
+  };
   struct TRAFFICANIMSYS_s *trafficanim_sys; // 0x52f0
   u8 *f52f4; // 0x52f4
   struct PLUGSYS_s *plug_sys; // 0x52f8
@@ -519,16 +586,23 @@ struct WORLDINFO_s {
   f32 amb[3]; // 0x5380
   f32 scale; // 0x538c
   u8 pad_5390[0x5398 - 0x5390];
-  void *entries_5398; // 0x5398
+  union {
+    void *entries_5398; // 0x5398
+    CutsceneEntry_s *entries_5398_; // 0x5398
+  };
   i32 entry_count; // 0x539c
   void *f53a0; // 0x53a0
-  u8 pad_53a4[0x53b0 - 0x53a4];
+  Unk5e3410Ent *tbl_53a4; // 0x53a4
+  i32 tblcount; // 0x53a8
+  i32 enabled_53ac; // 0x53ac
   void *shop; // 0x53b0, shop_unk.cpp
   union {
     SpecialList00656990 *hidden; // 0x53b4
     Obj00656ce0 *f53b4; // 0x53b4
   };
-  u8 pad_53b8[0x53c8 - 0x53b8];
+  i32 count_53b8; // 0x53b8
+  char *specials_53bc; // 0x53bc
+  u8 pad_53c0[0x53c8 - 0x53c0];
 };
 
 // The current level and the one that is loading.

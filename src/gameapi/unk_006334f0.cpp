@@ -31,7 +31,7 @@
 #include "utilities_unk_api.h"
 #include "utilities_unk_vars.h"
 
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00633670
@@ -221,7 +221,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
   } else {
     to_panel = player_id == -1 ? 0 : panel;
   }
-  if (ChallengeMode || ((MISSIONDATA *)Mission_Active(NULL))) {
+  if (ChallengeMode || ((MISSIONDATA_s *)Mission_Active(NULL))) {
     coins = 0;
   }
   if (speed == 1.0f) {
@@ -570,7 +570,7 @@ void GizmoPickup_Activate(GIZMO *gizmo, i32 active) {
       } else if (t->flags & 0x20) {
         goto done;
       }
-      if ((MISSIONDATA *)Mission_Active(NULL) == NULL) {
+      if ((MISSIONDATA_s *)Mission_Active(NULL) == NULL) {
         if (t->sfx != NULL)
           PlaySfx(t->sfx, &pickup->position);
         if (t->debris != -1)

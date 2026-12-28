@@ -22,6 +22,7 @@
 #include "../batman/worldinfo_unk.h"
 #include "../batman/episodesave_s.h"
 #include "eplevelentry.h"
+#include "../batman/edata_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad11c4
 i32 EPISODECOUNT;
@@ -164,11 +165,6 @@ EpisodeRec *Episodes_ConfigureList(char *path, VARIPTR *buffer,
   return 0;
 }
 
-struct Unk00648d80Obj {
-  char pad0[4];
-  i16 ids[10];
-  u8 count;
-};
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
 
@@ -196,7 +192,7 @@ i32 FindEpisodeOfLevel(i32 level, i32 *level_index_out) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00648d80
-i32 FUN_00648d80(Unk00648d80Obj *o, u32 mask, u32 value) {
+i32 FUN_00648d80(EDATA_s *o, u32 mask, u32 value) {
   i32 i;
   for (i = 0; i < o->count; i++) {
     AREADATA_s *a = &((AREADATA_s *)ADataList)[o->ids[i]];
@@ -473,7 +469,7 @@ struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
 typedef struct MISSIONSYS_s MISSIONSYS;
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 struct MISSIONSYS_s;
 // GLOBAL: LEGOBATMAN 0x00acd7f8
 extern MISSIONSYS_s *MissionSys;
@@ -501,7 +497,7 @@ extern i16 *g_unk00a9581c;
 // FUNCTION: LEGOBATMAN 0x00649250
 void Unk_00649250(MENU_s *menu) {
   if (menu->confirm != 0) {
-    if ((MISSIONDATA *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
+    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)((u8 *)MissionSys));
     }
@@ -556,7 +552,7 @@ void MenuUpdateGotoEpisodeArea(MENU_s *menu) {
     } else if (row < 0) {
       row = 0;
     }
-    if ((MISSIONDATA *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
+    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)((u8 *)MissionSys));
     }
@@ -603,7 +599,7 @@ void Unk_006495f0(MENU_s *menu) {
     } else if (row < 0) {
       row = 0;
     }
-    if ((MISSIONDATA *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
+    if ((MISSIONDATA_s *)Mission_Active((MISSIONSYS *)((u8 *)MissionSys)) != 0) {
       g_unk009629c4 = -1;
       Mission_Clear((MISSIONSYS *)((u8 *)MissionSys));
     }

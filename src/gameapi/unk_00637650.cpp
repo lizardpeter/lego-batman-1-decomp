@@ -104,15 +104,31 @@ void Tag_SetDone(char *obj) {
   }
 }
 
-struct TagEntry00637c00 {
-  char *obj;
-  char pad4[0x14 - 4];
-  char name[0x10];
-  u16 w24;
-  u8 b26;
-  i8 b27;
-  i8 b28;
-  char pad29[3];
+// g_unk00acde98 as the take-over store and restore passes see it.
+struct TakeOver00637e50 {
+  union {
+    GameObject_s *object; // 0x0
+    char *obj; // 0x0
+  };
+  NUVEC position; // 0x4
+  i32 heading; // 0x10
+  char script_name[16]; // 0x14
+  union {
+    i16 character_id; // 0x24
+    u16 w24; // 0x24
+  };
+  u8 source_creature; // 0x26
+  union {
+    u8 registered_level; // 0x27
+    i8 b27; // 0x27
+  };
+  union {
+    u8 current_level; // 0x28
+    i8 b28; // 0x28
+  };
+  u8 hitpoints; // 0x29
+  u8 contact_index; // 0x2a
+  u8 pad_2b[0x2c - 0x2b];
 };
 struct TagWorldInner00637c00 {
   char pad0[0x64];
@@ -121,7 +137,7 @@ struct TagWorldInner00637c00 {
   i8 b_d8;
 };
 // GLOBAL: LEGOBATMAN 0x00acde98
-TagEntry00637c00 g_unk00acde98[8];
+TakeOver00637e50 g_unk00acde98[8];
 i32 g_unk00ace068;
 // GLOBAL: LEGOBATMAN 0x00ace074
 void (*g_unk00ace074)(GameObject_s *obj);
@@ -297,10 +313,10 @@ void RegisterTakeOverObject(GameObject_s *obj_) {
       g_unk00acde98[i].obj = obj;
       char *p = *(char **)(obj + 0x294);
       if (p != 0 && *(char **)(p + 8) != 0) {
-        NuStrNCpy(g_unk00acde98[i].name, *(char **)(p + 8), 16);
+        NuStrNCpy(g_unk00acde98[i].script_name, *(char **)(p + 8), 16);
       }
       g_unk00acde98[i].w24 = *(u16 *)(obj + 0x15b0);
-      g_unk00acde98[i].b26 = *(u8 *)(obj + 0x3c8);
+      g_unk00acde98[i].source_creature = *(u8 *)(obj + 0x3c8);
       g_unk00acde98[i].b27 = v;
       g_unk00acde98[i].b28 = v;
       g_unk00ace068++;
@@ -314,20 +330,6 @@ struct DOOR_s;
 extern DOOR_s *g_unk00acaff8;
 extern "C" i8 Area_CharIDInCurrentList(i32 character_id);
 
-// g_unk00acde98 as the take-over store and restore passes see it.
-struct TakeOver00637e50 {
-  GameObject_s *object; // 0x00
-  NUVEC position;       // 0x04
-  i32 heading;          // 0x10
-  char script_name[16]; // 0x14
-  i16 character_id;     // 0x24
-  u8 source_creature;   // 0x26
-  u8 registered_level;  // 0x27
-  u8 current_level;     // 0x28
-  u8 hitpoints;         // 0x29
-  u8 contact_index;     // 0x2a
-  u8 pad2b;
-};
 
 #define takeoverobjects ((TakeOver00637e50 *)g_unk00acde98)
 
@@ -483,22 +485,18 @@ i16 g_unk009619e8 = -1;
 
 extern i32 HIGHGAMEOBJECT;
 
-struct Unk006380a0Player {
-  char pad0[0x24c];
-  i8 b24c;
-};
 
 // FUNCTION: LEGOBATMAN 0x006380a0
-void FUN_006380a0(GameObject_s *s, Unk006380a0Player *p) {
+void FUN_006380a0(GameObject_s *s, GameObject_s *p) {
   if (g_unk00ace070 & 2) {
-    if (p->b24c == 0 || p->b24c == 1) {
-      Tag_Transfer[p->b24c].source = (GameObject_s *)s;
-      Tag_Transfer[p->b24c].elapsed = 0.0f;
+    if (p->player_index == 0 || p->player_index == 1) {
+      Tag_Transfer[p->player_index].source = (GameObject_s *)s;
+      Tag_Transfer[p->player_index].elapsed = 0.0f;
       for (i32 i = 0; i < 3; i++) {
-        Tag_Transfer[p->b24c].height_fraction[i] =
+        Tag_Transfer[p->player_index].height_fraction[i] =
             (f32)((f64)qrand() * 1.5259021893143654e-05 * 0.4f + 0.4f);
-        f32 r = Tag_Transfer[p->b24c].height_fraction[i];
-        nuvec_s *pt = &Tag_Transfer[p->b24c].previous[i];
+        f32 r = Tag_Transfer[p->player_index].height_fraction[i];
+        nuvec_s *pt = &Tag_Transfer[p->player_index].previous[i];
         pt->x = s->v80.x;
         pt->z = s->v80.z;
         f32 a = s->collision_min.y;

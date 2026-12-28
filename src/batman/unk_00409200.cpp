@@ -319,7 +319,7 @@ i32 Obj004099f0Check(GameObject_s *o, i32 v) {
 }
 
 struct LEVER_s;
-struct TechnoViewWorld;
+struct GameObject_s;
 struct TechnoViewTech;
 i32 Lever_BeingPulled(LEVER_s *lever);
 
@@ -687,7 +687,7 @@ void FUN_00409a20(char *sys) {
                   }
                 } else if (set->gizmos[index]->type_id == techno_gizmotype_id) {
                   if (!GizTechno_CanUseTechno(
-                          (TechnoViewWorld *)object,
+                          (GameObject_s *)object,
                           (TechnoViewTech *)set->gizmos[index]->techno)) {
                     continue;
                   }

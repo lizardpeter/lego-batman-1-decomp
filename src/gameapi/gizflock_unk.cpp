@@ -27,6 +27,7 @@
 #include "terrain_unk_api.h"
 #include "unk_0065e670_api.h"
 #include "utilities_unk_api.h"
+#include "../batman/worldinfo_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00665780
@@ -373,15 +374,11 @@ struct Unk6665f10Inner {
   char pad1[0x5c - 0x3c];
   u8 count;
 };
-struct Unk665f10 {
-  char pad0[0x4818];
-  Unk6665f10Inner *inner;
-};
 
 // FUNCTION: LEGOBATMAN 0x00665f10
-void FUN_00665f10(Unk665f10 *o) {
+void FUN_00665f10(WORLDINFO_s *o) {
   if (o != 0) {
-    Unk6665f10Inner *in = o->inner;
+    Unk6665f10Inner *in = o->inner_4818;
     if (in != 0) {
       for (i32 i = 0; i < in->count; i++) {
         if (in->ents[i].ptr != 0) {
@@ -412,7 +409,6 @@ void Unk_InlineUser_gizflock_unk(f32 *v, f32 a, i32 i) {
 // 0x66c150 slot.
 
 #include "../batman/leveldata_unk.h"
-#include "../batman/worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
 

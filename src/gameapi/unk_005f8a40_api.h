@@ -9,13 +9,13 @@ struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
-struct Unk5f9090View;
+struct GameObject_s;
 
 void FUN_005f8b20(i32 *p);
 i32 Obj_CheckSurfaceHeight(GameObject_s *obj);
 i32 Unk_005f9000(GameObject_s *o);
 i32 FUN_005f9060(GameObject_s *o);
-void FUN_005f9090(Unk5f9090View *o, i32 flag);
+void FUN_005f9090(GameObject_s *o, i32 flag);
 i32 FindNameInTable(const char *name);
 i32 FindNameInTable2(const char *name);
 i32 FUN_005f9990(char *obj, i32 flag);

@@ -407,6 +407,8 @@ void Unk_InlineUser_Hs_00600910(f32 *v, i32 i) {
 #include "../batman/gamecharacterdata_s.h"
 #include "characterdata_s.h"
 #include "gamepads_unk.h"
+#include "grvlights.h"
+#include "grvworld.h"
 
 struct GRVVicModel {
   char pad0[0xc];
@@ -534,16 +536,10 @@ struct Unk6014c0Grab {
   char pad0[0x694];
   u32 flags;
 };
-struct Unk6014c0World {
-  char pad0[0x2b0c];
-  void *gizmo_sys;
-  char pad2b10[0x4800 - 0x2b10];
-  Unk6014c0Grab *grabber;
-};
 
 // FUNCTION: LEGOBATMAN 0x006014c0
 void PartStop_Grabber(Unk6014c0Part *part) {
-  Unk6014c0World *world = (Unk6014c0World *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   GIZMOBLOWUP_s *blowup = part->blowup;
   if (blowup != 0) {
     u32 f = part->flags21a & 1;
@@ -567,7 +563,7 @@ void PartStop_Grabber(Unk6014c0Part *part) {
     }
     blowup->mtx = mtx;
     blowup->flags |= 0x10000;
-    u32 g = world->grabber->flags;
+    u32 g = world->grabber_4800->flags;
     if (!(g & 0x40) && !(g & 0x100)) {
       blowup->flags |= 0x800000;
     }
@@ -769,17 +765,6 @@ struct GRVBlowupType {
   char pad0[0x30];
   nuhspecial_s animated_special; // 0x30
 };
-struct GRVLights {
-  f32 data[0x2ec / 4];
-};
-struct GRVLevelProg {
-  char pad0[0x2810];
-  f32 x;
-  f32 y;
-  f32 z;
-  u8 b281c;
-  u8 b281d;
-};
 struct GRVV3 {
   u32 a, b, c;
 };
@@ -886,19 +871,6 @@ struct GRV {
   };
   i16 sfx[7]; // 0x698, idle, move, down, grab, drop, up, magnetattach
   u8 pad_6a6[0x6a8 - 0x6a6];
-};
-struct GRVWorld {
-  char pad0[0x12c];
-  GRVObj *obj;
-  char pad130[4];
-  GRVLevelProg *level_progress;
-  GRVDebris *debris; // 0x138
-  char pad13c[0x2964 - 0x13c];
-  void *terrain;
-  char pad2968[0x2b0c - 0x2968];
-  GIZMOSYS_s *gizmo_sys;
-  char pad2b10[0x4800 - 0x2b10];
-  GRV *grabber;
 };
 extern i32 obstacle_gizmotype_id;
 struct WORLDINFO_s;
@@ -1115,7 +1087,7 @@ void Grabber_Reset(GRVWorld *world) {
   GRV_PAD(dir[2], "pad_e")
   GRV_PAD(dir[3], "pad_w")
   grabber->gy = grabber->iy;
-  if (world->level_progress != NULL && world->level_progress->y != 2000000.0f) {
+  if (world->level_progress != NULL && world->level_progress->f_2814 != 2000000.0f) {
     grabber->gx = world->level_progress->x;
     grabber->gz = world->level_progress->z;
   } else {
@@ -1141,11 +1113,11 @@ void Grabber_Reset(GRVWorld *world) {
   if (((LEVELPROGRESS_s *)LevelProgressData)[((WORLDINFO_s *)WORLD)->obj->b].flags &
       2) {
     grabber->b692 =
-        ((GRVLevelProg *)&(
+        ((LEVELPROGRESS_s *)&(
              (LEVELPROGRESS_s *)LevelProgressData)[((WORLDINFO_s *)WORLD)->obj->b])
             ->b281c;
     grabber->b693 =
-        ((GRVLevelProg *)&(
+        ((LEVELPROGRESS_s *)&(
              (LEVELPROGRESS_s *)LevelProgressData)[((WORLDINFO_s *)WORLD)->obj->b])
             ->b281d;
   }
@@ -1190,10 +1162,6 @@ struct GRDCarried {
   char pad0[0x14];
   u32 f14;
 };
-struct GRDPart {
-  char pad0[0x220];
-  void *blowup;
-};
 struct ADDPART_s;
 extern f32 FRAMETIME;
 struct AddPartParams;
@@ -1207,7 +1175,7 @@ void Grabber_Drop(GRV *grabber, nuvec_s *previous) {
   AddPartParams params;
   GRDMtx matrix;
   nuvec_s velocity;
-  GRDPart *part;
+  PART_s *part;
   nuvec_s *pos;
 
   grabber->flags |= 2;
@@ -1268,7 +1236,7 @@ void Grabber_Drop(GRV *grabber, nuvec_s *previous) {
       params.f3c = (void *)PartImpact_Grabber;
     }
     params.time_step = FRAMETIME;
-    part = (GRDPart *)AddPart((AddPartParams *)&params);
+    part = (PART_s *)AddPart((AddPartParams *)&params);
     if (part != NULL) {
       part->blowup = grabber->blowup_64c;
       if (grabber->flags & 0x40) {

@@ -61,23 +61,15 @@ struct Unk42f3a0Tab {
   char pad0[0x14];
   i32 v[1];
 };
-struct Unk42f3a0 {
-  char pad0[0x50];
-  Unk42f3a0Tab *tab;
-  Unk42f3a0Ref *ref;
-  char pad58[0x80 - 0x58];
-  char base[0x258 - 0x80];
-  char enabled;
-};
 
 // FUNCTION: LEGOBATMAN 0x0042f3a0
-char *FUN_0042f3a0(Unk42f3a0 *o) {
+char *FUN_0042f3a0(GameObject_s *o) {
   if (o->enabled != 0) {
-    Unk42f3a0Cfg *c = o->ref->cfg;
+    Unk42f3a0Cfg *c = o->ref_54_->cfg;
     int a = c->idxA;
-    if (a == -1 || o->tab->v[a] == 0) {
+    if (a == -1 || o->tab_50->v[a] == 0) {
       a = c->idxB;
-      if (a == -1 || o->tab->v[a] == 0) {
+      if (a == -1 || o->tab_50->v[a] == 0) {
         return o->base;
       }
     }
@@ -97,14 +89,6 @@ struct Unk42fe30Ref {
   char pad0[0x24];
   Unk42fe30Cfg *cfg;
 };
-struct Unk42fe30 {
-  char pad0[0x50];
-  Unk42f3a0Tab *tab;
-  Unk42fe30Ref *ref;
-  char pad58[0x80 - 0x58];
-  char base[0x258 - 0x80];
-  char enabled;
-};
 
 struct Unk0042f410Ext {
   char pad0[0x104];
@@ -121,26 +105,15 @@ struct Unk0042f410Ref {
   char pad0[4];
   u32 flags4;
 };
-struct Unk0042f410Obj {
-  char pad0[0x50];
-  Unk0042f410Inner *inner;
-  Unk0042f410Ref *ref;
-  char pad58[0x1fc - 0x58];
-  u32 flags1fc;
-  char pad200[0x257 - 0x200];
-  char f257;
-  char pad258[0x9db - 0x258];
-  signed char f9db;
-};
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 
 // FUNCTION: LEGOBATMAN 0x0042f410
-i32 FUN_0042f410(Unk0042f410Obj *o) {
-  if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && o->f257 == 0) {
-    Unk0042f410Ext *e = o->inner->ext;
+i32 FUN_0042f410(GameObject_s *o) {
+  if ((o->flags1fc & 1) && (o->flags1fc & 0x1000) && o->b257 == 0) {
+    Unk0042f410Ext *e = o->inner_50->ext;
     if (e->f104 != 0) {
-      signed char c = o->f9db;
+      signed char c = o->context_id;
       if ((((CHARCONTEXTINFO_s *)CInfo)[c].flags & 0x8000) == 0) {
         if (o->ref->flags4 & 0x20) {
           if (e->f108 == 0 || e->f10c == 0 || e->f110 == 0)
@@ -155,11 +128,11 @@ i32 FUN_0042f410(Unk0042f410Obj *o) {
 }
 
 struct CHEAT_s;
-struct Unk4b5ed0Obj;
+struct GameObject_s;
 struct Unk4b5ed0Vec;
 struct nupad_s;
 struct GameObject_s;
-struct NURAND_s;
+struct Unk_0095fd58_s;
 struct Zap4e0Game {
   char pad0[0x13c];
   u32 f13c;
@@ -214,7 +187,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
       return;
     }
     target = obj->force_target;
-    nuvec_s *zap_origin = (nuvec_s *)FUN_0042f3a0((Unk42f3a0 *)obj);
+    nuvec_s *zap_origin = (nuvec_s *)FUN_0042f3a0((GameObject_s *)obj);
     if ((obj->flags9e4 & 0x40) == 0) {
       f32 start = AnimListFrame((CHARACTERMODEL_s *)obj->model, obj->s9d0, 0);
       if (start >= 1.0f && *frame >= start) {
@@ -283,18 +256,18 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
             ((i32 *)&origin)[2] = ((i32 *)&obj->upper_position)[2];
           }
           if (target != 0) {
-            GetUnk4b5ed0Pos((Unk4b5ed0Obj *)target, (nuvec_s *)&end);
+            GetUnk4b5ed0Pos((GameObject_s *)target, (nuvec_s *)&end);
           } else {
             end.x = end.y = 0.0f;
             end.z = 0.36f * 0.8f;
             offset.x = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
-                                             *(NURAND_s *)&g_unk0095fd58)) *
+                                             *(Unk_0095fd58_s *)&g_unk0095fd58)) *
                                              (f64)0.2f);
             offset.y = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
-                                             *(NURAND_s *)&g_unk0095fd58)) *
+                                             *(Unk_0095fd58_s *)&g_unk0095fd58)) *
                                              (f64)0.2f);
             offset.z = (f32)((f64)0.1f - (f64)NuFloatRand((nurand_s *)&(
-                                             *(NURAND_s *)&g_unk0095fd58)) *
+                                             *(Unk_0095fd58_s *)&g_unk0095fd58)) *
                                              (f64)0.2f);
             NuVecRotateY(&end, &end, obj->u246);
             NuVecAdd(&end, &end, &origin);
@@ -366,7 +339,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
       if (cand == obj) {
         continue;
       }
-      if (FUN_0042f410((Unk0042f410Obj *)cand) == 0) {
+      if (FUN_0042f410((GameObject_s *)cand) == 0) {
         if ((obj->flags1fc & 0x80) == 0 || (cand->flags1fc & 1) == 0 ||
             (cand->flags1fc & 0x1000) == 0 || cand->b257 != 0 ||
             cand->character_context == 0x17) {
@@ -391,7 +364,7 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
           ((i32 *)&origin)[2] = ((i32 *)&obj->upper_position)[2];
         }
       }
-      GetUnk4b5ed0Pos((Unk4b5ed0Obj *)cand, (nuvec_s *)&candpos);
+      GetUnk4b5ed0Pos((GameObject_s *)cand, (nuvec_s *)&candpos);
       f32 dsq = NuVecDistSqr(&candpos, &origin, &end);
       if (dsq < nearest && offset.z * end.z + offset.x * end.x > 0.0) {
         nearest = dsq;
@@ -410,15 +383,15 @@ void FUN_0042f4e0(GameObject_s *obj, i32 unused, i32 pressed) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0042fe30
-char *FUN_0042fe30(Unk42fe30 *o) {
+char *FUN_0042fe30(GameObject_s *o) {
   if (o->enabled != 0) {
-    Unk42fe30Cfg *c = o->ref->cfg;
+    Unk42fe30Cfg *c = o->ref_54->cfg;
     int a = c->idxA;
-    if (a == -1 || o->tab->v[a] == 0) {
+    if (a == -1 || o->tab_50->v[a] == 0) {
       a = c->idxB;
-      if (a == -1 || o->tab->v[a] == 0) {
+      if (a == -1 || o->tab_50->v[a] == 0) {
         a = c->idxC;
-        if (a == -1 || o->tab->v[a] == 0) {
+        if (a == -1 || o->tab_50->v[a] == 0) {
           goto fail;
         }
       }
@@ -574,7 +547,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       return;
     }
     target = obj->force_target;
-    nuvec_s *hand = (nuvec_s *)FUN_0042fe30((Unk42fe30 *)obj);
+    nuvec_s *hand = (nuvec_s *)FUN_0042fe30((GameObject_s *)obj);
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(i32 *)((char *)WORLD->p138 + 8) + 0x6f4),
         (nuvec_s *)(obj->locators + obj->ch->game->locator * 64), 0x1e,
@@ -693,7 +666,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       if (cand->takeover != 0 && cand->b9db == 0x3b) {
         continue;
       }
-      if (CannotKill((Obj005dfb50 *)cand) != 0) {
+      if (CannotKill((GameObject_s *)cand) != 0) {
         continue;
       }
       if (cand->f1534 > 0.0f) {
@@ -702,7 +675,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
       if ((cand->flags1410 & 0x4000000) != 0 || cand == obj) {
         continue;
       }
-      i32 can = FUN_0042f410((Unk0042f410Obj *)cand);
+      i32 can = FUN_0042f410((GameObject_s *)cand);
       if (can == 0 &&
           ((obj->flags1fc & 0x80) == 0 || (cand->flags1fc & 1) == 0 ||
            (cand->flags1fc & 0x1000) == 0 || cand->b257 != can ||

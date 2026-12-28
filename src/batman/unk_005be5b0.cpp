@@ -38,6 +38,7 @@
 #include "../nu2api/numath/numath_includes_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "move_unk_api.h"
+#include "../gameapi/bolttypekw_s.h"
 
 // FUNCTION: LEGOBATMAN 0x005be5b0
 static f32 NuFabs(f32 f);
@@ -1068,18 +1069,8 @@ extern i32 g_unk00aca8f8;
 // GLOBAL: LEGOBATMAN 0x0095fd2c
 extern nuvec_s v001;
 
-struct BTWorld_s;
-struct BoltTypeKw_s {
-  u8 pad0[0x58];
-  unsigned __int64 flags; // 0x58
-  u8 pad60[0x64 - 0x60];
-  f32 target_dist_near; // 0x64, squared
-  f32 target_dist_mid;  // 0x68, squared
-  u16 target_deg_near;  // 0x6c
-  u16 target_deg_mid;   // 0x6e
-  u16 target_deg_far;   // 0x70
-};
-BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
+struct WORLDINFO_s;
+BoltTypeKw_s *BoltType_FindByID(i32 id, WORLDINFO_s *world);
 i32 Arcade_GetMode(u32 *flags);
 
 struct Unk_WorldApiObjSys {
@@ -1102,7 +1093,7 @@ GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
   if (g_unk00aca8f8 != 0)
     return NULL;
   BoltTypeKw_s *bolt =
-      bolt_id != -1 ? BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD) : NULL;
+      bolt_id != -1 ? BoltType_FindByID(bolt_id, (WORLDINFO_s *)WORLD) : NULL;
   f32 nearest_distance = range_squared;
   GameObject_s *best = NULL;
   nuvec_s min;

@@ -100,16 +100,16 @@
 #include "gcdata_s.h"
 
 struct NUGSCN;
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 struct NUGSCN;
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 struct NUGSCN;
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 struct NUGSCN;
-struct MISSIONDATA;
+struct MISSIONDATA_s;
 
 struct NUGSCN;
 
@@ -572,7 +572,7 @@ extern i32 FreePlay;
 
 // FUNCTION: LEGOBATMAN 0x0041e050
 void DeactivateCharacter(char *name) {
-  if ((MISSIONDATA *)Mission_Active(NULL) == NULL && name != NULL) {
+  if ((MISSIONDATA_s *)Mission_Active(NULL) == NULL && name != NULL) {
     GameObject_s *obj = GetNamedGameObject(WORLD->aiSys2bf8, name);
     if (obj != NULL) {
       if (FreePlay == 0 || (*(u32 *)((char *)obj + 0x1f8) & 0x400) != 0) {
@@ -2884,7 +2884,7 @@ void TerrainPlayer(GameObject_s *obj) {
               MiniCutCam == 0) {
             FUN_00420700((char *)object);
           }
-          if (CannotKill((Obj005dfb50 *)object) == 0 &&
+          if (CannotKill((GameObject_s *)object) == 0 &&
               (object->flags140c & 0x400000) == 0 && object->dead == 0 &&
               object->water_height != 2000000.0f &&
               (object->ground_layer == 3 || object->ground_layer == 5 ||
@@ -3010,7 +3010,7 @@ void TerrainPlayer(GameObject_s *obj) {
               }
             }
           }
-          if (CannotKill((Obj005dfb50 *)object) == 0 && object->dead == 0 &&
+          if (CannotKill((GameObject_s *)object) == 0 && object->dead == 0 &&
               (VehicleArea == 0 || object->player_active != 0) &&
               (object->flags_ef0 & 0x400000) != 0 &&
               (object->flags140c & 0x400000) == 0 &&
@@ -3031,7 +3031,7 @@ void TerrainPlayer(GameObject_s *obj) {
                     NewRumble(PAD_BOUND(object), 0.6f, 0);
                     NewBuzz(PAD_BOUND(object), 0.1f, 0);
                     if (object->shield_scale != 1.0f &&
-                        CannotKill((Obj005dfb50 *)object) == 0) {
+                        CannotKill((GameObject_s *)object) == 0) {
                       ObjHitObj(NULL, obj, 1, 0, 0, 1);
                     }
                     break;
@@ -3043,7 +3043,7 @@ void TerrainPlayer(GameObject_s *obj) {
                     NewRumble(PAD_BOUND(object), 0.6f, 0);
                     NewBuzz(PAD_BOUND(object), 0.1f, 0);
                     if (object->shield_scale != 1.0f &&
-                        CannotKill((Obj005dfb50 *)object) == 0) {
+                        CannotKill((GameObject_s *)object) == 0) {
                       ObjHitObj(NULL, obj, 1, 0, 0, 1);
                     }
                     break;
@@ -3064,7 +3064,7 @@ void TerrainPlayer(GameObject_s *obj) {
         }
 
         if ((object->flags1418 & 0x10000000) != 0 && entry_surface_flag == 0) {
-          FUN_005f9090((Unk5f9090View *)object, 0);
+          FUN_005f9090((GameObject_s *)object, 0);
         } else if (object->water_intersects != 0 &&
                    entry_intersects_water == 0 && entry_underwater == 0) {
           i32 splash = object->character_context == 0 ||
@@ -3078,7 +3078,7 @@ void TerrainPlayer(GameObject_s *obj) {
                      animation == 0x4c;
           }
           if (splash) {
-            FUN_00439bf0((SplashObjView *)object, &object->collision_position,
+            FUN_00439bf0((GameObject_s *)object, &object->collision_position,
                          0);
           }
         }
@@ -6691,7 +6691,7 @@ void GizDrawBuildItPiece(GameObject_s *object, i32 draw_reflection);
 void FUN_006458d0(GameObject_s *obj);
 void DrawHose(GameObject_s *object);
 float SeekLinearF(float current, float target, float step);
-struct NURAND_s;
+struct Unk_0095fd58_s;
 struct GAMECHARACTERDATA_s;
 struct Unk5b1ec0Obj;
 void DrawText_WOBBLE(Unk5b1ec0Obj *obj, char *text, i32 colour, u8 flag,
@@ -7299,7 +7299,7 @@ drawn:
         offset.x =
             (1.0f - OF(f32, obj, 0x988) * 0.5f) *
             (0.025f -
-             NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 0.05f);
+             NuFloatRand((nurand_s *)&(*(Unk_0095fd58_s *)&g_unk0095fd58)) * 0.05f);
         offset.y = 0.0f;
         offset.z = 0.0f;
         NuVecRotateY(&offset, &offset, OF(u16, obj, 0x246));

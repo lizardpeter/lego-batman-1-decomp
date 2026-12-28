@@ -23,7 +23,9 @@ typedef struct GAMECHARACTERDATA_s {
   u8 f150; // 0x150
   u8 pad_151[0x1b6 - 0x151];
   u16 sfx; // 0x1b6
-  u8 pad_1b8[0x1c8 - 0x1b8];
+  u8 pad_1b8[0x1c4 - 0x1b8];
+  i16 bolt_type; // 0x1c4, resolved id
+  i16 bolt_type_config; // 0x1c6
   i16 s1c8; // 0x1c8
   u8 pad_1ca[0x22b - 0x1ca];
   union {

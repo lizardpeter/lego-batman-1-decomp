@@ -170,12 +170,12 @@ i32 g_unk009ce7d8;
 // GLOBAL: LEGOBATMAN 0x009ce7dc
 i32 g_unk009ce7dc;
 
-struct BoltSlotFind;
-BoltSlotFind *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
+struct bolt_s;
+bolt_s *Bolt_Find(i32 type, nuvec_s *pos, void *owner);
 void FindAnglesXY(nuvec_s *direction, u16 *x_rotation, u16 *y_rotation);
 float SeekLinearF(float current, float target, float step);
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
-struct Unk4b5ed0Obj;
+struct GameObject_s;
 struct Unk4b5ed0Vec;
 void FUN_006921e0(numtx_s *m, i32 *a);
 extern f32 FRAMETIME;
@@ -280,7 +280,7 @@ void FortBloxHero_C_Update(WORLDINFO_s *world) {
           from =
               ((Unk502e80Slot *)(((char *)g_unk009c9fd0.f_4) + 0xbc8))[s].pos;
         }
-        GetUnk4b5ed0Pos((Unk4b5ed0Obj *)g_unk009c9fd0.f_8, (nuvec_s *)&to);
+        GetUnk4b5ed0Pos((GameObject_s *)g_unk009c9fd0.f_8, (nuvec_s *)&to);
         FUN_004b5f50(world, (GameObject_s *)((char *)g_unk009c9fd0.f_4), &from,
                      &to, dist);
       } else {
@@ -6113,10 +6113,6 @@ struct Unk0060efa0Vt {
   char pad0[0x80];
   void (*callback)(void *);
 };
-struct Unk0060efa0Obj {
-  char pad0[0x12c];
-  Unk0060efa0Vt *vt;
-};
 
 extern f32 DoubleScoreTime;
 extern i32 g_unk00aca418;
@@ -6126,13 +6122,9 @@ struct Unk0060ef10Vt {
   char pad0[0x78];
   void (*callback)(void *);
 };
-struct Unk0060ef10Obj {
-  char pad0[0x12c];
-  Unk0060ef10Vt *vt;
-};
 // FUNCTION: LEGOBATMAN 0x0060ef10
-void FUN_0060ef10(Unk0060ef10Obj *obj) {
-  void (*cb)(void *) = obj->vt->callback;
+void FUN_0060ef10(WORLDINFO_s *obj) {
+  void (*cb)(void *) = obj->vt_12c->callback;
   if (cb != NULL) {
     cb(obj);
   }
@@ -6149,7 +6141,7 @@ void FUN_0060ef10(Unk0060ef10Obj *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0060efa0
-void FUN_0060efa0(Unk0060efa0Obj *obj) {
+void FUN_0060efa0(WORLDINFO_s *obj) {
   void (*cb)(void *) = obj->vt->callback;
   if (cb != NULL) {
     cb(obj);

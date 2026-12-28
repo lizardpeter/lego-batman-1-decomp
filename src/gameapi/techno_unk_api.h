@@ -6,7 +6,7 @@
 struct nuvec_s;
 struct GRAPPLE_s;
 struct GameObject_s;
-struct GrappleMoveObj;
+struct GameObject_s;
 struct TechnoArrayWorld_005a7e40;
 struct TechnoSteerView;
 struct TechnoView_005ade50;
@@ -21,7 +21,7 @@ void FUN_005aa370(void *a, i32 b);
 void Grapples_Update(char *world, void *, f32);
 GRAPPLE_s *DynamicGrapple_Attach(void *object, u8 value);
 GRAPPLE_s *DynamicGrapple_Detach(void *object);
-void Grapple_MoveObject(GrappleMoveObj *obj);
+void Grapple_MoveObject(GameObject_s *obj);
 i32 FUN_005adc70(char *self);
 void Techno_SetUnk15c2(TechnoView_005ade50 *t);
 i32 Unk_005ade70(Unk005ade70 *o, f32 *out);

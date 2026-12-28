@@ -42,7 +42,7 @@ void Unk_InlineUser_006573a0(f32 *v, f32 a, i32 i) {
 
 
 // TCS layout, from saga-pc legoapi/items/fx/pulses.h
-typedef struct level_sfx_pulse_prefix_s LEVEL_SFX_PULSE;
+typedef struct level_sfx_pulse_prefix_s level_sfx_pulse_prefix_s;
 
 void AddLevelSfxFromId(i32 sfx_id, i32 *sfx_ids, i32 *sfx_count, i32 max_sfx);
 
@@ -65,7 +65,7 @@ struct PulseWorld {
   char pad144[0x2b0c - 0x144];
   GIZMOSYS_s *gizmo_sys; // 0x2b0c
   char pad2b10[0x51c4 - 0x2b10];
-  LEVEL_SFX_PULSE *pulses_sys; // 0x51c4
+  level_sfx_pulse_prefix_s *pulses_sys; // 0x51c4
 };
 
 struct APIDEBRISSYS_s;
@@ -76,7 +76,7 @@ struct NuPadUnk006dd5b0;
 void Pulses_Configure(WORLDINFO_s *info, char *config) {
   PulseWorld *world = (PulseWorld *)info;
   NUFPAR *parser;
-  LEVEL_SFX_PULSE pulse_sys;
+  level_sfx_pulse_prefix_s pulse_sys;
   PULSE *pulse;
   i32 done;
   world->pulses_sys = NULL;
@@ -190,14 +190,14 @@ void Pulses_Configure(WORLDINFO_s *info, char *config) {
   }
 
   world->giz_buffer_addr = (u32)pulse;
-  world->pulses_sys = (LEVEL_SFX_PULSE *)world->giz_buffer_addr;
+  world->pulses_sys = (level_sfx_pulse_prefix_s *)world->giz_buffer_addr;
   *world->pulses_sys = pulse_sys;
   world->giz_buffer_addr =
-      (world->giz_buffer_addr + sizeof(LEVEL_SFX_PULSE) + 3U) & ~3U;
+      (world->giz_buffer_addr + sizeof(level_sfx_pulse_prefix_s) + 3U) & ~3U;
 }
 
 // FUNCTION: LEGOBATMAN 0x00657910
-void Pulses_Reset(LEVEL_SFX_PULSE *system) {
+void Pulses_Reset(level_sfx_pulse_prefix_s *system) {
   i32 i;
   if (system == NULL) {
     return;
@@ -240,7 +240,7 @@ static f32 PulsesFabs(f32 f) {
 
 // from saga-pc legoapi/pulses.cpp
 // FUNCTION: LEGOBATMAN 0x00657990
-void Pulses_Update(LEVEL_SFX_PULSE *system) {
+void Pulses_Update(level_sfx_pulse_prefix_s *system) {
   PulseWorld *world;
   nuvec_s hit_direction;
   i32 i;
@@ -357,7 +357,7 @@ void Pulses_Update(LEVEL_SFX_PULSE *system) {
 
 // from saga-pc legoapi/pulses.cpp
 // FUNCTION: LEGOBATMAN 0x00657d90
-void Pulses_AddSfx(LEVEL_SFX_PULSE *system, i32 *ids, i32 *count,
+void Pulses_AddSfx(level_sfx_pulse_prefix_s *system, i32 *ids, i32 *count,
                    i32 capacity) {
   if (system == NULL) {
     return;

@@ -24,6 +24,7 @@
 #include "../nu3d/nu3d_includes_api.h"
 #include "../nucore/numem_unk_api.h"
 #include "../nucore/nupad_gen_api.h"
+#include "pc_sound_init_config.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00536270
@@ -926,19 +927,6 @@ extern "C" f32 numusicGetDuckVolume() {
 
 // TCS layout, from saga-pc legoapi/render/core/gameliball.h
 
-// TCS layout, from saga-pc nu2api/numusic_gen.h
-struct PC_SOUND_INIT_CONFIG {
-  i32 cursor;
-  i32 end;
-  i32 device_parameter;
-  i32 sample_table;
-  i32 sample_capacity;
-  i32 option_14;
-  i32 option_18;
-  i32 option_1c;
-  i32 option_20;
-  i32 option_24;
-};
 
 // FUNCTION: LEGOBATMAN 0x00537950
 int NuSoundInitV(VARIPTR *cursor, VARIPTR end, int device_parameter, int token,
