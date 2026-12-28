@@ -211,21 +211,27 @@ struct Mtx5cfc30 {
 i32 (*g_unk00abe2e4)(GameObject_s *);
 
 struct CharacterConfig {
-  char pad0[0xc0];
+  union {
+    char pad0[0xc0]; // 0x0
+    struct {
+      u8 pad_0[0xb8 - 0x0];
+      f32 f_b8; // 0xb8
+    };
+  };
   f32 jump_speed; // 0xc0
-  char padc4[4];
-  f32 jump_height;       // 0xc8
+  u8 pad_c4[0xc8 - 0xc4];
+  f32 jump_height; // 0xc8
   f32 second_jump_speed; // 0xcc
-  char padd0[4];
+  u8 pad_d0[0xd4 - 0xd0];
   f32 second_jump_height; // 0xd4
-  char padd8[4];
+  u8 pad_d8[0xdc - 0xd8];
   f32 jump_hold_duration; // 0xdc
-  char pade0[0x13c - 0xe0];
-  u32 flags_13c;
-  char pad140[4];
-  u32 flags_144;
-  u32 flags_148;
-  char pad14c[0x22b - 0x14c];
+  u8 pad_e0[0x13c - 0xe0];
+  u32 flags_13c; // 0x13c
+  u8 pad_140[0x144 - 0x140];
+  u32 flags_144; // 0x144
+  u32 flags_148; // 0x148
+  u8 pad_14c[0x22b - 0x14c];
   u8 hover_fall_mode; // 0x22b
 };
 

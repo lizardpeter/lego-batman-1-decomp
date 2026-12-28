@@ -441,8 +441,14 @@ struct JumpScalePlayer {
 };
 
 struct Unk4b8690Inner {
-  char pad0[0x11c];
-  f32 f11c;
+  union {
+    char pad0[0x11c]; // 0x0
+    struct {
+      u8 pad_0[0xbc - 0x0];
+      f32 f_bc; // 0xbc
+    };
+  };
+  f32 f11c; // 0x11c
 };
 struct Unk4b8690Mid {
   union {

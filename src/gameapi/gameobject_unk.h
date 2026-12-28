@@ -51,13 +51,16 @@ struct Unk_GameObject54_24 {
   f32 run_speed; // 0xb0
   u8 pad_b4[0xbc - 0xb4];
   f32 fbc; // 0xbc, GameShadow: 0 = ignore hover layer
-  u8 pad_c0[0xdc - 0xc0];
+  f32 f_c0; // 0xc0
+  u8 pad_c4[0xdc - 0xc4];
   f32 f_dc; // 0xdc
   f32 collision_radius; // 0xe0, GameObjectDimensions (times f152c)
   u8 pad_e4[0x108 - 0xe4];
   f32 f_108; // 0x108
   f32 f_10c; // 0x10c
-  u8 pad_110[0x13c - 0x110];
+  u8 pad_110[0x124 - 0x110];
+  f32 f_124; // 0x124
+  u8 pad_128[0x13c - 0x128];
   u32 flags13c; // 0x13c, ability bits (Condition_HasAbility)
   u8 pad_140[0x144 - 0x140];
   u32 flags144; // 0x144
@@ -81,13 +84,15 @@ struct Unk_GameObject54_24 {
   char f_1f0; // 0x1f0
   u8 pad_1f1[0x213 - 0x1f1];
   i8 collision_locator; // 0x213, GameObjectDimensions: -1 = none
-  u8 pad_214[0x215 - 0x214];
+  i8 f_214; // 0x214
   i8 model_origin_locator; // 0x215, GameObjectOrigin: -1 = none (saga model_origin_joint)
   u8 pad_216[0x217 - 0x216];
   i8 hat_locator2; // 0x217, LoseHat fallback locator
   i8 hat_locator; // 0x218
   i8 locator; // 0x219
-  u8 pad_21a[0x226 - 0x21a];
+  u8 pad_21a[0x222 - 0x21a];
+  i8 f_222; // 0x222
+  u8 pad_223[0x226 - 0x223];
   u8 b226; // 0x226, Action_SetHitPoints default hit points
   u8 shield_hitpoints; // 0x227
 };
