@@ -25,10 +25,10 @@ struct AISYSV;
 struct APIOBJECT_s;
 struct BugPitCyl;
 struct BugPitPos;
-struct Unk6a63a0Obj;
-struct Unk6af250Arg;
-struct Unk6af2e0Ent;
-struct Unk6af2e0Obj;
+struct AISYS_s;
+struct AILOCATORSET_s;
+struct GameObject_s;
+struct AISYS_s;
 struct nuvec_s;
 
 extern "C" AISTATE_s *AIStateFind(char *name, AISCRIPT_s *script);
@@ -39,7 +39,7 @@ extern "C" AISCRIPT_s *AIScriptFind(AISYS_s *sys, char *name,
 extern "C" i32 AIScriptBuildDerivedScript(AISCRIPT_s *script_,
                                           variptr_u *buffer,
                                           variptr_u *end_buffer, AISYS_s *sys);
-extern "C" i32 AISysSetLevelPath(Unk6a63a0Obj *obj, const char *name);
+extern "C" i32 AISysSetLevelPath(AISYS_s *obj, const char *name);
 extern "C" AIANTINODE *AIAntinodeCreateSingleFrame(nuvec_s *position,
                                                    f32 radius);
 void FUN_006a85a0(AISYSV *system, i32 object_count, APIOBJECT_s **objects,

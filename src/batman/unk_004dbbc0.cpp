@@ -36,6 +36,7 @@
 #include "unk_0051e910_api.h"
 #include "unk_005bd720_api.h"
 #include "unk_005bd720_vars.h"
+#include "../gameapi/gameobject_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x004dbbc0
 static f32 NuSinApprox(i32 angle);
@@ -371,12 +372,6 @@ extern WORLDINFO_s *WORLD;
 struct Unk4dbe70Coins {
   i32 coins;
 };
-struct Unk4dbe70Pl {
-  char pad[0xb88];
-  Unk4dbe70Coins *coin_packet;
-  char pad2[0x120c - 0xb8c];
-  f32 hud_icon_timer;
-};
 struct GAMESAVE_s;
 extern GAMESAVE_s *Game_;
 extern f32 minikittime;
@@ -531,13 +526,13 @@ void FUN_004dbe70(void) {
           if (maximum > 0) {
             if (g_unk00ab0854 == 0) {
               g_unk00ab086c = 0;
-              if (((Unk4dbe70Pl *)Player[0]) != 0 &&
-                  ((Unk4dbe70Pl *)Player[0])->coin_packet != 0) {
-                g_unk00ab086c = ((Unk4dbe70Pl *)Player[0])->coin_packet->coins;
+              if (((GameObject_s *)Player[0]) != 0 &&
+                  ((GameObject_s *)Player[0])->coin_packet_b88 != 0) {
+                g_unk00ab086c = ((GameObject_s *)Player[0])->coin_packet_b88->coins;
               }
-              if (((Unk4dbe70Pl *)Player[1]) != 0 &&
-                  ((Unk4dbe70Pl *)Player[1])->coin_packet != 0) {
-                g_unk00ab086c += ((Unk4dbe70Pl *)Player[1])->coin_packet->coins;
+              if (((GameObject_s *)Player[1]) != 0 &&
+                  ((GameObject_s *)Player[1])->coin_packet_b88 != 0) {
+                g_unk00ab086c += ((GameObject_s *)Player[1])->coin_packet_b88->coins;
               }
               if ((u32)g_unk00ab086c >= maximum) {
                 BuildUpScale = 2.5f;
@@ -593,8 +588,8 @@ void FUN_004dbe70(void) {
   }
   for (i = 0; i < 2; ++i) {
     target = 0.0f;
-    if (Paused == 0 && ((Unk4dbe70Pl *)Player[i]) != 0 &&
-        ((Unk4dbe70Pl *)Player[i])->hud_icon_timer <= 0.0f) {
+    if (Paused == 0 && ((GameObject_s *)Player[i]) != 0 &&
+        ((GameObject_s *)Player[i])->f120c <= 0.0f) {
       target = 1.0f;
     }
     g_unk009c8f24[i] =
@@ -802,9 +797,9 @@ extern OPTIONSSAVE_s *Game_OptionsSave;
 i32 g_unk00ab3990;
 // GLOBAL: LEGOBATMAN 0x009364d0
 extern i16 g_unk009364d0;
-struct Unk4208f0Level;
+struct LEVELDATA_s;
 // GLOBAL: LEGOBATMAN 0x009ca870
-Unk4208f0Level *g_unk009ca870;
+LEVELDATA_s *g_unk009ca870;
 // GLOBAL: LEGOBATMAN 0x009453e8
 extern i32 g_unk009453e8;
 // GLOBAL: LEGOBATMAN 0x009cca74
@@ -1424,9 +1419,9 @@ void FUN_004de8f0(i32 paused) {
   if (BonusArea != 0 && ((WorldView04de700 *)WORLD)->f130 != NULL &&
       (((WorldView04de700 *)WORLD)->f130->flags & 0x104) == 4) {
     FUN_004de370(status_y,
-                 ((Unk4dbe70Pl *)Player[0]) != NULL &&
+                 ((GameObject_s *)Player[0]) != NULL &&
                      (((PanelObjView_004dfc30 *)Player[0])->b1fc & 0x80) != 0,
-                 ((Unk4dbe70Pl *)Player[1]) != NULL &&
+                 ((GameObject_s *)Player[1]) != NULL &&
                      (((PanelObjView_004dfc30 *)Player[1])->b1fc & 0x80) != 0,
                  1.0f, Arcade != 0 ? g_unk00ad1168 : g_unk00ab0878);
   }
@@ -1862,25 +1857,13 @@ i32 Unk_004e0d80(void) { return g_customiserInternal.f34; }
 struct GIZMOSYS_s;
 struct WorldView005c9920;
 struct GAMECAMERA_s;
-struct Unk004e0d90Player {
-  char pad0[0x5c];
-  nuvec_s position; // 0x5c
-  char pad68[0x80 - 0x68];
-  nuvec_s collision_position; // 0x80
-  char pad8c[0x1fc - 0x8c];
-  u8 flags_1fc;
-};
 #include "../gameapi/gamepads_unk.h"
+#include "../gameapi/area_unk.h"
 struct Unk004e0d90Level {
   char pad0[0x64];
   u32 flags; // 0x64
   char pad68[0x84 - 0x68];
   void (*draw_panel)(WorldView04de700 *world); // 0x84
-};
-struct Unk004e0d90Area {
-  char pad0[0x8c];
-  u16 challenge_trial_time; // 0x8c
-  char pad8e[0xbc - 0x8e];
 };
 struct Unk004e0d90Mission { // size 0x18
   i16 find_character;
@@ -2007,7 +1990,7 @@ void GizmoSysPanelDraw(GIZMOSYS_s *gizmo_sys, void *world, f32 delta_time);
 void Hint_Draw(i32 viewport);
 void DrawMenu(i32 paused);
 
-#define PLAYER(object) ((Unk004e0d90Player *)(object))
+#define PLAYER(object) ((GameObject_s *)(object))
 #define LEVEL                                                                  \
   (*(Unk004e0d90Level **)((char *)((WorldView04de700 *)WORLD) + 0x12c))
 #define ACTIVE_MISSION                                                         \
@@ -2058,7 +2041,7 @@ void DrawPanel(void) {
   removed_controller = -1;
   alpha = NuSinApprox((i32)(g_unk00a95ff0.time_elapsed_mod_seconds * 65536.0)) *
           0.25;
-  if (Player[0] != NULL && (PLAYER(Player[0])->flags_1fc & 0x80) != 0 &&
+  if (Player[0] != NULL && (PLAYER(Player[0])->b1fc & 0x80) != 0 &&
       GamePad_InputAllowed(0, 1) != 0 &&
       (LEVEL == NULL || (LEVEL->flags & 0xe0) == 0) && FUN_006c1050() == 0) {
     removed_controller = GamePad[0].bound_pad->port;
@@ -2067,7 +2050,7 @@ void DrawPanel(void) {
     SmartTextEx(first_text, 0.0f, 0.5f, 1.0f, 0.4f, 0.4f, 0.4f, 0, 63, 127, 255,
                 1.5f, 4, NULL, 0, (u8)((alpha + 0.75) * 128.0));
   }
-  if (Player[1] != NULL && (PLAYER(Player[1])->flags_1fc & 0x80) != 0 &&
+  if (Player[1] != NULL && (PLAYER(Player[1])->b1fc & 0x80) != 0 &&
       GamePad_InputAllowed(1, 1) != 0 &&
       (LEVEL == NULL || (LEVEL->flags & 0xe0) == 0) && FUN_006c1050() == 0) {
     removed_controller = GamePad[1].bound_pad->port;
@@ -2154,7 +2137,7 @@ void DrawPanel(void) {
         }
       } else if (ChallengeMode != 0) {
         remaining =
-            (f32)((Unk004e0d90Area *)
+            (f32)((AREADATA_s *)
                       ADataList)[((WorldView04de700 *)WORLD)->area_index]
                 .challenge_trial_time -
             (*(f32 *)&ChallengeTimer);
@@ -2188,12 +2171,12 @@ void DrawPanel(void) {
                         0.2f +
                     0.8f;
             f32 distance =
-                NuVecDistSqr(&PLAYER(player)->collision_position,
-                             &PLAYER(target)->collision_position, NULL);
+                NuVecDistSqr(&PLAYER(player)->v80,
+                             &PLAYER(target)->v80, NULL);
             if (player2 != NULL) {
               f32 second =
-                  NuVecDistSqr(&PLAYER(player2)->collision_position,
-                               &PLAYER(target)->collision_position, NULL);
+                  NuVecDistSqr(&PLAYER(player2)->v80,
+                               &PLAYER(target)->v80, NULL);
               if (second < distance) {
                 distance = second;
               }
@@ -2297,7 +2280,7 @@ void DrawPanel(void) {
     if (LEVEL->draw_panel != NULL || (LEVEL->flags & 2) != 0) {
       for (player_index = 0; player_index < 8; ++player_index) {
         if (Player[player_index] != NULL &&
-            (PLAYER(Player[player_index])->flags_1fc & 0x80) != 0 &&
+            (PLAYER(Player[player_index])->b1fc & 0x80) != 0 &&
             g_unk009cae2c != 0) {
           NuSPrintf(text, "X:%.2f Y:%.2f Z:%.2f",
                     PLAYER(Player[player_index])->position.x,
@@ -2378,7 +2361,7 @@ void FUN_004e2520(void) {
     i32 colour = (i32)((1.0f - g_unk009cadec) * 255.0);
     NuRndrBeginScene(1);
     NuPrimPushCoordSystemInline(2);
-    FUN_006f5b20(16, 5, (PrimMtl *)((i32)g_unk00a97cec));
+    FUN_006f5b20(16, 5, (numtl_s *)((i32)g_unk00a97cec));
     colour <<= 24;
     NuPrim2DAddCLR(colour);
     NuPrim2DAddXYZ(0.0f, 0.0f, 0.0f);

@@ -12,11 +12,19 @@ struct BOLT_s;
 struct GIZMOSYS_s;
 struct nuvec_s;
 
+struct Unk0050df70Obstacle;
+struct GIZMOBLOWUP_s;
+struct GRVObstacle;
 typedef struct GIZMO_s {
-  void *object;   // 0x00, the type's own record (TECHNO_s, GIZOBSTACLE_s, ...)
-  i16 user_index; // 0x04
-  u8 type_id;     // 0x06
-  u8 pad7;
+  union {
+    void *object; // 0x0, the type's own record (TECHNO_s, GIZOBSTACLE_s, ...)
+    Unk0050df70Obstacle *object_0; // 0x0
+    GIZMOBLOWUP_s *blowup; // 0x0
+    GRVObstacle *obstacle; // 0x0
+  };
+  i16 user_index; // 0x4
+  u8 type_id; // 0x6
+  u8 pad_7[0x8 - 0x7];
 } GIZMO;
 
 typedef i32 (*GIZMOGETMAXGIZMOSFN)(void *world);

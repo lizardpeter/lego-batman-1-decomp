@@ -66,40 +66,41 @@ void Unk_0063af50(Unk0063af50Obj *obj) {
 }
 
 struct GIZDIG_s {
-  char name[0x10];  // 0x00
+  char name[0x10]; // 0x0
   nuvec_s position; // 0x10
-  u8 pad1c[0x28 - 0x1c];
-  nuvec_s v28;             // 0x28
+  u8 pad_1c[0x28 - 0x1c];
+  nuvec_s v28; // 0x28
   GAMEANIMSET_s *anim_set; // 0x34
-  void *p38;               // 0x38
-  void *p3c;               // 0x3c
-  void *p40;               // 0x40
-  f32 f44;                 // 0x44
-  f32 f48;                 // 0x48
-  f32 f4c;                 // 0x4c
-  u8 pad50[0x58 - 0x50];
+  void *p38; // 0x38
+  void *p3c; // 0x3c
+  void *p40; // 0x40
+  f32 f44; // 0x44
+  f32 f48; // 0x48
+  f32 f4c; // 0x4c
+  u8 pad_50[0x58 - 0x50];
   u32 flags58; // 0x58
-  u8 pad5c[0x70 - 0x5c];
+  u8 pad_5c[0x6c - 0x5c];
+  f32 f6c; // 0x6c
   u16 u70; // 0x70
   u16 u72; // 0x72
   u16 u74; // 0x74
   u16 u76; // 0x76
-  u8 pad78[0x7a - 0x78];
+  u8 pad78[0x7a - 0x78]; // 0x78
   i16 sfx_process; // 0x7a
-  i16 s7c;         // 0x7c, resolved in PostLoad when flags bit 11 is set
-  u16 score;       // 0x7e
-  i16 s80;         // 0x80
-  i16 s82;         // 0x82
-  nuvec_s v84;     // 0x84
-  f32 f90;         // 0x90
-  u8 pad94[0x98 - 0x94];
+  i16 s7c; // 0x7c, resolved in PostLoad when flags bit 11 is set
+  u16 score; // 0x7e
+  i16 s80; // 0x80
+  i16 s82; // 0x82
+  nuvec_s v84; // 0x84
+  f32 f90; // 0x90
+  u8 pad_94[0x98 - 0x94];
   u8 b98; // 0x98
-  u8 pad99[0x9c - 0x99];
+  u8 pad_99[0x9c - 0x99];
   union {
     u32 flags; // 0x9c
     struct {
-      u32 active : 1;  // bit 0
-      u32 visible : 1; // bit 1
+      u32 active : 1; // 0x9c:0, bit 0
+      u32 visible : 1; // 0x9c:1, bit 1
     };
   };
 };
@@ -217,6 +218,7 @@ void Unk_InlineUser_gizdig_unk(f32 *v, f32 a, i32 i) {
 // RegisterGizmo 0x63c750 slot.
 
 #include "../batman/leveldata_unk.h"
+#include "anim_unk.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -511,10 +513,6 @@ void GizDigs_Reset(void *unused, FUN_0063b840_hdr *hdr, u32 *bits) {
   }
 }
 
-struct Unk0063b970Ctx {
-  char pad0[0x47c0];
-  struct Unk0063b970Sys *sys;
-};
 struct Unk0063b970Obj {
   char pad0[0x80];
   nuvec_s pos;
@@ -530,28 +528,10 @@ struct Unk0063b970Elem {
   nuvec_s pos;
   f32 f1c;
 };
-struct Unk0063b970Elem2 {
-  char pad0[0x10];
-  nuvec_s pos;
-  char pad1c[0x6c - 0x1c];
-  f32 f6c;
-  u16 h70;
-  u16 h72;
-  char pad74[0x9c - 0x74];
-  u32 flags;
-};
 struct Unk0063b970Sys {
-  Unk0063b970Elem2 *elems;
+  GIZDIG_s *elems;
   char pad4[0xe - 4];
   u16 count;
-};
-struct Unk0063b970Player {
-  char pad0[0x1fc];
-  u8 b1fc;
-  char pad1fd[0x9bc - 0x1fd];
-  void *p9bc;
-  char pad9c0[0x9db - 0x9c0];
-  i8 b9db;
 };
 
 struct GameObject_s;
@@ -560,34 +540,34 @@ struct GameObject_s;
 extern GameObject_s *Player[8];
 
 // FUNCTION: LEGOBATMAN 0x0063b970
-static Unk0063b970Elem2 *
-GizDig_FindNearest(Unk0063b970Obj *obj, Unk0063b970Ctx *ctx, i32 mode, i32 id) {
-  if (ctx->sys == NULL || obj == NULL) {
+static GIZDIG_s *
+GizDig_FindNearest(Unk0063b970Obj *obj, WORLDINFO_s *ctx, i32 mode, i32 id) {
+  if (ctx->sys_47c0 == NULL || obj == NULL) {
     return NULL;
   }
   nuvec_s position = obj->pos;
   f32 lower_y = obj->f1a0;
   f32 upper_y = obj->f194;
   f32 nearest_distance = 1000000.0f;
-  Unk0063b970Elem2 *nearest = NULL;
-  Unk0063b970Elem2 *e = ctx->sys->elems;
-  for (i32 i = 0; i < ctx->sys->count; i++, e++) {
-    if (id != -1 && id != e->h72 && id != 2)
+  GIZDIG_s *nearest = NULL;
+  GIZDIG_s *e = ctx->sys_47c0->elems;
+  for (i32 i = 0; i < ctx->sys_47c0->count; i++, e++) {
+    if (id != -1 && id != e->u72 && id != 2)
       continue;
     if (mode == 3) {
-      if (!(e->flags & 2) || !(e->flags & 1) || e->h70 != 0)
+      if (!(e->flags & 2) || !(e->flags & 1) || e->u70 != 0)
         continue;
     } else if (mode != 2) {
       if (!(e->flags & 2) || !(e->flags & 1))
         continue;
       if (mode == 1) {
-        if (e->h70 != 0 || g_unk009604cc == -1)
+        if (e->u70 != 0 || g_unk009604cc == -1)
           continue;
         i32 j;
         for (j = 0; j < 8; j++) {
-          if (((Unk0063b970Player *)Player[j]) != NULL &&
-              ((Unk0063b970Player *)Player[j])->b9db == g_unk009604cc &&
-              ((Unk0063b970Player *)Player[j])->p9bc == e)
+          if (((GameObject_s *)Player[j]) != NULL &&
+              ((GameObject_s *)Player[j])->context_id == g_unk009604cc &&
+              ((GameObject_s *)Player[j])->grapple == e)
             break;
         }
         if (j < 8)
@@ -595,11 +575,11 @@ GizDig_FindNearest(Unk0063b970Obj *obj, Unk0063b970Ctx *ctx, i32 mode, i32 id) {
       }
     }
     f32 height = e->f6c;
-    if (upper_y < e->pos.y - height || lower_y > e->pos.y + height) {
+    if (upper_y < e->position.y - height || lower_y > e->position.y + height) {
       continue;
     }
     f32 radius = obj->f1dc + e->f6c;
-    f32 distance = NuVecXZDistSqr(&e->pos, &position, NULL);
+    f32 distance = NuVecXZDistSqr(&e->position, &position, NULL);
     radius = radius * radius;
     if (distance < radius && distance < nearest_distance) {
       nearest_distance = distance;
@@ -814,15 +794,15 @@ i32 GizDig_UpdateHint(HINT_s *hint) {
   if (hint->b16 != 0)
     return 0;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
-  if (world == NULL || ((Unk0063b970Ctx *)world)->sys == NULL ||
+  if (world == NULL || ((WORLDINFO_s *)world)->sys_47c0 == NULL ||
       (world->area != NULL && (world->area->flags & 0x40)))
     return 0;
   for (i32 i = 0; i < 8; i++) {
-    Unk0063b970Player *p = (Unk0063b970Player *)Player[i];
+    GameObject_s *p = (GameObject_s *)Player[i];
     if (p != NULL && (p->b1fc & 0x80) &&
-        (g_unk009604cc == -1 || p->b9db != g_unk009604cc)) {
+        (g_unk009604cc == -1 || p->context_id != g_unk009604cc)) {
       GIZDIG_s *dig = (GIZDIG_s *)GizDig_FindNearest(
-          (Unk0063b970Obj *)p, (Unk0063b970Ctx *)world, 3, 2);
+          (Unk0063b970Obj *)p, (WORLDINFO_s *)world, 3, 2);
       if (dig != NULL && dig->anim_set != NULL &&
           dig->anim_set->object_count > 0) {
         if (g_unk00960df0 != -1 && hint->id == g_unk00960df0) {
@@ -1142,12 +1122,6 @@ struct DigPlayerData {
   char pad0[0x72];
   i16 mode;
 };
-struct DigObjView {
-  char pad0[0x1fc];
-  u8 flags;
-  char pad1[0x9bc - 0x1fd];
-  DigPlayerData *player;
-};
 i32 Player_HasFastDig(GameObject_s *object);
 i32 Player_HasFastMech(GameObject_s *object);
 f32 g_unk00aced18;
@@ -1201,21 +1175,16 @@ static void FUN_0063c870(Unk63c870Obj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0063c920
-f32 GizDig_GetSpeed(DigObjView *obj) {
-  if ((obj->flags & 0x80) && Player_HasFastDig((GameObject_s *)obj) &&
+f32 GizDig_GetSpeed(GameObject_s *obj) {
+  if ((obj->b1fc & 0x80) && Player_HasFastDig((GameObject_s *)obj) &&
       obj->player->mode == 0)
     return 3.0f;
-  if ((obj->flags & 0x80) && Player_HasFastMech((GameObject_s *)obj) &&
+  if ((obj->b1fc & 0x80) && Player_HasFastMech((GameObject_s *)obj) &&
       obj->player->mode == 1)
     return 3.0f;
   return g_unk00aced18 + 1.0;
 }
 
-struct Unk63c990World {
-  char pad0[0x138];
-  void *debris;      // 0x138
-  void *part_debris; // 0x13c
-};
 struct Unk63ca10Pad {
   nupad_s *pad; // 0x00
   u32 held;     // 0x04
@@ -1232,10 +1201,6 @@ struct Unk63ca10Target {
   char pad2[0x9c - 0x78];
   u32 d9c;
 };
-struct Unk63ca10Model {
-  char pad0[0xc];
-  i32 *anims; // 0x0c
-};
 struct Unk63ca10Info {
   char pad0[4];
   u32 flags; // 0x04
@@ -1246,7 +1211,7 @@ struct Unk63ca10Obj {
   char pad1[0x48 - 0x40];
   u8 f48; // 0x48
   char pad2[0x50 - 0x49];
-  Unk63ca10Model *model; // 0x50
+  CHARACTERMODEL_s *model; // 0x50
   Unk63ca10Info *info;   // 0x54
   char pad3[0x80 - 0x58];
   nuvec_s pos80; // 0x80
@@ -1321,11 +1286,11 @@ static void FUN_0063c990(Unk63ca10Obj *o, i32 debris, i32 part) {
   NuVecRotateY(&v, &g_unk00965710, o->angle);
   NuVecAdd(&v, &v, &o->pos19c);
   if (debris != -1) {
-    AddGameDebris((APIDEBRISSYS_s *)((Unk63c990World *)WORLD)->debris, debris,
+    AddGameDebris((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, debris,
                   &v);
   }
   if (part != -1) {
-    AddPartDebris((partdebrissys_s *)((Unk63c990World *)WORLD)->part_debris,
+    AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris,
                   part, &v);
   }
 }
@@ -1351,7 +1316,7 @@ void FUN_0063ca10(GameObject_s *o_) {
         NewBuzzFrames(o->pad->pad, 1, 0);
       }
     } else if (o->target->mode == 0) {
-      if (o->model->anims[o->s9d0] != 0 &&
+      if (o->model->tab[o->s9d0] != 0 &&
           AnimListFrame((CHARACTERMODEL_s *)o->model, o->s9d0, 1) > 0.0f &&
           AnimPlaying((ANIMPACKET_s *)o->packet, o->s9d0, 1, 0) != NULL) {
         anim_hit = 1;
@@ -1368,7 +1333,7 @@ void FUN_0063ca10(GameObject_s *o_) {
         }
       }
     }
-    f32 dur = GizDig_GetSpeed((DigObjView *)o);
+    f32 dur = GizDig_GetSpeed((GameObject_s *)o);
     dur = AnimDuration(o->s15b0, o->s9d0, 0.0f, 0.0f, 1) / dur;
     mask = 0;
     if (o->target->mode == 1) {
@@ -1475,7 +1440,7 @@ void FUN_0063ca10(GameObject_s *o_) {
       return;
     }
     if (IsUnk0062bf50Clear((Unk0062bf50 *)o, 0x1e)) {
-      void *r = GizDig_FindNearest((Unk0063b970Obj *)o, (Unk0063b970Ctx *)WORLD,
+      void *r = GizDig_FindNearest((Unk0063b970Obj *)o, (WORLDINFO_s *)WORLD,
                                    1, sel);
       if (r != NULL) {
         FUN_0062c880((char *)o, (i32)r, 0x1e);

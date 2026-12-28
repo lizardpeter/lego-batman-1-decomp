@@ -51,6 +51,7 @@ void Unk_InlineUser_00608b00(f32 *v, f32 a, i32 i) {
 #include "../nu2api/numath/nuvec_api.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
+#include "../nu2api/nu3d/nuspecial.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -59,77 +60,85 @@ struct PUSHBOUNDS {
   nuvec_s max;
 };
 
+struct Unk60c6f0Pos;
+struct Unk60a3a0Pl;
 typedef struct PUSHBLOCK_s {
-  f32 ground_offset;  // 0x00
-  f32 ground_height;  // 0x04
-  f32 snap_timer;     // 0x08
-  f32 settled_height; // 0x0c
+  f32 ground_offset; // 0x0
+  f32 ground_height; // 0x4
+  f32 snap_timer; // 0x8
+  f32 settled_height; // 0xc
   i8 terrain_info[4]; // 0x10
   union {
     i8 bytes[4];
     u32 word;
-  } extra_terrain_info;                          // 0x14
-  u32 previous_extra_terrain_info;               // 0x18
-  struct PUSHBLOCK_s *supporting_block;          // 0x1c
+  } extra_terrain_info; // 0x14
+  u32 previous_extra_terrain_info; // 0x18
+  struct PUSHBLOCK_s *supporting_block; // 0x1c
   struct PUSHBLOCK_s *previous_supporting_block; // 0x20
-  nuhspecial_s special;                          // 0x24
-  void *pushing_object;                          // 0x30
-  i32 platform_id;                               // 0x34
-  u8 pad38[0x40 - 0x38];
-  f32 f40;                 // 0x40
-  char name[0x10];         // 0x44
+  nuhspecial_s special; // 0x24
+  union {
+    void *pushing_object; // 0x30
+    Unk60a3a0Pl *player; // 0x30
+  };
+  i32 platform_id; // 0x34
+  u8 pad_38[0x40 - 0x38];
+  f32 f40; // 0x40
+  char name[0x10]; // 0x44
   nuvec_s *snap_positions; // 0x54
-  nuvec_s *position;       // 0x58
-  nuhspecial_s parts[1];   // 0x5c, num_parts of them
-  u8 pad68[0x74 - 0x68];
-  nuvec_s origins[2];      // 0x74
+  union {
+    nuvec_s *position; // 0x58
+    Unk60c6f0Pos *p58; // 0x58
+  };
+  nuhspecial_s parts[1]; // 0x5c, num_parts of them
+  u8 pad_68[0x74 - 0x68];
+  nuvec_s origins[2]; // 0x74
   nuvec_s snap_origins[2]; // 0x8c, where the parts were when a snap began
-  nuvec_s velocity;        // 0xa4
+  nuvec_s velocity; // 0xa4
   nuvec_s target_velocity; // 0xb0
-  nuvec_s snap_origin;     // 0xbc
-  PUSHBOUNDS bounds;       // 0xc8
-  f32 fe0;                 // 0xe0
+  nuvec_s snap_origin; // 0xbc
+  PUSHBOUNDS bounds; // 0xc8
+  f32 fe0; // 0xe0
   union {
     u32 flags; // 0xe4
     struct {
-      u32 b0 : 1; // 0xe4 bit 0, pushed this frame
-      u32 b1 : 1; // pushed last frame
-      u32 b2 : 1;
-      u32 b3 : 1; // falling
-      u32 b4 : 1;
-      u32 b5 : 1;
-      u32 b6 : 1;
-      u32 b7 : 1;
-      u32 b8 : 1;
-      u32 b9 : 1;         // snapping
-      u32 b10 : 1;        // back to snap_origin
-      u32 b11 : 1;        // landed
-      u32 anim_count : 3; // 0xe4 bits 12-14
-      u32 snap_index : 3; // 0xe4 bits 15-17
-      u32 visible : 1;    // 0xe4 bit 18
-      u32 b19 : 1;
-      u32 b20 : 1;
-      u32 b21 : 1;
-      u32 b22 : 1;
-      u32 b23 : 1;
-      u32 active : 1; // 0xe4 bit 24
-      u32 b25 : 1;
-      u32 b26 : 1;
-      u32 b27 : 1;
-      u32 b28 : 1;
-      u32 b29 : 1;
-      u32 b30 : 1;
-      u32 b31 : 1;
+      u32 b0 : 1; // 0xe4:0, 0, bit 0, pushed this frame
+      u32 b1 : 1; // 0xe4:1, 1, pushed last frame
+      u32 b2 : 1; // 0xe4:2, 2
+      u32 b3 : 1; // 0xe4:3, 3, falling
+      u32 b4 : 1; // 0xe4:4, 4
+      u32 b5 : 1; // 0xe4:5, 5
+      u32 b6 : 1; // 0xe4:6, 6
+      u32 b7 : 1; // 0xe4:7, 7
+      u32 b8 : 1; // 0xe4:8, 8
+      u32 b9 : 1; // 0xe4:9, 9, snapping
+      u32 b10 : 1; // 0xe4:10, 10, back to snap_origin
+      u32 b11 : 1; // 0xe4:11, 11, landed
+      u32 anim_count : 3; // 0xe4:12, 12, bits 12-14
+      u32 snap_index : 3; // 0xe4:15, 15, bits 15-17
+      u32 visible : 1; // 0xe4:18, 18, bit 18
+      u32 b19 : 1; // 0xe4:19, 19
+      u32 b20 : 1; // 0xe4:20, 20
+      u32 b21 : 1; // 0xe4:21, 21
+      u32 b22 : 1; // 0xe4:22, 22
+      u32 b23 : 1; // 0xe4:23, 23
+      u32 active : 1; // 0xe4:24, 24, bit 24
+      u32 b25 : 1; // 0xe4:25, 25
+      u32 b26 : 1; // 0xe4:26, 26
+      u32 b27 : 1; // 0xe4:27, 27
+      u32 b28 : 1; // 0xe4:28, 28
+      u32 b29 : 1; // 0xe4:29, 29
+      u32 b30 : 1; // 0xe4:30, 30
+      u32 b31 : 1; // 0xe4:31, 31
     };
   };
-  u32 c0 : 1; // 0xe8
-  u32 c1 : 1;
-  u32 c2 : 1;
-  u32 c3 : 1;
-  u8 complete;    // 0xec, bit n = target n reached
-  u8 num_parts;   // 0xed
+  u32 c0 : 1; // 0xe8:0, 0
+  u32 c1 : 1; // 0xe8:1, 1
+  u32 c2 : 1; // 0xe8:2, 2
+  u32 c3 : 1; // 0xe8:3, 3
+  u8 complete; // 0xec, bit n = target n reached
+  u8 num_parts; // 0xed
   u8 num_outputs; // 0xee
-  u8 padef[0xf4 - 0xef];
+  u8 pad_ef[0xf4 - 0xef];
 } PUSHBLOCK;
 
 typedef struct PUSHBLOCKPROGRESS_s {
@@ -297,16 +306,6 @@ void PushBlocks_ResetUnk00608d30(void *world_ptr, void *progress_ptr) {
   }
 }
 
-struct Unk609660Obj {
-  char pad0[0x30];
-  void *p30;
-  char pad1[0xe4 - 0x34];
-  u32 flags;
-};
-struct Unk609660Src {
-  char pad0[0x9db];
-  char b9db;
-};
 struct Unk608fc0Obj {
   char pad0[0x5a];
   u16 facing; // 0x5a
@@ -334,7 +333,7 @@ static __inline f32 PushblocksFabs(f32 value) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00608fc0
-Unk609660Obj *FUN_00608fc0(WORLDINFO_s *world, Unk608fc0Obj *object,
+PUSHBLOCK_s *FUN_00608fc0(WORLDINFO_s *world, Unk608fc0Obj *object,
                            f32 range) {
   if (world == NULL || world->pushblocks == NULL ||
       world->pushblock_count == 0 || g_unk009604b0 == -1 ||
@@ -498,23 +497,23 @@ Unk609660Obj *FUN_00608fc0(WORLDINFO_s *world, Unk608fc0Obj *object,
       nearest = block;
     }
   }
-  return (Unk609660Obj *)nearest;
+  return (PUSHBLOCK_s *)nearest;
 }
 
 // FUNCTION: LEGOBATMAN 0x00609660
-i32 FUN_00609660(Unk609660Src *src) {
-  Unk609660Obj *o = FUN_00608fc0(WORLD, (Unk608fc0Obj *)src, 2.0f);
+i32 FUN_00609660(Unk608fc0Obj *src) {
+  PUSHBLOCK_s *o = FUN_00608fc0(WORLD, (Unk608fc0Obj *)src, 2.0f);
   if (o != 0) {
     u32 f = o->flags;
     if ((f & 0x1000000) != 0) {
       o->flags = f | 1;
-      o->p30 = src;
+      o->pushing_object = src;
       AlertSurroundingCreatures((AiAlertObj *)src,
                                 (nuvec_s *)((char *)src + 0x80), 0);
       return 1;
     }
   } else {
-    src->b9db = (char)0xff;
+    src->context = (char)0xff;
   }
   return 0;
 }
@@ -864,19 +863,11 @@ struct Unk60a3a0Pl {
   char pad0[0x112c];
   Unk60a3a0Pad *p112c;
 };
-struct Unk60a3a0 {
-  char pad0[0x30];
-  Unk60a3a0Pl *player;
-  char pad1[0xe4 - 0x34];
-  u32 flags;
-  char pad2[4];
-  u8 bits;
-};
 void GameCam_HitRoll(void);
 
 // FUNCTION: LEGOBATMAN 0x0060a3a0
-void FUN_0060a3a0(Unk60a3a0 *o, i32 bit) {
-  o->bits |= (u8)(1 << bit);
+void FUN_0060a3a0(PUSHBLOCK_s *o, i32 bit) {
+  o->complete |= (u8)(1 << bit);
   o->flags &= ~0x200u;
   if ((o->flags & 0x20000000u) == 0) {
     o->flags |= 0x02000100u;
@@ -891,15 +882,6 @@ void FUN_0060a3a0(Unk60a3a0 *o, i32 bit) {
 struct PushBlockPusher {
   u8 pad0[0x1440];
   nuvec_s target_velocity; // 0x1440
-};
-// The playback fields of nuinstanim_s.
-struct PushBlockAnim {
-  u8 pad0[0x40];
-  f32 tfactor; // 0x40
-  u8 pad44[0x4c - 0x44];
-  f32 ltime;         // 0x4c
-  u32 flags;         // 0x50, 1 playing
-  f32 saved_tfactor; // 0x54
 };
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
@@ -993,7 +975,7 @@ void PushBlocks_Update(void *world_ptr, void *unused, f32 dt) {
           p->snap_timer += FRAMETIME;
           continue;
         }
-        FUN_0060a3a0((Unk60a3a0 *)p, p->snap_index);
+        FUN_0060a3a0((PUSHBLOCK_s *)p, p->snap_index);
       } else {
         for (i32 j = 1; j < (i32)p->anim_count; ++j) {
           nuvec_s *position = p->position;
@@ -1258,7 +1240,7 @@ void PushBlocks_Update(void *world_ptr, void *unused, f32 dt) {
       playing = 0;
     }
     for (i32 j = 0; j < p->num_parts; ++j) {
-      PushBlockAnim *anim = (PushBlockAnim *)NuSpecialGetInstAnim(&p->parts[j]);
+      nuinstanim_s *anim = (nuinstanim_s *)NuSpecialGetInstAnim(&p->parts[j]);
       if (anim != NULL) {
         if (playing) {
           f32 end = NuSpecialGetAnimEndFrame((SpecialEndView *)&p->parts[j]);
@@ -1285,10 +1267,10 @@ void PushBlocks_Update(void *world_ptr, void *unused, f32 dt) {
               anim->ltime = 1.0f;
             }
           }
-          anim->flags |= 1;
+          anim->f50 |= 1;
           anim->tfactor = anim->saved_tfactor * p->fe0 * speed;
         } else {
-          anim->flags &= ~1;
+          anim->f50 &= ~1;
           anim->tfactor = 0.0f;
         }
       }
@@ -1394,14 +1376,9 @@ struct NearBoxEnt {
   u32 flagse4;
   char pade8[0xc];
 };
-struct NearBoxWorld {
-  char pad0[0x47d0];
-  NearBoxEnt *ents;
-  i32 count;
-};
 
 // FUNCTION: LEGOBATMAN 0x0060b890
-NearBoxEnt *FUN_0060b890(NearBoxWorld *world, nuvec_s *position, f32 range) {
+NearBoxEnt *FUN_0060b890(WORLDINFO_s *world, nuvec_s *position, f32 range) {
   if (world == NULL || position == NULL) {
     return NULL;
   }
@@ -1415,8 +1392,8 @@ NearBoxEnt *FUN_0060b890(NearBoxWorld *world, nuvec_s *position, f32 range) {
   maximum.z = position->z + range;
   NearBoxEnt *nearest = NULL;
   f32 nearest_distance = 1e9f;
-  NearBoxEnt *block = world->ents;
-  for (i32 index = 0; index < world->count; ++index, ++block) {
+  NearBoxEnt *block = world->ents_47d0;
+  for (i32 index = 0; index < world->pushblock_count; ++index, ++block) {
     if ((block->flagse4 & 0x40000) == 0 || (block->flagse4 & 0x1000000) == 0 ||
         (block->flagse4 & 0x100) != 0) {
       continue;
@@ -1455,7 +1432,7 @@ i32 FUN_0060b9f0(void) {
   for (i32 index = 0; index < 8; ++index) {
     if (Player[index] != NULL && (Player[index]->b1fc & 0x80) &&
         ((void **)Player[index]->p50->p0c)[g_unk00961930] != NULL &&
-        FUN_0060b890((NearBoxWorld *)WORLD, &Player[index]->v80, 2.0f) !=
+        FUN_0060b890((WORLDINFO_s *)WORLD, &Player[index]->v80, 2.0f) !=
             NULL) {
       return 1;
     }
@@ -1902,32 +1879,20 @@ struct Unk60c6f0Pos {
   char pad0[4];
   f32 f4;
 };
-struct Unk60c6f0Obj {
-  f32 f0;
-  f32 f4;
-  char pad8[0x1c - 8];
-  Unk60c6f0Obj *p1c;
-  char pad20[0x58 - 0x20];
-  Unk60c6f0Pos *p58;
-  char pad5c[0xcc - 0x5c];
-  f32 fcc;
-  char padd0[0xd8 - 0xd0];
-  f32 fd8;
-};
 
 // FUNCTION: LEGOBATMAN 0x0060c6f0
-void FUN_0060c6f0(void *a, Unk60c6f0Obj *o, void *c) {
-  FUN_006096c0(a, (PUSHBLOCK *)o, (i32)c, (PUSHBLOCK **)&o->p1c);
+void FUN_0060c6f0(void *a, PUSHBLOCK_s *o, void *c) {
+  FUN_006096c0(a, (PUSHBLOCK *)o, (i32)c, (PUSHBLOCK **)&o->supporting_block);
   f64 k = g_unk00962f84;
-  if (o->p1c != 0) {
-    o->f4 = o->p1c->p58->f4 + o->p1c->fd8 + k;
+  if (o->supporting_block != 0) {
+    o->ground_height = o->supporting_block->p58->f4 + o->supporting_block->bounds.max.y + k;
   }
-  f32 t = o->fcc + o->p58->f4;
-  t = t - o->f4;
-  o->f0 = t;
+  f32 t = o->bounds.min.y + o->p58->f4;
+  t = t - o->ground_height;
+  o->ground_offset = t;
   if (t > k + 0.0) {
     o->p58->f4 = o->p58->f4 - t;
-    o->f0 = 0.0f;
+    o->ground_offset = 0.0f;
   }
 }
 
@@ -1937,12 +1902,6 @@ struct Unk60c770Scene {
 };
 struct Unk60c770Special {
   Unk60c770Scene *scene;
-};
-struct Unk60c770Anim {
-  char pad0[0x50];
-  u32 flags; // 0x50
-  char pad54[0x5c - 0x54];
-  u16 animation_index; // 0x5c
 };
 struct Unk60c770Level {
   char pad0[0x112];
@@ -1994,12 +1953,12 @@ void FUN_0060c770(Unk60c770World *opaque, void *progress) {
   i32 part;
   for (i32 index = 0; index < world->block_count; ++block, ++index) {
     block->anim_count = 0;
-    Unk60c770Anim *animation =
-        (Unk60c770Anim *)NuSpecialGetInstAnim(&block->special);
+    nuinstanim_s *animation =
+        (nuinstanim_s *)NuSpecialGetInstAnim(&block->special);
     if (animation != NULL) {
       i32 end_frame = (i32)NuAnimEndFrameOld(
           ((Unk60c770Special *)&block->special)
-              ->scene->animations[animation->animation_index]);
+              ->scene->animations[animation->anim_ix]);
       block->anim_count = end_frame;
       block->num_outputs = static_cast<u8>(block->anim_count);
       i32 required = world->position_count + block->anim_count;
@@ -2031,13 +1990,13 @@ void FUN_0060c770(Unk60c770World *opaque, void *progress) {
   for (i32 index = 0; index < world->block_count; ++index, ++block) {
     for (part = 0; part < (i32)block->num_parts; ++part) {
       nuhspecial_s *special = &block->parts[part];
-      Unk60c770Anim *inst = (Unk60c770Anim *)NuSpecialGetInstAnim(special);
+      nuinstanim_s *inst = (nuinstanim_s *)NuSpecialGetInstAnim(special);
       nuvec_s *translation = (nuvec_s *)&NuSpecialGetInstanceMtx(special)->m30;
       block->origins[part].x = translation->x - block->position->x;
       block->origins[part].y = translation->y - block->position->y;
       block->origins[part].z = translation->z - block->position->z;
       if (block->c1 == 0 && inst != NULL) {
-        inst->flags |= 8;
+        inst->f50 |= 8;
       }
     }
     centre = *block->position;
@@ -2094,6 +2053,6 @@ void FUN_0060c770(Unk60c770World *opaque, void *progress) {
     block->previous_extra_terrain_info = block->extra_terrain_info.word;
   }
   for (i32 index = 0; index < world->block_count; ++index) {
-    FUN_0060c6f0(opaque, (Unk60c6f0Obj *)&world->blocks[index], (void *)index);
+    FUN_0060c6f0(opaque, (PUSHBLOCK_s *)&world->blocks[index], (void *)index);
   }
 }

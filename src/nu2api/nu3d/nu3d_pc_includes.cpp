@@ -1373,11 +1373,6 @@ static void FUN_006e5bb0(i32 mode, u32 arg) {
 // matched.
 void Unk_UserOf_006e5bb0(i32 mode, u32 arg) { FUN_006e5bb0(mode, arg); }
 
-struct Unk6e5cf0 {
-  i32 enabled;
-  i32 color;
-  f32 f8, fc, f10, f14;
-};
 
 // FUNCTION: LEGOBATMAN 0x006e5cd0
 void Unk_006e5cd0(void) {}
@@ -6617,18 +6612,14 @@ struct RndrTexState006ec890 {
 RndrTexState006ec890 *g_rndr_tex_state_cur;
 RndrTexState006ec890 *g_rndr_tex_state_last;
 
-struct Unk006ec850State {
-  Unk6e5cf0 tex;
-  i32 f18;
-};
 
 extern i32 g_unk009a18c8;
 
 // FUNCTION: LEGOBATMAN 0x006ec850
-void Unk_006ec850(const Unk006ec850State *src) {
-  (*(Unk006ec850State *)&g_unk009a18cc) = *src;
+void Unk_006ec850(const Unk_009a18cc_s *src) {
+  (*(Unk_009a18cc_s *)&g_unk009a18cc) = *src;
   if (g_unk009a18c8 == 0) {
-    FUN_006e5cf0(&(*(Unk006ec850State *)&g_unk009a18cc).tex, 0);
+    FUN_006e5cf0(&(*(Unk_009a18cc_s *)&g_unk009a18cc).tex, 0);
   }
 }
 
@@ -8494,14 +8485,6 @@ struct DLMtl71ff40;
 void FUN_0071ff40(DLCtx71ff40 *ctx, DLMtl71ff40 *mtl);
 struct PartList_s;
 
-struct PrimMtl {
-  u8 pad0[0x3c];
-  PartList_s *display_list; // 0x3c
-  u8 pad40[0x74 - 0x40];
-  u16 texture_id; // 0x74
-  u8 pad76[0x99 - 0x76];
-  u8 kind; // 0x99
-};
 
 struct PrimPacket { // 0x38
   u32 primitive_type;
@@ -9951,21 +9934,12 @@ struct Unk006f0da0Native {
   u32 stream_count;
 };
 
-struct Unk006f0da0Scene {
-  char pad0[0xc];
-  void **materials;
-  i32 material_count;
-  char pad10[0x58];
-  i32 max_portals;
-  char pad70[0x160];
-  Unk006f0da0Native *native;
-};
 
 struct Unk6f0f50Arg;
 struct Unk6f0f50Arg;
 
 // FUNCTION: LEGOBATMAN 0x006f0da0
-void FUN_006f0da0(Unk006f0da0Scene *scene) {
+void FUN_006f0da0(NUGSCN_s *scene) {
   Unk006f0da0Native *native = scene->native;
   u8 dynamic = 0;
   for (u32 i = 0; i != native->geometry_count; ++i) {
@@ -10013,7 +9987,7 @@ void FUN_006f0da0(Unk006f0da0Scene *scene) {
          g_unk00b109a8.SceneVideoResourcesPC * 4);
   memcpy(native->index_buffers, g_unk00b109a8.f_c, g_unk00b109a8.f_8 * 4);
   for (i32 m = 0; m < scene->material_count; ++m) {
-    NuMtlUpdate((numtl_s *)scene->materials[m]);
+    NuMtlUpdate((numtl_s *)scene->materials_c[m]);
   }
   NuPortalMaxDepth((NUGSCN_s *)scene, scene->max_portals);
 }
@@ -10442,10 +10416,13 @@ struct Unk006f16d0Item {
   u8 *start; // 0x24
 };
 
+struct Unk006f5070State;
 struct Unk006f1650List {
-  u8 pad0[0x14];
+  u8 pad_0[0x8 - 0x0];
+  Unk006f5070State *state; // 0x8
+  u8 pad_c[0x14 - 0xc];
   Unk006f16d0Cmd *mtl_last; // 0x14
-  u8 *dynamic_geometry;     // 0x18
+  u8 *dynamic_geometry; // 0x18
 };
 
 // FUNCTION: LEGOBATMAN 0x006f1620
@@ -13250,10 +13227,6 @@ struct RndrListState {
   u16 id20;
 };
 
-struct RndrList {
-  u8 pad0[8];
-  RndrListState *state; // 0x08
-};
 
 struct Unk006f4d60Blk {
   u32 w[8];
@@ -13267,18 +13240,19 @@ Unk_029f1920_s g_unk029f1920;
 struct PartScene_s;
 
 struct PartList_s {
-  PartScene_s *scene;
-  i32 material_id;
-  u8 pad0[0x14 - 8];
-  Unk006f16d0Cmd *mtl_last;
-  u8 *dynamic_geometry;
-  u8 pad1[0x24 - 0x1c];
-  u8 *items;
+  PartScene_s *scene; // 0x0
+  i32 material_id; // 0x4
+  RndrListState *state; // 0x8
+  u8 pad_c[0x14 - 0xc];
+  Unk006f16d0Cmd *mtl_last; // 0x14
+  u8 *dynamic_geometry; // 0x18
+  u8 pad_1c[0x24 - 0x1c];
+  u8 *items; // 0x24
 };
 
 // FUNCTION: LEGOBATMAN 0x006f4d60
 void FUN_006f4d60(PartList_s *list_in, void *global_in) {
-  RndrList *list = (RndrList *)list_in;
+  PartList_s *list = (PartList_s *)list_in;
   RndrGlobal *global = (RndrGlobal *)global_in;
   if (global == 0) {
     return;
@@ -13385,13 +13359,9 @@ struct Unk006f5070State {
   i16 f1c;
 };
 
-struct Unk006f5070List {
-  u8 pad0[8];
-  Unk006f5070State *state;
-};
 
 // FUNCTION: LEGOBATMAN 0x006f5070
-void Unk_006f5070(Unk006f5070List *list, Unk006f5070State *src) {
+void Unk_006f5070(Unk006f1650List *list, Unk006f5070State *src) {
   if (src == 0) {
     return;
   }
@@ -13810,7 +13780,7 @@ void AddParticleGroupToDisplayList(PartPacket_s *group) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006f5b20
-void FUN_006f5b20(u32 primitive_type, u32 vertex_format, PrimMtl *material) {
+void FUN_006f5b20(u32 primitive_type, u32 vertex_format, numtl_s *material) {
   PartList_s *list;
   Unk006f16d0Cursor *primitive_buffer;
   Unk006f16d0Cursor *cursor;
@@ -13824,7 +13794,7 @@ void FUN_006f5b20(u32 primitive_type, u32 vertex_format, PrimMtl *material) {
     g_NuPrim_StreamBufferPtr = &g_NuPrimVertexBufferPtr;
   }
   if (material == 0) {
-    material = ((PrimMtl *)g_unk029edb64);
+    material = ((numtl_s *)g_unk029edb64);
   }
   if (material->texture_id != 0 || material->kind == 0xa8) {
     g_NuPrim_NeedsOverbrightening = 1;
@@ -13834,7 +13804,7 @@ void FUN_006f5b20(u32 primitive_type, u32 vertex_format, PrimMtl *material) {
   ((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p =
       (u8 *)(((u32)((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p + 15) &
              ~15);
-  list = material->display_list;
+  list = material->display_list_3c;
   primitive_buffer = ((Unk006f16d0Cursor *)NuDisplayListStreamCursor);
   if (list != 0) {
     list->scene->render_flags |= 2;
@@ -13883,7 +13853,7 @@ static DLMtx g_unk009a1a30 = {{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
                                0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f}};
 
 // FUNCTION: LEGOBATMAN 0x006f5cc0
-void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, PrimMtl *material,
+void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, numtl_s *material,
                   DLMtx *world_matrix) {
   PartList_s *list;
   Unk006f16d0Cursor *primitive_buffer;
@@ -13898,7 +13868,7 @@ void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, PrimMtl *material,
     NudxFw_D3DEndCriticalSection();
     g_NuPrim_StreamBufferPtr = &g_NuPrimVertexBufferPtr;
   }
-  PrimMtl *fallback = (PrimMtl *)g_unk029de420;
+  numtl_s *fallback = (numtl_s *)g_unk029de420;
   if (material == 0) {
     material = fallback;
   }
@@ -13907,7 +13877,7 @@ void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, PrimMtl *material,
   } else {
     g_NuPrim_NeedsOverbrightening = 0;
   }
-  list = material->display_list;
+  list = material->display_list_3c;
   if (list != 0) {
     list->scene->render_flags |= 2;
     list->scene->material_used[(list->scene->render_flags >> 15) & 1]
@@ -13915,7 +13885,7 @@ void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, PrimMtl *material,
         (u8)(1 << (list->material_id % 8));
   } else {
     NuErrorUnk006e40d0("");
-    list = fallback->display_list;
+    list = fallback->display_list_3c;
   }
   FUN_006f4d60(list, &render_state);
   ((Unk006f16d0Cursor *)NuDisplayListStreamCursor)->p =
@@ -15208,8 +15178,11 @@ struct DebrisParticle { // 0x20
 };
 
 struct DebrisChunk {
-  u8 pad0[0x20];
-  DebrisParticle particles[32];
+  i8 command; // 0x0
+  u8 pad_1[0x4 - 0x1];
+  DebrisChunk *next; // 0x4
+  u8 pad_8[0x20 - 0x8];
+  DebrisParticle particles[32]; // 0x20
 };
 
 struct DebrisMaterial {
@@ -16419,10 +16392,6 @@ void GetUnk7162f0(NUCAMERA *out);
 struct DebrisChunk;
 struct DebrisMaterial;
 
-struct ParticleChunk {
-  i8 command;
-  ParticleChunk *next;
-};
 
 struct PartPacket_s;
 // GLOBAL: LEGOBATMAN 0x029dcd0c
@@ -16434,12 +16403,12 @@ void FUN_006fb1e0(void *chunks, void *header_p, DdMaterial *material, f32 time,
                   NUMTX *matrix, i32 particle_type, f32 a, f32 b, f32 c,
                   f32 near_clip) {
   DebrisPartHeader *header = (DebrisPartHeader *)header_p;
-  ParticleChunk *chunk;
-  ParticleChunk *data;
+  DebrisChunk *chunk;
+  DebrisChunk *data;
   i32 count;
   i32 done;
   i32 command;
-  ParticleChunk *next;
+  DebrisChunk *next;
   if (header == NULL) {
     NuDebrisLastHeader = NULL;
     return;
@@ -16490,8 +16459,8 @@ void FUN_006fb1e0(void *chunks, void *header_p, DdMaterial *material, f32 time,
   }
   done = 0;
   count = 0;
-  chunk = (ParticleChunk *)chunks;
-  data = (ParticleChunk *)chunks;
+  chunk = (DebrisChunk *)chunks;
+  data = (DebrisChunk *)chunks;
   while (done == 0) {
     command = (i8)chunk->command;
     next = chunk->next;

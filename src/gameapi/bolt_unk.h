@@ -5,11 +5,16 @@
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/nuvec.h"
 
+struct Unk5e9370Inner;
 typedef struct bolt_s {        // size 0x138
-  struct BoltTypeKw_s *type; // 0x0
+  union {
+    struct BoltTypeKw_s *type; // 0x0
+    u32 f0; // 0x0
+  };
   union {
     struct BoltObj_s *owner; // 0x4
     char *owner_4; // 0x4
+    Unk5e9370Inner *inner; // 0x4
   };
   NUMTX orientation; // 0x8
   NUMTX effect_orientation; // 0x48

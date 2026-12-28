@@ -761,7 +761,7 @@ struct Unk006c9a80Obj {
 // FUNCTION: LEGOBATMAN 0x006c9a50
 i32 Unk_006c9a50(void) { return 1; }
 
-struct CutUpdateInst_s;
+struct instnugcutscene_s;
 struct instnugcutscene_s;
 // GLOBAL: LEGOBATMAN 0x00ad7578
 extern volatile struct instnugcutscene_s *CutSceneLoadingInstance;

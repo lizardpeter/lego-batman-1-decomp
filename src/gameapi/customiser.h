@@ -8,7 +8,7 @@
 #include "../nu2api/nucore/nuvuvectype.h"
 
 struct nuvec_s;
-struct Unk672870Vec;
+struct Unk672870Al;
 
 enum MenuItemType {
   MENUITEM_HAT,
@@ -30,10 +30,33 @@ enum MenuItemType {
   MENUITEM_NONE
 };
 
+struct Rec00672ed0;
+struct Ent00672d90;
+struct Item00673420;
+struct Cat006111a0;
+struct Piece006111a0;
+struct Piece00612090;
+struct Unk610260Item;
+struct CustCategory611070;
 // What Configure reads; only what the methods of CustomiserInternal use.
 struct CustomiserData {
-  u8 pad_0[0x2c - 0x0];
-  void *pieces[11]; // 0x2c, by set
+  union {
+    Cat006111a0 *cats[11]; // 0x0
+    CustCategory611070 *categories[11]; // 0x0
+  };
+  union {
+    void *pieces[11]; // 0x2c, by set
+    Rec00672ed0 *t2c; // 0x2c
+    struct {
+      Ent00672d90 *t[1]; // 0x2c
+      Rec00672ed0 *t30; // 0x30
+      Rec00672ed0 *t34; // 0x34
+      Unk610260Item *items; // 0x38
+    };
+    Item00673420 *tab[11]; // 0x2c
+    Piece006111a0 *sets[11]; // 0x2c
+    Piece00612090 *sets_2c[11]; // 0x2c
+  };
   i32 counts[11]; // 0x58
   union {
     i16 ids[2]; // 0x84, the two characters
@@ -78,9 +101,9 @@ public:
   i32 MenuGetCurrentItemType(i32 character);
   void MenuUpdateTurntable(i32 character);
   char *MenuGetItemName(MenuItemType type);
-  void MenuGetCameraToItemAxes(Unk672870Vec *pos, Unk672870Vec *fwd,
-                               Unk672870Vec *right, Unk672870Vec *up);
-  void MenuDrawCurrentItemWidget(Unk672870Vec *pos, f32 value, i32 type);
+  void MenuGetCameraToItemAxes(Unk672870Al *pos, Unk672870Al *fwd,
+                               Unk672870Al *right, Unk672870Al *up);
+  void MenuDrawCurrentItemWidget(Unk672870Al *pos, f32 value, i32 type);
   void GetActiveWeirdoIndex(i32 *index, i32 *count);
   i32 GetNextMode(i32 character);
   i32 IsPieceLoaded(i32 set, i32 piece);

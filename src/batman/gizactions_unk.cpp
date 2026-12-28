@@ -581,7 +581,7 @@ void GizActions_GetNextSignalSuit(void *flow, void *box, char **params,
       name = s + NuStrLen("name=");
     }
   }
-  char *obj = FindPickupByName((PickupHolder_s *)WORLD, name);
+  char *obj = FindPickupByName((WORLDINFO_s *)WORLD, name);
   if (obj != 0) {
     char *pp[2];
     pp[0] = ((Unk00487280Player *)Player[0])

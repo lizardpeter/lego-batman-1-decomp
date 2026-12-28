@@ -177,7 +177,7 @@ inline Vec4Rot_492b00 *Vec4Rot_492b00::Rot(const Vec4Rot_492b00 *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00492b50
-inline void NUVEC4::NormaliseXYZ() { NuVec4NormInline(&x, &x); }
+inline void VUVEC4::NormaliseXYZ() { NuVec4NormInline(&x, &x); }
 
 struct Byte5Setter {
   char pad0[5];
@@ -5170,11 +5170,11 @@ void FUN_0049e860(i32 mode) {
     numtx_s *dm = NuSpecialGetDrawMtx(sp);
     f32 m[16];
     memcpy(m, dm, 64);
-    NUVEC4 *tail = (NUVEC4 *)&m[12];
-    *tail = (*(NUVEC4 *)&g_unk0093f630);
-    NUVEC4 src =
-        i == 2 ? (*(NUVEC4 *)&g_unk0093f600) : (*(NUVEC4 *)&g_unk0093f5e0);
-    NUVEC4 out;
+    VUVEC4 *tail = (VUVEC4 *)&m[12];
+    *tail = (*(VUVEC4 *)&g_unk0093f630);
+    VUVEC4 src =
+        i == 2 ? (*(VUVEC4 *)&g_unk0093f600) : (*(VUVEC4 *)&g_unk0093f5e0);
+    VUVEC4 out;
     NuVecMtxTransform((nuvec_s *)&out, (nuvec_s *)&src, (numtx_s *)m);
     ((Vec4Rot_492b00 *)&src)->Rot((Vec4Rot_492b00 *)&out);
     src.NormaliseXYZ();
@@ -5188,11 +5188,11 @@ void FUN_0049e860(i32 mode) {
                                     Unk49e860Vec4(0.1f, -0.1f, -0.65f, 1.0f)};
     NuMtxCopyInline(m, (f32 *)&vumtx_identity);
     FUN_00492720((nuvec_s *)m, yaw);
-    NUVEC4 off = *(NUVEC4 *)&offs[i];
-    NUVEC4 res;
+    VUVEC4 off = *(VUVEC4 *)&offs[i];
+    VUVEC4 res;
     NuVecMtxTransform((nuvec_s *)&res, (nuvec_s *)&off, (numtx_s *)m);
     ((Vec4Rot_492b00 *)&off)->Rot((Vec4Rot_492b00 *)&res);
-    NUVEC4 pos;
+    VUVEC4 pos;
     pos.x = dm->m30;
     pos.y = dm->m31;
     pos.z = dm->m32;
@@ -5311,9 +5311,9 @@ extern i32 g_unk00ab092c;
 extern i32 HubEpisode;
 // GLOBAL: LEGOBATMAN 0x009c917c
 extern f32 HubStatsTime;
-struct UnkMissionSysView;
+struct MISSIONSYS_s;
 struct UnkMissionSave;
-i32 Missions_NumCompleted(UnkMissionSysView *system, UnkMissionSave *save,
+i32 Missions_NumCompleted(MISSIONSYS_s *system, UnkMissionSave *save,
                           i32 complete);
 void Unk004ecb50();
 
@@ -5479,7 +5479,7 @@ void Hub_DrawPanel(WORLDINFO_s *world) {
             g_unk00ab092c != 0 ? 181 : -1, 0.0f, HubEpisodeSubtitleY,
             hub_episode_time,
             Missions_NumCompleted(
-                (UnkMissionSysView *)((MISSIONSYS *)MissionSys),
+                (MISSIONSYS_s *)((MISSIONSYS *)MissionSys),
                 (UnkMissionSave *)(((char *)Game_) + 0x7c60), 0),
             ((u8 *)((MISSIONSYS *)MissionSys))[0x1c]);
       }
@@ -5621,12 +5621,6 @@ struct HubAreaFlagsEntry {
   u8 pad0[0x7c];
   u32 flags; // 0x7c
   u8 pad80[0xbc - 0x80];
-};
-struct HubPlayerPad {
-  u8 pad0[4];
-  i32 held; // 0x04
-  u8 pad8[0x28 - 8];
-  f32 stick; // 0x28
 };
 
 struct GIZBUILDIT_s;
@@ -6207,11 +6201,11 @@ void Hub_Update(WORLDINFO_s *world) {
         }
       }
       if (open && ((HUB_IS_PLAYER(Player[0]) &&
-                    ((HubPlayerPad *)Player[0]->p112c)->held == 0 &&
-                    ((HubPlayerPad *)Player[0]->p112c)->stick == 0.0f) ||
+                    ((Unk_GameObject112c *)Player[0]->p112c)->held == 0 &&
+                    ((Unk_GameObject112c *)Player[0]->p112c)->f28 == 0.0f) ||
                    (HUB_IS_PLAYER(Player[1]) &&
-                    ((HubPlayerPad *)Player[1]->p112c)->held == 0 &&
-                    ((HubPlayerPad *)Player[1]->p112c)->stick == 0.0f))) {
+                    ((Unk_GameObject112c *)Player[1]->p112c)->held == 0 &&
+                    ((Unk_GameObject112c *)Player[1]->p112c)->f28 == 0.0f))) {
         g_unk009c912c += FRAMETIME;
       } else {
         g_unk009c912c = 0.0f;

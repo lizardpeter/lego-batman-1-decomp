@@ -482,12 +482,6 @@ void *Unk_InlineUser_006152c0(DOOR_s *a, DOOR_s *b) {
   return Door_UnplayedCutScene(b);
 }
 
-// 0x2e90 bytes per entry; only the completion flag byte is evidenced.
-struct Unk009ca958 {
-  u8 pad0000[0x2800];
-  u8 flags2800; // 0x2800, bit 0 = completed
-  u8 pad2801[0x2e90 - 0x2801];
-};
 
 // GLOBAL: LEGOBATMAN 0x009ca958
 extern LEVELPROGRESS *LevelProgressData;
@@ -503,7 +497,7 @@ i32 Door_DestinationLevel(DOOR_s *door) {
         LDataList[door->level_f2].area_index ==
             LDataList[door->level].area_index &&
         LDataList[door->level].area_level_index != -1 &&
-        (((Unk009ca958 *)
+        (((LEVELPROGRESS_s *)
               LevelProgressData)[LDataList[door->level].area_level_index]
              .flags2800 &
          1))

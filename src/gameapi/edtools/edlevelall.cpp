@@ -1528,7 +1528,7 @@ void NuMtxSetRotateXYZVU0(NUMTX *m, NUANGVEC *angles);
 
 // FUNCTION: LEGOBATMAN 0x00796c30
 void Unk00796c30(NUVEC *a, NUVEC *b, NUVEC *c, i32 *colour) {
-  FUN_006f5cc0(0xc, 5, (PrimMtl *)EdDrawMtl[0], (DLMtx *)NewMtx);
+  FUN_006f5cc0(0xc, 5, (numtl_s *)EdDrawMtl[0], (DLMtx *)NewMtx);
   u32 vertex_colour = 0xffff0000;
   if (colour != NULL) {
     vertex_colour = *colour;
@@ -1547,7 +1547,7 @@ void Unk00796c30(NUVEC *a, NUVEC *b, NUVEC *c, i32 *colour) {
 void EdDrawPolyTri(NUVEC *a, NUVEC *b, NUVEC *c, i32 colour) {
   i32 vertex_colour = colour;
   if (NewPrim == EDDRAW_PRIM_PENDING) {
-    FUN_006f5cc0(0xc, 5, (PrimMtl *)EdDrawMtl[NewMtl], (DLMtx *)NewMtx);
+    FUN_006f5cc0(0xc, 5, (numtl_s *)EdDrawMtl[NewMtl], (DLMtx *)NewMtx);
     NewPrim = EDDRAW_PRIM_TRIANGLES;
   }
   NuPrim2DAddCLR(vertex_colour);
@@ -2094,7 +2094,7 @@ void Unk00796d40(NUVEC *a, NUVEC *b, i32 colour);
 void Unk00796d40(NUVEC *a, NUVEC *b, i32 colour) {
   if (Unk796a50(a) && Unk796a50(b)) {
     if (NewPrim == EDDRAW_PRIM_PENDING) {
-      FUN_006f5cc0(0xe, 5, (PrimMtl *)EdDrawMtl[NewMtl], (DLMtx *)NewMtx);
+      FUN_006f5cc0(0xe, 5, (numtl_s *)EdDrawMtl[NewMtl], (DLMtx *)NewMtx);
       NewPrim = EDDRAW_PRIM_LINES;
     }
     NuPrim2DAddCLR(colour);

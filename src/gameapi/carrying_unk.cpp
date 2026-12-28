@@ -59,14 +59,6 @@ struct Unk645490Tech {
   char pad1[0x122 - 0xa4];
   u8 b122;
 };
-struct Unk645490Obj {
-  char pad0[0x9bc];
-  Unk645490Tech *tech;
-  char pad1[0x9db - 0x9c0];
-  char b9db;
-  char pad2[0x9e4 - 0x9dc];
-  u32 f9e4;
-};
 
 // Stand-in for 0x00642b70 (lives in unk_00642690.cpp): gives SuperCarry_Release
 // its register convention.
@@ -98,12 +90,12 @@ found:
 }
 
 // FUNCTION: LEGOBATMAN 0x00645490
-void SuperCarry_Release(Unk645490Obj *o) {
+void SuperCarry_Release(GameObject_s *o) {
   if (LEGOCONTEXT_SUPERCARRY != -1) {
     if (o->b9db == LEGOCONTEXT_SUPERCARRY) {
       Unk645490Tech *t = o->tech;
       if (t != 0 && (t->b122 & 1) && (t->fa0 & 0x50800000) == 0 &&
-          (o->f9e4 & 0x20000000) == 0) {
+          (o->flags9e4 & 0x20000000) == 0) {
         FUN_00642b70(o);
         FUN_00643ec0((char *)o, 1);
         o->b9db = (char)0xff;
@@ -747,7 +739,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
     if (OF(object, CarryFlags1fc, 0x1fc).active_player) {
       GameObjectSetCanUse(object, 0, 8, 0, 0.5f);
     } else if (object->use_action != 8) {
-      SuperCarry_Release((Unk645490Obj *)object);
+      SuperCarry_Release((GameObject_s *)object);
       return;
     }
     if (g_unk00ad10bc != 0 &&
@@ -924,7 +916,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
           }
           if (put_down && g_unk00ad10a4 == 0 && object->f21c != 2000000.0f &&
               object->lower_position.y - object->f21c < 0.1f &&
-              FUN_0062b910((Unk62acf0World *)world, (Unk62b910Obj *)object) ==
+              FUN_0062b910((Unk62acf0World *)world, (GameObject_s *)object) ==
                   0) {
             if (LEGOACT_SUPERCARRY_PUTDOWN != -1 &&
                 HAS_ANIM(object, LEGOACT_SUPERCARRY_PUTDOWN)) {
@@ -1266,6 +1258,7 @@ void Unk_InlineUser_carrying_unk(f32 *v, f32 a, i32 i) {
 
 #include "../batman/leveldata_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "area_unk.h"
 #include <stddef.h>
 
 extern "C" void NuRndrEndReflectionRender(void);
@@ -1383,11 +1376,6 @@ void CharacterMiniKits_Load(MiniKitCollection00647430 *collection, char *world,
   }
 }
 
-struct AreaData006477f0 {
-  char pad0[0x7c];
-  u32 flags;
-  char pad1[0xbc - 0x80];
-};
 struct AREADATA_s;
 extern AREADATA_s *ADataList;
 extern int AREACOUNT;
@@ -1447,7 +1435,7 @@ void CollectAllMiniKits(AREASAVE_s *save, u8 *count) {
     if (count != NULL)
       *count = 0;
     for (i32 i = 0; i < AREACOUNT; i++) {
-      if (((AreaData006477f0 *)ADataList)[i].flags & 0x10) {
+      if (((AREADATA_s *)ADataList)[i].flags & 0x10) {
         save[i].minikit_complete = 1;
         save[i].pad_0x4[1] = 10;
         if (count != NULL) {
@@ -1470,7 +1458,7 @@ int AllMiniKitsDone(char *p, u32 mask) {
   }
   u32 m = mask | 0x10;
   for (int i = 0; i < AREACOUNT; i++) {
-    if ((m & ((AreaData006477f0 *)ADataList)[i].flags) == m &&
+    if ((m & ((AREADATA_s *)ADataList)[i].flags) == m &&
         p[6 + i * 12] == 0) {
       return 0;
     }
@@ -1674,11 +1662,6 @@ void FUN_00647eb0(void) {
 // FUNCTION: LEGOBATMAN 0x00647f60
 i32 FUN_00647f60(void) { return (WORLD->current_level->flags >> 25) & 1; }
 
-struct Unk00647f80Save {
-  char pad0[5];
-  u8 count5;
-  char pad6[6];
-};
 struct Unk00647f80Rec {
   char name[8];
   i16 idx;
@@ -1699,11 +1682,11 @@ Unk_00ad10e0_s g_unk00ad10e0;
 
 // FUNCTION: LEGOBATMAN 0x00647f80
 void FUN_00647f80(i32 idx) {
-  if (idx != -1 && ((Unk00647f80Save *)Game_AreaSave) != 0 &&
+  if (idx != -1 && ((AREASAVE_s *)Game_AreaSave) != 0 &&
       ((Unk00647f80Entry *)g_unk00aca8fc) != 0) {
     for (i32 i = 0; i < g_unk00aca428; i++) {
-      if (((Unk00647f80Save *)Game_AreaSave)[idx].count5 < 10)
-        ((Unk00647f80Save *)Game_AreaSave)[idx].count5++;
+      if (((AREASAVE_s *)Game_AreaSave)[idx].minikit_count < 10)
+        ((AREASAVE_s *)Game_AreaSave)[idx].minikit_count++;
       i32 k = ((Unk00647f80Rec *)((SC_MINI *)&g_unk00ad10e0))[i].idx;
       if (((Unk00647f80Entry *)g_unk00aca8fc)[k].n < 10) {
         NuStrCpy(((Unk00647f80Entry *)g_unk00aca8fc)[k].names +

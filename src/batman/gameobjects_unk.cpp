@@ -53,7 +53,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 static void NuVecSubInline(f32 *out, f32 *a, f32 *b);
 
 // FUNCTION: LEGOBATMAN 0x004a3570
-inline NUVEC4::NUVEC4(const nuvec_s &v) {
+inline VUVEC4::VUVEC4(const nuvec_s &v) {
   f32 vy = v.y;
   f32 vz = v.z;
   x = v.x;
@@ -63,11 +63,11 @@ inline NUVEC4::NUVEC4(const nuvec_s &v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004a35b0
-inline f32 NUVEC4::Length() const { return NuFsqrt(x * x + y * y + z * z); }
+inline f32 VUVEC4::Length() const { return NuFsqrt(x * x + y * y + z * z); }
 
 // FUNCTION: LEGOBATMAN 0x004a35f0
-inline NUVEC4 NUVEC4::operator-(const NUVEC4 &o) const {
-  NUVEC4 out;
+inline VUVEC4 VUVEC4::operator-(const VUVEC4 &o) const {
+  VUVEC4 out;
   out.x = x - o.x;
   out.y = y - o.y;
   out.z = z - o.z;
@@ -423,20 +423,21 @@ struct Tab_004a3fc0 {
 };
 
 struct Obj_004a3fc0 {
-  char pad0[0x50];
-  Tab_004a3fc0 *tab;
-  Mid_004a3fc0 *mid;
-  char pad1[4];
-  f32 f5c;
-  char pad2[4];
-  f32 f64;
-  char pad3[0x194 - 0x68];
-  f32 f194;
-  char pad4[0xbc8 - 0x198];
+  char pad0[0x50]; // 0x0
+  Tab_004a3fc0 *tab; // 0x50
+  Mid_004a3fc0 *mid; // 0x54
+  i16 s58; // 0x58
+  u8 pad_5a[0x5c - 0x5a];
+  f32 f5c; // 0x5c
+  u8 pad_60[0x64 - 0x60];
+  f32 f64; // 0x64
+  u8 pad_68[0x194 - 0x68];
+  f32 f194; // 0x194
+  u8 pad_198[0xbc8 - 0x198];
   struct {
     nuvec_s v;
     char pad[0x40 - 12];
-  } slots[1];
+  } slots[1]; // 0xbc8
 };
 
 struct GameObject_s;
@@ -550,7 +551,7 @@ struct AISYS_s;
 struct WORLDINFO_s;
 struct Ai446990Sys;
 struct Unk486120View;
-struct Obj0040f450;
+struct GameObject_s;
 struct Unk0062bf20;
 void Unk0062bf20_Init(Unk0062bf20 *p);
 void SetWeaponIn(struct GameObject_s *object);
@@ -742,9 +743,9 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
       FUN_0041e4f0((char *)source);
       source->ai_controlled = destination_ai;
       destination->ai_controlled = source_ai;
-      FUN_004c6fa0((Unk4c6fa0Obj *)source, 0);
+      FUN_004c6fa0((Unk4c6980Obj *)source, 0);
       ReleaseBuildIt((GameObject_s *)source, 0);
-      ReleasePush((Unk659fb0Obj *)source);
+      ReleasePush((Unk659d40Obj *)source);
       Player_ResetContexts((GameObject_s *)source);
       if ((source->flags140c & 0x100) == 0) {
         SetWeaponIn((GameObject_s *)source);
@@ -843,10 +844,6 @@ struct Obj_004a4040 {
   char pad2[0x1158 - 0x24a];
   Obj_004a3fc0 *p1158;
 };
-struct Obj_004a4040Src {
-  char pad0[0x58];
-  i16 s58;
-};
 
 // FUNCTION: LEGOBATMAN 0x004a4040
 static void FUN_004a4040(nuvec_s *v, Obj_004a4040 *o) {
@@ -858,9 +855,9 @@ static void FUN_004a4040(nuvec_s *v, Obj_004a4040 *o) {
     }
     o->s244 = 0;
     o->s248 = 0;
-    o->s246 = ((Obj_004a4040Src *)o->p1158)->s58;
-    o->s58 = ((Obj_004a4040Src *)o->p1158)->s58;
-    o->s5a = ((Obj_004a4040Src *)o->p1158)->s58;
+    o->s246 = ((Obj_004a3fc0 *)o->p1158)->s58;
+    o->s58 = ((Obj_004a3fc0 *)o->p1158)->s58;
+    o->s5a = ((Obj_004a3fc0 *)o->p1158)->s58;
     NuMtxSetTranslation((numtx_s *)o->mtx, &o->v5c);
     NuMtxPreRotateY((numtx_s *)o->mtx, (u16)o->s246);
   }
@@ -1064,7 +1061,7 @@ void ReleaseTakeOver(GameObject_s *obj, i32 a) {
       Locator004a40f0 *loc = (Locator004a40f0 *)AIPathFindLocator(
           ((World004a40f0 *)WORLD)->ai_sys, name);
       if (loc != NULL) {
-        NUVEC4 delta = NUVEC4(loc->pos) - NUVEC4(rider->pos);
+        VUVEC4 delta = VUVEC4(loc->pos) - VUVEC4(rider->pos);
         f32 dist = delta.Length();
         if (best == NULL || best_dist > dist) {
           best_dist = dist;
@@ -1104,9 +1101,9 @@ void SetWeaponIn(struct GameObject_s *object);
 
 // FUNCTION: LEGOBATMAN 0x004a4750
 i32 TakeOverStart_004a4750(char *obj, char *other, i32 blend, i32) {
-  FUN_004c6fa0((Unk4c6fa0Obj *)obj, 0);
+  FUN_004c6fa0((Unk4c6980Obj *)obj, 0);
   ReleaseBuildIt((GameObject_s *)obj, 0);
-  ReleasePush((Unk659fb0Obj *)obj);
+  ReleasePush((Unk659d40Obj *)obj);
   Player_ResetContexts((GameObject_s *)obj);
   if ((*(u32 *)(obj + 0x140c) & 0x100) == 0) {
     SetWeaponIn((GameObject_s *)obj);

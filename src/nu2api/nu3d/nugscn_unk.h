@@ -25,11 +25,15 @@ typedef struct nugscn_instance_bounds_s { // size 0x20
   NUVEC4 extent;                          // 0x10
 } NUGSCN_INSTANCE_BOUNDS;
 
+struct Unk006f0da0Native;
 typedef struct NUGSCN_s {                                    // size 0x20c
   i32 *texture_ids; // 0x0
   i32 texture_count; // 0x4
   struct nutexdim_s **textures; // 0x8
-  struct numtl_s **materials; // 0xc
+  union {
+    struct numtl_s **materials; // 0xc
+    void **materials_c; // 0xc
+  };
   i32 material_count; // 0x10
   i32 num_objects; // 0x14
   struct nugobj_s **objects; // 0x18
@@ -82,7 +86,10 @@ typedef struct NUGSCN_s {                                    // size 0x20c
   u8 pad_15c[0x168 - 0x15c];
   i32 character_version_selector; // 0x168
   u8 pad_16c[0x1d0 - 0x16c];
-  struct SCENE_FIXUP_NATIVE *native_scene; // 0x1d0
+  union {
+    struct SCENE_FIXUP_NATIVE *native_scene; // 0x1d0
+    Unk006f0da0Native *native; // 0x1d0
+  };
   struct {                                       // size 0xc
     u8 *data;                                    // 0x1d4
     u32 size;                                    // 0x1d8

@@ -55,22 +55,37 @@ struct LEVELSFXENTRY_s {
 };
 #include "../batman/leveldata_unk.h"
 
+struct AISYS_s;
+struct GIZMOSYS_s;
+struct nugscn_s;
+struct PlrA;
+struct PlrB;
 typedef struct WORLDINFO_s {
-  u8 pad0[0x100];
-  variptr_u buf100;    // 0x100
-  variptr_u buf104;    // 0x104
+  u8 pad0[0x100]; // 0x0
+  variptr_u buf100; // 0x100
+  variptr_u buf104; // 0x104
   variptr_u bufEnd108; // 0x108
-  u8 pad10c[0x12c - 0x10c];
-  LEVELDATA_s *current_level; // 0x12c
-  u8 pad130[0x29cc - 0x130];
+  u8 pad_10c[0x12c - 0x10c];
+  union {
+    LEVELDATA_s *current_level; // 0x12c
+    PlrB *b; // 0x12c
+  };
+  PlrA *a; // 0x130
+  u8 pad_134[0x140 - 0x134];
+  nugscn_s *scene; // 0x140
+  u8 pad_144[0x29cc - 0x144];
   struct SOCKSYS_s *sock_sys; // 0x29cc
-  u8 pad29d0[0x4824 - 0x29d0];
+  u8 pad_29d0[0x2b0c - 0x29d0];
+  GIZMOSYS_s *gizmo_sys; // 0x2b0c
+  u8 pad_2b10[0x2bf8 - 0x2b10];
+  AISYS_s *ai_sys; // 0x2bf8
+  u8 pad_2bfc[0x4824 - 0x2bfc];
   LEVELSFXENTRY_s level_sfx[64]; // 0x4824
-  i32 level_sfx_count;           // 0x4c24
-  u8 pad4c28[0x51ec - 0x4c28];
+  i32 level_sfx_count; // 0x4c24
+  u8 pad_4c28[0x51ec - 0x4c28];
   struct TECHNO_s *technos; // 0x51ec
-  i32 ntechnos;             // 0x51f0
-  u8 pad51f4[0x53c8 - 0x51f4];
+  i32 ntechnos; // 0x51f0
+  u8 pad_51f4[0x53c8 - 0x51f4];
 } WORLDINFO;
 // GLOBAL: LEGOBATMAN 0x00ab39e8
 extern WORLDINFO_s WorldInfo[2];
@@ -289,31 +304,37 @@ static f32 NuCosApprox(i32 angle);
 struct GruntCharacterData_s;
 
 typedef struct GameObject_s {
-  unsigned char pad0[0x54];
-  GruntCharacterData_s *character; // 0x54
-  unsigned char pad58[0x80 - 0x58];
+  unsigned char pad0[0x54]; // 0x0
+  union {
+    GruntCharacterData_s *character; // 0x54
+    struct {
+    u8 p[4];
+    u32 model_flags;
+  } *character_data; // 0x54
+  };
+  u8 pad_58[0x80 - 0x58];
   nuvec_s pos80; // 0x80
-  unsigned char pad8c[0x19c - 0x8c];
+  u8 pad_8c[0x19c - 0x8c];
   nuvec_s lower_position; // 0x19c
-  unsigned char pad1a8[0x1fc - 0x1a8];
+  u8 pad_1a8[0x1fc - 0x1a8];
   u8 flags_low; // 0x1fc
-  unsigned char pad1fd[0x252 - 0x1fd];
-  u8 is_underwater;    // 0x252
+  u8 pad_1fd[0x252 - 0x1fd];
+  u8 is_underwater; // 0x252
   u8 intersects_water; // 0x253
-  u8 b254;             // 0x254
-  unsigned char pad255[0x257 - 0x255];
+  u8 b254; // 0x254
+  u8 pad_255[0x257 - 0x255];
   u8 b257; // 0x257
-  unsigned char pad258[0x871 - 0x258];
+  u8 pad_258[0x871 - 0x258];
   char sock_id; // 0x871
-  unsigned char pad872[0x896 - 0x872];
+  u8 pad_872[0x896 - 0x872];
   u16 yrot; // 0x896
-  unsigned char pad898[0x9db - 0x898];
+  u8 pad_898[0x9db - 0x898];
   char b9db; // 0x9db
-  unsigned char pad9dc[0x112c - 0x9dc];
+  u8 pad_9dc[0x112c - 0x9dc];
   GAMEPAD_s *pad_gamepad; // 0x112c
-  unsigned char pad1130[0x140c - 0x1130];
+  u8 pad_1130[0x140c - 0x1130];
   u32 flags140c; // 0x140c
-  unsigned char pad1410[0x1414 - 0x1410];
+  u8 pad_1410[0x1414 - 0x1410];
   u32 flags1414; // 0x1414
 } GameObject_s;
 
@@ -650,19 +671,10 @@ void EngineNoiseCode(Unk59f6d0Obj *obj, i32 flag, i32 amount) {
   }
 }
 
-struct PlayJumpObj {
-  u8 pad0[0x54 - 0];
-  struct {
-    u8 p[4];
-    u32 model_flags;
-  } *character_data;
-  u8 pad58[0x19c - 0x58];
-  nuvec_s lower_position;
-};
 
 // FUNCTION: LEGOBATMAN 0x0059f8d0
 void PlayJumpSfx(GameObject_s *object_, i32 type) {
-  PlayJumpObj *object = (PlayJumpObj *)object_;
+  GameObject_s *object = (GameObject_s *)object_;
   i32 sfx;
   const u32 flags = object->character_data->model_flags;
   if ((flags & 0x40) != 0) {
@@ -1553,16 +1565,11 @@ struct PlrB {
   char pad0[0x64];
   u32 flags64;
 };
-struct PlrView {
-  char pad0[0x12c];
-  PlrB *b;
-  PlrA *a;
-};
 i32 GetMenuID();
 void PauseGame(i32 pad_index);
 
 // FUNCTION: LEGOBATMAN 0x005a3160
-void FUN_005a3160(i32 pad, PlrView *plr) {
+void FUN_005a3160(i32 pad, WORLDINFO_s *plr) {
   if (Paused != 0)
     return;
   i32 menu = GetMenuID();
@@ -1593,10 +1600,6 @@ void FUN_005a3160(i32 pad, PlrView *plr) {
   PauseGame(pad);
 }
 
-struct PadPlayerView {
-  u8 pad0[0x1fc];
-  u8 flags1fc;
-};
 // GLOBAL: LEGOBATMAN 0x00ab3988
 i32 PLAYERCOUNT;
 struct LEVELDATA_s;
@@ -1650,7 +1653,7 @@ i32 ReadPad(i32 port) {
     mode = 1;
     if (port < PLAYERCOUNT && Player[port] != 0) {
       mode = 2;
-      if ((((PadPlayerView *)Player[port])->flags1fc & 0x80) == 0) {
+      if ((((GameObject_s *)Player[port])->flags_low & 0x80) == 0) {
         mode = 3;
       }
     }
@@ -1839,7 +1842,7 @@ void DoInput(WORLDINFO_s *world) {
     if (input[index] == 0 || input[index] == 1) {
       if (player != 0 && (player->flags1fc & 0x80) &&
           (MiniCutCam == 0 || MiniCutCam == 3)) {
-        FUN_005a3160(index, (PlrView *)world);
+        FUN_005a3160(index, (WORLDINFO_s *)world);
       }
       continue;
     }
@@ -1973,14 +1976,6 @@ struct TechnoTarget_s {
   u8 special[0xc];        // 0xac
   void *controlled;       // 0xb8
 };
-struct TechnoWorld_s {
-  u8 pad0[0x140];
-  nugscn_s *scene; // 0x140
-  u8 pad144[0x2b0c - 0x144];
-  GIZMOSYS_s *gizmo_sys; // 0x2b0c
-  u8 pad2b10[0x2bf8 - 0x2b10];
-  AISYS_s *ai_sys; // 0x2bf8
-};
 
 // FUNCTION: LEGOBATMAN 0x005a65a0
 void *Technos_FindTgt(TechnoTarget_s *techno) {
@@ -1991,7 +1986,7 @@ void *Technos_FindTgt(TechnoTarget_s *techno) {
     return techno->controlled;
   switch (techno->target_mode) {
   case 1:
-    techno->controlled = GetNamedGameObject(((TechnoWorld_s *)WORLD)->ai_sys,
+    techno->controlled = GetNamedGameObject(((WORLDINFO_s *)WORLD)->ai_sys,
                                             techno->target_name);
     if (techno->controlled == 0) {
       techno->target_mode = 0;
@@ -2001,7 +1996,7 @@ void *Technos_FindTgt(TechnoTarget_s *techno) {
     return techno->controlled;
   case 2:
     techno->controlled = techno->special;
-    if (NuSpecialFind(((TechnoWorld_s *)WORLD)->scene,
+    if (NuSpecialFind(((WORLDINFO_s *)WORLD)->scene,
                       (nuhspecial_s *)techno->special, techno->target_name,
                       0) == 0) {
       techno->controlled = 0;
@@ -2011,7 +2006,7 @@ void *Technos_FindTgt(TechnoTarget_s *techno) {
     }
     return techno->controlled;
   case 3:
-    techno->controlled = GizmoFindByName(((TechnoWorld_s *)WORLD)->gizmo_sys,
+    techno->controlled = GizmoFindByName(((WORLDINFO_s *)WORLD)->gizmo_sys,
                                          -1, techno->target_name);
     if (techno->controlled == 0) {
       techno->target_mode = 0;
@@ -2020,13 +2015,13 @@ void *Technos_FindTgt(TechnoTarget_s *techno) {
     }
     return techno->controlled;
   case 0:
-    target = GetNamedGameObject(((TechnoWorld_s *)WORLD)->ai_sys,
+    target = GetNamedGameObject(((WORLDINFO_s *)WORLD)->ai_sys,
                                 techno->target_name);
     if (target == 0) {
-      target = GizmoFindByName(((TechnoWorld_s *)WORLD)->gizmo_sys, -1,
+      target = GizmoFindByName(((WORLDINFO_s *)WORLD)->gizmo_sys, -1,
                                techno->target_name);
       if (target == 0) {
-        if (NuSpecialFind(((TechnoWorld_s *)WORLD)->scene,
+        if (NuSpecialFind(((WORLDINFO_s *)WORLD)->scene,
                           (nuhspecial_s *)techno->special, techno->target_name,
                           0) == 0) {
           techno->target_mode = 0;

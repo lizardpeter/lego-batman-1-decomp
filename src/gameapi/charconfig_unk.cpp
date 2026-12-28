@@ -18,6 +18,7 @@
 #include "characters_unk_api.h"
 #include "playeritems_unk_api.h"
 #include "utilities_unk_api.h"
+#include "apiobject_unk_types.h"
 
 typedef struct HEADLIGHT_s {
   unsigned char pad0[8];
@@ -39,153 +40,156 @@ typedef struct CCLAYER_s {
 } CCLAYER;
 
 typedef struct CHARCONFIG_RUNTIME_s {
-  void *layer_fn;  // 0x00
-  CCLAYER *layers; // 0x04
-  unsigned char pad8[0x20 - 8];
-  f32 wheel_front_x;         // 0x20
-  f32 wheel_front_z;         // 0x24
-  f32 wheel_back_x;          // 0x28
-  f32 wheel_back_z;          // 0x2c
-  i8 awkward_locator[4];     // 0x30
-  u8 awkward_type[4];        // 0x34
-  f32 awkward_radius[3];     // 0x38, slot 3 overlaps headlights[0]
+  void *layer_fn; // 0x0
+  CCLAYER *layers; // 0x4
+  i8 *layer_lookup; // 0x8
+  char *names; // 0xc
+  i32 name_count; // 0x10
+  u8 pad_14[0x20 - 0x14];
+  f32 wheel_front_x; // 0x20
+  f32 wheel_front_z; // 0x24
+  f32 wheel_back_x; // 0x28
+  f32 wheel_back_z; // 0x2c
+  i8 awkward_locator[4]; // 0x30
+  u8 awkward_type[4]; // 0x34
+  f32 awkward_radius[3]; // 0x38, slot 3 overlaps headlights[0]
   HEADLIGHT_s headlights[2]; // 0x44
-  unsigned char pad9c[0xa0 - 0x9c];
-  f32 stop_speed;       // 0xa0
-  f32 idle_speed;       // 0xa4
-  f32 tiptoe_speed;     // 0xa8
-  f32 walk_speed;       // 0xac
-  f32 run_speed;        // 0xb0
+  u8 pad_9c[0xa0 - 0x9c];
+  f32 stop_speed; // 0xa0
+  f32 idle_speed; // 0xa4
+  f32 tiptoe_speed; // 0xa8
+  f32 walk_speed; // 0xac
+  f32 run_speed; // 0xb0
   f32 backwards_factor; // 0xb4
-  f32 air_gravity;      // 0xb8
-  f32 hover_height;     // 0xbc
-  f32 jump_speed;       // 0xc0
-  unsigned char padc4[0xcc - 0xc4];
+  f32 air_gravity; // 0xb8
+  f32 hover_height; // 0xbc
+  f32 jump_speed; // 0xc0
+  u8 pad_c4[0xcc - 0xc4];
   f32 jump_2_speed; // 0xcc
-  unsigned char padd0[0xd8 - 0xd0];
+  u8 pad_d0[0xd8 - 0xd0];
   f32 acceleration; // 0xd8
-  f32 hover_time;   // 0xdc
-  unsigned char pade0[0xe4 - 0xe0];
-  f32 maxheadturn;           // 0xe4
-  f32 maxheadtilt;           // 0xe8
-  f32 headrotrate;           // 0xec
-  f32 cloak_up_angle;        // 0xf0
-  f32 cloak_down_angle;      // 0xf4
-  f32 viewrange;             // 0xf8
-  f32 heardistance;          // 0xfc
-  f32 max_viewheight;        // 0x100
-  f32 min_viewheight;        // 0x104
-  f32 turn_rate_1;           // 0x108
-  f32 turn_rate_2;           // 0x10c
-  f32 speed_up_time;         // 0x110
-  f32 slow_down_time;        // 0x114
+  f32 hover_time; // 0xdc
+  u8 pad_e0[0xe4 - 0xe0];
+  f32 maxheadturn; // 0xe4
+  f32 maxheadtilt; // 0xe8
+  f32 headrotrate; // 0xec
+  f32 cloak_up_angle; // 0xf0
+  f32 cloak_down_angle; // 0xf4
+  f32 viewrange; // 0xf8
+  f32 heardistance; // 0xfc
+  f32 max_viewheight; // 0x100
+  f32 min_viewheight; // 0x104
+  f32 turn_rate_1; // 0x108
+  f32 turn_rate_2; // 0x10c
+  f32 speed_up_time; // 0x110
+  f32 slow_down_time; // 0x114
   f32 jump_move_speed_scale; // 0x118
-  f32 loop_height;           // 0x11c
-  f32 blobshadow_size;       // 0x120
-  f32 weight;                // 0x124
-  f32 stun_die_chance;       // 0x128
-  f32 die_air_punch_chance;  // 0x12c
-  f32 banking;               // 0x130
-  f32 banking2;              // 0x134
-  f32 thrust_draw_scale;     // 0x138
-  u32 gcdata_flags;          // 0x13c
-  unsigned char pad140[0x144 - 0x140];
-  u32 flags144;              // 0x144
-  u32 flags148;              // 0x148
-  u32 flags;                 // 0x14c
-  u32 flags150;              // 0x150
-  u32 layer_mask_special;    // 0x154
-  u32 layer_mask;            // 0x158
-  u32 layer_mask_medium;     // 0x15c
-  u32 layer_mask_low;        // 0x160
-  u32 layer_mask_dead;       // 0x164
-  u32 ride_layers_off;       // 0x168
-  f32 mediumres_swapdist;    // 0x16c
-  f32 lowres_swapdist;       // 0x170
-  u32 shadow_locators;       // 0x174, bit per locator
-  u32 thrust_locators;       // 0x178
-  u32 splat_locators;        // 0x17c
+  f32 loop_height; // 0x11c
+  f32 blobshadow_size; // 0x120
+  f32 weight; // 0x124
+  f32 stun_die_chance; // 0x128
+  f32 die_air_punch_chance; // 0x12c
+  f32 banking; // 0x130
+  f32 banking2; // 0x134
+  f32 thrust_draw_scale; // 0x138
+  u32 gcdata_flags; // 0x13c
+  u8 pad_140[0x144 - 0x140];
+  u32 flags144; // 0x144
+  u32 flags148; // 0x148
+  u32 flags; // 0x14c
+  u32 flags150; // 0x150
+  u32 layer_mask_special; // 0x154
+  u32 layer_mask; // 0x158
+  u32 layer_mask_medium; // 0x15c
+  u32 layer_mask_low; // 0x160
+  u32 layer_mask_dead; // 0x164
+  u32 ride_layers_off; // 0x168
+  f32 mediumres_swapdist; // 0x16c
+  f32 lowres_swapdist; // 0x170
+  u32 shadow_locators; // 0x174, bit per locator
+  u32 thrust_locators; // 0x178
+  u32 splat_locators; // 0x17c
   f32 ai_update_distance[4]; // 0x180
-  u8 ai_update_interval[4];  // 0x190
-  i16 sfx_misc[6];           // 0x194
-  i16 sfx_die;               // 0x1a0
-  i16 sfx_hurt;              // 0x1a2
-  i16 sfx_doomed;            // 0x1a4
-  i16 sfx_grunt;             // 0x1a6
-  i16 sfx_engine;            // 0x1a8
-  i16 sfx_shoot;             // 0x1aa
-  i16 sfx_footstep;          // 0x1ac
-  i16 sfx_chatter;           // 0x1ae
-  i16 sfx_sabre;             // 0x1b0
-  i16 sfx_punch;             // 0x1b2
-  i16 sfx_punch_hit;         // 0x1b4
-  i16 sfx_beepbeep;          // 0x1b6
-  i16 sfx_phobia;            // 0x1b8
-  i16 sfx_land_normal;       // 0x1ba
-  i16 sfx_land_lunge;        // 0x1bc
-  i16 sfx_land_slam;         // 0x1be
-  i16 sfx_land_combatroll;   // 0x1c0
-  i16 sfx_siren;             // 0x1c2
-  i16 bolt_type;             // 0x1c4
-  i16 bolt_type_2;           // 0x1c6
-  unsigned char pad1c8[0x1ca - 0x1c8];
-  i16 weapon_model;           // 0x1ca
-  i16 default_items[5];       // 0x1cc
-  i16 rider_action;           // 0x1d6
-  i16 coin_value;             // 0x1d8
-  u8 blobshadow_alpha;        // 0x1da
-  i8 grapple_gun_locator;     // 0x1db
-  i8 defined_locators[0x10];  // 0x1dc
-  i8 weapon_locator[4];       // 0x1ec
+  u8 ai_update_interval[4]; // 0x190
+  i16 sfx_misc[6]; // 0x194
+  i16 sfx_die; // 0x1a0
+  i16 sfx_hurt; // 0x1a2
+  i16 sfx_doomed; // 0x1a4
+  i16 sfx_grunt; // 0x1a6
+  i16 sfx_engine; // 0x1a8
+  i16 sfx_shoot; // 0x1aa
+  i16 sfx_footstep; // 0x1ac
+  i16 sfx_chatter; // 0x1ae
+  i16 sfx_sabre; // 0x1b0
+  i16 sfx_punch; // 0x1b2
+  i16 sfx_punch_hit; // 0x1b4
+  i16 sfx_beepbeep; // 0x1b6
+  i16 sfx_phobia; // 0x1b8
+  i16 sfx_land_normal; // 0x1ba
+  i16 sfx_land_lunge; // 0x1bc
+  i16 sfx_land_slam; // 0x1be
+  i16 sfx_land_combatroll; // 0x1c0
+  i16 sfx_siren; // 0x1c2
+  i16 bolt_type; // 0x1c4
+  i16 bolt_type_2; // 0x1c6
+  u8 pad_1c8[0x1ca - 0x1c8];
+  i16 weapon_model; // 0x1ca
+  i16 default_items[5]; // 0x1cc
+  i16 rider_action; // 0x1d6
+  i16 coin_value; // 0x1d8
+  u8 blobshadow_alpha; // 0x1da
+  i8 grapple_gun_locator; // 0x1db
+  i8 defined_locators[0x10]; // 0x1dc
+  i8 weapon_locator[4]; // 0x1ec
   i8 weapon_shoot_locator[4]; // 0x1f0
-  i8 streak_col[4];           // 0x1f4
-  i8 streak_joints[4][2];     // 0x1f8
-  u8 streak_time[4];          // 0x200
-  i8 hose_locators[4];        // 0x204
-  i8 hand_locators[2];        // 0x208
-  i8 grapple_locator[2];      // 0x20a
-  i8 pivot_locator_1;         // 0x20c
-  i8 pivot_locator_2;         // 0x20d
-  i8 backpack_locators[2];    // 0x20e
-  i8 debris_locators[2];      // 0x210
-  i8 rocket_locator;          // 0x212
-  i8 shield_locator;          // 0x213
-  i8 head_locator;            // 0x214
-  i8 collision_locator;       // 0x215
-  i8 thingy_locator;          // 0x216
-  i8 helmet_locator;          // 0x217
-  i8 hat_locator;             // 0x218
-  i8 throw_locator;           // 0x219
-  i8 ride_locator;            // 0x21a
-  i8 poo_locator;             // 0x21b
-  i8 boost_locator;           // 0x21c
-  i8 head_joint;              // 0x21d
-  i8 cloak_joint;             // 0x21e
-  i8 cloak_joint_2;           // 0x21f
-  i8 place_locator;           // 0x220
+  i8 streak_col[4]; // 0x1f4
+  i8 streak_joints[4][2]; // 0x1f8
+  u8 streak_time[4]; // 0x200
+  i8 hose_locators[4]; // 0x204
+  i8 hand_locators[2]; // 0x208
+  i8 grapple_locator[2]; // 0x20a
+  i8 pivot_locator_1; // 0x20c
+  i8 pivot_locator_2; // 0x20d
+  i8 backpack_locators[2]; // 0x20e
+  i8 debris_locators[2]; // 0x210
+  i8 rocket_locator; // 0x212
+  i8 shield_locator; // 0x213
+  i8 head_locator; // 0x214
+  i8 collision_locator; // 0x215
+  i8 thingy_locator; // 0x216
+  i8 helmet_locator; // 0x217
+  i8 hat_locator; // 0x218
+  i8 throw_locator; // 0x219
+  i8 ride_locator; // 0x21a
+  i8 poo_locator; // 0x21b
+  i8 boost_locator; // 0x21c
+  i8 head_joint; // 0x21d
+  i8 cloak_joint; // 0x21e
+  i8 cloak_joint_2; // 0x21f
+  i8 place_locator; // 0x220
   i8 extra_character_locator; // 0x221
-  i8 charplatform_locator;    // 0x222
-  i8 cable_locator;           // 0x223
-  i8 attracto_count_locator;  // 0x224
-  i8 attracto_suck_locator;   // 0x225
-  u8 hit_points;              // 0x226
-  u8 shield_hit_points;       // 0x227
-  i8 hair_layer;              // 0x228
-  i8 hat_layer;               // 0x229
-  i8 cape_layer;              // 0x22a
-  unsigned char pad22b[0x22c - 0x22b];
+  i8 charplatform_locator; // 0x222
+  i8 cable_locator; // 0x223
+  i8 attracto_count_locator; // 0x224
+  i8 attracto_suck_locator; // 0x225
+  u8 hit_points; // 0x226
+  u8 shield_hit_points; // 0x227
+  i8 hair_layer; // 0x228
+  i8 hat_layer; // 0x229
+  i8 cape_layer; // 0x22a
+  u8 pad_22b[0x22c - 0x22b];
   i8 backpack_layers[4]; // 0x22c
-  u8 wheel_pivot;        // 0x230
-  u8 pad231;
-  u8 phobias;       // 0x232
+  u8 wheel_pivot; // 0x230
+  u8 pad_231[0x232 - 0x231];
+  u8 phobias; // 0x232
   u8 chatter_delay; // 0x233
-  unsigned char pad234[0x236 - 0x234];
-  u8 detonator_type;      // 0x236
+  u8 pad_234[0x236 - 0x234];
+  u8 detonator_type; // 0x236
   u8 transformatron_type; // 0x237, 1-based index into 0x00ac73b8
-  i16 dance_action;       // 0x238
-  unsigned char pad23a[0x23c - 0x23a];
+  i16 dance_action; // 0x238
+  u8 pad_23a[0x23c - 0x23a];
   u8 layer_count; // 0x23c
-  unsigned char pad23d[0x240 - 0x23d];
+  u8 pad_23d[0x240 - 0x23d];
 } CHARCONFIG_RUNTIME_s;
 
 // GLOBAL: LEGOBATMAN 0x00acb860
@@ -470,10 +474,6 @@ struct CCList00621e10 {
   CCEntry00621e10 *entries;
   u16 count;
 };
-struct CCTab00621e10 {
-  i32 f0;
-  u32 flags;
-};
 struct ACTIONINFO_s;
 extern ACTIONINFO_s *g_unk00942cb0;
 struct CCCharacter_s;
@@ -487,7 +487,7 @@ static __inline CCEntry00621e10 *CCEntries00621e10() {
 
 // FUNCTION: LEGOBATMAN 0x00621e10
 static void FUN_00621e10(CCEntry00621e10 *src, char *name) {
-  ((CCTab00621e10 *)g_unk00942cb0)[*(i16 *)((char *)src + 8)].flags |= 0x40000;
+  ((ACTIONINFO_s *)g_unk00942cb0)[*(i16 *)((char *)src + 8)].flags |= 0x40000;
   if (charconfig.flags & 0x40) {
     charconfig.f_1c += NuStrLen(name) + 1;
     NuStrCpy(charconfig.names[charconfig.entry_count], name);
@@ -1057,6 +1057,7 @@ void CC_backpack_locators(NUFPAR *parser) {
 i16 DefinedLocators_FindIX(char *name);
 
 #include "../nu2api/numath/nutrig_unk.h"
+#include "gizmoblowups_unk_types.h"
 void NuFParPopCom(NUFPAR *parser);
 
 // GLOBAL: LEGOBATMAN 0x00963fec
@@ -2262,10 +2263,6 @@ void CC_high_jump(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x400000); }
 // FUNCTION: LEGOBATMAN 0x006271f0
 void CC_super_strength(NUFPAR *parser) { CC_SetGCDataFlagsj(parser, 0x800000); }
 
-struct TRANSFORMATRONTYPE_s {
-  char *name;
-  u32 pad4;
-};
 
 struct TRANSFORM_TYPE_s;
 // GLOBAL: LEGOBATMAN 0x00ac73b8
@@ -2277,12 +2274,12 @@ void CC_transformatron(NUFPAR *parser) {
   if (NuFParGetWord(parser) != 0 && NuStrICmp(parser->word_buf, "off") == 0)
     charconfig.runtime->gcdata_flags &= ~0x1000000;
   charconfig.runtime->transformatron_type = 0;
-  if (((TRANSFORMATRONTYPE_s *)TransformTypes) != 0 &&
+  if (((TRANSFORM_TYPE_s *)TransformTypes) != 0 &&
       parser->word_buf[0] != '\0') {
-    for (i32 i = 0; ((TRANSFORMATRONTYPE_s *)TransformTypes)[i].name != 0;
+    for (i32 i = 0; ((TRANSFORM_TYPE_s *)TransformTypes)[i].name != 0;
          i++) {
       if (NuStrICmp(parser->word_buf,
-                    ((TRANSFORMATRONTYPE_s *)TransformTypes)[i].name) == 0) {
+                    ((TRANSFORM_TYPE_s *)TransformTypes)[i].name) == 0) {
         charconfig.runtime->transformatron_type = i + 1;
         return;
       }
@@ -2789,12 +2786,6 @@ struct CCData00628a70 {
   u8 pad2c[0x48 - 0x2c];
 };
 
-struct CCRuntime00628a70 {
-  u8 pad0[8];
-  i8 *layer_lookup; // 0x08
-  char *names;      // 0x0c
-  i32 name_count;   // 0x10
-};
 
 // The parser state at 0x00acb860.
 struct CCState00628a70 {
@@ -3370,9 +3361,9 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
     CCS.animation_count++;
     CCS.arena->addr = (u32)(character->animations + CCS.animation_count);
     for (i = 0; i < CCS.animation_count - 1; ++i) {
-      if (((CCRuntime00628a70 *)CCS.runtime)->names == NULL) {
-        ((CCRuntime00628a70 *)CCS.runtime)->names = (char *)CCS.arena->addr;
-        ((CCRuntime00628a70 *)CCS.runtime)->name_count = 0;
+      if (((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names == NULL) {
+        ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->names = (char *)CCS.arena->addr;
+        ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->name_count = 0;
       }
       char *name = GCData_FindName(CCS.animation_names[i]);
       if (name != NULL) {
@@ -3382,7 +3373,7 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
         CCS.character->animations[i].name = (char *)CCS.arena->addr;
         i32 size = NuStrLen(CCS.character->animations[i].name) + 1;
         CCS.arena->addr += size;
-        ((CCRuntime00628a70 *)CCS.runtime)->name_count++;
+        ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->name_count++;
       }
     }
     if (CCS.effect_count > 0) {
@@ -3404,12 +3395,12 @@ static i32 FUN_00628a70(i32 character_id, i32 source_id, char *directory,
       CCS.arena->addr += CCS.runtime->layer_count * sizeof(CCLAYER);
       NuMemCpy(CCS.runtime->layers, CCS.layer_scratch,
                CCS.runtime->layer_count * sizeof(CCLAYER));
-      ((CCRuntime00628a70 *)CCS.runtime)->layer_lookup = (i8 *)CCS.arena->addr;
+      ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->layer_lookup = (i8 *)CCS.arena->addr;
       CCS.arena->addr += 32;
       for (bit = 0; bit < 32; ++bit) {
         for (layer = 0; layer < CCS.runtime->layer_count; ++layer) {
           if (CCS.runtime->layers[layer].mask_bit == bit) {
-            ((CCRuntime00628a70 *)CCS.runtime)->layer_lookup[bit] = (i8)layer;
+            ((CHARCONFIG_RUNTIME_s *)CCS.runtime)->layer_lookup[bit] = (i8)layer;
           }
         }
       }

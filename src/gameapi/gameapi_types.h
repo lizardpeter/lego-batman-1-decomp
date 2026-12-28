@@ -244,15 +244,20 @@ struct GIZMOPICKUPTYPE_s {
   f32 f34;
   f32 f38;
 };
+struct Pk635180Type;
 struct GIZMOPICKUPSYS_s {
-  GIZMOPICKUPTYPE_s *types; // 0x00
-  u8 *coin_types;           // 0x04
-  u16 count;                // 0x08
-  i8 type_a;                // 0x0a
-  i8 type_b;                // 0x0b
-  i8 type_c;                // 0x0c
-  i8 type_d;                // 0x0d
-  i8 type_e;                // 0x0e
+  union {
+    GIZMOPICKUPTYPE_s *types; // 0x0
+    Pk635180Type *types_0; // 0x0
+  };
+  u8 *coin_types; // 0x4
+  u16 count; // 0x8
+  i8 type_a; // 0xa
+  i8 type_b; // 0xb
+  i8 type_c; // 0xc
+  i8 type_d; // 0xd
+  i8 type_e; // 0xe
+  u8 pad_f[0x10 - 0xf];
 };
 
 typedef struct HINT { // size 0x1c
@@ -295,14 +300,30 @@ typedef struct HINTSYS { // size 0x1c
   f32 alpha;             // 0x18
 } HINTSYS;
 
+struct Unk5f4e00Seek;
+struct Unk5f4e00Type;
 struct PLAYERITEM_s {
-  NULISTLNK link;
-  PLAYERITEMTYPE_s *type;
-  nuvec_s pos;
-  u8 pad_0x18[0xd];
-  u8 flags25;
-  u8 pad_0x26[0x1];
-  u8 flags;
+  NULISTLNK link; // 0x0
+  union {
+    PLAYERITEMTYPE_s *type; // 0x8
+    Unk5f4e00Type *type_8; // 0x8
+  };
+  union {
+    nuvec_s pos; // 0xc
+    u32 fc; // 0xc
+    struct {
+      u8 pad_c[0x10 - 0xc];
+      u32 f10; // 0x10
+      Unk5f4e00Seek *p14; // 0x14
+    };
+  };
+  f32 f18; // 0x18
+  f32 f1c; // 0x1c
+  f32 f20; // 0x20
+  u8 b24; // 0x24
+  u8 flags25; // 0x25
+  u8 b26; // 0x26
+  u8 flags; // 0x27
 };
 
 typedef struct PLAYERSTARTENTRY_s {
@@ -455,19 +476,27 @@ extern void *edgra_page_scene[8];
 // What the game keeps of a level of the current area. Names of the form
 // f_<offset> are made up.
 typedef struct LEVELPROGRESS_s { // size 0x2e90
-  u8 scene_progress[0x2800];     // 0x0000
-  u32 flags;                     // 0x2800: 1 completed
-  u8 pad_2804[0x10];
+  u8 scene_progress[0x2800]; // 0x0
+  union {
+    u32 flags; // 0x2800, 1 completed
+    u8 flags2800; // 0x2800, bit 0 = completed
+  };
+  u8 pad_2804[0x2814 - 0x2804];
   f32 f_2814; // 0x2814
-  u8 pad_2818[0xc];
+  u8 pad_2818[0x2824 - 0x2818];
   u32 f_2824; // 0x2824
-  u8 pad_2828[0x654];
+  u8 pad_2828[0x2e7c - 0x2828];
   u32 debris_off[4]; // 0x2e7c
-  u8 pad_2e8c[4];
+  u8 pad_2e8c[0x2e90 - 0x2e8c];
 } LEVELPROGRESS;
 
 typedef struct CHARCONTEXTINFO_s {
-  char *name;
-  i32 f_4;
-  unsigned __int64 flags; // 0x08, 0x10: the context owns the animation
+  union {
+    struct {
+      char *name; // 0x0
+      i32 f_4; // 0x4
+    };
+    u64 f_0; // 0x0
+  };
+  unsigned __int64 flags; // 0x8, 0x10: the context owns the animation
 } CHARCONTEXTINFO;

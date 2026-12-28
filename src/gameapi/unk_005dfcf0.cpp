@@ -42,6 +42,8 @@ void Unk_InlineUser_005dfcf0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "utilities_unk_vars.h"
+#include "anim_unk.h"
+#include "gamepads_unk.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -786,10 +788,6 @@ LEDGE *Ledge_AttachPoint(GameObject_s *obj, WORLDINFO_s *world,
   }
   return 0;
 }
-struct Unk5e1230Model {
-  char pad0[0xc];
-  i32 *anims;
-};
 
 // GLOBAL: LEGOBATMAN 0x009618f4
 extern i16 g_unk009618f4;
@@ -891,16 +889,10 @@ struct Unk5e1490Data {
   char pad0[0x24];
   Unk5e1490Type *type; // 0x24
 };
-struct Unk5e1490Pad {
-  char pad0[8];
-  u32 pressed; // 0x08
-  char padc[0x28 - 0xc];
-  f32 magnitude; // 0x28
-};
 struct Unk5e1490Obj {
   char pad0[8];
   f32 anim_packet[(0x50 - 0x8) / 4]; // 0x08
-  Unk5e1230Model *model;             // 0x50
+  CHARACTERMODEL_s *model;             // 0x50
   Unk5e1490Data *data;               // 0x54
   char pad58[0x5a - 0x58];
   u16 angle;        // 0x5a
@@ -951,7 +943,7 @@ struct Unk5e1490Obj {
   u32 end_left : 1;  // 0x9e4 bit 24
   u32 b9e4_25 : 7;
   char pad9e8[0x112c - 0x9e8];
-  Unk5e1490Pad *pad; // 0x112c
+  GAMEPAD_s *pad; // 0x112c
   char pad1130[0x1144 - 0x1130];
   Unk_GameObject1144 *p1144;
   char pad1148[0x1310 - 0x1148];
@@ -996,7 +988,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
   }
   if ((obj->data->type->flags13c & 0x80000000) ||
       (obj->data->type->flags14c & 0x200000)) {
-    if (g_unk009618fc == -1 || obj->model->anims[g_unk009618fc] == 0) {
+    if (g_unk009618fc == -1 || obj->model->tab[g_unk009618fc] == 0) {
       return;
     }
   }
@@ -1010,10 +1002,10 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
       GameObjectSetCanUse((GameObject_s *)obj, 0, 6, 0, 1.0f);
     }
     ledge = obj->ledge;
-    f32 magnitude = obj->pad->magnitude;
+    f32 magnitude = obj->pad->input_magnitude;
     i32 held = 0;
     if (ledge->active && ledge->visible) {
-      if (((u32)GAMEPAD_JUMP) & obj->pad->pressed) {
+      if (((u32)GAMEPAD_JUMP) & obj->pad->buttons_pressed) {
         FUN_005cf760((char *)obj, 0, -1);
         obj->flags1310 |= 0x8000;
         obj->velocity.x = 0.0f;
@@ -1024,7 +1016,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         }
         return;
       }
-      if (!(((u32)GAMEPAD_SPECIAL) & obj->pad->pressed)) {
+      if (!(((u32)GAMEPAD_SPECIAL) & obj->pad->buttons_pressed)) {
         if (ground & 2) {
           obj->context = -1;
           return;
@@ -1078,7 +1070,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
       push = 0.0f;
     }
     if (!obj->grabbing && push > NuSinApprox(0x6aaa)) {
-      if (g_unk00961904 != -1 && obj->model->anims[g_unk00961904] != 0) {
+      if (g_unk00961904 != -1 && obj->model->tab[g_unk00961904] != 0) {
         if (obj->end_left) {
           obj->anim = g_unk009618fc;
         } else {
@@ -1089,7 +1081,7 @@ void FUN_005e1490(void *world, Unk5e1490Obj *obj) {
         speed = 0.5f;
       }
     } else if (!obj->grabbing && push < -NuSinApprox(0x6aaa)) {
-      if (g_unk00961900 != -1 && obj->model->anims[g_unk00961900] != 0) {
+      if (g_unk00961900 != -1 && obj->model->tab[g_unk00961900] != 0) {
         if (obj->end_right) {
           obj->anim = g_unk009618fc;
         } else {
@@ -1257,12 +1249,6 @@ struct Unk5e1f10Ai {
   u8 pad0[0x21c];
   Unk5e1f10Mid *mid;
 };
-struct Unk5e1f10World {
-  u8 pad0[0x2bf8];
-  Unk5e1f10Ai *ai;
-  u8 pad2bfc[0x4784 - 0x2bfc];
-  struct Unk5e2220Table *tbl4784;
-};
 struct Unk5e1f10Link {
   u8 pad0[0x10];
   u8 a10;
@@ -1286,7 +1272,7 @@ typedef i32 (*Unk5e2220Cb)(Unk5e2220Entry *, Unk5e22c0 *, i32, u8, u8);
 i32 g_unk00961664 = -1;
 
 // FUNCTION: LEGOBATMAN 0x005e1f10
-void AddLedgeHelper(Unk5e1f10World *world, Unk5e1f10Link *link, i32 id, i32 a,
+void AddLedgeHelper(WORLDINFO_s *world, Unk5e1f10Link *link, i32 id, i32 a,
                     i32 b, i32 mode) {
   nuvec_s pos, minimum, maximum;
   u16 angle;

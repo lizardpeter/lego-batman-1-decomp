@@ -5,11 +5,18 @@
 
 #include "../nu2api/nucore/common.h"
 
+struct Slot40d5f0 {
+  i32 id;
+  char pad4[0x14 - 4];
+};
 typedef struct Unk_009be678_s { // size 0x14c0
   union {
     char f_0[13][0x190]; // 0x0
     struct {
-      u8 pad1_0[0xc80];
+      Slot40d5f0 slots[19]; // 0x0
+      u8 pad_17c[0x188 - 0x17c];
+      u8 count; // 0x188
+      u8 pad_189[0xc80 - 0x189];
       char f_c80[1][0x840]; // 0xc80
     };
   };

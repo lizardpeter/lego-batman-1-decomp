@@ -100,45 +100,65 @@ void Unk_InlineUser_005fcc40(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 
 typedef struct ZIPUP_s {
-  numtx_s lower_mtx;             // 0x00
-  numtx_s upper_mtx;             // 0x40
-  char name[0x10];               // 0x80
-  nuvec_s lower_position;        // 0x90
-  nuvec_s hook_origin;           // 0x9c
-  nuvec_s upper_position;        // 0xa8
-  u16 hook_x_rotation;           // 0xb4
-  u16 hook_y_rotation;           // 0xb6
-  nuvec_s hook_position;         // 0xb8
-  nuvec_s rider_start_offset;    // 0xc4
+  numtx_s lower_mtx; // 0x0
+  numtx_s upper_mtx; // 0x40
+  char name[0x10]; // 0x80
+  union {
+    struct {
+      nuvec_s lower_position; // 0x90
+      nuvec_s hook_origin; // 0x9c
+    };
+    nuvec_s pos[2]; // 0x90
+  };
+  nuvec_s upper_position; // 0xa8
+  u16 hook_x_rotation; // 0xb4
+  u16 hook_y_rotation; // 0xb6
+  nuvec_s hook_position; // 0xb8
+  nuvec_s rider_start_offset; // 0xc4
   nuvec_s rider_target_position; // 0xd0
-  GameObject_s *occupant;        // 0xdc
-  u16 pitch_adjustment;          // 0xe0
-  u16 direction;                 // 0xe2
-  u16 facing_angle;              // 0xe4
-  u8 pade6[0xe8 - 0xe6];
-  u16 config0 : 1;
-  u16 config1 : 1;
-  u16 config2 : 1;
-  u16 has_upper : 1; // 0xe8 bit 3
-  u16 config4 : 1;
-  u16 config5 : 1;
-  u16 active : 1;  // 0xe8 bit 6
-  u16 visible : 1; // 0xe8 bit 7
-  u16 in_use : 1;  // 0xe8 bit 8
-  u16 b9 : 1;
-  u16 b10 : 1; // 0xe8 bit 10
-  u8 pade9[0xec - 0xea];
-  f32 lower_ground_height; // 0xec
-  f32 upper_ground_height; // 0xf0
-  u16 lower_x_rotation;    // 0xf4
-  u16 upper_x_rotation;    // 0xf6
-  u16 lower_z_rotation;    // 0xf8
-  u16 upper_z_rotation;    // 0xfa
-  i16 lower_sfx;           // 0xfc
-  i16 upper_sfx;           // 0xfe
-  u8 lower_b100;           // 0x100
-  u8 upper_b101;           // 0x101
-  u8 pad102[0x104 - 0x102];
+  GameObject_s *occupant; // 0xdc
+  u16 pitch_adjustment; // 0xe0
+  u16 direction; // 0xe2
+  u16 facing_angle; // 0xe4
+  u8 pad_e6[0xe8 - 0xe6];
+  u16 config0 : 1; // 0xe8:0
+  u16 config1 : 1; // 0xe8:1
+  u16 config2 : 1; // 0xe8:2
+  u16 has_upper : 1; // 0xe8:3, bit 3
+  u16 config4 : 1; // 0xe8:4
+  u16 config5 : 1; // 0xe8:5
+  u16 active : 1; // 0xe8:6, bit 6
+  u16 visible : 1; // 0xe8:7, bit 7
+  u16 in_use : 1; // 0xe8:8, bit 8
+  u16 b9 : 1; // 0xe8:9
+  u16 b10 : 1; // 0xe8:10, bit 10
+  u8 pad_ea[0xec - 0xea];
+  union {
+    struct {
+      f32 lower_ground_height; // 0xec
+      f32 upper_ground_height; // 0xf0
+    };
+    f32 y[2]; // 0xec
+  };
+  union {
+    struct {
+      u16 lower_x_rotation; // 0xf4
+      u16 upper_x_rotation; // 0xf6
+    };
+    u16 rotx[2]; // 0xf4
+  };
+  union {
+    struct {
+      u16 lower_z_rotation; // 0xf8
+      u16 upper_z_rotation; // 0xfa
+    };
+    u16 rotz[2]; // 0xf8
+  };
+  i16 lower_sfx; // 0xfc
+  i16 upper_sfx; // 0xfe
+  u8 lower_b100; // 0x100
+  u8 upper_b101; // 0x101
+  u8 pad_102[0x104 - 0x102];
 } ZIPUP;
 
 typedef struct ZIPUPPROGRESS_s {
@@ -408,18 +428,13 @@ struct Unk5fd7a0Obj {
   char pad0[0x54];
   Unk5fd7a0Mid *mid;
 };
-struct Unk5fd7a0World {
-  char pad0[0x4798];
-  Unk5fd7a0Ent *ents;
-  i32 count;
-};
 
 extern i32 Unk_InlineUser_005fd970(Unk5fd7a0Ent *e);
 
 // FUNCTION: LEGOBATMAN 0x005fd7a0
-Unk5fd7a0Ent *FUN_005fd7a0(Unk5fd7a0World *world, void *pos, f32 radius,
+Unk5fd7a0Ent *FUN_005fd7a0(WORLDINFO_s *world, void *pos, f32 radius,
                            f32 *out_dist, i32 *out_slot, u8 *obj) {
-  Unk5fd7a0Ent *e = world->ents;
+  Unk5fd7a0Ent *e = world->ents_4798;
   f32 best;
   i32 i;
   Unk5fd7a0Ent *result;
@@ -430,7 +445,7 @@ Unk5fd7a0Ent *FUN_005fd7a0(Unk5fd7a0World *world, void *pos, f32 radius,
   result = NULL;
   i = 0;
   best = best * best;
-  if (world->count > 0) {
+  if (world->zipup_count > 0) {
     do {
       if (obj != NULL) {
         u32 fl = e->flags;
@@ -492,7 +507,7 @@ Unk5fd7a0Ent *FUN_005fd7a0(Unk5fd7a0World *world, void *pos, f32 radius,
     next:
       i++;
       e++;
-    } while (i < world->count);
+    } while (i < world->zipup_count);
   }
   if (out_dist != NULL) {
     *out_dist = best;
@@ -895,7 +910,7 @@ void FUN_005fd990(GameObject_s *object_, u32 special_pressed,
     }
   }
   zipup = (ZIPUP *)FUN_005fd7a0(
-      (Unk5fd7a0World *)WORLD, &object->lower_position,
+      (WORLDINFO_s *)WORLD, &object->lower_position,
       object->collision_radius, NULL, &endpoint, (u8 *)object);
   if (NetCharMatches((NetCharView *)object, g_unk0096055c)) {
     object->context_timer -= FRAMETIME;
@@ -1129,17 +1144,9 @@ void ZipUp_Release(GameObject_s *obj) {
 
 void ZipUps_Draw(void *world, void *unused, f32 dt);
 
-struct ZipDrawView {
-  char pad0[0x90];
-  nuvec_s pos[2];
-  char pad1[0xec - 0xa8];
-  f32 y[2];
-  u16 rotx[2];
-  u16 rotz[2];
-};
 
 // FUNCTION: LEGOBATMAN 0x005fedc0
-static void ZipUp_DrawFloorTarget(ZipDrawView *z, i32 idx, WORLDINFO_s *world,
+static void ZipUp_DrawFloorTarget(ZIPUP_s *z, i32 idx, WORLDINFO_s *world,
                                   u16 angle, f32 alpha, i32 slot) {
   numtx_s mtx;
   nuvec_s v;
@@ -1216,10 +1223,10 @@ void ZipUps_Draw(void *world_ptr, void *unused, f32 dt) {
       }
       st = ZipUp_State;
       if (st->sfx == -1) {
-        ZipUp_DrawFloorTarget((ZipDrawView *)zipup, 0, world, spin, alpha,
+        ZipUp_DrawFloorTarget((ZIPUP_s *)zipup, 0, world, spin, alpha,
                               (i16)st->swirl_b);
         if (zipup->has_upper) {
-          ZipUp_DrawFloorTarget((ZipDrawView *)zipup, 2, world, spin, alpha,
+          ZipUp_DrawFloorTarget((ZIPUP_s *)zipup, 2, world, spin, alpha,
                                 (i16)(ZipUp_State)->swirl_b);
         }
       }
@@ -1289,10 +1296,10 @@ void ZipUps_Draw(void *world_ptr, void *unused, f32 dt) {
       }
       if (zipup->config2) {
         st = ZipUp_State;
-        ZipUp_DrawFloorTarget((ZipDrawView *)zipup, 0, world, spin, alpha,
+        ZipUp_DrawFloorTarget((ZIPUP_s *)zipup, 0, world, spin, alpha,
                               (i16)st->swirl_a);
         if (zipup->has_upper) {
-          ZipUp_DrawFloorTarget((ZipDrawView *)zipup, 2, world, spin, alpha,
+          ZipUp_DrawFloorTarget((ZIPUP_s *)zipup, 2, world, spin, alpha,
                                 (i16)(ZipUp_State)->swirl_a);
         }
       }

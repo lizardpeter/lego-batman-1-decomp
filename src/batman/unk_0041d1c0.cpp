@@ -314,6 +314,10 @@ typedef struct CHARACTERDATA_s {
 } CHARACTERDATA;
 
 #include "unk_0041d1c0_types.h"
+#include "leveldata_unk.h"
+#include "../nu2api/nucore/nupad.h"
+#include "../gameapi/splinepos.h"
+#include "../gameapi/apiobject_unk_types.h"
 
 extern i32 CHARCOUNT;
 i32 MakeLayerList_Index(CHARACTERMODEL_s *model, i16 *layers, u32 mask);
@@ -803,10 +807,6 @@ void FUN_0041e450(char *out) {
   }
 }
 
-struct World0041e4f0 {
-  char pad0[0x2bf8];
-  void *ai;
-};
 
 // FUNCTION: LEGOBATMAN 0x0041e4f0
 void FUN_0041e4f0(char *obj) {
@@ -814,12 +814,12 @@ void FUN_0041e4f0(char *obj) {
   void *p = *slot;
   if (p != 0) {
     if (*(unsigned *)(obj + 0x1fc) & 0x1000) {
-      AIScriptProcessorInit((AISYS_s *)((World0041e4f0 *)WORLD)->ai,
+      AIScriptProcessorInit((AISYS_s *)((WORLDINFO_s *)WORLD)->ai_2bf8,
                             (AIPACKET_s *)slot, (AISCRIPTPROCESS_s *)slot, 0, 0,
                             0, 0, (AISCRIPT_s *)p,
                             (AISTATE_s *)*(int *)((char *)p + 0x3c));
     } else {
-      AIScriptProcessorInit((AISYS_s *)((World0041e4f0 *)WORLD)->ai,
+      AIScriptProcessorInit((AISYS_s *)((WORLDINFO_s *)WORLD)->ai_2bf8,
                             (AIPACKET_s *)slot, (AISCRIPTPROCESS_s *)slot, 0, 0,
                             (char *)"InActive", 0, (AISCRIPT_s *)p, 0);
     }
@@ -927,10 +927,6 @@ static __declspec(noinline) void FUN_0041e790(char *obj, i32 arg) {
   }
 }
 
-struct CharAnimEnt41e930 {
-  i32 f0;
-  u32 flags;
-};
 struct ACTIONINFO_s;
 // GLOBAL: LEGOBATMAN 0x00942cb0
 extern ACTIONINFO_s *g_unk00942cb0;
@@ -963,7 +959,7 @@ void FUN_0041e930(GameObject_s *obj_) {
     *(f32 *)(obj + 0x280) = *(f32 *)(obj + 0x280) + FRAMETIME;
     *(f32 *)(obj + 0x284) = *(f32 *)(obj + 0x284) + FRAMETIME;
     if (*(f32 *)(obj + 0x284) >= *(f32 *)(obj + 0x288) ||
-        ((((CharAnimEnt41e930 *)g_unk00942cb0)[*(i16 *)(obj + 0x28c)].flags &
+        ((((ACTIONINFO_s *)g_unk00942cb0)[*(i16 *)(obj + 0x28c)].flags &
           0x20000) != 0 &&
          *(i16 *)(obj + 0x162c) != *(i16 *)(obj + 0x28c))) {
       if (*(i16 *)(obj + 0x28c) == *(i16 *)(obj + 0x42)) {
@@ -1156,15 +1152,8 @@ f32 SeekValF(f32 current, f32 target, f32 rate);
 void APIObjectVelocities(GameObject_s *object);
 struct Unk631c30Obj;
 
-// MovePlayerSpline
-// Fields of GameObject_s that FUN_0041f150 and MovePlayer use.
-struct Unk41f700BoundPad {
-  u8 pad00[0x92];
-  u8 analog_left_x; // 0x92
-  u8 analog_left_y; // 0x93
-};
 struct Unk41f150Pad {
-  Unk41f700BoundPad *bound_pad; // 0x00
+  nupad_s *bound_pad; // 0x00
   u32 buttons_held;             // 0x04
   u32 buttons_pressed;          // 0x08
   u8 pad0c[0x25 - 0xc];
@@ -1190,13 +1179,6 @@ struct Unk41f150Pad {
     };
   };
   u16 animation_input_angle; // 0x5c
-};
-struct Unk41f150SplinePos {
-  void *spline; // 0x00
-  u8 pad04[2];
-  i8 looping; // 0x06
-  u8 pad07[0x1c - 7];
-  f32 along; // 0x1c
 };
 struct Unk41f150GameChar {
   u8 pad00[0xa0];
@@ -1252,17 +1234,18 @@ struct Unk41f150CharData {
 };
 struct Unk41f150Obj;
 struct Unk41f700Techno {
-  u8 pad00[0x83];
+  u8 pad_0[0x78 - 0x0];
+  struct {
+    u8 pad00[0x12];
+    u8 b12; // 0x12
+  } *p78; // 0x78
+  u8 pad_7c[0x83 - 0x7c];
   u8 target_mode; // 0x83
-  u8 pad84[0xb8 - 0x84];
+  u8 pad_84[0xb8 - 0x84];
   Unk41f150Obj *controlled_player; // 0xb8
 };
 struct Unk4208f0Path;
 struct Unk4208f0PathCnx;
-struct Unk41f150Model {
-  u8 pad00[0xc];
-  void **animations; // 0x0c, indexed by animation
-};
 struct Unk41f150Coins {
   u32 coins; // 0x00
   f32 scale; // 0x04
@@ -1272,7 +1255,7 @@ struct Unk41f150Obj {
   u8 anim_packet[0x42 - 8]; // 0x08
   i16 requested_animation;  // 0x42
   u8 pad44[0x50 - 0x44];
-  Unk41f150Model *character_model;   // 0x50
+  CHARACTERMODEL_s *character_model;   // 0x50
   Unk41f150CharData *character_data; // 0x54
   u16 facing_angle;                  // 0x58
   u16 movement_facing_angle;         // 0x5a
@@ -1432,7 +1415,7 @@ struct Unk41f150Obj {
   u8 pad131d[0x1322 - 0x131d];
   u8 vehicle_secondary_hp; // 0x1322
   u8 pad1323[0x137c - 0x1323];
-  Unk41f150SplinePos movement_spline_position; // 0x137c
+  SPLINEPOS_s movement_spline_position; // 0x137c
   nuvec_s movement_spline_offset;              // 0x139c
   f32 movement_spline_lateral_speed;           // 0x13a8
   u8 pad13ac[0x13c4 - 0x13ac];
@@ -1566,7 +1549,7 @@ void FUN_0041f150(GameObject_s *obj) {
   distance = FRAMETIME * speed;
   MoveSplinePosition((SPLINEPOS_s *)&object->movement_spline_position,
                      distance);
-  PointAlongSpline((nugspline_s *)object->movement_spline_position.spline,
+  PointAlongSpline((nugspline_s *)object->movement_spline_position.spline_0,
                    object->movement_spline_position.along, &position,
                    (u16 *)&angle, (u16 *)&pitch,
                    object->movement_spline_position.looping);
@@ -1710,7 +1693,7 @@ void MovePlayer(GameObject_s *obj) {
   nuvec_s delta;
   i32 angle;
 
-  Unk41f700BoundPad *bound_pad = pad->bound_pad;
+  nupad_s *bound_pad = pad->bound_pad;
   object->flags130c &= ~0x800000;
   if (bound_pad != NULL) {
     analog_x = bound_pad->analog_left_x;
@@ -1968,7 +1951,7 @@ void MovePlayer(GameObject_s *obj) {
       if (object->character_data->vehicle) {
         FUN_004ba1a0(obj);
       } else {
-        FUN_004d1100((Unk4d1100Obj *)obj);
+        FUN_004d1100((JObj *)obj);
       }
     }
     if (LIFTPLAYER != 0 && menu_id == -1 && !object->dead &&
@@ -2107,10 +2090,6 @@ struct Unk4208f0Grabber {
   u8 pad674[0x67e - 0x674];
   i16 platform_id; // 0x67e
 };
-struct Unk4208f0Level {
-  u8 pad00[0x64];
-  u32 flags; // 0x64
-};
 struct Unk4208f0DebrisTab {
   u8 pad00[0xa50];
   i32 ida50; // 0xa50
@@ -2128,13 +2107,6 @@ struct Unk4208f0Blowup {
   u32 flagsa0; // 0xa0
   u8 pada4[0x10e - 0xa4];
   i16 platform_id; // 0x10e
-};
-struct Unk4208f0Context9bc {
-  u8 pad00[0x78];
-  struct {
-    u8 pad00[0x12];
-    u8 b12; // 0x12
-  } *p78;   // 0x78
 };
 
 // GLOBAL: LEGOBATMAN 0x0095f734
@@ -2179,7 +2151,7 @@ f32 g_unk0093639c = 2.5f;
 // GLOBAL: LEGOBATMAN 0x00960584
 extern i32 g_unk00960584b;
 // GLOBAL: LEGOBATMAN 0x009ca870
-extern Unk4208f0Level *g_unk009ca870;
+extern LEVELDATA_s *g_unk009ca870;
 // GLOBAL: LEGOBATMAN 0x009cac24
 extern i32 g_unk009cac24;
 // GLOBAL: LEGOBATMAN 0x00936918
@@ -2318,7 +2290,7 @@ void TerrainPlayer(GameObject_s *obj) {
       } else if (object->flag1fc_6 == 0 && (CTX_FLAGS(object) & 0x8000) == 0 &&
                  (object->flags1418 & 0x2000) == 0) {
         if (ai_controlled) {
-          if (object->movement_spline_position.spline == NULL &&
+          if (object->movement_spline_position.spline_0 == NULL &&
               (object->path_flags & 1) != 0 && (object->path_flags & 8) == 0 &&
               object->character_context != 0x1c &&
               (GAMECHAR(object)->flags13c & 0x40) == 0 &&
@@ -2498,7 +2470,7 @@ void TerrainPlayer(GameObject_s *obj) {
       object->contact_count = 0;
       incoming_velocity = object->velocity;
       if ((object->flags1fc & 0x20) != 0 || (object->flags130c & 0x20) != 0 ||
-          object->movement_spline_position.spline != NULL ||
+          object->movement_spline_position.spline_0 != NULL ||
           object->p15f4 != NULL ||
           (object->character_context == 0xf &&
            (object->context_phase == 1 || object->context_phase == 0)) ||
@@ -2507,7 +2479,7 @@ void TerrainPlayer(GameObject_s *obj) {
           (object->character_context == 0x47 &&
            object->action_movement_state == 1) ||
           (object->character_context == 0x51 && object->techno != NULL &&
-           (((Unk4208f0Context9bc *)object->techno)->p78->b12 & 0x80) != 0)) {
+           (((Unk41f700Techno *)object->techno)->p78->b12 & 0x80) != 0)) {
         object->respawn_timer = 0.0f;
         object->flags130c |= 2;
         object->position.x += object->velocity.x * FRAMETIME;
@@ -2517,7 +2489,7 @@ void TerrainPlayer(GameObject_s *obj) {
         object->supporting_platform_id = -1;
         object->contact_material[0] = 0;
       } else if (retain_floor || shadow_grounding ||
-                 (((Unk4208f0Level *)WORLD->current_level)->flags & 0x10) !=
+                 (((LEVELDATA_s *)WORLD->current_level)->flags & 0x10) !=
                      0) {
         object->respawn_timer = 0.0f;
         if ((object->flags1fc & 4) == 0) {
@@ -2705,7 +2677,7 @@ void TerrainPlayer(GameObject_s *obj) {
               }
             }
           }
-          Unk4208f0Level *level = (Unk4208f0Level *)WORLD->current_level;
+          LEVELDATA_s *level = (LEVELDATA_s *)WORLD->current_level;
           if (level == g_unk009ca870 && (object->flags140c & 0x80000000) != 0) {
             FUN_00501bd0((Obj00501bd0 *)object, excluded_platforms,
                          &excluded_count);
@@ -3069,7 +3041,7 @@ void TerrainPlayer(GameObject_s *obj) {
                   object->context_animation = 5;
                   if (object->character_context != -1 &&
                       object->character_model
-                              ->animations[object->requested_animation] !=
+                              ->model_data_b[object->requested_animation] !=
                           NULL) {
                     object->context_animation = object->requested_animation;
                   }
@@ -3217,7 +3189,7 @@ void TerrainPlayer(GameObject_s *obj) {
 
       if ((object->flags140c & 0x400000) == 0 && CurTerr != NULL &&
           object->dead == 0 &&
-          (((Unk4208f0Level *)WORLD->current_level)->flags & 0xe0) == 0 &&
+          (((LEVELDATA_s *)WORLD->current_level)->flags & 0xe0) == 0 &&
           object->position.y < CurTerr->minimum_height - 5.0f) {
         char *escape = object->doomed_escape_locator;
         if (escape != NULL && object->player_active == 0) {
@@ -3553,7 +3525,7 @@ void FUN_00424090(char *obj) {
   if (mode == 0x2d && *(i32 *)(obj + 0x9bc) != 0) {
     m = GizBuildItMul((GameObject_s *)obj);
   } else if (*(u8 *)(obj + 0x9db) == 0x64 && *(i32 *)(obj + 0x9bc) != 0) {
-    m = GizDig_GetSpeed((DigObjView *)obj);
+    m = GizDig_GetSpeed((GameObject_s *)obj);
   } else if (((i8)mode == LEGOCONTEXT_SPECIALMOVE ||
               (i8)mode == LEGOCONTEXT_SPECIALMOVE2) &&
              *(u8 *)(obj + 0x9de) != 0) {
@@ -3581,7 +3553,7 @@ void FUN_00424090(char *obj) {
   f32 small = FRAMETIME * m;
   if ((*(u32 *)(obj + 0x1418) & 0x20000) && *(u8 *)(obj + 0x9db) == 0x26)
     v18 = g_unk0096560c;
-  UpdateAnimPacket((CHARACTER_MODEL_LAYERS *)anim, (ANIMPACKET_s *)(obj + 8),
+  UpdateAnimPacket((PoiLayersAt59a2c0 *)anim, (ANIMPACKET_s *)(obj + 8),
                    big * v18, s10 * sign, small,
                    *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb4));
   if (*(u8 *)(obj + 0x38) & 4) {
@@ -3648,13 +3620,9 @@ static __declspec(noinline) void FUN_00424630(char *obj, i32 a, i32 *out, i32 b,
   }
 }
 
-struct AnimModelView {
-  char pad0[0xc];
-  void **anims;
-};
 struct AnimObjView {
   char pad0[0x50];
-  AnimModelView *model;
+  CHARACTERMODEL_s *model;
 };
 extern "C" float NuAnimEndFrame(void *animation_data);
 
@@ -3789,7 +3757,7 @@ static __declspec(noinline) void FUN_00424720(char *obj) {
           FUN_0063e9b0(obj);
         }
         DrawObjectOnCharacter(
-            (WORLDINFO_s *)((World0041e4f0 *)WORLD), (GameObject_s *)obj, -1,
+            (WORLDINFO_s *)((WORLDINFO_s *)WORLD), (GameObject_s *)obj, -1,
             (nuhspecial_s *)(At<char *>(n, 8) + 0x100), locator, -1,
             (numtx_s *)(obj + 0xb98), 0, At<u32>(obj, 0x1584),
             (numtx_s *)rotation, translation, 1.0f, At<f32>(n, 0x1c), 1,
@@ -3838,7 +3806,7 @@ static __declspec(noinline) void FUN_00424a20(Unk424a20Obj *obj, i32 reflect) {
     numtx_s r;
     if (MatrixReflection(
             &m, obj->f15c3, obj->f1548,
-            ((Unk424a20World *)((World0041e4f0 *)WORLD))->f12c->fd0, &r) != 0) {
+            ((Unk424a20World *)((WORLDINFO_s *)WORLD))->f12c->fd0, &r) != 0) {
       NuRndrStartReflectionRender(0);
       Draw3DObjectMtx(0, obj->f11d0 > 0.0f ? 0x7b : 0x7a, &r);
       NuRndrEndReflectionRender();
@@ -3846,10 +3814,6 @@ static __declspec(noinline) void FUN_00424a20(Unk424a20Obj *obj, i32 reflect) {
   }
 }
 
-struct Unk424bf0Noise {
-  char pad0[0x1314];
-  u8 noise[4];
-};
 i32 LevelObject_GetReflection(i32 index);
 
 // ParaphernaliaThrust
@@ -3872,7 +3836,7 @@ void FUN_00424bf0(GameObject_s *obj, i32 reflect) {
         continue;
       }
       ratio =
-          (f32)((f64)((Unk424bf0Noise *)obj)->noise[effect_index++] / 255.0);
+          (f32)((f64)((GameObject_s *)obj)->noise[effect_index++] / 255.0);
       scaling.x = (f32)(((f64)ratio - 0.5) * 0.5 * *noise_scale + *noise_scale);
       if (scaling.x <= 0.0f) {
         continue;
@@ -3886,7 +3850,7 @@ void FUN_00424bf0(GameObject_s *obj, i32 reflect) {
       if (reflect != 0 &&
           MatrixReflection(
               &matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-              ((Unk424a20World *)((World0041e4f0 *)WORLD))->f12c->fd0,
+              ((Unk424a20World *)((WORLDINFO_s *)WORLD))->f12c->fd0,
               &reflected) != 0) {
         first = LevelObject_GetReflection(0x66);
         if (WORLD->lev_objs[first].active == 0) {
@@ -3985,7 +3949,7 @@ void FUN_00424e90(GameObject_s *obj, i32 reflect) {
   if (reflection_model != -1 && WORLD->lev_objs[reflection_model].active != 0 &&
       reflect != 0 &&
       MatrixReflection(&matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-                       ((Unk424a20World *)((World0041e4f0 *)WORLD))->f12c->fd0,
+                       ((Unk424a20World *)((WORLDINFO_s *)WORLD))->f12c->fd0,
                        &reflected) != 0) {
     NuRndrStartReflectionRender(0);
     NuSpecialDrawAt((nuhspecial_s *)&WORLD->lev_objs[reflection_model],
@@ -4017,7 +3981,7 @@ static __declspec(noinline) void FUN_004251d0(i32 locator, GameObject_s *obj,
   }
   end = NuAnimEndFrame(
       (*(void ***)(At<char *>(obj, 0x50) + 0xc))[At<i16>(obj, 0x9d0)]);
-  start = AnimListFrame((CHARACTERMODEL_s *)At<AnimModelView *>(obj, 0x50),
+  start = AnimListFrame((CHARACTERMODEL_s *)At<CHARACTERMODEL_s *>(obj, 0x50),
                         At<i16>(obj, 0x9d0), 0);
   if (start >= end) {
     return;
@@ -4028,7 +3992,7 @@ static __declspec(noinline) void FUN_004251d0(i32 locator, GameObject_s *obj,
   if (*frame < start) {
     return;
   }
-  marker = AnimListFrame((CHARACTERMODEL_s *)At<AnimModelView *>(obj, 0x50),
+  marker = AnimListFrame((CHARACTERMODEL_s *)At<CHARACTERMODEL_s *>(obj, 0x50),
                          At<i16>(obj, 0x9d0), 1);
   if (marker <= start) {
     return;
@@ -4058,7 +4022,7 @@ static __declspec(noinline) void FUN_004251d0(i32 locator, GameObject_s *obj,
   }
   if (reflect != 0 &&
       MatrixReflection(&matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-                       ((Unk424a20World *)((World0041e4f0 *)WORLD))->f12c->fd0,
+                       ((Unk424a20World *)((WORLDINFO_s *)WORLD))->f12c->fd0,
                        &reflected) != 0) {
     NuSpecialDrawAt((nuhspecial_s *)&WORLD->lev_objs[model], &reflected);
     if (extra_model != -1 && WORLD->lev_objs[extra_model].active != 0) {
@@ -4077,7 +4041,7 @@ static __declspec(noinline) i32 AnimFrameFraction_00425560(AnimObjView *obj,
   if (cur == 0) {
     return 0;
   }
-  end = NuAnimEndFrame(obj->model->anims[anim]);
+  end = NuAnimEndFrame(obj->model->model_data_b[anim]);
   start = AnimListFrame((CHARACTERMODEL_s *)obj->model, anim, 0);
   if (start < 1.0f) {
     return 0;
@@ -4131,7 +4095,7 @@ static __declspec(noinline) void FUN_004256d0(i32 locator, GameObject_s *obj,
   }
   end = NuAnimEndFrame(
       (*(void ***)(At<char *>(obj, 0x50) + 0xc))[At<i16>(obj, 0x9d0)]);
-  start = AnimListFrame((CHARACTERMODEL_s *)At<AnimModelView *>(obj, 0x50),
+  start = AnimListFrame((CHARACTERMODEL_s *)At<CHARACTERMODEL_s *>(obj, 0x50),
                         At<i16>(obj, 0x9d0), 0);
   if (start >= end) {
     return;
@@ -4142,12 +4106,12 @@ static __declspec(noinline) void FUN_004256d0(i32 locator, GameObject_s *obj,
   if (*frame < start) {
     return;
   }
-  fade_start = AnimListFrame((CHARACTERMODEL_s *)At<AnimModelView *>(obj, 0x50),
+  fade_start = AnimListFrame((CHARACTERMODEL_s *)At<CHARACTERMODEL_s *>(obj, 0x50),
                              At<i16>(obj, 0x9d0), 1);
   if (fade_start <= start) {
     return;
   }
-  fade_end = AnimListFrame((CHARACTERMODEL_s *)At<AnimModelView *>(obj, 0x50),
+  fade_end = AnimListFrame((CHARACTERMODEL_s *)At<CHARACTERMODEL_s *>(obj, 0x50),
                            At<i16>(obj, 0x9d0), 2);
   if (fade_end < fade_start) {
     fade_end = fade_start;
@@ -4183,7 +4147,7 @@ static __declspec(noinline) void FUN_004256d0(i32 locator, GameObject_s *obj,
   }
   if (reflect != 0 &&
       MatrixReflection(&matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-                       ((Unk424a20World *)((World0041e4f0 *)WORLD))->f12c->fd0,
+                       ((Unk424a20World *)((WORLDINFO_s *)WORLD))->f12c->fd0,
                        &reflected) != 0) {
     NuSpecialDrawAt((nuhspecial_s *)&WORLD->lev_objs[model], &reflected);
     if (extra_model != -1 && WORLD->lev_objs[extra_model].active != 0) {
@@ -4202,7 +4166,7 @@ static __declspec(noinline) i32 AnimFrameFraction_00425af0(AnimObjView *obj,
   if (cur == 0) {
     return 0;
   }
-  end = NuAnimEndFrame(obj->model->anims[anim]);
+  end = NuAnimEndFrame(obj->model->model_data_b[anim]);
   start = AnimListFrame((CHARACTERMODEL_s *)obj->model, anim, 0);
   if (start < 1.0f) {
     return 0;
@@ -4266,7 +4230,7 @@ static __declspec(noinline) void FUN_00425c60(GameObject_s *obj, i32 reflect) {
     if (reflect != 0 &&
         MatrixReflection(
             &matrix, At<u8>(obj, 0x15c3), At<f32>(obj, 0x1548),
-            ((Unk424a20World *)((World0041e4f0 *)WORLD))->f12c->fd0,
+            ((Unk424a20World *)((WORLDINFO_s *)WORLD))->f12c->fd0,
             &reflected) != 0) {
       NuRndrStartReflectionRender(0);
       Draw3DObjectMtx(0, model, &reflected);
@@ -4313,12 +4277,12 @@ void FUN_00425ed0(i32 slot, CHARACTERMODEL_s *model, ANIMPACKET_s *packet,
           NuMtxTranslate(&m, pos);
           m.m31 = NuSinApprox((i32)(last * 32768.0f)) * 0.2f + m.m31;
           if (special == 0) {
-            DrawObjectOnCharacter((WORLDINFO_s *)((World0041e4f0 *)WORLD), obj,
+            DrawObjectOnCharacter((WORLDINFO_s *)((WORLDINFO_s *)WORLD), obj,
                                   0xda, 0, 0, -1, (numtx_s *)&m,
                                   At<u8>(obj, 0x15c4), At<u32>(obj, 0x1584), 0,
                                   0, 1.0f, 1.0f, 0, 0);
           } else {
-            DrawObjectOnCharacter((WORLDINFO_s *)((World0041e4f0 *)WORLD), obj,
+            DrawObjectOnCharacter((WORLDINFO_s *)((WORLDINFO_s *)WORLD), obj,
                                   -1, special, 0, -1, (numtx_s *)&m, 0, layers,
                                   0, 0, 1.0f, 1.0f, 0, 0);
           }
@@ -4356,25 +4320,19 @@ extern GameObject_s *Player[8];
 
 extern i32 PLAYERCOUNT;
 
-struct UnkShadowObj {
-  char pad0[0x84];
-  f32 y;
-  char pad1[0x21c - 0x88];
-  f32 floor_height;
-};
 f32 ComplexShadowBase = 25.0f;
 extern i32 VehicleArea;
 void NuRndrShadowDirCol(const NUVEC *direction, u32 colour, f32 near_distance,
                         f32 far_distance);
 
 // FUNCTION: LEGOBATMAN 0x004261c0
-void ConfigureComplexShadow(UnkShadowObj *object) {
+void ConfigureComplexShadow(GameObject_s *object) {
   NUVEC direction;
   f32 distance;
   if (object != NULL) {
     direction.x = 65536.0f;
-    direction.y = object->y;
-    direction.z = object->floor_height - 0.1f;
+    direction.y = object->v80.y;
+    direction.z = object->f21c - 0.1f;
   } else {
     direction.x = 0.0f;
     direction.y = -ComplexShadowBase * 0.25;
@@ -5241,59 +5199,21 @@ struct GAMESAVE_s;
 // GLOBAL: LEGOBATMAN 0x009c59cc
 extern GAMESAVE_s *Game_;
 
-struct AICreatureView {
-  char pad0[0x10];
-  char script_name[0x54 - 0x10];
-  u8 count;
-  char pad55[0x84 - 0x55];
-  u8 activation_difficulty;
-  char pad85[0x87 - 0x85];
-  u8 activation_type;
-  char pad88[0x90 - 0x88];
-  f32 start_stagger;
-  char pad94[0xa8 - 0x94];
-};
 
 struct AIStateView {
   char pad0[0x18];
   char *name;
 };
 
-struct AIObjView {
-  char pad0[0x1f8];
-  u32 flags_1f8_lo : 10;
-  u32 creature : 1;
-  u32 flags_1f8_hi : 21;
-  u32 flags_1fc_word;
-  char pad200[0x257 - 0x200];
-  u8 dead;
-  char pad258[0x290 - 0x258];
-  char ai_packet[8];
-  AIStateView *state;
-  char pad29c[0x3c8 - 0x29c];
-  u8 creature_index;
-  char pad3c9[0x3ce - 0x3c9];
-  u8 reset_mode;
-  char pad3cf[0x3d8 - 0x3cf];
-  u8 group_member_index;
-  char pad3d9[0x494 - 0x3d9];
-  u32 respawn_count;
-  f32 spawn_delay;
-  char pad49c[0x1648 - 0x49c];
-};
 
 struct AILevelProgressView {
   char pad0[0x2808];
   u64 disabled_ai_objects;
 };
-struct AIWorldView {
-  char pad0[0x134];
-  AILevelProgressView *level_progress;
-};
 
 struct AISystemView {
   char pad0[0x224];
-  AICreatureView *creatures;
+  AICREATURE_s *creatures;
   char pad228[0x1692 - 0x228];
   u16 reset_flags;
 };
@@ -5717,7 +5637,7 @@ i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused) {
   saved_frame_state = OF(u32, object, 0x1428);
   saved_frame = OF(u32, object, 0x490);
   InitPlayerAI((GameObject_s *)object);
-  InitPartyCharacterScript((Unk432480Obj *)object, 1);
+  InitPartyCharacterScript((GameObject_s *)object, 1);
   PlayerItems_RemoveItems((GameObject_s *)object, 1, 0, 1, 0);
   FUN_005f52c0((GameObject_s *)object, 0);
   if (saved_sprite != -1) {
@@ -5957,27 +5877,27 @@ void ResetAICreature(GameObject_s *object_, AISYS_s *system) {
 
 // FUNCTION: LEGOBATMAN 0x00428a60
 void ResetAICreatures(AISYS_s *system) {
-  AIObjView *object;
-  AICreatureView *creature;
+  GameObject_s *object;
+  AICREATURE_s *creature;
   i32 index;
   if (system == NULL || (((AISystemView *)system)->reset_flags & 1) != 0) {
     return;
   }
   ((AISystemView *)system)->reset_flags |= 1;
-  object = (AIObjView *)Obj;
+  object = (GameObject_s *)Obj;
   for (index = 0; index < HIGHGAMEOBJECT; ++index, ++object) {
-    if ((object->flags_1fc_word & 1) == 0 || !object->creature) {
+    if ((object->flags1fc & 1) == 0 || !object->creature) {
       continue;
     }
-    object->flags_1fc_word &= ~0x1000u;
-    if (((AIWorldView *)WORLD)->level_progress != NULL &&
+    object->flags1fc &= ~0x1000u;
+    if (((WORLDINFO_s *)WORLD)->level_progress != NULL &&
         (((u64)1 << index) &
-         ((AIWorldView *)WORLD)->level_progress->disabled_ai_objects) != 0) {
+         ((WORLDINFO_s *)WORLD)->level_progress->disabled_ai_objects) != 0) {
       object->dead = 1;
     } else {
-      creature = &((AISystemView *)system)->creatures[object->creature_index];
+      creature = &((AISystemView *)system)->creatures[object->b3c8];
       object->respawn_count = 0;
-      object->reset_mode = 0;
+      object->b3ce = 0;
       AIScriptProcessorInit(WORLD->aiSys2bf8, (AIPACKET_s *)object->ai_packet,
                             (AISCRIPTPROCESS_s *)object->ai_packet,
                             (AICREATURE_s *)creature, creature->script_name,
@@ -5994,14 +5914,14 @@ void ResetAICreatures(AISYS_s *system) {
             object->group_member_index != 0) {
           object->spawn_delay =
               (f32)object->group_member_index * creature->start_stagger;
-          object->reset_mode = 1;
+          object->b3ce = 1;
         } else {
           ResetAICreature((GameObject_s *)object, system);
         }
         continue;
       }
     }
-    object->reset_mode = 4;
+    object->b3ce = 4;
   }
 }
 
@@ -6014,9 +5934,9 @@ i32 g_unk0096323c = -1;
 i32 g_unk009c5980;
 // GLOBAL: LEGOBATMAN 0x00a9476c
 extern i32 drawcharactermodel_keepmergeaction;
-struct CHARACTER_MODEL_LAYERS;
+struct PoiLayersAt59a2c0;
 // GLOBAL: LEGOBATMAN 0x0095ea64
-extern i32 (*MakeLayerList)(CHARACTER_MODEL_LAYERS *, i16 *, u32);
+extern i32 (*MakeLayerList)(PoiLayersAt59a2c0 *, i16 *, u32);
 // GLOBAL: LEGOBATMAN 0x00961b30
 extern i32 g_unk00961b30;
 // GLOBAL: LEGOBATMAN 0x00964e54
@@ -6186,7 +6106,7 @@ i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, ANIMPACKET_s *animation,
   if (object != NULL && (OF(u32, OF(char *, object, 0x54), 4) & 0x10000) != 0) {
     OF(u8, OF(char *, model, 4), 0x1a0) = 0;
     if (reflection != NULL) {
-      ConfigureComplexShadow((UnkShadowObj *)object);
+      ConfigureComplexShadow((GameObject_s *)object);
       complex_shadow = 1;
     }
   } else {
@@ -6756,9 +6676,6 @@ void FUN_0042aaf0(Unk42a990Obj *obj, i32 a2, i32 locator, numtx_s *a4, i32 a5,
   FUN_0042a990(locator, mtx, obj, a2, a4, a5, a7, a8, -1);
 }
 
-struct Unk42ab30Packet {
-  u32 w[0x12];
-};
 struct MINIANIMPACKET_s;
 struct ANIMPACKET_s;
 struct Unk59b640Info;
@@ -6816,7 +6733,7 @@ i16 g_unk00936404 = -1;
 
 // FUNCTION: LEGOBATMAN 0x0042ab30
 void FUN_0042ab30(Unk42a990Obj *obj, numtx_s *joints) {
-  Unk42ab30Packet packet;
+  ANIMPACKET_s packet;
   numtx_s *override_matrix = 0;
   i32 a4 = 0;
   i32 locator = OF(i8, OF(char *, OF(char *, obj, 0x54), 0x24), 0x221);
@@ -6840,7 +6757,7 @@ void FUN_0042ab30(Unk42a990Obj *obj, numtx_s *joints) {
              Unk59b640((Unk59b640Info *)((char *)obj + 8), OF(i16, obj, 0x15b0),
                        g_unk00936404)) {
     ci = g_unk00936404;
-    packet = OF(Unk42ab30Packet, obj, 8);
+    packet = OF(ANIMPACKET_s, obj, 8);
     if (locator == -1 || OF(i32, obj->f50 + locator * 4, 0x14) == 0)
       override_matrix = (numtx_s *)((char *)obj + 0xb8);
   } else {
@@ -6963,7 +6880,7 @@ void FUN_0042ad10(void *object) {
   numtx_s matrix;
   numtx_s matrix2;
   numtx_s reflected;
-  Unk42ab30Packet packet;
+  ANIMPACKET_s packet;
   char text[8];
   if (g_unk0093691c == 0) {
     return;

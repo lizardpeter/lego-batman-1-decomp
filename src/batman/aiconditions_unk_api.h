@@ -8,20 +8,20 @@ struct AIPATHINFO_s;
 struct AIPATH_s;
 struct AISYS_s;
 struct AiAlertObj;
-struct AiMaskOwner;
-struct DynGroup;
+struct AISYS_s;
+struct AIGROUP_s;
 struct DynPathInfo;
 struct GameObject_s;
 struct PLAYERITEMTYPE_s;
 struct Unk447f30View;
-struct Unk448a10Owner;
-struct UnkPlayerSlotView;
-struct UnkTargetView;
+struct GameObject_s;
+struct GameObject_s;
+struct GameObject_s;
 struct nugspline_s;
 struct nuvec_s;
 
 void AlertSurroundingCreatures(AiAlertObj *obj, nuvec_s *pos, i32 flag);
-void AiApplyMask(AiMaskOwner *owner);
+void AiApplyMask(AISYS_s *owner);
 void AIPathCnxControlSysReset(Unk447f30View *system);
 i32 oneAtOnce_CanAttack(GameObject_s *obj, GameObject_s *target);
 f32 oneAtOnce_GetHoldRange(GameObject_s *owner);
@@ -31,7 +31,7 @@ void UnkSetClampedF32(f32 x);
 void UnkSetClampedF32B(f32 x);
 GameObject_s *AddDynamicCreature(i32 model, nuvec_s *position, i32 angle,
                                  char *script_name, DynPathInfo *path_info,
-                                 DynGroup *group, i32 set_on_surface,
+                                 AIGROUP_s *group, i32 set_on_surface,
                                  nugspline_s *spline, nuvec_s *spline_offset,
                                  i32 spline_mode, i32 creature_set,
                                  PLAYERITEMTYPE_s *item);

@@ -7,12 +7,15 @@
 
 struct nugspline_s;
 struct SPLINEPOS_s {   // size 0x20
-  nugspline_s *spline; // 0x00
-  i16 segment;         // 0x04
-  i8 looping;          // 0x06
-  u8 finished;         // 0x07
-  f32 distance;        // 0x08
-  f32 segment_length;  // 0x0c
-  nuvec_s position;    // 0x10
-  f32 along;           // 0x1c
+  union {
+    nugspline_s *spline; // 0x0
+    void *spline_0; // 0x0
+  };
+  i16 segment; // 0x4
+  i8 looping; // 0x6
+  u8 finished; // 0x7
+  f32 distance; // 0x8
+  f32 segment_length; // 0xc
+  nuvec_s position; // 0x10
+  f32 along; // 0x1c
 };

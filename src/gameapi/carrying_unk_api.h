@@ -9,12 +9,12 @@ struct GameObject_s;
 struct MINIKIT;
 struct Unk00647b60Obj;
 struct Unk00647dd0Msg;
-struct Unk645490Obj;
+struct GameObject_s;
 struct Unk645660Obj;
 struct WORLDINFO_s;
 
 i32 SuperCarry_Carrying(GameObject_s *object);
-void SuperCarry_Release(Unk645490Obj *o);
+void SuperCarry_Release(GameObject_s *o);
 GIZMOBLOWUP_s *SuperCarry_CarryingType(GameObject_s *object,
                                        GIZMOBLOWUPTYPE_s *type);
 void FUN_00645660(Unk645660Obj *obj, i32);

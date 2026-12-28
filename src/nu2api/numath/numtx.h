@@ -26,6 +26,12 @@ typedef struct numtx_s {
       f32 m33; // 0x3c
     };
     f32 m[4][4]; // 0x0
+    struct {
+      u8 pad_0[0x30 - 0x0];
+      f32 pos[3]; // 0x30
+    };
+    f32 m_0[16]; // 0x0
+    u32 v[16]; // 0x0
   };
 } NUMTX;
 

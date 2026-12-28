@@ -3,7 +3,7 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct FlagView;
+struct JObj;
 struct GameObject_s;
 struct JObj;
 struct JumpLinkA;
@@ -11,17 +11,17 @@ struct JumpLinkB;
 struct JumpLinkView;
 struct Unk4b8690Obj;
 struct Unk4bc530Obj;
-struct Unk4bf8c0Obj;
+struct GameObject_s;
 struct Unk4bfe50Obj;
 struct Unk4c0dc0View;
 struct Unk4c0de0Obj;
 struct Unk4c51b0;
 struct Unk4c51e0;
-struct Unk4c52d0;
+struct GameObject_s;
 struct Unk4c6980Obj;
 struct Unk4c6e90Obj;
-struct Unk4c6fa0Obj;
-struct Unk4d1100Obj;
+struct Unk4c6980Obj;
+struct JObj;
 struct Unk4d9290;
 struct numtx_s;
 struct nuvec_s;
@@ -46,21 +46,21 @@ JObj *FUN_004c0630(JObj *object, f32 range, i32 arc);
 void SetBallooningHeight(GameObject_s *p, f32 v);
 void LetGoOfBalloon(Unk4c0de0Obj *o);
 i32 FUN_004c1a90(JObj *o);
-u32 ObjBlocking(FlagView *o);
+u32 ObjBlocking(JObj *o);
 void MakeThrowVector(f32 *out, f32 *p, f32 *q, f32 *r, f32 spd, f32 grav);
 void Unk4c51b0_Clear(Unk4c51b0 *p);
 void FUN_004c51e0(Unk4c51e0 *p);
 void FUN_004c52d0(GameObject_s *p);
 void Unk_ResetJumpCamera(Unk4c6980Obj *obj, i32);
 void ForceLightning_Origin(GameObject_s *obj, nuvec_s *out, nuvec_s *p);
-void FUN_004c6fa0(Unk4c6fa0Obj *obj, i32 arg);
+void FUN_004c6fa0(Unk4c6980Obj *obj, i32 arg);
 void ResetForceBack(void);
 void DrawForceGlowSprite(nuvec_s *position, f32 radius, i32 model, f32 alpha,
                          void *);
 void FUN_004cc1e0(GameObject_s *object, i32 flag, f32);
 void ApplyGravity(void *obj, f32 *gravity, f32 hover_height, f32 seek_rate,
                   f32 *ground_height);
-void FUN_004d1100(Unk4d1100Obj *object);
+void FUN_004d1100(JObj *object);
 void Move_DEFAULT(GameObject_s *object);
 i32 FUN_004b8610(JObj *object);
 void Animate_CHARACTER(GameObject_s *obj);

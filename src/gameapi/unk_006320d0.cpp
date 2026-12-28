@@ -249,12 +249,12 @@ void RailSys_Update(List00632480 *list, f32 blend) {
             u16 m = ((CharSys00632480 *)apicharsys)->map[c];
             if (m != 0xffff) {
               UpdateMiniAnimPacket(
-                  (CHARACTER_MODEL_LAYERS *)(((CharSys00632480 *)apicharsys)
+                  (PoiLayersAt59a2c0 *)(((CharSys00632480 *)apicharsys)
                                                  ->models +
                                              (i16)m * 0x6c),
                   (MINIANIMPACKET_s *)e->pk1, FRAMETIME * 30.0, 1.0f, blend);
               UpdateMiniAnimPacket(
-                  (CHARACTER_MODEL_LAYERS
+                  (PoiLayersAt59a2c0
                        *)(((CharSys00632480 *)apicharsys)->models +
                           (i16)((CharSys00632480 *)apicharsys)->map[c] * 0x6c),
                   (MINIANIMPACKET_s *)e->pk2, FRAMETIME * 30.0, 1.0f, blend);

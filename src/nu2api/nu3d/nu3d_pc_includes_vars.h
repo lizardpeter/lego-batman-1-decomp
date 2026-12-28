@@ -114,9 +114,17 @@ typedef struct Unk_00b10a18_s { // size 0xc0
 // GLOBAL: LEGOBATMAN 0x00b10a18
 extern Unk_00b10a18_s g_unk00b10a18;
 
+struct Unk6e5cf0 {
+  i32 enabled;
+  i32 color;
+  f32 f8, fc, f10, f14;
+};
 typedef struct Unk_009a18cc_s { // size 0x1c
-  u8 pad_0[0x18];
-  f32 f_18; // 0x18
+  Unk6e5cf0 tex; // 0x0
+  union {
+    f32 f_18; // 0x18
+    i32 f18; // 0x18
+  };
 } Unk_009a18cc_s;
 // GLOBAL: LEGOBATMAN 0x009a18cc
 extern Unk_009a18cc_s g_unk009a18cc;

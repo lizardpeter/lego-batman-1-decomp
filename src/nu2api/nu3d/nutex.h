@@ -14,32 +14,35 @@ extern IDirect3DTexture9 *g_unk029dcc1c;
 // PC native texture. NuTexRead advances by 0x80 and the FMV player embeds
 // three consecutive descriptors for its video planes.
 typedef struct nunativetex_s {
-  i32 width;
-  i32 height;
-  u8 checksum[16]; // 0x08
-  i32 ref_count;   // 0x18
-  u32 u1c;
-  u32 u20;
-  u32 u24;
-  u32 u28;
-  u32 b2c : 5;
-  u32 b2c_rest : 27;
-  u32 u30;
-  u32 u34;
-  u32 u38;
-  u32 u3c;
-  u32 u40;
-  u32 u44;
-  u32 u48;
-  u32 u4c;
-  u32 u50;
-  u32 u54;
-  u8 pad58[0x74 - 0x58];
+  i32 width; // 0x0
+  i32 height; // 0x4
+  u8 checksum[16]; // 0x8
+  i32 ref_count; // 0x18
+  u32 u1c; // 0x1c
+  u32 u20; // 0x20
+  u32 u24; // 0x24
+  u32 u28; // 0x28
+  u32 b2c : 5; // 0x2c:0
+  u32 b2c_rest : 27; // 0x2c:5
+  u32 u30; // 0x30
+  u32 u34; // 0x34
+  u32 u38; // 0x38
+  u32 u3c; // 0x3c
+  u32 u40; // 0x40
+  u32 u44; // 0x44
+  u32 u48; // 0x48
+  u32 u4c; // 0x4c
+  u32 u50; // 0x50
+  u32 u54; // 0x54
+  u8 pad_58[0x74 - 0x58];
   void *image_data; // 0x74
-  u32 size;         // 0x78
+  union {
+    u32 size; // 0x78
+    i32 size_78; // 0x78
+  };
   union {
     IDirect3DTexture9 *d3dtex; // 0x7c
-    void *resource;
+    void *resource; // 0x7c
   };
 } NUNATIVETEX;
 

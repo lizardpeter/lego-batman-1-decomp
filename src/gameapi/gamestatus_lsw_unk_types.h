@@ -5,7 +5,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct STATUSPACKET_s;
-struct Unk4785a0Special;
+struct nuhspecial_s;
 
 // One page of the results after a level.
 struct STATUS_STAGE_s {
@@ -15,7 +15,7 @@ struct STATUS_STAGE_s {
   i32 type;                  // 0x0c, -1 ends the table
   i32 f_10;                  // 0x10
   char *name;                // 0x14
-  Unk4785a0Special *special; // 0x18
+  nuhspecial_s *special; // 0x18
   u8 shown;                  // 0x1c
   u8 pad1d[0x20 - 0x1d];
   i32 state;    // 0x20

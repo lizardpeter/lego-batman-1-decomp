@@ -377,7 +377,7 @@ void FUN_00637cf0(void) {
 
 struct nugspline_s;
 struct DynPathInfo;
-struct DynGroup;
+struct AIGROUP_s;
 struct PLAYERITEMTYPE_s;
 struct AIPATHINFO;
 void TakeOverGameObject(GameObject_s *rider, GameObject_s *vehicle,

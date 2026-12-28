@@ -1872,7 +1872,7 @@ unsigned short *g_txt_PC_CONTROLLERREMOVED =
                       "Please insert a controller into controller port %i to "
                       "continue with the game.";
 
-struct PrimMtl;
+struct numtl_s;
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z);
 // FUNCTION: LEGOBATMAN 0x006c10f0
 i32 Unk_006c10f0(void) { return MenuValidated != 0 ? g_unk00ad72f0 : 0; }
@@ -1899,7 +1899,7 @@ void MenuDrawMemCardFade(void) {
   }
   if (MenuMemCardFade > 0) {
     NuPrimPushCoordSystemInline(2);
-    FUN_006f5b20(0x10, 5, (PrimMtl *)MenuFadeMtl);
+    FUN_006f5b20(0x10, 5, (numtl_s *)MenuFadeMtl);
     NuPrim2DAddCLR(MenuMemCardFade << 24);
     NuPrim2DAddXYZ(0.0f, 0.0f, 0.0f);
     NuPrim2DAddCLR(MenuMemCardFade << 24);
@@ -2007,6 +2007,7 @@ void MenuLoadTechnicalStrings(char *filepath, char *language, VARIPTR *buffer,
 #include "../nu2api/nu3d/unk_00528cb0_api.h"
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "../nu2api/numath/numath_includes_api.h"
+#include "../nu2api/nu3d/nuqfnt.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad7404
 i32 memcard_cardchanged;
@@ -3532,15 +3533,6 @@ struct FntGlyph006c3f10 {
   char pad0[8];
   f32 f8;
 };
-struct Fnt006c3f10 {
-  char pad0[0xc];
-  i32 count;
-  char pad10[4];
-  f32 f14;
-  char pad18[0x34 - 0x18];
-  FntGlyph006c3f10 *tab34;
-  FntEnt006c3f10 *list38;
-};
 extern void *g_unk00ad744c;
 extern f32 g_unk0099f02c;
 
@@ -3608,21 +3600,21 @@ extern "C" void MatrixText(void *font, unsigned char *text, f32 x, f32 y, f32 z,
 }
 
 // FUNCTION: LEGOBATMAN 0x006c3f10
-void FUN_006c3f10(Fnt006c3f10 *dst, Fnt006c3f10 *src) {
-  Fnt006c3f10 *game = dst;
-  Fnt006c3f10 *btn = src;
+void FUN_006c3f10(vufnt_s *dst, vufnt_s *src) {
+  vufnt_s *game = dst;
+  vufnt_s *btn = src;
   if (game == NULL) {
-    game = (Fnt006c3f10 *)((void *)QFont2D);
+    game = (vufnt_s *)((void *)QFont2D);
   }
   if (btn == NULL) {
-    btn = (Fnt006c3f10 *)g_unk00ad744c;
+    btn = (vufnt_s *)g_unk00ad744c;
   }
   dst = game;
   src = btn;
   if (dst != NULL && src != NULL) {
-    f32 ratio = dst->f14 / src->f14 * g_unk0099f02c;
-    for (i32 i = 0; i < src->count; i++) {
-      for (i32 j = 0; j < dst->count; j++) {
+    f32 ratio = dst->height / src->height * g_unk0099f02c;
+    for (i32 i = 0; i < src->glyph_count; i++) {
+      for (i32 j = 0; j < dst->glyph_count; j++) {
         if (dst->list38[j].id == src->list38[i].id) {
           if (src->list38[i].id >= 0x531 && src->list38[i].id <= 0x540) {
             f32 v = src->tab34[src->list38[i].idx].f8 * ratio;
@@ -4765,7 +4757,7 @@ VUFNT *FUN_006c6110(char *path, char *name, variptr_u *buf, variptr_u *buf_end,
     r = (VUFNT *)NuQFntLoadPtr(path, name, 4, render_plane, buf, buf_end);
     g_unk00ad744c = r;
     if (r != NULL) {
-      FUN_006c3f10((Fnt006c3f10 *)((void *)QFont2D), (Fnt006c3f10 *)r);
+      FUN_006c3f10((vufnt_s *)((void *)QFont2D), (vufnt_s *)r);
       r = (VUFNT *)g_unk00ad744c;
     }
   }
@@ -4781,7 +4773,7 @@ extern "C" VUFNT *LoadButtonFont(char *path, char *name, variptr_u *buf,
     r = (VUFNT *)NuQFntLoadPtr(path, name, 4, option, buf, buf_end);
     g_unk00ad744c = r;
     if (r != NULL) {
-      FUN_006c3f10((Fnt006c3f10 *)((void *)QFont2D), (Fnt006c3f10 *)r);
+      FUN_006c3f10((vufnt_s *)((void *)QFont2D), (vufnt_s *)r);
       r = (VUFNT *)g_unk00ad744c;
     }
   }

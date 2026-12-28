@@ -15,6 +15,7 @@ typedef void (*PART_MOVE)(PART_s *part, f32 elapsed);
 typedef i32 (*PART_DRAW)(PART_s *part);
 typedef void (*PART_KILL)(PART_s *part, i32 mode);
 
+struct GRDMtx;
 struct AddPartParams {             // size 0xd8
   union {
     struct {
@@ -70,8 +71,34 @@ struct AddPartParams {             // size 0xd8
     };
     u32 w[0x36]; // 0x0
     struct {
-      u8 pad_0[0x10 - 0x0];
+      GRDMtx *matrix_0; // 0x0
+      void *matrix_4; // 0x4
+      void *velocity_8; // 0x8
+      void *obj; // 0xc
       void *target; // 0x10
+      u8 pad_14[0x24 - 0x14];
+      void *special_24; // 0x24
+      u8 pad_28[0x30 - 0x28];
+      u32 f30; // 0x30
+      void *fn34; // 0x34
+      u8 pad_38[0x3c - 0x38];
+      void *f3c; // 0x3c
+      void *f40; // 0x40
+      void *fn44; // 0x44
+      u8 pad_48[0x4c - 0x48];
+      u32 f4c; // 0x4c
+      void *fn50; // 0x50
+      u32 f54; // 0x54
+      void *fn58; // 0x58
+      u8 pad_5c[0xa0 - 0x5c];
+      i32 group; // 0xa0
+      void *lighting; // 0xa4
+      u8 pad_a8[0xbc - 0xa8];
+      u32 fbc; // 0xbc
+    };
+    struct {
+      u8 pad_0[0x34 - 0x0];
+      u32 f34; // 0x34
     };
   };
 };

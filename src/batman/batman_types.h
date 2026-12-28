@@ -16,9 +16,12 @@ struct MoveUnk4cc9f0Obj {
 };
 
 typedef struct STATUSCOLLECT_s {
-  u16 completion_points; // 0x00
-  u8 gold_bricks;        // 0x02
-  u8 flags;              // 0x03, 1: 100%, 2: all gold bricks
+  union {
+    u16 completion_points; // 0x0
+    u8 completion_points_0; // 0x0
+  };
+  u8 gold_bricks; // 0x2
+  u8 flags; // 0x3, 1: 100%, 2: all gold bricks
 } STATUSCOLLECT_s;
 
 struct Unk00acad34 {

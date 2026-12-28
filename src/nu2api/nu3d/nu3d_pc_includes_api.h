@@ -151,10 +151,10 @@ struct DLMtx;
 struct NUGSCN_s;
 struct NUHGOBJ_EVAL;
 struct NUHGOBJ_POI;
-struct PrimMtl;
+struct numtl_s;
 struct Unk006f0bb0Obj;
 struct Unk006f0cd0Obj;
-struct Unk006f0da0Scene;
+struct NUGSCN_s;
 struct Unk6f9060Obj;
 struct Unk006f16d0Cursor;
 struct Unk006f16d0Item;
@@ -184,7 +184,7 @@ void FUN_006ef3d0(i32 mode);
 i32 NuInitItemLinks(struct Unk006f0bb0Obj *obj, u32 *, u32, char *);
 void FUN_006f0c00(struct Unk006f0cd0Obj *scene);
 void Unk_006f0cd0(struct Unk006f0cd0Obj *scene);
-void FUN_006f0da0(struct Unk006f0da0Scene *scene);
+void FUN_006f0da0(struct NUGSCN_s *scene);
 void FUN_006f0f50(struct Unk6f0f50Arg *arg);
 void PCRebaseNativeScene(struct NUGSCN_s *scene, u32 delta, u32 *, u32);
 void NuDisplayListAddCmd87(void *state, i32);
@@ -199,9 +199,9 @@ bool FUN_006f4920(struct Unk006f4920Arg *arg, void *b, void *c, bool d);
 void FUN_006f4a80(struct nueffecttex_s *color, struct nueffecttex_s *depth,
                   u32 level);
 void FUN_006f5b20(u32 primitive_type, u32 vertex_format,
-                  struct PrimMtl *material);
+                  struct numtl_s *material);
 void FUN_006f5cc0(u32 primitive_type, u32 vertex_format,
-                  struct PrimMtl *material, struct DLMtx *world_matrix);
+                  struct numtl_s *material, struct DLMtx *world_matrix);
 nueffecttex_s *FUN_006f3890(i32 tex_id);
 i32 FUN_006fa630(struct nueffecttex_s *src);
 void Unk_006f11e0(f32, f32, i32);

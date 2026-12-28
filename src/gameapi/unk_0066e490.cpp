@@ -325,8 +325,8 @@ void Plug_MakeDrawMtx(CARRY_PLUG *plug, NUMTX *matrix) {
 
 #include "gameobject_unk.h"
 
-struct Unk5f1810View;
-u16 GetUnk5f1810(Unk5f1810View *p);
+struct GameObject_s;
+u16 GetUnk5f1810(GameObject_s *p);
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 void *AddPulseGameMsg(void *position, f32 intensity);
 
@@ -417,7 +417,7 @@ void Plugs_Update(Unk66e9c0World *world, void *, f32) {
                 } else {
                   target = 1.0f;
                 }
-              } else if ((plug->s22 & GetUnk5f1810((Unk5f1810View *)p)) != 0) {
+              } else if ((plug->s22 & GetUnk5f1810((GameObject_s *)p)) != 0) {
                 if (*(void **)((u8 *)*pp + 0xb64) != plug ||
                     (*((u8 *)*pp + 0xb82) != 0xe &&
                      *((u8 *)*pp + 0xb82) != 0xa)) {

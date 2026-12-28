@@ -724,10 +724,6 @@ extern i32 LEGOCONTEXT_SPECIALMOVE2;
 extern i32 nbaddies_can_see_players;
 extern u16 g_unk00936530;
 extern void *g_unk009ca8a8;
-struct WorldInfo0062f320 {
-  char pad0[0x12c];
-  i32 f12c;
-};
 
 // FUNCTION: LEGOBATMAN 0x0062f320
 i32 SpecialMove_CanUse_0062f320(i32 idx, char *obj, char *player, u32 flags) {
@@ -739,9 +735,9 @@ i32 SpecialMove_CanUse_0062f320(i32 idx, char *obj, char *player, u32 flags) {
     if ((mf ^ flags) & 0x600) {
       return 0;
     }
-    WorldInfo0062f320 *w = (WorldInfo0062f320 *)WorldInfo_CurrentlyActive();
+    WORLDINFO_s *w = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
     if (!(*(u16 *)(player + 0x15b0) == g_unk00936530 && w != 0 &&
-          w->f12c == ((i32)g_unk009ca8a8) &&
+          w->f12c_12c == ((i32)g_unk009ca8a8) &&
           !(*(f32 *)(player + 0x1534) > 0.0f) &&
           !(*(u32 *)(player + 0x1410) & 0x4000000))) {
       if (*(u32 *)(player + 0x140c) & 0x80000000) {

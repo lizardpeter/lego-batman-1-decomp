@@ -67,14 +67,22 @@ i32 IsUnk0062bf50Clear(Unk0062bf50 *p, i32) { return p->field_b68 == 0; }
 
 typedef struct MISSIONDATA_s MISSIONDATA;
 
+struct UnkMissionEntry;
 typedef struct MISSIONSYS_s {
-  int unk0;                      // 0x00
-  MISSIONDATA *mission;          // 0x04
-  unsigned char timer[0x1d - 8]; // 0x08 TIMER_s
-  unsigned char active;          // 0x1d
-  unsigned char flags;           // 0x1e (bit 0 = pickups, saga-pc missions.h)
-  unsigned char party_count;     // 0x1f
-  short party[1];                // 0x20 characters required
+  UnkMissionEntry *missions; // 0x0
+  MISSIONDATA *mission; // 0x4
+  union {
+    unsigned char timer[0x1d - 8]; // 0x8, TIMER_s
+    struct {
+      u8 pad_8[0x1c - 0x8];
+      u8 count; // 0x1c
+    };
+  };
+  unsigned char active; // 0x1d
+  unsigned char flags; // 0x1e, (bit 0 = pickups, saga-pc missions.h)
+  unsigned char party_count; // 0x1f
+  short party[1]; // 0x20, characters required
+  u8 pad_22[0x24 - 0x22];
 } MISSIONSYS;
 
 // GLOBAL: LEGOBATMAN 0x00acd7f8
@@ -137,18 +145,6 @@ struct Unk0062c0f0Target {
   char pad0[0x148];
   u32 flags;
 };
-struct Unk0062c0f0Obj {
-  char pad0[0xb64];
-  Unk0062c0f0Target *target;
-  i32 fb68;
-  f32 fb6c;
-  f32 fb70;
-  f32 fb74;
-  char padb78[4];
-  f32 fb7c;
-  char padb80[2];
-  u8 index;
-};
 
 struct Unk0062c070Inner {
   char pad0[0x18];
@@ -199,16 +195,20 @@ struct Unk0062bf60Target {
   f32 f1544;
 };
 struct Unk0062bf60Obj {
-  char pad0[0xb64];
-  Unk0062bf60Target *target;
-  i32 fb68;
-  f32 fb6c;
-  f32 fb70;
-  f32 fb74;
-  char padb78[4];
-  f32 fb7c;
-  char padb80[2];
-  u8 index;
+  char pad0[0xb64]; // 0x0
+  union {
+    Unk0062bf60Target *target; // 0xb64
+    Unk0062c0f0Target *target_b64; // 0xb64
+  };
+  i32 fb68; // 0xb68
+  f32 fb6c; // 0xb6c
+  f32 fb70; // 0xb70
+  f32 fb74; // 0xb74
+  u8 pad_b78[0xb7c - 0xb78];
+  f32 fb7c; // 0xb7c
+  u8 pad_b80[0xb82 - 0xb80];
+  u8 index; // 0xb82
+  u8 pad_b83[0xb84 - 0xb83];
 };
 
 // FUNCTION: LEGOBATMAN 0x0062bf60
@@ -269,12 +269,12 @@ Unk0062c070Target *FUN_0062c070(Unk0062c070Obj *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062c0f0
-Unk0062c0f0Target *FUN_0062c0f0(Unk0062c0f0Obj *o) {
-  Unk0062c0f0Target *t = o->target;
+Unk0062c0f0Target *FUN_0062c0f0(Unk0062bf60Obj *o) {
+  Unk0062c0f0Target *t = o->target_b64;
   if (t != 0 && g_unk0062c340Table[o->index].a == 4) {
     u32 f = t->flags;
     if ((f & 1) == 0 || (f & 2) == 0) {
-      o->target = 0;
+      o->target_b64 = 0;
       o->fb6c = 0.0f;
       o->fb68 = 0;
       o->fb70 = 0.0f;
@@ -650,7 +650,7 @@ static char *FUN_0062c5e0(char *obj) {
       break;
     }
     case 4: {
-      char *t = (char *)FUN_0062c0f0((Unk0062c0f0Obj *)obj);
+      char *t = (char *)FUN_0062c0f0((Unk0062bf60Obj *)obj);
       if (t != 0)
         return t + 0x30;
       break;
@@ -668,6 +668,7 @@ static char *FUN_0062c5e0(char *obj) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "../batman/worldinfo_unk.h"
 extern "C" i32 TerrainPlatId(void);
 
 // FUNCTION: LEGOBATMAN 0x0062c690
@@ -748,7 +749,7 @@ int FUN_0062c810(Unk0062bf60Obj *o) {
         return 1;
       break;
     case 4:
-      if (FUN_0062c0f0((Unk0062c0f0Obj *)o))
+      if (FUN_0062c0f0((Unk0062bf60Obj *)o))
         return 1;
       break;
     }
@@ -806,10 +807,6 @@ struct Unk62c8e0Cam {
   f32 fb8;
 };
 
-struct Unk62c8e0World {
-  char pad0[0x130];
-  Unk62c8e0Cam *cam;
-};
 
 struct Unk62c8e0Rgb {
   u8 r;
@@ -962,8 +959,8 @@ void FUN_0062c8e0(char *arg) {
         if (o->f24c == 0 || o->f24c == 1) {
           Unk62c8e0Msg *m = (Unk62c8e0Msg *)AddGameMessage(
               "X", (nuvec_s *)pos,
-              (((Unk62c8e0World *)WORLD)->cam != 0
-                   ? ((Unk62c8e0World *)WORLD)->cam->fb8
+              (((WORLDINFO_s *)WORLD)->cam != 0
+                   ? ((WORLDINFO_s *)WORLD)->cam->fb8
                    : AreaPickupScale) *
                   g_unk00960c94,
               0, 0.0f, 0xff, 0xbf, 0, 0x10c7, 0.0f);
@@ -1357,23 +1354,18 @@ struct UnkMissionEntry {
   u16 time;
   char pad2[6];
 };
-struct UnkMissionSysView {
-  UnkMissionEntry *missions;
-  char pad[0x18];
-  u8 count;
-};
 struct UnkMissionSave {
   f32 best_times[20];
   u8 completed[1];
 };
 
 // FUNCTION: LEGOBATMAN 0x0062dc50
-i32 Missions_NumCompleted(UnkMissionSysView *system, UnkMissionSave *save,
+i32 Missions_NumCompleted(MISSIONSYS_s *system, UnkMissionSave *save,
                           i32 complete) {
   i32 total = 0;
   i32 index;
   if (system == 0) {
-    system = (UnkMissionSysView *)MissionSys;
+    system = (MISSIONSYS_s *)MissionSys;
   }
   if (system != 0) {
     for (index = 0; index < system->count; ++index) {

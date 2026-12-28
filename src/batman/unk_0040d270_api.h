@@ -6,11 +6,11 @@
 struct WORLDINFO_s;
 struct GameObject_s;
 struct BatarangRicochet40eb80;
-struct Obj0040f450;
+struct GameObject_s;
 struct Unk0040e190Obj;
 struct Unk0040eee0Obj;
 struct Unk40f480Obj;
-struct Unk40f480Sys;
+struct WORLDINFO_s;
 struct Unk40f840Obj;
 struct nuvec_s;
 

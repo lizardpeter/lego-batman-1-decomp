@@ -590,6 +590,9 @@ f32 GameShadow(GameObject_s *object, nuvec_s *position, f32 probe_height,
 // The camera position is its matrix row 3 (+0x30).
 #include "../nu2api/nu3d/nucamera.h"
 #include "../nu2api/nufile/nufpar.h"
+#include "../batman/levels_unk_types.h"
+#include "../batman/leveldata_unk.h"
+#include "area_unk.h"
 
 struct numtx_s;
 // GLOBAL: LEGOBATMAN 0x00a96128
@@ -1770,10 +1773,6 @@ struct DcoModel {
   u8 pad0[0x14];
   void *points_of_interest[1]; // 0x14
 };
-struct DcoLevel {
-  u8 pad0[0xd0];
-  f32 reflection_y; // 0xd0
-};
 struct DcoObject {
   u8 pad0[0x50];
   DcoModel *model; // 0x50
@@ -1781,11 +1780,6 @@ struct DcoObject {
   f32 reflection_height; // 0x1548
   u8 pad154c[0x15c3 - 0x154c];
   u8 reflection_enabled; // 0x15c3
-};
-struct DcoObjTab {
-  u8 pad0;
-  u8 use_alpha;
-  u8 pad2[6];
 };
 // GLOBAL: LEGOBATMAN 0x00ab056c
 Unk_00ab056c_s g_unk00ab056c;
@@ -1919,8 +1913,8 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   use_alpha = 0;
   if (object_id != -1) {
     special = &world->lev_objs[object_id].special;
-    if (((DcoObjTab *)ObjTabList) != NULL) {
-      use_alpha = ((DcoObjTab *)ObjTabList)[object_id].use_alpha;
+    if (((LEVELOBJECT *)ObjTabList) != NULL) {
+      use_alpha = ((LEVELOBJECT *)ObjTabList)[object_id].use_alpha;
     }
   }
   if (scale != 1.0f) {
@@ -1933,7 +1927,7 @@ void DrawObjectOnCharacter(WORLDINFO_s *world, GameObject_s *gobj,
   }
   if (reflect &&
       MatrixReflection(mp, axis, plane,
-                       ((DcoLevel *)world->current_level)->reflection_y,
+                       ((LEVELDATA_s *)world->current_level)->reflect_y,
                        &reflected)) {
     NuRndrStartReflectionRender(0);
     if (use_alpha) {
@@ -1967,10 +1961,6 @@ struct Unk5b1ec0Ent {
 struct Unk5b1ec0Tab {
   char pad0[0x14];
   i32 present[20];
-};
-struct Unk5b1ec0Area {
-  char pad0[0xb8];
-  f32 fb8;
 };
 struct Unk5b1ec0Obj {
   char pad0[0x50];
@@ -2007,8 +1997,8 @@ void DrawText_WOBBLE(Unk5b1ec0Obj *obj, char *text, i32 colour, u8 flag,
                      f32 scale, f32 dz) {
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   ADDGAMEMSG msg = AddGameMsg_Default;
-  Unk5b1ec0Area *area = (Unk5b1ec0Area *)world->area;
-  f32 factor = area ? area->fb8 : 1.0f;
+  AREADATA_s *area = (AREADATA_s *)world->area;
+  f32 factor = area ? area->icon_scale : 1.0f;
   f32 size = (factor + factor) * scale;
   u8 r = colour;
   u8 g = colour >> 8;

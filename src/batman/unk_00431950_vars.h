@@ -7,11 +7,11 @@
 
 typedef struct adaptivedifficulty_vars { // size 0xc
   union {
-    i32 f_0;   // 0x0
+    i32 f_0; // 0x0
     i32 f_0_2; // 0x0
   };
   f32 f_4; // 0x4
-  u8 pad_8[0x4];
+  f32 time_elapsed; // 0x8
 } adaptivedifficulty_vars;
 // GLOBAL: LEGOBATMAN 0x009c59d4
 extern adaptivedifficulty_vars adaptivedifficulty;

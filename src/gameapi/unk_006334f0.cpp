@@ -135,14 +135,9 @@ struct PickV1 {
   char pad0[0x64];
   u32 flags;
 };
-struct PickV {
-  char pad0[0x12c];
-  PickV1 *a;
-  PickV2 *b;
-};
 i32 g_unk00acd810;
 // FUNCTION: LEGOBATMAN 0x006338d0
-i32 FUN_006338d0(PickV *o) {
+i32 FUN_006338d0(WORLDINFO_s *o) {
   if (o->a->flags & 0x80000)
     return 1;
   if (o->b) {
@@ -193,7 +188,7 @@ void AddPickups(i32 coins, i32 hearts, i32 torpedoes, i32 powerups,
                 nuvec_s *position, nuvec_s *direction, f32 unused,
                 i32 player_id, f32 speed, f32 lifetime, GameObject_s *owner,
                 i32 random_types, i32 panel) {
-  PickV *world = (PickV *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   f32 scale = AreaPickupScale;
   u32 arcade_flags;
   Arcade_GetMode(&arcade_flags);
@@ -371,10 +366,6 @@ struct Unk633ef0Bits {
   u16 drawn : 1;
   u16 rest : 11;
 };
-struct Unk633ef0Level {
-  u8 pad0[0xa9];
-  u8 intensity; // 0xa9
-};
 #include "../nu2api/numath/nuvec.h"
 f32 NuFmod(f32 a, f32 b);
 i32 FUN_0073c990(f32 v);
@@ -494,7 +485,7 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
       factor = 1.0f - distance_squared / shadow_distance_squared;
       FUN_007328a0(
           (nuvec_s *)&shadow_position, type->f14,
-          (i32)(factor * ((Unk633ef0Level *)world->current_level)->intensity),
+          (i32)(factor * ((LEVELDATA_s *)world->current_level)->blobshadow_alpha),
           pickup->rot_x, 0, pickup->rot_z);
     }
   }

@@ -1687,12 +1687,6 @@ struct Unk535df0Ent {
 };
 
 #include <math.h>
-struct Unk534c90Rec {
-  char *name;
-  char pad4[8];
-  int f0c;
-  char pad10[0x1c - 0x10];
-};
 static int g_nuSoundUnk009e6dcc;
 
 // FUNCTION: LEGOBATMAN 0x00534c90
@@ -1707,7 +1701,7 @@ void FUN_00534c90(sfx_file_info_s *a, int b, int c) {
     ((Unk534600Obj *)&g_nuSoundMgr)->FUN_00534600();
   g_nuSoundUnk009e6db0 = (Unk009e6db0Record *)a;
   for (g_nuSoundUnk009e6dcc = 0;
-       ((Unk534c90Rec *)a)[g_nuSoundUnk009e6dcc].f0c != -1;
+       ((sfx_file_info_s *)a)[g_nuSoundUnk009e6dcc].index != -1;
        g_nuSoundUnk009e6dcc++) {
     if (g_nuSoundUnk009e6dcc >= g_unk009e6de4) {
       PCSoundFailure();
@@ -1724,11 +1718,11 @@ void FUN_00534c90(sfx_file_info_s *a, int b, int c) {
     }
   }
   for (i = 0; i < g_nuSoundUnk009e6dcc; i++) {
-    NuStrLen(((Unk534c90Rec *)g_nuSoundUnk009e6db0)[i].name);
+    NuStrLen(((sfx_file_info_s *)g_nuSoundUnk009e6db0)[i].name);
     NuFileGetAppDirectory(appdir);
     sprintf(path, "%s%s", appdir,
-            ((Unk534c90Rec *)g_nuSoundUnk009e6db0)[i].name);
-    if (((Unk534c90Rec *)g_nuSoundUnk009e6db0)[i].f0c < 0x1000)
+            ((sfx_file_info_s *)g_nuSoundUnk009e6db0)[i].name);
+    if (((sfx_file_info_s *)g_nuSoundUnk009e6db0)[i].index < 0x1000)
       ((Unk5340f0Obj *)&g_nuSoundMgr)->FUN_005340f0(path, i);
   }
 }
@@ -1753,17 +1747,17 @@ DWORD WINAPI FUN_00534e00(LPVOID p) {
               char path[0x104];
               NuFileGetAppDirectory(directory);
               sprintf(path, "%s%s", directory,
-                      ((Unk534c90Rec *)g_nuSoundUnk009e6db0)[i].name);
-              Unk534c90Rec *recs = (Unk534c90Rec *)g_nuSoundUnk009e6db0;
-              if (recs[i].f0c >= 0x1000) {
+                      ((sfx_file_info_s *)g_nuSoundUnk009e6db0)[i].name);
+              sfx_file_info_s *recs = (sfx_file_info_s *)g_nuSoundUnk009e6db0;
+              if (recs[i].index >= 0x1000) {
                 PCSoundFailure(recs[i].name);
                 ((Unk534510Obj *)&g_nuSoundMgr)->FUN_00534510(recs[i].name, i);
                 if (((Unk534560Obj *)&g_nuSoundMgr)->FUN_005345d0(i))
                   PCSoundFailure(i);
               }
             }
-          } else if (((Unk534c90Rec *)g_nuSoundUnk009e6db0)[i].f0c >= 0x1000) {
-            PCSoundFailure(((Unk534c90Rec *)g_nuSoundUnk009e6db0)[i].name);
+          } else if (((sfx_file_info_s *)g_nuSoundUnk009e6db0)[i].index >= 0x1000) {
+            PCSoundFailure(((sfx_file_info_s *)g_nuSoundUnk009e6db0)[i].name);
             ((Unk533e40Obj *)&g_nuSoundMgr)->FreeSlot(i);
           }
         }

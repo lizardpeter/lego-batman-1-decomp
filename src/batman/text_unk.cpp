@@ -603,6 +603,7 @@ void IntroText_Draw(f32 alpha) {
 }
 
 #include "../nu2api/numath/numtx.h"
+#include "../gameapi/area_unk.h"
 
 // TCS layout, from saga-pc legoapi/menus/core/text.h
 typedef struct textcrawl_s { // size 0x10
@@ -647,19 +648,6 @@ void TextCrawl_Init(TEXTCRAWL *crawl, i32 id, i32 reset) {
   }
 }
 
-struct TextCrawlArea { // size 0xbc
-  char pad0[0x78];
-  i16 name_id; // 0x78
-  char pad7a[2];
-  i32 flags; // 0x7c
-  char pad80[0x8e - 0x80];
-  i8 episode_index; // 0x8e
-  i8 area_index;    // 0x8f
-  char pad90[0xa0 - 0x90];
-  i16 text_id;        // 0xa0
-  u8 paragraph_count; // 0xa2
-  char pada3[0xbc - 0xa3];
-};
 struct TextCrawlEpisode { // size 0x20
   i16 name_id;            // 0x0
   i16 text_id;            // 0x2
@@ -705,7 +693,7 @@ f32 TextCrawlLineSpacing = 1.3f;
 // from saga-pc legoapi/text.cpp
 // FUNCTION: LEGOBATMAN 0x0059e210
 void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
-  TextCrawlArea *area;
+  AREADATA_s *area;
   TextCrawlMission *mission;
   i32 body_text_id;
   i32 episode_index;
@@ -731,10 +719,10 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     return;
   }
   if (TextCrawlCurrent->area != -1) {
-    area = &((TextCrawlArea *)ADataList)[TextCrawlCurrent->area];
-    body_text_id = area->text_id;
-    episode_index = area->episode_index;
-    area_index = area->area_index;
+    area = &((AREADATA_s *)ADataList)[TextCrawlCurrent->area];
+    body_text_id = area->first_line;
+    episode_index = area->b8e;
+    area_index = area->area_index_8f;
   } else {
     area = NULL;
     body_text_id = -1;
@@ -759,8 +747,8 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
       body_text_id = mission->text_id;
       paragraph_count = 3;
     } else if (Arcade != 0) {
-      if (area != NULL && area->name_id != -1) {
-        lines[3] = TTab[area->name_id];
+      if (area != NULL && area->s78 != -1) {
+        lines[3] = TTab[area->s78];
       }
       body_text_id = Arcade_TextCrawlID;
       paragraph_count = Arcade_TextCrawlParagraphs;
@@ -775,13 +763,13 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
               TTab[((TextCrawlEpisode *)EDataList)[episode_index].text_id];
         }
       } else {
-        if (area != NULL && area->name_id != -1) {
-          lines[3] = TTab[area->name_id];
+        if (area != NULL && area->s78 != -1) {
+          lines[3] = TTab[area->s78];
         }
       }
       if (episode_index != -1 && area_index != -1) {
-        if (area->flags & 4) {
-          if (area->flags & 1) {
+        if (area->flags_7c & 4) {
+          if (area->flags_7c & 1) {
             if (TextCrawlCurrent->vehicle_bonus_text != NULL) {
               lines[2] = TTab[*TextCrawlCurrent->vehicle_bonus_text];
             }
@@ -797,8 +785,8 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
             lines[2] = chapter_buffer;
           }
         }
-        if (area->name_id != -1) {
-          lines[3] = TTab[area->name_id];
+        if (area->s78 != -1) {
+          lines[3] = TTab[area->s78];
         }
       }
     }
@@ -874,7 +862,7 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
     NuQFntSetScale(QFont3DZ, TextCrawlScaleX, TextCrawlScaleY);
     if (paragraph_count == 0) {
       if (area != NULL) {
-        paragraph_count = area->paragraph_count;
+        paragraph_count = area->line_count;
       } else {
         paragraph_count = TextCrawlCurrent->paragraph_count;
       }

@@ -219,7 +219,7 @@ i32 FUN_006f0520(variptr_u *cursor, variptr_u end, i32 file, void *a4,
                  Unk6f0520Scene *scene);
 
 struct ANI3_HEADER;
-struct CutDrawHier;
+struct NUHGOBJ_EVAL;
 struct Hdr00737650;
 struct NUGSCN_s;
 struct QFntFile_s;
@@ -252,7 +252,7 @@ extern "C" void NuHGobjEvalAnim2(NUHGOBJ_EVAL *object, ANI3_HEADER *animation,
                                  f32 time, i32 override_count,
                                  NUHGOBJ_JOINT_OVERRIDE *overrides,
                                  numtx_s *matrices);
-void FUN_00737d60(CutDrawHier *a, u32 *b, f32 c, i32 d, f32 e, f32 f, i32 g,
+void FUN_00737d60(NUHGOBJ_EVAL *a, u32 *b, f32 c, i32 d, f32 e, f32 f, i32 g,
                   i32 h, numtx_s *i);
 void FUN_00737e10(i32);
 extern "C" void NuGScnUpdate(NUGSCN_s *scene, f32 delta);

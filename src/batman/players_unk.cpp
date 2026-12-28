@@ -568,7 +568,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
   } else if (excluded != -1) {
     layers &= ~(1u << excluded);
   }
-  EvalModelAnim((CHARACTER_MODEL_LAYERS *)obj->model,
+  EvalModelAnim((PoiLayersAt59a2c0 *)obj->model,
                 (ANIMPACKET_s *)obj->packet, &obj->world, joints, 0, 0, 0,
                 layers);
   if ((obj->cd->model_flags & 0x4000000) != 0) {
@@ -666,7 +666,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
     } else if (excluded != -1) {
       layers &= ~(1u << excluded);
     }
-    EvalModelAnim((CHARACTER_MODEL_LAYERS *)obj->model,
+    EvalModelAnim((PoiLayersAt59a2c0 *)obj->model,
                   (ANIMPACKET_s *)obj->packet, &obj->world, joints, 0, 0, 0,
                   layers);
     count = ((i32(*)(KnModel *, i16 *, u32))obj->cd->gc->make_layer_list)(
@@ -918,11 +918,11 @@ void ObjHitShield(GameObject_s *attacker, GameObject_s *target, i32 damage,
 }
 
 struct APIOBJECT_s;
-struct MvPair;
+struct MvObj;
 struct Unk631670Obj;
 struct DETONATOR_s;
 struct EXPLOSION;
-i32 Move_CanGrabPair(MvPair *a, MvPair *b);
+i32 Move_CanGrabPair(MvObj *a, MvObj *b);
 i32 FUN_00597080(APIOBJECT_s *first, APIOBJECT_s *second);
 DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character);
 i32 FUN_00631670(Unk631670Obj *a, Unk631670Obj *b);
@@ -937,9 +937,9 @@ extern WORLDINFO_s *WORLD;
 struct CHEAT_s;
 struct GAMECAMERA_s;
 struct TORPEDOPACKET;
-struct ADAPTIVEDIFFICULTY;
+struct adaptivedifficulty_vars;
 struct Unk0048df00Obj;
-struct Unk4c6fa0Obj;
+struct Unk4c6980Obj;
 struct Unk63a200Obj;
 struct Unk5ccee0Obj;
 struct Unk5f1330Obj;
@@ -1466,7 +1466,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
         GizBuildIt_SetToStart((Unk5ccee0Obj *)target->techno, 1, 1);
       }
       Player_ClearContext(target, 0);
-      FUN_004c6fa0((Unk4c6fa0Obj *)target, 1);
+      FUN_004c6fa0((Unk4c6980Obj *)target, 1);
       if (!g_unk009c5a00) {
         LoseHat(target);
       }
@@ -1586,7 +1586,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
               }
             } else if (!(target->flags1fc & 0x80)) {
               if (BonusArea) {
-                coins = *(u16 *)&target->p54->p24->pad2[0];
+                coins = target->p54->p24->coins;
               } else if (Cheat_IsOn(&Cheat[18])) {
                 coins = 350;
               } else if (g_unk00960578 != -1 &&
@@ -1637,11 +1637,11 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
                 (target->flags1f8 & 1) &&
                 !(target->p54->model_flags & 0x80000) && (flags & 4)) {
               FUN_00431ac0(
-                  (Unk431ac0Ctr *)&(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty),
+                  (Unk431ac0Ctr *)&(*(adaptivedifficulty_vars *)&adaptivedifficulty),
                   g_unk00936e3c);
             } else if ((target->flags1fc & 0x80) && (flags & 2)) {
               FUN_00431ac0(
-                  (Unk431ac0Ctr *)&(*(ADAPTIVEDIFFICULTY *)&adaptivedifficulty),
+                  (Unk431ac0Ctr *)&(*(adaptivedifficulty_vars *)&adaptivedifficulty),
                   g_unk00936e40);
             }
             result = 2;
@@ -1738,7 +1738,7 @@ i32 Collide2Objects(APIOBJECT_s *first_api, APIOBJECT_s *second_api) {
   f32 second_vertical_velocity = second->velocity.y;
   GameObject_s *a = first->objptr;
   GameObject_s *b = second->objptr;
-  i32 result = Move_CanGrabPair((MvPair *)a, (MvPair *)b);
+  i32 result = Move_CanGrabPair((MvObj *)a, (MvObj *)b);
   if (result != 0) {
     result = (b->collide_mask & a->collide_with) ||
                      (b->collide_with & a->collide_mask)
@@ -2390,7 +2390,7 @@ Unk_WorldInfo5220Entry *GizmoPickups_Collide(WORLDINFO_s *world,
 struct NUGSCN_s;
 struct Unk4b7950Arg;
 struct Unk4d9290;
-struct LgoObj;
+struct GameObject_s;
 struct TechnoFlagView;
 struct TECHNO_s;
 struct SOCKSYS_s;
@@ -2416,7 +2416,7 @@ void Doors_Check(WORLDINFO_s *world, GameObject_s *object);
 i32 FUN_004de700(char *object);
 void UpdateCoinPacket(COINPACKET_s *packet, i32 active, i32 player_index);
 void UpdateRumble(RUMBLE_PACKET_RESOURCE *rumble);
-void LightGameObject(LgoObj *object, void *lights);
+void LightGameObject(GameObject_s *object, void *lights);
 void PlaySfx(char *name, nuvec_s *position);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
 
@@ -2852,7 +2852,7 @@ void UpdateGameObjects(WORLDINFO_s *world) {
     if (object->drawn == 0)
       continue;
     if (i >= start && i < HIGHGAMEOBJECT)
-      LightGameObject((LgoObj *)object, (void *)world->rtl_set);
+      LightGameObject((GameObject_s *)object, (void *)world->rtl_set);
     if (object->arrow_blend > 0.0f) {
       UgoRidePosition(object, &position);
       f32 arrow_offset = (f32)(object->height * 0.5);
@@ -3076,7 +3076,7 @@ Unk005c3d40Vec4 &Unk005c3d40Vec4::operator=(const Unk005c3d40Vec4 &v) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005c3d60
-NUVEC4 &NUVEC4::operator/=(f32 s) { return *this *= 1.0f / s; }
+VUVEC4 &VUVEC4::operator/=(f32 s) { return *this *= 1.0f / s; }
 
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
@@ -4171,11 +4171,11 @@ void (*Player_ClearContextFn)(GameObject_s *object, i32 mode);
 // FUNCTION: LEGOBATMAN 0x005c1b10
 void Player_ClearContext(GameObject_s *object, i32 mode) {
   ReleaseBuildIt(object, 0);
-  ReleasePush((Unk659fb0Obj *)object);
+  ReleasePush((Unk659d40Obj *)object);
   if (Player_ClearContextFn != 0)
     Player_ClearContextFn(object, mode);
   FUN_00606d20(object);
-  SuperCarry_Release((Unk645490Obj *)object);
+  SuperCarry_Release((GameObject_s *)object);
   FUN_0062fc50((char *)object);
   object->flags1310 &= ~0x6000;
   ClearInnerFlag4((ClearFlagObj *)object);
@@ -5587,7 +5587,7 @@ void InteractiveDisplay::RenderRectangle(VuVec const &pos, VuVec const &size,
     p2.y = a.y;
   }
   NuMtxCopyInline(m, (f32 *)((char *)this + 0x160));
-  FUN_006f5cc0(0xc, 7, (PrimMtl *)mtl, (DLMtx *)m);
+  FUN_006f5cc0(0xc, 7, (numtl_s *)mtl, (DLMtx *)m);
   NuPrim2DAddUVInline(a.z, a.w);
   NuPrim2DAddCLR(colour);
   PrimAddXYZ(a.x, a.y, depth);
@@ -5713,7 +5713,7 @@ void InteractiveDisplay::RenderOutlineCircle(_vuv_s const &centre, f32 r,
   const f32 *c = &centre.x;
   if (!(r <= 0.0f)) {
     i32 step = 0x10000 / segs;
-    FUN_006f5cc0(0xe, 5, (PrimMtl *)mtl, (DLMtx *)((char *)this + 0x160));
+    FUN_006f5cc0(0xe, 5, (numtl_s *)mtl, (DLMtx *)((char *)this + 0x160));
     i32 a = 0;
     i32 b = step;
     do {
@@ -5757,7 +5757,7 @@ void InteractiveDisplay::RenderSolidCircle(_vuv_s const &centre, f32 r,
     segs = 3;
   }
   NuMtxCopyInline(m, (f32 *)((char *)this + 0x160));
-  FUN_006f5cc0(0xc, 5, (PrimMtl *)mtl, (DLMtx *)m);
+  FUN_006f5cc0(0xc, 5, (numtl_s *)mtl, (DLMtx *)m);
   i32 step = 0x10000 / segs;
   i32 a = 0;
   i32 b = step;
@@ -5948,7 +5948,7 @@ void InteractiveDisplay::RenderCurve(_vuv_s *points, i32 count, i32 p3,
       FUN_005c55a0((i32)cap_b, &d.x, &b.x, &b2.x);
     }
     if (!started) {
-      FUN_006f5cc0(0xc, 5, (PrimMtl *)mtl, (DLMtx *)((char *)this + 0x160));
+      FUN_006f5cc0(0xc, 5, (numtl_s *)mtl, (DLMtx *)((char *)this + 0x160));
       started = 1;
     }
     f32 z = depth;

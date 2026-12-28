@@ -2363,9 +2363,6 @@ float NuFmod(float a, float b) { return a - b * (int)(a / b); }
 // GLOBAL: LEGOBATMAN 0x00ad3b6c
 unsigned int fseed;
 
-typedef struct NuMtxIndexedView { // size 0x40
-  f32 elements[4][4];             // 0x00
-} NuMtxIndexedView;
 
 // FUNCTION: LEGOBATMAN 0x00689130
 i32 FUN_00689130(f32 f) {
@@ -2452,7 +2449,7 @@ void FUN_006892f0(NUQUAT *q, f32 ax, f32 ay, f32 az) {
 // from saga-pc nu2api/numath_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00689440
 extern "C" void NuMtxToQuat(NUMTX *m, NUQUAT *out) {
-  NuMtxIndexedView *indexed = (NuMtxIndexedView *)m;
+  numtx_s *indexed = (numtx_s *)m;
   i32 next[3];
   f32 q[4];
   f32 s;
@@ -2478,21 +2475,21 @@ extern "C" void NuMtxToQuat(NUMTX *m, NUQUAT *out) {
     if (m->m11 > m->m00) {
       i = 1;
     }
-    if (m->m22 > indexed->elements[i][i]) {
+    if (m->m22 > indexed->m[i][i]) {
       i = 2;
     }
     j = next[i];
     k = next[j];
-    s = NuFsqrt((indexed->elements[i][i] -
-                 (indexed->elements[j][j] + indexed->elements[k][k])) +
+    s = NuFsqrt((indexed->m[i][i] -
+                 (indexed->m[j][j] + indexed->m[k][k])) +
                 1.0f);
     q[i] = s * 0.5f;
     if (s != 0.0f) {
       s = 0.5f / s;
     }
-    q[3] = (indexed->elements[j][k] - indexed->elements[k][j]) * s;
-    q[j] = (indexed->elements[i][j] + indexed->elements[j][i]) * s;
-    q[k] = (indexed->elements[i][k] + indexed->elements[k][i]) * s;
+    q[3] = (indexed->m[j][k] - indexed->m[k][j]) * s;
+    q[j] = (indexed->m[i][j] + indexed->m[j][i]) * s;
+    q[k] = (indexed->m[i][k] + indexed->m[k][i]) * s;
     out->x = q[0];
     out->y = q[1];
     out->z = q[2];

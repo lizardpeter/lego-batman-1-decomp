@@ -4,7 +4,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct GameObject_s;
-struct Unk00419f90Obj;
+struct GameObject_s;
 struct nuvec_s;
 
 nuvec_s *GetUnk0093616cPtr(void);

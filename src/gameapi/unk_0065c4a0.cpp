@@ -662,7 +662,7 @@ void FUN_0065cc60(char *o) {
     *(u8 *)(o + 0x9d9) = 0;
     FUN_0065c720((Obj65c720 *)o);
     FastWeaponIn((GameObject_s *)o, 0);
-    FUN_004c6fa0((Unk4c6fa0Obj *)o, 0);
+    FUN_004c6fa0((Unk4c6980Obj *)o, 0);
     if (GameTimer.time_elapsed >= 0.1f) {
       FUN_0065c900((Obj0065c900 *)o);
       if (g_unk00aca588 != 0) {

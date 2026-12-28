@@ -221,6 +221,7 @@ void PowerupTimerTick(char *obj) {
 }
 
 #include "../nu2api/numath/numtx.h"
+#include "../gameapi/addpart_unk.h"
 struct Unk0048d210Obj {
   char pad0[0x100];
   f32 f100;
@@ -474,12 +475,6 @@ struct CoinMultPacket {
   char pad0[0xa];
   u8 multiplier;
 };
-struct CoinObjView {
-  char pad0[0x24c];
-  i8 player_index;
-  char pad24d[0xb88 - 0x24d];
-  CoinMultPacket *packet;
-};
 struct CHEAT_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -555,7 +550,7 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
   f32 target_scale;
   ADDGAMEMSG message;
   if (object != 0) {
-    player_index = ((CoinObjView *)object)->player_index;
+    player_index = ((GameObject_s *)object)->player_index;
   } else {
     player0_active = ((CoinPlayerView **)Player)[0] != 0 &&
                      (((CoinPlayerView **)Player)[0]->flags_1fc & 0x80) != 0;
@@ -615,23 +610,23 @@ void GizmoPickup_CollectCoin(WORLDINFO_s *world, nuvec_s *position,
   message.special = &world->lev_objs[message.icon].special;
   message.player = (i8)player_index;
   message.score = g_unk0093e348[type_index].score;
-  if (object != 0 && ((CoinObjView *)object)->packet != 0) {
+  if (object != 0 && ((GameObject_s *)object)->packet_b88 != 0) {
     i32 req = 0;
     if (((u32)g_unk009cca68) & (1 << player_index)) {
-      req = ((CoinObjView *)object)->packet->multiplier > 5
-                ? ((CoinObjView *)object)->packet->multiplier
+      req = ((GameObject_s *)object)->packet_b88->multiplier > 5
+                ? ((GameObject_s *)object)->packet_b88->multiplier
                 : 5;
     } else if (g_unk00960b0c != -1 && Cheat_IsOn(&Cheat[g_unk00960b0c])) {
-      req = ((CoinObjView *)object)->packet->multiplier > 3
-                ? ((CoinObjView *)object)->packet->multiplier
+      req = ((GameObject_s *)object)->packet_b88->multiplier > 3
+                ? ((GameObject_s *)object)->packet_b88->multiplier
                 : 3;
-    } else if (((CoinObjView *)object)->packet->multiplier > 1) {
-      req = ((CoinObjView *)object)->packet->multiplier;
+    } else if (((GameObject_s *)object)->packet_b88->multiplier > 1) {
+      req = ((GameObject_s *)object)->packet_b88->multiplier;
     }
     if (req > 0) {
       if (g_9c5a04 == 0 && g_unk009c5a00 == 0) {
-        multiplier = ((CoinObjView *)object)->packet->multiplier;
-        message.score *= ((CoinObjView *)object)->packet->multiplier;
+        multiplier = ((GameObject_s *)object)->packet_b88->multiplier;
+        message.score *= ((GameObject_s *)object)->packet_b88->multiplier;
         ScoreMultiplier_IncrementMultiplier(object, 1, req, 0.5f);
       } else {
         message.score = message.score + message.score;
@@ -734,14 +729,6 @@ i32 RotDiff(u16 current, u16 target);
 // GLOBAL: LEGOBATMAN 0x009c8f30
 f32 g_unk009c8f30;
 
-struct CoinPartViewImpact {
-  char pad0[0x30];
-  nuvec_s position; // 0x30
-  char pad3c[0x80 - 0x3c];
-  nuvec_s velocity; // 0x80
-  char pad8c[0x142 - 0x8c];
-  i16 part_id; // 0x142
-};
 
 // from saga-pc legogame/gizmopickup.cpp
 // FUNCTION: LEGOBATMAN 0x0048cae0
@@ -816,25 +803,25 @@ f32 SeekValF(f32 current, f32 target, f32 rate);
 // from saga-pc legogame/gizmopickup.cpp
 // FUNCTION: LEGOBATMAN 0x0048cdc0
 void PartImpact_Coin(PART_s *part) {
-  CoinPartViewImpact *p = (CoinPartViewImpact *)part;
+  PART_s *p = (PART_s *)part;
   if (g_unk009c8f30 <= 0.0f) {
-    f32 speed = NuVecMag(&p->velocity);
+    f32 speed = NuVecMag(&p->v80);
     if (speed > 0.0f) {
       if (speed > 1.5f) {
         speed = 1.5f;
       }
       speed = NuCosApprox((i32)(16384.0 * ((1.5 - speed) / 1.5)));
       if (GAMEDEMO != 0) {
-        PlaySfxAndSetVolume("PickupCoin", &p->position, speed);
+        PlaySfxAndSetVolume("PickupCoin", &p->pos, speed);
         g_unk009c8f30 = 0.1f;
-      } else if (p->part_id >= 0x96 && p->part_id <= 0x99) {
-        PlaySfxAndSetVolume("CoinDropS", &p->position, speed);
+      } else if (p->type >= 0x96 && p->type <= 0x99) {
+        PlaySfxAndSetVolume("CoinDropS", &p->pos, speed);
       } else {
-        PlaySfxAndSetVolume("CoinDropG", &p->position, speed);
+        PlaySfxAndSetVolume("CoinDropG", &p->pos, speed);
       }
     }
   }
-  NuVecAdd(&p->velocity, &g_unk009c59e4, &p->velocity);
+  NuVecAdd(&p->v80, &g_unk009c59e4, &p->v80);
 }
 
 // FUNCTION: LEGOBATMAN 0x0048cf20
@@ -907,37 +894,6 @@ i32 FUN_0048d210(Unk0048d210Obj *o) {
   return 0;
 }
 
-struct Unk48d2c0Add {
-  u32 pad0;
-  void *matrix;
-  void *velocity;
-  u32 padc[(0x14 - 0xc) / 4];
-  f32 f14;
-  f32 f18;
-  f32 gravity;
-  u32 pad20;
-  void *special;
-  i32 f28;
-  u32 flags;
-  u32 f30;
-  u32 f34;
-  u32 pad38;
-  void *f3c;
-  void *f40;
-  u32 pad44[(0x4c - 0x44) / 4];
-  u32 f4c;
-  void *f50;
-  u32 f54;
-  void *f58;
-  u32 pad5c[(0x98 - 0x5c) / 4];
-  f32 f98;
-  f32 time_step;
-  u32 pada0[(0xb4 - 0xa0) / 4];
-  f32 fade_time;
-  u32 padb8[(0xd0 - 0xb8) / 4];
-  f32 fd0;
-  u32 padd4;
-};
 struct ADDPART_s;
 extern f32 AreaPickupGravity;
 
@@ -947,34 +903,34 @@ int Unk_004fdf00(numtx_s *mtx);
 
 // FUNCTION: LEGOBATMAN 0x0048d2c0
 void FUN_0048d2c0(void *a, void *b, f32 c, f32 d, i32) {
-  Unk48d2c0Add p;
+  AddPartParams p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
-  p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
-  p.f14 = g_unk0093e348[8].f14 * 4.0;
-  p.f18 = 4.0 * g_unk0093e348[8].f34;
-  p.matrix = a;
-  p.velocity = b;
-  p.f28 = 0x6c;
-  p.special = &w->lev_objs[0x6c].special;
+  p = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  p.start_radius = g_unk0093e348[8].f14 * 4.0;
+  p.end_radius = 4.0 * g_unk0093e348[8].f34;
+  p.matrix_4 = a;
+  p.velocity_8 = b;
+  p.part_id = 0x6c;
+  p.special_24 = &w->lev_objs[0x6c].special;
   p.gravity = AreaPickupGravity;
   if (p.gravity == 0.0f) {
     p.fade_time = 5.0f;
   } else {
-    p.f50 = (void *)PartStop_Flickerer;
+    p.fn50 = (void *)PartStop_Flickerer;
   }
-  p.f98 = d;
+  p.lifetime = d;
   p.f40 = (void *)PartCollide_2D;
   if (VehicleArea == 0) {
     p.f40 = (void *)PartCollide_3D;
   }
-  p.f58 = (void *)Unk_004fdf00;
+  p.fn58 = (void *)Unk_004fdf00;
   p.f4c = 0;
   p.flags = 0x256;
   if (p.gravity == 0.0f) {
     p.f34 = (u32)FUN_0048cf80;
   }
   p.time_step = FRAMETIME;
-  p.fd0 = c;
+  p.model_scale = c;
   char *r = (char *)AddPart((AddPartParams *)&p);
   if (r != 0) {
     *(u16 *)(r + 0x13e) = qrand();
@@ -998,20 +954,20 @@ void PartCollide_3D(PART_s *part);
 
 // FUNCTION: LEGOBATMAN 0x0048d480
 void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
-  Unk48d2c0Add p;
+  AddPartParams p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
   if (a == 0) {
     return;
   }
-  p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
-  p.f14 = g_unk0093e348[5].f14 * d;
-  p.f18 = d * g_unk0093e348[5].f34;
+  p = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  p.start_radius = g_unk0093e348[5].f14 * d;
+  p.end_radius = d * g_unk0093e348[5].f34;
   p.gravity = AreaPickupGravity;
-  p.matrix = b;
-  p.velocity = c;
-  p.f28 = 0xaa;
-  p.special = &w->lev_objs[0xaa].special;
-  p.f98 = e;
+  p.matrix_4 = b;
+  p.velocity_8 = c;
+  p.part_id = 0xaa;
+  p.special_24 = &w->lev_objs[0xaa].special;
+  p.lifetime = e;
   p.f40 = (void *)PartCollide_2D;
   if (VehicleArea == 0) {
     p.f40 = (void *)PartCollide_3D;
@@ -1019,23 +975,23 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
   p.f4c = (u32)PartUpdate_Heart;
   p.f3c = (void *)AddOffsetToVec80;
   p.flags = 0x256;
-  if (FUN_006338d0((PickV *)w) != 0 &&
+  if (FUN_006338d0((WORLDINFO_s *)w) != 0 &&
       (VehicleArea != 0 ||
        !(*(u32 *)(*(char **)((char *)w + 0x130) + 0x7c) & 0x100))) {
     p.flags |= 0x400;
     p.f34 = (u32)FUN_0048d120;
     *(void **)((char *)&p + 0x10) = a;
     p.fade_time = g_unk0093e5b4;
-    p.f58 = (void *)FUN_0048d210;
+    p.fn58 = (void *)FUN_0048d210;
   } else {
-    p.f50 = (void *)PartStop_Flickerer;
-    p.f58 = (void *)PartDraw_Flickerer;
+    p.fn50 = (void *)PartStop_Flickerer;
+    p.fn58 = (void *)PartDraw_Flickerer;
     if (p.gravity == 0.0f) {
       p.f34 = (u32)FUN_0048cf80;
     }
   }
   p.time_step = FRAMETIME;
-  p.fd0 = d;
+  p.model_scale = d;
   char *r = (char *)AddPart((AddPartParams *)&p);
   if (r != 0) {
     *(u16 *)(r + 0x13e) = qrand();
@@ -1117,17 +1073,17 @@ u32 GizBuildIts_TotalScore(void *world);
 
 // FUNCTION: LEGOBATMAN 0x0048d870
 void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32) {
-  Unk48d2c0Add p;
+  AddPartParams p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
-  p = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
-  p.f14 = g_unk0093e348[9].f14 * c;
-  p.f18 = g_unk0093e348[9].f34 * c;
+  p = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  p.start_radius = g_unk0093e348[9].f14 * c;
+  p.end_radius = g_unk0093e348[9].f34 * c;
   p.gravity = AreaPickupGravity;
-  p.matrix = a;
-  p.velocity = b;
-  p.f28 = 0xb2;
-  p.special = &w->lev_objs[0xb2].special;
-  p.f98 = d;
+  p.matrix_4 = a;
+  p.velocity_8 = b;
+  p.part_id = 0xb2;
+  p.special_24 = &w->lev_objs[0xb2].special;
+  p.lifetime = d;
   p.f40 = (void *)PartCollide_2D;
   if (VehicleArea == 0) {
     p.f40 = (void *)PartCollide_3D;
@@ -1135,13 +1091,13 @@ void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32) {
   p.f4c = (u32)FUN_0048d720;
   p.f3c = (void *)PowerUp_ImpactPart;
   p.flags = 0x256;
-  p.f50 = (void *)PartStop_Flickerer;
-  p.f58 = (void *)FUN_0048d800;
+  p.fn50 = (void *)PartStop_Flickerer;
+  p.fn58 = (void *)FUN_0048d800;
   if (p.gravity == 0.0f) {
     p.f34 = (u32)FUN_0048cf80;
   }
   p.time_step = FRAMETIME;
-  p.fd0 = c;
+  p.model_scale = c;
   char *r = (char *)AddPart((AddPartParams *)&p);
   if (r != 0) {
     *(u16 *)(r + 0x13e) =
@@ -1224,13 +1180,6 @@ extern GAMESAVE_s *Game_;
 extern i8 (*g_unk00936e68)[4];
 struct CHEAT_s;
 
-struct HeartPlayerView {
-  u8 pad0[0x257];
-  u8 dead; // 0x257
-  u8 pad258[0x15c6 - 0x258];
-  u8 max_hitpoints; // 0x15c6
-  i8 current_hp;    // 0x15c7
-};
 struct HeartPartView {
   u8 pad0[0x142];
   u16 part_id; // 0x142
@@ -1241,7 +1190,7 @@ struct HeartPartView {
 
 // FUNCTION: LEGOBATMAN 0x0048dc20
 i32 ReleaseHearts(void) {
-  HeartPlayerView *player = (HeartPlayerView *)Player[0];
+  GameObject_s *player = (GameObject_s *)Player[0];
   i32 missing_hitpoints = 0;
   i32 total_hitpoints = 0;
   i32 i;
@@ -1249,15 +1198,15 @@ i32 ReleaseHearts(void) {
   i32 chance;
   i32 adjustment;
   if (player != NULL && player->dead == 0) {
-    hitpoints = player->max_hitpoints;
+    hitpoints = player->hitpoints;
     if (hitpoints > 0) {
       missing_hitpoints = hitpoints - player->current_hp;
       total_hitpoints = hitpoints;
     }
   }
-  player = (HeartPlayerView *)Player[1];
+  player = (GameObject_s *)Player[1];
   if (player != NULL && player->dead == 0) {
-    hitpoints = player->max_hitpoints;
+    hitpoints = player->hitpoints;
     if (hitpoints > 0) {
       missing_hitpoints += hitpoints - player->current_hp;
       total_hitpoints += hitpoints;
@@ -1380,7 +1329,7 @@ u32 FUN_0048df00(Unk0048df00Obj *obj, i32 type) {
   if (obj->pb88 == 0) {
     return 0;
   }
-  i32 half = FUN_006338d0((PickV *)WORLD);
+  i32 half = FUN_006338d0((WORLDINFO_s *)WORLD);
   u32 amount;
   switch (type) {
   case 1:
@@ -1589,7 +1538,7 @@ void FUN_0048e620(CoinPartView *part) {
 // FUNCTION: LEGOBATMAN 0x0048e780
 void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
                   f32 scale, i32) {
-  Unk48d2c0Add params;
+  AddPartParams params;
   WORLDINFO_s *world = WorldInfo_CurrentlyActive();
   GIZMOPICKUPTYPE_s *type = &g_unk0093e348[type_id];
   i32 model = type->model_id;
@@ -1599,34 +1548,34 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
   if (world->lev_objs[model].active == 0) {
     return;
   }
-  params = (*(Unk48d2c0Add *)&(*(ADDPART_s *)&g_unk0095e070));
-  params.matrix = position;
-  params.velocity = velocity;
-  params.f28 = model;
-  params.f14 = type->f14 * scale;
-  params.f18 = type->f34 * scale;
+  params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  params.matrix_4 = position;
+  params.velocity_8 = velocity;
+  params.part_id = model;
+  params.start_radius = type->f14 * scale;
+  params.end_radius = type->f34 * scale;
   params.gravity = AreaPickupGravity;
-  params.special = &world->lev_objs[model].special;
+  params.special_24 = &world->lev_objs[model].special;
   params.flags = 0x56;
-  if (params.f28 >= 0xb8 && params.f28 <= 0xbb) {
+  if (params.part_id >= 0xb8 && params.part_id <= 0xbb) {
     params.flags = 0x256;
-  } else if (params.f28 >= 0xa6 && params.f28 <= 0xa9) {
+  } else if (params.part_id >= 0xa6 && params.part_id <= 0xa9) {
     params.flags = 0x256;
     params.f30 = (u32)FUN_0048cf20;
-  } else if (params.f28 >= 0xb8 && params.f28 <= 0xbb) {
+  } else if (params.part_id >= 0xb8 && params.part_id <= 0xbb) {
     params.flags = 0x256;
     params.f30 = (u32)FUN_0048cf50;
   } else {
     params.f54 = (u32)FUN_0048e510;
   }
-  params.f98 = lifetime;
+  params.lifetime = lifetime;
   params.f40 = (void *)PartCollide_2D;
   if (VehicleArea == 0) {
     params.f40 = (void *)PartCollide_3D;
   }
   params.time_step = FRAMETIME;
-  params.f50 = (void *)FUN_0048e620;
-  params.fd0 = scale;
+  params.fn50 = (void *)FUN_0048e620;
+  params.model_scale = scale;
   params.f3c = (void *)PartImpact_Coin;
   char *part = (char *)AddPart((AddPartParams *)&params);
   if (part != 0) {

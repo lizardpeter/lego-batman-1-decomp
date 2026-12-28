@@ -264,7 +264,7 @@ extern GameObject_s *Player[8];
 BombGenerator_PlayerBomb_vars BombGenerator_PlayerBomb;
 
 struct DynPathInfo;
-struct DynGroup;
+struct AIGROUP_s;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
 

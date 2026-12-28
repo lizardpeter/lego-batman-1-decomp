@@ -43,6 +43,7 @@ extern "C" void SetUnk00a28d08(void *value) { unk_00a28d08 = value; }
 
 #include "../../nu2api/numath/numtx_api.h"
 #include "../../nu2api/numath/nuvec.h"
+#include "../../nu2api/nu3d/nuhspecial.h"
 
 // TCS layout, from saga-pc gameapi/edptl.h
 typedef struct PC_EDGRAINDIVIDUAL { // size 0x20
@@ -61,9 +62,6 @@ extern i8 edbits_what_game;
 
 char edbits_level_filename[256];
 
-struct SpecialBuf {
-  i32 b[3];
-};
 int NuStrNICmp(const char *a, const char *b, int n);
 
 // FUNCTION: LEGOBATMAN 0x00561590
@@ -85,7 +83,7 @@ i32 Unk_005615c0(void) { return 0; }
 i32 edbitsFindSpecialByName(char *name, struct nugscn_s *scene) {
   if (scene != 0) {
     for (i32 i = 0; i < NuGScnNumSpecials((RiaScene *)scene); i++) {
-      SpecialBuf special;
+      nuhspecial_s special;
       NuGScnGetSpecial((PortalRefOut *)&special, (RiaScene *)scene, i);
       if (NuStrNICmp(NuSpecialGetName((nuhspecial_s *)&special), name, 0x13) ==
           0) {

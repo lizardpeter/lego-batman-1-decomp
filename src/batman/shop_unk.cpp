@@ -281,13 +281,8 @@ void Unk_InlineUser_004e5e00(struct nugscn_s *scene, char *name, i32 count,
   FUN_004e5e00(scene, name, count, out + 1, angle + 1);
 }
 
-struct ShopCheatData {
-  char pad0[4];
-  i16 *text;
-  u64 flags;
-};
 struct ShopCheat {
-  ShopCheatData *data;
+  CHEAT_s *data;
   u32 price;
   char pad8[7];
   i8 area;
@@ -1157,14 +1152,10 @@ i32 Unk_InlineUser_004e8160(ShopListItem *items, i32 index) {
   return FUN_004e8160(items, index);
 }
 
-struct Unk4e83f0Obj {
-  char pad0[0x60];
-  u16 f60;
-};
 
 // FUNCTION: LEGOBATMAN 0x004e83f0
-static __declspec(noinline) i32 FUN_004e83f0(Unk4e83f0Obj *o) {
-  void *e = g_unk009ccd18 ? &g_unk009ccd18[o->f60] : 0;
+static __declspec(noinline) i32 FUN_004e83f0(ShopListItem *o) {
+  void *e = g_unk009ccd18 ? &g_unk009ccd18[o->id] : 0;
   if (e == 0) {
     return 1;
   }
@@ -1235,7 +1226,7 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     if (items[idx].unlocked == 1 || it->price == 0) {
       break;
     }
-    if (FUN_004e83f0((Unk4e83f0Obj *)it) == 0) {
+    if (FUN_004e83f0((ShopListItem *)it) == 0) {
       GameAudio_PlaySfx(0x45, 0, 0, 0);
       g_unk009ccc28 = 1.5f;
       return 0;
@@ -1559,7 +1550,7 @@ i32 FUN_004e8d90(i32 kind, i32 idx) {
     } else {
       r = p->i80[idx].price;
     }
-    if (!FUN_004e83f0((Unk4e83f0Obj *)&p->i80[idx])) {
+    if (!FUN_004e83f0((ShopListItem *)&p->i80[idx])) {
       r = -1;
     }
     break;
@@ -1680,7 +1671,7 @@ static void DrawSubItemMenu2D(void) {
       show_name = 0;
       buyable = 0;
     } else if ((u32)item->price > 0) {
-      if (FUN_004e83f0((Unk4e83f0Obj *)item)) {
+      if (FUN_004e83f0((ShopListItem *)item)) {
         buyable = 1;
       } else {
         g_unk009ccd48 = -1;
@@ -2624,7 +2615,7 @@ i32 __fastcall FUN_004ecb80(char *s) {
     e = &((Unk004e8d90Shop *)s)->i80[index];
     if (Unk004e8160Inline(((Unk004e8d90Shop *)s)->i80, index) &&
         e->unlocked != 1) {
-      return FUN_004e83f0((Unk4e83f0Obj *)e) != 0;
+      return FUN_004e83f0((ShopListItem *)e) != 0;
     }
     break;
   case 2:

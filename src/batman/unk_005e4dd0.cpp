@@ -31,24 +31,27 @@
 #include "players_unk_api.h"
 
 typedef struct TUBE_s {
-  char name[0x10];  // 0x00
-  u32 special[3];   // 0x10, nuhspecial_s
+  char name[0x10]; // 0x0
+  u32 special[3]; // 0x10, nuhspecial_s
   nuvec_s position; // 0x1c
-  f32 f28;          // 0x28
-  f32 height;       // 0x2c
-  f32 radius;       // 0x30
-  f32 f34;          // 0x34
-  f32 top;          // 0x38
-  f32 radius_sq;    // 0x3c
-  f32 f40;          // 0x40
-  u8 active : 1;    // 0x44
-  u8 visible : 1;   // 0x44 bit 1
-  u8 b2 : 1;
-  u8 reversed : 1; // 0x44 bit 3
-  u8 b4 : 1;       // 0x44 bit 4
-  u8 b5 : 1;       // 0x44 bit 5
-  u8 pad45[0x48 - 0x45];
-  u32 occupied_object_masks[2]; // 0x48
+  f32 f28; // 0x28
+  f32 height; // 0x2c
+  f32 radius; // 0x30
+  f32 f34; // 0x34
+  f32 top; // 0x38
+  f32 radius_sq; // 0x3c
+  f32 f40; // 0x40
+  u8 active : 1; // 0x44:0
+  u8 visible : 1; // 0x44:1, bit 1
+  u8 b2 : 1; // 0x44:2
+  u8 reversed : 1; // 0x44:3, bit 3
+  u8 b4 : 1; // 0x44:4, bit 4
+  u8 b5 : 1; // 0x44:5, bit 5
+  u8 pad_45[0x48 - 0x45];
+  union {
+    u32 occupied_object_masks[2]; // 0x48
+    u32 bits[1]; // 0x48
+  };
 } TUBE;
 
 typedef struct TUBEPROGRESS_s {
@@ -286,10 +289,6 @@ nuvec_s *Tube_GetPos(GIZMO *gizmo) {
 i32 Tubes_Load(void *world, void *unused);
 void Tubes_Update(void *world, void *unused, f32 dt);
 
-struct BitsObj005e57f0 {
-  u8 pad0[0x48];
-  u32 bits[1];
-};
 
 struct Unk005e54c0A {
   char pad0[0x30];
@@ -360,17 +359,17 @@ struct Unk5e5570Obj {
   f32 radius;
 };
 
-struct __declspec(align(16)) NUVEC4 {
+struct __declspec(align(16)) VUVEC4 {
   f32 x, y, z, w;
 
-  NUVEC4() {}
+  VUVEC4() {}
   f32 Length() const;
-  NUVEC4 operator-(const NUVEC4 &o) const;
+  VUVEC4 operator-(const VUVEC4 &o) const;
 };
 
 // Header inline (its out-of-line copy is 0x004b8380).
-inline NUVEC4 operator*(f32 s, const NUVEC4 &v) {
-  NUVEC4 r;
+inline VUVEC4 operator*(f32 s, const VUVEC4 &v) {
+  VUVEC4 r;
   r.x = v.x * s;
   r.y = v.y * s;
   r.z = v.z * s;
@@ -406,10 +405,10 @@ i32 FUN_005e5570(Unk5e5570Obj *player, TUBE *tube, f32 *out, i32 force) {
     }
     return 1;
   }
-  NUVEC4 pos;
-  NUVEC4 p;
-  NUVEC4 delta;
-  NUVEC4 dir;
+  VUVEC4 pos;
+  VUVEC4 p;
+  VUVEC4 delta;
+  VUVEC4 dir;
   pos.x = tube->position.x;
   pos.y = tube->position.y;
   pos.z = tube->position.z;
@@ -452,12 +451,12 @@ TUBE *FUN_005e5790(WORLDINFO_s *world, Unk5e5570Obj *object,
 }
 
 // FUNCTION: LEGOBATMAN 0x005e57f0
-void BitsObj005e57f0Set(BitsObj005e57f0 *o, i32 idx) {
+void BitsObj005e57f0Set(TUBE_s *o, i32 idx) {
   o->bits[idx / 32] |= 1 << (idx & 0x1f);
 }
 
 // FUNCTION: LEGOBATMAN 0x005e5820
-i32 BitsObj005e57f0Test(BitsObj005e57f0 *o, i32 idx) {
+i32 BitsObj005e57f0Test(TUBE_s *o, i32 idx) {
   return (o->bits[idx / 32] & (1 << (idx & 0x1f))) != 0;
 }
 
@@ -480,10 +479,6 @@ struct Unk5e5850Obj {
   u32 flags1418; // 0x1418
 };
 
-struct HeadCharInfo {
-  u32 pad0[2];
-  u64 flags; // 0x08
-};
 // GLOBAL: LEGOBATMAN 0x0094176c
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
@@ -518,7 +513,7 @@ void FUN_005e5850(GameObject_s *obj_, WORLDINFO_s *world) {
     }
     return;
   }
-  if ((((HeadCharInfo *)CInfo)[obj->slot].flags & 0x400000) != 0) {
+  if ((((CHARCONTEXTINFO_s *)CInfo)[obj->slot].flags & 0x400000) != 0) {
     return;
   }
   TUBE *t = world->tubes;
@@ -660,7 +655,7 @@ void Tubes_Update(void *world_ptr, void *unused, f32 dt) {
         object->move_x = NuSinApprox(angle);
         object->move_z = NuSinApprox(angle + 0x4000);
         object->context_target = &tube->position;
-        if (BitsObj005e57f0Test((BitsObj005e57f0 *)tube, object->object_id) !=
+        if (BitsObj005e57f0Test((TUBE_s *)tube, object->object_id) !=
                 0 ||
             object->contact_count == 0 || !(distance < 0.1224999949336052)) {
           continue;
@@ -674,7 +669,7 @@ void Tubes_Update(void *world_ptr, void *unused, f32 dt) {
               -NuSinApprox(0x471c)) {
             GameAudio_PlaySfx(0x41, object_pos, GameAudio_GetPlrSfxBits(object),
                               0);
-            BitsObj005e57f0Set((BitsObj005e57f0 *)tube, object->object_id);
+            BitsObj005e57f0Set((TUBE_s *)tube, object->object_id);
           }
         }
       }
@@ -727,6 +722,7 @@ ADDGIZMOTYPE *Tubes_RegisterGizmo(i32 type_id) {
 
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "../nu2api/nufile/nufpar.h"
 struct HeadAnimCfg {
   u32 pad0;
   u32 flags; // 0x04
@@ -1298,7 +1294,7 @@ static void HeadMovementOrdinary(HeadObj *object) {
 
 // FUNCTION: LEGOBATMAN 0x005e71b0
 void HeadMovement(HeadObj *object) {
-  if ((((HeadCharInfo *)CInfo)[object->context].flags & 0x200000) != 0) {
+  if ((((CHARCONTEXTINFO_s *)CInfo)[object->context].flags & 0x200000) != 0) {
     return;
   }
   if ((object->cdata->gc->flags148 & 0x400) != 0) {
@@ -1566,10 +1562,6 @@ i32 Unk_AnimState(Unk5e7900Obj *c, f32 *out) {
   return 1;
 }
 
-struct Unk5e7980Fpar {
-  char pad0[0x910];
-  char *word;
-};
 
 // FUNCTION: LEGOBATMAN 0x005e7980
 void Unk_LoadActionIndex(char *filename, char **arena) {
@@ -1577,17 +1569,17 @@ void Unk_LoadActionIndex(char *filename, char **arena) {
   g_unk00ac7580 = (Unk005e7ab0Entry *)*arena;
   g_unk00ac7584 = 0;
   if (filename) {
-    Unk5e7980Fpar *parser = (Unk5e7980Fpar *)NuFParCreate(filename);
+    nufpar_s *parser = (nufpar_s *)NuFParCreate(filename);
     if (parser) {
       while (NuFParGetLine((nufpar_s *)parser)) {
         if (NuFParGetWord((nufpar_s *)parser) &&
-            NuStrICmp(parser->word, "index") == 0 &&
+            NuStrICmp(parser->word_buf, "index") == 0 &&
             NuFParGetWord((nufpar_s *)parser)) {
-          int index = NuAToI(parser->word);
+          int index = NuAToI(parser->word_buf);
           if (index > 0) {
             g_unk00ac7580[g_unk00ac7584].b = (u16)index;
             if (NuFParGetWord((nufpar_s *)parser)) {
-              int action = ActionFromName(parser->word);
+              int action = ActionFromName(parser->word_buf);
               g_unk00ac7580[g_unk00ac7584].a = action;
               if ((short)action != -1) {
                 g_unk00ac7584++;

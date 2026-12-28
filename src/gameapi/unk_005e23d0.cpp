@@ -39,6 +39,8 @@ void Unk_InlineUser_005e23d0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/nuvec.h"
 #include "utilities_unk_vars.h"
+#include "gamepads_unk.h"
+#include "anim_unk.h"
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -65,8 +67,10 @@ typedef struct climb_system_s { // size 0x8
 } CLIMB_SYSTEM;
 
 struct ClimbInfo_s {
-  u8 pad0[0x28];
-  f32 f28;
+  u8 pad_0[0x8 - 0x0];
+  u32 buttons; // 0x8
+  u8 pad_c[0x28 - 0xc];
+  f32 f28; // 0x28
 };
 
 struct ClimbObj_s {
@@ -86,23 +90,61 @@ extern i16 ClimbOverride;
 // GLOBAL: LEGOBATMAN 0x0096171c
 f32 g_unk0096171c = 0.02f;
 
+struct CHARACTERMODEL_s;
+struct GAMEPAD_s;
+struct Unk5e25e0Data;
 struct LedgeObj_s {
-  char pad0[0x5c];
+  u8 pad_0[0x8 - 0x0];
+  u8 packet[0x50 - 8]; // 0x8
+  CHARACTERMODEL_s *model; // 0x50
+  Unk5e25e0Data *data; // 0x54
+  u8 pad_58[0x5a - 0x58];
+  u16 facing; // 0x5a
   nuvec_s position; // 0x5c
-  char pad68[0x80 - 0x68];
+  nuvec_s velocity; // 0x68
+  u8 pad_74[0x80 - 0x74];
   nuvec_s collision_position; // 0x80
-  char pad8c[0x194 - 0x8c];
+  u8 pad_8c[0x194 - 0x8c];
   f32 upper_y; // 0x194
-  char pad198[0x1dc - 0x198];
+  u8 pad_198[0x1dc - 0x198];
   f32 radius; // 0x1dc
-  char pad1e0[0x224 - 0x1e0];
+  u8 pad_1e0[0x1fc - 0x1e0];
+  u8 b1fc; // 0x1fc
+  u8 pad_1fd[0x224 - 0x1fd];
   f32 roof_height; // 0x224
-  char pad228[0x8a8 - 0x228];
+  u8 pad_228[0x24d - 0x228];
+  u8 ground; // 0x24d
+  u8 pad_24e[0x8a8 - 0x24e];
   nuvec_s contact_position; // 0x8a8
-  nuvec_s contact_normal;   // 0x8b4
-  signed char surface;      // 0x8c0
-  char pad8c1[0x15c0 - 0x8c1];
+  nuvec_s contact_normal; // 0x8b4
+  signed char surface; // 0x8c0
+  u8 pad_8c1[0x94c - 0x8c1];
+  nuvec_s external_force; // 0x94c
+  nuvec_s launch_origin; // 0x958
+  u8 pad_964[0x988 - 0x964];
+  f32 hover_target; // 0x988
+  f32 timer; // 0x98c
+  u8 pad_990[0x998 - 0x990];
+  f32 duration; // 0x998
+  u8 pad_99c[0x9a4 - 0x99c];
+  f32 jump_start_height; // 0x9a4
+  u8 pad_9a8[0x9d0 - 0x9a8];
+  i16 animation; // 0x9d0
+  u8 pad_9d2[0x9d9 - 0x9d2];
+  u8 phase; // 0x9d9
+  u8 pad_9da[0x9db - 0x9da];
+  i8 context; // 0x9db
+  u8 pad_9dc[0x112c - 0x9dc];
+  GAMEPAD_s *f_112c; // 0x112c
+  u8 pad_1130[0x1310 - 0x1130];
+  u32 flags1310; // 0x1310
+  u8 pad_1314[0x1420 - 0x1314];
+  u8 b1420; // 0x1420
+  u8 pad_1421[0x15b0 - 0x1421];
+  i16 id; // 0x15b0
+  u8 pad_15b2[0x15c0 - 0x15b2];
   u8 contact_count; // 0x15c0
+  u8 pad_15c1[0x15c4 - 0x15c1];
 };
 
 i32 RotDiff(u16 current, u16 target);
@@ -145,12 +187,6 @@ static i32 LedgeTerrain_Attach(LedgeObj_s *object, u16 facing,
 
 struct ANIMPACKET_s;
 
-struct Unk5e25e0Pad {
-  u8 pad0[8];
-  u32 buttons_pressed; // 0x08
-  u8 padc[0x28 - 0xc];
-  f32 magnitude; // 0x28
-};
 
 struct Unk5e25e0Gravity {
   u8 pad0[0xb8];
@@ -162,49 +198,7 @@ struct Unk5e25e0Data {
   Unk5e25e0Gravity *game; // 0x24
 };
 
-struct Unk5e25e0Model {
-  u8 pad0[0xc];
-  void **slots; // 0x0c
-};
 
-struct Unk5e25e0Obj {
-  u8 pad0[8];
-  u8 packet[0x50 - 8];   // 0x08
-  Unk5e25e0Model *model; // 0x50
-  Unk5e25e0Data *data;   // 0x54
-  u8 pad58[0x5a - 0x58];
-  u16 facing;       // 0x5a
-  nuvec_s position; // 0x5c
-  nuvec_s velocity; // 0x68
-  u8 pad74[0x1fc - 0x74];
-  u8 b1fc; // 0x1fc
-  u8 pad1fd[0x24d - 0x1fd];
-  u8 ground; // 0x24d
-  u8 pad24e[0x94c - 0x24e];
-  nuvec_s external_force; // 0x94c
-  nuvec_s launch_origin;  // 0x958
-  u8 pad964[0x988 - 0x964];
-  f32 hover_target; // 0x988
-  f32 timer;        // 0x98c
-  u8 pad990[0x998 - 0x990];
-  f32 duration; // 0x998
-  u8 pad99c[0x9a4 - 0x99c];
-  f32 jump_start_height; // 0x9a4
-  u8 pad9a8[0x9d0 - 0x9a8];
-  i16 animation; // 0x9d0
-  u8 pad9d2[0x9d9 - 0x9d2];
-  u8 phase; // 0x9d9
-  u8 pad9da;
-  i8 context; // 0x9db
-  u8 pad9dc[0x112c - 0x9dc];
-  Unk5e25e0Pad *pad; // 0x112c
-  u8 pad1130[0x1310 - 0x1130];
-  u32 flags1310; // 0x1310
-  u8 pad1314[0x1420 - 0x1314];
-  u8 b1420; // 0x1420
-  u8 pad1421[0x15b0 - 0x1421];
-  i16 id; // 0x15b0
-};
 
 // GLOBAL: LEGOBATMAN 0x00960490
 extern i32 g_unk00960490;
@@ -235,7 +229,7 @@ void FUN_005e25e0(GameObject_s *object) {
   u16 wall_angle;
   if (g_unk00960490 == -1)
     return;
-  Unk5e25e0Obj *o = (Unk5e25e0Obj *)object;
+  LedgeObj_s *o = (LedgeObj_s *)object;
   if (o->context == g_unk00960490 && !(o->b1fc & 0x80) && o->b1420 != 6)
     o->context = -1;
   if (o->context == g_unk00960490) {
@@ -248,7 +242,7 @@ void FUN_005e25e0(GameObject_s *object) {
     nuvec_s offset;
     if (o->b1fc & 0x80)
       GameObjectSetCanUse(object, 0, 6, 0, 1.0f);
-    if (o->pad->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
+    if (o->f_112c->buttons_pressed & ((u32)GAMEPAD_JUMP)) {
       FUN_005cf760((char *)o, 0, -1);
       o->flags1310 |= 0x8000;
       f32 ledge_height = o->external_force.y;
@@ -290,13 +284,13 @@ void FUN_005e25e0(GameObject_s *object) {
     }
     if (o->phase == 0)
       return;
-    if (o->pad->magnitude > 0.0f) {
-      input = GamePad_InputAngle(object, (GAMEPAD_s *)o->pad);
+    if (o->f_112c->input_magnitude > 0.0f) {
+      input = GamePad_InputAngle(object, (GAMEPAD_s *)o->f_112c);
       sideways = o->facing + 0x4000;
       push = PushingTowardsAngle(input, sideways);
       threshold = NuSinApprox(0x6aaa);
       if (push > threshold) {
-        if (g_unk00961904 != -1 && o->model->slots[g_unk00961904] != 0) {
+        if (g_unk00961904 != -1 && o->model->model_data_b[g_unk00961904] != 0) {
           o->animation = g_unk00961904;
           speed =
               NuFabs(AnimSpeedZ((CHARACTERMODEL_s *)o->model, o->animation));
@@ -306,7 +300,7 @@ void FUN_005e25e0(GameObject_s *object) {
           speed = 0.5f;
         }
       } else if (push < -threshold) {
-        if (g_unk00961900 != -1 && o->model->slots[g_unk00961900] != 0) {
+        if (g_unk00961900 != -1 && o->model->model_data_b[g_unk00961900] != 0) {
           o->animation = g_unk00961900;
           speed =
               -NuFabs(AnimSpeedZ((CHARACTERMODEL_s *)o->model, o->animation));
@@ -340,7 +334,7 @@ void FUN_005e25e0(GameObject_s *object) {
   if (o->ground != 0 || !(o->velocity.y <= 0.0f))
     return;
   if (g_unk00961718 != 0 &&
-      (g_unk009618fc == -1 || o->model->slots[g_unk009618fc] == 0))
+      (g_unk009618fc == -1 || o->model->model_data_b[g_unk009618fc] == 0))
     return;
   if (o->context != -1 &&
       !(g_unk00960494 != -1 && o->context == g_unk00960494) &&
@@ -349,17 +343,17 @@ void FUN_005e25e0(GameObject_s *object) {
     return;
   if (!(o->b1fc & 0x80) && o->b1420 != 6)
     return;
-  if (!(o->pad->magnitude > 0.0f))
+  if (!(o->f_112c->input_magnitude > 0.0f))
     return;
   if (LedgeTerrain_Attach((LedgeObj_s *)o,
-                          GamePad_InputAngle(object, (GAMEPAD_s *)o->pad),
+                          GamePad_InputAngle(object, (GAMEPAD_s *)o->f_112c),
                           &position, &wall_angle) == 0)
     return;
   o->context = g_unk00960490;
   o->velocity = g_unk00ab056c.v000_2;
   o->timer = 0.0f;
   o->phase = 0;
-  if (g_unk009618f4 != -1 && o->model->slots[g_unk009618f4] != 0) {
+  if (g_unk009618f4 != -1 && o->model->model_data_b[g_unk009618f4] != 0) {
     o->animation = g_unk009618f4;
     o->hover_target = AnimDuration(o->id, o->animation, 0.0f, 0.0f, 1);
   } else {
@@ -757,12 +751,6 @@ struct Unk5e3850Flags {
   char pad147[5];
   u32 f14c; // 0x14c
 };
-struct Unk5e3850Info {
-  char pad0[8];
-  u32 buttons; // 0x08
-  char pad0c[0x28 - 0xc];
-  f32 f28; // 0x28
-};
 struct Unk5e3850Obj {
   char pad0[0x50];
   Unk5e3850Model *model; // 0x50
@@ -818,7 +806,7 @@ struct Unk5e3850Obj {
   char pad9de[6];
   u32 f9e4;
   char pad9e8[0x112c - 0x9e8];
-  Unk5e3850Info *info; // 0x112c
+  GAMEPAD_s *info; // 0x112c
   char pad1130[0x1308 - 0x1130];
   u16 a1308;
   char pad130a[6];
@@ -886,7 +874,7 @@ void FUN_005e3850(Unk5e3850Obj *o) {
       }
     }
     if (o->b9dd != 5) {
-      if (!(o->info->buttons & ((u32)GAMEPAD_JUMP))) {
+      if (!(o->info->buttons_pressed & ((u32)GAMEPAD_JUMP))) {
         if (!(o->b1fc & 0x80)) {
           goto read_input;
         }
@@ -909,7 +897,7 @@ void FUN_005e3850(Unk5e3850Obj *o) {
     ang = GamePad_InputAngle((GameObject_s *)o, (GAMEPAD_s *)o->info);
     if ((o->b24d & 2) && o->b251 == o->b9dd) {
       o->b9db = -1;
-    } else if ((o->b24d & 2) && o->b251 != o->b9dd && o->info->f28 > 0.0f &&
+    } else if ((o->b24d & 2) && o->b251 != o->b9dd && o->info->input_magnitude > 0.0f &&
                PushingTowardsAngle(ang, o->angle) < 0.0f) {
       o->b9db = -1;
     } else {
@@ -935,7 +923,7 @@ void FUN_005e3850(Unk5e3850Obj *o) {
       ClimbObj_SelectAnim((ClimbObj_s *)o);
       Unk_AdjustVec_005e3770((char *)o, &o->v964);
       o->f1310 |= 0x10000;
-      if (o->info->f28 > 0.0f) {
+      if (o->info->input_magnitude > 0.0f) {
         if (o->b1fc & 0x80) {
           u16 r = RotDiff(o->angle, ang);
           o->a1308 = SeekRot(o->a1308, r, 9.0f);
@@ -952,7 +940,7 @@ void FUN_005e3850(Unk5e3850Obj *o) {
       }
       return;
     }
-    if (o->info->f28 > 0.0f) {
+    if (o->info->input_magnitude > 0.0f) {
       if (o->surf != 0) {
         f32 pa = PushingTowardsAngle(
             GamePad_InputAngle((GameObject_s *)o, (GAMEPAD_s *)o->info),
@@ -1022,7 +1010,7 @@ void FUN_005e3850(Unk5e3850Obj *o) {
     }
   }
 try_enter:
-  if (!(o->info->f28 > 0.0f)) {
+  if (!(o->info->input_magnitude > 0.0f)) {
     return;
   }
   if (!o->b15c0) {
@@ -1235,10 +1223,6 @@ i32 FUN_005e4080(Unk5e4080Obj *o, u16 input) {
   return 1;
 }
 
-struct Unk5e4500Pad {
-  char pad0[8];
-  u32 buttons; // 0x08
-};
 struct Unk5e4500Ref {
   char pad0[0x14];
   u8 b14;
@@ -1272,7 +1256,7 @@ struct Unk5e4500Obj {
   char pad9dc;
   u8 b9dd;
   char pad9de[0x112c - 0x9de];
-  Unk5e4500Pad *input; // 0x112c, ClimbInfo_s in the other views
+  ClimbInfo_s *input; // 0x112c, ClimbInfo_s in the other views
   char pad1130[0x1144 - 0x1130];
   Unk5e4500Ref *p1144;
   char pad1148[0x1578 - 0x1148];

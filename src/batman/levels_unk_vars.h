@@ -41,13 +41,13 @@ typedef struct g_fa0_vars {     // size 0x20
 extern g_fa0_vars g_fa0;
 
 struct GIZMO_s;
-struct VehiclePadObstacle;
+struct GIZOBSTACLE_s;
 typedef struct Unk_009ca180_s { // size 0x30
   union {
     i32 f_0[12]; // 0x0
     struct {
       GIZMO_s *f_0_2;          // 0x0
-      VehiclePadObstacle *f_4; // 0x4
+      GIZOBSTACLE_s *f_4; // 0x4
     };
   };
 } Unk_009ca180_s;
@@ -129,23 +129,25 @@ struct AILOCATORSET_s;
 struct GameObject_s;
 struct NuDynamicLight;
 typedef struct Unk_009cec88_s { // size 0x70
-  u8 pad_0[0xc];
-  f32 f_c;              // 0xc
-  i32 f_10;             // 0x10
-  GameObject_s *f_14;   // 0x14
-  nuhspecial_s f_18;    // 0x18
-  nuhspecial_s f_24;    // 0x24
+  nuvec_s pos; // 0x0
+  f32 f_c; // 0xc
+  i32 f_10; // 0x10
+  GameObject_s *f_14; // 0x14
+  nuhspecial_s f_18; // 0x18
+  nuhspecial_s f_24; // 0x24
   AILOCATORSET_s *f_30; // 0x30
   AILOCATORSET_s *f_34; // 0x34
   GIZAIMESSAGE_s *f_38; // 0x38
   GIZAIMESSAGE_s *f_3c; // 0x3c
   GIZAIMESSAGE_s *f_40; // 0x40
-  u8 pad_44[0x10];
+  nuvec_s target; // 0x44
+  f32 f50; // 0x50
   f32 f_54; // 0x54
   f32 f_58; // 0x58
-  u8 pad_5c[0x4];
+  u16 h60; // 0x5c
+  u16 h62; // 0x5e
   GIZMOBLOWUP_s *f_60[3]; // 0x60
-  NuDynamicLight *f_6c;   // 0x6c
+  NuDynamicLight *f_6c; // 0x6c
 } Unk_009cec88_s;
 // GLOBAL: LEGOBATMAN 0x009cec88
 extern Unk_009cec88_s g_unk009cec88;

@@ -75,10 +75,14 @@ struct MISSIONDATA;
 
 struct PLAYERITEMTYPE_s;
 
+struct ItemTypeDef;
 // Types are 0x118 bytes each.
 struct PLAYERITEMTYPESYS_s {
-  u8 *types; // 0x00
-  i32 count; // 0x04
+  union {
+    u8 *types; // 0x0
+    ItemTypeDef *types_0; // 0x0
+  };
+  i32 count; // 0x4
 };
 
 // GLOBAL: LEGOBATMAN 0x00ac9ff0
@@ -169,38 +173,32 @@ struct UnkItemSlot {
 // GLOBAL: LEGOBATMAN 0x00ac9ce8
 UnkItemSlot g_unk00ac9ce8[32];
 
-struct Unk5edc20World {
-  char pad0[0x120];
-  u32 f120;
-  char pad124[0x5228 - 0x124];
-  u32 f5228;
-  char pad522c[4];
-  char *f5230;
-};
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
 struct Unk5edb90Id {
-  u32 flags;
-  u32 f4;
-};
-struct Unk5edb90Bits {
-  u32 world : 10;
-  u32 index : 10;
-  u32 valid : 1;
+  union {
+    u32 flags; // 0x0
+    struct {
+      u32 world : 10; // 0x0:0
+      u32 index : 10; // 0x0:10
+      u32 valid : 1; // 0x0:20
+    };
+  };
+  u32 f4; // 0x4
 };
 
 // FUNCTION: LEGOBATMAN 0x005edb90
-i32 FUN_005edb90(Unk5edb90Id *out, Unk5edc20World *world, char *item) {
+i32 FUN_005edb90(Unk5edb90Id *out, WORLDINFO_s *world, char *item) {
   if (out) {
     memset(out, 0, 8);
     if (world == 0)
-      world = ((Unk5edc20World *)WORLD);
-    if (item && world && world->f5230) {
-      ((Unk5edb90Bits *)out)->world = world->f120;
-      ((Unk5edb90Bits *)out)->index = (item - world->f5230) / 0x12c;
+      world = ((WORLDINFO_s *)WORLD);
+    if (item && world && world->ents_5230) {
+      ((Unk5edb90Id *)out)->world = world->f120;
+      ((Unk5edb90Id *)out)->index = (item - world->ents_5230) / 0x12c;
       out->f4 = *(u16 *)(item + 0xaa);
-      ((Unk5edb90Bits *)out)->valid = 1;
+      ((Unk5edb90Id *)out)->valid = 1;
       return 1;
     }
   }
@@ -208,9 +206,9 @@ i32 FUN_005edb90(Unk5edb90Id *out, Unk5edc20World *world, char *item) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005edc20
-char *FUN_005edc20(Unk5edc20World *world, u32 *id) {
+char *FUN_005edc20(WORLDINFO_s *world, u32 *id) {
   if (world == 0) {
-    world = ((Unk5edc20World *)WORLD);
+    world = ((WORLDINFO_s *)WORLD);
     if (world == 0)
       return 0;
   }
@@ -218,7 +216,7 @@ char *FUN_005edc20(Unk5edc20World *world, u32 *id) {
     u32 v = *id;
     if ((v & 0x100000) && (v & 0x3ff) == world->f120 &&
         ((v >> 10) & 0x3ff) < world->f5228) {
-      return world->f5230 + ((v >> 10) & 0x3ff) * 0x12c;
+      return world->ents_5230 + ((v >> 10) & 0x3ff) * 0x12c;
     }
   }
   return 0;
@@ -264,7 +262,7 @@ struct UnkDstView {
 struct LEVELDATA_s;
 extern LEVELDATA_s *NewLData;
 extern i32 HIGHGAMEOBJECT;
-struct Unk639100Obj;
+struct GameObject_s;
 struct GameObject_s;
 extern GameObject_s *Obj;
 extern i32 g_unk00aca008;
@@ -287,7 +285,7 @@ void FUN_005edce0(CreditsObj_s *) {
   i32 i;
   if (((i32)NewLData) != 0) {
     g_unk00aca008 = 1;
-    char *o = (char *)((Unk639100Obj *)Obj);
+    char *o = (char *)((GameObject_s *)Obj);
     for (i = 0; i < HIGHGAMEOBJECT; i++) {
       if (*(u8 *)(o + 0x1fc) & 1) {
         u16 pi = *(u16 *)(o + 0xb54);
@@ -679,10 +677,6 @@ struct ItemTypeDef {
   i16 gdeb_kill[3];     // 0x10c
   i16 pdeb_kill[3];     // 0x112
 };
-struct ItemTypeDefs {
-  ItemTypeDef *types;
-  i32 count;
-};
 
 i32 PARTLookupType(char *name);
 i32 LevelObject_FindIndexFromName(char *name);
@@ -693,7 +687,7 @@ extern nugscn_s *things_scene;
 PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
                                             variptr_u *buffer,
                                             variptr_u *buffer_end) {
-  ItemTypeDefs *types = 0;
+  PLAYERITEMTYPESYS_s *types = 0;
   i32 handle = NuFileOpen(file, 0);
   if (handle != 0) {
     i32 count = 0;
@@ -707,12 +701,12 @@ PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
       }
       NuFParClose(par);
       if (count != 0) {
-        types = (ItemTypeDefs *)GameBufferAlloc(buffer, buffer_end,
-                                                sizeof(ItemTypeDefs));
+        types = (PLAYERITEMTYPESYS_s *)GameBufferAlloc(buffer, buffer_end,
+                                                sizeof(PLAYERITEMTYPESYS_s));
         if (types != 0) {
-          types->types = (ItemTypeDef *)GameBufferAlloc(
+          types->types_0 = (ItemTypeDef *)GameBufferAlloc(
               buffer, buffer_end, count * sizeof(ItemTypeDef));
-          if (types->types != 0) {
+          if (types->types_0 != 0) {
             par = NuFParOpen(handle);
             if (par != 0) {
               i32 in_type = 0;
@@ -722,18 +716,18 @@ PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
                 }
                 if (in_type != 0) {
                   if (NuStrICmp(par->word_buf, "}") == 0) {
-                    if (NuStrLen(types->types[types->count].name) != 0) {
-                      if (types->types[types->count].hold.id != -1) {
-                        if (types->types[types->count].hold.id ==
+                    if (NuStrLen(types->types_0[types->count].name) != 0) {
+                      if (types->types_0[types->count].hold.id != -1) {
+                        if (types->types_0[types->count].hold.id ==
                             DefinedLocators_FindIX("left_hand")) {
-                          types->types[types->count].flags |= 0x400;
+                          types->types_0[types->count].flags |= 0x400;
                         } else {
-                          types->types[types->count].flags |= 0x800;
+                          types->types_0[types->count].flags |= 0x800;
                         }
                       }
-                      types->types[types->count].index = types->count;
+                      types->types_0[types->count].index = types->count;
                       if (PlayerItemTypeSys != 0) {
-                        types->types[types->count].index +=
+                        types->types_0[types->count].index +=
                             PlayerItemTypeSys->count;
                       }
                       types->count++;
@@ -741,24 +735,24 @@ PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
                     in_type = 0;
                   } else if (NuStrICmp(par->word_buf, "obj") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      NuStrNCpy(types->types[types->count].name, par->word_buf,
+                      NuStrNCpy(types->types_0[types->count].name, par->word_buf,
                                 0x20);
                       if (PlayerItemTypeSys != 0) {
                         ItemTypeDef *base =
                             (ItemTypeDef *)PlayerItemType_FindFromIx(
                                 PlayerItemType_FindIXFromName(par->word_buf));
                         if (base != 0) {
-                          types->types[types->count] = *base;
+                          types->types_0[types->count] = *base;
                         }
                       }
                       if (NuSpecialFind(scene,
-                                        &types->types[types->count].special,
+                                        &types->types_0[types->count].special,
                                         par->word_buf, 1) == 0) {
                         NuSpecialFind(things_scene,
-                                      &types->types[types->count].special,
+                                      &types->types_0[types->count].special,
                                       "defaultitem", 1);
                       }
-                      types->types[types->count].level_object =
+                      types->types_0[types->count].level_object =
                           LevelObject_FindIndexFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "reference") == 0) {
@@ -769,152 +763,152 @@ PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
                                 PlayerItemType_FindIXFromName(par->word_buf));
                         if (base != 0) {
                           char name[0x20];
-                          NuStrNCpy(name, types->types[types->count].name,
+                          NuStrNCpy(name, types->types_0[types->count].name,
                                     0x20);
                           i16 level_object =
-                              types->types[types->count].level_object;
+                              types->types_0[types->count].level_object;
                           nuhspecial_s special =
-                              types->types[types->count].special;
-                          types->types[types->count] = *base;
-                          NuStrNCpy(types->types[types->count].name, name,
+                              types->types_0[types->count].special;
+                          types->types_0[types->count] = *base;
+                          NuStrNCpy(types->types_0[types->count].name, name,
                                     0x20);
-                          types->types[types->count].level_object =
+                          types->types_0[types->count].level_object =
                               level_object;
-                          types->types[types->count].special = special;
+                          types->types_0[types->count].special = special;
                         }
                       }
                     }
                   } else if (NuStrICmp(par->word_buf, "maya_special_offset") ==
                              0) {
-                    types->types[types->count].special_offset.x =
+                    types->types_0[types->count].special_offset.x =
                         NuFParGetFloat(par) * 0.1f;
-                    types->types[types->count].special_offset.y =
+                    types->types_0[types->count].special_offset.y =
                         NuFParGetFloat(par) * 0.1f;
-                    types->types[types->count].special_offset.z =
+                    types->types_0[types->count].special_offset.z =
                         NuFParGetFloat(par) * -0.1f;
                   } else if (NuStrICmp(par->word_buf, "special_offset") == 0) {
-                    types->types[types->count].special_offset.x =
+                    types->types_0[types->count].special_offset.x =
                         NuFParGetFloat(par);
-                    types->types[types->count].special_offset.y =
+                    types->types_0[types->count].special_offset.y =
                         NuFParGetFloat(par);
-                    types->types[types->count].special_offset.z =
+                    types->types_0[types->count].special_offset.z =
                         NuFParGetFloat(par);
                   } else if (NuStrICmp(par->word_buf, "maya_shoot_offset") ==
                              0) {
-                    types->types[types->count].shoot_offset.x =
+                    types->types_0[types->count].shoot_offset.x =
                         NuFParGetFloat(par) * 0.1f;
-                    types->types[types->count].shoot_offset.y =
+                    types->types_0[types->count].shoot_offset.y =
                         NuFParGetFloat(par) * 0.1f;
-                    types->types[types->count].shoot_offset.z =
+                    types->types_0[types->count].shoot_offset.z =
                         NuFParGetFloat(par) * -0.1f;
                   } else if (NuStrICmp(par->word_buf, "shoot_offset") == 0) {
-                    types->types[types->count].shoot_offset.x =
+                    types->types_0[types->count].shoot_offset.x =
                         NuFParGetFloat(par);
-                    types->types[types->count].shoot_offset.y =
+                    types->types_0[types->count].shoot_offset.y =
                         NuFParGetFloat(par);
-                    types->types[types->count].shoot_offset.z =
+                    types->types_0[types->count].shoot_offset.z =
                         NuFParGetFloat(par);
                   } else if (NuStrICmp(par->word_buf, "max_ammo") == 0) {
-                    types->types[types->count].max_ammo = NuFParGetInt(par);
+                    types->types_0[types->count].max_ammo = NuFParGetInt(par);
                   } else if (NuStrICmp(par->word_buf, "rating") == 0) {
-                    types->types[types->count].rating = NuFParGetInt(par);
+                    types->types_0[types->count].rating = NuFParGetInt(par);
                   } else if (NuStrICmp(par->word_buf, "hold_time") == 0) {
-                    types->types[types->count].hold_time = NuFParGetFloat(par);
+                    types->types_0[types->count].hold_time = NuFParGetFloat(par);
                   } else if (NuStrICmp(par->word_buf, "respawn_time") == 0) {
-                    types->types[types->count].respawn_time =
+                    types->types_0[types->count].respawn_time =
                         NuFParGetFloat(par);
                   } else if (NuStrICmp(par->word_buf, "lifetime") == 0) {
-                    types->types[types->count].lifetime = NuFParGetFloat(par);
+                    types->types_0[types->count].lifetime = NuFParGetFloat(par);
                   } else if (NuStrICmp(par->word_buf, "throw_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].throw_action =
+                      types->types_0[types->count].throw_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "bash_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].bash_action =
+                      types->types_0[types->count].bash_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "idle_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].idle_action =
+                      types->types_0[types->count].idle_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "in_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].in_action =
+                      types->types_0[types->count].in_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "out_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].out_action =
+                      types->types_0[types->count].out_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "shoot_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].shoot_action =
+                      types->types_0[types->count].shoot_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "shootback_action") ==
                              0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].shootback_action =
+                      types->types_0[types->count].shootback_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "shootleft_action") ==
                              0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].shootleft_action =
+                      types->types_0[types->count].shootleft_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "shootright_action") ==
                              0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].shootright_action =
+                      types->types_0[types->count].shootright_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "run_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].run_action =
+                      types->types_0[types->count].run_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "walk_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].walk_action =
+                      types->types_0[types->count].walk_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "tiptoe_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].tiptoe_action =
+                      types->types_0[types->count].tiptoe_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "jump_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].jump_action =
+                      types->types_0[types->count].jump_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "land_action") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].land_action =
+                      types->types_0[types->count].land_action =
                           ActionFromName(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "bolttype") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      NuStrNCpy(types->types[types->count].bolt_type,
+                      NuStrNCpy(types->types_0[types->count].bolt_type,
                                 par->word_buf, 0x10);
                     }
                   } else if (NuStrICmp(par->word_buf, "plug_id") == 0) {
                     u32 id = NuFParGetInt(par);
                     if (id >= 1 && id <= 16) {
-                      types->types[types->count].plug_mask |= 1 << (id - 1);
+                      types->types_0[types->count].plug_mask |= 1 << (id - 1);
                     }
                   } else if (NuStrICmp(par->word_buf, "terrain_id") == 0) {
-                    types->types[types->count].terrain_id = NuFParGetInt(par);
+                    types->types_0[types->count].terrain_id = NuFParGetInt(par);
                   } else if (NuStrICmp(par->word_buf, "gdeb_kill") == 0) {
                     if (NuFParGetWord(par) != 0) {
                       for (i32 i = 0; i < 3; i++) {
-                        if (types->types[types->count].gdeb_kill[i] == -1) {
-                          types->types[types->count].gdeb_kill[i] =
+                        if (types->types_0[types->count].gdeb_kill[i] == -1) {
+                          types->types_0[types->count].gdeb_kill[i] =
                               LookupDebrisEffect(par->word_buf);
                           break;
                         }
@@ -923,8 +917,8 @@ PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
                   } else if (NuStrICmp(par->word_buf, "pdeb_kill") == 0) {
                     if (NuFParGetWord(par) != 0) {
                       for (i32 i = 0; i < 3; i++) {
-                        if (types->types[types->count].pdeb_kill[i] == -1) {
-                          types->types[types->count].pdeb_kill[i] =
+                        if (types->types_0[types->count].pdeb_kill[i] == -1) {
+                          types->types_0[types->count].pdeb_kill[i] =
                               PARTLookupType(par->word_buf);
                           break;
                         }
@@ -932,143 +926,143 @@ PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
                     }
                   } else if (NuStrICmp(par->word_buf, "sfx_pickup") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].sfx_pickup =
+                      types->types_0[types->count].sfx_pickup =
                           GetSfxId(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "sfx_putdown") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].sfx_putdown =
+                      types->types_0[types->count].sfx_putdown =
                           GetSfxId(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "sfx_shoot") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].sfx_shoot =
+                      types->types_0[types->count].sfx_shoot =
                           GetSfxId(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "sfx_smash") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].sfx_smash =
+                      types->types_0[types->count].sfx_smash =
                           GetSfxId(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "sfx_update") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].sfx_update =
+                      types->types_0[types->count].sfx_update =
                           GetSfxId(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "sfx_putaway") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].sfx_putaway =
+                      types->types_0[types->count].sfx_putaway =
                           GetSfxId(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "sfx_takeout") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].sfx_takeout =
+                      types->types_0[types->count].sfx_takeout =
                           GetSfxId(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "sfx_bash") == 0) {
                     if (NuFParGetWord(par) != 0) {
-                      types->types[types->count].sfx_bash =
+                      types->types_0[types->count].sfx_bash =
                           GetSfxId(par->word_buf);
                     }
                   } else if (NuStrICmp(par->word_buf, "gun") == 0) {
-                    types->types[types->count].flags |= 0x1;
+                    types->types_0[types->count].flags |= 0x1;
                   } else if (NuStrICmp(par->word_buf, "bash") == 0) {
-                    types->types[types->count].flags |= 0x4;
+                    types->types_0[types->count].flags |= 0x4;
                   } else if (NuStrICmp(par->word_buf, "throw") == 0) {
-                    types->types[types->count].flags |= 0x2;
+                    types->types_0[types->count].flags |= 0x2;
                   } else if (NuStrICmp(par->word_buf, "smash") == 0) {
-                    types->types[types->count].flags |= 0x8;
+                    types->types_0[types->count].flags |= 0x8;
                   } else if (NuStrICmp(par->word_buf, "dig") == 0) {
-                    types->types[types->count].flags |= 0x10;
+                    types->types_0[types->count].flags |= 0x10;
                   } else if (NuStrICmp(par->word_buf, "mechanic") == 0) {
-                    types->types[types->count].flags |= 0x20;
+                    types->types_0[types->count].flags |= 0x20;
                   } else if (NuStrICmp(par->word_buf, "paddle") == 0) {
-                    types->types[types->count].flags |= 0x40;
+                    types->types_0[types->count].flags |= 0x40;
                   } else if (NuStrICmp(par->word_buf, "banana") == 0) {
-                    types->types[types->count].flags |= 0x100;
+                    types->types_0[types->count].flags |= 0x100;
                   } else if (NuStrICmp(par->word_buf, "torch") == 0) {
-                    types->types[types->count].flags |= 0x80;
+                    types->types_0[types->count].flags |= 0x80;
                   } else if (NuStrICmp(par->word_buf, "crank_handle") == 0) {
-                    types->types[types->count].flags |= 0x200;
+                    types->types_0[types->count].flags |= 0x200;
                   } else if (NuStrICmp(par->word_buf, "explode") == 0) {
-                    types->types[types->count].flags |= 0x1000;
+                    types->types_0[types->count].flags |= 0x1000;
                   } else if (NuStrICmp(par->word_buf, "damage") == 0) {
-                    types->types[types->count].flags |= 0x2000;
+                    types->types_0[types->count].flags |= 0x2000;
                   } else if (NuStrICmp(par->word_buf, "cannot_be_put_away") ==
                              0) {
-                    types->types[types->count].flags |= 0x4000;
+                    types->types_0[types->count].flags |= 0x4000;
                   } else if (NuStrICmp(par->word_buf, "hide_inside") == 0) {
-                    types->types[types->count].flags |= 0x8000;
+                    types->types_0[types->count].flags |= 0x8000;
                   } else if (NuStrICmp(par->word_buf, "metal") == 0) {
-                    types->types[types->count].flags |= 0x10000;
+                    types->types_0[types->count].flags |= 0x10000;
                   } else if (NuStrICmp(par->word_buf, "spear") == 0) {
-                    types->types[types->count].flags |= 0x20000;
+                    types->types_0[types->count].flags |= 0x20000;
                   } else if (NuStrICmp(par->word_buf, "machinegun") == 0) {
-                    types->types[types->count].flags |= 0x40001;
+                    types->types_0[types->count].flags |= 0x40001;
                   } else if (NuStrICmp(par->word_buf, "book") == 0) {
-                    types->types[types->count].flags |= 0x100000;
+                    types->types_0[types->count].flags |= 0x100000;
                   } else if (NuStrICmp(par->word_buf, "supercarry") == 0) {
-                    types->types[types->count].flags |= 0x80000;
+                    types->types_0[types->count].flags |= 0x80000;
                   } else if (NuStrICmp(par->word_buf, "whip") == 0) {
-                    types->types[types->count].flags |= 0x200000;
+                    types->types_0[types->count].flags |= 0x200000;
                   } else if (NuStrICmp(par->word_buf, "no_bounce") == 0) {
-                    types->types[types->count].flags |= 0x400000;
+                    types->types_0[types->count].flags |= 0x400000;
                   } else if (NuStrICmp(par->word_buf, "can_destroy_shiny") ==
                              0) {
-                    types->types[types->count].flags |= 0x800000;
+                    types->types_0[types->count].flags |= 0x800000;
                   } else if (NuStrICmp(par->word_buf, "throw_cant_stun") == 0) {
-                    types->types[types->count].flags |= 0x1000000;
+                    types->types_0[types->count].flags |= 0x1000000;
                   } else if (NuStrICmp(par->word_buf, "sword") == 0) {
-                    types->types[types->count].flags |= 0x2000000;
+                    types->types_0[types->count].flags |= 0x2000000;
                   } else if (NuStrICmp(par->word_buf, "can_pickup_thrown") ==
                              0) {
-                    types->types[types->count].flags |= 0x4000000;
+                    types->types_0[types->count].flags |= 0x4000000;
                   } else if (NuStrICmp(par->word_buf,
                                        "can_throw_with_attack_button") == 0) {
-                    types->types[types->count].flags |= 0x8000000;
+                    types->types_0[types->count].flags |= 0x8000000;
                   } else if (NuStrICmp(par->word_buf, "ai_can_throw") == 0) {
-                    types->types[types->count].flags |= 0x10000002;
+                    types->types_0[types->count].flags |= 0x10000002;
                   } else if (NuStrICmp(par->word_buf, "dont_drop_when_die") ==
                              0) {
-                    types->types[types->count].flags |= 0x20000000;
+                    types->types_0[types->count].flags |= 0x20000000;
                   } else if (NuStrICmp(par->word_buf,
                                        "cannot_snatch_off_opponent") == 0) {
-                    types->types[types->count].flags |= 0x8000000000ull;
+                    types->types_0[types->count].flags |= 0x8000000000ull;
                   } else if (NuStrICmp(par->word_buf, "cannot_whip_grab") ==
                              0) {
-                    types->types[types->count].flags |= 0x40000000;
+                    types->types_0[types->count].flags |= 0x40000000;
                   } else if (NuStrICmp(par->word_buf, "explode_on_impact") ==
                              0) {
-                    types->types[types->count].flags |= 0x80000000;
+                    types->types_0[types->count].flags |= 0x80000000;
                   } else if (NuStrICmp(par->word_buf, "combo") == 0) {
-                    types->types[types->count].flags |= 0x100000000ull;
+                    types->types_0[types->count].flags |= 0x100000000ull;
                   } else if (NuStrICmp(par->word_buf, "target_auto_collects") ==
                              0) {
-                    types->types[types->count].flags |= 0x200000000ull;
+                    types->types_0[types->count].flags |= 0x200000000ull;
                   } else if (NuStrICmp(par->word_buf, "can_shoot_and_run") ==
                              0) {
-                    types->types[types->count].flags |= 0x400000000ull;
+                    types->types_0[types->count].flags |= 0x400000000ull;
                   } else if (NuStrICmp(par->word_buf, "pickup_glow") == 0) {
-                    types->types[types->count].flags |= 0x800000000ull;
+                    types->types_0[types->count].flags |= 0x800000000ull;
                   } else if (NuStrICmp(par->word_buf, "pickup_show") == 0) {
-                    types->types[types->count].flags |= 0x1000000000ull;
+                    types->types_0[types->count].flags |= 0x1000000000ull;
                   } else if (NuStrICmp(par->word_buf, "party_cant_use") == 0) {
-                    types->types[types->count].flags |= 0x2000000000ull;
+                    types->types_0[types->count].flags |= 0x2000000000ull;
                   } else if (NuStrICmp(par->word_buf, "wrong_grail") == 0) {
-                    types->types[types->count].flags |= 0x4000000000ull;
+                    types->types_0[types->count].flags |= 0x4000000000ull;
                   } else if (NuStrICmp(par->word_buf, "can_shoot_shiny") == 0) {
-                    types->types[types->count].flags |= 0x10000000000ull;
+                    types->types_0[types->count].flags |= 0x10000000000ull;
                   } else if (NuStrICmp(par->word_buf,
                                        "pushbackactiveplayers") == 0) {
-                    types->types[types->count].flags |= 0x20000000000ull;
+                    types->types_0[types->count].flags |= 0x20000000000ull;
                   } else if (NuStrICmp(par->word_buf, "hold_locator") == 0) {
                     PlayerItemTypeSys_ParseLocator(
-                        par, (PLAYERITEMTYPE_s *)&types->types[types->count],
+                        par, (PLAYERITEMTYPE_s *)&types->types_0[types->count],
                         0);
                   } else if (NuStrICmp(par->word_buf, "putaway_locator") == 0) {
-                    if (types->types[types->count].putaway_count < 2) {
+                    if (types->types_0[types->count].putaway_count < 2) {
                       PlayerItemTypeSys_ParseLocator(
-                          par, (PLAYERITEMTYPE_s *)&types->types[types->count],
+                          par, (PLAYERITEMTYPE_s *)&types->types_0[types->count],
                           1);
                     } else {
                       PlayerItemTypeSys_ParseLocator(par, 0, 2);
@@ -1076,39 +1070,39 @@ PLAYERITEMTYPESYS_s *PlayerItemTypeSys_Load(char *file, nugscn_s *scene,
                   }
                 } else if (NuStrICmp(par->word_buf, "item_type") == 0) {
                   in_type = 1;
-                  memset(&types->types[types->count], 0, sizeof(ItemTypeDef));
-                  types->types[types->count].throw_action = -1;
-                  types->types[types->count].bash_action = -1;
-                  types->types[types->count].idle_action = -1;
-                  types->types[types->count].in_action = -1;
-                  types->types[types->count].out_action = -1;
-                  types->types[types->count].shoot_action = -1;
-                  types->types[types->count].shootback_action = -1;
-                  types->types[types->count].shootleft_action = -1;
-                  types->types[types->count].shootright_action = -1;
-                  types->types[types->count].run_action = -1;
-                  types->types[types->count].walk_action = -1;
-                  types->types[types->count].tiptoe_action = -1;
-                  types->types[types->count].jump_action = -1;
-                  types->types[types->count].land_action = -1;
-                  types->types[types->count].hold_time = 5.0f;
-                  types->types[types->count].respawn_time = 10.0f;
+                  memset(&types->types_0[types->count], 0, sizeof(ItemTypeDef));
+                  types->types_0[types->count].throw_action = -1;
+                  types->types_0[types->count].bash_action = -1;
+                  types->types_0[types->count].idle_action = -1;
+                  types->types_0[types->count].in_action = -1;
+                  types->types_0[types->count].out_action = -1;
+                  types->types_0[types->count].shoot_action = -1;
+                  types->types_0[types->count].shootback_action = -1;
+                  types->types_0[types->count].shootleft_action = -1;
+                  types->types_0[types->count].shootright_action = -1;
+                  types->types_0[types->count].run_action = -1;
+                  types->types_0[types->count].walk_action = -1;
+                  types->types_0[types->count].tiptoe_action = -1;
+                  types->types_0[types->count].jump_action = -1;
+                  types->types_0[types->count].land_action = -1;
+                  types->types_0[types->count].hold_time = 5.0f;
+                  types->types_0[types->count].respawn_time = 10.0f;
                   for (i32 i = 0; i < 3; i++) {
-                    types->types[types->count].gdeb_kill[i] = -1;
-                    types->types[types->count].pdeb_kill[i] = -1;
+                    types->types_0[types->count].gdeb_kill[i] = -1;
+                    types->types_0[types->count].pdeb_kill[i] = -1;
                   }
-                  types->types[types->count].sfx_pickup = -1;
-                  types->types[types->count].sfx_putdown = -1;
-                  types->types[types->count].sfx_shoot = -1;
-                  types->types[types->count].sfx_smash = -1;
-                  types->types[types->count].sfx_update = -1;
-                  types->types[types->count].sfx_putaway = -1;
-                  types->types[types->count].sfx_takeout = -1;
-                  types->types[types->count].sfx_bash = -1;
-                  types->types[types->count].terrain_id = -1;
-                  types->types[types->count].hold.id = -1;
+                  types->types_0[types->count].sfx_pickup = -1;
+                  types->types_0[types->count].sfx_putdown = -1;
+                  types->types_0[types->count].sfx_shoot = -1;
+                  types->types_0[types->count].sfx_smash = -1;
+                  types->types_0[types->count].sfx_update = -1;
+                  types->types_0[types->count].sfx_putaway = -1;
+                  types->types_0[types->count].sfx_takeout = -1;
+                  types->types_0[types->count].sfx_bash = -1;
+                  types->types_0[types->count].terrain_id = -1;
+                  types->types_0[types->count].hold.id = -1;
                   for (i32 j = 0; j < 2; j++) {
-                    types->types[types->count].putaway[j].id = -1;
+                    types->types_0[types->count].putaway[j].id = -1;
                   }
                 }
               }
@@ -1193,7 +1187,7 @@ void FUN_005f0290(i32 unused, i32 *ids, i32 *count, i32 maximum) {
 // FUNCTION: LEGOBATMAN 0x005f0480
 void PlayerItem_ReleaseBlowup(u32 *id, u32 flag) {
   if (id != 0) {
-    char *p = FUN_005edc20((Unk5edc20World *)WORLD, id);
+    char *p = FUN_005edc20((WORLDINFO_s *)WORLD, id);
     if (p != 0) {
       u16 v = *(u16 *)(p + 0x122);
       if (v & 0x20) {
@@ -1385,20 +1379,19 @@ struct Unk5f0f60Ptr {
   char pad0[2];
   u16 f2;
 };
+struct Unk5f0f60Cnt;
 struct Unk5f0f60Node {
-  NULISTLNK link;
-  char pad8[0x14 - 8];
-  Unk5f0f60Ptr *p14;
-  char pad18[0x26 - 0x18];
-  u8 b26;
+  NULISTLNK link; // 0x0
+  Unk5f0f60Cnt *p8; // 0x8
+  u8 pad_c[0x14 - 0xc];
+  Unk5f0f60Ptr *p14; // 0x14
+  u8 pad_18[0x26 - 0x18];
+  u8 b26; // 0x26
+  u8 pad_27[0x28 - 0x27];
 };
 struct Unk5f0f60Cnt {
   char pad0[0xfd];
   signed char b_fd;
-};
-struct Unk5f0f60Item {
-  char pad0[8];
-  Unk5f0f60Cnt *p8;
 };
 
 extern f32 FRAMETIME;
@@ -1561,14 +1554,23 @@ void FUN_005f08a0(Unk5f08a0Obj *o) {
 i32 GameAudio_GetPlrSfxBits(void *object_ptr);
 
 struct Unk5f0ec0Type {
-  char pad0[0xe6];
-  i16 sfx;
+  u8 pad_0[0x40 - 0x0];
+  f32 f40; // 0x40
+  u8 pad_44[0xe6 - 0x44];
+  i16 sfx; // 0xe6
 };
+struct Unk5f3520Sub;
 struct Unk5f0ec0Obj {
-  char pad0[0x80];
-  nuvec_s pos;
-  char pad8c[0x112c - 0x8c];
-  nupad_s **pad;
+  u8 pad_0[0x50 - 0x0];
+  struct {
+    char pad0[0x14];
+    u32 f14[1];
+  } *f50; // 0x50
+  Unk5f3520Sub *f54; // 0x54
+  u8 pad_58[0x80 - 0x58];
+  nuvec_s pos; // 0x80
+  u8 pad_8c[0x112c - 0x8c];
+  nupad_s **pad; // 0x112c
 };
 struct nuhspecial_s;
 struct MkdCam;
@@ -1590,43 +1592,26 @@ struct Unk5f0c80Type {
   char pad0[0x30];
   u64 flags;
 };
-struct Unk5f0c80Raw {
-  u32 d[16];
-};
-struct Unk5f0c80Part {
-  Unk5f0c80Raw mtx;
-  f32 f30[3];
-  char pad4c[0x148 - 0x4c];
-  u32 f148;
-  u32 f14c;
-  nuhspecial_s *f150;
-  char pad154[0x21a - 0x154];
-  u8 f21a;
-  char pad21b;
-  f32 f21c;
-  char pad220[0x244 - 0x220];
-  Unk5f0c80Type *type;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f0c80
-i32 FUN_005f0c80(Unk5f0c80Part *p) {
+i32 FUN_005f0c80(PART_s *p) {
   i32 r = PartDraw_Flickerer((PART_s *)p);
   if (r != 0) {
     if ((*(void (**)(i32, void *, void *, f32)) & g_unk00ac9ffc) != 0)
-      (*(void (**)(i32, void *, void *, f32)) & g_unk00ac9ffc)(0, p, p->type,
+      (*(void (**)(i32, void *, void *, f32)) & g_unk00ac9ffc)(0, p, p->type_244,
                                                                p->f21c);
-    if ((p->f148 & 2) != 0 && (p->f21a & 4) != 0 && p->type != 0 &&
-        (p->type->flags & 0x800000000ULL) != 0) {
-      p->f148 &= ~0x200;
+    if ((p->flags148 & 2) != 0 && (p->state21a & 4) != 0 && p->type_244 != 0 &&
+        (p->type_244->flags & 0x800000000ULL) != 0) {
+      p->flags148 &= ~0x200;
       if (p->f14c != 0) {
         u32 num = (u32)((u8 *)p - (u8 *)((u8 *)Part)) / 0x250;
-        Unk5f0c80Raw mraw = p->mtx;
+        numtx_s mraw = p->mtx;
         u32 idx = num & 3;
         numtx_s *m = (numtx_s *)&mraw;
         SetLevelLights(*(void **)((u8 *)WORLD + 0x2af4), g_unk00966734[idx]);
         if (NuSpecialDrawAt((nuhspecial_s *)&p->f150, m) != 0) {
-          p->f148 |= 0x600;
-          if ((p->type->flags & 0x1000000000ULL) != 0 && g_unk009631cc != -1 &&
+          p->flags148 |= 0x600;
+          if ((p->type_244->flags & 0x1000000000ULL) != 0 && g_unk009631cc != -1 &&
               *(char *)(*(u8 **)((u8 *)WORLD + 0x2b04) + 0xe +
                         g_unk009631cc * 0x10) != 0) {
             f32 sign = (num & 1) ? 1.0f : -1.0f;
@@ -1673,14 +1658,14 @@ void Unk_InlineUser_005f0f20(Unk5f0ec0Obj **objs) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f0f60
-i32 FUN_005f0f60(u8 *obj, Unk5f0f60Item *item) {
+i32 FUN_005f0f60(u8 *obj, Unk5f0f60Node *item) {
   if (obj != 0 && item != 0) {
     for (i32 i = 0; i < item->p8->b_fd; i++) {
       NULISTHDR *list = (NULISTHDR *)(obj + 0xb18);
       Unk5f0f60Node *n;
       for (n = (Unk5f0f60Node *)NuListGetHead(list); n != 0;
            n = (Unk5f0f60Node *)NuListGetNext(list, &n->link)) {
-        if (item != (Unk5f0f60Item *)n && (n->b26 == 0 || n->b26 == 1) &&
+        if (item != (Unk5f0f60Node *)n && (n->b26 == 0 || n->b26 == 1) &&
             n->p14 != 0 &&
             (n->p14->f2 & *(u16 *)((u8 *)item->p8 + i * 0x24 + 0x82)) != 0)
           break;
@@ -1746,16 +1731,12 @@ struct Unk5f10f0Mid {
   char pad0[8];
   Unk5f10f0Inner *inner;
 };
-struct Unk5f10f0View {
-  char pad0[0xb20];
-  Unk5f10f0Mid *mid;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f10f0
 __int64 GetUnk5f10f0(GameObject_s *p_) {
-  Unk5f10f0View *p = (Unk5f10f0View *)p_;
-  if (p != 0 && p->mid != 0 && p->mid->inner != 0)
-    return p->mid->inner->f30;
+  GameObject_s *p = (GameObject_s *)p_;
+  if (p != 0 && p->mid_b20 != 0 && p->mid_b20->inner != 0)
+    return p->mid_b20->inner->f30;
   return 0;
 }
 
@@ -1788,10 +1769,19 @@ struct GAMEPAD_s;
 extern GIZMOPICKUPSYS_s *GizmoPickupSys;
 
 struct PLAYERITEMTYPE_s {
-  u32 pad0[0x30 / 4];
+  u32 pad0[0x30 / 4]; // 0x0
   u64 flags; // 0x30
-  u32 pad38[(0xf8 - 0x38) / 4];
+  u8 pad_38[0x40 - 0x38];
+  f32 f40; // 0x40
+  u8 pad_44[0x5e - 0x44];
+  u16 mask; // 0x5e
+  u8 pad_60[0xc8 - 0x60];
+  i16 fc8; // 0xc8
+  u8 pad_ca[0xd0 - 0xca];
+  u16 fd0; // 0xd0
+  u8 pad_d2[0xf8 - 0xd2];
   i16 wf8; // 0xf8
+  u8 pad_fa[0x100 - 0xfa];
 };
 
 // Carried-item list nodes: the item's type at +8.
@@ -1829,10 +1819,6 @@ struct Unk005f1f50Obj {
 };
 extern i32 g_unk00960584b;
 
-struct Unk5f1810View {
-  char pad0[0xb50];
-  u16 field;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f11e0
 void FUN_005f11e0(u8 *obj) {
@@ -1937,10 +1923,6 @@ struct Unk5f1480Flags {
   char pad0[0x30];
   u64 f30;
 };
-struct Unk5f1480Obj {
-  char pad0[0xb20];
-  Unk5f1480Inner *inner;
-};
 
 struct Unk5f13d0Item {
   char pad0[0x30];
@@ -1956,15 +1938,6 @@ struct Unk5f13d0Node {
   char pad0[8];
   Unk5f13d0Item *item;
   Unk5f13d0Ext ext;
-};
-struct Unk5f13d0Obj {
-  char pad0[0xb18];
-  NULISTHDR list;
-  char pad_list[0xb38 - 0xb18 - sizeof(NULISTHDR)];
-  u64 f38;
-  char pad40[0xb50 - 0xb40];
-  u16 s50;
-  u16 s52;
 };
 
 // FUNCTION: LEGOBATMAN 0x005f1380
@@ -1982,13 +1955,13 @@ void FUN_005f1380(char *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f13d0
-void FUN_005f13d0(Unk5f13d0Obj *o) {
+void FUN_005f13d0(GameObject_s *o) {
   if (o != 0) {
-    o->f38 = 0;
+    o->carried_item_flags = 0;
     o->s50 = 0;
     for (Unk5f13d0Node *n = (Unk5f13d0Node *)NuListGetHead(&o->list); n != 0;
          n = (Unk5f13d0Node *)NuListGetNext(&o->list, (NULISTLNK *)n)) {
-      o->f38 |= n->item->f30;
+      o->carried_item_flags |= n->item->f30;
       u32 v = 0;
       Unk5f13d0Ext *e = &n->ext;
       if (n->item != 0) {
@@ -2008,10 +1981,10 @@ void FUN_005f13d0(Unk5f13d0Obj *o) {
 
 // FUNCTION: LEGOBATMAN 0x005f1480
 i32 FUN_005f1480(GameObject_s *o_) {
-  Unk5f1480Obj *o = (Unk5f1480Obj *)o_;
-  if (o != 0 && o->inner != 0 && o->inner->p8 != 0 &&
-      (o->inner->p8->f30 & 1) != 0) {
-    return o->inner->b24 > 0;
+  GameObject_s *o = (GameObject_s *)o_;
+  if (o != 0 && o->inner_b20 != 0 && o->inner_b20->p8 != 0 &&
+      (o->inner_b20->p8->f30 & 1) != 0) {
+    return o->inner_b20->b24 > 0;
   }
   return 0;
 }
@@ -2097,31 +2070,29 @@ i32 FUN_005f1580(Src005f1580 *src, Dst005f1580 *dst) {
 }
 
 struct V5f1620 {
-  char pad0[0x30];
-  nuvec_s f30;
-  char pad1[0x80 - 0x3c];
-  nuvec_s f80;
-  char pad2[0xe0 - 0x8c];
-  f32 fe0;
-  char pad3[0x148 - 0xe4];
-  u32 f148;
-  char pad4[0x17c - 0x14c];
-  f32 f17c;
-  char pad5[0x188 - 0x180];
-  f32 f188;
-  char pad6[0x1dc - 0x18c];
-  f32 f1dc;
-  char pad7[0x21a - 0x1e0];
-  u8 f21a;
-  char pad8[0x244 - 0x21b];
-  u32 *f244;
-  char pad9[0x24c - 0x248];
-  u8 f24c;
-  char pad10[3];
-};
-struct V5f1620b {
-  char pad0[0x5a];
-  u16 f5a;
+  u8 pad_0[0x30 - 0x0];
+  nuvec_s f30; // 0x30
+  u8 pad_3c[0x5a - 0x3c];
+  u16 f5a; // 0x5a
+  u8 pad_5c[0x80 - 0x5c];
+  nuvec_s f80; // 0x80
+  u8 pad_8c[0xe0 - 0x8c];
+  f32 fe0; // 0xe0
+  u8 pad_e4[0x148 - 0xe4];
+  u32 f148; // 0x148
+  u8 pad_14c[0x17c - 0x14c];
+  f32 f17c; // 0x17c
+  u8 pad_180[0x188 - 0x180];
+  f32 f188; // 0x188
+  u8 pad_18c[0x1dc - 0x18c];
+  f32 f1dc; // 0x1dc
+  u8 pad_1e0[0x21a - 0x1e0];
+  u8 f21a; // 0x21a
+  u8 pad_21b[0x244 - 0x21b];
+  u32 *f244; // 0x244
+  u8 pad_248[0x24c - 0x248];
+  u8 f24c; // 0x24c
+  u8 pad_24d[0x250 - 0x24d];
 };
 extern PART_s *Part;
 extern i32 MAXPARTS;
@@ -2169,7 +2140,7 @@ V5f1620 *FUN_005f1620(V5f1620 *ref, f32 range, f32 extra, V5f1620 *only) {
           continue;
       }
     }
-    NuVecRotateY(&vec, &vec, -((V5f1620b *)ref)->f5a);
+    NuVecRotateY(&vec, &vec, -((V5f1620 *)ref)->f5a);
     if (vec.z >= 0.0f)
       continue;
     best = d;
@@ -2179,9 +2150,9 @@ V5f1620 *FUN_005f1620(V5f1620 *ref, f32 range, f32 extra, V5f1620 *only) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f1810
-u16 GetUnk5f1810(Unk5f1810View *p) {
+u16 GetUnk5f1810(GameObject_s *p) {
   if (p != 0)
-    return p->field;
+    return p->s50;
   return 0;
 }
 
@@ -2211,10 +2182,6 @@ extern i32 g_unk009604c4;
 extern i32 g_unk00960524;
 // GLOBAL: LEGOBATMAN 0x00961104
 extern i32 blowup_gizmotype_id;
-struct Unk0063a2f0Slot {
-  char pad0[8];
-  u64 flags;
-};
 // GLOBAL: LEGOBATMAN 0x0094176c
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
@@ -2292,7 +2259,7 @@ i32 FUN_005f1850(u8 *obj, i32 mask) {
       if (p[0x257] != 0)
         continue;
       c = (i8)p[0x9db];
-      if (((Unk0063a2f0Slot *)CInfo)[c].flags & 0x8000)
+      if (((CHARCONTEXTINFO_s *)CInfo)[c].flags & 0x8000)
         continue;
       if (p[0x254] == 0 || p == obj || c == g_unk009604c0 ||
           c == g_unk00960524 || c == g_unk009604c4)
@@ -2462,9 +2429,6 @@ struct LightList005f2830 {
   u8 flag6;
 };
 
-struct Unk005f2190Mtx {
-  f32 m[16];
-};
 struct Unk005f2190Item {
   char pad0[4];
   f32 pos[3];
@@ -2487,16 +2451,6 @@ struct Unk005f2190Item2 {
 struct Unk005f2190Cfg {
   char pad0[0x24];
   i8 *table;
-};
-struct Unk005f2190Obj {
-  char pad0[0x50];
-  i32 *slots;
-  struct {
-    char pad0[0x24];
-    char *chr;
-  } *cfg;
-  char pad58[0xb98 - 0x58];
-  Unk005f2190Mtx mtx[1];
 };
 void NuMtxSetRotateXYZVU0(numtx_s *m, struct NUANGVEC *angles);
 
@@ -2562,9 +2516,9 @@ i32 FUN_005f1ff0(char *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f2190
-static void FUN_005f2190(Unk005f2190Obj *self, Unk005f2190Item2 *item,
-                         Unk005f2190Mtx *out) {
-  Unk005f2190Obj *const _t = self;
+static void FUN_005f2190(GameObject_s *self, Unk005f2190Item2 *item,
+                         numtx_s *out) {
+  GameObject_s *const _t = self;
   if (_t != NULL && item != NULL && out != NULL) {
     i32 idx;
     if (item->info != NULL) {
@@ -2573,20 +2527,20 @@ static void FUN_005f2190(Unk005f2190Obj *self, Unk005f2190Item2 *item,
     } else {
       idx = *(i8 *)(*(char **)((char *)_t->cfg + 0x24) + 0x208);
     }
-    if (idx != -1 && _t->slots[idx + 5] != 0) {
+    if (idx != -1 && _t->slots_50[idx + 5] != 0) {
       *out = _t->mtx[idx];
       if (item->info->flags20 & 2) {
-        Unk005f2190Mtx tmp;
+        numtx_s tmp;
         NuMtxSetRotateXYZVU0((numtx_s *)&tmp, (NUANGVEC *)item->info->rot);
-        nuvec_s trans = *(nuvec_s *)&out->m[12];
+        nuvec_s trans = *(nuvec_s *)&out->m_0[12];
         NuMtxMulR((numtx_s *)out, (numtx_s *)&tmp, (numtx_s *)out);
-        *(nuvec_s *)&out->m[12] = trans;
+        *(nuvec_s *)&out->m_0[12] = trans;
       }
       if (item->info->flags20 & 1) {
         NuMtxTranslate((numtx_s *)out, (nuvec_s *)((char *)item->info + 4));
       }
     } else {
-      *out = *(Unk005f2190Mtx *)((char *)_t + 0xb8);
+      *out = *(numtx_s *)((char *)_t + 0xb8);
     }
   }
 }
@@ -2792,6 +2746,7 @@ struct Unk5f2880Set {
   i8 cur;
 };
 #include "../nu2api/numath/numtx.h"
+#include "gizmoblowup_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x005f2880
 void Unk_005f2880(Unk5f2880Set *set, f32 *pos, f32 r, u32 color) {
@@ -2992,7 +2947,7 @@ void FUN_005f2ad0(Unk5f2ad0Obj *p) {
       f32 dist = NuVecXZDistSqr(&p->f30, &o->f80, &d);
       f32 r = o->f1dc + p->fe4;
       if (dist < r * r) {
-        char *id = FUN_005edc20((Unk5edc20World *)WORLD, p->f230);
+        char *id = FUN_005edc20((WORLDINFO_s *)WORLD, p->f230);
         if (PlayerItems_AddItem((GameObject_s *)o, (PLAYERITEMTYPE_s *)type,
                                 (GIZMOBLOWUP_s *)id, 1, 1, 0, p->f21c) != 0)
           p->f148 &= ~1;
@@ -3185,7 +3140,7 @@ Unk5f3520Res *FUN_005f2d70(i32 a, void *b, nuvec_s *c, void *d, void *e, i32 f,
   nuvec_s center;
   char *giz;
   if (b != 0 && c != 0) {
-    giz = FUN_005edc20((Unk5edc20World *)WORLD, (u32 *)e);
+    giz = FUN_005edc20((WORLDINFO_s *)WORLD, (u32 *)e);
     p.matrix = b;
     p.velocity = c;
     NuSpecialGetRadius((nuhspecial_s *)type->special, &center, &p.start_radius);
@@ -3246,7 +3201,7 @@ Unk5f3520Res *FUN_005f2d70(i32 a, void *b, nuvec_s *c, void *d, void *e, i32 f,
       if (type->flags & 0x1000000)
         part->f228 |= 0x10000;
       part->f148 &= ~0x20000;
-      FUN_005edb90((Unk5edb90Id *)part->f230, (Unk5edc20World *)WORLD, giz);
+      FUN_005edb90((Unk5edb90Id *)part->f230, (WORLDINFO_s *)WORLD, giz);
       part->f21a |= 4;
       part->f21c = i;
       part->type = type;
@@ -3265,7 +3220,7 @@ Unk5f3520Res *FUN_005f2d70(i32 a, void *b, nuvec_s *c, void *d, void *e, i32 f,
       }
       if ((type->flags & 0x80) && i > 0.0f) {
         u32 idx = FUN_005f2a60(
-            ((i32)(giz - ((Unk5edc20World *)WORLD)->f5230) / 0x12c) % 4);
+            ((i32)(giz - ((WORLDINFO_s *)WORLD)->ents_5230) / 0x12c) % 4);
         Unk_005f2880(*(Unk5f2880Set **)((char *)WORLD + 0x53a0), &part->pos.x,
                      1.0f, idx);
       }
@@ -3386,28 +3341,16 @@ struct Unk5f3520Sub {
   } *f24;
 };
 
-struct Unk5f3520Src {
-  char pad0[0x50];
-  struct {
-    char pad0[0x14];
-    u32 f14[1];
-  } *f50;
-  Unk5f3520Sub *f54;
-};
 
-struct Unk5f3520Type {
-  char pad0[0x40];
-  f32 f40;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f3520
-Unk5f3520Res *FUN_005f3520(Unk5f3520Src *src, Unk5f3520Target *dst) {
+Unk5f3520Res *FUN_005f3520(Unk5f0ec0Obj *src, Unk5f3520Target *dst) {
   Unk5edb90Id id;
   nuvec_s vec;
-  Unk5f3520Type *type;
+  Unk5f0ec0Type *type;
   if (src && dst && dst->fb0 && dst->fb0->f106 != 0xff) {
-    type = (Unk5f3520Type *)PlayerItemType_FindFromIx((i8)dst->fb0->f106);
-    if (type && FUN_005edb90(&id, (Unk5edc20World *)WORLD, (char *)dst)) {
+    type = (Unk5f0ec0Type *)PlayerItemType_FindFromIx((i8)dst->fb0->f106);
+    if (type && FUN_005edb90(&id, (WORLDINFO_s *)WORLD, (char *)dst)) {
       i32 ix = src->f54->f24->f208;
       nuvec_s *from;
       if (ix != -1 && src->f50->f14[ix] != 0)
@@ -3590,10 +3533,6 @@ struct PlayerItemCountView {
   u8 count;
   u8 flags;
 };
-struct PlayerItemOwnerView {
-  char pad0[0xb20];
-  PlayerItemCountView *item;
-};
 extern i32 g_unk00960550;
 
 // FUNCTION: LEGOBATMAN 0x005f3b10
@@ -3607,7 +3546,7 @@ static i32 FUN_005f3b10(u8 *obj, u8 *item, i32 a) {
     }
   }
   if ((*(u8 **)(item + 8))[0xfd] != 0) {
-    i32 idx = FUN_005f0f60(obj, (Unk5f0f60Item *)item);
+    i32 idx = FUN_005f0f60(obj, (Unk5f0f60Node *)item);
     if (idx == -1) {
       if (a != 0) {
         if ((item[0x25] & 1) == 0) {
@@ -3670,18 +3609,18 @@ void FUN_005f3bf0(u8 *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f44e0
-void PlayerItems_Consume(PlayerItemOwnerView *obj, u8 amount) {
+void PlayerItems_Consume(GameObject_s *obj, u8 amount) {
   if (obj == NULL) {
     return;
   }
-  if (obj->item == NULL || obj->item->f8 == 0 || (obj->item->flags & 1) ||
-      obj->item->count == 0) {
+  if (obj->item_b20 == NULL || obj->item_b20->f8 == 0 || (obj->item_b20->flags & 1) ||
+      obj->item_b20->count == 0) {
     return;
   }
-  obj->item->count -= amount;
-  if (obj->item->count <= 0) {
+  obj->item_b20->count -= amount;
+  if (obj->item_b20->count <= 0) {
     if (g_playeritem_962148 > 0.0f) {
-      obj->item->f18 = g_playeritem_962148;
+      obj->item_b20->f18 = g_playeritem_962148;
     } else {
       PlayerItems_DropCurrentItem((GameObject_s *)obj, 0, NULL);
     }
@@ -3741,13 +3680,9 @@ static int Unk_005f3ca0(GameObject_s *obj, PLAYERITEM_s *item, int a, int b) {
   return 1;
 }
 
-struct Unk5f3e70Type {
-  char pad0[0x5e];
-  u16 mask;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f3e70
-int PlayerItems_CanAddItem_005f3e70(GameObject_s *obj, Unk5f3e70Type *type,
+int PlayerItems_CanAddItem_005f3e70(GameObject_s *obj, PLAYERITEMTYPE_s *type,
                                     PLAYERITEM_s *skip) {
   if (obj == 0 || type == 0) {
     return 0;
@@ -3761,7 +3696,7 @@ int PlayerItems_CanAddItem_005f3e70(GameObject_s *obj, Unk5f3e70Type *type,
     if (skip != node) {
       u8 k = *((u8 *)node + 0x26);
       if (k == 2 || k == 3) {
-        if (type->mask & ((Unk5f3e70Type *)node->type)->mask) {
+        if (type->mask & ((PLAYERITEMTYPE_s *)node->type)->mask) {
           if (Unk_005f3ca0(obj, node, 0, 1) == 0) {
             result = 0;
           }
@@ -3791,7 +3726,7 @@ u8 *Unk_005f3f00(u8 *obj, u8 *item, i32 c, i32 b) {
       if (item[0x26] == 2) {
         *(f32 *)(item + 0x18) = *(f32 *)(*(u8 **)(item + 8) + 0x38);
       } else if (PlayerItems_CanAddItem_005f3e70((GameObject_s *)obj,
-                                                 *(Unk5f3e70Type **)(item + 8),
+                                                 *(PLAYERITEMTYPE_s **)(item + 8),
                                                  (PLAYERITEM_s *)item) != 0) {
         i16 sfx;
         if (b != 0) {
@@ -3974,7 +3909,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
     NuListAppend(&ob->items, (NULISTLNK *)it);
     it->f27 |= 1;
     it->type = t;
-    FUN_005edb90((Unk5edb90Id *)&it->w3, (Unk5edc20World *)WORLD,
+    FUN_005edb90((Unk5edb90Id *)&it->w3, (WORLDINFO_s *)WORLD,
                  (char *)blowup);
     it->f24 = t->ffa;
     if (def != 0)
@@ -3990,7 +3925,7 @@ PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
         FUN_005f3b10(o, (u8 *)it, 1) != 0) {
       if (it->anim != 0)
         it->w7 = it->anim->f1c;
-      FUN_005f13d0((Unk5f13d0Obj *)obj);
+      FUN_005f13d0((GameObject_s *)obj);
       if ((it->type->flags & 0x8000) != 0 && it->type->ff8 != -1) {
         if (*(i16 *)(o + 0xb54) != -1) {
           DeletePlatinst(*(i16 *)(o + 0xb54));
@@ -4033,13 +3968,9 @@ struct Unk5f4550Sub50 {
   char pad0[0x14];
   i32 f14[1];
 };
-struct Unk5f4550Type {
-  u32 pad0[0x30 / 4];
-  u64 flags;
-};
 struct Unk5f4550Item {
   NULISTLNK link;
-  Unk5f4550Type *type;
+  PLAYERITEMTYPE_s *type;
   u32 pad0c[(0x14 - 0xc) / 4];
   Unk5f4550Anim *f14;
   u32 pad18[(0x26 - 0x18) / 4];
@@ -4133,18 +4064,6 @@ struct Unk5f4730Inner {
   char pad0[0x106];
   i8 b106;
 };
-struct Unk5f4730Gizmo {
-  char pad0[8];
-  Unk5f4730Anim *anim;
-  char padc[0x27 - 0xc];
-  u8 b27;
-  char pad28[0xa0 - 0x28];
-  u32 fa0;
-  char pada4[0xb0 - 0xa4];
-  Unk5f4730Inner *fb0;
-  char padb4[0x122 - 0xb4];
-  u16 f122;
-};
 struct Unk5f4730Ctl {
   char pad0[8];
   u32 f8;
@@ -4179,7 +4098,7 @@ struct Unk5f4730Obj {
   f32 f998;
   char pad99c[0x9b8 - 0x99c];
   void *p9b8;
-  Unk5f4730Gizmo *p9bc;
+  GIZMOBLOWUP_s *p9bc;
   char pad9c0[0x9d0 - 0x9c0];
   i16 s9d0;
   char pad9d2[0x9d9 - 0x9d2];
@@ -4226,7 +4145,7 @@ static void FUN_005f4730(Unk5f4730Obj *o) {
       af = AnimListFrame((CHARACTERMODEL_s *)o->p50, o->s9d0, 0);
       ap = AnimPlaying((ANIMPACKET_s *)((char *)o + 8), o->s9d0, 1, 0);
       if ((af > 1.0f && ap != 0 && *ap >= af) || o->f98c <= 0.0f) {
-        Unk5f4730Gizmo *g = o->p9bc;
+        GIZMOBLOWUP_s *g = o->p9bc;
         if (g != 0) {
           PLAYERITEMTYPE_s *t = PlayerItemType_FindFromIx(g->fb0->b106);
           if (t != 0) {
@@ -4235,8 +4154,8 @@ static void FUN_005f4730(Unk5f4730Obj *o) {
                                     1, 0, *(f32 *)((char *)t + 0x40));
             if (item != 0) {
               o->p9b8 = item;
-              o->p9bc->fa0 |= 0x20000000;
-              o->p9bc->f122 |= 1;
+              o->p9bc->flags |= 0x20000000;
+              o->p9bc->b122 |= 1;
               GizmoBlowupBlowup((GIZMOBLOWUP_s *)o->p9bc, 0, 7, -1, 0, 1);
               o->p9bc = 0;
             }
@@ -4244,7 +4163,7 @@ static void FUN_005f4730(Unk5f4730Obj *o) {
         }
       }
       if (o->f98c <= 0.0f) {
-        Unk5f4730Gizmo *n = (Unk5f4730Gizmo *)o->p9b8;
+        GIZMOBLOWUP_s *n = (GIZMOBLOWUP_s *)o->p9b8;
         o->p9bc = n;
         if (n == 0) {
           o->b9db = -1;
@@ -4257,7 +4176,7 @@ static void FUN_005f4730(Unk5f4730Obj *o) {
         o->w5a = o->w246;
       }
     } else if (o->b9d9 == 1) {
-      Unk5f4730Gizmo *g = o->p9bc;
+      GIZMOBLOWUP_s *g = o->p9bc;
       if (g == 0 || !(g->b27 & 1) || g->anim == 0) {
         o->b9db = -1;
         return;
@@ -4295,7 +4214,7 @@ static void FUN_005f4730(Unk5f4730Obj *o) {
       af = AnimListFrame((CHARACTERMODEL_s *)o->p50, o->s9d0, 0);
       ap = AnimPlaying((ANIMPACKET_s *)((char *)o + 8), o->s9d0, 1, 0);
       if ((af > 1.0f && ap != 0 && *ap >= af) || o->f98c <= 0.0f) {
-        Unk5f4730Gizmo *g = o->p9bc;
+        GIZMOBLOWUP_s *g = o->p9bc;
         if (g != 0 && (g->b27 & 1)) {
           if (PlayerItems_DropItem((GameObject_s *)o, (PLAYERITEM_s *)g, 0, 0))
             o->p9bc = 0;
@@ -4327,16 +4246,6 @@ struct Unk5f4b50Slot {
   u16 flags;
   u16 pad16;
 };
-struct Unk5f4b50Obj {
-  char pad0[0x1fc];
-  u32 f1fc;
-  char pad200[0x9bc - 0x200];
-  void *f9bc;
-  char pad9c0[0x9d9 - 0x9c0];
-  u8 b9d9;
-  char pad9da;
-  i8 b9db;
-};
 struct Unk5f4b50Type {
   char pad0[0x30];
   u64 flags;
@@ -4345,16 +4254,11 @@ struct Unk5f4b50Node {
   char pad0[8];
   Unk5f4b50Type *type;
 };
-struct Unk5f4b50Res {
-  char pad0[0xc];
-  u32 fc;
-  u32 f10;
-};
 // GLOBAL: LEGOBATMAN 0x00960584
 extern i32 g_unk00960584b;
 
 // FUNCTION: LEGOBATMAN 0x005f4b50
-void FUN_005f4b50(Unk5edc20World *world) {
+void FUN_005f4b50(WORLDINFO_s *world) {
   Unk5f4b50Slot *slot = (Unk5f4b50Slot *)g_unk00ac9ce8;
   for (i32 i = 0; i < 32; i++, slot++) {
     u32 *id = &slot->id;
@@ -4362,7 +4266,7 @@ void FUN_005f4b50(Unk5edc20World *world) {
       char *item = FUN_005edc20(world, id);
       if (g_unk00aca008 != 0 && slot->player != -1) {
         GameObject_s *obj = (GameObject_s *)Player[slot->player];
-        Unk5f4b50Res *r = (Unk5f4b50Res *)PlayerItems_AddItem(
+        PLAYERITEM_s *r = (PLAYERITEM_s *)PlayerItems_AddItem(
             obj, slot->type, (GIZMOBLOWUP_s *)item, (slot->flags >> 2) & 1,
             (slot->flags >> 3) & 1, 0, slot->f8);
         if (r != 0) {
@@ -4376,7 +4280,7 @@ void FUN_005f4b50(Unk5edc20World *world) {
   }
   if (g_unk00aca008 == 0) {
     i32 i;
-    char *base = (char *)((Unk639100Obj *)Obj);
+    char *base = (char *)((GameObject_s *)Obj);
     for (i = 0; i < HIGHGAMEOBJECT; i++) {
       char *e = base + i * 0x1648;
       if ((e[0x1fc] & 1) && (i8)e[0x24c] == -1) {
@@ -4392,17 +4296,17 @@ void FUN_005f4b50(Unk5edc20World *world) {
     }
   }
   for (i32 j = 0; j < 8; j++) {
-    Unk5f4b50Obj *p = (Unk5f4b50Obj *)Player[j];
-    if (p != 0 && (p->f1fc & 1)) {
-      FUN_005f13d0((Unk5f13d0Obj *)p);
-      if (p->f1fc & 0x1000) {
+    GameObject_s *p = (GameObject_s *)Player[j];
+    if (p != 0 && (p->flags1fc & 1)) {
+      FUN_005f13d0((GameObject_s *)p);
+      if (p->flags1fc & 0x1000) {
         NULISTHDR *list = (NULISTHDR *)((char *)p + 0xb18);
         NULISTLNK *node = NuListGetHead(list);
         while (node != 0) {
           if (((Unk5f4b50Node *)node)->type->flags & 0x8000) {
-            p->b9db = (*(i8 *)&g_unk00960584b);
+            p->context_id = (*(i8 *)&g_unk00960584b);
             p->b9d9 = 1;
-            p->f9bc = node;
+            p->grapple = node;
             break;
           }
           node = NuListGetNext(list, node);
@@ -4470,20 +4374,6 @@ struct Unk5f4e00Type {
   char pad44[0x5c - 0x44];
   Unk5f4e00Seek f5c;
 };
-struct Unk5f4e00Node {
-  char pad0[8];
-  Unk5f4e00Type *type;
-  u32 fc;
-  char pad10[4];
-  Unk5f4e00Seek *p14;
-  f32 f18;
-  f32 f1c;
-  f32 f20;
-  u8 b24;
-  u8 b25;
-  u8 b26;
-  u8 b27;
-};
 struct Unk5f4e00Slot {
   char pad0[4];
   u32 f4;
@@ -4509,13 +4399,13 @@ struct Unk5f4e00Obj {
   char pad58[0x24c - 0x58];
   u8 b24c;
   char pad24d[0x9bc - 0x24d];
-  Unk5f4e00Node *p9bc;
+  PLAYERITEM_s *p9bc;
   char pad9c0[0x9d9 - 0x9c0];
   u8 b9d9;
   char pad9da;
   i8 b9db;
   char pad9dc[0xb20 - 0x9dc];
-  Unk5f4e00Node *pb20;
+  PLAYERITEM_s *pb20;
   char padb24[0xb48 - 0xb24];
   u32 fb48;
   u32 fb4c;
@@ -4525,9 +4415,9 @@ struct Unk5f4e00Obj {
 void FUN_005f4e00(GameObject_s *obj) {
   u8 *o = (u8 *)obj;
   Unk5f4e00Obj *ob = (Unk5f4e00Obj *)obj;
-  Unk5f4e00Node *n;
-  Unk5f4e00Node *next;
-  Unk005f2190Mtx loc;
+  PLAYERITEM_s *n;
+  PLAYERITEM_s *next;
+  numtx_s loc;
   i32 flag = 0;
   if (!(ob->p54->p24->f148 & 0x80000000)) {
     i32 ca = CurrentAnim((ANIMPACKET_s *)(o + 8));
@@ -4539,25 +4429,25 @@ void FUN_005f4e00(GameObject_s *obj) {
       }
     }
     i32 count;
-    n = (Unk5f4e00Node *)NuListGetHead((NULISTHDR *)(o + 0xb18));
+    n = (PLAYERITEM_s *)NuListGetHead((NULISTHDR *)(o + 0xb18));
     count = 0;
     for (; n != 0; n = next) {
       count++;
-      next = (Unk5f4e00Node *)NuListGetNext((NULISTHDR *)(o + 0xb18),
+      next = (PLAYERITEM_s *)NuListGetNext((NULISTHDR *)(o + 0xb18),
                                             (NULISTLNK *)n);
-      n->b27 &= 0xfd;
+      n->flags &= 0xfd;
       if (n->f20 > 0.0f) {
         n->f20 -= FRAMETIME;
         if (n->f20 <= 0.0f) {
           n->f20 = 0.0f;
-          FUN_005f2190((Unk005f2190Obj *)obj, (Unk005f2190Item2 *)n, &loc);
-          u64 tf = n->type->flags;
+          FUN_005f2190((GameObject_s *)obj, (Unk005f2190Item2 *)n, &loc);
+          u64 tf = n->type_8->flags;
           if (tf & 0x1000) {
             PlayerItem_ReleaseBlowup(&n->fc, 1);
             if ((*(void (**)(Unk5f2ad0Type *, Unk5f2ad0Obj *, i32)) &
                  g_unk00aca004) != 0)
               (*(void (**)(Unk5f2ad0Type *, Unk5f2ad0Obj *, i32)) &
-               g_unk00aca004)((Unk5f2ad0Type *)n->type, (Unk5f2ad0Obj *)&loc,
+               g_unk00aca004)((Unk5f2ad0Type *)n->type_8, (Unk5f2ad0Obj *)&loc,
                               0);
             PlayerItems_RemoveItem(obj, (PLAYERITEM_s *)n, 1);
           } else if (tf & 0x80) {
@@ -4566,11 +4456,11 @@ void FUN_005f4e00(GameObject_s *obj) {
         }
       }
     }
-    for (n = (Unk5f4e00Node *)NuListGetHead((NULISTHDR *)(o + 0xb18)); n != 0;
+    for (n = (PLAYERITEM_s *)NuListGetHead((NULISTHDR *)(o + 0xb18)); n != 0;
          n = next) {
-      next = (Unk5f4e00Node *)NuListGetNext((NULISTHDR *)(o + 0xb18),
+      next = (PLAYERITEM_s *)NuListGetNext((NULISTHDR *)(o + 0xb18),
                                             (NULISTLNK *)n);
-      u64 busy = n->type->flags & 0x8000;
+      u64 busy = n->type_8->flags & 0x8000;
       if (busy != 0 && (i32)ob->b9db != *(i32 *)(i8 *)&g_unk00960584b) {
         PlayerItems_DropItem(obj, (PLAYERITEM_s *)n, 0, 0);
         continue;
@@ -4595,7 +4485,7 @@ void FUN_005f4e00(GameObject_s *obj) {
       }
     seek_done:
       if (g_unk00aca000 != 0)
-        g_unk00aca000((i32)obj, (i32)n, o + 0xb8, n->type, n->f20, 0, count);
+        g_unk00aca000((i32)obj, (i32)n, o + 0xb8, n->type_8, n->f20, 0, count);
       if (flag != 0)
         continue;
       switch (n->b26) {
@@ -4610,23 +4500,23 @@ void FUN_005f4e00(GameObject_s *obj) {
         break;
       case 2:
         if (g_unk00aca8f8 != 0 &&
-            ((n->b25 & 1) || (n->type->flags & 0x2020001))) {
+            ((n->flags25 & 1) || (n->type_8->flags & 0x2020001))) {
           Unk_005f3ca0((GameObject_s *)obj, (PLAYERITEM_s *)n, 1, 1);
           break;
         }
-        if (g_playeritem_962148 > 0.0f && (n->type->flags & 1) &&
-            !(n->b25 & 1) && n->b24 == 0) {
+        if (g_playeritem_962148 > 0.0f && (n->type_8->flags & 1) &&
+            !(n->flags25 & 1) && n->b24 == 0) {
           n->f18 -= FRAMETIME;
           if (n->f18 <= 0.0f)
             PlayerItems_DropItem(obj, (PLAYERITEM_s *)n, 0, 0);
           break;
         }
-        if (ob->b24c != 0xff && n->type->f38 > 0.0f) {
+        if (ob->b24c != 0xff && n->type_8->f38 > 0.0f) {
           n->f18 -= FRAMETIME;
           if (n->f18 <= 0.0f &&
               (((u32 *)((Unk63a200Ent *)g_unk00942cb0))[ob->s3e * 2 + 1] &
                0x200) &&
-              g_unk00962150 != 0 && n->type->f40 == 0.0f) {
+              g_unk00962150 != 0 && n->type_8->f40 == 0.0f) {
             n->f18 = 0.0f;
             Unk_005f3ca0((GameObject_s *)obj, (PLAYERITEM_s *)n, 1, 0);
           }
@@ -4638,18 +4528,18 @@ void FUN_005f4e00(GameObject_s *obj) {
           break;
         n->b26 = 2;
         FUN_005f11e0(o);
-        n->p14 = &n->type->f5c;
-        n->f18 = n->type->f38;
+        n->p14 = &n->type_8->f5c;
+        n->f18 = n->type_8->f38;
         break;
       }
     }
     if (ob->pb20 != 0) {
-      if (ob->pb20->type == 0 || ob->pb20->b26 == 0)
+      if (ob->pb20->type_8 == 0 || ob->pb20->b26 == 0)
         ob->pb20 = 0;
     }
     if (ob->pb20 == 0) {
-      n = (Unk5f4e00Node *)NuListGetHead((NULISTHDR *)(o + 0xb18));
-      for (; n != 0; n = (Unk5f4e00Node *)NuListGetNext(
+      n = (PLAYERITEM_s *)NuListGetHead((NULISTHDR *)(o + 0xb18));
+      for (; n != 0; n = (PLAYERITEM_s *)NuListGetNext(
                          (NULISTHDR *)(o + 0xb18), (NULISTLNK *)n)) {
         if (n->b26 == 2) {
           ob->pb20 = n;
@@ -4663,10 +4553,6 @@ void FUN_005f4e00(GameObject_s *obj) {
   }
 }
 
-struct Unk5f52c0Type {
-  char pad0[0x40];
-  f32 f40;
-};
 PLAYERITEM_s *PlayerItems_AddItem(GameObject_s *obj, PLAYERITEMTYPE_s *type,
                                   GIZMOBLOWUP_s *blowup, i32 held, i32 current,
                                   i32 def, f32 f);
@@ -4686,7 +4572,7 @@ void FUN_005f52c0(GameObject_s *obj, i32 current) {
       }
     }
     PlayerItems_AddItem(obj, type, 0, 1, current, 1,
-                        ((Unk5f52c0Type *)type)->f40);
+                        ((PLAYERITEMTYPE_s *)type)->f40);
   }
 }
 
@@ -4702,19 +4588,11 @@ struct Unk5f5350TgtA {
   char pada9[0xb0 - 0xa9];
   Unk5f5350Inner *fb0;
 };
-struct Unk5f5350Type {
-  char pad0[0x30];
-  u64 flags;
-  char pad38[0xc8 - 0x38];
-  i16 fc8;
-  char padca[6];
-  u16 fd0;
-};
 struct Unk5f5350TgtB {
   char pad0[0x30];
   nuvec_s pos;
   char pad3c[0x244 - 0x3c];
-  Unk5f5350Type *f244;
+  PLAYERITEMTYPE_s *f244;
 };
 struct Unk5f5350Sub {
   char pad0[0x148];
@@ -4786,13 +4664,13 @@ i32 FUN_005f5350(GameObject_s *obj, Unk5f5350TgtA *a, Unk5f5350TgtB *b) {
   u32 fl = o->f54->f24->f148;
   if ((fl & 0x80000000) != 0)
     return 0;
-  Unk5f5350Type *t;
+  PLAYERITEMTYPE_s *t;
   nuvec_s *pos;
   f32 dur;
   i32 ok = 0;
   if (a != 0) {
     i8 ix = a->fb0->f106;
-    t = (Unk5f5350Type *)PlayerItemType_FindFromIx(ix);
+    t = (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(ix);
     if (t != 0) {
       pos = &a->pos;
       if (ix != -1 && (a->fa8 & 4) != 0 &&
@@ -4815,7 +4693,7 @@ i32 FUN_005f5350(GameObject_s *obj, Unk5f5350TgtA *a, Unk5f5350TgtB *b) {
             o->f98c = 0.5f;
           return 1;
         }
-        if (PlayerItems_CanAddItem_005f3e70(obj, (Unk5f3e70Type *)t, 0) != 0) {
+        if (PlayerItems_CanAddItem_005f3e70(obj, (PLAYERITEMTYPE_s *)t, 0) != 0) {
           o->f9db = (*(u8 *)&g_unk00960550);
           o->f9d9 = 0;
           o->f9bc = a;
@@ -4826,7 +4704,7 @@ i32 FUN_005f5350(GameObject_s *obj, Unk5f5350TgtA *a, Unk5f5350TgtB *b) {
     }
   } else if (b != 0 && (t = b->f244) != 0) {
     pos = &b->pos;
-    if (PlayerItems_CanAddItem_005f3e70(obj, (Unk5f3e70Type *)t, 0) != 0) {
+    if (PlayerItems_CanAddItem_005f3e70(obj, (PLAYERITEMTYPE_s *)t, 0) != 0) {
       o->f9db = (*(u8 *)&g_unk00960550);
       o->f9d9 = 1;
       o->f9bc = b;
@@ -4900,19 +4778,6 @@ struct PIItem {
   u8 state;            // 0x26, 2 in the hand
   u8 b27;              // 0x27, 1 valid, 2 in use
 };
-struct PIBlowup {
-  char pad0[0x68];
-  f32 f68; // 0x68
-  char pad6c[0x74 - 0x6c];
-  f32 f74; // 0x74
-  char pad78[0xa0 - 0x78];
-  u32 flags; // 0xa0
-  u8 ba4;    // 0xa4
-  char pada5[0xb0 - 0xa5];
-  Unk5f5350Inner *kind; // 0xb0
-  char padb4[0x122 - 0xb4];
-  u16 f122; // 0x122
-};
 struct PIPart {
   char pad0[0x148];
   u8 b148; // 0x148
@@ -4939,7 +4804,7 @@ struct PIPlug {
 };
 struct PITargets {
   GameObject_s *opponent;
-  PIBlowup *blowup;
+  GIZMOBLOWUP_s *blowup;
   void *p8;
   void *part;
 };
@@ -4948,14 +4813,10 @@ struct PIPad {
   char pad4[0x28 - 4];
   f32 stick; // 0x28
 };
-struct PIModel {
-  char pad0[0xc];
-  void **anims; // 0x0c
-};
 struct PIObj {
   char pad0[8];
   char anim_packet[0x50 - 8]; // 0x08
-  PIModel *model;             // 0x50
+  CHARACTERMODEL_s *model;             // 0x50
   Unk5f4e00Cfg *config;       // 0x54
   char pad58[2];
   u16 angle;   // 0x5a
@@ -5102,14 +4963,14 @@ struct CONTEXTOPPONENT;
 struct Unk0062bf50;
 struct Unk0062bff0Obj;
 struct Unk0062bff0Target;
-struct Unk0062c0f0Obj;
+struct Unk0062bf60Obj;
 struct Unk0062c0f0Target;
 struct Unk0062c160Obj;
 struct Unk0062c160Target;
 struct ViewA_005a7d20;
 struct ViewB_005a7d20;
 
-Unk0062c0f0Target *FUN_0062c0f0(Unk0062c0f0Obj *o);
+Unk0062c0f0Target *FUN_0062c0f0(Unk0062bf60Obj *o);
 Unk0062c160Target *FUN_0062c160(Unk0062c160Obj *o);
 i32 Unk_0062c5b0(char *obj);
 void FUN_005a7d20(ViewA_005a7d20 *a, ViewB_005a7d20 *b);
@@ -5165,7 +5026,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
           PIOBJ(obj)->timer <= 0.0f) {
         PIItem *item = NULL;
         if (PIOBJ(obj)->stage == 0) {
-          PIBlowup *blowup = ((PIBlowup *)PIOBJ(obj)->item);
+          GIZMOBLOWUP_s *blowup = ((GIZMOBLOWUP_s *)PIOBJ(obj)->item);
           if (blowup != NULL) {
             if (Unk5f1f20((Unk5f1f20View *)blowup)) {
               PIItemType *type =
@@ -5175,8 +5036,8 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                     obj, (PLAYERITEMTYPE_s *)type, (GIZMOBLOWUP_s *)blowup, 1,
                     1, 0, type->f40);
                 if (item != NULL) {
-                  ((PIBlowup *)PIOBJ(obj)->item)->flags |= 0x20000000;
-                  ((PIBlowup *)PIOBJ(obj)->item)->f122 |= 1;
+                  ((GIZMOBLOWUP_s *)PIOBJ(obj)->item)->flags |= 0x20000000;
+                  ((GIZMOBLOWUP_s *)PIOBJ(obj)->item)->b122 |= 1;
                   GizmoBlowupBlowup((GIZMOBLOWUP_s *)PIOBJ(obj)->item, 0, 7, -1,
                                     0, 1);
                   PIOBJ(obj)->item = NULL;
@@ -5197,7 +5058,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
             PIItemType *type = part->type;
             if (type != NULL) {
               GIZMOBLOWUP_s *blowup = (GIZMOBLOWUP_s *)FUN_005edc20(
-                  (Unk5edc20World *)WORLD, &part->id);
+                  (WORLDINFO_s *)WORLD, &part->id);
               item = (PIItem *)PlayerItems_AddItem(
                   obj, (PLAYERITEMTYPE_s *)type, blowup, 1, 1, 0, part->f21c);
               if (item != NULL) {
@@ -5359,12 +5220,12 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
             (((PIItem *)PIOBJ(obj)->item)->b27 & 1)) {
           Unk_005f3f00((u8 *)obj, (u8 *)PIOBJ(obj)->item, 1, 0);
           ((PIItem *)PIOBJ(obj)->item)->b27 |= 2;
-          PIBlowup *blowup = PIOBJ(obj)->targets.blowup;
+          GIZMOBLOWUP_s *blowup = PIOBJ(obj)->targets.blowup;
           if (blowup != NULL) {
             if (!(blowup->flags & 1) && (blowup->flags & 0x4000) &&
                 (blowup->flags & 0x800000) &&
-                !(PIOBJ(obj)->f188 < blowup->f68) &&
-                !(PIOBJ(obj)->f17c > blowup->f74)) {
+                !(PIOBJ(obj)->f188 < blowup->bounds_min.y) &&
+                !(PIOBJ(obj)->f17c > blowup->bounds_max.y)) {
               if (GizmoBlowupBlowup((GIZMOBLOWUP_s *)blowup, 1, 1, 1, 0, 1)) {
                 u16 sfx = ((PIItem *)PIOBJ(obj)->item)->type->hit_sfx;
                 if (sfx != 0xffff) {
@@ -5382,8 +5243,8 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
             if (((PIItem *)PIOBJ(obj)->item)->type->flags & 8) {
               if ((*(void (**)(Unk5f2ad0Type *, Unk5f2ad0Obj *, i32)) &
                    g_unk00aca004) != NULL) {
-                Unk005f2190Mtx hand;
-                FUN_005f2190((Unk005f2190Obj *)obj,
+                numtx_s hand;
+                FUN_005f2190((GameObject_s *)obj,
                              (Unk005f2190Item2 *)PIOBJ(obj)->item, &hand);
                 (*(void (**)(Unk5f2ad0Type *, Unk5f2ad0Obj *, i32)) &
                  g_unk00aca004)(
@@ -5478,7 +5339,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
       if ((PIOBJ(obj)->flags & 0x80) && PIOBJ(obj)->ground_flags != 0 &&
           ObjLandReady((GameObject_s *)obj)) {
         if (IsUnk0062bf50Clear((Unk0062bf50 *)obj, 0xe)) {
-          plug_flags = GetUnk5f1810((Unk5f1810View *)obj);
+          plug_flags = GetUnk5f1810((GameObject_s *)obj);
           if ((u16)plug_flags) {
             PIPlug *plug = (PIPlug *)Plug_FindNearest(
                 (Unk66e8b0List *)*(void **)((char *)WORLD + 0x52f8),
@@ -5560,7 +5421,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
             PIOBJ(obj)->stage = 3;
             PIOBJ(obj)->item = item;
             if (item->type != NULL && item->type->swing_anim != 0xffff &&
-                PIOBJ(obj)->model->anims[(i16)item->type->swing_anim] != NULL) {
+                PIOBJ(obj)->model->model_data_b[(i16)item->type->swing_anim] != NULL) {
               PIOBJ(obj)->anim = item->type->swing_anim;
             } else {
               // The original assigns it twice.
@@ -5612,9 +5473,9 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
         }
         if ((use || attack) && PIOBJ(obj)->queued != NULL) {
           PIItem *item;
-          PIBlowup *blowup;
+          GIZMOBLOWUP_s *blowup;
           if (PIOBJ(obj)->queued_type == 9 &&
-              (blowup = (PIBlowup *)FUN_0062bff0((Unk0062bff0Obj *)obj)) !=
+              (blowup = (GIZMOBLOWUP_s *)FUN_0062bff0((Unk0062bff0Obj *)obj)) !=
                   NULL) {
             if (blowup->kind->f106 == -1) {
               item = (PIItem *)Unk_005f40d0((u8 *)obj, need, 0x100, 1, 1);
@@ -5643,7 +5504,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
             PIOBJ(obj)->stage = 2;
             PIOBJ(obj)->item = item;
             if (item->type != NULL && item->type->throw_anim != 0xffff &&
-                PIOBJ(obj)->model->anims[(i16)item->type->throw_anim] != NULL) {
+                PIOBJ(obj)->model->model_data_b[(i16)item->type->throw_anim] != NULL) {
               PIOBJ(obj)->anim = item->type->throw_anim;
             } else {
               PIOBJ(obj)->anim = g_unk00961ad8;
@@ -5662,7 +5523,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
                 PIOBJ(obj)->targets.opponent =
                     (GameObject_s *)PIOBJ(obj)->queued;
               } else if (PIOBJ(obj)->queued_type == 9) {
-                PIOBJ(obj)->targets.blowup = (PIBlowup *)PIOBJ(obj)->queued;
+                PIOBJ(obj)->targets.blowup = (GIZMOBLOWUP_s *)PIOBJ(obj)->queued;
               } else if (PIOBJ(obj)->queued_type == 10) {
                 PIOBJ(obj)->targets.part = PIOBJ(obj)->queued;
               }
@@ -5682,7 +5543,7 @@ void FUN_005f56d0(GameObject_s *obj, u32 attack_pressed, u32 use_pressed,
         }
       }
       if (use) {
-        u8 *part = (u8 *)FUN_0062c0f0((Unk0062c0f0Obj *)obj);
+        u8 *part = (u8 *)FUN_0062c0f0((Unk0062bf60Obj *)obj);
         if (part != NULL) {
           part = FUN_005f2270((u8 *)obj, part);
           if (part != NULL) {
@@ -5816,9 +5677,6 @@ struct Pk635180Type {
   f32 radius;
   char pad38[4];
 };
-struct Pk635180Sys {
-  Pk635180Type *types;
-};
 
 extern f32 AreaPickupScale;
 
@@ -5830,7 +5688,7 @@ Pk635180Ent *GizmoPickup_InBox(Pk635180Area *area, i32 player, f32 *centre,
   if (e == 0) {
     return 0;
   }
-  Pk635180Type *t = &((Pk635180Sys *)GizmoPickupSys)->types[player];
+  Pk635180Type *t = &((GIZMOPICKUPSYS_s *)GizmoPickupSys)->types_0[player];
   if (t->off == 0) {
     f32 r = t->radius * AreaPickupScale;
     nuvec_s min;
@@ -5857,31 +5715,13 @@ struct Pk6352d0Char {
   u32 pad0;
   u32 flags; // 0x04
 };
-struct Pk6352d0Obj {
-  char pad0[0x54];
-  Pk6352d0Char *cd; // 0x54
-  char pad58[0x80 - 0x58];
-  nuvec_s position; // 0x80
-  char pad8c[0xac - 0x8c];
-  f32 collision_radius; // 0xac
-  char padb0[0x178 - 0xb0];
-  nuvec_s min; // 0x178
-  nuvec_s max; // 0x184
-  char pad190[0x1dc - 0x190];
-  f32 radius; // 0x1dc
-  f32 height; // 0x1e0
-  char pad1e4[0x1158 - 0x1e4];
-  i32 rider; // 0x1158
-  char pad115c[0x1278 - 0x115c];
-  f32 powerup_time; // 0x1278
-};
 
 // GLOBAL: LEGOBATMAN 0x009652e0
 extern f32 g_unk009652e0;
 // GLOBAL: LEGOBATMAN 0x009652cc
 extern f32 AreaPickupScale;
 // GLOBAL: LEGOBATMAN 0x00acd9c0
-i32 (*g_unk00acd9c0)(Pk6352d0Obj *, f32 *);
+i32 (*g_unk00acd9c0)(GameObject_s *, f32 *);
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
@@ -5891,7 +5731,7 @@ i32 SphereSphereOverlapScaleY(nuvec_s *position_a, float radius_a,
 
 // FUNCTION: LEGOBATMAN 0x006352d0
 static Unk_WorldInfo5220Entry *
-GizmoPickups_CollideList(Pk6352d0Obj *obj, Unk_WorldInfo5220Entry *pickups,
+GizmoPickups_CollideList(GameObject_s *obj, Unk_WorldInfo5220Entry *pickups,
                          i32 count) {
   if (pickups == 0)
     return 0;
@@ -5899,7 +5739,7 @@ GizmoPickups_CollideList(Pk6352d0Obj *obj, Unk_WorldInfo5220Entry *pickups,
   f32 collide_scale = 1.0f;
   if (g_unk00acd9c0 != 0)
     collide_2d = g_unk00acd9c0(obj, &collide_scale);
-  i32 magnet = Cheats_CheckFlags(0x8000) != 0 || obj->powerup_time > 0.0f;
+  i32 magnet = Cheats_CheckFlags(0x8000) != 0 || obj->f1278 > 0.0f;
   f32 normal = AreaPickupScale;
   f32 scaled = normal;
   if (magnet != 0)
@@ -5937,24 +5777,24 @@ GizmoPickups_CollideList(Pk6352d0Obj *obj, Unk_WorldInfo5220Entry *pickups,
         radius_y = type->f18 * normal;
     }
     nuvec_s *pos = &p->position;
-    if (obj->min.x > pos->x + radius_x || obj->max.x < pos->x - radius_x ||
-        obj->min.z > pos->z + radius_x || obj->max.z < pos->z - radius_x)
+    if (obj->collision_min.x > pos->x + radius_x || obj->collision_max.x < pos->x - radius_x ||
+        obj->collision_min.z > pos->z + radius_x || obj->collision_max.z < pos->z - radius_x)
       continue;
     i32 flat = collide_2d;
     if (flat != 0 && (type->flags & 0x80))
       flat = 0;
     if (flat == 0) {
-      if (obj->min.y > pos->y + radius_y || obj->max.y < pos->y - radius_y)
+      if (obj->collision_min.y > pos->y + radius_y || obj->collision_max.y < pos->y - radius_y)
         continue;
-      if (flat == 0 && obj->rider == 0) {
-        if (SphereSphereOverlapScaleY(pos, radius_x, radius_y, &obj->position,
+      if (flat == 0 && obj->f1158 == 0) {
+        if (SphereSphereOverlapScaleY(pos, radius_x, radius_y, &obj->v80,
                                       obj->collision_radius, obj->height))
           return p;
         continue;
       }
     }
-    f32 dx = pos->x - obj->position.x;
-    f32 dz = pos->z - obj->position.z;
+    f32 dx = pos->x - obj->v80.x;
+    f32 dz = pos->z - obj->v80.z;
     radius_x += obj->radius;
     f32 radius = radius_x;
     if (!(dx * dx + dz * dz >= radius * radius))
@@ -5970,12 +5810,12 @@ Unk_WorldInfo5220Entry *GizmoPickups_Collide(WORLDINFO_s *world,
     return 0;
   i32 temporary;
   Unk_WorldInfo5220Entry *pickup = GizmoPickups_CollideList(
-      (Pk6352d0Obj *)object, world->p5220->temp_list, 64);
+      (GameObject_s *)object, world->p5220->temp_list, 64);
   if (pickup != 0) {
     temporary = 1;
   } else {
     temporary = 0;
-    pickup = GizmoPickups_CollideList((Pk6352d0Obj *)object, world->p5220->list,
+    pickup = GizmoPickups_CollideList((GameObject_s *)object, world->p5220->list,
                                       world->p5220->count);
   }
   if (pickup != 0) {
@@ -6019,10 +5859,6 @@ struct MiniKitMsg {
 struct MkdLevel {
   char pad[0xdd];
   u8 reflection_range;
-};
-struct MkdWorld {
-  char pad[0x12c];
-  MkdLevel *current_level;
 };
 struct MkdCam {
   char pad[0x11c];
@@ -6080,8 +5916,8 @@ void GameMsg_Draw_MiniKitDetector(MiniKitMsg *message, nuvec_s *position,
   }
   distance =
       NuVecDist(&message->position, &((MkdCam *)GameCam)->position, NULL);
-  distance = distance / (f32)((MkdWorld *)WorldInfo_CurrentlyActive())
-                            ->current_level->reflection_range;
+  distance = distance / (f32)((WORLDINFO_s *)WorldInfo_CurrentlyActive())
+                            ->current_level_12c->reflection_range;
   if (distance > 1.0f) {
     distance = 1.0f;
   }
@@ -6346,13 +6182,9 @@ struct MiniKitSpecial {
   i32 pad4;
   i32 pad8;
 };
-struct MiniKitInstAnim {
-  char pad0[0x5c];
-  u16 anim_index;
-};
 struct MiniKit {
   MiniKitSpecial special;
-  MiniKitInstAnim *inst_anim;
+  nuinstanim_s *inst_anim;
   void *anim_data;
   f32 end_frame;
   char special_name[16];
@@ -6434,11 +6266,11 @@ void SpecialMiniKits_Configure(MiniKitWorld *world, char *config) {
       continue;
     }
     if (NuSpecialExistsFn((nuhspecial_s *)&cursor->special) != 0) {
-      cursor->inst_anim = (MiniKitInstAnim *)NuSpecialGetInstAnim(
+      cursor->inst_anim = (nuinstanim_s *)NuSpecialGetInstAnim(
           (nuhspecial_s *)&cursor->special);
       if (cursor->inst_anim != NULL) {
         cursor->anim_data =
-            cursor->special.scene->anim_data[cursor->inst_anim->anim_index];
+            cursor->special.scene->anim_data[cursor->inst_anim->anim_ix];
         cursor->end_frame = NuAnimEndFrameOld(cursor->anim_data);
       }
     }
@@ -6471,10 +6303,6 @@ void FUN_00636520(PlatWorld *world) {
 
 struct Unk636d00Sys {
   int a, b, c;
-};
-struct Unk636d00Obj {
-  char pad0[0x5220];
-  Unk636d00Sys *sys;
 };
 struct Unk636930Item {
   char name[8];
@@ -6618,11 +6446,11 @@ struct Unk636930Type {
   u8 pad0[0xf];
   u8 disabled; // 0x0f
   u8 pad10[0x24 - 0x10];
-  void (*update_fn)(Unk636d00Obj *, Unk636930Item *); // 0x24
+  void (*update_fn)(WORLDINFO_s *, Unk636930Item *); // 0x24
 };
 
 // FUNCTION: LEGOBATMAN 0x00636930
-static void FUN_00636930(Unk636d00Obj *world, Unk636930Item *pickup, i32 count,
+static void FUN_00636930(WORLDINFO_s *world, Unk636930Item *pickup, i32 count,
                          i32 play_nearby) {
   i32 detectors;
   i32 index;
@@ -6754,10 +6582,10 @@ static void FUN_00636930(Unk636d00Obj *world, Unk636930Item *pickup, i32 count,
 }
 
 // FUNCTION: LEGOBATMAN 0x00636d00
-void GizmoPickups_Update(Unk636d00Obj *o, void *, f32) {
+void GizmoPickups_Update(WORLDINFO_s *o, void *, f32) {
   if (o != 0) {
-    FUN_00636930(o, (Unk636930Item *)o->sys->a, o->sys->c, 1);
-    FUN_00636930(o, (Unk636930Item *)o->sys->b, 0x40, 0);
+    FUN_00636930(o, (Unk636930Item *)o->sys_5220->a, o->sys_5220->c, 1);
+    FUN_00636930(o, (Unk636930Item *)o->sys_5220->b, 0x40, 0);
   }
 }
 
@@ -6825,13 +6653,6 @@ struct CharPlatformSys {
   CharPlatformEntry entries[1];
 };
 
-struct Unk639100Obj {
-  char pad0[0x1fc];
-  u32 flags;
-  char pad200[0x15bc - 0x200];
-  i16 plat;
-  char pad15be[0x1648 - 0x15be];
-};
 struct Unk639100Entry {
   char pad0[0xc];
   i16 id;
@@ -6850,10 +6671,10 @@ extern GameObject_s *Obj;
 // FUNCTION: LEGOBATMAN 0x00639100
 void FUN_00639100(Unk639100Sys *sys) {
   if (sys != 0) {
-    Unk639100Obj *o = ((Unk639100Obj *)Obj);
+    GameObject_s *o = ((GameObject_s *)Obj);
     for (i32 i = 0; i < HIGHGAMEOBJECT; i++, o++) {
-      if ((o->flags & 1) != 0) {
-        o->plat = -1;
+      if ((o->flags1fc & 1) != 0) {
+        o->platform_id = -1;
       }
     }
     i32 i = 0;
@@ -6905,7 +6726,7 @@ void FUN_006391b0(Unk639100Sys *sys) {
       continue;
     }
     i32 vis = 0;
-    Unk6391b0Obj *o = (Unk6391b0Obj *)((Unk639100Obj *)Obj);
+    Unk6391b0Obj *o = (Unk6391b0Obj *)((GameObject_s *)Obj);
     for (i32 j = 0; j < HIGHGAMEOBJECT; j++, o++) {
       if ((o->flags & 1) && (o->flags & 0x1000) && o->b257 == 0 &&
           o->plat == e->plat) {
@@ -7209,7 +7030,7 @@ void PlayerItems_RemoveItem(GameObject_s *obj, PLAYERITEM_s *item, i32 drop) {
     NuListRemove((NULISTHDR *)((u8 *)obj + 0xb18), &item->link);
     memset(item, 0, sizeof(*item));
     NuListAppend((NULISTHDR *)((u8 *)obj + 0xb10), &item->link);
-    FUN_005f13d0((Unk5f13d0Obj *)obj);
+    FUN_005f13d0((GameObject_s *)obj);
   }
 }
 
@@ -7494,7 +7315,7 @@ i32 NewBlockAction(Unk63a200Obj *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0063a2a0
 void FUN_0063a2a0(Unk0063a2a0Obj *obj) {
-  if (obj->p9a8 != NULL && ObjBlocking((FlagView *)obj->p9a8) != 0) {
+  if (obj->p9a8 != NULL && ObjBlocking((JObj *)obj->p9a8) != 0) {
     GameAudio_PlaySfx(0x54, &obj->v80, GameAudio_GetPlrSfxBits(obj->p9a8), 0);
   }
 }
@@ -7502,7 +7323,7 @@ void FUN_0063a2a0(Unk0063a2a0Obj *obj) {
 // FUNCTION: LEGOBATMAN 0x0063a2f0
 i32 FUN_0063a2f0(Unk0063a2f0Obj *obj) {
   i32 id = obj->b9db;
-  if ((((Unk0063a2f0Slot *)CInfo)[id].flags & 0x10000) != 0) {
+  if ((((CHARCONTEXTINFO_s *)CInfo)[id].flags & 0x10000) != 0) {
     return 1;
   }
   if (g_unk0096049c != -1 && id == g_unk0096049c && obj->b9df == 3) {
@@ -7604,22 +7425,11 @@ i32 StepBackFromTarget(Unk0063a360Obj *object) {
   return 1;
 }
 
-struct Unk0063a5a0View {
-  char pad0[0x80];
-  nuvec_s v80;
-  char pad8c[0x9a8 - 0x8c];
-  void *p9a8;
-  char pad9ac[0x9e4 - 0x9ac];
-  u32 f9e4;
-  char pad9e8[0x131e - 0x9e8];
-  u8 b131e;
-  u8 b131f;
-};
 i32 Player_HasDoubleWeaponDamage(GameObject_s *object);
 
 // FUNCTION: LEGOBATMAN 0x0063a5a0
-void FUN_0063a5a0(Unk0063a5a0View *o, u8 v) {
-  o->f9e4 |= 0x40;
+void FUN_0063a5a0(GameObject_s *o, u8 v) {
+  o->flags9e4 |= 0x40;
   o->b131e |= 5;
   o->b131f = v;
   if (*((u8 *)o + 0x1fc) & 0x80) {
@@ -7627,7 +7437,7 @@ void FUN_0063a5a0(Unk0063a5a0View *o, u8 v) {
       o->b131f += o->b131f;
     }
   }
-  if (o->p9a8 != NULL && ObjBlocking((FlagView *)o->p9a8) != 0) {
+  if (o->p9a8 != NULL && ObjBlocking((JObj *)o->p9a8) != 0) {
     GameAudio_PlaySfx(0x54, &o->v80, GameAudio_GetPlrSfxBits(o->p9a8), 0);
   }
 }
@@ -7717,16 +7527,6 @@ struct Unk63a750Def {
   u8 pad8[0x24 - 8];
   Unk63a750CharData *data;
 };
-struct Unk63a750Blowup {
-  u8 pad0[0x58];
-  nuvec_s mid_position; // 0x58
-  u8 pad64[0x68 - 0x64];
-  f32 min_y; // 0x68
-  u8 pad6c[0x74 - 0x6c];
-  f32 max_y; // 0x74
-  u8 pad78[0xa0 - 0x78];
-  u32 status; // 0xa0
-};
 struct Unk63a750Obj {
   u8 pad0[0x50];
   Unk63a750Model *model; // 0x50
@@ -7752,7 +7552,7 @@ struct Unk63a750Obj {
   u8 pad24d[0x257 - 0x24d];
   u8 b257;
   u8 pad258[0x9ac - 0x258];
-  Unk63a750Blowup *blowup; // 0x9ac
+  GIZMOBLOWUP_s *blowup; // 0x9ac
   u8 pad9b0[0x9d0 - 0x9b0];
   i16 context_animation; // 0x9d0
   u8 pad9d2[0x9da - 0x9d2];
@@ -7778,7 +7578,7 @@ struct Unk63a750Obj {
   u16 w15b0;
 };
 
-struct FlagView;
+struct JObj;
 struct Obj005dfb50;
 struct AiAlertObj;
 i32 ObjOpponentStillThere(GameObject_s *object, GameObject_s *opponent,
@@ -7851,8 +7651,8 @@ nuvec_s *FUN_0063a750(Unk63a750Obj *attacker, Unk63a750Obj *target, f32 unused,
         if (attacker->w15b0 == g_unk009364b8) {
           damage = 2;
         }
-        if (!(((Unk0063a2f0Slot *)CInfo)[target->context].flags & 0x80)) {
-          if (!ObjBlocking((FlagView *)target) &&
+        if (!(((CHARCONTEXTINFO_s *)CInfo)[target->context].flags & 0x80)) {
+          if (!ObjBlocking((JObj *)target) &&
               !CannotKill((Obj005dfb50 *)target)) {
             if (attacker->def->data->sfx != 0xffff) {
               GameAudio_PlaySfxById((i16)attacker->def->data->sfx,
@@ -7864,7 +7664,7 @@ nuvec_s *FUN_0063a750(Unk63a750Obj *attacker, Unk63a750Obj *target, f32 unused,
           } else {
             HitRumble((GameObject_s *)attacker);
             HitRumble((GameObject_s *)target);
-            if (!(((Unk0063a2f0Slot *)CInfo)[target->context].flags &
+            if (!(((CHARCONTEXTINFO_s *)CInfo)[target->context].flags &
                   0x80000000)) {
               target->facing =
                   NuAtan2D(attacker->position.x - target->position.x,
@@ -7910,10 +7710,10 @@ nuvec_s *FUN_0063a750(Unk63a750Obj *attacker, Unk63a750Obj *target, f32 unused,
       }
     }
   } else {
-    Unk63a750Blowup *blowup = attacker->blowup;
-    if (blowup != NULL && !(blowup->status & 1) && (blowup->status & 0x4000) &&
-        (blowup->status & 0x800000) && !(attacker->max_y < blowup->min_y) &&
-        !(attacker->min_y > blowup->max_y)) {
+    GIZMOBLOWUP_s *blowup = attacker->blowup;
+    if (blowup != NULL && !(blowup->flags & 1) && (blowup->flags & 0x4000) &&
+        (blowup->flags & 0x800000) && !(attacker->max_y < blowup->bounds_min.y) &&
+        !(attacker->min_y > blowup->bounds_max.y)) {
       AlertSurroundingCreatures((AiAlertObj *)attacker, &attacker->position, 1);
       hit_position = &attacker->blowup->mid_position;
       if (GizmoBlowupBlowup((GIZMOBLOWUP_s *)attacker->blowup, 1, 1, 1, NULL,

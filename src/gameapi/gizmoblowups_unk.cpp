@@ -1933,11 +1933,6 @@ GIZMOBLOWUP_s *GizmoBlowUp_FindByName(WORLDINFO_s *world, char *name) {
   return 0;
 }
 
-struct Unk5dda90View {
-  char pad0[0x5234];
-  i32 list_count;
-  GIZMOBLOWUP_s **list;
-};
 
 // FUNCTION: LEGOBATMAN 0x005dda90
 GIZMOBLOWUP_s *FUN_005dda90(f32 *pos, f32 *dir, f32 radius, i32 angle, i32 xz,
@@ -1959,8 +1954,8 @@ GIZMOBLOWUP_s *FUN_005dda90(f32 *pos, f32 *dir, f32 radius, i32 angle, i32 xz,
     dirv.y = 0.0f;
     NuVecNorm(&dirv, &dirv);
   }
-  count = ((Unk5dda90View *)world)->list_count > 0
-              ? ((Unk5dda90View *)world)->list_count
+  count = ((WORLDINFO_s *)world)->list_count > 0
+              ? ((WORLDINFO_s *)world)->list_count
               : world->gizmo_blowup_count;
   blowup = world->gizmo_blowups;
   found = NULL;
@@ -1972,8 +1967,8 @@ GIZMOBLOWUP_s *FUN_005dda90(f32 *pos, f32 *dir, f32 radius, i32 angle, i32 xz,
   best = 1e9f;
   for (i = 0; i < count; i++, blowup++) {
     u32 flags;
-    if (((Unk5dda90View *)world)->list_count != 0)
-      blowup = ((Unk5dda90View *)world)->list[i];
+    if (((WORLDINFO_s *)world)->list_count != 0)
+      blowup = ((WORLDINFO_s *)world)->list_5238[i];
     if ((require & blowup->draw_flags) != 0 &&
         (exclude & blowup->draw_flags) == 0 &&
         ((flags = blowup->flags) & 1) == 0 && (flags & 0x8800000) != 0 &&
@@ -2309,6 +2304,7 @@ extern nugscn_s *things_scene;
 #include "gizmoblowups_unk_types.h"
 
 #include "gizmoblowups_unk_types.h"
+#include "gameapi_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00ac73b8
 TRANSFORM_TYPE_s *TransformTypes;
@@ -3574,29 +3570,17 @@ i32 NoLayerKill(GameObject_s *o_) {
 }
 
 struct GameObject_s;
-struct Unk5dfbd0 {
-  char pad0[0x257];
-  char c257;
-  char pad1[0x140c - 0x258];
-  u32 f140c;
-  char pad2[0x15c7 - 0x1410];
-  char c15c7;
-};
 
 // FUNCTION: LEGOBATMAN 0x005dfbd0
-Unk5dfbd0 *FUN_005dfbd0(i32 id) {
-  Unk5dfbd0 *obj = (Unk5dfbd0 *)FindGameObject(id, 1, 1, 1, 0);
-  if (obj != 0 && (obj->f140c & 0x80000000) != 0 &&
-      (obj->c257 != 0 || obj->c15c7 == 0)) {
+GameObject_s *FUN_005dfbd0(i32 id) {
+  GameObject_s *obj = (GameObject_s *)FindGameObject(id, 1, 1, 1, 0);
+  if (obj != 0 && (obj->flags140c & 0x80000000) != 0 &&
+      (obj->b257 != 0 || obj->c15c7 == 0)) {
     return obj;
   }
   return 0;
 }
 
-struct CInfoView005dfb50 {
-  char pad0[8];
-  unsigned __int64 flags;
-};
 struct Sub24_005dfb50 {
   char pad0[0x144];
   u32 f144;
@@ -3618,7 +3602,7 @@ extern CHARCONTEXTINFO_s *CInfo;
 
 // FUNCTION: LEGOBATMAN 0x005dfb50
 i32 CannotKill(Obj005dfb50 *obj) {
-  if (((CInfoView005dfb50 *)CInfo)[obj->b9db].flags & 0x2000000)
+  if (((CHARCONTEXTINFO_s *)CInfo)[obj->b9db].flags & 0x2000000)
     return 1;
   if ((obj->p54->p24->f144 & 0x800000) && obj->b24c == 0xff)
     return 1;

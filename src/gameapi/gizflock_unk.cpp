@@ -1797,7 +1797,7 @@ void GizFlock_UpdateAllBoids(void *unused, sGizFlockSys *sys, f32) {
 #include "../batman/unk_0041d1c0_api.h"
 #include "../nu2api/numath/numtx.h"
 
-struct CHARACTER_MODEL_LAYERS;
+struct PoiLayersAt59a2c0;
 struct Blk8 {
   f32 weight; // 0x00
   i32 f1;
@@ -1817,24 +1817,13 @@ extern i16 g_unk00961a54;
 extern f32 FRAMETIME;
 extern "C" f32 NuAnimEndFrame(void *animation_data);
 
-struct FlockCharModel {
-  u32 pad0[3];
-  void **animations; // 0x0c
-  u32 pad10[(0x6c - 0x10) / 4];
-};
 struct FlockCharSys {
   u32 pad0[6];
-  FlockCharModel *models; // 0x18
+  CHARACTERMODEL_s *models; // 0x18
   i16 *model_ids;         // 0x1c
   u8 *char_data;          // 0x20
 };
 
-struct FlockPlayerView {
-  u32 pad0[0x17];
-  nuvec_s pos; // 0x5c
-  u32 pad68[(0x1fc - 0x68) / 4];
-  u32 flags; // 0x1fc
-};
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -2884,11 +2873,11 @@ static void FUN_0066ad60(FlockDrawView *f) {
   ANIMPACKET_s full;
   numtx_s mtx;
   nuvec_s d;
-  FlockPlayerView *p1;
-  FlockPlayerView *p2;
+  GameObject_s *p1;
+  GameObject_s *p2;
   MINIANIMPACKET_s *pk;
   FlockCreatureView *c;
-  FlockCharModel *model;
+  CHARACTERMODEL_s *model;
   f32 t;
   f32 dist;
   f32 step;
@@ -2928,7 +2917,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
           step = NuAnimEndFrame((*(FlockCharSys **)&apicharsys)
                                     ->models[(*(FlockCharSys **)&apicharsys)
                                                  ->model_ids[(i16)f->char_id]]
-                                    .animations[g_unk00961adc]) /
+                                    .model_data_b[g_unk00961adc]) /
                  6.0;
           acc = 0.0f;
           for (i = 0; i < 5; i++) {
@@ -2943,7 +2932,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
         step = NuAnimEndFrame((*(FlockCharSys **)&apicharsys)
                                   ->models[(*(FlockCharSys **)&apicharsys)
                                                ->model_ids[(i16)f->char_id]]
-                                  .animations[g_unk00961a54]) /
+                                  .model_data_b[g_unk00961a54]) /
                6.0;
         acc = 0.0f;
         for (i = 0; i < 5; i++) {
@@ -2961,7 +2950,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
     pk = &f->packets[0];
     b = 0;
     UpdateMiniAnimPacket(
-        (CHARACTER_MODEL_LAYERS *)&(*(FlockCharSys **)&apicharsys)
+        (PoiLayersAt59a2c0 *)&(*(FlockCharSys **)&apicharsys)
             ->models[(*(FlockCharSys **)&apicharsys)
                          ->model_ids[(i16)f->char_id]],
         pk, FRAMETIME * 30.0, 1.0f, FRAMETIME);
@@ -2988,7 +2977,7 @@ static void FUN_0066ad60(FlockDrawView *f) {
           b++;
           if (b < 5) {
             UpdateMiniAnimPacket(
-                (CHARACTER_MODEL_LAYERS *)&(*(FlockCharSys **)&apicharsys)
+                (PoiLayersAt59a2c0 *)&(*(FlockCharSys **)&apicharsys)
                     ->models[(*(FlockCharSys **)&apicharsys)
                                  ->model_ids[(i16)f->char_id]],
                 &f->packets[b], FRAMETIME * 30.0, 1.0f, FRAMETIME);
@@ -3001,16 +2990,16 @@ static void FUN_0066ad60(FlockDrawView *f) {
     c = f->creatures;
     p1 = 0;
     p2 = 0;
-    if (((FlockPlayerView *)Player[0]) != 0 &&
-        (((FlockPlayerView *)Player[0])->flags & 1) &&
-        (((FlockPlayerView *)Player[0])->flags & 0x1000) &&
-        (((FlockPlayerView *)Player[0])->flags & 0x80))
-      p1 = ((FlockPlayerView *)Player[0]);
-    if (((FlockPlayerView *)((JObj *)Player[1])) != 0 &&
-        (((FlockPlayerView *)((JObj *)Player[1]))->flags & 1) &&
-        (((FlockPlayerView *)((JObj *)Player[1]))->flags & 0x1000) &&
-        (((FlockPlayerView *)((JObj *)Player[1]))->flags & 0x80))
-      p2 = ((FlockPlayerView *)((JObj *)Player[1]));
+    if (((GameObject_s *)Player[0]) != 0 &&
+        (((GameObject_s *)Player[0])->flags1fc & 1) &&
+        (((GameObject_s *)Player[0])->flags1fc & 0x1000) &&
+        (((GameObject_s *)Player[0])->flags1fc & 0x80))
+      p1 = ((GameObject_s *)Player[0]);
+    if (((GameObject_s *)((JObj *)Player[1])) != 0 &&
+        (((GameObject_s *)((JObj *)Player[1]))->flags1fc & 1) &&
+        (((GameObject_s *)((JObj *)Player[1]))->flags1fc & 0x1000) &&
+        (((GameObject_s *)((JObj *)Player[1]))->flags1fc & 0x80))
+      p2 = ((GameObject_s *)((JObj *)Player[1]));
     per = (i32)f->count / 5;
     b = 0;
     SetRndrBlock(&blks[0], 1);
@@ -3023,18 +3012,18 @@ static void FUN_0066ad60(FlockDrawView *f) {
         if (NuSpecialDrawAt(&f->special, &mtx)) {
           f->hit_count++;
           if (p1 != 0) {
-            d.x = p1->pos.x - c->pos.x;
-            d.y = p1->pos.y - c->pos.y;
-            d.z = p1->pos.z - c->pos.z;
+            d.x = p1->position.x - c->pos.x;
+            d.y = p1->position.y - c->pos.y;
+            d.z = p1->position.z - c->pos.z;
             dist = d.x * d.x + d.y * d.y + d.z * d.z;
             if (dist < f->min_dist) {
               f->min_dist = dist;
               f->min_pos = c->pos;
             }
             if (p2 != 0) {
-              d.x = p2->pos.x - c->pos.x;
-              d.y = p2->pos.y - c->pos.y;
-              d.z = p2->pos.z - c->pos.z;
+              d.x = p2->position.x - c->pos.x;
+              d.y = p2->position.y - c->pos.y;
+              d.z = p2->position.z - c->pos.z;
               dist = d.x * d.x + d.y * d.y + d.z * d.z;
               if (dist < f->min_dist) {
                 f->min_dist = dist;

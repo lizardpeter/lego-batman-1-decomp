@@ -45,24 +45,31 @@ typedef struct GAMEANIMSYS_s {
   struct GAMEANIMSET_s **sets; // 0x14
 } GAMEANIMSYS;
 
+struct TurretResetObj;
 typedef struct GAMEANIMSET_s {
-  NULISTLNK links;   // 0x00
-  u8 object_count;   // 0x08
-  u8 animated_count; // 0x09
+  NULISTLNK links; // 0x0
+  u8 object_count; // 0x8
+  u8 animated_count; // 0x9
   union {
-    u16 flags;    // 0x0a: 1, 2 stop requested, 4 active, 8 stopped
-    u8 flags_low; // 0x0a
+    u16 flags; // 0xa, 1, 2 stop requested, 4 active, 8 stopped
+    u8 flags_low; // 0xa
     struct {
-      u16 playing : 1;
-      u16 stopped : 1;
-      u16 in_active_list : 1;
+      u16 playing : 1; // 0xa:0, 0
+      u16 stopped : 1; // 0xa:1, 1
+      u16 in_active_list : 1; // 0xa:2, 2
+    };
+    struct {
+      u8 playing_a_0 : 1; // 0xa:0, 0
     };
   };
-  f32 fc;                // 0x0c
-  f32 min_frame;         // 0x10
-  f32 max_frame;         // 0x14
-  i32 state;             // 0x18
+  f32 fc; // 0xc
+  f32 min_frame; // 0x10
+  f32 max_frame; // 0x14
+  i32 state; // 0x18
   GAMEANIMOBJPOOL *pool; // 0x1c
-  GAMEANIMSYS *system;   // 0x20
-  GAMEANIMOBJ *objects;  // 0x24
+  GAMEANIMSYS *system; // 0x20
+  union {
+    GAMEANIMOBJ *objects; // 0x24
+    TurretResetObj *objects_24; // 0x24
+  };
 } GAMEANIMSET;

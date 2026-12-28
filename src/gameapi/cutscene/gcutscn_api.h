@@ -6,7 +6,7 @@
 struct EndCharInstance;
 struct GCutscene;
 struct InstCutView;
-struct Unk6cf0c0;
+struct instnugcutscene_s;
 struct cut_load_character_s;
 struct cut_load_locator_instance_s;
 struct cut_load_locator_s;
@@ -39,7 +39,7 @@ extern "C" void NuGCutSceneFixUpExtra(void *asset, nugscn_s *gscene);
 instnugcutscene_s *FUN_006ceef0(void *asset, i32 a, i32 b, char *name,
                                 variptr_u *buffer, i32 c, i32 d);
 extern "C" void instNuGCutSceneStop(InstCutView *owner);
-void Unk_006cf0c0(Unk6cf0c0 *p);
+void Unk_006cf0c0(instnugcutscene_s *p);
 extern "C" void instNuGCutSceneStart(instnugcutscene_s *instance);
 void FUN_006d0ba0(instnugcutscene_s *owner, cut_load_locator_system_s *system,
                   cut_load_locator_instance_s *instance,
@@ -51,9 +51,9 @@ struct CutEndInst_s;
 
 void FUN_006d1200(CutEndInst_s *inst);
 extern "C" void instNuGCutSceneDestroy(CutDtorInst_s *inst);
-struct ActInst;
+struct CsInstance;
 void ListMoveAllToFront(void);
-ActInst *instNuGCutSceneFindActive(char *name);
+CsInstance *instNuGCutSceneFindActive(char *name);
 /* A locator function by name (CutFindLocatorFunction): reset when its scene
  * restarts, update every frame. */
 typedef struct cut_locator_function_entry_s { // size 0x14

@@ -8,14 +8,13 @@
 
 #include "../numath/numtx.h"
 #include "../numath/nuvec.h"
-#include "../numath/nuvec.h"
 
 typedef struct nucamera_s { // size 0x6c
   union {
     NUMTX mtx; // 0x0
     struct {
       u8 pad_0[0x30 - 0x0];
-      nuvec_s pos; // 0x30
+      struct nuvec_s pos; // 0x30
     };
   };
   f32 fov; // 0x40

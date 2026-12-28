@@ -42,10 +42,6 @@ struct TRAFFICANIM_s {
   f32 spawn_timer; // 0x13c
 };
 
-struct NULISTHDR {
-  void *head;
-  void *tail;
-};
 
 struct TrafficLink {
   i32 f0;

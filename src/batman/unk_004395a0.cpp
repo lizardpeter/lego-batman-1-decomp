@@ -76,6 +76,7 @@
 #include "unk_0060f560_types.h"
 #include "credits_unk_vars.h"
 #include "../gameapi/gamemsg_unk.h"
+#include "worldinfo_unk.h"
 
 // TCS layout, from saga-pc legoapi/props/system/socksys.h
 typedef struct sockrot_s { // size 0x4
@@ -234,7 +235,7 @@ void Episodes_CompleteAllSuperStories(void) {
 
 i32 g_unk009c5a64;
 
-struct SplashWorldView;
+struct WORLDINFO_s;
 struct BLOWUPOBJ_s {
   char pad0[0x54];
   struct {
@@ -354,7 +355,7 @@ i32 Unk_004372b0(void) { return 0; }
 struct nuhspecial_s;
 struct nuvec_s;
 struct DynPathInfo;
-struct DynGroup;
+struct AIGROUP_s;
 struct nugspline_s;
 struct PLAYERITEMTYPE_s;
 extern i32 netclient;
@@ -1792,9 +1793,9 @@ struct GameObject_s;
 extern void (*g_unk00abe2dc)(GameObject_s *);
 // GLOBAL: LEGOBATMAN 0x00abe2e0
 extern void (*g_unk00abe2e0)(char *);
-struct Unk5cfc30Obj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00abe2e4
-extern i32 (*g_unk00abe2e4)(Unk5cfc30Obj *);
+extern i32 (*g_unk00abe2e4)(GameObject_s *);
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00abe2e8
 extern i32 (*g_unk00abe2e8)(GameObject_s *, i32);
@@ -1898,9 +1899,9 @@ struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x00acd9b4
 extern void (*g_unk00acd9b4)(u8 *counts, nuvec_s *direction, nuvec_s *position,
                              f32 speed, f32 lifetime, f32 scale);
-struct Pk6352d0Obj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00acd9c0
-extern i32 (*g_unk00acd9c0)(Pk6352d0Obj *, f32 *);
+extern i32 (*g_unk00acd9c0)(GameObject_s *, f32 *);
 // GLOBAL: LEGOBATMAN 0x00acd9cc
 extern i32 g_unkacd9cc;
 struct GameObject_s;
@@ -3102,19 +3103,6 @@ struct SplashObjView {
   SplashPadView *p112c;
 };
 struct ShadowEd00439fd0;
-struct SplashWorldView {
-  char pad0[0x138];
-  void *debris;
-  char pad13c[0x2aec - 0x13c];
-  void *burnset;
-  char pad2af0[0x4808 - 0x2af0];
-  RIPPLEEFFECT_s *ripple_effects; // 0x4808
-  i32 ripple_effect_count;        // 0x480c
-  i32 water_ripple_effect;        // 0x4810
-  i32 sabre_ripple_effect;        // 0x4814
-  char pad4818[0x5284 - 0x4818];
-  ShadowEd00439fd0 *shadow_editor;
-};
 extern WORLDINFO_s *WORLD;
 extern i32 g_unk009665f0;
 
@@ -3124,25 +3112,6 @@ struct Fun4396c0Inner {
     char pad[0x13c];
     u32 f13c;
   } *c;
-};
-struct Fun4396c0Obj {
-  char pad0[0x54];
-  Fun4396c0Inner *a;
-  char pad1[0x80 - 0x58];
-  nuvec_s pos;
-  char pad2[0xac - 0x8c];
-  f32 f0ac;
-  char pad3[0x1fc - 0xb0];
-  u32 f1fc;
-  char pad4[0x257 - 0x200];
-  u8 f257;
-  char pad5[0x1410 - 0x258];
-  u32 f1410;
-  char pad6[0x1534 - 0x1414];
-  f32 f1534;
-  f32 f1538;
-  char pad7[0x154c - 0x153c];
-  f32 f154c;
 };
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -3165,18 +3134,18 @@ u8 Unk_004396b0_s::Get() { return value; }
 void FUN_004396c0(void) {
   DebrisPreCheckCollisions((char *)((gamecamera_s *)GameCam) + 0x11c, 50.0f);
   f32 z = 0.0f;
-  for (Fun4396c0Obj **pp = (Fun4396c0Obj **)Player;
-       (i32)pp < (i32)(((Fun4396c0Obj **)Player) + 8); pp++) {
-    Fun4396c0Obj *p = *pp;
-    if (p && (p->f1fc & 0x1000) && p->f257 == 0 && p->f154c <= z &&
-        !(p->f1534 > z) && !(p->f1410 & 0x4000000) &&
+  for (GameObject_s **pp = (GameObject_s **)Player;
+       (i32)pp < (i32)(((GameObject_s **)Player) + 8); pp++) {
+    GameObject_s *p = *pp;
+    if (p && (p->flags1fc & 0x1000) && p->dead == 0 && p->flicker_time <= z &&
+        !(p->f1534 > z) && !(p->flags1410 & 0x4000000) &&
         CannotKill((Obj005dfb50 *)p) == 0 &&
         Player_HasInvincibility((GameObject_s *)p) == 0 &&
-        !(p->a->c->f13c & 0x4008000)) {
-      if (DebrisCollisionCheck3(&p->pos, p->f0ac, p->f1538) != -1) {
+        !(p->a_54->c->f13c & 0x4008000)) {
+      if (DebrisCollisionCheck3(&p->v80, p->collision_radius, p->collision_y_scale) != -1) {
         ObjHitObj(0, (GameObject_s *)p, 1, 0, 0, 1);
       }
-      if (DebrisTorusCollisionCheck3(&p->pos, p->f0ac, p->f1538) != -1) {
+      if (DebrisTorusCollisionCheck3(&p->v80, p->collision_radius, p->collision_y_scale) != -1) {
         ObjHitObj(0, (GameObject_s *)p, 1, 0, 0, 1);
       }
     }
@@ -3268,7 +3237,7 @@ void FUN_00439bf0(SplashObjView *obj, nuvec_s *pos, i32 flag) {
   i32 c = diff >= 0.0f && diff < obj->f1e0 * 0.6666666865348816;
   i32 type = g_unk009665f0;
   i32 s2 = flag == 0 ? (c ? 0x63 : 0x61) : (c ? 0x64 : 0x62);
-  AddGameDebrisXYZ((APIDEBRISSYS_s *)((SplashWorldView *)WORLD)->debris, type,
+  AddGameDebrisXYZ((APIDEBRISSYS_s *)((WORLDINFO_s *)WORLD)->p138, type,
                    pos->x, obj->f220, pos->z);
   GameAudio_PlaySfx(s2, &obj->pos80, 0, 0);
   NewRumble((nupad_s *)obj->p112c->pad, 0.3f, 0);
@@ -3288,7 +3257,7 @@ void FUN_00439d10(char *obj) {
   f32 strength;
   i32 flags;
   i32 b;
-  FUN_005cfc30((Unk5cfc30Obj *)obj, (nuvec_s *)pos, NULL);
+  FUN_005cfc30((GameObject_s *)obj, (nuvec_s *)pos, NULL);
   flags = 0x17;
   if ((obj[0x1fc] & 0x80) && Cheat_IsOn(&Cheat[24])) {
     radius = 1.0f;
@@ -3399,7 +3368,7 @@ void AddSurfaceRipples(GameObject_s *obj) {
   NUVEC seed;
   NUVEC velocity;
   NUMTX matrix;
-  if (((SplashWorldView *)WORLD)->ripple_effects == NULL || object->dead != 0) {
+  if (((WORLDINFO_s *)WORLD)->ripple_effects == NULL || object->dead != 0) {
     return;
   }
   if (object->contact_count == 1 && object->contact_material == 12) {
@@ -3427,30 +3396,30 @@ void AddSurfaceRipples(GameObject_s *obj) {
         velocity = seed;
         VecRotateAxis(&velocity, angle, &normal);
         AddRipple(g_unk009c5b24, &matrix,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
+                  ((WORLDINFO_s *)WORLD)
+                      ->ripple_effects[((WORLDINFO_s *)WORLD)
                                            ->sabre_ripple_effect]
                       .initial_size,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
+                  ((WORLDINFO_s *)WORLD)
+                      ->ripple_effects[((WORLDINFO_s *)WORLD)
                                            ->sabre_ripple_effect]
                       .end_size,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
+                  ((WORLDINFO_s *)WORLD)
+                      ->ripple_effects[((WORLDINFO_s *)WORLD)
                                            ->sabre_ripple_effect]
                       .lifetime,
                   0.0f,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
+                  ((WORLDINFO_s *)WORLD)
+                      ->ripple_effects[((WORLDINFO_s *)WORLD)
                                            ->sabre_ripple_effect]
                       .start_color,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
+                  ((WORLDINFO_s *)WORLD)
+                      ->ripple_effects[((WORLDINFO_s *)WORLD)
                                            ->sabre_ripple_effect]
                       .end_color,
                   15,
-                  ((SplashWorldView *)WORLD)
-                      ->ripple_effects[((SplashWorldView *)WORLD)
+                  ((WORLDINFO_s *)WORLD)
+                      ->ripple_effects[((WORLDINFO_s *)WORLD)
                                            ->sabre_ripple_effect]
                       .material,
                   &velocity);
@@ -3513,19 +3482,19 @@ void AddSurfaceRipples(GameObject_s *obj) {
       }
       AddRipple(
           g_unk009c5b24, &matrix, size, growth,
-          ((SplashWorldView *)WORLD)
-              ->ripple_effects[((SplashWorldView *)WORLD)->water_ripple_effect]
+          ((WORLDINFO_s *)WORLD)
+              ->ripple_effects[((WORLDINFO_s *)WORLD)->water_ripple_effect]
               .lifetime,
           0.0f,
-          ((SplashWorldView *)WORLD)
-              ->ripple_effects[((SplashWorldView *)WORLD)->water_ripple_effect]
+          ((WORLDINFO_s *)WORLD)
+              ->ripple_effects[((WORLDINFO_s *)WORLD)->water_ripple_effect]
               .start_color,
-          ((SplashWorldView *)WORLD)
-              ->ripple_effects[((SplashWorldView *)WORLD)->water_ripple_effect]
+          ((WORLDINFO_s *)WORLD)
+              ->ripple_effects[((WORLDINFO_s *)WORLD)->water_ripple_effect]
               .end_color,
           7,
-          ((SplashWorldView *)WORLD)
-              ->ripple_effects[((SplashWorldView *)WORLD)->water_ripple_effect]
+          ((WORLDINFO_s *)WORLD)
+              ->ripple_effects[((WORLDINFO_s *)WORLD)->water_ripple_effect]
               .material,
           NULL);
     }

@@ -701,6 +701,7 @@ struct Unk00487280Player {
 };
 
 #include "../nu2api/numath/nuvec.h"
+#include "../gameapi/addpart_unk.h"
 struct Unk004870b0Node {
   Unk004870b0Node *next;
   char special[4];
@@ -1066,27 +1067,6 @@ void PartCollide_3D(PART_s *part);
 void PartKill_ForceThrow(PART_s *part, i32 reason);
 void PlaySfx(char *name, nuvec_s *position);
 
-struct GizForceAddPart {
-  numtx_s *matrix; // 0x00
-  u32 pad4;
-  nuvec_s *velocity;   // 0x08
-  GameObject_s *owner; // 0x0c
-  u32 pad10;
-  f32 f14;     // 0x14
-  f32 f18;     // 0x18
-  f32 gravity; // 0x1c
-  u32 pad20;
-  nuhspecial_s *special; // 0x24
-  u32 pad28;
-  u32 flags; // 0x2c
-  u32 pad30[4];
-  void (*collide)(PART_s *part);          // 0x40
-  void (*kill)(PART_s *part, i32 reason); // 0x44
-  u32 pad48[(0x9c - 0x48) / 4];
-  f32 time_step; // 0x9c
-  i32 group;     // 0xa0
-  u32 pada4[(0xd8 - 0xa4) / 4];
-};
 
 // FUNCTION: LEGOBATMAN 0x00487670
 PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
@@ -1099,9 +1079,9 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
   MakeThrowVector((f32 *)&velocity, (f32 *)((u8 *)matrix + 0x30),
                   (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80),
                   (f32 *)&g_unk00ab056c.v000_2, speed, gravity);
-  GizForceAddPart params =
-      (*(GizForceAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
-  params.f14 = params.f18 = 0.15f;
+  AddPartParams params =
+      (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  params.start_radius = params.end_radius = 0.15f;
   params.gravity = gravity;
   params.time_step = FRAMETIME;
   params.matrix = matrix;
@@ -1110,8 +1090,8 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
   params.flags = 0xc39b;
   params.owner = object;
   params.group = *((u8 *)object + 0x259);
-  params.collide = PartCollide_3D;
-  params.kill = PartKill_ForceThrow;
+  params.collision_fn = PartCollide_3D;
+  params.kill_fn = PartKill_ForceThrow;
   PART_s *part = AddPart((AddPartParams *)&params);
   NewRumble(**(nupad_s ***)((u8 *)object + 0x112c), 0.5f, 0);
   PlaySfx("JForcePush", (nuvec_s *)((u8 *)object + 0x80));

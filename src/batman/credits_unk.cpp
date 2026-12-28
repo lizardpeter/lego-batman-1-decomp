@@ -1225,9 +1225,9 @@ f32 g_unk0093fa94 = -0.3f;
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x0095fd38
 extern nuvec_s g_unk0095fd38;
-struct CHARACTER_MODEL_LAYERS;
+struct PoiLayersAt59a2c0;
 // GLOBAL: LEGOBATMAN 0x0095ea64
-extern i32 (*MakeLayerList)(CHARACTER_MODEL_LAYERS *, i16 *, u32);
+extern i32 (*MakeLayerList)(PoiLayersAt59a2c0 *, i16 *, u32);
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 // GLOBAL: LEGOBATMAN 0x00ab093c
@@ -1323,7 +1323,7 @@ void LoadAreaData_DrawAreaVillain(Unk4a8340Entry *area, i32 fading,
             speed = g_unk009ca96c->p24->fac;
           }
         }
-        UpdateAnimPacket((CHARACTER_MODEL_LAYERS *)g_unk009ca968,
+        UpdateAnimPacket((PoiLayersAt59a2c0 *)g_unk009ca968,
                          (ANIMPACKET_s *)g_unk009ca0e0.f_0, FRAMETIME * 30.0f,
                          speed, FRAMETIME, 0.0f);
       }
@@ -1335,7 +1335,7 @@ void LoadAreaData_DrawAreaVillain(Unk4a8340Entry *area, i32 fading,
                     g_unk009ca97c->anims[g_unk009ca0e0.f_3a] != 0
                 ? g_unk009ca0e0.f_3a
                 : ClimbDefault;
-        UpdateAnimPacket((CHARACTER_MODEL_LAYERS *)g_unk009ca97c,
+        UpdateAnimPacket((PoiLayersAt59a2c0 *)g_unk009ca97c,
                          (ANIMPACKET_s *)g_unk009c9f78.f_0, FRAMETIME * 30.0f,
                          g_unk009ca96c->p24->fac, FRAMETIME, 0.0f);
       }
@@ -2266,8 +2266,8 @@ void SlumsD_Update(WORLDINFO_s *world_);
 void Cathedral_A_Reset(WORLDINFO_s *world);
 void Cathedral_A_Draw(WORLDINFO_s *world);
 void Unk_00501b70(void);
-struct Unk4208f0Level;
-extern Unk4208f0Level *g_unk009ca870;
+struct LEVELDATA_s;
+extern LEVELDATA_s *g_unk009ca870;
 void Cathedral_C_Reset(WORLDINFO_s *world);
 extern i32 g_unk009ca894;
 void BotanicVillain_B_Reset(WORLDINFO_s *wi);
@@ -3875,7 +3875,7 @@ void CreditsGetUnk004ab9e0(char *obj, i32 *out) {
 }
 
 void GizSpinners_InitTerrain(WORLDINFO_s *world);
-void Signals_InitTerrain(struct PickupHolder_s *w);
+void Signals_InitTerrain(struct WORLDINFO_s *w);
 void Attractos_InitTerrain(WORLDINFO_s *world);
 void Unk_00629eb0(struct Unk629eb0Obj *obj);
 void Levers_InitTerrain(WORLDINFO_s *world);
@@ -3890,7 +3890,7 @@ void FUN_0060c770(struct Unk60c770World *opaque, void *progress);
 // FUNCTION: LEGOBATMAN 0x004aba20
 void FUN_004aba20(WORLDINFO_s *world) {
   GizSpinners_InitTerrain(world);
-  Signals_InitTerrain((struct PickupHolder_s *)world);
+  Signals_InitTerrain((struct WORLDINFO_s *)world);
   Attractos_InitTerrain(world);
   Unk_00629eb0((struct Unk629eb0Obj *)world);
   Levers_InitTerrain(world);

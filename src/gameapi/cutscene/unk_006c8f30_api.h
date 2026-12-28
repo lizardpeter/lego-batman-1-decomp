@@ -3,7 +3,7 @@
 
 #include "../../nu2api/nucore/common.h"
 
-struct ActInst;
+struct CsInstance;
 struct SwInstance;
 struct Unk006c9390CutScene;
 struct Unk006c93b0CutScene;
