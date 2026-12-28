@@ -57,6 +57,7 @@
 #include "../batman/apicharsys_s.h"
 #include "characteranim_s.h"
 #include "custompiece00610360.h"
+#include "playeritemtype_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0060fa50
@@ -2344,7 +2345,7 @@ void Customiser::Draw3D() {
       if (special == NULL) {
         continue;
       }
-      i32 joint = item != NULL ? *(i16 *)(item + 0x5c) : 1;
+      i32 joint = item != NULL ? *(i16 *)&((PLAYERITEMTYPE_s *)item)->f5c : 1;
       if (joint == -1 || model->poi_14[joint] == 0) {
         continue;
       }

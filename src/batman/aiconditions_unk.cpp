@@ -110,7 +110,7 @@ extern "C++" i32 Unk_0065c4c0(char *obj);
 
 // FUNCTION: LEGOBATMAN 0x00443cb0
 static i32 FUN_00443cb0(char *obj) {
-  if (obj != NULL && *(f32 *)(obj + 0x127c) > 0.0f && Unk_0065c4c0(obj) != 0) {
+  if (obj != NULL && ((GameObject_s *)obj)->loc[27].m21 > 0.0f && Unk_0065c4c0(obj) != 0) {
     return 1;
   }
   return 0;
@@ -4133,7 +4133,7 @@ void FUN_004483e0(char *o, i32 first, i32 last) {
     return;
   }
   i32 n = 1;
-  switch (*(u8 *)(o + 0xa4)) {
+  switch (((Ai447fb0Controller *)o)->target_type) {
   case 2:
   case 3:
   case 4:
@@ -4146,7 +4146,7 @@ void FUN_004483e0(char *o, i32 first, i32 last) {
   case 10:
     break;
   case 0: {
-    Unk4483e0Special **sp = (Unk4483e0Special **)(o + 0xc);
+    Unk4483e0Special **sp = (Unk4483e0Special **)&((Ai447fb0Controller *)o)->target;
     nuinstanim_s *anim =
         (nuinstanim_s *)NuSpecialGetInstAnim((nuhspecial_s *)sp);
     if (anim != NULL) {
@@ -4161,13 +4161,13 @@ void FUN_004483e0(char *o, i32 first, i32 last) {
     break;
   }
   case 1:
-    n = (i32) * (float *)((char *)(*(Unk4483e0Special **)(o + 0xc))->p58 + 8);
+    n = (i32) * (float *)((char *)(*(Unk4483e0Special **)&((Ai447fb0Controller *)o)->target)->p58 + 8);
     if (n > 0x400) {
       n = 0x400;
     }
     break;
   case 5:
-    n = (i32)fakeanimendframe[*(i32 *)(o + 0xc)];
+    n = (i32)fakeanimendframe[((Ai447fb0Controller *)o)->fake_animation_id];
     if (n > 0x400) {
       n = 0x400;
     }
@@ -4367,7 +4367,7 @@ void FUN_00448540(Ai447fb0System *system) {
       break;
     }
     case 10: {
-      u16 state = *(u16 *)(controller->target_bytes + 0x1e);
+      u16 state = controller->special->f_1e;
       if ((state & 1) == 0 || (state & 2) == 0) {
         active = 0;
       }

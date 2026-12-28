@@ -607,7 +607,7 @@ void SeekRotToBack(RotSeekView *o) {
 
 // FUNCTION: LEGOBATMAN 0x005e3730
 void Unk_AdjustVec_005e3730(char *obj, nuvec_s *vec) {
-  NuVecScale(vec, (nuvec_s *)(obj + 0x94c), g_unk00ac74f8);
+  NuVecScale(vec, &((ClimbObj_s *)obj)->v94c, g_unk00ac74f8);
   NuVecAdd(vec, vec, (nuvec_s *)(obj + 0x958));
   NuVecSub(vec, vec, (nuvec_s *)(obj + 0x5c));
 }
@@ -616,21 +616,21 @@ extern f32 g_unk00ad0c08;
 
 // FUNCTION: LEGOBATMAN 0x005e3770
 void Unk_AdjustVec_005e3770(char *obj, nuvec_s *vec) {
-  NuVecScale(vec, (nuvec_s *)(obj + 0x94c), g_unk00ad0c08);
-  NuVecAdd(vec, vec, (nuvec_s *)(obj + 0x958));
-  NuVecSub(vec, vec, (nuvec_s *)(obj + 0x5c));
+  NuVecScale(vec, &((GameObject_s *)obj)->rows[0], g_unk00ad0c08);
+  NuVecAdd(vec, vec, &((GameObject_s *)obj)->rows[1]);
+  NuVecSub(vec, vec, &((GameObject_s *)obj)->position);
 }
 
 // FUNCTION: LEGOBATMAN 0x005e37b0
 static i32 Climb_RayCheck_005e37b0(char *obj, i32 type) {
   nuvec_s a;
   nuvec_s b;
-  a.x = *(f32 *)(obj + 0x5c);
-  a.y = *(f32 *)(obj + 0x60) + *(f32 *)(obj + 0x1528) * *(f32 *)(obj + 0xa8);
-  a.z = *(f32 *)(obj + 0x64);
+  a.x = ((GameObject_s *)obj)->pos[0];
+  a.y = ((GameObject_s *)obj)->position.min[1] + ((GameObject_s *)obj)->top1528 * ((GameObject_s *)obj)->scale;
+  a.z = ((GameObject_s *)obj)->position.min[2];
   b.y = b.x = 0.0f;
-  b.z = (f32)((f64)0.05f + *(f32 *)(obj + 0x1dc));
-  NuVecRotateY(&b, &b, *(u16 *)(obj + 0x5a));
+  b.z = (f32)((f64)0.05f + ((GameObject_s *)obj)->radius);
+  NuVecRotateY(&b, &b, ((GameObject_s *)obj)->move_angle);
   if (NewRayCastScaleYMask(&a, &b, 0.0f, 1.0f, 0,
                            0x5f | (g_unk009623b4 | g_unk00aca1f0)) &&
       NewRayCastGetImpactTerrainType() == type)

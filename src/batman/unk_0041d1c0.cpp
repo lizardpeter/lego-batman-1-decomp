@@ -730,10 +730,10 @@ void FUN_0041e450(char *out) {
 
 // FUNCTION: LEGOBATMAN 0x0041e4f0
 void FUN_0041e4f0(char *obj) {
-  void **slot = (void **)(obj + 0x290);
+  void **slot = (void **)&((GameObject_s *)obj)->name[0];
   void *p = *slot;
   if (p != 0) {
-    if (*(unsigned *)(obj + 0x1fc) & 0x1000) {
+    if (((GameObject_s *)obj)->flags1fc & 0x1000) {
       AIScriptProcessorInit((AISYS_s *)((WORLDINFO_s *)WORLD)->ai_2bf8,
                             (AIPACKET_s *)slot, (AISCRIPTPROCESS_s *)slot, 0, 0,
                             0, 0, (AISCRIPT_s *)p,
@@ -743,7 +743,7 @@ void FUN_0041e4f0(char *obj) {
                             (AIPACKET_s *)slot, (AISCRIPTPROCESS_s *)slot, 0, 0,
                             (char *)"InActive", 0, (AISCRIPT_s *)p, 0);
     }
-    *(int *)(obj + 0x2f4) = 0;
+    *(int *)&((GameObject_s *)obj)->name[100] = 0;
   }
 }
 // write it here
@@ -810,18 +810,18 @@ static __declspec(noinline) void FUN_0041e790(char *obj, i32 arg) {
   i32 repetitions;
   i32 minimum;
   i32 maximum;
-  APICHARACTERMODEL *model = *(APICHARACTERMODEL **)(obj + 0x50);
+  APICHARACTERMODEL *model = *(APICHARACTERMODEL **)&((GameObject_s *)obj)->model;
   u8 *info;
   i32 pick;
   FUN_0041e6f0(candidates, &count, arg, 0x19, model);
   if (count > 0) {
     do {
       pick = count > 1 ? qrand() / (0xffff / count + 1) : 0;
-      *(i16 *)(obj + 0x28c) = (i16)candidates[pick];
-    } while (count > 1 && (i16)candidates[pick] == *(i16 *)(obj + 0x28e));
+      *(i16 *)&((GameObject_s *)obj)->pos_80_[524] = (i16)candidates[pick];
+    } while (count > 1 && (i16)candidates[pick] == *(i16 *)&((GameObject_s *)obj)->pos_80_[526]);
 
     repetitions = 1;
-    info = (*(AnimTabs **)(obj + 0x50))->a[*(i16 *)(obj + 0x28c)];
+    info = (*(AnimTabs **)&((GameObject_s *)obj)->model)->a[*(i16 *)&((GameObject_s *)obj)->pos_80_[524]];
     minimum = info[0xc];
 
     if (minimum > 0) {
@@ -831,15 +831,15 @@ static __declspec(noinline) void FUN_0041e790(char *obj, i32 arg) {
         repetitions += qrand() / (0xffff / (maximum - minimum) + 1);
       }
     }
-    *(i16 *)(obj + 0x28e) = *(i16 *)(obj + 0x28c);
+    *(i16 *)&((GameObject_s *)obj)->pos_80_[526] = *(i16 *)&((GameObject_s *)obj)->pos_80_[524];
     if (repetitions > 1 &&
-        (*(u32 *)((*(AnimTabs **)(obj + 0x50))->a[*(i16 *)(obj + 0x28c)] + 4) &
+        (*(u32 *)((*(AnimTabs **)&((GameObject_s *)obj)->model)->a[*(i16 *)&((GameObject_s *)obj)->pos_80_[524]] + 4) &
          2) == 0) {
       repetitions = 1;
     }
-    *(f32 *)(obj + 0x284) = 0.0f;
-    *(f32 *)(obj + 0x288) = AnimDuration(*(i16 *)(obj + 0x15b0),
-                                         *(i16 *)(obj + 0x28c), 0.0f, 0.0f, 0) *
+    *(f32 *)&((GameObject_s *)obj)->pos_80_[516] = 0.0f;
+    *(f32 *)&((GameObject_s *)obj)->pos_80_[520] = AnimDuration(((GameObject_s *)obj)->type15b0,
+                                         *(i16 *)&((GameObject_s *)obj)->pos_80_[524], 0.0f, 0.0f, 0) *
                                 repetitions -
                             animduration_blendouttime;
   } else {
@@ -1890,20 +1890,20 @@ void MovePlayer(GameObject_s *obj) {
 static __declspec(noinline) void FUN_00420680(char *obj) {
   obj[0x251] = 0;
   obj[0x132c] = 0;
-  *(nuvec_s *)(obj + 0x144c) = v010;
-  *(f32 *)(obj + 0x220) = 2000000.0f;
-  *(f32 *)(obj + 0x224) = 2000000.0f;
+  ((Unk41f150Obj *)obj)->surface_normal = v010;
+  ((Unk41f150Obj *)obj)->water_height = 2000000.0f;
+  ((Unk41f150Obj *)obj)->f_224 = 2000000.0f;
   obj[0x24f] = -1;
   obj[0x250] = -1;
-  *(i16 *)(obj + 0x15b8) = -1;
+  ((Unk41f150Obj *)obj)->terrain_platform_id = -1;
 }
 
 // FUNCTION: LEGOBATMAN 0x00420700
 static __declspec(noinline) void FUN_00420700(char *obj) {
   if (ParticlesPerSecond(3.0f, FRAMETIME) > 0) {
-    NewBuzzFrames(**(nupad_s ***)(obj + 0x112c), 1, 0);
+    NewBuzzFrames(**(nupad_s ***)&((Unk41f150Obj *)obj)->pad, 1, 0);
   }
-  if (*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x148) & 0x1000) {
+  if (*(u32 *)(*(char **)(*(char **)&((Unk41f150Obj *)obj)->character_data + 0x24) + 0x148) & 0x1000) {
     Hint_SetComplete(g_unk00960e48);
   }
 }
@@ -3379,7 +3379,7 @@ void FUN_00424090(char *obj) {
   ((GameObject_s *)obj)->anim_packet.previous_animation_38 = a;
   ((GameObject_s *)obj)->f_a18 = b;
   if (!(((GameObject_s *)obj)->flags1f8 & 0x40000))
-    (*(void (**)(char *))(((GameObject_s *)obj)->character_data_54_ + 0x1c))(obj);
+    (*(void (**)(char *))&((GameObject_s *)obj)->character_data->animate_fn)(obj);
   u16 t = *(u16 *)&((GameObject_s *)obj)->name[294];
   if (t != 0xffff && ((t == 0x1a3 && ((GameObject_s *)obj)->character_context != 0x1c) ||
                       ((GameObject_s *)obj)->anim_packet.requested_animation_3a == t))
@@ -3395,7 +3395,7 @@ void FUN_00424090(char *obj) {
   if (((GameObject_s *)obj)->flags1410 & 0x40000)
     sign = -1.0f;
   f32 s10;
-  if ((*(void ***)(((GameObject_s *)obj)->f50 + 0xc))[((GameObject_s *)obj)->s162c] ==
+  if ((((GameObject_s *)obj)->model->model_data_b)[((GameObject_s *)obj)->s162c] ==
       0) {
     char *c24 = *(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24);
     if (*(u32 *)(c24 + 0x13c) & 0x100000) {
@@ -3462,13 +3462,13 @@ void FUN_00424090(char *obj) {
         n++;
       i32 idx = qrand() / (0xffff / n + 1);
       f32 lim =
-          *(i8 *)(*(char **)(*(char **)(((GameObject_s *)obj)->f50 + 8) + 0x17c) +
+          *(i8 *)(*(char **)(*(char **)&((GameObject_s *)obj)->model->anims + 0x17c) +
                   0xe) *
               0.3f * idx +
           1.0f;
       if ((f64)lim <
           NuAnimEndFrame(
-              *(void **)(*(char **)(((GameObject_s *)obj)->f50 + 0xc) + 0x17c)))
+              *(void **)(*(char **)&((GameObject_s *)obj)->model->tab + 0x17c)))
         *p = lim;
       ((Unk00424090Flags *)&((GameObject_s *)obj)->loc[29].m31)->parity = idx;
     }
@@ -4916,10 +4916,10 @@ u32 FUN_004269a0(u32 bits, GameObject_s *obj) {
 
 // FUNCTION: LEGOBATMAN 0x00426c50
 static void FUN_00426c50(char *obj) {
-  *(u32 *)(obj + 0x1584) = 0x81;
-  *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b54[qrand() / 21846];
-  *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b50[qrand() / 21846];
-  *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b4c[qrand() / 21846];
+  ((GameObject_s *)obj)->u1584 = 0x81;
+  ((GameObject_s *)obj)->u1584 |= 1 << g_unk00936b54[qrand() / 21846];
+  ((GameObject_s *)obj)->u1584 |= 1 << g_unk00936b50[qrand() / 21846];
+  ((GameObject_s *)obj)->u1584 |= 1 << g_unk00936b4c[qrand() / 21846];
 }
 
 u8 g_unk00936b58[4] = {9, 11, 13};
@@ -4932,17 +4932,17 @@ u8 g_unk00936b6c[4] = {15, 16, 17};
 // FUNCTION: LEGOBATMAN 0x00426d10
 static void FUN_00426d10(char *obj) {
   if ((f64)qrand() * (f64)(1.0f / 65535.0f) < 0.5) {
-    *(u32 *)(obj + 0x1584) = 0x4001;
-    *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b6c[qrand() / 21846];
-    *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b68[qrand() / 21846];
-    *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b64[qrand() / 21846];
-    *(u32 *)(obj + 0x1414) &= 0xffffbfff;
+    ((GameObject_s *)obj)->u1584 = 0x4001;
+    ((GameObject_s *)obj)->u1584 |= 1 << g_unk00936b6c[qrand() / 21846];
+    ((GameObject_s *)obj)->u1584 |= 1 << g_unk00936b68[qrand() / 21846];
+    ((GameObject_s *)obj)->u1584 |= 1 << g_unk00936b64[qrand() / 21846];
+    ((GameObject_s *)obj)->flags1414 &= 0xffffbfff;
   } else {
-    *(u32 *)(obj + 0x1584) = 3;
-    *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b60[qrand() / 21846];
-    *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b5c[qrand() / 21846];
-    *(u32 *)(obj + 0x1584) |= 1 << g_unk00936b58[qrand() / 21846];
-    *(u32 *)(obj + 0x1414) |= 0x4000;
+    ((GameObject_s *)obj)->u1584 = 3;
+    ((GameObject_s *)obj)->u1584 |= 1 << g_unk00936b60[qrand() / 21846];
+    ((GameObject_s *)obj)->u1584 |= 1 << g_unk00936b5c[qrand() / 21846];
+    ((GameObject_s *)obj)->u1584 |= 1 << g_unk00936b58[qrand() / 21846];
+    ((GameObject_s *)obj)->flags1414 |= 0x4000;
   }
 }
 
@@ -5661,24 +5661,24 @@ void ResetAICreature(GameObject_s *object_, AISYS_s *system) {
   OF(u16, object, 0x5a) = OF(u16, object, 0x58) = OF(u16, object, 0x246) =
       (u16)angle;
   NuVecSinCosScale(&OF(f32, object, 0x1464), 1.0f, (u16)angle);
-  AISysCharacterSetPath((AIPACKET_s *)(object + 0x290),
+  AISysCharacterSetPath((AIPACKET_s *)&((GameObject_s *)object)->name[0],
                         (AIPATH_s *)OF(void *, path_info, 0));
   AISysCharacterSetPathCnx(
-      (AIPACKET_s *)(object + 0x290), &OF(NUVEC, object, 0x5c),
+      (AIPACKET_s *)&((GameObject_s *)object)->name[0], &OF(NUVEC, object, 0x5c),
       (AIPATHCNX_s *)OF(void *, path_info, 4), OF(u8, path_info, 8));
   OF(u8, object, 0x257) = 0;
-  AIScriptProcessorInit(WORLD->aiSys2bf8, (AIPACKET_s *)(object + 0x290),
-                        (AISCRIPTPROCESS_s *)(object + 0x290),
+  AIScriptProcessorInit(WORLD->aiSys2bf8, (AIPACKET_s *)&((GameObject_s *)object)->name[0],
+                        (AISCRIPTPROCESS_s *)&((GameObject_s *)object)->name[0],
                         (AICREATURE_s *)creature, creature + 0x10, 0, 1, 0, 0);
   OF(i16, object, 0x3b4) = -1;
   OF(u8, object, 0x3cc) = 0xff;
   OF(u8, object, 0x3cd) = 0;
   AISysGetCharacterPathPos((AISYS_s *)WORLD->aiSys2bf8, (APIOBJECT_s *)object,
-                           (AIPACKET_s *)(object + 0x290), 0xff,
+                           (AIPACKET_s *)&((GameObject_s *)object)->name[0], 0xff,
                            OF(i8, object, 0x24d));
-  ResetAnimPacket((ANIMPACKET_s *)(object + 8), OF(i16, object, 0x162c));
+  ResetAnimPacket(&((GameObject_s *)object)->anim_packet, OF(i16, object, 0x162c));
   SetAnimTimeRandom((CHARACTERMODEL_s *)(OF(void *, object, 0x50)),
-                    (ANIMPACKET_s *)(object + 8));
+                    &((GameObject_s *)object)->anim_packet);
   OF(NUVEC, object, 0x394) = OF(NUVEC, object, 0x5c);
   OF(f32, object, 0x3a0) = 0.0f;
   OF(f32, object, 0x15d4) = 0.0f;
@@ -5712,7 +5712,7 @@ void ResetAICreature(GameObject_s *object_, AISYS_s *system) {
     OF(f32, object, 0x98c) = 1000000000.0f;
     OF(u8, object, 0x9db) = 0x17;
     OF(u16, object, 0x9d0) = 0x41;
-    ResetAnimPacket((ANIMPACKET_s *)(object + 8), 0x41);
+    ResetAnimPacket(&((GameObject_s *)object)->anim_packet, 0x41);
   }
 }
 

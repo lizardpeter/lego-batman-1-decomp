@@ -285,7 +285,7 @@ void FortBloxHero_C_Update(WORLDINFO_s *world) {
       }
     } else {
       g_unk009c9fd0.f_4->loc[24].m33 = SeekLinearF(
-          *(f32 *)(g_unk009c9fd0.f_0_5 + 0x11d4), 0.0f, (f32)(FRAMETIME * 5.0));
+          g_unk009c9fd0.f_0_3->loc[24].m33, 0.0f, (f32)(FRAMETIME * 5.0));
     }
   }
 }
@@ -480,11 +480,11 @@ void StreetsChase_VanParticles(char *obj, i32 idx) {
   NuMtxSetRotationX(&m, 0x4000);
   NuMtxRotateY(&m, ((Unk503ad0Obj *)obj)->f_246);
   AddVariableShotDebrisEffectTimed5(
-      *(i32 *)(*(char **)(WORLD->p138_138_ + 8) + 0xa00),
+      *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0xa00),
       Unk503ad0Set(&pos, (Unk503ad0Obj *)obj, idx), 0, (nuvec_s *)(obj + 0x68),
       (i32)ab[0], FRAMETIME, &m, 0, 0x4e20, 0);
   AddVariableShotDebrisEffectTimed5(
-      *(i32 *)(*(char **)(WORLD->p138_138_ + 8) + 0x9ec), &pos,
+      *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x9ec), &pos,
       0, (nuvec_s *)(obj + 0x68), (i32)ab[1], FRAMETIME, &m, 0, 0x4e20, 0);
 }
 
@@ -884,7 +884,7 @@ void RoofTops_B_Update(WORLDINFO_s *) {
     KillGameObject((GameObject_s *)g_unk009c9fd0.f_0_5, 2, 0);
     ((GameObject_s *)g_unk009c9fd0.f_0_5)->position =
         ((AILOCATOR_s *)((i32 *)&(*(AILOCATOR_s **)g_unk009ca2dc))[0])->pos;
-    *(nuvec_s *)((u8 *)g_unk009c9fd0.f_0_5 + 0x3dc) =
+    g_unk009c9fd0.f_0_3->terrain_origin =
         ((GameObject_s *)g_unk009c9fd0.f_0_5)->position;
     ((GameObject_s *)g_unk009c9fd0.f_0_5)->u246 =
         ((AILOCATOR_s *)((i32 *)&(*(AILOCATOR_s **)g_unk009ca2dc))[0])->angle;
@@ -892,7 +892,7 @@ void RoofTops_B_Update(WORLDINFO_s *) {
         ((AILOCATOR_s *)((i32 *)&(*(AILOCATOR_s **)g_unk009ca2dc))[0])->angle;
     ((GameObject_s *)g_unk009c9fd0.f_0_5)->facing_angle =
         ((AILOCATOR_s *)((i32 *)&(*(AILOCATOR_s **)g_unk009ca2dc))[0])->angle;
-    *(Unk00509fe0PathInfo *)((u8 *)g_unk009c9fd0.f_0_5 + 0x3e8) =
+    *(Unk00509fe0PathInfo *)&g_unk009c9fd0.f_0_3->name[344] =
         ((AILOCATOR_s *)((i32 *)&(*(AILOCATOR_s **)g_unk009ca2dc))[0])->path;
     ((GameObject_s *)g_unk009c9fd0.f_0_5)->v98 =
         ((GameObject_s *)g_unk009c9fd0.f_0_5)->position;
@@ -904,7 +904,7 @@ void RoofTops_B_Update(WORLDINFO_s *) {
         ((GameObject_s *)g_unk009c9fd0.f_0_5)->position;
     ((GameObject_s *)g_unk009c9fd0.f_0_5)->last_safe_position =
         ((GameObject_s *)g_unk009c9fd0.f_0_5)->respawn_position;
-    *(nuvec_s *)((u8 *)g_unk009c9fd0.f_0_5 + 0x1608) =
+    g_unk009c9fd0.f_0_3->saved_position =
         ((GameObject_s *)g_unk009c9fd0.f_0_5)->last_safe_position;
     ((GameObject_s *)g_unk009c9fd0.f_0_5)->velocity = g_unk00ab056c.v000_2;
     InitSurfaceInfo((GameObject_s *)g_unk009c9fd0.f_0_5);
@@ -1036,7 +1036,7 @@ void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
         part.start_radius = part.start_radius * (f64)0.15f;
         part.flags = 0x10120310;
         part.f5c =
-            *(u32 *)(*(char **)(WORLD->p138_138_ + 8) + 0x910);
+            *(u32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x910);
         part.f58 = (u32)PartDraw_Flickerer;
         part.fc8 = 0xaab;
         part.fbc = 0x8000;
@@ -2523,10 +2523,10 @@ i32 g_unk009455e4 = 6;
 // FUNCTION: LEGOBATMAN 0x0050bcc0
 void FUN_0050bcc0(void) {
   FUN_00507100();
-  if (g_unk009455e4 < *(i8 *)(g_unk009c9fd0.f_0_5 + 0x15c7)) {
-    *(i8 *)(g_unk009c9fd0.f_0_5 + 0x15c7) = (i8)g_unk009455e4;
+  if (g_unk009455e4 < g_unk009c9fd0.f_0_3->current_hp) {
+    g_unk009c9fd0.f_0_3->current_hp = (i8)g_unk009455e4;
   }
-  for (i32 i = 0; i < *(u8 *)(g_unk009c9fd0.f_0_5 + 0x15c6); i++) {
+  for (i32 i = 0; i < g_unk009c9fd0.f_0_3->hitpoints; i++) {
     if ((&g_unk009ca23c.f_0_3)[i] != NULL &&
         (((&g_unk009ca23c.f_0_3)[i]->flags & 0x800) ||
          ((&g_unk009ca23c.f_0_3)[i]->flags & 0x200) ||

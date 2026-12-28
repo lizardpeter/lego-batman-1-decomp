@@ -2882,7 +2882,7 @@ i32 Hub_GetAreaValue(i32 area) {
   }
   info = (HUBAREAINFO_s *)HubAreaInfo_FindFromAreaIndex(area);
   if (info != NULL) {
-    flags = *(i32 *)(*(char **)&info->areadata + 0x7c);
+    flags = info->areadata->flags_7c;
     bit = flags & 4;
     if (bit != 0 && (flags & 0x4000) != 0) {
       return *(u8 *)(((char *)Game_) + 0x7bdc);

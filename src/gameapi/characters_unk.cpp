@@ -362,7 +362,7 @@ void IconScenes_Load(ICONLISTENT *list, i32 unused, VARIPTR *buf_a,
           nugscn_s *view = (nugscn_s *)scene;
           char *p;
           if (view->extra != NULL)
-            *(u32 *)(view->extra + 0x74) |= 0x10;
+            view->display_list->render_flags |= 0x10;
           char *found = NuStrIStr(name, "icon_");
           p = (found == name) ? name + 5 : name;
           NuStrCpy(hat, "hat_");

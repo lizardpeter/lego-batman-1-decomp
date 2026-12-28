@@ -976,7 +976,7 @@ void Grabber_Draw(WORLDINFO_s *world) {
 // FUNCTION: LEGOBATMAN 0x00601f70
 void Unk00601f70(char *a, char *b) {
   if (a && b) {
-    char *p = *(char **)(a + 0x4800);
+    char *p = *(char **)&((WORLDINFO_s *)a)->grabber;
     if (p) {
       *(f32 *)(b + 0x2810) = *(f32 *)(p + 0x58c);
       *(f32 *)(b + 0x2814) = *(f32 *)(p + 0x584);

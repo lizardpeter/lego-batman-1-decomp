@@ -467,22 +467,22 @@ struct CHARACTERMODEL_s;
 
 // FUNCTION: LEGOBATMAN 0x0066cec0
 static void FUN_0066cec0(char *o, i32 to, i32 from) {
-  if ((*(i32 ***)(o + 0x50))[3][*(i16 *)(o + 0x9d0)] != 0) {
+  if ((*(i32 ***)&((GameObject_s *)o)->model)[3][((GameObject_s *)o)->s9d0] != 0) {
     f32 speed =
-        AnimSpeedZ(*(CHARACTERMODEL_s **)(o + 0x50), *(i16 *)(o + 0x9d0));
+        AnimSpeedZ(((GameObject_s *)o)->model, ((GameObject_s *)o)->s9d0);
     if (speed != 0.0f) {
-      *(f32 *)(o + 0x998) =
-          NuVecXZDist((nuvec_s *)(*(char **)(o + 0x9bc) + to * 12 + 0x40),
-                      (nuvec_s *)(*(char **)(o + 0x9bc) + from * 12 + 0x40),
+      ((GameObject_s *)o)->f998 =
+          NuVecXZDist((nuvec_s *)(*(char **)&((GameObject_s *)o)->det + to * 12 + 0x40),
+                      (nuvec_s *)(*(char **)&((GameObject_s *)o)->det + from * 12 + 0x40),
                       0) /
           NuFabs(speed);
       return;
     }
   }
-  if (*(u8 *)(*(char **)(o + 0x9bc) + 0xae) & 4)
-    *(f32 *)(o + 0x998) = 3.0f;
+  if (*(u8 *)(*(char **)&((GameObject_s *)o)->det + 0xae) & 4)
+    ((GameObject_s *)o)->f998 = 3.0f;
   else
-    *(f32 *)(o + 0x998) = 1.0f;
+    ((GameObject_s *)o)->f998 = 1.0f;
 }
 
 // FUNCTION: LEGOBATMAN 0x0066cf70

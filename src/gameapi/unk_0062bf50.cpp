@@ -32,6 +32,7 @@
 #include "diguserview_s.h"
 #include "gameobject_unk.h"
 #include "whipper_s.h"
+#include "playeritemtype_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x0062be60
@@ -536,8 +537,8 @@ Unk0062c540Target *FUN_0062c540(Unk0062c540Obj *o) {
 
 // FUNCTION: LEGOBATMAN 0x0062c5b0
 i32 Unk_0062c5b0(char *obj) {
-  if (*(i32 *)(obj + 0xb64) != 0 &&
-      g_unk0062c340Table[*(u8 *)(obj + 0xb82)].a == 0) {
+  if (((GameObject_s *)obj)->b64 != 0 &&
+      g_unk0062c340Table[((GameObject_s *)obj)->glow.glow_kind].a == 0) {
     return 1;
   }
   return 0;
@@ -616,7 +617,7 @@ static int FUN_0062c690(int target, int idx, char *obj) {
         u8 ix = *(u8 *)(item + 0x106);
         if (ix != 0xff) {
           char *type = (char *)PlayerItemType_FindFromIx((i8)ix);
-          if (type != 0 && (*(u64 *)(type + 0x30) & 0x80))
+          if (type != 0 && (((PLAYERITEMTYPE_s *)type)->flags & 0x80))
             scale = 0.8f;
         }
       }
@@ -639,9 +640,9 @@ static int FUN_0062c690(int target, int idx, char *obj) {
     return 1;
   nuvec_s a;
   nuvec_s d;
-  a.x = *(f32 *)(obj + 0x80);
-  a.y = (*(f32 *)(obj + 0x194) + *(f32 *)(obj + 0x84)) * 0.5;
-  a.z = *(f32 *)(obj + 0x88);
+  a.x = ((GameObject_s *)obj)->pos_80[0];
+  a.y = (((GameObject_s *)obj)->upper_position.min[1] + ((GameObject_s *)obj)->pos_80[1]) * 0.5;
+  a.z = ((GameObject_s *)obj)->pos_80[2];
   NuVecSub(&d, p, &a);
   if (scale < 1.0f)
     NuVecScale(&d, &d, scale);
@@ -679,14 +680,14 @@ int FUN_0062c810(Unk0062bf60Obj *o) {
 
 // FUNCTION: LEGOBATMAN 0x0062c880
 void FUN_0062c880(char *obj, int a, int b) {
-  if (a != 0 && *(int *)(obj + 0xb68) == 0) {
+  if (a != 0 && ((GameObject_s *)obj)->b68 == 0) {
     if ((g_unk0062c340Table[b].b & 8) &&
-        *(unsigned char *)(obj + 0x24c) != 0xff) {
+        ((GameObject_s *)obj)->b24c_24c != 0xff) {
       if (FUN_0062c690(a, b, obj) == 0)
         return;
     }
-    *(int *)(obj + 0xb68) = a;
-    *(char *)(obj + 0xb83) = (char)b;
+    ((GameObject_s *)obj)->b68 = a;
+    *(char *)&((GameObject_s *)obj)->glow.glow_pending_kind = (char)b;
   }
 }
 

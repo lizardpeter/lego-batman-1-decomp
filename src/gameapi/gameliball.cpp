@@ -6534,11 +6534,11 @@ static void Unk_006756d0(char *obj, NUVEC *in, NUVEC *out) {
   NUVEC a;
   NUVEC b;
   NUVEC c;
-  i32 d = RotDiff(*(u16 *)(obj + 0x15aa), *(u16 *)(obj + 0x246));
+  i32 d = RotDiff(((GameObject_s *)obj)->a15aa, ((GameObject_s *)obj)->u246);
   a = *in;
-  NuVecSub(&b, &a, (NUVEC *)(obj + 0x5c));
+  NuVecSub(&b, &a, &((GameObject_s *)obj)->position);
   NuVecRotateY(&c, &b, -d);
-  NuVecAdd(&c, &c, (NUVEC *)(obj + 0x8c));
+  NuVecAdd(&c, &c, &((GameObject_s *)obj)->v8c);
   NuVecSub(&b, &a, &c);
   NuVecScale(&b, &b, 1.0f / FRAMETIME);
   out->x -= b.x;
@@ -6622,7 +6622,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
     if (g_unk00960574 == -1 || hold != g_unk00960574)
       return;
     signed char s =
-        *(signed char *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x214);
+        *(signed char *)(((GameObject_s *)obj)->character_data->game_24 + 0x214);
     if (s == -1 || (((GameObject_s *)obj)->slots_50)[s + 5] == 0)
       return;
     vals[0] = 0.075f;
@@ -6681,7 +6681,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
     i32 mode = 1;
     if (((GameObject_s *)obj)->platform_id != -1) {
       signed char s =
-          *(signed char *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x222);
+          *(signed char *)(((GameObject_s *)obj)->character_data->game_24 + 0x222);
       if (s != -1 && (((GameObject_s *)obj)->slots_50)[s + 5] != 0)
         mode = 0x21;
     }
@@ -6689,7 +6689,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
     if (flags[i] == 0)
       continue;
     if (!(((GameObject_s *)obj)->b1fc & 0x80) && !(((GameObject_s *)obj)->flags1414 & 0x400) &&
-        !(*(u32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x14c) &
+        !(*(u32 *)(((GameObject_s *)obj)->character_data->game_24 + 0x14c) &
           0x1000)) {
       if (((GameObject_s *)obj)->i1164 != 2 || *(i32 *)&((GameObject_s *)obj)->coupled_trailer == 0)
         continue;
@@ -6725,7 +6725,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
         if (ClimbType_Allowed(obj, NewRayCastGetImpactTerrainType()) != 0)
           continue;
         t = Obj_GetAnimSpeed((Obj0065cc10 *)obj) /
-            *(f32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0xb0) * 1.25;
+            *(f32 *)(((GameObject_s *)obj)->character_data->game_24 + 0xb0) * 1.25;
       }
       char *who = obj;
       if (((GameObject_s *)obj)->i1164 == 2 && *(char **)&((GameObject_s *)obj)->coupled_trailer != 0)
@@ -6821,22 +6821,22 @@ void FUN_006757a0(char *obj, NUVEC *out) {
   i32 s;
   f32 t;
   i32 k;
-  if (*(u16 *)(obj + 0x246) == *(u16 *)(obj + 0x15aa)) {
+  if (((GameObject_s *)obj)->u246 == ((GameObject_s *)obj)->a15aa) {
     return;
   }
   s = 0;
-  if (((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->state != 0 &&
-      (((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->flags & 0x200000) != 0) {
+  if (((Unk6757a0Data *)((GameObject_s *)obj)->character_data_54_)->ctx->state != 0 &&
+      (((Unk6757a0Data *)((GameObject_s *)obj)->character_data_54_)->ctx->flags & 0x200000) != 0) {
     Unk631040((Unk631040Obj *)obj, 0, (nuvec_s *)bb);
     b.x = (bb[0] + bb[3]) * 0.5;
-    s = ((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->state;
+    s = ((Unk6757a0Data *)((GameObject_s *)obj)->character_data_54_)->ctx->state;
     b.z = (bb[2] + bb[5]) * 0.5;
     a.x = (bb[6] + bb[9]) * 0.5;
     a.z = (bb[8] + bb[11]) * 0.5;
   } else {
-    k = ((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->loc0;
+    k = ((Unk6757a0Data *)((GameObject_s *)obj)->character_data_54_)->ctx->loc0;
     if (k != -1) {
-      if (*(i32 *)(*(char **)(obj + 0x50) + 0x14 + k * 4) == 0) {
+      if (*(i32 *)(((GameObject_s *)obj)->f50 + 0x14 + k * 4) == 0) {
         return;
       }
       if ((obj[0x1310] & 0x20) == 0) {
@@ -6846,8 +6846,8 @@ void FUN_006757a0(char *obj, NUVEC *out) {
       s = 2;
       a.z = *(f32 *)(obj + k * 0x40 + 0xbd0);
       b = a;
-      k = ((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->loc1;
-      if (k != -1 && *(i32 *)(*(char **)(obj + 0x50) + 0x14 + k * 4) != 0) {
+      k = ((Unk6757a0Data *)((GameObject_s *)obj)->character_data_54_)->ctx->loc1;
+      if (k != -1 && *(i32 *)(((GameObject_s *)obj)->f50 + 0x14 + k * 4) != 0) {
         b.x = *(f32 *)(obj + k * 0x40 + 0xbc8);
         s = 4;
         b.z = *(f32 *)(obj + k * 0x40 + 0xbd0);
@@ -6862,11 +6862,11 @@ void FUN_006757a0(char *obj, NUVEC *out) {
     } else if (s == 3) {
       t = 1.0f;
     } else {
-      t = (NuFsqrt(*(f32 *)(obj + 0x68) * *(f32 *)(obj + 0x68) +
-                   *(f32 *)(obj + 0x70) * *(f32 *)(obj + 0x70)) -
-           ((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->fa8) /
-          (((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->fb0 -
-           ((Unk6757a0Data *)*(char **)(obj + 0x54))->ctx->fa8);
+      t = (NuFsqrt(((GameObject_s *)obj)->vel[0] * ((GameObject_s *)obj)->vel[0] +
+                   ((GameObject_s *)obj)->vel[2] * ((GameObject_s *)obj)->vel[2]) -
+           ((Unk6757a0Data *)((GameObject_s *)obj)->character_data_54_)->ctx->fa8) /
+          (((Unk6757a0Data *)((GameObject_s *)obj)->character_data_54_)->ctx->fb0 -
+           ((Unk6757a0Data *)((GameObject_s *)obj)->character_data_54_)->ctx->fa8);
       t = t < 0.0f ? 0.0f : t > 1.0f ? 1.0f : t;
       if (s == 5) {
         t = 1.0f - t;
@@ -6881,11 +6881,11 @@ void FUN_006757a0(char *obj, NUVEC *out) {
       CHARPIVOT *e = CharPivot;
       if (e->character_id != -1) {
         for (;;) {
-          if (*(i16 *)(obj + 0x15b0) == e->character_id) {
+          if (((GameObject_s *)obj)->type15b0 == e->character_id) {
             if (e->action == -1) {
               break;
             }
-            f32 *f = AnimPlaying((ANIMPACKET_s *)(obj + 8), e->action, 1, 1);
+            f32 *f = AnimPlaying(&((GameObject_s *)obj)->anim_packet, e->action, 1, 1);
             if (f != 0 && *f >= e->start_frame && *f <= e->end_frame) {
               break;
             }
@@ -6896,13 +6896,13 @@ void FUN_006757a0(char *obj, NUVEC *out) {
           }
         }
         if (e->locator == -1) {
-          u16 v = *(u16 *)(obj + 0x15aa);
-          *(u16 *)(obj + 0x246) = v;
-          *(u16 *)(obj + 0x5a) = v;
-          *(u16 *)(obj + 0x58) = v;
+          u16 v = ((GameObject_s *)obj)->a15aa;
+          ((GameObject_s *)obj)->u246 = v;
+          ((GameObject_s *)obj)->move_angle = v;
+          ((GameObject_s *)obj)->yaw58 = v;
           return;
         }
-        if (*(i32 *)(*(char **)(obj + 0x50) + 0x14 + e->locator * 4) != 0 &&
+        if (*(i32 *)(((GameObject_s *)obj)->f50 + 0x14 + e->locator * 4) != 0 &&
             (obj[0x1310] & 0x20) != 0) {
           Unk_006756d0(obj, (NUVEC *)(obj + e->locator * 0x40 + 0xbc8), out);
         }

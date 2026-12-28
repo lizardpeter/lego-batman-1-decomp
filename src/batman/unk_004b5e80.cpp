@@ -144,7 +144,7 @@ void FUN_004b62e0(GameObject_s *obj) {
   if ((flags >> 11) & 1) {
     ((GameObject_s *)o)->flags1418 = flags & ~0x800;
     Lever_Release(obj);
-    if ((*(Unk4b62e0Mid **)(((GameObject_s *)o)->f50 + 0xc))->f564 != 0) {
+    if ((*(Unk4b62e0Mid **)&((GameObject_s *)o)->model->tab)->f564 != 0) {
       ((GameObject_s *)o)->b9db = 0x77;
       ((GameObject_s *)o)->h9d0 = 0x159;
       ((GameObject_s *)o)->f98c =
@@ -185,7 +185,7 @@ i32 FUN_004b6410(GameObject_s *a, GameObject_s *b, i32, i32) {
   ((GameObject_s *)pa)->flags1418 ^= t & 0x1000;
   ((GameObject_s *)pa)->flags1fc = f | 2;
   ((GameObject_s *)pb)->flags1418 |= 0x800;
-  if (*(i32 *)(*(char **)(((GameObject_s *)pb)->f50 + 0xc) + 0x568) != 0) {
+  if (*(i32 *)(*(char **)&((GameObject_s *)pb)->model->tab + 0x568) != 0) {
     ((GameObject_s *)pb)->b9db = 0x77;
     ((GameObject_s *)pb)->h9d0 = 0x15a;
     ((GameObject_s *)pb)->f98c =

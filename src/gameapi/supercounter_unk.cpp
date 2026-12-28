@@ -279,7 +279,7 @@ struct SCFWorld {
 // FUNCTION: LEGOBATMAN 0x00652780
 u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, nuvec_s *position,
                              u8 **out) {
-  SCFArea *area = *(SCFArea **)(world + 0x130);
+  SCFArea *area = *(SCFArea **)&((WORLDINFO_s *)world)->area;
   u8 *counter;
   if (area == 0 || (counter = area->counters) == 0) {
     if (out) {
@@ -290,10 +290,10 @@ u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, nuvec_s *position,
   f32 best = 1e9f;
   u8 *best_counter = 0;
   u8 *best_pickup = 0;
-  for (i32 i = 0; i < (i32)(*(SCFArea **)(world + 0x130))->count; i++) {
+  for (i32 i = 0; i < (i32)(*(SCFArea **)&((WORLDINFO_s *)world)->area)->count; i++) {
     u8 *p = counter;
     for (i32 j = 0; j < *(u16 *)(counter + 0x514); j++) {
-      if (*(i16 *)(p + 0x2c) == *(i32 *)(world + 0x120) &&
+      if (*(i16 *)(p + 0x2c) == ((WORLDINFO_s *)world)->level_idx &&
           *(void **)p == gizmo) {
         void *target = *(void **)(p + 4);
         if (target == 0) {
@@ -302,7 +302,7 @@ u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, nuvec_s *position,
           }
           return counter;
         }
-        void *pos = GizmoGetPos((GIZMOSYS_s *)*(void **)(world + 0x2b0c),
+        void *pos = GizmoGetPos((GIZMOSYS_s *)((WORLDINFO_s *)world)->gizmo_sys,
                                 (GIZMO_s *)target);
         if (pos) {
           f32 d = NuVecDistSqr((nuvec_s *)position, (nuvec_s *)pos, 0);
@@ -455,7 +455,7 @@ struct Unk00653000Obj {
 // FUNCTION: LEGOBATMAN 0x00652bf0
 void SuperCounters_SetFromSave(char *obj, u16 *mask, i32 n) {
   if (obj != NULL && mask != NULL && n >= 1 && n > 0) {
-    u16 *p = (u16 *)(obj + 0x516);
+    u16 *p = &((SUPERCOUNTER *)obj)->collected;
     i32 r = n;
     do {
       if (mask[2] & 1) {
@@ -519,21 +519,21 @@ i32 SuperCounter_CharCheck(i32 id1, nuvec_s *pos, i32 id3, char *base,
     return 0;
   }
   for (i32 k = 0; k < count; k++, base += 0x51c, mask += 6) {
-    if (*(u16 *)(base + 0x516) < *(u16 *)(base + 0x514)) {
-      for (i32 i = 0; i < *(u16 *)(base + 0x514); i++) {
+    if (((SUPERCOUNTER *)base)->collected < ((SUPERCOUNTER *)base)->count) {
+      for (i32 i = 0; i < ((SUPERCOUNTER *)base)->count; i++) {
         if (*(i16 *)(base + 0x2e + i * 0x34) == id1 &&
             *(i16 *)(base + 0x2c + i * 0x34) == id3) {
           u16 *m = (u16 *)mask;
           if (m == NULL || !(m[i / 16] & (1 << (i % 16)))) {
-            *(u16 *)(base + 0x516) = *(u16 *)(base + 0x516) + 1;
+            ((SUPERCOUNTER *)base)->collected = ((SUPERCOUNTER *)base)->collected + 1;
             m[i / 16] |= (u16)(1 << (i % 16));
-            if (*(u16 *)(base + 0x516) >= *(u16 *)(base + 0x514)) {
-              *(u16 *)(base + 0x516) = *(u16 *)(base + 0x514);
+            if (((SUPERCOUNTER *)base)->collected >= ((SUPERCOUNTER *)base)->count) {
+              ((SUPERCOUNTER *)base)->collected = ((SUPERCOUNTER *)base)->count;
               mask[4] |= 1;
             }
-            AddGameMsgCount(pos, *(u16 *)(base + 0x516), *(u16 *)(base + 0x514),
-                            *(u8 *)(base + 0x518), *(u8 *)(base + 0x519),
-                            *(u8 *)(base + 0x51a), 0.75f);
+            AddGameMsgCount(pos, ((SUPERCOUNTER *)base)->collected, ((SUPERCOUNTER *)base)->count,
+                            ((SUPERCOUNTER *)base)->field_518, ((SUPERCOUNTER *)base)->field_519,
+                            ((SUPERCOUNTER *)base)->field_51a, 0.75f);
             GameAudio_PlaySfx(0x76, NULL, 0, 0);
             return 1;
           }
@@ -568,22 +568,22 @@ i32 SuperCounter_AreaCheck(nuvec_s *pos, i32 id, char *base, char *mask,
   }
   {
     for (i32 k = 0; k < count; k++, base += 0x51c, mask += 6) {
-      for (i32 i = 0; i < *(u16 *)(base + 0x514); i++) {
+      for (i32 i = 0; i < ((SUPERCOUNTER *)base)->count; i++) {
         if (*(i8 *)(base + 0x31 + i * 0x34) == id) {
           u16 *m = (u16 *)mask;
           if (m != NULL && (m[i / 16] & (1 << (i % 16)))) {
             return 1;
           }
-          if (*(u16 *)(base + 0x516) < *(u16 *)(base + 0x514)) {
-            *(u16 *)(base + 0x516) = *(u16 *)(base + 0x516) + 1;
+          if (((SUPERCOUNTER *)base)->collected < ((SUPERCOUNTER *)base)->count) {
+            ((SUPERCOUNTER *)base)->collected = ((SUPERCOUNTER *)base)->collected + 1;
             m[i / 16] |= (u16)(1 << (i % 16));
-            if (*(u16 *)(base + 0x516) >= *(u16 *)(base + 0x514)) {
-              *(u16 *)(base + 0x516) = *(u16 *)(base + 0x514);
+            if (((SUPERCOUNTER *)base)->collected >= ((SUPERCOUNTER *)base)->count) {
+              ((SUPERCOUNTER *)base)->collected = ((SUPERCOUNTER *)base)->count;
               mask[4] |= 1;
             }
-            AddGameMsgCount(pos, *(u16 *)(base + 0x516), *(u16 *)(base + 0x514),
-                            *(u8 *)(base + 0x518), *(u8 *)(base + 0x519),
-                            *(u8 *)(base + 0x51a), 0.75f);
+            AddGameMsgCount(pos, ((SUPERCOUNTER *)base)->collected, ((SUPERCOUNTER *)base)->count,
+                            ((SUPERCOUNTER *)base)->field_518, ((SUPERCOUNTER *)base)->field_519,
+                            ((SUPERCOUNTER *)base)->field_51a, 0.75f);
             GameAudio_PlaySfx(0x76, NULL, 0, 0);
             return 2;
           }

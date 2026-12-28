@@ -473,9 +473,9 @@ static i32 FUN_005b7840(GIZOBSTACLE *obstacle, nuvec_s *position) {
 // FUNCTION: LEGOBATMAN 0x005b7900
 static i32 FUN_005b7900(GIZOBSTACLE *obstacle, char *object) {
   if ((i8)obstacle->bc6 >= 0) {
-    if ((*(u8 *)(object + 0x24d) == 0 &&
-         !(*(u32 *)(object + 0x1414) & 0x80000000)) ||
-        *(u8 *)(object + 0x251) != obstacle->bc6)
+    if ((((GameObject_s *)object)->ground_flags == 0 &&
+         !(((GameObject_s *)object)->flags1414 & 0x80000000)) ||
+        ((GameObject_s *)object)->f251 != obstacle->bc6)
       return 0;
     if (obstacle->b22)
       goto stand_on;
@@ -486,9 +486,9 @@ static i32 FUN_005b7900(GIZOBSTACLE *obstacle, char *object) {
   }
   return 1;
 check:
-  if (*(u8 *)(object + 0x24d) == 0 && !(*(u32 *)(object + 0x1414) & 0x80000000))
+  if (((GameObject_s *)object)->ground_flags == 0 && !(((GameObject_s *)object)->flags1414 & 0x80000000))
     return 0;
-  i16 id = *(i16 *)(object + 0x24a);
+  i16 id = ((GameObject_s *)object)->supporting_platform_id;
   if (id >= 0 && obstacle->parts != NULL && (obstacle->flags & 0x8000)) {
     char *node = (char *)obstacle->parts->objects;
     while (node != NULL) {
@@ -592,10 +592,10 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
       if ((d & 0x400) && ((GameObject_s *)o)->f1158 == 0) {
         continue;
       }
-      if ((d & 0x4000) && !(*(u8 *)(((GameObject_s *)o)->character_data_54_ + 4) & 4)) {
+      if ((d & 0x4000) && !(*(u8 *)&((GameObject_s *)o)->p54->model_flags & 4)) {
         continue;
       }
-      if ((d & 8) && !(*(u32 *)(((GameObject_s *)o)->character_data_54_ + 4) & 0x2000)) {
+      if ((d & 8) && !(((GameObject_s *)o)->p54->model_flags & 0x2000)) {
         continue;
       }
       if ((*(i32(**)(GIZOBSTACLE * ob, char *o, i32 z)) & g_unk00ab06d8) &&
@@ -636,7 +636,7 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
         if (((GameObject_s *)o)->b24c_24c != 0xff) {
           mask &= ~(1 << ((GameObject_s *)o)->b24c_24c);
         }
-        f32 a = *(f32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x124);
+        f32 a = *(f32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x124);
         if (obstacle->flags90 & 0x8000) {
           dist = NuFsqrt(dist);
           f32 f = (obstacle->trigger_radius - dist) / obstacle->trigger_radius;
@@ -1577,7 +1577,7 @@ i32 Unk5b98a0(void) {
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, p += 0x1648) {
     if (p != NULL && (((GameObject_s *)p)->b1fc & 1) && ((GameObject_s *)p)->dead == 0 &&
         ((GameObject_s *)p)->b24c_24c != 0xff &&
-        (*(u32 *)(*(char **)(((GameObject_s *)p)->character_data_54_ + 0x24) + 0x13c) &
+        (*(u32 *)(*(char **)&((GameObject_s *)p)->p54->p24 + 0x13c) &
          0x800000)) {
       GIZOBSTACLE *o =
           GizObstacle_FindNearest(WORLD->giz_obstacle_sys,

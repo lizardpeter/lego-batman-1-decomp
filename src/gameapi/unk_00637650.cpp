@@ -95,7 +95,7 @@ i32 GetUnk00ace070() { return g_unk00ace070; }
 
 // FUNCTION: LEGOBATMAN 0x006376c0
 void Tag_SetDone(char *obj) {
-  if (*(u32 *)(obj + 0x1fc) & 0x80) {
+  if (((GameObject_s *)obj)->flags1fc & 0x80) {
     if (g_unk009c9f54 == 0) {
       g_unk009c9f54 = 1;
     } else if (g_unk009c9f54 == 1) {
@@ -166,10 +166,10 @@ extern i32 g_unk00960544;
 // returns its obj+0x24c; -1 when none qualifies.
 i32 Tag_FindGameObject_TOGGLE(char *obj) {
   i32 n = HIGHGAMEOBJECT - 1;
-  i32 idx = *(u8 *)(obj + 0x259);
-  if (*(i8 *)(obj + 0x9ef) != -1) {
-    u16 r = *(i8 *)(obj + 0x9ef);
-    *(i8 *)(obj + 0x9ef) = -1;
+  i32 idx = ((GameObject_s *)obj)->b259;
+  if (((GameObject_s *)obj)->b9ef != -1) {
+    u16 r = ((GameObject_s *)obj)->b9ef;
+    ((GameObject_s *)obj)->b9ef = -1;
     return (i16)r;
   }
   if (n > 0) {
@@ -195,7 +195,7 @@ i32 Tag_FindGameObject_TOGGLE(char *obj) {
         continue;
       if (g_unk00ace06c > 0.0f) {
         f64 range = g_unk00ace06c;
-        if (NuVecDistSqr((NUVEC *)(o + 0x5c), (NUVEC *)(obj + 0x5c), 0) >
+        if (NuVecDistSqr((NUVEC *)(o + 0x5c), &((GameObject_s *)obj)->position, 0) >
             range * range)
           continue;
       }
@@ -209,7 +209,7 @@ i32 Tag_FindGameObject_TOGGLE(char *obj) {
 // FUNCTION: LEGOBATMAN 0x00637880
 char *Tag_FindGameObject_TRANSFER(char *me) {
   f32 dist2;
-  if (g_unk0096058c != -1 && *(i8 *)(me + 0x9db) == g_unk0096058c) {
+  if (g_unk0096058c != -1 && ((GameObject_s *)me)->context_id == g_unk0096058c) {
     dist2 = 1.44f;
   } else {
     dist2 = g_unk00965488 * g_unk00965488;
@@ -237,9 +237,9 @@ char *Tag_FindGameObject_TRANSFER(char *me) {
         !(((CHARCONTEXTINFO_s *)CInfo)[((GameObject_s *)o)->context_id].flags & 0x8800ULL) &&
         !(*(u8 *)&((GameObject_s *)o)->flags1414 & 0x10)) {
       NUVEC d;
-      f32 dist = NuVecDistSqr((NUVEC *)(me + 0x5c), &((GameObject_s *)o)->position, &d);
+      f32 dist = NuVecDistSqr(&((GameObject_s *)me)->position, &((GameObject_s *)o)->position, &d);
       if (dist < dist1) {
-        NuVecRotateY(&d, &d, -*(u16 *)(me + 0x246));
+        NuVecRotateY(&d, &d, -((GameObject_s *)me)->u246);
         if (d.z < 0.0f) {
           dist1 = dist;
           best1 = o;
@@ -271,10 +271,10 @@ char *Tag_FindGameObject_HUBTOGGLE(char *src) {
         !(((CHARCONTEXTINFO_s *)CInfo)[*(i8 *)(o + 0x9db)].flags & 0x8800ULL) &&
         !(*(u8 *)(o + 0x1414) & 0x10) && Collection_Got(*(i16 *)(o + 0x15b0))) {
       NUVEC d;
-      if (NuVecDistSqr((NUVEC *)(src + 0x5c), (NUVEC *)(o + 0x5c), &d) < 1.2f) {
+      if (NuVecDistSqr(&((GameObject_s *)src)->position, (NUVEC *)(o + 0x5c), &d) < 1.2f) {
         best = o;
         if (g_unk00ace07c == 0 ||
-            *(i16 *)(o + 0x15b0) != *(i16 *)(g_unk00ace07c + 0x15b0)) {
+            *(i16 *)(o + 0x15b0) != ((GameObject_s *)g_unk00ace07c)->type15b0) {
           g_unk00ace07c = src;
           return o;
         }
@@ -294,7 +294,7 @@ void ClearTakeOverObjectSys(void) {
 // FUNCTION: LEGOBATMAN 0x00637c00
 void RegisterTakeOverObject(GameObject_s *obj_) {
   char *obj = (char *)obj_;
-  if (!(*(u8 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x13c) & 0x80) &&
+  if (!(*(u8 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x13c) & 0x80) &&
       (((GameObject_s *)obj)->flags1f8 & 0x4000) &&
       !(((WORLDINFO_s *)WORLD)->current_level->flags & 0x100000)) {
     i32 v = ((WORLDINFO_s *)WORLD)->current_level->area_level_index;
@@ -504,10 +504,10 @@ void FUN_006380a0(GameObject_s *s, GameObject_s *p) {
 extern f32 FRAMETIME;
 
 static inline void TagGetPoint(char *obj, NUVEC *out, f32 fraction) {
-  out->x = *(f32 *)(obj + 0x80);
-  out->z = *(f32 *)(obj + 0x88);
-  f32 bottom = *(f32 *)(obj + 0x17c);
-  out->y = (*(f32 *)(obj + 0x188) - bottom) * fraction + bottom;
+  out->x = ((GameObject_s *)obj)->pos_80[0];
+  out->z = ((GameObject_s *)obj)->pos_80[2];
+  f32 bottom = ((GameObject_s *)obj)->collision_min.min[1];
+  out->y = (((GameObject_s *)obj)->collision_max.min[1] - bottom) * fraction + bottom;
 }
 
 // from saga-pc legoapi/tagging.cpp Tag_UpdateTransfers
@@ -580,7 +580,7 @@ void FUN_00638420(char *obj, char *target) {
   *(i32 *)(*(char **)(obj + 0x112c) + 4) = 0;
   *(i32 *)(*(char **)(obj + 0x112c) + 8) = 0;
   f32 h = ((GameObject_s *)target)->upper_position.min[1];
-  if ((*(u32 *)(*(char **)(((GameObject_s *)target)->character_data_54_ + 0x24) + 0x144) &
+  if ((*(u32 *)(*(char **)&((GameObject_s *)target)->p54->p24 + 0x144) &
        0x20000000) &&
       g_unk00960530 != -1 && ((GameObject_s *)target)->context_id == g_unk00960530) {
     h += g_unk0096549c;

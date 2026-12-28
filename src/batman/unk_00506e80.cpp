@@ -26,6 +26,7 @@
 #include "../gameapi/gizaimessage_s.h"
 #include "../gameapi/characterdata_s.h"
 #include "../gameapi/pushcharacter.h"
+#include "../gameapi/bolt_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005070a0
@@ -228,7 +229,7 @@ static void SearchLight_UpdateTarget(Obj00507520 *self, WORLDINFO_s *o) {
     return;
   Obj00507520X *x = self->x;
   if ((x->pe4 != 0 && !(x->flags & 0x80)) ||
-      (self->w != 0 && *(i16 *)((char *)self->w + 0x100) == 0)) {
+      (self->w != 0 && ((bolt_s *)self->w)->hit_platform == 0)) {
     x->flags |= 2;
     self->x->flags &= 0xffef;
     self->y->field_08 = 0.0f;

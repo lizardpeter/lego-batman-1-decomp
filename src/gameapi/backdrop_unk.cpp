@@ -571,7 +571,7 @@ void FUN_00658990(BDSYS_s *sys) {
 // FUNCTION: LEGOBATMAN 0x00658dc0
 void Unk00658dc0(u8 *obj) {
   if (obj) {
-    for (i32 i = 0; i < *(i32 *)(obj + 0x3168); i++) {
+    for (i32 i = 0; i < ((BDSYS_s *)obj)->count; i++) {
       nulisthdr_s *list = (nulisthdr_s *)(obj + 0xeb0 + i * 0x4ec);
       for (nulistlnk_s *n = (nulistlnk_s *)NuListGetHead((nulisthdr_s *)list); n;
            n = (nulistlnk_s *)NuListGetNext((nulisthdr_s *)list,

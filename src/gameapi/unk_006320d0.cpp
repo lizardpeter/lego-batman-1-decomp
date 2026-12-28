@@ -151,11 +151,11 @@ i32 RailSys_CreateRailCreature(RailSys00632230 *sys, char *obj, i32 arg) {
     *(i32 *)(e + 0xa68) = -1;
     *(i32 *)(e + 0xa6c) = -1;
     *(i32 *)(e + 0xa64) = (obj - (char *)((GameObject_s *)Obj)) / 0x1648;
-    *(i32 *)(e + 0xa68) = *(i16 *)(obj + 0x15b0);
+    *(i32 *)(e + 0xa68) = ((GameObject_s *)obj)->type15b0;
     if (arg != -1) {
       *(i32 *)(e + 0xa6c) = arg;
     }
-    NewPlayerCharacter(obj, -1, *(i16 *)(obj + 0x15b0), 1);
+    NewPlayerCharacter(obj, -1, ((GameObject_s *)obj)->type15b0, 1);
     NuSPrintf(name, "rail_%d", i + 1);
     *(void **)(e + 0xa60) = edSpline_SplineFind((WORLDINFO_s *)world, name);
     return i;
@@ -376,24 +376,24 @@ void DrawRailSparks(List006326a0 *list, i32 index, char *obj) {
   if (((Rail00632800Ent *)e)->f7c > 4.0f) {
     mask |= 6;
   }
-  if ((mask & 1) && *(i32 *)(((GameObject_s *)obj)->f50 + 0x1c) != 0) {
+  if ((mask & 1) && ((GameObject_s *)obj)->model->f_1c != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(world->p138_138_ + 8) + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)&world->game_debris_sys_138->entries + g_unk00966644 * 0x14),
         &((GameObject_s *)obj)->locator_matrices[2].translation, 0x28, FRAMETIME, 0, 0, 0);
   }
-  if ((mask & 2) && *(i32 *)(((GameObject_s *)obj)->f50 + 0x20) != 0) {
+  if ((mask & 2) && ((GameObject_s *)obj)->model->f_20 != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(world->p138_138_ + 8) + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)&world->game_debris_sys_138->entries + g_unk00966644 * 0x14),
         &((GameObject_s *)obj)->locator_matrices[3].translation, 0x28, FRAMETIME, 0, 0, 0);
   }
-  if ((mask & 4) && *(i32 *)(((GameObject_s *)obj)->f50 + 0x24) != 0) {
+  if ((mask & 4) && ((GameObject_s *)obj)->model->f_24 != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(world->p138_138_ + 8) + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)&world->game_debris_sys_138->entries + g_unk00966644 * 0x14),
         &((GameObject_s *)obj)->locator_matrices[4].translation, 0x28, FRAMETIME, 0, 0, 0);
   }
-  if ((mask & 8) && *(i32 *)(((GameObject_s *)obj)->f50 + 0x28) != 0) {
+  if ((mask & 8) && ((GameObject_s *)obj)->model->f_28 != 0) {
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(world->p138_138_ + 8) + g_unk00966644 * 0x14),
+        *(i32 *)(*(char **)&world->game_debris_sys_138->entries + g_unk00966644 * 0x14),
         &((GameObject_s *)obj)->locator_matrices[5].translation, 0x28, FRAMETIME, 0, 0, 0);
   }
   if (mask != 0) {
@@ -453,7 +453,7 @@ i32 MovePlayer_Rails(GameObject_s *object) {
   if (sys != 0) {
     fa = rd->fa;
     fb = rd->fb;
-    if (*(u32 *)(*(char **)(object->character_data_54_ + 0x24) + 0x148) &
+    if (*(u32 *)(*(char **)&object->p54->p24 + 0x148) &
         0x20000000) {
       idx = Rail_GetRailId((List006326a0 *)sys, (GameObject_s *)object);
       if (idx != -1) {

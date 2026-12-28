@@ -159,7 +159,7 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
       surface_index = 0;
     }
     object->reflection_enabled = 2;
-    if ((*(u32 *)(*(char **)(object->character_data_54_ + 0x24) + 0x13c) &
+    if ((*(u32 *)(*(char **)&object->p54->p24 + 0x13c) &
          0x8000) == 0 &&
         (TerSurface[surface_index].flags & 2) != 0) {
       object->f1548 = floor_height;
@@ -236,7 +236,7 @@ i32 SetObjOnSurface(GameObject_s *o_, i32 mode) {
   i32 r = 0;
   if (o->f21c != 2000000.0) {
     char *w = (char *)WorldInfo_CurrentlyActive();
-    if (!(*(u32 *)(((WORLDINFO_s *)w)->p12c_12c + 0x64) & 0x40000)) {
+    if (!(((WORLDINFO_s *)w)->current_level->flags & 0x40000)) {
       f64 d = (f64)0.1f;
       if (mode == 2) {
         f32 v = o->collision_min.y - o->bottom1524 * o->scale + d;
@@ -508,8 +508,8 @@ static __inline f32 Abs5f95d0(f32 f) {
 // FUNCTION: LEGOBATMAN 0x005f95d0
 void Surfaces_ConfigureOverrides(char *world, char *buffer) {
   bool have_tables = g_unk00aca200 != 0;
-  *(char **)(world + 0x5390) = 0;
-  *(char **)(world + 0x5394) = 0;
+  ((WORLDINFO_s *)world)->f_5390 = 0;
+  ((WORLDINFO_s *)world)->f_5394 = 0;
   if (!have_tables || g_unk00aca204 == 0) {
     return;
   }
@@ -532,14 +532,14 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       if (idx == -1) {
         continue;
       }
-      if (*(char **)(world + 0x5390) == 0) {
-        u32 p = (*(u32 *)(world + 0x104) + 3) & ~3;
-        *(u32 *)(world + 0x104) = p;
-        *(u32 *)(world + 0x5390) = p;
+      if (((WORLDINFO_s *)world)->f_5390 == 0) {
+        u32 p = (((WORLDINFO_s *)world)->buf104.addr + 3) & ~3;
+        ((WORLDINFO_s *)world)->buf104.addr = p;
+        *(u32 *)&((WORLDINFO_s *)world)->f_5390 = p;
         NuMemCpy((void *)p, tbl, 0x380);
-        *(i32 *)(world + 0x104) += 0x380;
+        *(i32 *)&((WORLDINFO_s *)world)->buf104.addr += 0x380;
       }
-      ent = *(char **)(world + 0x5390) + idx * 0x1c;
+      ent = ((WORLDINFO_s *)world)->f_5390 + idx * 0x1c;
     } else {
       if (NuStrICmp(fp->word_buf, "layer") != 0 ||
           NuFParGetWord((nufpar_s *)fp) == 0) {
@@ -550,14 +550,14 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       if (idx == -1) {
         continue;
       }
-      if (*(char **)(world + 0x5394) == 0) {
-        u32 p = (*(u32 *)(world + 0x104) + 3) & ~3;
-        *(u32 *)(world + 0x104) = p;
-        *(u32 *)(world + 0x5394) = p;
+      if (((WORLDINFO_s *)world)->f_5394 == 0) {
+        u32 p = (((WORLDINFO_s *)world)->buf104.addr + 3) & ~3;
+        ((WORLDINFO_s *)world)->buf104.addr = p;
+        *(u32 *)&((WORLDINFO_s *)world)->f_5394 = p;
         NuMemCpy((void *)p, tbl, 0x1dc);
-        *(i32 *)(world + 0x104) += 0x1dc;
+        *(i32 *)&((WORLDINFO_s *)world)->buf104.addr += 0x1dc;
       }
-      ent = *(char **)(world + 0x5394) + idx * 0x1c;
+      ent = ((WORLDINFO_s *)world)->f_5394 + idx * 0x1c;
     }
     if (ent == 0) {
       continue;
@@ -583,7 +583,7 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       } else if (NuStrICmp(fp->word_buf, "debris") == 0) {
         if (NuFParGetWord((nufpar_s *)fp) != 0) {
           *(i16 *)(ent + 0x18) = FindGameDebris(
-              (APIDEBRISSYS_s *)*(void **)(world + 0x138), fp->word_buf);
+              (APIDEBRISSYS_s *)((WORLDINFO_s *)world)->p138, fp->word_buf);
         }
       }
     }
@@ -597,12 +597,12 @@ extern i32 (*ClimbCheckFn)(char *);
 void FUN_005f98d0(char *obj) {
   if (g_unk00aca200 != 0 && g_unk00aca204 != 0) {
     NuMemCpy(TerSurface, g_unk00aca200, sizeof(TerSurface));
-    if (*(char **)(obj + 0x5390) != 0) {
-      NuMemCpy(TerSurface, *(char **)(obj + 0x5390), sizeof(TerSurface));
+    if (((WORLDINFO_s *)obj)->f_5390 != 0) {
+      NuMemCpy(TerSurface, ((WORLDINFO_s *)obj)->f_5390, sizeof(TerSurface));
     }
     NuMemCpy(TerLayer, g_unk00aca204, sizeof(TerLayer));
-    if (*(char **)(obj + 0x5394) != 0) {
-      NuMemCpy(TerLayer, *(char **)(obj + 0x5394), sizeof(TerLayer));
+    if (((WORLDINFO_s *)obj)->f_5394 != 0) {
+      NuMemCpy(TerLayer, ((WORLDINFO_s *)obj)->f_5394, sizeof(TerLayer));
     }
   }
 }
@@ -678,7 +678,7 @@ i32 FUN_005f9990(char *obj, i32 flag) {
     ((GameObject_s *)obj)->character_context = (u8)g_unk009604f8;
     i16 s = g_unk00961ad4;
     if (s == -1 ||
-        *(i32 *)(*(char **)(((GameObject_s *)obj)->f50 + 0xc) + s * 4) == 0) {
+        *(i32 *)(*(char **)&((GameObject_s *)obj)->model->tab + s * 4) == 0) {
       s = LEGOACT_FALL;
     }
     ((GameObject_s *)obj)->v94c[0] = vx;
@@ -694,38 +694,38 @@ i32 FUN_005f9990(char *obj, i32 flag) {
 // Per-frame climb/ledge grab update for a player object.
 // FUNCTION: LEGOBATMAN 0x005f9b90
 void FUN_005f9b90(char *obj) {
-  if (g_unk009604f8 == -1 || *(i8 *)(obj + 0x9db) != g_unk009604f8) {
+  if (g_unk009604f8 == -1 || ((GameObject_s *)obj)->context_id != g_unk009604f8) {
     FUN_005f9990(obj, 1);
     return;
   }
-  if (*(u8 *)(obj + 0x24d) != 0 &&
-      ClimbTypeAllowed(*(i8 *)(obj + 0x251), obj)) {
-    u32 vx = *(u32 *)(obj + 0x144c);
-    u32 vy = *(u32 *)(obj + 0x1450);
-    u32 vz = *(u32 *)(obj + 0x1454);
-    *(u32 *)(obj + 0x94c) = vx;
-    *(f32 *)(obj + 0x998) = 0.25f;
-    *(u32 *)(obj + 0x950) = vy;
-    *(u32 *)(obj + 0x954) = vz;
-  } else if (*(u8 *)(obj + 0x15c0) != 0 &&
-             *(f32 *)(obj + 0x84) > *(f32 *)(obj + 0x8ac) &&
-             ClimbTypeAllowed(*(i8 *)(obj + 0x8c0), obj)) {
-    u32 vx = *(u32 *)(obj + 0x8b4);
-    u32 vy = *(u32 *)(obj + 0x8b8);
-    u32 vz = *(u32 *)(obj + 0x8bc);
-    *(u32 *)(obj + 0x94c) = vx;
-    *(f32 *)(obj + 0x998) = 0.25f;
-    *(u32 *)(obj + 0x950) = vy;
-    *(u32 *)(obj + 0x954) = vz;
-  } else if (*(f32 *)(obj + 0x998) > 0.0f) {
-    f32 t = *(f32 *)(obj + 0x998) - FRAMETIME;
-    *(f32 *)(obj + 0x998) = t;
+  if (((GameObject_s *)obj)->ground_flags != 0 &&
+      ClimbTypeAllowed(((GameObject_s *)obj)->surface, obj)) {
+    u32 vx = ((GameObject_s *)obj)->surface_normal.x_0;
+    u32 vy = ((GameObject_s *)obj)->surface_normal.y_4;
+    u32 vz = ((GameObject_s *)obj)->surface_normal.z_8;
+    ((GameObject_s *)obj)->v94c[0] = vx;
+    ((GameObject_s *)obj)->f998 = 0.25f;
+    ((GameObject_s *)obj)->v94c[1] = vy;
+    ((GameObject_s *)obj)->v94c[2] = vz;
+  } else if (((GameObject_s *)obj)->contact_count != 0 &&
+             ((GameObject_s *)obj)->pos_80[1] > ((GameObject_s *)obj)->v8a8.min[1] &&
+             ClimbTypeAllowed(((GameObject_s *)obj)->b8c0_8c0, obj)) {
+    u32 vx = ((GameObject_s *)obj)->v8b4.x_0;
+    u32 vy = ((GameObject_s *)obj)->v8b4.y_4;
+    u32 vz = ((GameObject_s *)obj)->v8b4.z_8;
+    ((GameObject_s *)obj)->v94c[0] = vx;
+    ((GameObject_s *)obj)->f998 = 0.25f;
+    ((GameObject_s *)obj)->v94c[1] = vy;
+    ((GameObject_s *)obj)->v94c[2] = vz;
+  } else if (((GameObject_s *)obj)->f998 > 0.0f) {
+    f32 t = ((GameObject_s *)obj)->f998 - FRAMETIME;
+    ((GameObject_s *)obj)->f998 = t;
     if (t <= 0.0f) {
-      *(i8 *)(obj + 0x9db) = -1;
+      ((GameObject_s *)obj)->context_id = -1;
     }
   }
-  if (*(u8 *)(obj + 0x24d) != 0) {
-    GameAudio_PlaySfx(0x98, (nuvec_s *)(obj + 0x19c), 0, 0);
+  if (((GameObject_s *)obj)->ground_flags != 0) {
+    GameAudio_PlaySfx(0x98, &((GameObject_s *)obj)->lower_position, 0, 0);
   }
 }
 
@@ -765,14 +765,14 @@ i32 FUN_005f9ce0(GameObject_s *o, u16 a2, f32 a3, f32 a4, f32 a5) {
 
 // FUNCTION: LEGOBATMAN 0x005f9e70
 void FUN_005f9e70(char *obj, f32 *vec) {
-  if (*(u8 *)(obj + 0x24d) != 0 && *(u8 *)(obj + 0x251) != 0xff &&
-      (*(u32 *)(obj + 0x1414) & 0x2000) == 0) {
+  if (((GameObject_s *)obj)->ground_flags != 0 && ((GameObject_s *)obj)->f251 != 0xff &&
+      (((GameObject_s *)obj)->flags1414 & 0x2000) == 0) {
     f32 s;
     if (VehicleArea == 0 && Cheats_CheckFlags(0x20000000ULL) != 0 &&
-        (*(u32 *)(obj + 0x140c) & 0x80000000) == 0) {
+        (((GameObject_s *)obj)->flags140c & 0x80000000) == 0) {
       s = g_unk00960afc;
     } else {
-      s = TerSurface[*(i8 *)(obj + 0x251)].movement_scale;
+      s = TerSurface[((GameObject_s *)obj)->surface].movement_scale;
     }
     if (s != 1.0f) {
       vec[0] *= s;
@@ -823,7 +823,7 @@ void InitSurfaceInfo(GameObject_s *game_object) {
   object->b250 = -1;
   GetSurfaceInfo(game_object, 1, object->f21c);
 
-  if ((*(u32 *)(*(char **)(object->character_data_54_ + 0x24) + 0x13c) & 0x8000) ==
+  if ((*(u32 *)(*(char **)&object->p54->p24 + 0x13c) & 0x8000) ==
           0 &&
       object->f1548 == 2000000.0 &&
       object->s15b8 != -1) {

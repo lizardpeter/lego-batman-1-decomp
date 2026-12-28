@@ -578,7 +578,7 @@ i32 FUN_00412da0(AISYS_s *system, Packet00411d90 *packet,
   UAT(owner, 0x15cb, u8) = 1;
   UAT(owner, 0x48c, u32) = flags & ~0x10;
   AISysGetCharacterPathPos((AISYS_s *)system, (APIOBJECT_s *)owner,
-                           (AIPACKET_s *)(owner + 0x290), 0xff, 1);
+                           (AIPACKET_s *)&((GameObject_s *)owner)->name[0], 0xff, 1);
   UAT(owner, 0x48c, u32) = flags;
   UnkAIReset((GameObject_s *)owner);
   return 0;

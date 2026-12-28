@@ -39,6 +39,7 @@
 #include "../gameapi/gameobject_unk.h"
 #include "heartpos_s.h"
 #include "optionssave_s.h"
+#include "ugoobj.h"
 
 // FUNCTION: LEGOBATMAN 0x004dbbc0
 static f32 NuSinApprox(i32 angle);
@@ -962,7 +963,7 @@ i32 FUN_004de700(char *obj) {
   }
   for (i32 i = 19; i <= 23; ++i) {
     if (((WorldView04de700 *)WORLD)->splines->camera_splines[i] != 0) {
-      if (OutSideSplineArea((NUVEC *)(obj + 0x80),
+      if (OutSideSplineArea(&((UgoObj *)obj)->v80,
                             (nugspline_s *)((WorldView04de700 *)WORLD)
                                 ->splines->camera_splines[i],
                             0, 0, 0) == 0) {

@@ -960,7 +960,7 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
   p.flags = 0x256;
   if (FUN_006338d0((WORLDINFO_s *)w) != 0 &&
       (VehicleArea != 0 ||
-       !(*(u32 *)(w->area_130 + 0x7c) & 0x100))) {
+       !(w->area->flags & 0x100))) {
     p.flags |= 0x400;
     p.f34 = (u32)FUN_0048d120;
     (&p)->target = a;

@@ -1019,34 +1019,34 @@ i32 FUN_004910e0(i16 *arg) {
 // FUNCTION: LEGOBATMAN 0x00491200
 void GizPanel_Reset(GIZPANEL_s *o_) {
   char *o = (char *)o_;
-  nuvec_s *v64 = (nuvec_s *)(o + 0x64);
+  nuvec_s *v64 = (nuvec_s *)&((GIZPANEL_s *)o)->f_64;
   nuvec_s t;
   nuvec_s p;
   f32 h;
-  *(f32 *)(o + 0x68) = 0.0f;
-  *(f32 *)(o + 0x64) = 0.0f;
-  *(f32 *)(o + 0x6c) = 0.4f;
-  NuVecRotateY(v64, v64, *(u16 *)(o + 0x5c) + 0x8000);
-  NuVecAdd(v64, v64, (nuvec_s *)(o + 0x50));
-  t = *(nuvec_s *)(o + 0x70);
-  NuVecRotateY(&t, &t, *(u16 *)(o + 0x5c));
-  t.x = ((nuvec_s *)(o + 0x50))->x + t.x;
-  t.z = ((nuvec_s *)(o + 0x50))->z + t.z;
+  ((GIZPANEL_s *)o)->f68 = 0.0f;
+  ((GIZPANEL_s *)o)->f_64 = 0.0f;
+  ((GIZPANEL_s *)o)->f_6c = 0.4f;
+  NuVecRotateY(v64, v64, ((GIZPANEL_s *)o)->y_rotation + 0x8000);
+  NuVecAdd(v64, v64, &((GIZPANEL_s *)o)->position);
+  t = ((GIZPANEL_s *)o)->target_offset;
+  NuVecRotateY(&t, &t, ((GIZPANEL_s *)o)->y_rotation);
+  t.x = (&((GIZPANEL_s *)o)->position)->x + t.x;
+  t.z = (&((GIZPANEL_s *)o)->position)->z + t.z;
   p = t;
-  p.y = ((nuvec_s *)(o + 0x50))->y;
-  *(f32 *)(o + 0x68) = GameShadow(0, v64, 0.2f, -1);
+  p.y = (&((GIZPANEL_s *)o)->position)->y;
+  ((GIZPANEL_s *)o)->f68 = GameShadow(0, v64, 0.2f, -1);
   h = GameShadow(0, &p, 0.2f, -1);
-  *(f32 *)(o + 0x74) = h;
+  ((GIZPANEL_s *)o)->target_offset.min[1] = h;
   if (h != 2000000.0) {
-    *(f32 *)(o + 0x74) = h + g_unk0093e70c;
-    FindAnglesZX(&ShadNorm, (u16 *)(o + 0x82), (u16 *)(o + 0x84));
+    ((GIZPANEL_s *)o)->target_offset.min[1] = h + g_unk0093e70c;
+    FindAnglesZX(&ShadNorm, &((GIZPANEL_s *)o)->target_pitch, &((GIZPANEL_s *)o)->target_roll);
   }
-  *(u8 *)(o + 0x62) = (*(u8 *)(o + 0x62) & 0xfc) | 0xc;
-  *(u16 *)(o + 0x80) = 0;
-  *(f32 *)(o + 0x88) = 0.0f;
-  *(f32 *)(o + 0x90) = 1.0f;
-  NuMtxSetRotationY((numtx_s *)o, *(u16 *)(o + 0x5c));
-  NuMtxTranslate((numtx_s *)o, (nuvec_s *)(o + 0x50));
+  ((GIZPANEL_s *)o)->flags = (((GIZPANEL_s *)o)->flags & 0xfc) | 0xc;
+  ((GIZPANEL_s *)o)->arm_x_rotation = 0;
+  ((GIZPANEL_s *)o)->activation_time = 0.0f;
+  ((GIZPANEL_s *)o)->anim_time = 1.0f;
+  NuMtxSetRotationY((numtx_s *)o, ((GIZPANEL_s *)o)->y_rotation);
+  NuMtxTranslate((numtx_s *)o, &((GIZPANEL_s *)o)->position);
 }
 
 // FUNCTION: LEGOBATMAN 0x004913b0

@@ -36,6 +36,7 @@
 #include "utilities_unk_api.h"
 #include "gizobstacle_unk.h"
 #include "../batman/worldinfo_unk.h"
+#include "technotarget_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00961960
 i16 g_unk00961960 = -1;
@@ -151,17 +152,17 @@ void *FUN_005a7dd0(char *obj) {
   if (obj == 0) {
     return 0;
   }
-  if (*(void **)(obj + 0xb8) == 0) {
+  if (((TechnoTarget_s *)obj)->controlled == 0) {
     Technos_FindTgt((TechnoTarget_s *)obj);
   }
-  switch (*(u8 *)(obj + 0x83)) {
+  switch (((TechnoTarget_s *)obj)->target_mode) {
   case 1:
-    return *(char **)(obj + 0xb8) + 0x80;
+    return *(char **)&((TechnoTarget_s *)obj)->controlled + 0x80;
   case 2:
-    return NuSpecialGetPos(*(nuhspecial_s **)(obj + 0xb8));
+    return NuSpecialGetPos(*(nuhspecial_s **)&((TechnoTarget_s *)obj)->controlled);
   case 3:
     return GizmoGetPos(((WORLDINFO_s *)WORLD)->gizmoSys2b0c,
-                       *(GIZMO **)(obj + 0xb8));
+                       *(GIZMO **)&((TechnoTarget_s *)obj)->controlled);
   }
   return 0;
 }
@@ -387,10 +388,9 @@ i32 Techno_GetOutput(GIZMO_s *gizmo, i32 output, i32 unused) {
                 gizmotypes->types[((GIZMO *)techno->controlled_object)->type_id]
                     .name,
                 "GIZOBSTACLE") == 0) {
-          return *(i32 *)(*(char **)((char *)((GIZMO *)
+          return *(i32 *)(*(char **)&((GIZMO *)
                                                   techno->controlled_object)
-                                         ->object +
-                                     0x34) +
+                                         ->object_0->parts +
                           0x18) == 2;
         }
         break;
@@ -772,8 +772,8 @@ static __declspec(noinline) i32 Grapple_GetAttachPoints(char *obj, nuvec_s *out,
       out->z = (out[1].z + out->z) * 0.5;
       n = 1;
     } else {
-      f64 d1 = NuVecDistSqr(out, (nuvec_s *)(target + 0x30), 0);
-      if (NuVecDistSqr(out2, (nuvec_s *)(target + 0x30), 0) < d1) {
+      f64 d1 = NuVecDistSqr(out, &((GRAPPLE_s *)target)->hook_position, 0);
+      if (NuVecDistSqr(out2, &((GRAPPLE_s *)target)->hook_position, 0) < d1) {
         nuvec_s t = *out;
         out[0] = out[1];
         out[1] = t;
@@ -1289,18 +1289,18 @@ void FUN_005aa370(void *a, i32 b) {
   u16 xr, zr;
   i32 i, j, k;
 
-  if (!UNK5AA370_GRAPPLE(obj)->disabled && (*(u32 *)(obj + 0x9e4) & 0x400000)) {
-    if (*(i32 *)(*(char **)(*(char **)(obj + 0x50) + 0xc) +
-                 *(i16 *)(obj + 0x9d0) * 4) != 0)
+  if (!UNK5AA370_GRAPPLE(obj)->disabled && (((GameObject_s *)obj)->flags9e4 & 0x400000)) {
+    if (*(i32 *)(*(char **)(((GameObject_s *)obj)->f50 + 0xc) +
+                 ((GameObject_s *)obj)->s9d0 * 4) != 0)
       return;
   }
-  if (*(u8 *)(obj + 0x9d9) > 0 && *(i8 *)(obj + 0x9db) == g_unk009604e0)
+  if (((GameObject_s *)obj)->b9d9 > 0 && ((GameObject_s *)obj)->context_id == g_unk009604e0)
     return;
-  if (*(i16 *)(obj + 0x9d0) == g_unk00961974 && *(f32 *)(obj + 0x98c) > 0.3f)
+  if (((GameObject_s *)obj)->s9d0 == g_unk00961974 && ((GameObject_s *)obj)->f98c > 0.3f)
     return;
   for (i = 0; i < 11; i++)
     vtx[i].color = g_unk0095fc2c;
-  if (*(i16 *)(obj + 0x9d0) == g_unk00961974 && *(f32 *)(obj + 0x98c) > 0.1f) {
+  if (((GameObject_s *)obj)->s9d0 == g_unk00961974 && ((GameObject_s *)obj)->f98c > 0.1f) {
     cnt[0] =
         Grapple_GetAttachPoints(obj, ends[0], (char *)UNK5AA370_GRAPPLE(obj));
     VuVec hook(UNK5AA370_GRAPPLE(obj)->hook_position);
@@ -1308,7 +1308,7 @@ void FUN_005aa370(void *a, i32 b) {
     VuVec dir = hook - anchor;
     f32 len = dir.Length();
     NuVecNorm(&dir.Vec(), &dir.Vec());
-    f32 t = (len / g_unk0095fd00) * (0.3f - *(f32 *)(obj + 0x98c));
+    f32 t = (len / g_unk0095fd00) * (0.3f - ((GameObject_s *)obj)->f98c);
     VuVec step = dir * t;
     VuVec top = step + anchor;
     vtx[0].pos = top.Vec();
@@ -1404,9 +1404,9 @@ void FUN_005aa370(void *a, i32 b) {
 
 // FUNCTION: LEGOBATMAN 0x005aabd0
 void FUN_005aabd0(char *world) {
-  char *e = *(char **)(world + 0x51f4);
+  char *e = *(char **)&((WORLDINFO_s *)world)->grapples;
   if (e != 0) {
-    for (i32 i = 0; i < *(i32 *)(world + 0x51f8); i++) {
+    for (i32 i = 0; i < ((WORLDINFO_s *)world)->grapple_count; i++) {
       u16 f = *(u16 *)(e + 0x1e);
       if ((f & 4) && (f & 1) && (f & 2)) {
         char *pair[2];
@@ -1733,18 +1733,18 @@ void Grapples_Update(char *world, void *, f32) {
     if (dg->pad1d) {
       continue;
     }
-    u32 fl = *(u32 *)(o + 0x1fc);
-    if ((fl & 1) && (fl & 0x1000) && *(u8 *)(o + 0x257) == 0) {
-      char *pl = *(char **)(o + 0x1158);
+    u32 fl = ((GameObject_s *)o)->flags1fc;
+    if ((fl & 1) && (fl & 0x1000) && ((GameObject_s *)o)->dead == 0) {
+      char *pl = *(char **)&((GameObject_s *)o)->takeover;
       if (pl && g_unk009604c0 != -1 && *(i8 *)(pl + 0x9db) == g_unk009604c0) {
-        dg->position = *(nuvec_s *)(o + 0x19c);
-        if (*(u32 *)(o + 0x1310) & 0x20) {
-          i32 s = *(i8 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x20a);
-          if (s != -1 && *(i32 *)(*(char **)(o + 0x50) + s * 4 + 0x14) != 0) {
+        dg->position = ((GameObject_s *)o)->lower_position;
+        if (((GameObject_s *)o)->flags1310 & 0x20) {
+          i32 s = *(i8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x20a);
+          if (s != -1 && *(i32 *)(((GameObject_s *)o)->f50 + s * 4 + 0x14) != 0) {
             dg->position = *(nuvec_s *)(o + 0xbc8 + s * 0x40);
           }
         }
-        dg->y_rotation = *(u16 *)(o + 0x246) + 0x8000;
+        dg->y_rotation = ((GameObject_s *)o)->u246 + 0x8000;
         Grapple_Reset(dg, 0);
         dg->has_terrain_platform = 1;
         continue;
@@ -2835,24 +2835,24 @@ i32 FUN_0073c990(f32 v);
 
 // FUNCTION: LEGOBATMAN 0x005adb60
 void FUN_005adb60(char *self, nuvec_s *out) {
-  char *tgt = *(char **)(self + 0x9bc);
+  char *tgt = *(char **)&((GameObject_s *)self)->det;
   Pair_005aabd0 p;
   FindTwoGameObjects((char **)&p, (i32)tgt, 0, 0);
   if (p.b != 0 && self == (char *)p.b) {
     NuVecSub(out, (nuvec_s *)(p.a + 0x190), (nuvec_s *)(tgt + 0x30));
     NuVecNorm(out, out);
-    NuVecScale(out, out, *(f32 *)(self + 0x988));
-    NuVecAdd(out, out, (nuvec_s *)(*(char **)(self + 0x9bc) + 0x3c));
+    NuVecScale(out, out, ((GameObject_s *)self)->f988);
+    NuVecAdd(out, out, (nuvec_s *)(*(char **)&((GameObject_s *)self)->det + 0x3c));
   } else {
     out->x = 0.0f;
-    out->y = -*(f32 *)(self + 0x988);
+    out->y = -((GameObject_s *)self)->f988;
     out->z = 0.0f;
-    f32 s = NuSinApprox(*(u16 *)(self + 0x9cc));
-    i32 n = ((i32)(*(u8 *)(self + 0x9da) << 16)) / 360;
+    f32 s = NuSinApprox(((GameObject_s *)self)->h9cc);
+    i32 n = ((i32)(((GameObject_s *)self)->b9da << 16)) / 360;
     NuVecRotateX(out, out,
-                 (i32)(s * n * *(f32 *)(*(char **)(self + 0x9bc) + 0x4c)));
-    NuVecRotateY(out, out, *(u16 *)(self + 0x9ca));
-    NuVecAdd(out, out, (nuvec_s *)(*(char **)(self + 0x9bc) + 0x3c));
+                 (i32)(s * n * *(f32 *)(*(char **)&((GameObject_s *)self)->det + 0x4c)));
+    NuVecRotateY(out, out, ((GameObject_s *)self)->start_angle);
+    NuVecAdd(out, out, (nuvec_s *)(*(char **)&((GameObject_s *)self)->det + 0x3c));
   }
 }
 
@@ -2860,50 +2860,50 @@ extern i16 g_unk00961974;
 extern i32 g_unk009604e0;
 
 static __forceinline i32 SteerToPoint_005adc70(char *self) {
-  *(f32 *)(self + 0x1440) =
-      (*(f32 *)(self + 0x94c) - *(f32 *)(self + 0x190)) * 20.0;
-  *(f32 *)(self + 0x1444) =
-      (*(f32 *)(self + 0x950) - *(f32 *)(self + 0x194)) * 20.0;
-  *(f32 *)(self + 0x1448) =
-      (*(f32 *)(self + 0x954) - *(f32 *)(self + 0x198)) * 20.0;
+  ((GameObject_s *)self)->target_velocity_x =
+      (((GameObject_s *)self)->rows[0].min[0] - ((GameObject_s *)self)->upper_position.min[0]) * 20.0;
+  ((GameObject_s *)self)->p1440.min[1] =
+      (((GameObject_s *)self)->rows[0].min[1] - ((GameObject_s *)self)->upper_position.min[1]) * 20.0;
+  ((GameObject_s *)self)->target_velocity_z =
+      (((GameObject_s *)self)->rows[0].min[2] - ((GameObject_s *)self)->upper_position.min[2]) * 20.0;
   return 1;
 }
 
 // FUNCTION: LEGOBATMAN 0x005adc70
 i32 FUN_005adc70(char *self) {
-  if (g_unk00961974 != -1 && *(i16 *)(self + 0x9d0) == g_unk00961974) {
-    char *t = *(char **)(self + 0x9bc);
-    *(f32 *)(self + 0x1440) =
-        (*(f32 *)(t + 0x24) - *(f32 *)(self + 0x5c)) * 7.0;
-    *(f32 *)(self + 0x1448) =
-        (*(f32 *)(t + 0x2c) - *(f32 *)(self + 0x64)) * 7.0;
+  if (g_unk00961974 != -1 && ((GameObject_s *)self)->s9d0 == g_unk00961974) {
+    char *t = *(char **)&((GameObject_s *)self)->det;
+    ((GameObject_s *)self)->target_velocity_x =
+        (*(f32 *)(t + 0x24) - ((GameObject_s *)self)->pos[0]) * 7.0;
+    ((GameObject_s *)self)->target_velocity_z =
+        (*(f32 *)(t + 0x2c) - ((GameObject_s *)self)->position.min[2]) * 7.0;
     return 0;
   }
-  if (*(u8 *)(self + 0x9d9) == 1 && *(i8 *)(self + 0x9db) == g_unk009604e0) {
+  if (((GameObject_s *)self)->b9d9 == 1 && ((GameObject_s *)self)->context_id == g_unk009604e0) {
     return SteerToPoint_005adc70(self);
   }
-  if (*(u8 *)(self + 0x9d9) == 2) {
+  if (((GameObject_s *)self)->b9d9 == 2) {
     return SteerToPoint_005adc70(self);
   }
   nuvec_s v;
   FUN_005adb60(self, &v);
-  *(f32 *)(self + 0x1440) = (v.x - *(f32 *)(self + 0x190)) * 5.0;
-  *(f32 *)(self + 0x1444) = (v.y - *(f32 *)(self + 0x194)) * 5.0;
-  *(f32 *)(self + 0x1448) = (v.z - *(f32 *)(self + 0x198)) * 5.0;
-  char *t = *(char **)(self + 0x9bc);
-  if (t != 0 && (*(u8 *)(t + 0x1e) & 4) && *(u8 *)(self + 0x9da) == 0) {
-    f32 amp = (f32)(*(f32 *)(self + 0x988) * (f64)0.075f);
-    f64 sa = NuSinApprox(*(u16 *)(self + 0x9cc)) * amp;
-    *(f32 *)(self + 0x1440) =
+  ((GameObject_s *)self)->target_velocity_x = (v.x - ((GameObject_s *)self)->upper_position.min[0]) * 5.0;
+  ((GameObject_s *)self)->p1440.min[1] = (v.y - ((GameObject_s *)self)->upper_position.min[1]) * 5.0;
+  ((GameObject_s *)self)->target_velocity_z = (v.z - ((GameObject_s *)self)->upper_position.min[2]) * 5.0;
+  char *t = *(char **)&((GameObject_s *)self)->det;
+  if (t != 0 && (*(u8 *)(t + 0x1e) & 4) && ((GameObject_s *)self)->b9da == 0) {
+    f32 amp = (f32)(((GameObject_s *)self)->f988 * (f64)0.075f);
+    f64 sa = NuSinApprox(((GameObject_s *)self)->h9cc) * amp;
+    ((GameObject_s *)self)->target_velocity_x =
         (f32)(sa +
               ((f64)qrand() * 1.5259021893143654e-05 - 0.5) *
                   0.10000000149011612 +
-              *(f32 *)(self + 0x1440));
-    f32 c = NuSinApprox(*(u16 *)(self + 0x9cc) + 0x4000);
-    *(f32 *)(self + 0x1448) =
+              ((GameObject_s *)self)->target_velocity_x);
+    f32 c = NuSinApprox(((GameObject_s *)self)->h9cc + 0x4000);
+    ((GameObject_s *)self)->target_velocity_z =
         (f32)(((f64)qrand() * 1.5259021893143654e-05 - 0.5) *
                   0.10000000149011612 +
-              c * amp + *(f32 *)(self + 0x1448));
+              c * amp + ((GameObject_s *)self)->target_velocity_z);
   }
   return 1;
 }
@@ -2939,20 +2939,20 @@ i32 Unk_005ade70(Unk005ade70 *o, f32 *out) {
 // FUNCTION: LEGOBATMAN 0x005adeb0
 void FUN_005adeb0(char *o, nuvec_s *out_) {
   f32 *out = (f32 *)out_;
-  if (*(u8 *)(o + 0x9d9) == 1 && *(i8 *)(o + 0x9db) == g_unk009604e0) {
-    out[0] = *(f32 *)(o + 0x94c);
-    out[1] = *(f32 *)(o + 0x950) - (*(f32 *)(o + 0x188) - *(f32 *)(o + 0x17c));
-    out[2] = *(f32 *)(o + 0x954);
+  if (((GameObject_s *)o)->b9d9 == 1 && ((GameObject_s *)o)->context_id == g_unk009604e0) {
+    out[0] = ((GameObject_s *)o)->rows[0].min[0];
+    out[1] = ((GameObject_s *)o)->rows[0].min[1] - (((GameObject_s *)o)->collision_max.min[1] - ((GameObject_s *)o)->collision_min.min[1]);
+    out[2] = ((GameObject_s *)o)->rows[0].min[2];
   } else {
-    ((u32 *)out)[0] = *(u32 *)(o + 0x5c);
-    ((u32 *)out)[1] = *(u32 *)(o + 0x60);
-    ((u32 *)out)[2] = *(u32 *)(o + 0x64);
+    ((u32 *)out)[0] = ((GameObject_s *)o)->pos_58[1];
+    ((u32 *)out)[1] = ((GameObject_s *)o)->pos_58[2];
+    ((u32 *)out)[2] = ((GameObject_s *)o)->position.z_8;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x005adf10
 void FUN_005adf10(char *obj, f32 *out) {
-  char *t = *(char **)(obj + 0x9bc);
+  char *t = *(char **)&((GameObject_s *)obj)->det;
   char *pair[2];
   if (FindTwoGameObjects(pair, (i32)t, 0, 0) == 2 && pair[1] == obj) {
     *(nuvec_s *)out = *(nuvec_s *)(pair[0] + 0x190);

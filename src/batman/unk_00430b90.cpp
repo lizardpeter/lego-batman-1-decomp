@@ -360,8 +360,7 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
   }
   f32 *pos = &((GameObject_s *)obj)->pos_80[0];
   AddVariableShotDebrisEffectTimed1(
-      *(i32 *)(*(char **)(((WORLDINFO_s *)WORLD)->p138_138_ +
-                          8) +
+      *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->game_debris_sys_138->entries +
                0x640),
       (nuvec_s *)pos, 0x39, FRAMETIME, 0, 0, 0);
   if (((GameObject_s *)obj)->f988 < 0.0f) {
@@ -372,8 +371,7 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
         (Sys004316f0 *)*(i32 *)&((WORLDINFO_s *)WORLD)->f5300,
         (Src00430f60 *)&((GameObject_s *)obj)->base[56]);
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(((WORLDINFO_s *)WORLD)->p138_138_ +
-                            8) +
+        *(i32 *)(*(char **)&((WORLDINFO_s *)WORLD)->game_debris_sys_138->entries +
                  0x62c),
         (nuvec_s *)pos, 0x43, FRAMETIME, 0, 0, 0);
   }

@@ -704,7 +704,7 @@ f32 FUN_0062f230(char *obj) {
     }
     u8 d = (u8)move[0x99];
     if (d != 0) {
-      char *anim = (*(char ***)(*(char **)(obj + 0x50) + 8))[idx];
+      char *anim = (*(char ***)(((GameObject_s *)obj)->f50 + 8))[idx];
       return (f32)d / (f32)(i8)anim[0xe];
     }
   }
@@ -713,9 +713,9 @@ f32 FUN_0062f230(char *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0062f2b0
 u32 FUN_0062f2b0(char *obj) {
-  if (obj != 0 && *(char *)(obj + 0x9db) == LEGOCONTEXT_SPECIALMOVE &&
-      *(u8 *)(obj + 0x9de) != 0xff) {
-    return (*(u32 *)(obj + 0x9e4) >> 10) & 1;
+  if (obj != 0 && ((GameObject_s *)obj)->b9db == LEGOCONTEXT_SPECIALMOVE &&
+      *(u8 *)&((GameObject_s *)obj)->special_move != 0xff) {
+    return (((GameObject_s *)obj)->flags9e4 >> 10) & 1;
   }
   return 0;
 }
@@ -749,18 +749,18 @@ i32 SpecialMove_CanUse_0062f320(i32 idx, char *obj, char *player, u32 flags) {
       return 0;
     }
     WORLDINFO_s *w = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
-    if (!(*(u16 *)(player + 0x15b0) == g_unk00936530 && w != 0 &&
+    if (!(((GameObject_s *)player)->s15b0 == g_unk00936530 && w != 0 &&
           w->f12c_12c == ((i32)g_unk009ca8a8) &&
-          !(*(f32 *)(player + 0x1534) > 0.0f) &&
-          !(*(u32 *)(player + 0x1410) & 0x4000000))) {
-      if (*(u32 *)(player + 0x140c) & 0x80000000) {
+          !(((GameObject_s *)player)->f1534 > 0.0f) &&
+          !(((GameObject_s *)player)->flags1410 & 0x4000000))) {
+      if (((GameObject_s *)player)->flags140c & 0x80000000) {
         if (!(*(u16 *)((char *)SpecialMoves + idx * 0x9c + 0x74) & 0x1000)) {
           return 0;
         }
       }
     }
     if (*(u16 *)((char *)SpecialMoves + idx * 0x9c + 0x74) & 0x800) {
-      if (*(u8 *)(obj + 0x1fc) & 0x80) {
+      if (((GameObject_s *)obj)->b1fc & 0x80) {
         return 0;
       }
     }
@@ -799,10 +799,10 @@ extern u32 g_unk009623b4;
 static i32 FUN_0062f480(char *obj, char *other) {
   f32 a[3];
   f32 d[3];
-  a[0] = *(f32 *)(obj + 0x5c);
-  a[1] = *(f32 *)(obj + 0x1528) * *(f32 *)(obj + 0xa8) + *(f32 *)(obj + 0x60);
-  a[2] = *(f32 *)(obj + 0x64);
-  if (NuVecDist((nuvec_s *)(other + 0x5c), (nuvec_s *)(obj + 0x5c),
+  a[0] = ((GameObject_s *)obj)->pos[0];
+  a[1] = ((GameObject_s *)obj)->top1528 * ((GameObject_s *)obj)->scale + ((GameObject_s *)obj)->position.min[1];
+  a[2] = ((GameObject_s *)obj)->position.min[2];
+  if (NuVecDist(&((GameObject_s *)other)->position, &((GameObject_s *)obj)->position,
                 (nuvec_s *)d) != 0.0f) {
     if (NewRayCastScaleYMask((nuvec_s *)a, (nuvec_s *)d, 0.0f, 1.0f, 0,
                              g_unk009623b4 | g_unk00aca1f0 | 0x5f)) {
@@ -823,15 +823,15 @@ i32 SpecialMove_Check(char *player, char *target, u32 flags, i32 type) {
   i32 count = 0;
   if (SpecialMoves == 0)
     return -1;
-  if ((*(u8 *)(player + 0x1fc) & 0x80) && *(f32 *)(player + 0x1238) > 0.0f)
+  if ((((GameObject_s *)player)->b1fc & 0x80) && ((GameObject_s *)player)->loc[26].m20 > 0.0f)
     return -1;
   if (LEGOCONTEXT_SPECIALMOVE == -1 || LEGOCONTEXT_SPECIALMOVE2 == -1)
     return -1;
-  if (g_unk00960594 != -1 && *(char *)(target + 0x9db) == g_unk00960594)
+  if (g_unk00960594 != -1 && ((GameObject_s *)target)->b9db == g_unk00960594)
     return -1;
-  if (*(f32 *)(target + 0x1534) > 0.0f ||
-      (*(u32 *)(target + 0x1410) & 0x4000000) ||
-      *(char *)(target + 0x9db) == LEGOCONTEXT_SPECIALMOVE ||
+  if (((GameObject_s *)target)->f1534 > 0.0f ||
+      (((GameObject_s *)target)->flags1410 & 0x4000000) ||
+      ((GameObject_s *)target)->b9db == LEGOCONTEXT_SPECIALMOVE ||
       FUN_0062f480(player, target) != 0)
     return -1;
   {
@@ -842,13 +842,13 @@ i32 SpecialMove_Check(char *player, char *target, u32 flags, i32 type) {
         do {
           if ((((i8)*p == -1 && type == 0) || (i8)*p == type) &&
               SpecialMove_CanUse_0062f320(i, player, target, flags)) {
-            i32 b = *(i16 *)(player + 0x15b0);
+            i32 b = ((GameObject_s *)player)->type15b0;
             if ((*(u32 *)(p + (b / 32) * 4 - 0x90) & (1 << (b % 32))) &&
-                *(i32 *)(*(char **)(*(char **)(player + 0x50) + 0xc) +
+                *(i32 *)(*(char **)(((GameObject_s *)player)->f50 + 0xc) +
                          *(i16 *)(p - 0x98) * 4) != 0) {
-              b = *(i16 *)(target + 0x15b0);
+              b = ((GameObject_s *)target)->type15b0;
               if ((*(u32 *)(p + (b / 32) * 4 - 0x64) & (1 << (b % 32))) &&
-                  *(i32 *)(*(char **)(*(char **)(target + 0x50) + 0xc) +
+                  *(i32 *)(*(char **)(((GameObject_s *)target)->f50 + 0xc) +
                            *(i16 *)(p - 0x96) * 4) != 0 &&
                   (r < *(u8 *)(p - 0x22) || (flags & 0x100))) {
                 mask |= (u64)1 << i;
@@ -921,7 +921,7 @@ void SpecialMove_Start(char *a, char *b, i32 idx, i32 flag) {
   }
   move = (char *)SpecialMoves + idx * 0x9c;
   phase = idx != -1 ? *(i16 *)move : -1;
-  has2 = *(u32 *)((*(char ***)(((GameObject_s *)a)->f50 + 8))[phase] + 4) & 2;
+  has2 = *(u32 *)((*(char ***)&((GameObject_s *)a)->model->anims)[phase] + 4) & 2;
   if (has2) {
     if (((GameObject_s *)a)->b1fc & 0x80)
       dur = g_unk00964fb4;
@@ -959,7 +959,7 @@ void SpecialMove_Start(char *a, char *b, i32 idx, i32 flag) {
   SetWeaponIn((GameObject_s *)a);
   if (flag)
     ResetAnimPacket(&((GameObject_s *)a)->anim_packet, -1);
-  if (*(u32 *)(*(char **)(((GameObject_s *)a)->character_data_54_ + 0x24) + 0x13c) & 0x800000) {
+  if (*(u32 *)(*(char **)&((GameObject_s *)a)->p54->p24 + 0x13c) & 0x800000) {
     Hint_SetComplete(g_unk00960ea4);
   } else {
     i16 id = ((GameObject_s *)a)->type15b0;
@@ -1003,7 +1003,7 @@ void SpecialMove_Start(char *a, char *b, i32 idx, i32 flag) {
 }
 
 static __forceinline u32 SpecialMoveFlag(char *obj, u32 bit) {
-  i32 m = *(char *)(obj + 0x9de);
+  i32 m = ((GameObject_s *)obj)->special_move;
   if (m != -1)
     return *(u8 *)((char *)SpecialMoves + m * 0x9c + 0x74) & bit;
   return 0;
@@ -1017,13 +1017,13 @@ static void FUN_0062fb60(char *obj) {
   char *p = *(char **)&((GameObject_s *)obj)->force_target;
   u8 t = *(u8 *)((char *)SpecialMoves + ((GameObject_s *)obj)->special_move * 0x9c + 0x98);
   i32 score = (t != 0xff ? 0x5a : 0) + 10;
-  if (p != 0 && *(u8 *)(*(char **)&((GameObject_s *)p)->coin_packet + 0xa) > 1) {
+  if (p != 0 && ((GameObject_s *)p)->coin_packet->active > 1) {
     ScoreMultiplier_IncrementMultiplier((GameObject_s *)p, 1, g_unk0096561c,
                                         g_unk00965620);
     ScoreMultiplier_DrawGameMessage((GameObject_s *)p, (GameObject_s *)obj);
   }
   i32 dmg;
-  if ((*(u8 *)(*(char **)&((GameObject_s *)obj)->force_target + 0x1fc) & 0x80) &&
+  if ((((GameObject_s *)obj)->force_target->b1fc & 0x80) &&
       Player_HasInvincibility((GameObject_s *)*(char **)&((GameObject_s *)obj)->force_target)) {
     dmg = 1;
   } else {
@@ -1043,13 +1043,13 @@ static inline i32 InContext0062fc50(char *obj, i32 context) {
 // FUNCTION: LEGOBATMAN 0x0062fc50
 i32 FUN_0062fc50(char *obj) {
   if (LEGOCONTEXT_SPECIALMOVE != -1 &&
-      *(char *)(obj + 0x9db) == LEGOCONTEXT_SPECIALMOVE &&
-      *(char *)(obj + 0x9de) != -1 && *(char **)(obj + 0x9a8) != 0 &&
-      InContext0062fc50(*(char **)(obj + 0x9a8), LEGOCONTEXT_SPECIALMOVE2)) {
+      ((GameObject_s *)obj)->b9db == LEGOCONTEXT_SPECIALMOVE &&
+      ((GameObject_s *)obj)->special_move != -1 && *(char **)&((GameObject_s *)obj)->force_target != 0 &&
+      InContext0062fc50(*(char **)&((GameObject_s *)obj)->force_target, LEGOCONTEXT_SPECIALMOVE2)) {
     if (SpecialMoveFlag(obj, 4)) {
-      FUN_0062fb60(*(char **)(obj + 0x9a8));
+      FUN_0062fb60(*(char **)&((GameObject_s *)obj)->force_target);
     }
-    char *other = *(char **)(obj + 0x9a8);
+    char *other = *(char **)&((GameObject_s *)obj)->force_target;
     if (other != 0) {
       *(char *)(other + 0x9db) = -1;
     }
@@ -1062,12 +1062,12 @@ i32 FUN_0062fc50(char *obj) {
 void FUN_0062fce0(char *obj) {
   char *other;
   if ((LEGOCONTEXT_SPECIALMOVE != -1 &&
-       *(char *)(obj + 0x9db) == LEGOCONTEXT_SPECIALMOVE &&
-       *(char *)(obj + 0x9de) != -1) ||
+       ((GameObject_s *)obj)->b9db == LEGOCONTEXT_SPECIALMOVE &&
+       ((GameObject_s *)obj)->special_move != -1) ||
       (LEGOCONTEXT_SPECIALMOVE2 != -1 &&
-       *(char *)(obj + 0x9db) == LEGOCONTEXT_SPECIALMOVE2)) {
-    *(char *)(obj + 0x9db) = -1;
-    other = *(char **)(obj + 0x9a8);
+       ((GameObject_s *)obj)->b9db == LEGOCONTEXT_SPECIALMOVE2)) {
+    ((GameObject_s *)obj)->b9db = -1;
+    other = *(char **)&((GameObject_s *)obj)->force_target;
     if (other != 0) {
       if ((LEGOCONTEXT_SPECIALMOVE != -1 &&
            *(char *)(other + 0x9db) == LEGOCONTEXT_SPECIALMOVE &&
@@ -1081,7 +1081,7 @@ void FUN_0062fce0(char *obj) {
 }
 
 static __forceinline u32 SpecialMoveObjFlag(char *obj, u32 mask) {
-  i32 idx = *(char *)(obj + 0x9de);
+  i32 idx = ((GameObject_s *)obj)->special_move;
   if (idx != -1)
     return *(u8 *)((char *)SpecialMoves + idx * 0x9c + 0x74) & mask;
   return 0;
@@ -1092,16 +1092,16 @@ i32 PlayDoomedSfx(GameObject_s *object);
 
 static __forceinline void SpecialMoveHitAround(char *obj, char *victim) {
   if (victim != 0) {
-    f32 *pos = (f32 *)(obj + 0x80);
-    f32 s = *(f32 *)(obj + 0x1dc) * 1.5;
+    f32 *pos = &((GameObject_s *)obj)->pos_80[0];
+    f32 s = ((GameObject_s *)obj)->radius * 1.5;
     f32 mn[3];
     f32 mx[3];
     mn[0] = pos[0] - s;
-    mn[2] = *(f32 *)(obj + 0x88) - s;
+    mn[2] = ((GameObject_s *)obj)->pos_80[2] - s;
     mx[0] = pos[0] + s;
-    mx[2] = *(f32 *)(obj + 0x88) + s;
-    mn[1] = *(f32 *)(obj + 0x84) - s;
-    mx[1] = *(f32 *)(obj + 0x84) + s;
+    mx[2] = ((GameObject_s *)obj)->pos_80[2] + s;
+    mn[1] = ((GameObject_s *)obj)->pos_80[1] - s;
+    mx[1] = ((GameObject_s *)obj)->pos_80[1] + s;
     GizmoBlowUp_Hit((BoltObj_s *)victim, (nuvec_s *)pos, 1, s, (nuvec_s *)mn,
                     (nuvec_s *)mx, 0, 6, 0);
   }
@@ -1135,7 +1135,7 @@ void FUN_0062fd70(char *obj) {
         }
         if (((GameObject_s *)obj)->f98c <= 0.0f) {
           if (*(char *)(move + 0x9a) != -1)
-            *(u32 *)(*(char **)&((GameObject_s *)obj)->force_target + 0x9e4) |= 0x200;
+            ((GameObject_s *)obj)->force_target->flags9e4 |= 0x200;
           if (SpecialMoveObjFlag(obj, 2)) {
             SpecialMoveHitAround(obj, other);
             FUN_0062fb60(obj);
@@ -1154,8 +1154,8 @@ void FUN_0062fd70(char *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0062ffc0
 void FUN_0062ffc0(char *obj) {
-  nuvec_s v = *(nuvec_s *)(obj + 0x80);
-  SPECIALMOVE_s *move = &SpecialMoves[*(i8 *)(obj + 0x9de)];
+  nuvec_s v = ((GameObject_s *)obj)->v80;
+  SPECIALMOVE_s *move = &SpecialMoves[((GameObject_s *)obj)->b9de];
   f32 *anim = FUN_0062ef90((SMObj0062ef90 *)obj);
   f32 a;
   f32 b;
@@ -1168,7 +1168,7 @@ void FUN_0062ffc0(char *obj) {
           move->next_phase == -1)
         FUN_005a0200(obj);
     }
-    i32 m = *(char *)(obj + 0x9de);
+    i32 m = ((GameObject_s *)obj)->special_move;
     if (m >= 0 && m < SpecialMoveCount) {
       a = SpecialMoves[m].attacker_speed_x;
       b = SpecialMoves[m].attacker_speed_z;
@@ -1180,52 +1180,52 @@ void FUN_0062ffc0(char *obj) {
   }
   if (c1 || c2) {
     if (c1)
-      v.x = a * *(f32 *)(obj + 0x1568);
+      v.x = a * ((GameObject_s *)obj)->anim_speed_mul;
     else
       v.x = 0.0f;
-    v.y = *(f32 *)(obj + 0x1444);
+    v.y = ((GameObject_s *)obj)->p1440.min[1];
     if (c2)
-      v.z = b * *(f32 *)(obj + 0x1568);
+      v.z = b * ((GameObject_s *)obj)->anim_speed_mul;
     else
       v.z = 0.0f;
-    NuVecRotateY((nuvec_s *)(obj + 0x1440), &v, *(u16 *)(obj + 0x5a));
-    if (*(f32 *)(*(char **)(obj + 0x112c) + 0x28) > 0.0f &&
+    NuVecRotateY(&((GameObject_s *)obj)->p1440, &v, ((GameObject_s *)obj)->move_angle);
+    if (*(f32 *)(*(char **)&((GameObject_s *)obj)->aux + 0x28) > 0.0f &&
         FUN_0062eed0((SMObjView2_s *)obj) != 0) {
       f32 speed =
-          AnimSpeedZ(*(CHARACTERMODEL_s **)(obj + 0x50),
-                     SpecialMoves[*(i8 *)(obj + 0x9de)].attacker_move_action);
+          AnimSpeedZ(((GameObject_s *)obj)->model,
+                     SpecialMoves[((GameObject_s *)obj)->b9de].attacker_move_action);
       if (speed <= 0.0f)
-        speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xac);
-      *(f32 *)(obj + 0x1440) = NuSinApprox(*(u16 *)(obj + 0x246)) * speed;
-      *(f32 *)(obj + 0x1448) =
-          NuSinApprox(*(u16 *)(obj + 0x246) + 0x4000) * speed;
+        speed = *(f32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0xac);
+      ((GameObject_s *)obj)->target_velocity_x = NuSinApprox(((GameObject_s *)obj)->u246) * speed;
+      ((GameObject_s *)obj)->target_velocity_z =
+          NuSinApprox(((GameObject_s *)obj)->u246 + 0x4000) * speed;
     }
     return;
   }
-  if (*(f32 *)(*(char **)(obj + 0x112c) + 0x28) > 0.0f &&
+  if (*(f32 *)(*(char **)&((GameObject_s *)obj)->aux + 0x28) > 0.0f &&
       FUN_0062eed0((SMObjView2_s *)obj) != 0) {
     f32 speed =
-        AnimSpeedZ(*(CHARACTERMODEL_s **)(obj + 0x50),
-                   SpecialMoves[*(i8 *)(obj + 0x9de)].attacker_move_action);
+        AnimSpeedZ(((GameObject_s *)obj)->model,
+                   SpecialMoves[((GameObject_s *)obj)->b9de].attacker_move_action);
     if (speed <= 0.0f)
-      speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xac);
-    *(f32 *)(obj + 0x1440) = NuSinApprox(*(u16 *)(obj + 0x246)) * speed;
-    *(f32 *)(obj + 0x1448) =
-        NuSinApprox(*(u16 *)(obj + 0x246) + 0x4000) * speed;
+      speed = *(f32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0xac);
+    ((GameObject_s *)obj)->target_velocity_x = NuSinApprox(((GameObject_s *)obj)->u246) * speed;
+    ((GameObject_s *)obj)->target_velocity_z =
+        NuSinApprox(((GameObject_s *)obj)->u246 + 0x4000) * speed;
   } else {
-    *(f32 *)(obj + 0x1440) = 0.0f;
-    *(f32 *)(obj + 0x68) = 0.0f;
-    *(f32 *)(obj + 0x1448) = 0.0f;
-    *(f32 *)(obj + 0x70) = 0.0f;
+    ((GameObject_s *)obj)->target_velocity_x = 0.0f;
+    ((GameObject_s *)obj)->vel[0] = 0.0f;
+    ((GameObject_s *)obj)->target_velocity_z = 0.0f;
+    ((GameObject_s *)obj)->vel[2] = 0.0f;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x006302c0
 void FUN_006302c0(char *obj, f32 *out) {
-  char *other = *(char **)(obj + 0x9a8);
+  char *other = *(char **)&((GameObject_s *)obj)->force_target;
   if (other != 0) {
     nuvec_s v;
-    NuVecSub(&v, (nuvec_s *)(other + 0x5c), (nuvec_s *)(obj + 0x5c));
+    NuVecSub(&v, (nuvec_s *)(other + 0x5c), &((GameObject_s *)obj)->position);
     if (*(char *)(other + 0x9db) == LEGOCONTEXT_SPECIALMOVE &&
         *(char **)(other + 0x9a8) == obj) {
       out[1] = v.y;
@@ -1459,13 +1459,11 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
       f32 frame = AnimListFrame(((GameObject_s *)obj)->model,
                                 ((GameObject_s *)obj)->s9d0, 0);
       if (frame > 0.0f && frame <= step) {
-        void *anim = ((void **)*(char **)(((GameObject_s *)obj)->f50 +
-                                          8))[((GameObject_s *)obj)->s9d0];
+        void *anim = ((void **)*(char **)&((GameObject_s *)obj)->model->anims)[((GameObject_s *)obj)->s9d0];
         if (anim != 0) {
           ((GameObject_s *)obj)->flags9e4 |= 0x40;
           ((GameObject_s *)obj)->attack_locator =
-              *((u8 *)(((void **)*(char **)(((GameObject_s *)obj)->f50 +
-                                            8))[((GameObject_s *)obj)->s9d0]) +
+              *((u8 *)(((void **)*(char **)&((GameObject_s *)obj)->model->anims)[((GameObject_s *)obj)->s9d0]) +
                 0xa);
           ((GameObject_s *)obj)->flags1310 |= 0x800;
         }
@@ -1506,7 +1504,7 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
       i32 type = phase == 1 ? 0 : ((phase != 2 ? 0x200 : 0) + 0x200);
       i32 next = SpecialMove_Check(obj, *(char **)&((GameObject_s *)obj)->force_target, type,
                                    *(i8 *)(move + 0x98) + 1);
-      if (next != -1 && ((void **)*(char **)(((GameObject_s *)obj)->f50 + 0xc))[*(
+      if (next != -1 && ((void **)*(char **)&((GameObject_s *)obj)->model->tab)[*(
                             i16 *)((char *)SpecialMoves + next * 0x9c)] != 0) {
         SpecialMove_Start(obj, *(char **)&((GameObject_s *)obj)->force_target, next, 0);
       } else {
@@ -1579,7 +1577,7 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
     }
     if (idx == -1)
       return;
-    if (((void **)*(char **)(((GameObject_s *)obj)->f50 + 0xc))[anim] == 0)
+    if (((void **)*(char **)&((GameObject_s *)obj)->model->tab)[anim] == 0)
       return;
     {
       f32 dur = AnimDuration(((GameObject_s *)obj)->type15b0, anim, 0.0f, 0.0f, 0);
@@ -1587,9 +1585,9 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
       if (!(r > 0.0f))
         return;
     }
-    if (!(*(u8 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x14c) & 0x80))
+    if (!(*(u8 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x14c) & 0x80))
       ResetAnimPacket(&((GameObject_s *)obj)->anim_packet, -1);
-    if (!(*(u32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x148) &
+    if (!(*(u32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x148) &
           0x20000))
       FUN_005a0200(obj);
     SpecialMove_Start(obj, (char *)ctx.object, idx, 1);

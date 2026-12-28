@@ -22,6 +22,7 @@
 #include "unk_005b6c50_api.h"
 #include "utilities_unk_api.h"
 #include "../batman/rideobject_s.h"
+#include "ai/aisys_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00663840
 static f32 NuSinApprox(i32 angle);
@@ -475,8 +476,8 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
         {
           char *area = (char *)AISysFindArea(
               ((WORLDINFO_s *)WORLD)->aiSys2bf8, (char *)e->ref);
-          if (area != 0 && *(char **)(area + 0x38) != 0) {
-            i32 idx = (area - *(char **)(*(char **)(area + 0x38) + 0x244)) >> 6;
+          if (area != 0 && *(char **)&((AIAREA_s *)area)->system != 0) {
+            i32 idx = (area - *(char **)(*(char **)&((AIAREA_s *)area)->system + 0x244)) >> 6;
             if (((i64)(1 << idx) & other->mask) != 0) {
               inArea = 1;
             }

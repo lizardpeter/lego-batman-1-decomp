@@ -1048,7 +1048,7 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
     return NULL;
   nuvec_s velocity;
   MakeThrowVector((f32 *)&velocity, &matrix->m30,
-                  (f32 *)(*(u8 **)&object->force_throw_target + 0x80),
+                  &object->force_throw_target->pos_80[0],
                   (f32 *)&g_unk00ab056c.v000_2, speed, gravity);
   AddPartParams params =
       (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));

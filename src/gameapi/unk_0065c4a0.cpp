@@ -48,8 +48,8 @@ i32 Unk_0065c4c0(char *obj) {
 
 // FUNCTION: LEGOBATMAN 0x0065c500
 i32 Unk_0065c500(char *obj) {
-  if (g_unk00960574 != -1 && *(signed char *)(obj + 0x9db) == g_unk00960574 &&
-      *(char *)(obj + 0x9d9) == 0) {
+  if (g_unk00960574 != -1 && ((GameObject_s *)obj)->context_id == g_unk00960574 &&
+      ((GameObject_s *)obj)->b9d9_9d9 == 0) {
     return 1;
   }
   return 0;
@@ -92,7 +92,7 @@ void Obj0065c570::Tick() {
 
 // FUNCTION: LEGOBATMAN 0x0065c5b0
 f32 Unk_0065c5b0(char *obj) {
-  char *a = *(char **)(obj + 0x54);
+  char *a = ((GameObject_s *)obj)->character_data_54_;
   if ((*(u32 *)(a + 4) & 0x2000) == 0 &&
       (*(u32 *)(*(char **)(a + 0x24) + 0x148) & 0x10000000) == 0)
     return g_unk009677fc;
@@ -158,15 +158,15 @@ struct Obj65c720 {
 static f32 Unk_0065c6a0(char *obj) {
   f32 s;
   f32 t;
-  char *a = *(char **)(obj + 0x54);
+  char *a = ((GameObject_s *)obj)->character_data_54_;
   if ((*(u32 *)(a + 4) & 0x2000) == 0 &&
       (*(u32 *)(*(char **)(a + 0x24) + 0x148) & 0x10000000) == 0)
     s = g_unk009677fc;
   else
     s = g_unk00967800;
-  t = *(f32 *)(obj + 0x220) -
-      (*(f32 *)(obj + 0x188) - *(f32 *)(obj + 0x17c)) * s;
-  t = t - (*(f32 *)(obj + 0x21c) + (f64)0.05f);
+  t = ((GameObject_s *)obj)->f220 -
+      (((GameObject_s *)obj)->collision_max.min[1] - ((GameObject_s *)obj)->collision_min.min[1]) * s;
+  t = t - (((GameObject_s *)obj)->f21c + (f64)0.05f);
   if (t > 1.0f)
     t = 1.0f;
   return t;
@@ -322,21 +322,21 @@ extern i32 (*g_unk00967808)(char *obj, nuvec_s *v);
 // FUNCTION: LEGOBATMAN 0x0065cad0
 i32 FUN_0065cad0(char *obj) {
   nuvec_s v;
-  if ((*(u8 *)(obj + 0x1fc) & 0x80) != 0 && g_unk00960574 != -1 &&
-      *(signed char *)(obj + 0x9db) == g_unk00960574) {
-    if (*(signed char *)(obj + 0x24f) >= 0) {
-      if (*(signed char *)(obj + 0x24f) < 0x11 &&
-          (TerLayer[*(signed char *)(obj + 0x24f)].flags & 8) != 0) {
+  if ((((GameObject_s *)obj)->b1fc & 0x80) != 0 && g_unk00960574 != -1 &&
+      ((GameObject_s *)obj)->context_id == g_unk00960574) {
+    if (((GameObject_s *)obj)->b24f >= 0) {
+      if (((GameObject_s *)obj)->b24f < 0x11 &&
+          (TerLayer[((GameObject_s *)obj)->b24f].flags & 8) != 0) {
         v = g_unk00ab056c.v000_2;
         if (g_unk00967808 != 0 && g_unk00967808(obj, &v) != 0) {
           u16 a = (u16)NuAtan2D(v.x, v.z);
           f32 d = NuFsqrt(v.x * v.x + v.z * v.z);
-          *(f32 *)(obj + 0x1440) +=
+          ((GameObject_s *)obj)->target_velocity_x +=
               NuSinApprox(a) * d *
-              *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb0);
-          *(f32 *)(obj + 0x1448) +=
+              *(f32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0xb0);
+          ((GameObject_s *)obj)->target_velocity_z +=
               NuSinApprox(a + 0x4000) * d *
-              *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb0);
+              *(f32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0xb0);
           return 1;
         }
       }
@@ -421,8 +421,8 @@ void FUN_0065cc60(char *o) {
     f32 lo = ((GameObject_s *)o)->top1528 * ((GameObject_s *)o)->scale + ((GameObject_s *)o)->position.min[1];
     span = lo - hi;
   }
-  if ((*(u32 *)(((GameObject_s *)o)->character_data_54_ + 4) & 0x2000) == 0 &&
-      (*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x148) &
+  if ((((GameObject_s *)o)->p54->model_flags & 0x2000) == 0 &&
+      (*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x148) &
        0x10000000) == 0) {
     k8 = 0.25f;
     k18 = 0.875f;
@@ -432,9 +432,9 @@ void FUN_0065cc60(char *o) {
     k18 = 0.9f;
     kc = 0.5f;
   }
-  step = ((*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) &
+  step = ((*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) &
            0x4000000) != 0 ||
-          (*(u32 *)(((GameObject_s *)o)->character_data_54_ + 4) & 0x2000) != 0)
+          (((GameObject_s *)o)->p54->model_flags & 0x2000) != 0)
              ? 1
              : 0;
   hang = (((GameObject_s *)o)->b24f >= 0 && ((GameObject_s *)o)->b24f < 0x11 &&
@@ -535,7 +535,7 @@ void FUN_0065cc60(char *o) {
         if ((*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 8) & ((u32)GAMEPAD_ACTION)) !=
                 0 &&
             ((GameObject_s *)o)->rows[2].min[1] == 0.0f && st == 0 && g_unk00961a9c != -1 &&
-            (*(i32 **)(((GameObject_s *)o)->f50 + 0xc))[g_unk00961a9c] != 0 &&
+            (((GameObject_s *)o)->model->tab)[g_unk00961a9c] != 0 &&
             AnimPlaying(&((GameObject_s *)o)->anim_packet, g_unk00961a9c, 1, 1) == 0) {
           CONTEXTOPPONENT_s opp;
           ((GameObject_s *)o)->rows[2].min[0] = 0.0f;
@@ -568,7 +568,7 @@ void FUN_0065cc60(char *o) {
             ((GameObject_s *)o)->rows[2].min[1] = v * w;
             if (b26 && ((GameObject_s *)o)->rows[2].min[0] * 2.0 > w)
               ((GameObject_s *)o)->rows[2].min[0] = 0.5f;
-            if ((*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) &
+            if ((*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x144) &
                  0x10) == 0 ||
                 ((GameObject_s *)o)->rows[2].min[0] * 2.0 > w || b26)
               ((GameObject_s *)o)->rows[2].min[0] = ((GameObject_s *)o)->rows[2].min[0] - FRAMETIME;
@@ -577,17 +577,17 @@ void FUN_0065cc60(char *o) {
           if ((((GameObject_s *)o)->b9d9 == 0 &&
                (*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 8) &
                 ((u32)GAMEPAD_SPECIAL)) != 0 &&
-               (*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x148) &
+               (*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x148) &
                 0x40000000) != 0 &&
                Unk_0065c4c0(o) == 0 && g_unk00ad1db8 != 0) ||
               ((*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 8) & ((u32)GAMEPAD_JUMP)) !=
                    0 &&
-               (*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) &
+               (*(u8 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x144) &
                 0x10) != 0)) {
-            if (((*(u32 *)(((GameObject_s *)o)->character_data_54_ + 4) & 0x40002010) == 0 &&
-                 (*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) &
+            if (((((GameObject_s *)o)->p54->model_flags & 0x40002010) == 0 &&
+                 (*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) &
                   0x800) == 0) ||
-                (*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) &
+                (*(u8 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x144) &
                  0x10) != 0) {
               f32 v = Unk_0065c6a0(o);
               ((GameObject_s *)o)->rows[2].min[1] = v;
@@ -596,7 +596,7 @@ void FUN_0065cc60(char *o) {
                 ((GameObject_s *)o)->flags1418 &= 0xfbffffff;
               if (v > ((GameObject_s *)o)->height) {
                 ((GameObject_s *)o)->rows[2].min[0] = 3.0f;
-                if ((*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) &
+                if ((*(u8 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x144) &
                      0x10) != 0)
                   GameAudio_PlaySfx(0xbd, &((GameObject_s *)o)->v80, 0, 0);
               }
@@ -628,7 +628,7 @@ void FUN_0065cc60(char *o) {
     if (Unk_0065c4c0(o) != 0 &&
         (g_unk00960578 == -1 ||
          (who != g_unk00960578 && (((GameObject_s *)o)->flags1418 & 0x4000) == 0)) &&
-        (*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) & 0x10) ==
+        (*(u8 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x144) & 0x10) ==
             0) {
       if ((((GameObject_s *)o)->flags1310 & 0x2000000) == 0)
         FUN_0065c900((Obj0065c900 *)o);
@@ -636,7 +636,7 @@ void FUN_0065cc60(char *o) {
         ((GameObject_s *)o)->character_context = 0xff;
       if (((GameObject_s *)o)->character_context == 0xff && ((GameObject_s *)o)->loc[27].m21 >= 0.3f &&
           (*(u32 *)(*(char **)&((GameObject_s *)o)->aux + 4) & ((u32)GAMEPAD_JUMP)) != 0 &&
-          (*(u8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x144) & 0x10) ==
+          (*(u8 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x144) & 0x10) ==
               0) {
         ((GameObject_s *)o)->vel[1] =
             SeekLinearF(((GameObject_s *)o)->vel[1], 0.6f, (f32)(FRAMETIME * 3.0));

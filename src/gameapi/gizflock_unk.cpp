@@ -593,7 +593,7 @@ void GizFlock_ConfigureExtras(WORLDINFO_s *world, const char *config,
 i32 Unk006661b0(char *world, nuhspecial_s *special, char *name) {
   char *sys;
   i32 i;
-  if (world == NULL || (sys = *(char **)(world + 0x4818)) == NULL) {
+  if (world == NULL || (sys = *(char **)&((WORLDINFO_s *)world)->gizflock_sys) == NULL) {
     return 0;
   }
   for (i = 0; i < (i32) * (u8 *)(sys + 0x5c); i++) {

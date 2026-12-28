@@ -18942,7 +18942,7 @@ extern "C" void NuGScnGetSpecial(PortalRefOut *out, RiaScene *scene, i32 idx) {
       out->scene = scene;
       out->a = NULL;
       out->b = (char *)(idx * 0xd0 +
-                        *(i32 *)(*(char **)&scene->display_list + 0x70));
+                        *(i32 *)&scene->display_list->specials);
     } else if (idx < scene->f_24) {
       out->scene = scene;
       out->a = (char *)(idx * 0x50 + scene->f_28);
@@ -28812,7 +28812,7 @@ struct QFntDestroyView {
 void NuQFntDestroy(VUFNT *fontp) {
   QFntDestroyView *font = (QFntDestroyView *)fontp;
   if (font != NULL) {
-    i32 texture_id = *(i16 *)(font->material + 0x74);
+    i32 texture_id = ((numtl_s *)font->material)->tex_id;
     NuMtlDestroy((numtl_s *)font->material);
     if ((font->flags & 1) == 0) {
       NuTexDestroy(texture_id);
@@ -33416,7 +33416,7 @@ void *FUN_00737650(u16 tag, Hdr00737650 **pp) {
   }
   u32 base = (u32)p - (*pp)->off;
   (*pp)->ptr = (u8 *)FUN_0072c390((AnimFixHdr0072c390 *)p->ptr, base, 0, 0);
-  *(u16 *)((*pp)->ptr + 0xa) = tag;
+  *(u16 *)&((AnimFixHdr0072c390 *)(*pp)->ptr)->f_a = tag;
   (*pp)->off = (u32)*pp;
   return (*pp)->ptr;
 }

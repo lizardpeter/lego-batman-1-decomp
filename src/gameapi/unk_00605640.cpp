@@ -296,21 +296,21 @@ static void Whipper_Smash(char *w) {
   w[0x6f] &= 0xfc;
   if (w[0x6f] & 2) {
     u16 t = *(u16 *)&Whipper_State->sfx;
-    if (t != (u16)-1 && *(i16 *)(w + 0x70) == -1 && w[0x72] != 3)
-      *(i16 *)(w + 0x70) = NewPlatPickupInst(w + 0x28, (i16)t);
-  } else if (*(u16 *)(w + 0x70) != (u16)-1) {
-    DeletePlatinst(*(i16 *)(w + 0x70));
-    *(u16 *)(w + 0x70) = 0xffff;
+    if (t != (u16)-1 && ((WHIPPER_s *)w)->sfx == -1 && w[0x72] != 3)
+      ((WHIPPER_s *)w)->sfx = NewPlatPickupInst(w + 0x28, (i16)t);
+  } else if (*(u16 *)&((WHIPPER_s *)w)->sfx != (u16)-1) {
+    DeletePlatinst(((WHIPPER_s *)w)->sfx);
+    *(u16 *)&((WHIPPER_s *)w)->sfx = 0xffff;
   }
   u16 d = *(u16 *)&Whipper_State->f2a;
   if (d != (u16)-1)
     AddGameDebris((APIDEBRISSYS_s *)WORLD->p138, (i16)d,
-                  (nuvec_s *)(w + 0x58));
+                  (nuvec_s *)&((WHIPPER_s *)w)->mtx.m30);
   u16 p = *(u16 *)&Whipper_State->f2c;
   if (p != (u16)-1)
     AddPartDebris((partdebrissys_s *)WORLD->part_debris, (i16)p,
-                  (nuvec_s *)(w + 0x58));
-  GameAudio_PlaySfx(0x72, (nuvec_s *)(w + 0x58), 0, 0);
+                  (nuvec_s *)&((WHIPPER_s *)w)->mtx.m30);
+  GameAudio_PlaySfx(0x72, (nuvec_s *)&((WHIPPER_s *)w)->mtx.m30, 0, 0);
 }
 
 struct WhipperAttached {
@@ -356,16 +356,16 @@ void Whippers_LateUpdate(void *world_ptr, void *unused, f32 dt) {
 
 // FUNCTION: LEGOBATMAN 0x00605e30
 u8 *FindNearestEntry_00605e30(u8 *ctx, nuvec_s *pos, u8 *obj, f32 *out) {
-  u8 *e = *(u8 **)(ctx + 0x5204);
+  u8 *e = *(u8 **)&((WORLDINFO_s *)ctx)->whippers;
   u8 *best = 0;
   f32 bestDist;
   if (obj) {
-    f32 r = *(f32 *)(obj + 0x1dc) + 0.25;
+    f32 r = ((GameObject_s *)obj)->radius + 0.25;
     bestDist = r * r;
   } else {
     bestDist = 1e9f;
   }
-  for (i32 i = 0; i < *(i32 *)(ctx + 0x5208); i++, e += 0x90) {
+  for (i32 i = 0; i < ((WORLDINFO_s *)ctx)->whipper_count; i++, e += 0x90) {
     f32 d;
     if (obj) {
       u8 fl = e[0x6f];
@@ -577,10 +577,10 @@ struct SmashTarget {
 };
 // FUNCTION: LEGOBATMAN 0x00606370
 static void Whipper_CheckSmash(char *s) {
-  SmashTarget *d = *(SmashTarget **)(s + 0x9bc);
-  if (d->f8c == 0 && *(void **)(s + 0x9bc) != 0 && d->f74 <= 0.0f) {
+  SmashTarget *d = *(SmashTarget **)&((GameObject_s *)s)->det;
+  if (d->f8c == 0 && ((GameObject_s *)s)->grapple != 0 && d->f74 <= 0.0f) {
     Whipper_Smash((char *)d);
-    *(f32 *)(s + 0x6c) = g_unk008514d0;
+    ((GameObject_s *)s)->vel[1] = g_unk008514d0;
     s[0x24d] = 0;
   }
 }

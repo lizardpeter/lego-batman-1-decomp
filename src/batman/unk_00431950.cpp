@@ -1525,7 +1525,7 @@ void FUN_00433b50(Unk433b50Obj *obj, NUVEC *position) {
       v.y += g_unk0093a4b0;
     }
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(WORLD->p138_138_ + 8) +
+        *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries +
                  0xa3c),
         &v, g_unk0093a4ac, FRAMETIME, 0, 0, 0);
   }

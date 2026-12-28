@@ -488,7 +488,7 @@ static void FUN_00633ef0(Unk_WorldInfo5220Entry *pickup, WORLDINFO_s *world,
 void GizmoPickups_Draw(char *obj, void *, f32) {
   if (obj != 0) {
     if (CUTSTOPGAME == 0 ||
-        (*(unsigned char *)(((WORLDINFO_s *)obj)->p12c_12c + 0x64) & 0xe0) == 0) {
+        (*(unsigned char *)&((WORLDINFO_s *)obj)->current_level->flags & 0xe0) == 0) {
       EnableShadowMapRendering(0);
       int *p = *(int **)&((WORLDINFO_s *)obj)->p5220;
       FUN_00633ef0((Unk_WorldInfo5220Entry *)p[0], (WORLDINFO_s *)obj, p[2]);

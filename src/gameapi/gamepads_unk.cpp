@@ -55,6 +55,7 @@ struct LEVELSFXENTRY_s {
 };
 #include "../batman/leveldata_unk.h"
 #include "../batman/apicharsys_s.h"
+#include "gizobstacle_unk.h"
 
 struct AISYS_s;
 struct GIZMOSYS_s;
@@ -1235,7 +1236,7 @@ void PlayFootStepSfx(GameObject_s *object_) {
       sound = result;
     } else if (object->b252 == 0 && object->b253 == 0) {
       alternate =
-          *(u32 *)(*(u8 **)&WorldInfo_CurrentlyActive()->current_level + 0x64) &
+          WorldInfo_CurrentlyActive()->current_level->flags &
           0x1000;
       if (object->p1144 != 0 && (object->p1144->flags14 & 0x40) != 0) {
         if (alternate) {
@@ -2066,7 +2067,7 @@ void FUN_005a6750(char *t, char *o) {
       case 0: {
         u32 b = ((u32)GAMEPAD_SPECIAL);
         u32 m =
-            *(u32 *)(*(char **)(o + 0x112c) + 4) & (((u32)GAMEPAD_ACTION) | b);
+            *(u32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 4) & (((u32)GAMEPAD_ACTION) | b);
         if (m == b) {
           ((TechnoTarget_s *)t)->f_74 = 1.0f;
         } else if (m == ((u32)GAMEPAD_ACTION)) {
@@ -2081,11 +2082,11 @@ void FUN_005a6750(char *t, char *o) {
         break;
       }
       case 1:
-        ((TechnoTarget_s *)t)->f_74 = (*(char **)(o + 0x112c))[0x5a] & 8 ? 1.0f : 0.0f;
+        ((TechnoTarget_s *)t)->f_74 = (*(char **)&((GameObject_s *)o)->pad_gamepad)[0x5a] & 8 ? 1.0f : 0.0f;
         break;
       case 2:
         if ((*(u8 *)(((TechnoTarget_s *)t)->f_78 + 0x12) & 0x10) != 0) {
-          u32 m = *(u32 *)(*(char **)(o + 0x112c) + 4) &
+          u32 m = *(u32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 4) &
                   (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL));
           if (m == ((u32)GAMEPAD_SPECIAL)) {
             ((TechnoTarget_s *)t)->f_74 = 1.0f;
@@ -2097,7 +2098,7 @@ void FUN_005a6750(char *t, char *o) {
           }
         }
         if (((TechnoTarget_s *)t)->f_74 == 0.0f) {
-          f32 a = *(f32 *)(*(char **)(o + 0x112c) + 0x3c);
+          f32 a = *(f32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 0x3c);
           ((TechnoTarget_s *)t)->f_74 = a;
           if (a == 0.0f && hold && linked != 0) {
             t[0x8b] |= 0x20;
@@ -2109,10 +2110,10 @@ void FUN_005a6750(char *t, char *o) {
         }
         break;
       case 3:
-        ((TechnoTarget_s *)t)->f_74 = *(f32 *)(*(char **)(o + 0x112c) + 0x30);
+        ((TechnoTarget_s *)t)->f_74 = *(f32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 0x30);
         break;
       case 4:
-        ((TechnoTarget_s *)t)->f_74 = *(f32 *)(*(char **)(o + 0x112c) + 0x2c);
+        ((TechnoTarget_s *)t)->f_74 = *(f32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 0x2c);
         break;
       }
     }
@@ -2129,9 +2130,9 @@ void FUN_005a6750(char *t, char *o) {
     if (t[0x82] == 2 && o != 0 && (o[0x24c] == 0 || o[0x24c] == 1)) {
       f32 step;
       if (((*(u8 *)(((TechnoTarget_s *)t)->f_78 + 0x12) & 0x10) != 0 &&
-           (*(u32 *)(*(char **)(o + 0x112c) + 4) &
+           (*(u32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 4) &
             (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL))) != 0) ||
-          *(f32 *)(*(char **)(o + 0x112c) + 0x3c) != 0.0f) {
+          *(f32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 0x3c) != 0.0f) {
         step = FRAMETIME * 3.0;
       } else {
         step = FRAMETIME + FRAMETIME;
@@ -2143,7 +2144,7 @@ void FUN_005a6750(char *t, char *o) {
     } else {
       GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)g, ((TechnoTarget_s *)t)->f_74);
     }
-    if (g[0xc4] != 4 && o != 0 && *(i32 *)(*(char **)(g + 0x34) + 0x18) == 2) {
+    if (g[0xc4] != 4 && o != 0 && *(i32 *)(*(char **)&((GIZOBSTACLE_s *)g)->parts + 0x18) == 2) {
       o[0x9db] = -1;
       if (((TechnoTarget_s *)t)->f_6c > 0.0f) {
         GameCam_Blend(GameCam, 0.75f, 0.0f, 1);

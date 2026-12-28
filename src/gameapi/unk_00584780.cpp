@@ -517,15 +517,15 @@ void PartRandomizeSeedsUnk(char *p) {
 
 // FUNCTION: LEGOBATMAN 0x00584270
 void FUN_00584270(char *p) {
-  *(i32 *)(p + 0x128) =
-      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * *(i32 *)(p + 0x11c)) +
-      *(i32 *)(p + 0x110);
-  *(i32 *)(p + 0x12c) =
-      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * *(i32 *)(p + 0x120)) +
-      *(i32 *)(p + 0x114);
-  *(i32 *)(p + 0x130) =
-      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * *(i32 *)(p + 0x124)) +
-      *(i32 *)(p + 0x118);
+  ((PartX *)p)->spin_rates[0] =
+      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * ((PartX *)p)->rotation_parameters[3]) +
+      ((PartX *)p)->rotation_parameters[0];
+  ((PartX *)p)->spin_rates[1] =
+      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * ((PartX *)p)->rotation_parameters[4]) +
+      ((PartX *)p)->rotation_parameters[1];
+  ((PartX *)p)->spin_rates[2] =
+      (i32)((NuRandFloatSeeded(&partseed) * 2.0 - 1.0) * ((PartX *)p)->rotation_parameters[5]) +
+      ((PartX *)p)->rotation_parameters[2];
 }
 
 // from saga gameapi/objectsall.cpp
@@ -1468,7 +1468,7 @@ void FUN_00585e20(char page) {
   while ((i32)p < (i32)&part_types[128]) {
     if (p[0xb2] == page && p[0] != 0) {
       p[0] = 0;
-      *(i16 *)(p + 0x90) = -1;
+      ((PARTTYPE_s *)p)->effect_ids[0] = -1;
       g_unk00a37410--;
     }
     p += 0x198;

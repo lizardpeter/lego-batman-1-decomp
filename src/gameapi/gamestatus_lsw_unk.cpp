@@ -431,9 +431,9 @@ i32 Unk_AddBrickEntry(char *obj, i16 val) {
 
 // FUNCTION: LEGOBATMAN 0x0064d1f0
 __declspec(noinline) void Unk_PushPair(char *obj, i32 a, i32 b) {
-  *(u8 *)(obj + *(u8 *)(obj + 0xc5) + 0xd6) = a;
-  *(u8 *)(obj + *(u8 *)(obj + 0xc5) + 0xfe) = b;
-  *(u8 *)(obj + 0xc5) += 1;
+  *(u8 *)(obj + ((Unk_00ad18a8_s *)obj)->stage_count + 0xd6) = a;
+  *(u8 *)(obj + ((Unk_00ad18a8_s *)obj)->stage_count + 0xfe) = b;
+  ((Unk_00ad18a8_s *)obj)->stage_count += 1;
 }
 
 // GLOBAL: LEGOBATMAN 0x00966b48
@@ -666,7 +666,7 @@ void FUN_0064d2c0(void *world) {
     }
     p->f_b2 = (u8)ChallengeMode;
     g_unk009cae38 = 0;
-    area = *(i8 *)((char *)world + 0x124);
+    area = *(i8 *)&((WORLDINFO_s *)world)->i124;
     p->flags.next_in_chapter = 0;
     p->score = (u32 *)g_unk00ab08b0;
     p->f_12a = -1;

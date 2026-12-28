@@ -1447,7 +1447,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
   if (ncand > 0) {
     i32 effect = VehicleArea ? g_unk0096662c : g_unk00966628;
     if (effect != -1 &&
-        ((i32 *)*(u8 **)((u8 *)world->p138 + 8))[effect * 5] != -1) {
+        ((i32 *)*(u8 **)&world->game_debris_sys_138->entries)[effect * 5] != -1) {
       GIZMOBLOWUP_s *b =
           &world->gizmo_blowups[cand[qrand() / (0xffff / ncand + 1)]];
       if (ParticlesPerSecond(ncand * g_unk00961224, FRAMETIME) > 0) {
@@ -1461,7 +1461,7 @@ void GizmoBlowupLateUpdate(void *world_ptr, void *unused, f32 dt) {
           if (b->platform_id == -1 || plat == b->platform_id) {
             v.y = h;
             AddVariableShotDebrisEffect(
-                ((i32 *)*(u8 **)((u8 *)world->p138 + 8))[effect * 5], &v, 1, 0,
+                ((i32 *)*(u8 **)&world->game_debris_sys_138->entries)[effect * 5], &v, 1, 0,
                 0);
           }
         }
@@ -1640,7 +1640,7 @@ BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
     if (delta.z >= 0.0f) {
       behind = 1;
       if (mode != 4 || g_unk009618e0 == -1 ||
-          (*(void ***)((char *)obj->model_50 + 0xc))[g_unk009618e0] == NULL)
+          (obj->model->model_data_b)[g_unk009618e0] == NULL)
         continue;
     } else {
       behind = 0;

@@ -1290,7 +1290,7 @@ static void FUN_0062b6e0(char *pl, char *door) {
     *(i16 *)(door + 0x16e) = 4;
     *(i16 *)(door + 0x1b6) = g_unk00961ae8;
     if (ClimbDefault != -1 &&
-        (*(i32 **)(((GameObject_s *)pl)->f50 + 0xc))[ClimbDefault] != 0) {
+        (((GameObject_s *)pl)->model->tab)[ClimbDefault] != 0) {
       ((GameObject_s *)pl)->character_context = (u8)g_unk0096059c;
       *(char **)&((GameObject_s *)pl)->det = door;
       ((GameObject_s *)pl)->s9d0 = ClimbDefault;
@@ -1358,7 +1358,7 @@ void FUN_0062b9a0(Unk62acf0World *world, char *o) {
         cur->flags16c |= 0x100;
       }
     }
-    if ((*(i32 **)(((GameObject_s *)o)->f50 + 0xc))[((GameObject_s *)o)->s9d0] == 0 ||
+    if ((((GameObject_s *)o)->model->tab)[((GameObject_s *)o)->s9d0] == 0 ||
         (playing = AnimPlaying(&((GameObject_s *)o)->anim_packet, ((GameObject_s *)o)->s9d0, 1,
                                0)) != 0) {
       f32 t = FRAMETIME;

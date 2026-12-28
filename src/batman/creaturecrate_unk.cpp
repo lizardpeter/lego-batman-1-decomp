@@ -731,7 +731,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
       if (object->packet_114c != NULL) {
         while (object->packet_114c->count > 0) {
           AddVariableShotDebrisEffect(
-              *(i32 *)(*(u8 **)((u8 *)WORLD->p138 + 8) + 0x2a8),
+              *(i32 *)(*(u8 **)&WORLD->game_debris_sys_138->entries + 0x2a8),
               &object->packet_114c->positions[object->packet_114c->count], 30, 0, 0);
           --object->packet_114c->count;
         }

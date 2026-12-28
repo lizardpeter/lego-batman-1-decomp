@@ -1805,10 +1805,10 @@ extern LEVELDATA_s *NewLData;
 
 // FUNCTION: LEGOBATMAN 0x0061b620
 i32 FUN_0061b620(char *a, char *b) {
-  char *p = *(char **)(a + 0x12c);
+  char *p = ((WORLDINFO_s *)a)->p12c_12c;
   if (p != ((char *)TITLES_LDATA) && !(*(u32 *)(p + 0x64) & 0x1000400) &&
       g_unk00a97d6c.FadeSysFade == 0.0f && NewMode == 0 && NewLData == 0 &&
-      b != 0 && !(*(u32 *)(b + 0x50) & 0x40000)) {
+      b != 0 && !(((CUTINFO_s *)b)->flags & 0x40000)) {
     if (((void *)g_unk00acb71c) == b && g_unk00acb788 != 0 &&
         g_unk00acb75c != 0) {
       return 0;
@@ -1900,7 +1900,7 @@ void CutScene_ResetCharacters(CutResetInstance *instance) {
 
 // FUNCTION: LEGOBATMAN 0x0061b7a0
 static char *FUN_0061b7a0(char *obj) {
-  char *p = *(char **)(obj + 0x130);
+  char *p = ((WORLDINFO_s *)obj)->area_130;
   i32 total;
   if (p != g_unkaca56c && (*(u32 *)(p + 0x7c) & 0x4000) &&
       g_unkaca56c != NULL && FUN_00648e40(1, &total) == total) {
@@ -1965,7 +1965,7 @@ void FUN_0061b7f0(char *w) {
 // FUNCTION: LEGOBATMAN 0x0061b920
 void CutScene_DrawGizmos(char *world) {
   GIZMOSYS_s *gizmo_sys;
-  if (world != NULL && (gizmo_sys = *(GIZMOSYS_s **)(world + 0x2b0c)) != NULL &&
+  if (world != NULL && (gizmo_sys = ((WORLDINFO_s *)world)->gizmoSys2b0c) != NULL &&
       ((void *)g_unk00acb71c) != NULL &&
       (*(u32 *)((char *)((void *)g_unk00acb71c) + 0x50) & 0x8000)) {
     GizmoSysDraw(gizmo_sys, world, FRAMETIME);
@@ -2642,7 +2642,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
       NUMTX reflection_matrix;
       reflection_height = ground_height;
       if (MatrixReflection(&world_matrix, 2, ground_height,
-                           *(f32 *)(WORLD->p12c_12c + 0xd0),
+                           WORLD->current_level->reflect_y,
                            &reflection_matrix) != 0) {
         NuRndrStartReflectionRender(0);
         NuHGobjRndrMtxDwa((Unk73ab20Hier *)hierarchy, &reflection_matrix,
@@ -2652,7 +2652,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
           NUMTX attachment_reflection;
           if (MatrixReflection(
                   attachment_matrix, 2, ground_height,
-                  *(f32 *)(WORLD->p12c_12c + 0xd0),
+                  WORLD->current_level->reflect_y,
                   &attachment_reflection) != 0) {
             CharScene_Draw((CSWORLD_s *)world, character_id, NULL,
                            &attachment_reflection);

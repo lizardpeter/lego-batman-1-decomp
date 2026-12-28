@@ -359,7 +359,7 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
     if (object->s15b0 == g_unk009364fc &&
         WORLD->f12c_12c_ == ((u32)g_unk009ca8c0)) {
       i32 locator =
-          *(i8 *)(*(char **)(object->character_data_54_ + 0x24) + object->bolt_fire_phase + 0x1ee);
+          *(i8 *)(object->character_data->game_24 + object->bolt_fire_phase + 0x1ee);
       if (locator >= 0 && *(i32 *)(object->f50 + locator * 4 + 0x14) != 0) {
         position = *(NUVEC *)((char *)object + locator * 0x40 + 0xbc8);
       }
@@ -414,12 +414,12 @@ void Torpedo_UpdateJobbies(struct GameObject_s *obj) {
                &object->packet_114c->pickup_positions[index - 1]);
       GetRotationAngles(&direction, &target_y, &target_z);
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x53c),
+          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x53c),
           &object->packet_114c->pickup_positions[index - 1], 90, FRAMETIME, target_y,
           target_z, NULL);
     } else {
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x53c),
+          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x53c),
           &object->position, 90, FRAMETIME,
           (u16)(object->packet_114c->pickup_flags[0] - 0x4000),
           (u16)(object->packet_114c->pickup_data[0] - 0x4000), NULL);
@@ -724,7 +724,7 @@ void Torpedo_Ricochet(bolt_s *bolt, TORPEDOPACKET *packet) {
     NuVecScale(&bolt->velocity, &bolt->velocity, 0.8f);
     bolt->speed = (f32)(bolt->speed * (f64)0.8f);
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x2a8), &bolt->position,
+        *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x2a8), &bolt->position,
         60, FRAMETIME, 0, 0, NULL);
     packet->ricochet_time += FRAMETIME;
     packet->flags |= 0x10;
@@ -1119,11 +1119,11 @@ void TorpedoCode(GameObject_s *obj, i32 fire, f32 fire_cooldown) {
     if (WORLD != 0 && WORLD->area != 0 &&
         ((AREADATA_s *)WORLD->area)->flag7c_2) {
       AddVariableShotDebrisEffect(
-          *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x2bc),
+          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x2bc),
           &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0, 0);
     } else {
       AddVariableShotDebrisEffect(
-          *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + 0x2a8),
+          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x2a8),
           &obj->packet_114c->pickup_positions[obj->packet_114c->count], 30, 0, 0);
     }
     --obj->packet_114c->count;

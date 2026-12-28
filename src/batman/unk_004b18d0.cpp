@@ -1093,7 +1093,7 @@ void FUN_004b3560(GAMEPAD_s *pad, i32 check_buttons) {
   }
   menu_active = GetMenuID() != -1;
   if (((char *)WORLD) != 0 &&
-      (*(u32 *)(WORLD->p12c_12c + 0x64) & 0x400) != 0) {
+      (WORLD->current_level->flags & 0x400) != 0) {
     menu_active = 1;
   }
   if (Unk_00499190() == 0 && menu_active != 0) {
@@ -1468,7 +1468,7 @@ void FUN_004b40f0(MENU *menu) {
     GameDrawMenuEntry((MENU_s *)menu, TTab[g_unk009cd8d0]);
   }
   char *last_entry;
-  if ((*(u32 *)(WORLD_V->p12c_12c + 0x64) & 0x1000000) == 0) {
+  if ((WORLD_V->current_level->flags & 0x1000000) == 0) {
     if (GAMEDEMO != 0) {
       last_entry = TTab[g_unk009cd928];
     } else {
@@ -1663,7 +1663,7 @@ void FUN_004b46c0(MENU *menu) {
   } else if (GAMEDEMO != 0) {
     text = TTab[g_unk009cd92c];
     sub = TTab[g_unk009cd954];
-  } else if ((*(u32 *)(WORLD_V->p12c_12c + 0x64) & 0x1000000) == 0) {
+  } else if ((WORLD_V->current_level->flags & 0x1000000) == 0) {
     text = TTab[idx];
     if (Arcade != 0) {
       sub = 0;

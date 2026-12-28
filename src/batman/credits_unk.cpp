@@ -3824,7 +3824,7 @@ void FUN_004abc30(CreditsObj_s *edi_, char *esi, i32 flag) {
       return;
     idx = *(u8 *)(w + 0x85);
   } else {
-    idx = *(signed char *)(((WORLDINFO_s *)edi)->p12c_12c + 0xd8);
+    idx = ((WORLDINFO_s *)edi)->current_level->area_level_index;
   }
   FUN_0041e450(esi);
   Unk00601f70(edi, esi);

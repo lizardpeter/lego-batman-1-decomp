@@ -15,6 +15,7 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "../nu2api/numath/numath_includes_api.h"
 #include "terrain_unk_api.h"
+#include "ai/aisys_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00670260
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -307,7 +308,7 @@ void GizMiniCut_Reset(MINICUT *minicut, WORLDINFO_s *world) {
       if (NuSpecialExistsFn((nuhspecial_s *)&special) == 0) {
         char *locator = (char *)AIPathFindLocator(world->aiSys2bf8, part->name);
         if (locator != NULL)
-          part->resolved_position = (nuvec_s *)(locator + 0x10);
+          part->resolved_position = &((AILOCATOR_s *)locator)->position;
       } else {
         part->resolved_position = NuSpecialGetDrawPos((nuhspecial_s *)&special);
       }

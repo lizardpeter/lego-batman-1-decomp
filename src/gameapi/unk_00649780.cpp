@@ -237,8 +237,8 @@ char *FUN_00649b90(void *pos, Unk649b90World *world, i32 *out_j, f32 *out_d) {
 // FUNCTION: LEGOBATMAN 0x00649c50
 TIGHTROPE *FUN_00649c50(char *o, WORLDINFO_s *world, nuvec_s *position) {
   TIGHTROPE *rope = world->tightropes;
-  f32 width = (f32)(*(f32 *)(o + 0x1dc) * 3.0);
-  nuvec_s origin = *(nuvec_s *)(o + 0x80);
+  f32 width = (f32)(((GameObject_s *)o)->radius * 3.0);
+  nuvec_s origin = ((GameObject_s *)o)->v80;
   nuvec_s offset;
   for (i32 i = 0; i < world->tightrope_count; i++, rope++) {
     if (!rope->visible || !rope->active)
@@ -256,13 +256,13 @@ TIGHTROPE *FUN_00649c50(char *o, WORLDINFO_s *world, nuvec_s *position) {
       f32 delta = offset.y - origin.y;
       f32 distance;
       *(i32 *)&distance = *(i32 *)&delta & 0x7fffffff;
-      if (distance < *(f32 *)(o + 0x1e0)) {
+      if (distance < ((GameObject_s *)o)->height) {
         if (position != NULL) {
           f32 margin =
-              (*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) &
+              (*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) &
                0x10000000) != 0
-                  ? *(f32 *)(o + 0x1e0)
-                  : *(f32 *)(o + 0x1dc);
+                  ? ((GameObject_s *)o)->height
+                  : ((GameObject_s *)o)->radius;
           if (offset.z > rope->length - margin)
             offset.z = rope->length - margin;
           else if (margin > offset.z)
@@ -549,7 +549,7 @@ void TightRopes_Draw(Unk64a130World *world, void *, f32) {
       NuVecAdd(&strip[idx].position, &h, &d);
       NuVecSub(&strip[idx + 1].position, &h, &d);
       AddVariableShotDebrisEffect(
-          *(i32 *)(*(char **)((char *)WORLD->p138 + 8) + g_unk0096661c * 0x14),
+          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + g_unk0096661c * 0x14),
           (nuvec_s *)&h, 8, 0, 0);
     } else {
       NuVecAdd(&strip[idx].position, &rope->end, &d);
@@ -740,11 +740,11 @@ static i32 FUN_0064ad30(nuvec_s *origin, f32 a, char *obj, nuvec_s *pos,
   NuVecSub(pos, pos, &rope->position);
   d = NuVecDot(pos, &rope->dir);
   if (obj != NULL) {
-    if ((*(u32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) &
+    if ((*(u32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x13c) &
          0x10080000) == 0x10000000)
-      lim = *(f32 *)(obj + 0x1e0);
+      lim = ((GameObject_s *)obj)->height;
     else
-      lim = *(f32 *)(obj + 0x1dc);
+      lim = ((GameObject_s *)obj)->radius;
   } else {
     lim = 0.1f;
   }
@@ -840,7 +840,7 @@ static i32 FUN_0064aed0(char *o, i32 flag) {
           speed = 2.0f;
         }
       } else {
-        speed = *(f32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0xb0);
+        speed = *(f32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0xb0);
       }
       moving = 1;
     } else if (input < -sine && g_unk00961a84 != -1) {
@@ -855,7 +855,7 @@ static i32 FUN_0064aed0(char *o, i32 flag) {
           speed = 2.0f;
         }
       } else {
-        speed = *(f32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0xb0);
+        speed = *(f32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0xb0);
       }
       moving = 1;
     }
@@ -913,66 +913,66 @@ static i32 FUN_0064b1f0(char *o, void *world, i32 check) {
   if (rope != 0) {
     if (check && (*(u8 *)(o + 0x1313) & 1))
       return 0;
-    *(u8 *)(o + 0x9db) = (u8)g_unk009604ec;
-    *(TIGHTROPE **)(o + 0x9bc) = rope;
-    ((Flags9e4_64b1f0 *)(o + 0x9e4))->b11 =
-        ((*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) &
+    ((GameObject_s *)o)->character_context = (u8)g_unk009604ec;
+    *(TIGHTROPE **)&((GameObject_s *)o)->det = rope;
+    ((Flags9e4_64b1f0 *)&((GameObject_s *)o)->v9e4)->b11 =
+        ((*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) &
           0x80000) != 0 ||
          rope->steep)
             ? 1
             : 0;
     if (rope->steep) {
-      *(i16 *)(o + 0x9d0) = g_unk00961ad4;
+      ((GameObject_s *)o)->s9d0 = g_unk00961ad4;
     } else if (g_unk00961a7c != -1 &&
-               (*(void ***)(*(char **)(o + 0x50) + 0xc))[g_unk00961a7c] != 0 &&
-               ((*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) &
+               (*(void ***)(((GameObject_s *)o)->f50 + 0xc))[g_unk00961a7c] != 0 &&
+               ((*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) &
                  0x80000) == 0 ||
-                (*(f32 *)(o + 0x194) - *(f32 *)(o + 0x1a0)) * 0.25 +
-                        *(f32 *)(o + 0x1a0) <
+                (((GameObject_s *)o)->upper_position.min[1] - ((GameObject_s *)o)->lower_position.min[1]) * 0.25 +
+                        ((GameObject_s *)o)->lower_position.min[1] <
                     pos.y)) {
-      *(i16 *)(o + 0x9d0) = g_unk00961a7c;
-      *(f32 *)(o + 0x98c) = AnimDuration(*(i16 *)(o + 0x15b0),
-                                         *(i16 *)(o + 0x9d0), 0.0f, 0.0f, 1);
+      ((GameObject_s *)o)->s9d0 = g_unk00961a7c;
+      ((GameObject_s *)o)->f98c = AnimDuration(((GameObject_s *)o)->type15b0,
+                                         ((GameObject_s *)o)->s9d0, 0.0f, 0.0f, 1);
     } else {
-      *(i16 *)(o + 0x9d0) = g_unk00961a80;
+      ((GameObject_s *)o)->s9d0 = g_unk00961a80;
     }
-    if ((i8) * (u8 *)(o + 0x9db) == g_unk009604f0 &&
-        (*(void ***)(*(char **)(o + 0x50) + 0xc))[g_unk00961b1c] != 0) {
-      *(i16 *)(o + 0x9d0) = g_unk00961b1c;
+    if ((i8) ((GameObject_s *)o)->character_context == g_unk009604f0 &&
+        (*(void ***)(((GameObject_s *)o)->f50 + 0xc))[g_unk00961b1c] != 0) {
+      ((GameObject_s *)o)->s9d0 = g_unk00961b1c;
     }
-    *(nuvec_s *)(o + 0x958) = pos;
+    ((GameObject_s *)o)->rows[1] = pos;
     TIGHTROPE *current;
-    if (abs(RotDiff((*(TIGHTROPE **)(o + 0x9bc))->angle, *(u16 *)(o + 0x5a))) <=
+    if (abs(RotDiff((*(TIGHTROPE **)&((GameObject_s *)o)->det)->angle, ((GameObject_s *)o)->move_angle)) <=
         0x4000) {
-      current = *(TIGHTROPE **)(o + 0x9bc);
-      *(u16 *)(o + 0x5a) = current->angle;
+      current = *(TIGHTROPE **)&((GameObject_s *)o)->det;
+      ((GameObject_s *)o)->move_angle = current->angle;
     } else {
-      current = *(TIGHTROPE **)(o + 0x9bc);
-      *(u16 *)(o + 0x5a) = current->angle + 0x8000;
+      current = *(TIGHTROPE **)&((GameObject_s *)o)->det;
+      ((GameObject_s *)o)->move_angle = current->angle + 0x8000;
     }
-    *(f32 *)(o + 0x988) = NuVecXZDist(&pos, &current->position, 0);
-    current = *(TIGHTROPE **)(o + 0x9bc);
+    ((GameObject_s *)o)->f988 = NuVecXZDist(&pos, &current->position, 0);
+    current = *(TIGHTROPE **)&((GameObject_s *)o)->det;
     f32 square =
         current->dir.x * current->dir.x + current->dir.z * current->dir.z;
-    i32 slope = NuAtan2D((*(TIGHTROPE **)(o + 0x9bc))->dir.y, NuFsqrt(square));
+    i32 slope = NuAtan2D((*(TIGHTROPE **)&((GameObject_s *)o)->det)->dir.y, NuFsqrt(square));
     NuVecRotateX(&pos, &v010, -slope);
-    current = *(TIGHTROPE **)(o + 0x9bc);
+    current = *(TIGHTROPE **)&((GameObject_s *)o)->det;
     NuVecRotateY(&pos, &pos, current->angle);
-    FindAnglesZX(&pos, (u16 *)(o + 0x9c8), (u16 *)(o + 0x9cc));
-    if ((*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) &
+    FindAnglesZX(&pos, &((GameObject_s *)o)->a9c8, &((GameObject_s *)o)->h9cc);
+    if ((*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) &
          0x10000000) != 0 &&
-        !(*(TIGHTROPE **)(o + 0x9bc))->steep) {
+        !(*(TIGHTROPE **)&((GameObject_s *)o)->det)->steep) {
       pos.x = pos.z = 0.0f;
-      pos.y = *(f32 *)(o + 0x194) - *(f32 *)(o + 0x1a0);
-      NuVecRotateZ((nuvec_s *)(o + 0x964), &pos, *(u16 *)(o + 0x9cc));
-      NuVecRotateX((nuvec_s *)(o + 0x964), (nuvec_s *)(o + 0x964),
-                   *(u16 *)(o + 0x9c8));
-      NuVecSub((nuvec_s *)(o + 0x964), &pos, (nuvec_s *)(o + 0x964));
+      pos.y = ((GameObject_s *)o)->upper_position.min[1] - ((GameObject_s *)o)->lower_position.min[1];
+      NuVecRotateZ(&((GameObject_s *)o)->rows[2], &pos, ((GameObject_s *)o)->h9cc);
+      NuVecRotateX(&((GameObject_s *)o)->rows[2], &((GameObject_s *)o)->rows[2],
+                   ((GameObject_s *)o)->a9c8);
+      NuVecSub(&((GameObject_s *)o)->rows[2], &pos, &((GameObject_s *)o)->rows[2]);
     } else {
-      *(nuvec_s *)(o + 0x964) = g_unk00ab056c.v000_2;
+      ((GameObject_s *)o)->rows[2] = g_unk00ab056c.v000_2;
     }
     rope->users++;
-    if (g_unk00960dac != -1 && (*(u8 *)(o + 0x1fc) & 0x80))
+    if (g_unk00960dac != -1 && (((GameObject_s *)o)->b1fc & 0x80))
       Hint_SetComplete(g_unk00960dac);
     return 1;
   }
@@ -1053,7 +1053,7 @@ void FUN_0064b630(char *o, i32 jump) {
     if (!(velocity_y <= 0.0f))
       return;
     if (g_unk00961a80 == -1 ||
-        (*(void ***)(((GameObject_s *)o)->f50 + 0xc))[g_unk00961a80] == 0)
+        (((GameObject_s *)o)->model->model_data_b)[g_unk00961a80] == 0)
       return;
     if (cl != 0xff) {
       if (g_unk0096049c == -1 || who != g_unk0096049c)
@@ -1115,13 +1115,13 @@ void FUN_0064b630(char *o, i32 jump) {
             &((GameObject_s *)o)->v80, (nuvec_s *)*(TIGHTROPE **)&((GameObject_s *)o)->det, 0);
       }
     } else if (jump && !(*(TIGHTROPE **)&((GameObject_s *)o)->det)->steep &&
-               (*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) &
+               (*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) &
                 0x80000)) {
       TightRope_Release((GameObject_s *)o);
       if ((((GameObject_s *)o)->b1fc & 0x80) && g_unk00961a88 != -1) {
         ((GameObject_s *)o)->s9d0 = g_unk00961a88;
         ((GameObject_s *)o)->vel[1] =
-            *(f32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0xc0);
+            *(f32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0xc0);
         ((GameObject_s *)o)->f98c = 0.0f;
         f32 dur = AnimDuration(((GameObject_s *)o)->type15b0, ((GameObject_s *)o)->s9d0, 0.0f,
                                0.0f, 0);
@@ -1191,33 +1191,33 @@ void FUN_0064b630(char *o, i32 jump) {
 // FUNCTION: LEGOBATMAN 0x0064bfd0
 i32 FUN_0064bfd0(char *o) {
   nuvec_s a;
-  if ((*(u32 *)(*(char **)(*(char **)(o + 0x54) + 0x24) + 0x13c) & 0x80000) ==
+  if ((*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) & 0x80000) ==
           0 &&
-      (*(u8 *)(*(char **)(o + 0x9bc) + 0x5e) & 4) == 0) {
-    a = *(nuvec_s *)(o + 0x190);
+      (*(u8 *)(*(char **)&((GameObject_s *)o)->det + 0x5e) & 4) == 0) {
+    a = ((GameObject_s *)o)->upper_position;
   } else {
-    a = *(nuvec_s *)(o + 0x19c);
+    a = ((GameObject_s *)o)->lower_position;
   }
-  TIGHTROPE *rope = *(TIGHTROPE **)(o + 0x9bc);
-  *(f32 *)(o + 0x1440) = (*(f32 *)(o + 0x958) - a.x) * 6.0;
-  *(f32 *)(o + 0x1444) = (*(f32 *)(o + 0x95c) - a.y) * 6.0;
-  *(f32 *)(o + 0x1448) = (*(f32 *)(o + 0x960) - a.z) * 6.0;
+  TIGHTROPE *rope = *(TIGHTROPE **)&((GameObject_s *)o)->det;
+  ((GameObject_s *)o)->target_velocity_x = (((GameObject_s *)o)->rows[1].min[0] - a.x) * 6.0;
+  ((GameObject_s *)o)->p1440.min[1] = (((GameObject_s *)o)->rows[1].min[1] - a.y) * 6.0;
+  ((GameObject_s *)o)->target_velocity_z = (((GameObject_s *)o)->rows[1].min[2] - a.z) * 6.0;
   u16 ang = rope->angle + 0x4000;
-  f32 t = *(f32 *)(o + 0x988) / rope->length;
+  f32 t = ((GameObject_s *)o)->f988 / rope->length;
   if (t > 1.0f)
     t = 1.0f;
   t = NuFabs(t - 0.5);
   f32 &d = t;
-  *(f32 *)(o + 0x1440) +=
+  ((GameObject_s *)o)->target_velocity_x +=
       NuSinApprox(ang) * (((f64)qrand() * 1.5259021893143654e-05 - 0.5) * 0.5);
-  *(f32 *)(o + 0x1444) -= (f64)qrand() * 1.5259021893143654e-05 * 0.5;
-  *(f32 *)(o + 0x1448) +=
+  ((GameObject_s *)o)->p1440.min[1] -= (f64)qrand() * 1.5259021893143654e-05 * 0.5;
+  ((GameObject_s *)o)->target_velocity_z +=
       NuCosApprox(ang) * (((f64)qrand() * 1.5259021893143654e-05 - 0.5) * 0.5);
-  *(f32 *)(o + 0x1444) -=
+  ((GameObject_s *)o)->p1440.min[1] -=
       (f32)((f32)((f32)((f32)(0.5 - d) * 2.0f) * (f64)0.1f) *
-            (f32)(*(TIGHTROPE **)(o + 0x9bc))->users);
-  if ((g_unk00961a88 != -1 && *(i16 *)(o + 0x9d0) == g_unk00961a88) ||
-      (LEGOACT_FALL != -1 && *(i16 *)(o + 0x9d0) == LEGOACT_FALL)) {
+            (f32)(*(TIGHTROPE **)&((GameObject_s *)o)->det)->users);
+  if ((g_unk00961a88 != -1 && ((GameObject_s *)o)->s9d0 == g_unk00961a88) ||
+      (LEGOACT_FALL != -1 && ((GameObject_s *)o)->s9d0 == LEGOACT_FALL)) {
     return 0;
   }
   return 1;

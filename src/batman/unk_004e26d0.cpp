@@ -17,6 +17,7 @@
 #include "unk_00415b90_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_004e26d0_vars.h"
+#include "worldinfo_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x004e26d0
 static f32 NuSinApprox(i32 angle);
@@ -323,12 +324,12 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
       i32 slot = *(char *)(*(char **)(*(char **)(actor + 0x54) + 0x24) + 0x208);
       if (slot != -1 &&
           *(i32 *)(*(char **)(actor + 0x50) + 0x14 + slot * 4) != 0) {
-        Unk_005f2880(*(Unk5f2880Set **)(world + 0x53a0),
+        Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0,
                      (f32 *)(actor + slot * 0x40 + 0xbc8), scale,
                      FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
         return;
       }
-      Unk_005f2880(*(Unk5f2880Set **)(world + 0x53a0), (f32 *)(actor + 0x80),
+      Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0, (f32 *)(actor + 0x80),
                    scale, FUN_005f2a60(((actor - ((char *)Obj)) / 0x1648) % 4));
       return;
     }
@@ -341,7 +342,7 @@ void FUN_004e3060(char *actor, char *state, char *src, char *desc, f32 amount,
       *(u8 *)(state + 0x27) = *(u8 *)(state + 0x27) & 0xfb;
       return;
     }
-    Unk_005f2880(*(Unk5f2880Set **)(world + 0x53a0), (f32 *)(src + 0x30), scale,
+    Unk_005f2880(*(Unk5f2880Set **)&((WORLDINFO_s *)world)->f53a0, (f32 *)(src + 0x30), scale,
                  FUN_005f2a60((i32)index % 4));
   }
 }

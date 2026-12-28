@@ -238,7 +238,7 @@ static char *CopyUntilUnderscore(char *dst, const char *src, i32 max) {
 void GizDigUnk0063b1e0(DigUserView_s *dig) {
   char buf[0x40];
   if (dig != NULL && (*(u8 *)&dig->flags58 & 0x40)) {
-    void **node = *(void ***)(*(char **)&dig->anim_set + 0x24);
+    void **node = *(void ***)&dig->anim_set->objects;
     for (; node != NULL; node = (void **)*node) {
       char *name = NuSpecialGetName((nuhspecial_s *)(node + 1));
       if (name != NULL) {

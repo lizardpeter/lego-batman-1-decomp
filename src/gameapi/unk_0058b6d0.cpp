@@ -1922,7 +1922,7 @@ static void FUN_0058c100(char *d, RTL_LIGHT *light, f32 v, i32 flag) {
             }
             IDS(0x78)[i] = light;
             VALS(0x7c)[i] = v;
-            i32 *n = (i32 *)(d + 0x80);
+            i32 *n = &((RtlSrchView *)d)->spot_light_count;
             *n = *n + 1 < 1 ? *n + 1 : 1;
             return;
           }
@@ -1936,7 +1936,7 @@ static void FUN_0058c100(char *d, RTL_LIGHT *light, f32 v, i32 flag) {
             }
             IDS(0x4c)[i] = light;
             VALS(0x60)[i] = v;
-            i32 *n = (i32 *)(d + 0x74);
+            i32 *n = &((RtlSrchView *)d)->point_light_count;
             *n = *n + 1 < 5 ? *n + 1 : 5;
             return;
           }

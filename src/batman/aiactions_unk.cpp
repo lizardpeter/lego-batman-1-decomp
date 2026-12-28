@@ -3765,9 +3765,9 @@ i32 Action_GameFollowPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor_,
         processor->action_data_2 = 1;
       } else if (NuStrICmp(params[index], "nearest") == 0) {
         if (player != NULL && player2 != NULL) {
-          f32 distance = NuVecDist((nuvec_s *)(packet->owner + 0x5c),
+          f32 distance = NuVecDist(&((APIOBJECT_s *)packet->owner)->position,
                                    &player->position, NULL);
-          if (distance <= NuVecDist((nuvec_s *)(packet->owner + 0x5c),
+          if (distance <= NuVecDist(&((APIOBJECT_s *)packet->owner)->position,
                                     &player2->position, NULL)) {
             processor->action_data_3 = player;
           } else {
@@ -5596,7 +5596,7 @@ i32 Action_BreakFormation(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           f32 time) {
   // 0x144: the packet's formation; +0x50 bit 3: moving.
   if (packet != 0 && *(u8 **)&packet->group != 0)
-    *(u32 *)(*(u8 **)&packet->group + 0x50) &= ~8;
+    packet->group->flags &= ~8;
   return 1;
 }
 
@@ -5605,7 +5605,7 @@ i32 Action_FormationMove(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                          AIPACKET_s *packet, char **args, int argc, int flags,
                          f32 time) {
   if (packet != 0 && *(u8 **)&packet->group != 0)
-    *(u32 *)(*(u8 **)&packet->group + 0x50) |= 8;
+    packet->group->flags |= 8;
   return 1;
 }
 

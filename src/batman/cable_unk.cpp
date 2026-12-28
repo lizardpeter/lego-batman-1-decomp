@@ -186,7 +186,7 @@ void FUN_00416380(CABLE_s *c) {
 static void GetCableObjPos(TubeObj *o, nuvec_s *out) {
   if (o) {
     if (o->p54) {
-      i32 idx = *(char *)(*(u8 **)(o->p54 + 0x24) + 0x223);
+      i32 idx = *(char *)(*(u8 **)&o->model->data + 0x223);
       if (idx != -1 && *(i32 *)(o->p50 + idx * 4 + 0x14) != 0 &&
           (o->f_1310 & 0x20)) {
         *out = *(nuvec_s *)((u8 *)o + 0xbc8 + idx * 0x40);
@@ -982,7 +982,7 @@ GIZOBSTACLE_s *Unk_00418870(char *obj, i32 unused, f32 radius) {
   nuvec_s tmp;
   for (i32 i = 0; i < ((WORLDINFO_s *)WORLD)->giz_obstacle_sys->count; i++, s++) {
     if (s && (s->f94 & 0x10) && s->f34->f18 != 2 && (s->fc8 & 1)) {
-      f32 d = NuVecDistSqr(&s->position, (nuvec_s *)(obj + 0x5c), &tmp);
+      f32 d = NuVecDistSqr(&s->position, &((GameObject_s *)obj)->position, &tmp);
       if (d < r2 && d < best) {
         best = d;
         result = s;

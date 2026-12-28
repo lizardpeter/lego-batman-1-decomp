@@ -3108,7 +3108,7 @@ void FUN_00439850(char *obj) {
     speed = *(f32 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0xb0) * 0.5;
   }
   f32 top = *(f32 *)(obj + 0x220);
-  if (*(i32 *)(*(char **)(((WORLDINFO_s *)world)->p138_138_ + 8) + 0x71c) == -1) {
+  if (*(i32 *)(*(char **)&((WORLDINFO_s *)world)->game_debris_sys_138->entries + 0x71c) == -1) {
     return;
   }
   if (!(speed <= zero)) {
@@ -3123,7 +3123,7 @@ void FUN_00439850(char *obj) {
       pos.y = *(f32 *)(obj + 0x220);
       pos.z = *(f32 *)(obj + 0x64);
       AddVariableShotDebrisEffectTimed1(
-          *(i32 *)(*(char **)(WORLD->p138_138_ + 8) + 0x71c),
+          *(i32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x71c),
           (nuvec_s *)&pos, (i32)rate, FRAMETIME, 0, 0, 0);
       return;
     }
@@ -3153,7 +3153,7 @@ void FUN_00439850(char *obj) {
         }
         pos.z = dz * r + b.z;
         AddVariableShotDebrisEffect(
-            *(i32 *)(*(char **)(((WORLDINFO_s *)world)->p138_138_ + 8) + 0x71c),
+            *(i32 *)(*(char **)&((WORLDINFO_s *)world)->game_debris_sys_138->entries + 0x71c),
             (nuvec_s *)&pos, 1, 0, 0);
         n--;
       } while (n > 0);

@@ -951,7 +951,7 @@ void WorldMap::Update(f32 dt) {
     }
     obj9bc = obj;
     if (obj != 0 && ((GameObject_s *)obj)->character_data_54_ != 0 &&
-        *(i32 *)(((GameObject_s *)obj)->character_data_54_ + 0x24) != 0) {
+        *(i32 *)&((GameObject_s *)obj)->character_data->cfg != 0) {
       if (Episode_CountOpenAreas(episode_id, -1) != 0) {
         obj9bc[0x9ed] &= 0xfd;
       } else {

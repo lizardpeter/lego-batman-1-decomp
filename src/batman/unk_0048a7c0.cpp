@@ -25,6 +25,8 @@
 #include "unk_004ff120_api.h"
 #include "../gameapi/bolt_unk.h"
 #include "../gameapi/bolts_unk_types.h"
+#include "worldinfo_unk.h"
+#include "../gameapi/gameobject_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x0048a7c0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -173,7 +175,7 @@ i32 GizmoSys_SetBestBoltTarget(GIZMOSYS_s *system, WORLDINFO_s *world,
       if (target == NULL) {
         continue;
       }
-      if (target == *(void **)(object + 0x1150)) {
+      if (target == ((GameObject_s *)object)->collision_target) {
         previous = target;
         previous_position = target_position;
         previous_velocity = target_velocity;
@@ -185,17 +187,17 @@ i32 GizmoSys_SetBestBoltTarget(GIZMOSYS_s *system, WORLDINFO_s *world,
       }
     }
     if (best != NULL) {
-      *(nuvec_s *)(object + 0x1108) = best_position;
-      *(nuvec_s *)(object + 0x1114) = best_velocity;
-      *(u32 *)(object + 0x130c) |= 0x800;
-      *(void **)(object + 0x1150) = VehicleArea != 0 ? NULL : best;
+      ((GameObject_s *)object)->attack_target_position = best_position;
+      ((GameObject_s *)object)->attack_target_velocity_1114 = best_velocity;
+      ((GameObject_s *)object)->flags130c |= 0x800;
+      ((GameObject_s *)object)->collision_target = VehicleArea != 0 ? NULL : best;
       return 1;
     }
     if (previous != NULL) {
-      *(nuvec_s *)(object + 0x1108) = previous_position;
-      *(nuvec_s *)(object + 0x1114) = previous_velocity;
-      *(u32 *)(object + 0x130c) |= 0x800;
-      *(void **)(object + 0x1150) = VehicleArea != 0 ? NULL : previous;
+      ((GameObject_s *)object)->attack_target_position = previous_position;
+      ((GameObject_s *)object)->attack_target_velocity_1114 = previous_velocity;
+      ((GameObject_s *)object)->flags130c |= 0x800;
+      ((GameObject_s *)object)->collision_target = VehicleArea != 0 ? NULL : previous;
       return 1;
     }
   }
@@ -366,50 +368,50 @@ i32 GizmoSysWriteWastage(GIZMOSYS_s *sys, char *path) {
     EdFileSetMedia(1);
     if (EdFileOpen(path, 1) != 0) {
       NuStrCpy(text, "Current actual usage:\n\n");
-      NuSPrintf(line, "maxgizmoblowups %d\n", *(i32 *)(world + 0x5228));
+      NuSPrintf(line, "maxgizmoblowups %d\n", ((WORLDINFO_s *)world)->gizmo_blowup_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "maxgizmoblowuptypes %d\n", *(i32 *)(world + 0x5224));
+      NuSPrintf(line, "maxgizmoblowuptypes %d\n", ((WORLDINFO_s *)world)->gizmo_blowup_type_count);
       NuStrCat(text, line);
       NuSPrintf(line, "max_pickups %d\n",
-                *(char **)(world + 0x5220)
-                    ? *(i32 *)(*(char **)(world + 0x5220) + 8)
+                *(char **)&((WORLDINFO_s *)world)->p5220
+                    ? *(i32 *)(*(char **)&((WORLDINFO_s *)world)->p5220 + 8)
                     : 0);
       NuStrCat(text, line);
       NuSPrintf(line, "max_obstacles %d\n",
-                *(char **)(world + 0x47b4)
-                    ? *(u16 *)(*(char **)(world + 0x47b4) + 8)
+                *(char **)&((WORLDINFO_s *)world)->obstacles
+                    ? *(u16 *)(*(char **)&((WORLDINFO_s *)world)->obstacles + 8)
                     : 0);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_levers %d\n", *(i32 *)(world + 0x51e0));
+      NuSPrintf(line, "max_levers %d\n", ((WORLDINFO_s *)world)->lever_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_technos %d\n", *(i32 *)(world + 0x51f0));
+      NuSPrintf(line, "max_technos %d\n", ((WORLDINFO_s *)world)->techno_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_zipups %d\n", *(i32 *)(world + 0x479c));
+      NuSPrintf(line, "max_zipups %d\n", ((WORLDINFO_s *)world)->zipup_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_grapples %d\n", *(i32 *)(world + 0x51f8));
+      NuSPrintf(line, "max_grapples %d\n", ((WORLDINFO_s *)world)->grapple_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_ledges %d\n", *(i32 *)(world + 0x5218));
+      NuSPrintf(line, "max_ledges %d\n", ((WORLDINFO_s *)world)->ledge_count);
       NuStrCat(text, line);
       NuSPrintf(line, "max_securitydoors %d\n",
-                *(char **)(world + 0x521c)
-                    ? *(i32 *)(*(char **)(world + 0x521c) + 4)
+                *(char **)&((WORLDINFO_s *)world)->securitydoor_sys
+                    ? *(i32 *)(*(char **)&((WORLDINFO_s *)world)->securitydoor_sys + 4)
                     : 0);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_tubes %d\n", *(i32 *)(world + 0x47a4));
+      NuSPrintf(line, "max_tubes %d\n", ((WORLDINFO_s *)world)->tube_count);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_teleports %d\n", *(i32 *)(world + 0x4794));
+      NuSPrintf(line, "max_teleports %d\n", ((WORLDINFO_s *)world)->teleport_count);
       NuStrCat(text, line);
       NuSPrintf(line, "max_plugs %d\n",
-                *(char **)(world + 0x52f8)
-                    ? *(i32 *)(*(char **)(world + 0x52f8) + 4)
+                *(char **)&((WORLDINFO_s *)world)->plug_sys
+                    ? *(i32 *)(*(char **)&((WORLDINFO_s *)world)->plug_sys + 4)
                     : 0);
       NuStrCat(text, line);
-      NuSPrintf(line, "max_whippers %d\n", *(i32 *)(world + 0x5208));
+      NuSPrintf(line, "max_whippers %d\n", ((WORLDINFO_s *)world)->whipper_count);
       NuStrCat(text, line);
       NuSPrintf(line, "max_gizpanels %d\n",
-                *(char **)(world + 0x51e4) ? **(i32 **)(world + 0x51e4) : 0);
+                *(char **)&((WORLDINFO_s *)world)->gizpanel_sys ? **(i32 **)&((WORLDINFO_s *)world)->gizpanel_sys : 0);
       NuStrCat(text, line);
-      char *flocks = *(char **)(world + 0x4818);
+      char *flocks = *(char **)&((WORLDINFO_s *)world)->gizflock_sys;
       if (flocks != 0) {
         NuSPrintf(line, "max_flocks %d\n", *(u16 *)(flocks + 4));
         NuStrCat(text, line);

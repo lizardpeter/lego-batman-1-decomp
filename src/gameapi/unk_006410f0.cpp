@@ -13,6 +13,7 @@
 #include "gameobject_unk.h"
 #include "itemtable.h"
 #include "../batman/icondrawname.h"
+#include "../batman/worldinfo_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x006410f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -288,7 +289,7 @@ extern i16 g_unk00936438;
 i32 FUN_00641560(i16 *id) {
   i32 count;
   char *world = (char *)WorldInfo_CurrentlyActive();
-  Unk641560Gizmo *gizmos = *(Unk641560Gizmo **)(world + 0x5230);
+  Unk641560Gizmo *gizmos = *(Unk641560Gizmo **)&((WORLDINFO_s *)world)->gizmo_blowups;
   if (*id == g_unk00960e6c) {
     return FindPlayerWithMask(0x20);
   }
@@ -311,7 +312,7 @@ i32 FUN_00641560(i16 *id) {
     return FindPlayerWithMask(0x80);
   }
   if (*id == g_unk00960ecc || *id == g_unk00960e68) {
-    for (i32 i = 0; i < *(i32 *)(world + 0x5228); i++) {
+    for (i32 i = 0; i < ((WORLDINFO_s *)world)->gizmo_blowup_count; i++) {
       Unk641560Gizmo *g = &gizmos[i];
       if (!(g->fa0 & 1) && (g->fa0 & 0x4000) && (g->fa0 & 0x800000) &&
           (g->fa0 & 0x8000) && (g->fa4 & 2) && !(g->fa4 & 0x180e9)) {

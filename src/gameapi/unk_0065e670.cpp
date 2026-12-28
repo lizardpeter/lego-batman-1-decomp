@@ -287,9 +287,9 @@ void *edSpline_SplineFind(WORLDINFO_s *owner_, char *name) {
 
 // FUNCTION: LEGOBATMAN 0x0065ed40
 void FUN_0065ed40(char *obj) {
-  char *e = *(char **)(obj + 0x481c);
+  char *e = *(char **)&((WORLDINFO_s *)obj)->slots;
   if (e != 0) {
-    for (int i = 0; i < *(int *)(obj + 0x4820); i++) {
+    for (int i = 0; i < ((WORLDINFO_s *)obj)->spline_count; i++) {
       if (NuSpecialExistsFn((nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0])) {
         char *anim = (char *)NuSpecialGetInstAnim((nuhspecial_s *)&((SpecialObj0065e720 *)e)->special[0]);
         if ((((SpecialObj0065e720 *)e)->f_16 & 1) ||
@@ -609,7 +609,7 @@ struct Unk65f4b0Entry {
 // and the table entry (NULL for the extra list).
 void *FUN_0065f4b0(char *ctx, nuvec_s *pos, f32 *outDist, nuvec_s *outPt,
                    i32 mode, void **outEntry) {
-  char *obj = *(char **)(ctx + 0x140);
+  char *obj = *(char **)&((WORLDINFO_s *)ctx)->scene;
   void *winner = 0;
   char *winnerEntry = 0;
   nuvec_s winnerPt;
@@ -620,17 +620,17 @@ void *FUN_0065f4b0(char *ctx, nuvec_s *pos, f32 *outDist, nuvec_s *outPt,
   }
   f32 bestDist = 1000000000.0f;
   i32 n = *(i32 *)(obj + 0x30);
-  if (*(Unk65f4b0Entry **)(ctx + 0x481c) != 0) {
-    for (i32 k = 0; k < *(i32 *)(ctx + 0x4820); k++) {
+  if (*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots != 0) {
+    for (i32 k = 0; k < ((WORLDINFO_s *)ctx)->spline_count; k++) {
       if (mode == g_unk00967968 ||
-          mode == (*(Unk65f4b0Entry **)(ctx + 0x481c))[k].id) {
-        void *path = (*(Unk65f4b0Entry **)(ctx + 0x481c))[k].path;
+          mode == (*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots)[k].id) {
+        void *path = (*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots)[k].path;
         d = FUN_0065f200(path, pos, (nuvec_s *)&pt, 0, 0, 0, 0, 0);
         if (d < bestDist) {
           bestDist = d;
           winnerPt = pt;
           winner = path;
-          winnerEntry = (char *)&(*(Unk65f4b0Entry **)(ctx + 0x481c))[k];
+          winnerEntry = (char *)&(*(Unk65f4b0Entry **)&((WORLDINFO_s *)ctx)->slots)[k];
         }
       }
     }

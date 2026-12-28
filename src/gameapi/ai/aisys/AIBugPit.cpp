@@ -4116,7 +4116,7 @@ AIANTINODE dynamic_antinodes[64];
 // FUNCTION: LEGOBATMAN 0x006a7200
 AIGROUP_s *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c) {
   if (obj != 0 && type != 0) {
-    AIGROUP_s *s = (AIGROUP_s *)(obj + 0x248);
+    AIGROUP_s *s = &((AISYS_s *)obj)->groups[0];
     for (i32 i = 0; i < 16; i++) {
       if ((s->flags & 1) == 0) {
         *(u32 *)(obj + 0x298 + i * 0x144) |= 1;
@@ -10206,11 +10206,11 @@ static i32 ConditionsParseLineRunTime(AISYS_s *sys, AIPACKET_s *packet,
     }
   } else {
     if (g_scriptErrorLevel == 1) {
-      AIDebugUnk006a10c0(name, *(i32 *)(src->sub + 8),
-                         *(i32 *)(src->tail + 0x18));
+      AIDebugUnk006a10c0(name, src->script->f8,
+                         *(i32 *)&src->state->name);
     } else {
-      AIDebugUnk006a10a0(name, *(i32 *)(src->sub + 8),
-                         *(i32 *)(src->tail + 0x18));
+      AIDebugUnk006a10a0(name, src->script->f8,
+                         *(i32 *)&src->state->name);
     }
   }
   return FUN_006b2650(sys, process, packet, (AICONDITION_s *)&rec, index);
@@ -13069,9 +13069,9 @@ void FollowAPIObject(APIOBJECT_s *api, void *target_, u8 flags,
       if ((AIP(target)->flags & 1) == 0 &&
           AIP(object)->connection_4_ == AIP(target)->connection_4_) {
         movement_mode = 7;
-        destination = (nuvec_s *)(target->ai + 0x14c);
+        destination = &((AIPACKET_s *)target->ai)->terrain_origin;
       } else if (AIP(object)->connection_4_ != 0 && AIP(target)->connection_4_ != 0 &&
-                 (*(u32 *)(object->ai + 0x1f0) & 0x100000) == 0 &&
+                 (((AIPACKET_s *)object->ai)->flags & 0x100000) == 0 &&
                  (Unk_99e278 > 1 ||
                   (AIP(object)->path_0_->route_matrix
                            [AIP(object)->connection_4_->node_indices[0]]
@@ -13079,20 +13079,20 @@ void FollowAPIObject(APIOBJECT_s *api, void *target_, u8 flags,
                    AIP(object)->connection_4_->node_indices[0] ==
                        AIP(target)->connection_4_->node_indices[0]))) {
         movement_mode = 1;
-        destination = (nuvec_s *)(target->ai + 0x174);
+        destination = &((AIPACKET_s *)target->ai)->last_path_position;
       } else {
         movement_mode = 7;
-        destination = (nuvec_s *)(target->ai + 0x14c);
+        destination = &((AIPACKET_s *)target->ai)->terrain_origin;
       }
     } else {
       movement_mode = 7;
-      destination = (nuvec_s *)(target->ai + 0x14c);
+      destination = &((AIPACKET_s *)target->ai)->terrain_origin;
     }
   } else {
     movement_mode = 1;
-    destination = (nuvec_s *)(target->ai + 0x174);
+    destination = &((AIPACKET_s *)target->ai)->last_path_position;
   }
-  stopping_distance = (flags & 2) != 0 ? 0.0f : *(f32 *)(target->ai + 0x120);
+  stopping_distance = (flags & 2) != 0 ? 0.0f : ((AIPACKET_s *)target->ai)->mover_height;
   AIMoveInstruction((AIPACKET_s *)object->ai, destination, stopping_distance,
                     (AIPATHINFO *)AIP(target), movement_mode,
                     movement_parameter);

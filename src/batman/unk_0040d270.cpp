@@ -653,35 +653,35 @@ void FUN_0040e7c0(char *o) {
 
 // FUNCTION: LEGOBATMAN 0x0040e830
 void FUN_0040e830(char *o) {
-  *(u32 *)(o + 0x9e4) &= 0xfffdffff;
-  *(u8 *)(o + 0x9d9) = 1;
-  if (*(char *)(o + 0x9db) == 0x4d) {
-    *(i16 *)(o + 0x9d0) = 0x65;
+  ((GameObject_s *)o)->flags9e4 &= 0xfffdffff;
+  ((GameObject_s *)o)->b9d9 = 1;
+  if (((GameObject_s *)o)->b9db == 0x4d) {
+    ((GameObject_s *)o)->s9d0 = 0x65;
   }
-  if (*(char *)(o + 0x9db) == 0x6b &&
-      *(i32 *)(*(char **)(*(char **)(o + 0x50) + 0xc) + 0x574) != 0) {
-    *(i16 *)(o + 0x9d0) = 0x15d;
+  if (((GameObject_s *)o)->b9db == 0x6b &&
+      *(i32 *)(*(char **)(((GameObject_s *)o)->f50 + 0xc) + 0x574) != 0) {
+    ((GameObject_s *)o)->s9d0 = 0x15d;
   }
-  if (*(char *)(o + 0x9db) == 0x6e &&
-      *(i32 *)(*(char **)(*(char **)(o + 0x50) + 0xc) + 0x588) != 0) {
-    *(i16 *)(o + 0x9d0) = 0x162;
+  if (((GameObject_s *)o)->b9db == 0x6e &&
+      *(i32 *)(*(char **)(((GameObject_s *)o)->f50 + 0xc) + 0x588) != 0) {
+    ((GameObject_s *)o)->s9d0 = 0x162;
   }
-  *(f32 *)(o + 0x998) =
-      AnimDuration(*(i16 *)(o + 0x15b0), *(i16 *)(o + 0x9d0), 0.0f, 0.0f, 1);
-  if (*(f32 *)(o + 0x998) <= 0.0f) {
-    *(f32 *)(o + 0x998) = 0.5f;
+  ((GameObject_s *)o)->f998 =
+      AnimDuration(((GameObject_s *)o)->type15b0, ((GameObject_s *)o)->s9d0, 0.0f, 0.0f, 1);
+  if (((GameObject_s *)o)->f998 <= 0.0f) {
+    ((GameObject_s *)o)->f998 = 0.5f;
   }
-  *(u32 *)(o + 0x9e4) &= 0xffffffbf;
-  *(f32 *)(o + 0x98c) = 0.0f;
-  i32 anim = *(i16 *)(o + 0x9d0);
-  if (*(i32 *)(*(char **)(*(char **)(o + 0x50) + 0xc) + anim * 4) != 0 &&
-      AnimListFrame(*(CHARACTERMODEL_s **)(o + 0x50), anim, 0) == 0.0f) {
-    *(u32 *)(o + 0x9e4) &= 0xffffffbf;
+  ((GameObject_s *)o)->flags9e4 &= 0xffffffbf;
+  ((GameObject_s *)o)->f98c = 0.0f;
+  i32 anim = ((GameObject_s *)o)->s9d0;
+  if (*(i32 *)(*(char **)(((GameObject_s *)o)->f50 + 0xc) + anim * 4) != 0 &&
+      AnimListFrame(((GameObject_s *)o)->model, anim, 0) == 0.0f) {
+    ((GameObject_s *)o)->flags9e4 &= 0xffffffbf;
   } else {
-    *(u32 *)(o + 0x9e4) |= 0x40;
+    ((GameObject_s *)o)->flags9e4 |= 0x40;
     *(u8 *)(o + 0x1326) = 1;
   }
-  GameAudio_PlaySfx(0x7c, (nuvec_s *)(o + 0x80), 0, 0);
+  GameAudio_PlaySfx(0x7c, &((GameObject_s *)o)->v80, 0, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x0040e990
@@ -1229,7 +1229,7 @@ extern ADDGAMEMSG AddGameMsg_Default;
 void Unk0040fa30(char *obj, ADDGAMEMSG *msg, u8 alpha, f32 scale) {
   i32 b, c, a;
   char name[32];
-  Unk0040f3a0(*(i16 *)(obj + 0x15b0), &a, &b, &c, name);
+  Unk0040f3a0(((GameObject_s *)obj)->type15b0, &a, &b, &c, name);
   *msg = AddGameMsg_Default;
   msg->scale = scale;
   msg->red = (u8)a;
@@ -1237,14 +1237,14 @@ void Unk0040fa30(char *obj, ADDGAMEMSG *msg, u8 alpha, f32 scale) {
   msg->blue = (u8)c;
   msg->text = name;
   msg->flags = 0x1080;
-  i32 i = *(i32 *)(*(char **)(obj + 0x1148) + 0x178) - 1;
+  i32 i = *(i32 *)(*(char **)&((GameObject_s *)obj)->sock_pos + 0x178) - 1;
   if (i > 0) {
     i32 j = i * 2;
     do {
-      if (NuVecDistSqr((nuvec_s *)(*(char **)(obj + 0x1148) + i * 12 + 0xec),
-                       (nuvec_s *)(*(char **)(obj + 0x1148) + i * 12 + 0xe0),
+      if (NuVecDistSqr((nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos + i * 12 + 0xec),
+                       (nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos + i * 12 + 0xe0),
                        0) != 0.0f) {
-        msg->position = (nuvec_s *)(*(char **)(obj + 0x1148) + i * 12 + 0xec);
+        msg->position = (nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos + i * 12 + 0xec);
         msg->alpha = (u8)(NuPowCached(0.75f, (f32)j) *
                           ((g_unk00a96078 * (f64)0.2f + (f64)0.8f) * 128.0));
         AddGameMsg((ADDGAMEMSG_s *)msg);
@@ -1253,7 +1253,7 @@ void Unk0040fa30(char *obj, ADDGAMEMSG *msg, u8 alpha, f32 scale) {
       i--;
     } while (i > 0);
   }
-  msg->position = (nuvec_s *)(*(char **)(obj + 0x1148) + 0xe0);
+  msg->position = (nuvec_s *)(*(char **)&((GameObject_s *)obj)->sock_pos + 0xe0);
   msg->alpha = alpha;
   AddGameMsg((ADDGAMEMSG_s *)msg);
 }
@@ -1767,7 +1767,7 @@ void FUN_00410fe0(char *pl) {
               }
             }
           }
-          GameAudio_PlaySfx(0x7d, (nuvec_s *)(e->owner + 0x80), 0, 0);
+          GameAudio_PlaySfx(0x7d, &((GameObject_s *)e->owner)->v80, 0, 0);
           e->active = 0;
           e->count = 0;
           e->owner = 0;

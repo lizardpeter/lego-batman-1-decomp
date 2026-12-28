@@ -525,21 +525,21 @@ void FUN_00409140(void);
 
 // FUNCTION: LEGOBATMAN 0x005a4700
 void FUN_005a4700(char *obj) {
-  if (*(char **)(obj + 0x53bc) != 0) {
+  if (((WORLDINFO_s *)obj)->specials_53bc != 0) {
     f32 saved = GameFog.f_18;
     GameFog.f_18 = 0.0f;
     FUN_00409140();
     i32 i = 0;
-    if (*(i32 *)(obj + 0x53b8) > 0) {
+    if (((WORLDINFO_s *)obj)->count_53b8 > 0) {
       i32 off = 0;
       do {
         void *m = NuSpecialGetDrawMtx(
-            (nuhspecial_s *)(*(char **)(obj + 0x53bc) + off));
-        NuSpecialDrawAt((nuhspecial_s *)(*(char **)(obj + 0x53bc) + off),
+            (nuhspecial_s *)(((WORLDINFO_s *)obj)->specials_53bc + off));
+        NuSpecialDrawAt((nuhspecial_s *)(((WORLDINFO_s *)obj)->specials_53bc + off),
                         (numtx_s *)m);
         i++;
         off += 12;
-      } while (i < *(i32 *)(obj + 0x53b8));
+      } while (i < ((WORLDINFO_s *)obj)->count_53b8);
     }
     GameFog.f_18 = saved;
     FUN_00409140();

@@ -8652,7 +8652,7 @@ u8 NuPortalVisibilityBits[632];
 
 // FUNCTION: LEGOBATMAN 0x006ef4b0
 extern "C" void Initialise_PS(void *state) {
-  *(u8 **)((u8 *)state + 0x13c) = NuPortalVisibilityBits;
+  ((NUGSCN_s *)state)->visibility.portal_bits = NuPortalVisibilityBits;
 }
 
 struct PFR_ROOM {

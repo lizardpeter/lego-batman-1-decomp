@@ -1640,12 +1640,12 @@ static void FUN_00599260(char *sys, char *name, char *h, u16 tag,
     FUN_00737650(tag, (Hdr00737650 **)&hp);
     *(u8 *)(esi + 0x12) = 1;
   }
-  (*(char ***)(sys + 0xc))[idx->animation_id] = esi;
+  (*(char ***)&((APICHARACTERMODEL *)sys)->anims)[idx->animation_id] = esi;
   Unk598eb0Sys *s = SYS598EB0;
   if (s->f2c < s->capacity) {
     char *e = s->entries + s->f2c * 0x34;
     FUN_00598e00(name, buf, 0);
-    *(void **)(e + 0x30) = (*(char ***)(sys + 0xc))[idx->animation_id];
+    *(void **)(e + 0x30) = (*(char ***)&((APICHARACTERMODEL *)sys)->anims)[idx->animation_id];
     NuStrCpy(e, buf);
     if (flag != 0)
       SYS598EB0->f28 += 1;

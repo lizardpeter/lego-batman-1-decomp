@@ -37,6 +37,7 @@
 #include "unk_00642690_api.h"
 #include "unk_0066e490_api.h"
 #include "utilities_unk_api.h"
+#include "plugsys_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca428
 i32 g_unk00aca428;
@@ -553,8 +554,8 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
   f32 c[3];
   char *hit = (char *)Plug_FindNearest(
       (Unk66e8b0List *)OF(WORLD, void *, 0x52f8), (nuvec_s *)pos, &dist, 1,
-      *(u16 *)(inner + 0xaa), 0);
-  if (hit != 0 && dist < *(f32 *)(hit + 0x40) * *(f32 *)(hit + 0x40)) {
+      ((GIZMOBLOWUP_s *)inner)->saa, 0);
+  if (hit != 0 && dist < ((PLUG_s *)hit)->f40 * ((PLUG_s *)hit)->f40) {
     if (from != 0) {
       i32 i;
       a[0] = from[0];
@@ -564,9 +565,9 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
       if (g_unk00960a28 > 0) {
         do {
           f32 t = (f32)i / (g_unk00960a28 - 1);
-          c[0] = t * (*(f32 *)(hit + 0x10) - a[0]) + a[0];
-          c[1] = a[1] + t * (*(f32 *)(hit + 0x14) - a[1]);
-          c[2] = a[2] + (*(f32 *)(hit + 0x18) - a[2]) * t;
+          c[0] = t * (((PLUG_s *)hit)->position.min[0] - a[0]) + a[0];
+          c[1] = a[1] + t * (((PLUG_s *)hit)->position.min[1] - a[1]);
+          c[2] = a[2] + (((PLUG_s *)hit)->position.min[2] - a[2]) * t;
           AddVariableShotDebrisEffect(
               *(i32 *)(*(char **)(OF(WORLD, char *, 0x138) + 8) +
                        g_unk00960a2c[i] * 0x14),
@@ -580,31 +581,31 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
       }
     }
     Plug_MakeDrawMtx((PLUG_s *)hit, (numtx_s *)inner);
-    Plug_Plug((Unk66ebf0 *)hit, 0, *(u16 *)(inner + 0xaa));
-    *(i32 *)(hit + 0x28) = (i32)(inner - OF(WORLD, char *, 0x5230)) / 300;
+    Plug_Plug((Unk66ebf0 *)hit, 0, ((GIZMOBLOWUP_s *)inner)->saa);
+    ((PLUG_s *)hit)->i28 = (i32)(inner - OF(WORLD, char *, 0x5230)) / 300;
     Hint_SetComplete(g_unk00960e14);
-    GizmoBlowUp_AddEffects((nuvec_s *)(hit + 0x10), (GIZMOBLOWUP_s *)inner, 0,
+    GizmoBlowUp_AddEffects(&((PLUG_s *)hit)->position, (GIZMOBLOWUP_s *)inner, 0,
                            3, 0);
-    GameAudio_PlaySfx(0x51, (nuvec_s *)(hit + 0x10), 0, 0);
+    GameAudio_PlaySfx(0x51, &((PLUG_s *)hit)->position, 0, 0);
     if (*(u8 *)(hit + 0x26) & 8) {
       GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)inner, 1);
     } else {
       GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)inner, 0);
     }
-    *(u32 *)(inner + 0xa0) = (*(u32 *)(inner + 0xa0) & 0x9fffffff) | 0x10010000;
+    ((GIZMOBLOWUP_s *)inner)->flags = (((GIZMOBLOWUP_s *)inner)->flags & 0x9fffffff) | 0x10010000;
     return 1;
   }
   if (flag == 0) {
     if (g_unk00966720 != 0) {
       NuMtxSetRotationY((numtx_s *)inner, rot);
-      *(u16 *)(inner + 0xf6) = rot;
+      ((GIZMOBLOWUP_s *)inner)->rot_y = rot;
     } else {
       *(NUMTX *)inner = numtx_identity;
     }
     NuMtxTranslate((numtx_s *)inner, (nuvec_s *)pos);
-    *(u32 *)(inner + 0xa0) = (*(u32 *)(inner + 0xa0) & 0x9fffffff) | 0x800000;
+    ((GIZMOBLOWUP_s *)inner)->flags = (((GIZMOBLOWUP_s *)inner)->flags & 0x9fffffff) | 0x800000;
     GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)inner, 1);
-    *(u32 *)(inner + 0xa0) |= 0x10000;
+    ((GIZMOBLOWUP_s *)inner)->flags |= 0x10000;
   }
   return 0;
 }
@@ -1333,9 +1334,9 @@ void CharacterMiniKits_Load(MiniKitCollection00647430 *collection, char *world,
     Char_MiniKit[i] = NULL;
   }
   buf->addr = (buf->addr + 3) & ~3;
-  *(MINIKIT ***)(world + 0x29c8) = (MINIKIT **)buf->addr;
+  ((WORLDINFO_s *)world)->minikits = (MINIKIT **)buf->addr;
   table_size = CHARCOUNT * sizeof(MINIKIT *);
-  memset(*(MINIKIT ***)(world + 0x29c8), 0, table_size);
+  memset(((WORLDINFO_s *)world)->minikits, 0, table_size);
   buf->addr += table_size;
   for (i = 0; i < collection->count; ++i) {
     id = collection->list[i].id;
@@ -1343,7 +1344,7 @@ void CharacterMiniKits_Load(MiniKitCollection00647430 *collection, char *world,
         APICharacterLoaded(id) == NULL) {
       continue;
     }
-    (*(MINIKIT ***)(world + 0x29c8))[id] = (MINIKIT *)buf->addr;
+    (((WORLDINFO_s *)world)->minikits)[id] = (MINIKIT *)buf->addr;
     buf->addr += 0x18;
     NuStrCpy(path, "chars\\minikits\\");
     NuStrCat(path, ((CHARACTERDATA_s *)CDataList)[id].name);
@@ -1352,19 +1353,19 @@ void CharacterMiniKits_Load(MiniKitCollection00647430 *collection, char *world,
     NuStrCat(path, ".gsc");
     buf->addr = (buf->addr + 3) & ~3;
     if (i >= 18) {
-      (*(MINIKIT ***)(world + 0x29c8))[id]->gscn = NuGScnRead(
+      (((WORLDINFO_s *)world)->minikits)[id]->gscn = NuGScnRead(
           (variptr_u *)(i32 *)&characterbuffer_ptr, characterbuffer_end, path);
     } else {
-      (*(MINIKIT ***)(world + 0x29c8))[id]->gscn =
+      (((WORLDINFO_s *)world)->minikits)[id]->gscn =
           NuGScnRead(buf, *buf_end, path);
     }
-    (*(MINIKIT ***)(world + 0x29c8))[id]->id = (i16)id;
-    if ((*(MINIKIT ***)(world + 0x29c8))[id]->gscn != 0) {
-      MiniKit_InitPieces((*(MINIKIT ***)(world + 0x29c8))[id], 10, buf,
+    (((WORLDINFO_s *)world)->minikits)[id]->id = (i16)id;
+    if ((((WORLDINFO_s *)world)->minikits)[id]->gscn != 0) {
+      MiniKit_InitPieces((((WORLDINFO_s *)world)->minikits)[id], 10, buf,
                          buf_end);
-      Char_MiniKit[id] = (*(MINIKIT ***)(world + 0x29c8))[id];
+      Char_MiniKit[id] = (((WORLDINFO_s *)world)->minikits)[id];
     } else {
-      (*(MINIKIT ***)(world + 0x29c8))[id] = NULL;
+      (((WORLDINFO_s *)world)->minikits)[id] = NULL;
       buf->addr -= 0x18;
     }
   }

@@ -1027,7 +1027,7 @@ void CD3DCore::FUN_0052b150(char *target, D3DTEXTUREFILTERTYPE filter) {
   IDirect3DSurface9 *src = target_surfaces[0];
   if (multisample_index_638 != 0 || src == 0)
     src = this->src;
-  device->StretchRect(src, 0, *(IDirect3DSurface9 **)(target + 8), 0, filter);
+  device->StretchRect(src, 0, ((PC_EFFECT_SURFACE *)target)->surface, 0, filter);
 }
 
 // FUNCTION: LEGOBATMAN 0x0052b190
