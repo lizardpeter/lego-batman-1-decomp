@@ -146,7 +146,7 @@ struct WorldArea_unk;
 struct Unk41a080Splines;
 struct DetDrawSpecial;
 struct DebrisSys004aee90;
-struct GAMEANIMSYS;
+struct GAMEANIMSYS_s;
 struct GIZFLOW;
 struct LevelData004afd60;
 struct List00430f60;
@@ -248,10 +248,7 @@ struct WORLDINFO_s {
   nugscn_s *scn148; // 0x148
   u8 pad4[0x2964 - 0x14c]; // 0x14c
   void *terrain; // 0x2964
-  union {
-    struct GAMEANIMSYS_s *game_anim_sys; // 0x2968
-    struct GAMEANIMSYS *game_anim_sys_2968; // 0x2968
-  };
+  struct GAMEANIMSYS_s *game_anim_sys; // 0x2968
   u8 pad_296c[0x2974 - 0x296c];
   i32 i2974; // 0x2974
   u8 pad_2978[0x297c - 0x2978];

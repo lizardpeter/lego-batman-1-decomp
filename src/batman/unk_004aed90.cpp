@@ -683,7 +683,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
     if (world->scn140_140 != 0) {
       NuGScnUpdate((NUGSCN_s *)world->scn140_140, FRAMETIME * 60.0f);
     }
-    GameAnimSys_Update((GAMEANIMSYS_s *)world->game_anim_sys_2968);
+    GameAnimSys_Update((GAMEANIMSYS_s *)world->game_anim_sys);
     edanimUpdateObjects(FRAMETIME);
     if (Grass_Available != 0) {
       NuWindUpdateArray((NuWVec **)wind_objects);
