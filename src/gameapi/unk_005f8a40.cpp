@@ -22,6 +22,8 @@
 #include "terrsurface.h"
 #include "unk_005cf5c0_vars.h"
 #include "utilities_unk_api.h"
+#include "../nu2api/nufile/nufpar.h"
+#include "../batman/worldinfo_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // GLOBAL: LEGOBATMAN 0x009623b8
@@ -95,14 +97,6 @@ void Unk_InlineUser_unk_005f8a40(f32 *v, f32 a, i32 i) { v[2] = NuFabs(a); }
 // FUNCTION: LEGOBATMAN 0x005f8b10
 void SurfaceMaskOn(u32 *surface_mask) { *surface_mask = 0x20; }
 
-struct Obj005f8fb0 {
-  char pad0[0x84];
-  f32 a;
-  char pad1[0x220 - 0x88];
-  f32 b;
-  char pad2[0x24f - 0x224];
-  char surface;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f8b20
 void FUN_005f8b20(int *p) { *p = 0; }
@@ -111,12 +105,6 @@ struct WorldOffsetInner {
   char pad0[0xe0];
   f32 off_x;
   f32 off_z;
-};
-struct WorldOffsetView {
-  char pad0[0x12c];
-  WorldOffsetInner *inner;
-  char pad1[0x5304 - 0x130];
-  i32 enabled;
 };
 
 extern u32 LAYER_HOVERIGNORE;
@@ -143,42 +131,51 @@ struct GameObject_s;
 
 // The fields of GameObject_s the surface functions touch.
 struct SurfaceObjView {
-  char pad0[0x54];
-  char *character_data;
-  char pad58[0x5c - 0x58];
-  nuvec_s position;
-  char pad68[0x21c - 0x68];
-  f32 floor_height;
-  f32 water_height;
-  f32 roof_height;
-  char pad228[0x24f - 0x228];
-  i8 ground_layer;
-  i8 roof_surface_id;
-  u8 jump_animation_state;
-  u8 in_water;
-  u8 water_intersects;
-  char pad254[0x132c - 0x254];
-  u8 raw_surface_id;
-  char pad132d[0x1418 - 0x132d];
-  u32 flags1418_0 : 28;
-  u32 flag_surface6 : 1;
-  u32 flags1418_29 : 3;
-  char pad141c[0x144c - 0x141c];
-  nuvec_s surface_normal;
-  nuvec_s water_normal;
-  char pad1464[0x1548 - 0x1464];
-  f32 reflection_height;
-  char pad154c[0x159e - 0x154c];
-  i16 shadow_pitch;
-  i16 shadow_roll;
-  i16 surface_pitch;
-  i16 surface_roll;
-  i16 tilt_target_pitch;
-  i16 tilt_target_roll;
-  char pad15aa[0x15b8 - 0x15aa];
-  i16 terrain_platform_id;
-  char pad15ba[0x15c3 - 0x15ba];
-  u8 reflection_enabled;
+  u8 pad_0[0x54 - 0x0];
+  char *character_data; // 0x54
+  u8 pad_58[0x5c - 0x58];
+  nuvec_s position; // 0x5c
+  u8 pad_68[0x84 - 0x68];
+  f32 a; // 0x84
+  u8 pad_88[0x17c - 0x88];
+  f32 f17c; // 0x17c
+  u8 pad_180[0x188 - 0x180];
+  f32 f188; // 0x188
+  u8 pad_18c[0x21c - 0x18c];
+  f32 floor_height; // 0x21c
+  f32 water_height; // 0x220
+  f32 roof_height; // 0x224
+  u8 pad_228[0x24f - 0x228];
+  union {
+    i8 ground_layer; // 0x24f
+    char f24f; // 0x24f
+  };
+  i8 roof_surface_id; // 0x250
+  u8 jump_animation_state; // 0x251
+  u8 in_water; // 0x252
+  u8 water_intersects; // 0x253
+  u8 pad_254[0x132c - 0x254];
+  u8 raw_surface_id; // 0x132c
+  u8 pad_132d[0x1418 - 0x132d];
+  u32 flags1418_0 : 28; // 0x1418:0, 0, 0
+  u32 flag_surface6 : 1; // 0x1418:28, 28, 28
+  u32 flags1418_29 : 3; // 0x1418:29, 29, 29
+  u8 pad_141c[0x144c - 0x141c];
+  nuvec_s surface_normal; // 0x144c
+  nuvec_s water_normal; // 0x1458
+  u8 pad_1464[0x1548 - 0x1464];
+  f32 reflection_height; // 0x1548
+  u8 pad_154c[0x159e - 0x154c];
+  i16 shadow_pitch; // 0x159e
+  i16 shadow_roll; // 0x15a0
+  i16 surface_pitch; // 0x15a2
+  i16 surface_roll; // 0x15a4
+  i16 tilt_target_pitch; // 0x15a6
+  i16 tilt_target_roll; // 0x15a8
+  u8 pad_15aa[0x15b8 - 0x15aa];
+  i16 terrain_platform_id; // 0x15b8
+  u8 pad_15ba[0x15c3 - 0x15ba];
+  u8 reflection_enabled; // 0x15c3
 };
 
 extern "C" i32 ShadowInfo(void);
@@ -284,47 +281,29 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
   }
 }
 
-struct Unk5f8e80View {
-  char pad0[0x60];
-  f32 f60;
-  char pad64[0x6c - 0x64];
-  f32 f6c;
-  char pad70[0x84 - 0x70];
-  f32 f84;
-  char pad88[0x9c - 0x88];
-  f32 f9c;
-  char pada0[0xa8 - 0xa0];
-  f32 fa8;
-  char padac[0x17c - 0xac];
-  f32 f17c;
-  char pad180[0x21c - 0x180];
-  f32 f21c;
-  char pad220[0x1524 - 0x220];
-  f32 f1524;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f8e80
 i32 SetObjOnSurface(GameObject_s *o_, i32 mode) {
-  Unk5f8e80View *o = (Unk5f8e80View *)o_;
+  GameObject_s *o = (GameObject_s *)o_;
   i32 r = 0;
   if (o->f21c != 2000000.0) {
     char *w = (char *)WorldInfo_CurrentlyActive();
     if (!(*(u32 *)(*(char **)(w + 0x12c) + 0x64) & 0x40000)) {
       f64 d = (f64)0.1f;
       if (mode == 2) {
-        f32 v = o->f17c - o->f1524 * o->fa8 + d;
-        o->f60 = v;
-        o->f9c = v;
-        o->f84 = v;
+        f32 v = o->collision_min.y - o->bottom1524 * o->scale + d;
+        o->position.y = v;
+        o->v98.y = v;
+        o->v80.y = v;
       }
-      if (mode == 0 || !(o->f1524 * o->fa8 + o->f60 > o->f21c + d)) {
+      if (mode == 0 || !(o->bottom1524 * o->scale + o->position.y > o->f21c + d)) {
         r = 1;
-        f32 v = o->f21c - o->f1524 * o->fa8 + d;
-        o->f60 = v;
-        o->f9c = v;
-        o->f84 = v;
+        f32 v = o->f21c - o->bottom1524 * o->scale + d;
+        o->position.y = v;
+        o->v98.y = v;
+        o->v80.y = v;
       }
-      o->f6c = -1.0f;
+      o->velocity.y = -1.0f;
     }
   }
   return r;
@@ -332,7 +311,7 @@ i32 SetObjOnSurface(GameObject_s *o_, i32 mode) {
 
 // FUNCTION: LEGOBATMAN 0x005f8f70
 i32 WorldApplyOffset(f32 *pos) {
-  WorldOffsetView *w = (WorldOffsetView *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *w = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   if (w != 0 && w->enabled != 0) {
     pos[0] = w->inner->off_x + pos[0];
     pos[2] = w->inner->off_z + pos[2];
@@ -341,8 +320,8 @@ i32 WorldApplyOffset(f32 *pos) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f8fb0
-i32 Obj_CheckSurfaceHeight(Obj005f8fb0 *obj) {
-  char s = obj->surface;
+i32 Obj_CheckSurfaceHeight(SurfaceObjView *obj) {
+  char s = obj->f24f;
   if (s != 9) {
     if (s < 0) {
       return 0;
@@ -354,7 +333,7 @@ i32 Obj_CheckSurfaceHeight(Obj005f8fb0 *obj) {
       return 0;
     }
   }
-  if (obj->a <= obj->b) {
+  if (obj->a <= obj->water_height) {
     return 1;
   }
   return 0;
@@ -366,25 +345,7 @@ static u8 *g_unk00aca200 = 0;
 // GLOBAL: LEGOBATMAN 0x00aca204
 static u8 *g_unk00aca204 = 0;
 
-struct Unk5f9060View {
-  char pad0[0x60];
-  f32 f60;
-  char pad64[0x220 - 0x64];
-  f32 f220;
-  char pad224[0x24f - 0x224];
-  char f24f;
-};
 
-struct Unk5f9000View {
-  char pad0[0x17c];
-  f32 f17c;
-  char pad180[0x188 - 0x180];
-  f32 f188;
-  char pad18c[0x220 - 0x18c];
-  f32 f220;
-  char pad224[0x24f - 0x224];
-  char f24f;
-};
 
 // Flag 8 marks a water-like ground layer (saga-pc twin: IntersectWater).
 static inline bool Unk_GroundLayerIsLiquid(char layer) {
@@ -401,12 +362,12 @@ static inline bool Unk_GroundLayerIsLiquid(char layer) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f9000
-i32 Unk_005f9000(Unk5f9000View *o) {
+i32 Unk_005f9000(SurfaceObjView *o) {
   if (o->f24f == 9 || Unk_GroundLayerIsLiquid(o->f24f)) {
-    if (o->f188 < o->f220) {
+    if (o->f188 < o->water_height) {
       return 0;
     }
-    if (o->f17c > o->f220) {
+    if (o->f17c > o->water_height) {
       return 0;
     }
     return 1;
@@ -415,8 +376,8 @@ i32 Unk_005f9000(Unk5f9000View *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x005f9060
-i32 FUN_005f9060(Unk5f9060View *o) {
-  if (o->f24f == 6 && o->f60 < o->f220)
+i32 FUN_005f9060(SurfaceObjView *o) {
+  if (o->f24f == 6 && o->position.y < o->water_height)
     return 1;
   return 0;
 }
@@ -595,10 +556,6 @@ void CopyTables_005f9580(u8 **cursor) {
   *cursor += 0x1dc;
 }
 
-struct Fpar005f95d0 {
-  char pad0[0x910];
-  char *word; // 0x910
-};
 u32 SurfaceBit_FindByName(char *name);
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
@@ -617,7 +574,7 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
   if (!have_tables || g_unk00aca204 == 0) {
     return;
   }
-  Fpar005f95d0 *fp = (Fpar005f95d0 *)NuFParCreateMem("terrain", buffer, 0xffff);
+  nufpar_s *fp = (nufpar_s *)NuFParCreateMem("terrain", buffer, 0xffff);
   if (fp == 0) {
     return;
   }
@@ -627,11 +584,11 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       continue;
     }
     char *ent = 0;
-    if (NuStrICmp(fp->word, "surface") == 0) {
+    if (NuStrICmp(fp->word_buf, "surface") == 0) {
       if (NuFParGetWord((nufpar_s *)fp) == 0) {
         continue;
       }
-      i32 idx = FindNameInTable(fp->word);
+      i32 idx = FindNameInTable(fp->word_buf);
       u8 *tbl = g_unk00aca200;
       if (idx == -1) {
         continue;
@@ -645,11 +602,11 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
       }
       ent = *(char **)(world + 0x5390) + idx * 0x1c;
     } else {
-      if (NuStrICmp(fp->word, "layer") != 0 ||
+      if (NuStrICmp(fp->word_buf, "layer") != 0 ||
           NuFParGetWord((nufpar_s *)fp) == 0) {
         continue;
       }
-      i32 idx = FindNameInTable2(fp->word);
+      i32 idx = FindNameInTable2(fp->word_buf);
       u8 *tbl = g_unk00aca204;
       if (idx == -1) {
         continue;
@@ -668,26 +625,26 @@ void Surfaces_ConfigureOverrides(char *world, char *buffer) {
     }
     for (i32 more = NuFParGetWord((nufpar_s *)fp); more != 0;
          more = NuFParGetWord((nufpar_s *)fp)) {
-      if (NuStrICmp(fp->word, "turn_on") == 0) {
+      if (NuStrICmp(fp->word_buf, "turn_on") == 0) {
         if (NuFParGetWord((nufpar_s *)fp) != 0) {
-          u32 bit = SurfaceBit_FindByName(fp->word);
+          u32 bit = SurfaceBit_FindByName(fp->word_buf);
           if (bit != 0) {
             *(u32 *)(ent + 0x14) |= bit;
           }
         }
-      } else if (NuStrICmp(fp->word, "turn_off") == 0) {
+      } else if (NuStrICmp(fp->word_buf, "turn_off") == 0) {
         if (NuFParGetWord((nufpar_s *)fp) != 0) {
-          u32 bit = SurfaceBit_FindByName(fp->word);
+          u32 bit = SurfaceBit_FindByName(fp->word_buf);
           if (bit != 0) {
             *(u32 *)(ent + 0x14) &= ~bit;
           }
         }
-      } else if (NuStrICmp(fp->word, "friction") == 0) {
+      } else if (NuStrICmp(fp->word_buf, "friction") == 0) {
         *(f32 *)(ent + 0x10) = Abs5f95d0(NuFParGetFloat((nufpar_s *)fp));
-      } else if (NuStrICmp(fp->word, "debris") == 0) {
+      } else if (NuStrICmp(fp->word_buf, "debris") == 0) {
         if (NuFParGetWord((nufpar_s *)fp) != 0) {
           *(i16 *)(ent + 0x18) = FindGameDebris(
-              (APIDEBRISSYS_s *)*(void **)(world + 0x138), fp->word);
+              (APIDEBRISSYS_s *)*(void **)(world + 0x138), fp->word_buf);
         }
       }
     }
@@ -737,8 +694,8 @@ extern i32 g_unk00960488;
 extern i32 g_unk009604a0;
 // GLOBAL: LEGOBATMAN 0x00961ad4
 extern i16 g_unk00961ad4;
-struct Unk4b63e0View;
-void FUN_004b63e0(Unk4b63e0View *p);
+struct GameObject_s;
+void FUN_004b63e0(GameObject_s *p);
 struct GameObject_s;
 
 // FUNCTION: LEGOBATMAN 0x005f9990
@@ -777,7 +734,7 @@ i32 FUN_005f9990(char *obj, i32 flag) {
     ret = 1;
   }
   if (ret) {
-    FUN_004b63e0((Unk4b63e0View *)obj);
+    FUN_004b63e0((GameObject_s *)obj);
     Player_ClearContext((GameObject_s *)obj, 0);
     *(u8 *)(obj + 0x9db) = (u8)g_unk009604f8;
     i16 s = g_unk00961ad4;
@@ -836,40 +793,24 @@ void FUN_005f9b90(char *obj) {
 struct GameObject_s;
 i32 GameObjectNearFloor(GameObject_s *object, f32 height, f32 *distance);
 
-struct Obj005f9ce0 {
-  char pad0[0x5a];
-  u16 ang;
-  char pad1[0x1e0 - 0x5c];
-  f32 f1e0;
-  char pad2[0x24d - 0x1e4];
-  u8 b24d;
-  char pad3[0x94c - 0x24e];
-  f32 vx;
-  char pad4[4];
-  f32 vz;
-  char pad5[0x1440 - 0x958];
-  f32 ox;
-  char pad6[4];
-  f32 oz;
-};
 
 // FUNCTION: LEGOBATMAN 0x005f9ce0
-i32 FUN_005f9ce0(Obj005f9ce0 *o, u16 a2, f32 a3, f32 a4, f32 a5) {
-  u16 ang = o->ang;
+i32 FUN_005f9ce0(GameObject_s *o, u16 a2, f32 a3, f32 a4, f32 a5) {
+  u16 ang = o->move_angle;
   f32 dist;
   nuvec_s v;
-  if (NuFabs(o->vx) > 0.001f || NuFabs(o->vz) > 0.001f) {
-    if (o->b24d != 0) {
+  if (NuFabs(o->ledge_attach.x) > 0.001f || NuFabs(o->ledge_attach.z) > 0.001f) {
+    if (o->ground_flags != 0) {
       dist = 0.0f;
     } else {
       GameObjectNearFloor((GameObject_s *)o, 1.0f, &dist);
     }
-    if (dist < o->f1e0) {
-      ang = (u16)NuAtan2D(o->vx, o->vz);
+    if (dist < o->height) {
+      ang = (u16)NuAtan2D(o->ledge_attach.x, o->ledge_attach.z);
     }
   }
-  o->ox = NuSinApprox(ang) * a4;
-  o->oz = NuSinApprox(ang + 0x4000) * a4;
+  o->target_velocity_x = NuSinApprox(ang) * a4;
+  o->target_velocity_z = NuSinApprox(ang + 0x4000) * a4;
   if (a3 > 0.0f) {
     dist = a4 * a5;
     v.x = NuSinApprox(a2) * dist;
@@ -877,8 +818,8 @@ i32 FUN_005f9ce0(Obj005f9ce0 *o, u16 a2, f32 a3, f32 a4, f32 a5) {
     NuVecRotateY(&v, &v, -ang);
     v.z = 0.0f;
     NuVecRotateY(&v, &v, ang);
-    o->ox = o->ox + v.x;
-    o->oz = v.z + o->oz;
+    o->target_velocity_x = o->target_velocity_x + v.x;
+    o->target_velocity_z = v.z + o->target_velocity_z;
   }
   return 0;
 }
@@ -933,9 +874,9 @@ void InitSurfaceInfo(GameObject_s *game_object) {
     object->surface_normal = v010;
   }
 
-  object->flag_surface6 = FUN_005f9060((Unk5f9060View *)object);
-  object->in_water = Obj_CheckSurfaceHeight((Obj005f8fb0 *)object);
-  object->water_intersects = Unk_005f9000((Unk5f9000View *)object);
+  object->flag_surface6 = FUN_005f9060((SurfaceObjView *)object);
+  object->in_water = Obj_CheckSurfaceHeight((SurfaceObjView *)object);
+  object->water_intersects = Unk_005f9000((SurfaceObjView *)object);
 
   object->water_height = 2000000.0f;
   object->roof_height = 2000000.0f;

@@ -31,6 +31,8 @@ void Unk_InlineUser_006573a0(f32 *v, f32 a, i32 i) {
 
 #include "../nu2api/nu3d/nuspecial.h"
 #include "../nu2api/nufile/nufpar.h"
+#include "gameobject_unk.h"
+#include "gameapi_types.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -83,15 +85,11 @@ struct PulseDebrisEntry {
   i32 effect;
   char pad4[0x14 - 4];
 };
-struct PulseDebrisSys {
-  char pad0[8];
-  PulseDebrisEntry *entries; // 0x08
-};
 struct PulseWorld {
   char pad0[0x104];
   u32 giz_buffer_addr; // 0x104
   char pad108[0x138 - 0x108];
-  PulseDebrisSys *game_debris_sys; // 0x138
+  APIDEBRISSYS_s *game_debris_sys; // 0x138
   char pad13c[0x140 - 0x13c];
   nugscn_s *current_gscn; // 0x140
   char pad144[0x2b0c - 0x144];
@@ -247,30 +245,6 @@ void Pulses_Reset(LEVEL_SFX_PULSE *system) {
   }
 }
 
-struct PulsePlayer {
-  char pad0[0x68];
-  f32 velocity_x; // 0x68
-  char pad6c[4];
-  f32 velocity_z; // 0x70
-  char pad74[0x80 - 0x74];
-  nuvec_s collision_position; // 0x80
-  char pad8c[0x1fc - 0x8c];
-  u32 flags; // 0x1fc
-  char pad200[0x257 - 0x200];
-  u8 dead; // 0x257
-  char pad258[0x9db - 0x258];
-  i8 context; // 0x9db
-  char pad9dc[0x1310 - 0x9dc];
-  u32 bits1310_low : 19; // 0x1310
-  u32 hit_side : 3;
-  u32 bits1310_high : 10;
-  char pad1314[0x1410 - 0x1314];
-  u32 flags_ef0; // 0x1410
-  char pad1414[0x1534 - 0x1414];
-  f32 spawn_protection_timer; // 0x1534
-  char pad1538[0x154c - 0x1538];
-  f32 vehicle_hit_timer; // 0x154c
-};
 
 i32 GizmoGetVisibility(GIZMOSYS_s *gizmo_sys, GIZMO_s *gizmo);
 struct GameObject_s;
@@ -363,17 +337,17 @@ void Pulses_Update(LEVEL_SFX_PULSE *system) {
       NuVecNorm(&direction, &direction);
     }
     for (player_index = 0; player_index < 2; ++player_index) {
-      PulsePlayer *player = (PulsePlayer *)Player[player_index];
+      GameObject_s *player = (GameObject_s *)Player[player_index];
       nuvec_s offset;
       f32 distance;
-      if (player == NULL || (player->flags & 0x80) == 0 || player->dead != 0 ||
-          (g_unk00960488 != -1 && player->context == g_unk00960488) ||
-          !(player->vehicle_hit_timer <= 0.0f) ||
-          player->spawn_protection_timer > 0.0f ||
-          (player->flags_ef0 & 0x4000000) != 0) {
+      if (player == NULL || (player->flags1fc & 0x80) == 0 || player->dead != 0 ||
+          (g_unk00960488 != -1 && player->context_id == g_unk00960488) ||
+          !(player->flicker_time <= 0.0f) ||
+          player->f1534 > 0.0f ||
+          (player->flags1410 & 0x4000000) != 0) {
         continue;
       }
-      NuVecSub(&offset, &player->collision_position, position);
+      NuVecSub(&offset, &player->v80, position);
       distance = direction.x * offset.x + direction.z * offset.z;
       if (system->radial_hit_direction == 1) {
         if (distance < 0.0f) {
@@ -392,7 +366,7 @@ void Pulses_Update(LEVEL_SFX_PULSE *system) {
           continue;
         }
       }
-      GameAudio_PlaySfxById(system->sfx_hit_player, &player->collision_position,
+      GameAudio_PlaySfxById(system->sfx_hit_player, &player->v80,
                             0, 0);
       if (ObjHitObj(NULL, (GameObject_s *)player, 1, 0, 0, 1) == 2) {
         KillRumble((GameObject_s *)player);
@@ -400,13 +374,13 @@ void Pulses_Update(LEVEL_SFX_PULSE *system) {
       }
       TakeHitRumble((GameObject_s *)player);
       player->hit_side = distance < 0.0f ? 3 : 4;
-      player->velocity_x = 0.0f;
-      player->velocity_z = 0.0f;
+      player->velocity.x = 0.0f;
+      player->velocity.z = 0.0f;
       handle = -1;
       AddFiniteShotDebrisEffect(
           &handle,
-          world->game_debris_sys->entries[system->debris_hit_player].effect,
-          &player->collision_position, 1);
+          world->game_debris_sys->entries_8[system->debris_hit_player].effect,
+          &player->v80, 1);
     }
   }
 }

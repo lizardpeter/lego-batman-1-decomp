@@ -12,15 +12,21 @@ struct numtl_s;
 struct NUGSPLINE;
 
 struct nuinstanim_s {
-  numtx_s mtx;   // 0x00, matrix-first record
+  numtx_s mtx; // 0x0, matrix-first record
   float tfactor; // 0x40, saved to 0x54 by SaveSceneObjectAnimTFactors
-  unsigned char pad0[0x4c - 0x44];
-  float ltime;           // 0x4c
-  unsigned char flags50; // 0x50, bit 0: playing
-  unsigned char pad1[0x54 - 0x51];
-  float saved_tfactor;    // 0x54
-  float prev_eval_time;   // 0x58 (EvalAnim2)
+  unsigned char pad0[0x4c - 0x44]; // 0x44
+  float ltime; // 0x4c
+  union {
+    unsigned char flags50; // 0x50, bit 0: playing
+    struct {
+      u8 playing : 1; // 0x50:0, 0
+    };
+    u32 f50; // 0x50
+  };
+  float saved_tfactor; // 0x54
+  float prev_eval_time; // 0x58, (EvalAnim2)
   unsigned short anim_ix; // 0x5c, index into nugscn_s::instance_animation_data
+  u8 pad_5e[0x60 - 0x5e];
 };
 
 // Legacy scene instance, 0x50 bytes (saga NuLegacyInstanceLayout).

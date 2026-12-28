@@ -19,6 +19,7 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 void Unk_InlineUser_005010c0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/nuvec.h"
+#include "worldinfo_unk.h"
 struct Slot005010c0 {
   i32 i0;
   u8 pad4;
@@ -212,10 +213,6 @@ struct Unk005014a0Fx {
   char pad0[8];
   Unk005014a0Effect *entries;
 };
-struct Unk005014a0Wld {
-  char pad0[0x138];
-  Unk005014a0Fx *p138;
-};
 
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -357,7 +354,7 @@ void Unk_005014a0(Unk005014a0World *world) {
                    1.0f / g_aabGhosts[gi]->f228);
       }
       AddVariableShotDebrisEffectTimed5(
-          ((Unk005014a0Wld *)WORLD)->p138->entries[id].effect,
+          ((WORLDINFO_s *)WORLD)->p138_138->entries[id].effect,
           (nuvec_s *)g_aabGhosts[gi]->pos5c, 0, (nuvec_s *)dir, 0x20, FRAMETIME,
           0, 0, 0, 0);
     }

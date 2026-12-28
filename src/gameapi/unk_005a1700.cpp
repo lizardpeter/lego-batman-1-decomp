@@ -20,6 +20,7 @@ void Unk_InlineUser_005a1700(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
+#include "../batman/worldinfo_unk.h"
 
 typedef struct KEEP_SCREEN_PLANE { // size 0x18
   NUVEC point;                     // 0x00
@@ -71,10 +72,6 @@ struct Unk5a1770Pl {
 struct Unk5a1770Wx {
   u8 pad0[0xc8];
   f32 fc8, fcc;
-};
-struct Unk5a1770World {
-  u8 pad0[0x12c];
-  Unk5a1770Wx *f12c;
 };
 f32 SeekLinearF(f32 current, f32 target, f32 step);
 f32 SeekValF(f32 current, f32 target, f32 step);
@@ -151,7 +148,7 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
             yv = (f32)(((Unk5a1770Pl *)Player[i])->pad->raw->ry - 127.5);
             yv = yv * (1.0f / 127.5f);
           }
-          Unk5a1770Wx *wx = ((Unk5a1770World *)WORLD)->f12c;
+          Unk5a1770Wx *wx = ((WORLDINFO_s *)WORLD)->f12c;
           cam->f228 =
               (f32)((g_unk0095f630 << 16) / 360) * yv * wx->fc8 + cam->f228;
           cam->f22c =
@@ -163,7 +160,7 @@ void CamPadSway_005a1770(GAMECAMERA_s *cam_) {
           xv = xv * (1.0f / 127.5f);
           yv = (f32)(raw->ly - 127.5);
           yv = yv * (1.0f / 127.5f);
-          Unk5a1770Wx *wx = ((Unk5a1770World *)WORLD)->f12c;
+          Unk5a1770Wx *wx = ((WORLDINFO_s *)WORLD)->f12c;
           cam->f228 =
               yv * (f32)((g_unk0095f630 << 16) / 360) * wx->fc8 + cam->f228;
           cam->f22c =

@@ -22,6 +22,9 @@
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #include "../nu2api/nu3d/nuhspecial.h"
+#include "../nu2api/numath/numtx.h"
+#include "../batman/worldinfo_unk.h"
+#include "../nu2api/nu3d/nuspecial.h"
 
 struct TRAFFICANIM_s {
   nuhspecial_s special; // 0x00
@@ -82,17 +85,7 @@ void TrafficAnim_yoffset(NUFPAR *parser) {
     parse_trafficanim->y_offset = NuFParGetFloat(parser);
 }
 
-struct TRAFFICINSTANIM_s {
-  u8 pad0[0x40];
-  f32 tfactor; // 0x40
-  u8 pad44[0x5c - 0x44];
-  u16 anim_ix; // 0x5c
-};
 
-struct TRAFFICSCENE_s {
-  u8 pad0[0x54];
-  void **instance_animation_data; // 0x54
-};
 
 void NuFParPopCom(NUFPAR *parser);
 
@@ -122,8 +115,8 @@ void Traffic_animobj(NUFPAR *parser) {
   if (NuSpecialFind(parse_worldinfo->current_gscn, &special, parser->word_buf,
                     1) == 0)
     return;
-  TRAFFICINSTANIM_s *instance_animation =
-      (TRAFFICINSTANIM_s *)NuSpecialGetInstAnim(&special);
+  nuinstanim_s *instance_animation =
+      (nuinstanim_s *)NuSpecialGetInstAnim(&special);
   if (!(instance_animation == 0 ||
         parse_trafficanimsys->animation_count >= 64)) {
     TRAFFICANIM_s *animation =
@@ -133,7 +126,7 @@ void Traffic_animobj(NUFPAR *parser) {
     animation->special = special;
     animation->tfactor = instance_animation->tfactor;
     animation->animation =
-        ((TRAFFICSCENE_s *)animation->special.scene)
+        ((nugscn_s *)animation->special.scene)
             ->instance_animation_data[instance_animation->anim_ix];
     parse_trafficanim = animation;
     NuFParPushCom(parser, TrafficAnim_ConfigKeywords);
@@ -207,9 +200,6 @@ struct TWorldView {
   char pad144[0x52f0 - 0x144];
   TRAFFICANIMSYS_s *trafficanim_sys; // 0x52f0
 };
-struct TMtx {
-  f32 m[4][4];
-};
 
 // FUNCTION: LEGOBATMAN 0x00659110
 void TrafficAnimSys_Configure(TWorldView *world, char *config) {
@@ -220,7 +210,7 @@ void TrafficAnimSys_Configure(TWorldView *world, char *config) {
   i32 i;
   i32 frame;
   TRAFFICANIM_s *animation;
-  TMtx matrix;
+  numtx_s matrix;
   u16 room;
   f32 end_frame;
   world->trafficanim_sys = NULL;
@@ -420,12 +410,6 @@ struct TrafficGScene {
   u8 pad0[0x74];
   i32 num_rooms; // 0x74
 };
-struct TrafficRoomWorld {
-  u8 pad0[0x140];
-  TrafficGScene *current_gscn; // 0x140
-  u8 pad144[0x2ad8 - 0x144];
-  u8 *rooms_visible; // 0x2ad8
-};
 struct TrafficDrawAnim {
   nuhspecial_s special; // 0x00
   u8 padc[0x20 - 0xc];
@@ -451,7 +435,7 @@ i32 g_unk009674d4 = 1;
 // FUNCTION: LEGOBATMAN 0x00659770
 void FUN_00659770(TRAFFICANIMSYS_s *sys) {
   i32 room;
-  TMtx matrix;
+  numtx_s matrix;
   if (sys == NULL) {
     return;
   }
@@ -460,10 +444,10 @@ void FUN_00659770(TRAFFICANIMSYS_s *sys) {
     TrafficDrawLink *instance;
     u32 visible_rooms = 0;
     for (room = 0;
-         room < ((TrafficRoomWorld *)WORLD)->current_gscn->num_rooms &&
+         room < ((WORLDINFO_s *)WORLD)->current_gscn->num_rooms &&
          room < 32;
          ++room) {
-      if (((TrafficRoomWorld *)WORLD)->rooms_visible[room] != 0) {
+      if (((WORLDINFO_s *)WORLD)->p2ad8[room] != 0) {
         visible_rooms |= 1U << room;
       }
     }

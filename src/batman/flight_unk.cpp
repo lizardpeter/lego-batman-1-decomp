@@ -52,6 +52,7 @@ typedef struct FLIGHTP138_s {
 } FLIGHTP138;
 
 #include "../nu2api/numath/nuvec.h"
+#include "../gameapi/gizmoblowup_unk.h"
 struct FLIGHTTURRET {
   u8 pad0[0xe4];
   nuvec_s *pe4; // 0xe4
@@ -63,13 +64,9 @@ struct FLIGHTTURRET {
   u8 pad12e[0x13a - 0x12e];
   u16 flags; // 0x13a
 };
-struct FLIGHTBLOWUP {
-  u8 pad0[0xa0];
-  u32 flags; // 0xa0
-};
 struct FLIGHTTURRETENT {
   FLIGHTTURRET *turret; // 0x00
-  FLIGHTBLOWUP *blowup; // 0x04
+  GIZMOBLOWUP_s *blowup; // 0x04
   u16 count;            // 0x08
   u16 index;            // 0x0a
   nuvec_s *vecs;        // 0x0c
@@ -144,7 +141,7 @@ void Flight_Reset(WORLDINFO_s *world) {
       if (e->turret != 0) {
         NuSPrintf(name, "scare_bup%d", i);
         e->blowup =
-            (FLIGHTBLOWUP *)GizmoBlowUp_FindByName((WORLDINFO_s *)world, name);
+            (GIZMOBLOWUP_s *)GizmoBlowUp_FindByName((WORLDINFO_s *)world, name);
         if (e->blowup != 0) {
           e->count = (u16)FlightData.vcount;
           e->vecs = FlightData.vecs;

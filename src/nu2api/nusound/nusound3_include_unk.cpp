@@ -126,6 +126,7 @@ struct GAMECAMERA_s {
 #include "../../batman/leveldata_unk.h"
 
 #include "../../batman/worldinfo_unk.h"
+#include "../nufile/nufpar.h"
 
 // GLOBAL: LEGOBATMAN 0x00aca574
 extern i32 VehicleArea;
@@ -184,16 +185,6 @@ i32 AreaMusic;
 // GLOBAL: LEGOBATMAN 0x0095edb4
 i32 g_unk0095edb4 = -1;
 
-struct Unk5a08a0Obj {
-  char pad0[0x64];
-  u32 flags;
-  char pad68[0x130 - 0x68];
-  i32 s0;
-  i32 pad134;
-  i32 s1;
-  i32 pad13c;
-  i32 s2;
-};
 struct LEVELDATA_s;
 extern LEVELDATA_s *TITLES_LDATA;
 extern LEVELDATA_s *CREDITS_LDATA;
@@ -201,9 +192,9 @@ i32 TitleSeqTracks[6] = {-1, -1, -1, -1, -1, -1};
 extern i32 g_unk0095ed7c[];
 
 // FUNCTION: LEGOBATMAN 0x005a08a0
-static void FUN_005a08a0(Unk5a08a0Obj *o, i32 **a, i32 **b, i32 **c, i32 flag) {
+static void FUN_005a08a0(LEVELDATA_s *o, i32 **a, i32 **b, i32 **c, i32 flag) {
   if (o != 0) {
-    if (o == ((Unk5a08a0Obj *)TITLES_LDATA) && flag == 0) {
+    if (o == ((LEVELDATA_s *)TITLES_LDATA) && flag == 0) {
       if (TitleSeqTracks[0] != -1 || TitleSeqTracks[2] != -1 ||
           TitleSeqTracks[4] != -1) {
         *a = &TitleSeqTracks[0];
@@ -213,8 +204,8 @@ static void FUN_005a08a0(Unk5a08a0Obj *o, i32 **a, i32 **b, i32 **c, i32 flag) {
       }
     }
     if ((o->flags & 0xe2) == 2 || (o->flags & 0x400) != 0 ||
-        o == ((Unk5a08a0Obj *)TITLES_LDATA) ||
-        o == ((Unk5a08a0Obj *)CREDITS_LDATA)) {
+        o == ((LEVELDATA_s *)TITLES_LDATA) ||
+        o == ((LEVELDATA_s *)CREDITS_LDATA)) {
       if (o->s0 != -1 || o->s1 != -1 || o->s2 != -1) {
         *a = &o->s0;
         *b = &o->s1;
@@ -239,7 +230,7 @@ struct Unk5a0960Flag {
 };
 
 // FUNCTION: LEGOBATMAN 0x005a0960
-void FUN_005a0960(Unk5a08a0Obj *o, i32 same, Unk5a0960Flag *f, i32 flag) {
+void FUN_005a0960(LEVELDATA_s *o, i32 same, Unk5a0960Flag *f, i32 flag) {
   i32 other = g_unk00a95aac;
   i32 music_other;
   i32 *a;
@@ -294,15 +285,6 @@ void FUN_005a0960(Unk5a08a0Obj *o, i32 same, Unk5a0960Flag *f, i32 flag) {
   }
 }
 
-struct MusicPlayer005a0af0 {
-  u8 pad0[0x257];
-  u8 dead; // 0x257
-  u8 pad258[0x364 - 0x258];
-  MusicPlayer005a0af0 *nearest_opponent; // 0x364
-  f32 nearest_opponent_metric;           // 0x368
-  u8 pad36c[0x374 - 0x36c];
-  MusicPlayer005a0af0 *opponent; // 0x374
-};
 struct MusicCutInfo005a0af0 {
   u8 pad0[0xf4];
   i16 skip_level; // 0xf4
@@ -339,7 +321,7 @@ i32 Unk_005a0ae0(void) { return 0; }
 
 // FUNCTION: LEGOBATMAN 0x005a0af0
 // from saga-pc ProcessMusicChanges (legoapi/audio.cpp)
-void ProcessMusicChanges(Unk5a08a0Obj *level, MusicOptions005a0af0 *options) {
+void ProcessMusicChanges(LEVELDATA_s *level, MusicOptions005a0af0 *options) {
   i32 *a;
   i32 *c;
   i32 *b;
@@ -349,20 +331,20 @@ void ProcessMusicChanges(Unk5a08a0Obj *level, MusicOptions005a0af0 *options) {
     g_unk00a95ab4 = 1;
   } else if (Cheat_PowerUpActive(-1) != 0) {
     g_unk00a95ab4 = 1;
-  } else if (((MusicPlayer005a0af0 *)Player[0]) != 0 &&
-             (((MusicPlayer005a0af0 *)Player[0])->opponent != 0 ||
-              (((MusicPlayer005a0af0 *)Player[0])->nearest_opponent != 0 &&
-               ((MusicPlayer005a0af0 *)Player[0])->nearest_opponent->dead ==
+  } else if (((GameObject_s *)Player[0]) != 0 &&
+             (((GameObject_s *)Player[0])->opponent_374 != 0 ||
+              (((GameObject_s *)Player[0])->nearest_opponent != 0 &&
+               ((GameObject_s *)Player[0])->nearest_opponent->dead ==
                    0 &&
-               ((MusicPlayer005a0af0 *)Player[0])->nearest_opponent_metric <
+               ((GameObject_s *)Player[0])->nearest_opponent_metric <
                    3.0f))) {
     g_unk00a95ab4 = 1;
-  } else if (((MusicPlayer005a0af0 *)Player[1]) != 0 &&
-             (((MusicPlayer005a0af0 *)Player[1])->opponent != 0 ||
-              (((MusicPlayer005a0af0 *)Player[1])->nearest_opponent != 0 &&
-               ((MusicPlayer005a0af0 *)Player[1])->nearest_opponent->dead ==
+  } else if (((GameObject_s *)Player[1]) != 0 &&
+             (((GameObject_s *)Player[1])->opponent_374 != 0 ||
+              (((GameObject_s *)Player[1])->nearest_opponent != 0 &&
+               ((GameObject_s *)Player[1])->nearest_opponent->dead ==
                    0 &&
-               ((MusicPlayer005a0af0 *)Player[1])->nearest_opponent_metric <
+               ((GameObject_s *)Player[1])->nearest_opponent_metric <
                    3.0f))) {
     g_unk00a95ab4 = 1;
   } else {
@@ -383,7 +365,7 @@ void ProcessMusicChanges(Unk5a08a0Obj *level, MusicOptions005a0af0 *options) {
   if (((MusicCutInfo005a0af0 *)g_unk00acb71c) != 0) {
     MusicCutInfo005a0af0 *cut = ((MusicCutInfo005a0af0 *)g_unk00acb71c);
     if (cut->skip_level != -1 && (LDataList[cut->skip_level].flags & 1) != 0) {
-      level = (Unk5a08a0Obj *)&LDataList[cut->skip_level];
+      level = (LEVELDATA_s *)&LDataList[cut->skip_level];
     }
   }
   FUN_005a08a0(level, &a, &b, &c, 0);
@@ -433,10 +415,6 @@ void Unk_005a0e20(void) {}
 // FUNCTION: LEGOBATMAN 0x005a0e30
 void Unk_005a0e30(void) {}
 
-struct NuFParView005a0e40 {
-  char pad0[0x910];
-  char *word_buf;
-};
 struct GameAudioView005a0e40 {
   i32 a;
   i32 b;
@@ -687,7 +665,7 @@ void LoadGameAudioSfx(char *filename, i32 a, i32 b) {
     (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).sfx[i] = -1;
   (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).a = a;
   (*(GameAudioView005a0e40 *)&(*(GAMEAUDIO *)&g_unk00a95908)).b = b;
-  NuFParView005a0e40 *p = (NuFParView005a0e40 *)NuFParCreate(filename);
+  nufpar_s *p = (nufpar_s *)NuFParCreate(filename);
   if (p != 0) {
     while (NuFParGetLine((nufpar_s *)p)) {
       if (NuFParGetWord((nufpar_s *)p)) {
@@ -755,10 +733,7 @@ void GameCam_HitJudder(void) {
   GameCam_Judder(GameCam, amount, qrand() / 0x5556, 0);
 }
 
-struct SceNumtx {
-  f32 m[4][4];
-};
-i32 Unk_ReturnOne_006ecb20(SceNumtx *m);
+i32 Unk_ReturnOne_006ecb20(numtx_s *m);
 
 // FUNCTION: LEGOBATMAN 0x005a23d0
 void GameCam_HitRoll(void) {
@@ -768,13 +743,13 @@ void GameCam_HitRoll(void) {
 
 // FUNCTION: LEGOBATMAN 0x005a2460
 void SetCameraEffectMatrix(void) {
-  SceNumtx effect_matrix;
+  numtx_s effect_matrix;
   nuvec_s scale;
   scale.x = 0.5f;
   scale.y = 0.5f;
   scale.z = 0.5f;
   NuMtxInvR((numtx_s *)&effect_matrix,
-            (numtx_s *)&(*(SceNumtx *)&global_camera.mtx));
+            (numtx_s *)&(*(numtx_s *)&global_camera.mtx));
   NuMtxScale((numtx_s *)&effect_matrix, &scale);
   effect_matrix.m[3][0] = 0.5f;
   effect_matrix.m[3][1] = 0.5f;
@@ -816,12 +791,6 @@ struct SndRec {
 };
 struct SndBank {
   SndRec *recs;
-};
-struct SndInst {
-  char pad0[1];
-  i8 slot;
-  char pad2[0x2c - 2];
-  f32 f2c;
 };
 struct NARROWSOCKEXCEPTION {
   const char *level_name; // 0x0
@@ -877,19 +846,11 @@ static i32 NarrowSockPositionAllowed(SndBank *system, SndInst *position,
 i32 g_unk00a9637c;
 struct GameObject_s;
 
-struct NarrowSockObj {
-  u8 pad0[0x1fc];
-  u8 flags_1fc; // 0x1fc
-  u8 pad1fd[0x24c - 0x1fd];
-  i8 player_index; // 0x24c
-  u8 pad24d[0x870 - 0x24d];
-  SndInst sock_position; // 0x870
-};
 
 // FUNCTION: LEGOBATMAN 0x005a2640
 i32 FUN_005a2640(u8 *obj, SndBank *system, i32 level_index) {
-  NarrowSockObj *object = (NarrowSockObj *)obj;
-  NarrowSockObj *other = 0;
+  GameObject_s *object = (GameObject_s *)obj;
+  GameObject_s *other = 0;
   if ((WORLD->current_level->flags & 0x200000) == 0 && VehicleArea == 0) {
     return 0;
   }
@@ -897,13 +858,13 @@ i32 FUN_005a2640(u8 *obj, SndBank *system, i32 level_index) {
     return 0;
   }
   if (object->player_index != -1) {
-    if ((object->flags_1fc & 0x80) != 0) {
-      if (object == (NarrowSockObj *)Player[0]) {
-        other = (NarrowSockObj *)Player[1];
-      } else if (object == (NarrowSockObj *)Player[1]) {
-        other = (NarrowSockObj *)Player[0];
+    if ((object->b1fc & 0x80) != 0) {
+      if (object == (GameObject_s *)Player[0]) {
+        other = (GameObject_s *)Player[1];
+      } else if (object == (GameObject_s *)Player[1]) {
+        other = (GameObject_s *)Player[0];
       }
-      if (other != 0 && (other->flags_1fc & 0x80) != 0 &&
+      if (other != 0 && (other->b1fc & 0x80) != 0 &&
           !NarrowSockPositionAllowed(system, &other->sock_position,
                                      level_index)) {
         return 0;
@@ -937,10 +898,6 @@ struct CamResetLevel {
   u8 b0db;
   u8 b0dc;
 };
-struct CamResetWorld {
-  u8 pad0[0x12c];
-  CamResetLevel *level;
-};
 extern i32 MiniCutCam;
 struct Unk41a080Spline;
 // GLOBAL: LEGOBATMAN 0x00acb114
@@ -966,8 +923,8 @@ void GameCam_Reset(GAMECAMERA_s *cam_) {
   cam->f1bc = 0.0f;
   ObstacleCamSpl = 0;
   MiniCutCam = 0;
-  cam->f1e0 = (f32)((CamResetWorld *)WORLD)->level->b0db;
-  cam->f1e4 = (f32)((CamResetWorld *)WORLD)->level->b0dc;
+  cam->f1e0 = (f32)((WORLDINFO_s *)WORLD)->level->b0db;
+  cam->f1e4 = (f32)((WORLDINFO_s *)WORLD)->level->b0dc;
   cam->f1b8 = 0;
   cam->f1ec = 0.0f;
   cam->f1e8 = 0.0f;

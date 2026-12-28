@@ -1577,12 +1577,12 @@ struct Tag4a54c0Areas {
 struct HINT_s;
 struct GIZMOSYS_s;
 struct GIZMO;
-struct Unk005d5330View;
+struct HINT;
 struct AISYS_s;
 struct AIAREA_s;
 struct WORLDINFO_s;
 unsigned int Unk_GetByte16_005d4830(const unsigned char *p);
-void Unk_005d5330(Unk005d5330View *h);
+void Unk_005d5330(HINT *h);
 extern WORLDINFO_s *WORLD;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -1621,7 +1621,7 @@ i32 Tag_UpdateHint(HINT_s *hint) {
   i32 id = *(i16 *)hint;
   if (id == g_unk00960e38) {
     if (g_unk009c9f54 != 0) {
-      Unk_005d5330((Unk005d5330View *)hint);
+      Unk_005d5330((HINT *)hint);
       return 0;
     }
     if (VehicleArea != 0 && g_unk00ab0938 != 0) {
@@ -1677,7 +1677,7 @@ i32 Tag_UpdateHint(HINT_s *hint) {
   } else if (id == g_unk00960e3c) {
     void *other = Hint_FindHint(g_unk00960e38);
     if (g_unk009c9f54 == 2) {
-      Unk_005d5330((Unk005d5330View *)hint);
+      Unk_005d5330((HINT *)hint);
       return 0;
     }
     if (g_unk009c9f54 != 1) {
@@ -1759,8 +1759,8 @@ i32 Tag_UpdateHint(HINT_s *hint) {
 }
 
 struct Unk663e30Obj;
-struct CollectEntry_s;
-struct Unk006380a0Src;
+struct COLLECTID;
+struct GameObject_s;
 struct Unk006380a0Player;
 struct CamResetView;
 struct TIMER_s;
@@ -1771,7 +1771,7 @@ char *Tag_FindGameObject_HUBTOGGLE(char *src);
 i32 Tag_FindGameObject_TOGGLE(char *obj);
 i32 GetUnk00ace070();
 void Tag_SetDone(char *obj);
-void FUN_006380a0(Unk006380a0Src *s, Unk006380a0Player *p);
+void FUN_006380a0(GameObject_s *s, Unk006380a0Player *p);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
 
 // GLOBAL: LEGOBATMAN 0x00ad1178
@@ -2025,7 +2025,7 @@ check:
                       ((Tag4a54c0Obj *)Player[1]) != NULL
                           ? ((GameObject_s *)Player[1])->type15b0
                           : -1);
-    FUN_006380a0((Unk006380a0Src *)from, (Unk006380a0Player *)to);
+    FUN_006380a0((GameObject_s *)from, (Unk006380a0Player *)to);
     Tag_SetDone((char *)to);
     if ((from->b24c == 0 || from->b24c == 1) &&
         (to->b24c == 0 || to->b24c == 1)) {

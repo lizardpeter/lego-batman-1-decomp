@@ -150,7 +150,7 @@ extern u16 g_unk009364f8;
 
 void ResetAICreature(GameObject_s *obj, AISYS_s *sys);
 void InitSurfaceInfo(GameObject_s *obj);
-struct Unk5f8e80View;
+struct GameObject_s;
 struct LgoObj;
 void LightGameObject(LgoObj *object, void *set);
 

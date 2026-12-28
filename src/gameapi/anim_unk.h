@@ -60,13 +60,16 @@ struct ANIMPACKET_s {
 };
 // A loaded character model; APICHARSYS_s::models holds these.
 struct CHARACTERMODEL_s {
-  i16 model_id; // 0x00
-  u8 flags;     // 0x02
-  u8 pad03;
-  struct NUHGOBJ *hierarchy; // 0x04
-  void **model_data_a;       // 0x08
-  void **model_data_b;       // 0x0c
-  u8 pad10[0x6c - 0x10];
+  i16 model_id; // 0x0
+  u8 flags; // 0x2
+  u8 pad_3[0x4 - 0x3];
+  struct NUHGOBJ *hierarchy; // 0x4
+  void **model_data_a; // 0x8
+  union {
+    void **model_data_b; // 0xc
+    i32 *tab; // 0xc
+  };
+  u8 pad10[0x6c - 0x10]; // 0x10
 };
 struct MINIANIMPACKET_s {
   f32 current_time;           // 0x00

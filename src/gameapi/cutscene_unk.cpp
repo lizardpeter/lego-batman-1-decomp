@@ -3247,7 +3247,7 @@ i32 FUN_0061d770(i32 index) {
       for (i32 i = 0; i < EPISODECOUNT; i++) {
         char *ep = (char *)((char *)EDataList) + i * 0x20;
         if ((u8)ep[0x1b] & bl) {
-          if (Episode_CountOpenAreas((AreaList00648de0 *)ep, 0) == 0)
+          if (Episode_CountOpenAreas((EpLevelEntry *)ep, 0) == 0)
             return 0;
         }
       }
@@ -3268,7 +3268,7 @@ i32 FUN_0061d770(i32 index) {
         if (x == -1)
           return 0;
         if (Episode_CountOpenAreas(
-                (AreaList00648de0 *)((char *)((char *)EDataList) + x * 0x20),
+                (EpLevelEntry *)((char *)((char *)EDataList) + x * 0x20),
                 0) != 0)
           return 2;
       } else if (((Unk61d770Save *)Game_AreaSave) != NULL &&

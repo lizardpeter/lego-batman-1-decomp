@@ -6841,7 +6841,7 @@ void LoadSpecialSfxFile(WORLDINFO *world) {
   char path[256];
   sprintf(path, "%s.sfx", world->config_file);
   if (NuFileExists(path)) {
-    SpecialSfxLoad(path, (SpecialSfxWorld *)world);
+    SpecialSfxLoad(path, (WORLDINFO_s *)world);
   }
 }
 
@@ -8615,9 +8615,9 @@ struct FadeSource;
 struct FadeMtx;
 struct FadeGrpFull;
 struct NuWSrc;
-struct NuWMtx;
+struct numtx_s;
 struct NuWNewGrp;
-NuWNewGrp *NuWindCreateMtx(NuWSrc *source, NuWMtx *matrices, i16 count,
+NuWNewGrp *NuWindCreateMtx(NuWSrc *source, numtx_s *matrices, i16 count,
                            f32 value20, f32 value24, i32 flags,
                            f32 near_distance, f32 far_distance);
 void *edgra_page_terrain[8];
@@ -8667,7 +8667,7 @@ void edgraStartPage(i8 page) {
                              GrassClumps[i].near_distance,
                              GrassClumps[i].far_distance, GrassClumps[i].flags);
         } else {
-          NuWindCreateMtx((NuWSrc *)&special, (NuWMtx *)GrassClumps[i].matrices,
+          NuWindCreateMtx((NuWSrc *)&special, (numtx_s *)GrassClumps[i].matrices,
                           (i16)count, GrassClumps[i].wind,
                           GrassClumps[i].bend_height, GrassClumps[i].flags,
                           GrassClumps[i].near_distance,

@@ -408,7 +408,7 @@ void SpeedBlur_Update(void) {
 // FUNCTION: LEGOBATMAN 0x004374c0
 void Unk004374c0(World004afd60 *) {}
 
-struct CharPlayerView;
+struct CustomiserData;
 
 // FUNCTION: LEGOBATMAN 0x004374d0
 i32 Unk_004374d0(void) { return ((i32)g_customiserInternal.data); }

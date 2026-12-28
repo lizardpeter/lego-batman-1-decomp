@@ -23,6 +23,9 @@ static f32 NuCosApprox(i32 angle);
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
 #include "fade_unk.h"
+#include "../batman/worldinfo_unk.h"
+#include "../nu2api/nu3d/numtl.h"
+#include "../batman/leveldata_unk.h"
 
 // Mac: FadeSystem; starts with the FADEINFO_s handed to every fade.
 struct FadeSystem : FADEINFO_s {
@@ -40,16 +43,7 @@ struct FadeSystem : FADEINFO_s {
 
 struct nuvec_s;
 
-// Raw view of the current area (((FDWORLD_s *)WORLD) + 0x12c).
-struct FDAREA_s {
-  u8 pad00[0x64];
-  u32 flags; // 0x64
-};
 
-struct FDWORLD_s {
-  u8 pad000[0x12c];
-  FDAREA_s *area; // 0x12c
-};
 
 struct WORLDINFO_s;
 // GLOBAL: LEGOBATMAN 0x00960894
@@ -73,11 +67,6 @@ extern "C" void DrawPauseScreenWipe(void);
 
 struct numtl_s;
 
-// numtl_s view: the alpha the cross fade writes.
-struct FDMTL_s {
-  u8 pad00[0x70];
-  f32 alpha; // 0x70
-};
 
 void NuRndrClear(i32 clear_flags, i32 background_colour, f32 alpha);
 void NuRndrEndScene();
@@ -127,24 +116,24 @@ void SetFramesToWait(u32 frames) { FRAMES_TO_WAIT = frames; }
 
 // FUNCTION: LEGOBATMAN 0x00670d30
 void FadeSystem_PlayWipeSfx() {
-  FDAREA_s *area = ((FDWORLD_s *)WORLD)->area;
-  if (((FDWORLD_s *)WORLD)->area == 0)
+  LEVELDATA_s *area = ((WORLDINFO_s *)WORLD)->area_12c;
+  if (((WORLDINFO_s *)WORLD)->area_12c == 0)
     return;
-  if ((((FDWORLD_s *)WORLD)->area->flags & 0x1000000) && g_unk00acb070 != 0)
+  if ((((WORLDINFO_s *)WORLD)->area_12c->flags & 0x1000000) && g_unk00acb070 != 0)
     return;
   if (CUTSTOPGAME != 0)
     return;
-  if (((FDWORLD_s *)WORLD)->area->flags & 0xe0)
+  if (((WORLDINFO_s *)WORLD)->area_12c->flags & 0xe0)
     return;
-  if (((FDWORLD_s *)WORLD)->area == ((FDAREA_s *)TITLES_LDATA))
+  if (((WORLDINFO_s *)WORLD)->area_12c == ((LEVELDATA_s *)TITLES_LDATA))
     return;
   GameAudio_PlaySfx(0x40, 0, 0, 0);
 }
 
 // FUNCTION: LEGOBATMAN 0x00670d80
 void DrawStillScreenWithAlpha(i32 clear, f32 alpha) {
-  FDMTL_s *mtl = (FDMTL_s *)GetPauseRndrMtl();
-  mtl->alpha = alpha;
+  numtl_s *mtl = (numtl_s *)GetPauseRndrMtl();
+  mtl->opacity = alpha;
   NuRndrBeginScene(1);
   if (clear != 0)
     NuRndrClear(0x500, 0, 1.0f);
@@ -477,7 +466,7 @@ void StillScreen::DrawFade() {
 
 // FUNCTION: LEGOBATMAN 0x006716d0
 void DrawSpinScreen(i32 clear, f32 t) {
-  FDMTL_s *mtl = (FDMTL_s *)GetPauseRndrMtl();
+  numtl_s *mtl = (numtl_s *)GetPauseRndrMtl();
   NuRndrBeginScene(1);
   if (clear != 0)
     NuRndrClear(0x500, 0, 1.0f);
@@ -513,7 +502,7 @@ void DrawSpinScreen(i32 clear, f32 t) {
     pos[7] = (i32)((f32)(x + w) * sn + (f32)(y + h) * c + 112.0);
     for (i32 k = 0; k < 8; k++)
       pos[k] <<= 4;
-    mtl->alpha = 1.0f - (f32)i * 0.1f;
+    mtl->opacity = 1.0f - (f32)i * 0.1f;
     FUN_0071b8c0(pos, uv, 4, ((0x80u / i) << 24) | 0x808080, mtl);
   }
   NuRndrEndScene();

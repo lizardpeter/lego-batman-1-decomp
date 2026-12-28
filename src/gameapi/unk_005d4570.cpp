@@ -484,17 +484,6 @@ void FUN_005d50f0(i32 id, f32 duration, f32 repeat) {
   hintsys.active_hint = &g_unk00ac6f04;
 }
 
-struct Unk5d51e0Hint {
-  char pad0[2];
-  u8 flags;
-  char pad3[0x9];
-  f32 repeat_delay;
-  char pad10[4];
-  u16 count;
-  u8 completed;
-  char pad17;
-  f32 cooldown;
-};
 
 struct Sel005d5150 {
   char pad0[2];
@@ -543,14 +532,14 @@ int FUN_005d5150(Sel005d5150 *s) {
 // write it here
 
 // FUNCTION: LEGOBATMAN 0x005d51e0
-void Hint_SetHint(Unk5d51e0Hint *h, i32 force, i32 arg3) {
+void Hint_SetHint(HINT *h, i32 force, i32 arg3) {
   if (hintsys.active_hint != NULL &&
-      (Unk5d51e0Hint *)hintsys.active_hint == h) {
+      (HINT *)hintsys.active_hint == h) {
     return;
   }
   if (h != NULL) {
     if (force == 0) {
-      if (h->completed != 0 && arg3 == 0) {
+      if (h->completed_16 != 0 && arg3 == 0) {
         return;
       }
       if (h->cooldown > 0.0f) {
@@ -566,7 +555,7 @@ void Hint_SetHint(Unk5d51e0Hint *h, i32 force, i32 arg3) {
   if (force == 0) {
     h->count += 1;
     if (h->flags & 1) {
-      h->completed = 1;
+      h->completed_16 = 1;
       Hint_SaveGameState((HINT *)h);
     }
   }
@@ -592,31 +581,26 @@ void Hint_SetHintFromId(i32 hint_id, i32 force, i32 allow_completed) {
   }
   hint = Hint_FindHint(hint_id);
   if (hint != NULL) {
-    Hint_SetHint((Unk5d51e0Hint *)hint, force, allow_completed);
+    Hint_SetHint((HINT *)hint, force, allow_completed);
   }
 }
 
-struct Unk005d5330View {
-  char pad[0x14];
-  u16 f14;
-  u8 f16;
-};
 
 // FUNCTION: LEGOBATMAN 0x005d52f0
 void Hint_SetComplete(i32 id) {
   if (id != -1) {
-    Unk005d5330View *h = (Unk005d5330View *)Hint_FindHint(id);
-    if (h != NULL && h->f16 == 0 && h->f14 != 0) {
-      h->f16 = 1;
+    HINT *h = (HINT *)Hint_FindHint(id);
+    if (h != NULL && h->completed_16 == 0 && h->count != 0) {
+      h->completed_16 = 1;
       Hint_SaveGameState((HINT *)h);
     }
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x005d5330
-void Unk_005d5330(Unk005d5330View *h) {
-  if (h != NULL && h->f16 == 0 && h->f14 != 0) {
-    h->f16 = 1;
+void Unk_005d5330(HINT *h) {
+  if (h != NULL && h->completed_16 == 0 && h->count != 0) {
+    h->completed_16 = 1;
     Hint_SaveGameState((HINT *)h);
   }
 }
@@ -823,7 +807,7 @@ void FUN_005d5360(f32 elapsed) {
         ++hint;
         continue;
       }
-      Hint_SetHint((Unk5d51e0Hint *)hint, 0, 0);
+      Hint_SetHint((HINT *)hint, 0, 0);
     }
     ++hint;
   }

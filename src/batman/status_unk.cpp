@@ -475,7 +475,7 @@ struct COLLECTION_s {
   f32 unknown_10; // 0x10
   f32 unknown_14; // 0x14
 };
-struct CollectEntry_s;
+struct COLLECTID;
 struct Unk00640b80Collection;
 struct APICHARACTERMODELLIST_s;
 struct TextFontView;
@@ -575,7 +575,7 @@ void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw) {
       t = (f32)(1.0 -
                 (NuSinApprox(0x4000 - FUN_0073c990(t * -32768.0)) + 1.0f) *
                     0.5);
-      if (InCollectList_Index(id, (CollectEntry_s *)collection->list,
+      if (InCollectList_Index(id, (COLLECTID *)collection->list,
                               collection->count_y) != -1) {
         Collection_GetPos(collection, id, &px, &py);
         f32 target = collection->unknown_10 * MissionPlayerIconSize;

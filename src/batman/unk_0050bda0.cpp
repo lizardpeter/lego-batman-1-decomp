@@ -679,7 +679,7 @@ struct Unk0050db90Obj;
 struct Unk0050db90Tgt;
 struct GIZAIMESSAGE_s;
 // The three hover-hack areas, 0x9ca160..0x9ca168.
-struct Unk508840Entry;
+struct AIAREA_s;
 struct GIZAIMESSAGESYS_s;
 extern GIZAIMESSAGESYS_s *gizaimessagesys;
 
@@ -696,18 +696,18 @@ void SlumsD_Update(WORLDINFO_s *world_) {
         (Unk0050db90Tgt *)CheckGizAIMessage(
             (GIZAIMESSAGESYS_s *)((void *)gizaimessagesys), "BossPhase", 0);
   }
-  if (((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] == 0) {
-    ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] =
+  if (((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[0] == 0) {
+    ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[0] =
         (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->aiSys,
                                          "AREA_HOVERHACK");
   }
-  if (((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] == 0) {
-    ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] =
+  if (((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[1] == 0) {
+    ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[1] =
         (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->aiSys,
                                          "AREA_HOVERHACKR");
   }
-  if (((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2] == 0) {
-    ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2] =
+  if (((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[2] == 0) {
+    ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[2] =
         (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->aiSys,
                                          "AREA_HOVERHACKL");
   }
@@ -716,35 +716,35 @@ void SlumsD_Update(WORLDINFO_s *world_) {
   if (msg != 0 && msg->f28 == 2.0f) {
     Unk0050d450Boss *boss = (Unk0050d450Boss *)g_unk009c9fd0.f_0_4;
     if (boss != 0 &&
-        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] != 0 &&
-        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0]->f38 !=
+        ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[0] != 0 &&
+        ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[0]->f38 !=
             0 &&
-        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] != 0 &&
-        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1]->f38 !=
+        ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[1] != 0 &&
+        ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[1]->f38 !=
             0 &&
-        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2] != 0 &&
-        ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[2]->f38 !=
+        ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[2] != 0 &&
+        ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[2]->f38 !=
             0) {
       __int64 mask = boss->mask;
       g_unk009cf408 = 0;
       if (mask & (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
-                                 *(Unk508840Entry **)g_unk009ca160))[0] -
+                                 *(AIAREA_s **)g_unk009ca160))[0] -
                              (Unk0050d450Slot *)((Unk0050d450Area **)&(
-                                 *(Unk508840Entry **)g_unk009ca160))[0]
+                                 *(AIAREA_s **)g_unk009ca160))[0]
                                  ->f38->f244))) {
         g_unk009cf408 = 1;
       }
       if (mask & (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
-                                 *(Unk508840Entry **)g_unk009ca160))[1] -
+                                 *(AIAREA_s **)g_unk009ca160))[1] -
                              (Unk0050d450Slot *)((Unk0050d450Area **)&(
-                                 *(Unk508840Entry **)g_unk009ca160))[1]
+                                 *(AIAREA_s **)g_unk009ca160))[1]
                                  ->f38->f244))) {
         g_unk009cf408 = 1;
       }
       if (mask & (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
-                                 *(Unk508840Entry **)g_unk009ca160))[2] -
+                                 *(AIAREA_s **)g_unk009ca160))[2] -
                              (Unk0050d450Slot *)((Unk0050d450Area **)&(
-                                 *(Unk508840Entry **)g_unk009ca160))[2]
+                                 *(AIAREA_s **)g_unk009ca160))[2]
                                  ->f38->f244))) {
         g_unk009cf408 = 1;
       }
@@ -807,9 +807,9 @@ void ChemicalWorks_A_Reset(WORLDINFO_s *world_) {
       (GIZOBSTACLESYS_s *)world->obstacle_sys, "obst_GoopStatio"));
   g_unk009c9fd0.f_0_4 = (Unk0050db90Obj *)GetNamedGameObject(
       (AISYS_s *)world->ai_sys, "Char_Hove");
-  ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] =
+  ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[0] =
       (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->ai_sys, "Goop_Right");
-  ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] =
+  ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[1] =
       (Unk0050d450Area *)AISysFindArea((AISYS_s *)world->ai_sys, "Goop_Left");
   (*(AILOCATOR_s **)g_unk009ca2dc) =
       AIPathFindLocator((AISYS_s *)world->ai_sys, "Gunker_snap");
@@ -826,7 +826,7 @@ struct Unk0050d800Locator {
   Unk0050d800PathPos path_pos; // 0x20
 };
 void InitSurfaceInfo(GameObject_s *game_object);
-struct Unk5f8e80View;
+struct GameObject_s;
 
 // FUNCTION: LEGOBATMAN 0x0050d800
 void ChemicalWorks_A_Update(WORLDINFO_s *world_) {
@@ -839,28 +839,28 @@ void ChemicalWorks_A_Update(WORLDINFO_s *world_) {
                                                "char_hove");
   }
   if (hover != 0 &&
-      ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[0] != 0 &&
-      ((Unk0050d450Area **)&(*(Unk508840Entry **)g_unk009ca160))[1] != 0 &&
+      ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[0] != 0 &&
+      ((Unk0050d450Area **)&(*(AIAREA_s **)g_unk009ca160))[1] != 0 &&
       snap != 0 &&
       (hover->area_mask &
        (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
-                       *(Unk508840Entry **)g_unk009ca160))[0] -
+                       *(AIAREA_s **)g_unk009ca160))[0] -
                    (Unk0050d450Slot *)((Unk0050d450Area **)&(
-                       *(Unk508840Entry **)g_unk009ca160))[0]
+                       *(AIAREA_s **)g_unk009ca160))[0]
                        ->f38->f244)))) {
     if ((Player[0] != 0 &&
          (Player[0]->area_mask &
           (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
-                          *(Unk508840Entry **)g_unk009ca160))[1] -
+                          *(AIAREA_s **)g_unk009ca160))[1] -
                       (Unk0050d450Slot *)((Unk0050d450Area **)&(
-                          *(Unk508840Entry **)g_unk009ca160))[1]
+                          *(AIAREA_s **)g_unk009ca160))[1]
                           ->f38->f244)))) ||
         (Player[1] != 0 &&
          (Player[1]->area_mask &
           (1 << (i32)((Unk0050d450Slot *)((Unk0050d450Area **)&(
-                          *(Unk508840Entry **)g_unk009ca160))[1] -
+                          *(AIAREA_s **)g_unk009ca160))[1] -
                       (Unk0050d450Slot *)((Unk0050d450Area **)&(
-                          *(Unk508840Entry **)g_unk009ca160))[1]
+                          *(AIAREA_s **)g_unk009ca160))[1]
                           ->f38->f244))))) {
       hover->position = snap->position;
       *(nuvec_s *)((char *)hover + 0x3dc) = hover->position;

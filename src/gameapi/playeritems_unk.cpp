@@ -6492,7 +6492,7 @@ struct Unk636930Gizmo {
   u8 type_id; // 0x06
 };
 struct Owner00652b90;
-struct SC_COUNTER;
+struct SUPERCOUNTER;
 struct SC_WORLD2;
 struct SC_PICKUP {
   char pad0[4];
@@ -6631,7 +6631,7 @@ static void FUN_00636930(Unk636d00Obj *world, Unk636930Item *pickup, i32 count,
   f32 nearest_distance;
   nuvec_s *nearest;
   GIZMOPICKUPTYPE_s *type;
-  SC_COUNTER *counter;
+  SUPERCOUNTER *counter;
   SC_PICKUP *counter_pickup;
   Unk636930Gizmo *gizmo;
   i32 effect_flags;

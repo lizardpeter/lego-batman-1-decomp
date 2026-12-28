@@ -9,11 +9,8 @@
 
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "characters_unk_api.h"
+#include "../batman/levels_unk_types.h"
 
-struct LevelObjectDef0060ea60 {
-  i8 kind;
-  char *name;
-};
 
 struct LevelObject0060ea60 {
   nuhspecial_s special;
@@ -69,17 +66,17 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
   world->giz_buffer += size;
   memset(world->lev_objs, 0, size);
 
-  if (((LevelObjectDef0060ea60 *)ObjTabList) == 0) {
+  if (((LEVELOBJECT *)ObjTabList) == 0) {
     return;
   }
 
   for (i32 i = 0; i < LEVELOBJECTCOUNT; i++) {
-    if (((LevelObjectDef0060ea60 *)ObjTabList)[i].name != 0) {
+    if (((LEVELOBJECT *)ObjTabList)[i].name != 0) {
       nugscn_s *scene;
       i32 overridden = 0;
       i32 found = 0;
       i32 id;
-      switch (((LevelObjectDef0060ea60 *)ObjTabList)[i].kind) {
+      switch (((LEVELOBJECT *)ObjTabList)[i].kind_0) {
       case 1:
         scene = world->gscn;
         break;
@@ -91,7 +88,7 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
           scene = IconScene_FindById(id);
           if (scene != 0 &&
               NuSpecialFind(scene, &world->lev_objs[i].special,
-                            ((LevelObjectDef0060ea60 *)ObjTabList)[i].name,
+                            ((LEVELOBJECT *)ObjTabList)[i].name,
                             1) != 0) {
             found = 1;
           }
@@ -120,11 +117,11 @@ void LevelObjects_InitForLevel(World0060ea60 *world) {
 
       if (scene != 0) {
         if (NuSpecialFind(scene, &world->lev_objs[i].special,
-                          ((LevelObjectDef0060ea60 *)ObjTabList)[i].name,
+                          ((LEVELOBJECT *)ObjTabList)[i].name,
                           1) == 0 &&
             overridden) {
           NuSpecialFind(things_scene, &world->lev_objs[i].special,
-                        ((LevelObjectDef0060ea60 *)ObjTabList)[i].name, 1);
+                        ((LEVELOBJECT *)ObjTabList)[i].name, 1);
         }
       resolved:
         world->lev_objs[i].active =

@@ -7,6 +7,7 @@
 
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nu3d/nucamera.h"
+#include "../nu2api/nu3d/nuhspecial.h"
 
 // FUNCTION: LEGOBATMAN 0x0067c070
 static f32 NuSinApprox(i32 angle);
@@ -67,24 +68,12 @@ u8 *NuWindAllocateGrp(void) {
   return 0;
 }
 
-struct NuWMtx {
-  u8 pad0[0x10];
-  f32 m10;
-  f32 m11;
-  f32 m12;
-  u8 pad1c[0x10];
-  f32 m23;
-  f32 m30;
-  f32 m31;
-  f32 m32;
-  f32 m33;
-};
 struct NuWGrp {
   u16 in_use;
   u8 pad2[2];
   void *scene;
   void *special;
-  NuWMtx *matrices;
+  numtx_s *matrices;
   u8 pad10[0xc];
   u8 drawn;
   u8 visible;
@@ -93,12 +82,6 @@ struct NuWGrp {
   f32 near_distance;
   f32 far_distance;
   u8 pad38[0x14];
-};
-// ref/saga-pc nu2api/nu3d/nuhspecial.h: the 12-byte special handle.
-struct NuWSpecial {
-  void *scene;           // 0x00
-  void *special;         // 0x04
-  void *display_special; // 0x08
 };
 NuWGrp *g_nuWindCur;
 
@@ -112,7 +95,7 @@ struct NuWNewGrp {
   u16 flags;
   void *scene;
   void *special;
-  NuWMtx *matrices;
+  numtx_s *matrices;
   struct {
     f32 x, y, z;
   } center;
@@ -141,11 +124,11 @@ void NuWindFreeGrp(NUWINDGROUP_s *group) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067c1d0
-NuWNewGrp *NuWindCreateMtx(NuWSrc *source, NuWMtx *matrices, i16 count,
+NuWNewGrp *NuWindCreateMtx(NuWSrc *source, numtx_s *matrices, i16 count,
                            f32 value20, f32 value24, i32 flags,
                            f32 near_distance, f32 far_distance) {
   NuWNewGrp *group = (NuWNewGrp *)NuWindAllocateGrp();
-  NuWMtx *matrix = matrices;
+  numtx_s *matrix = matrices;
   i32 index;
   f32 min_x;
   f32 min_y;
@@ -224,7 +207,7 @@ void NuWindUpdateArray(NuWVec **positions) {
   f32 contact_radius;
   f32 contact_x;
   f32 contact_z;
-  NuWMtx *matrix;
+  numtx_s *matrix;
   NuWNewGrp *group;
   f32 closest_squared;
   f32 squared;
@@ -455,15 +438,15 @@ void FUN_0067d130(int a) {
 void NuWindDraw(void) {
   i32 instance;
   i32 index;
-  NuWMtx *matrix;
+  numtx_s *matrix;
   NuWGrp *group;
   f32 near_squared;
   f32 far_squared;
   f32 saved_m23;
   f32 saved_m33;
   f32 distance_squared;
-  NuWSpecial special;
-  special.special = 0;
+  nuhspecial_s special;
+  special.b = 0;
   group = (NuWGrp *)g_nuWindBuf;
   for (index = 0; index < g_nuWindCount; ++index, ++group) {
     if (group->in_use != 0 && group->visible != 0) {
@@ -488,8 +471,8 @@ void NuWindDraw(void) {
           } else {
             matrix->m23 = 1.0e-11f;
           }
-          special.scene = group->scene;
-          special.display_special = group->special;
+          special.scene_0 = group->scene;
+          special.special_8 = group->special;
           if (NuSpecialDrawAt((nuhspecial_s *)&special, (numtx_s *)matrix) !=
               0) {
             group->drawn = 1;

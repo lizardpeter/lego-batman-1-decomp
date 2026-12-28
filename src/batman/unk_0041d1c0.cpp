@@ -2551,10 +2551,10 @@ void TerrainPlayer(GameObject_s *obj) {
               GetSurfaceInfo(obj, 0, object->floor_height);
               FUN_00420680((char *)object);
             }
-            object->flag1418_28 = FUN_005f9060((Unk5f9060View *)object);
+            object->flag1418_28 = FUN_005f9060((SurfaceObjView *)object);
             object->is_underwater =
-                Obj_CheckSurfaceHeight((Obj005f8fb0 *)object);
-            object->water_intersects = Unk_005f9000((Unk5f9000View *)object);
+                Obj_CheckSurfaceHeight((SurfaceObjView *)object);
+            object->water_intersects = Unk_005f9000((SurfaceObjView *)object);
             if (object->supporting_platform_id == -1 &&
                 object->ground_flags != 0 &&
                 object->terrain_platform_id != -1) {
@@ -3167,9 +3167,9 @@ void TerrainPlayer(GameObject_s *obj) {
               }
             }
           }
-          object->flag1418_28 = FUN_005f9060((Unk5f9060View *)object);
-          object->is_underwater = Obj_CheckSurfaceHeight((Obj005f8fb0 *)object);
-          object->water_intersects = Unk_005f9000((Unk5f9000View *)object);
+          object->flag1418_28 = FUN_005f9060((SurfaceObjView *)object);
+          object->is_underwater = Obj_CheckSurfaceHeight((SurfaceObjView *)object);
+          object->water_intersects = Unk_005f9000((SurfaceObjView *)object);
         }
 
         if ((object->flags1418 & 0x10000000) != 0 && entry_surface_flag == 0) {

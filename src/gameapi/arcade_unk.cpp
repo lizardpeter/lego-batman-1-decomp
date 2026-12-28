@@ -59,9 +59,6 @@ struct ArcLevel {
   char pad0[0x84];
   u8 idx;
 };
-struct ArcSave {
-  char b[12];
-};
 struct AREASAVE_s;
 extern AREASAVE_s *Game_AreaSave;
 extern i32 Arcade;
@@ -76,8 +73,8 @@ i32 FUN_00648150(void) {
 // FUNCTION: LEGOBATMAN 0x00648170
 ArcLevel *FUN_00648170(i32 *out, ArcLevel **tbl[]) {
   ArcLevel *l = *tbl[HubArcadeEntries[0].index];
-  if (l && ((ArcSave *)Game_AreaSave) &&
-      ((ArcSave *)Game_AreaSave)[l->idx].b[2] != 0)
+  if (l && ((AREASAVE_s *)Game_AreaSave) &&
+      ((AREASAVE_s *)Game_AreaSave)[l->idx].b[2] != 0)
     return l;
   if (out)
     *out = 1;
@@ -187,7 +184,7 @@ struct ArcGCData {
   u8 variant;
   char pad22c[0x240 - 0x22c];
 };
-struct ArcPlayer;
+struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -274,7 +271,7 @@ void Arcade_AwardPoint(i32 player_index, i32 reset_score, i32 unused) {
     Arcade_NeedTwoPlayers_Scale = 1.5f;
     return;
   }
-  character_id = *(i16 *)((char *)((ArcPlayer *)Player[player_index]) + 0x15b0);
+  character_id = *(i16 *)((char *)((GameObject_s *)Player[player_index]) + 0x15b0);
   icon = ((ArcCData *)CDataList)[character_id].icon_model;
   if (icon == -1) {
     return;
@@ -327,10 +324,6 @@ struct ArcPlayerB88 {
   u32 count;
   f32 f4;
 };
-struct ArcPlayer {
-  char pad0[0xb88];
-  ArcPlayerB88 *b88;
-};
 
 // GLOBAL: LEGOBATMAN 0x00aca448
 Unk_00aca448_s g_unk00aca448;
@@ -343,23 +336,23 @@ void Arcade_AIKilled(i32 p) {
     if (Players_BothActive()) {
       g_unk00aca448.f_0_2[p] += 1;
       PlaySfx("env_padLight_on", NULL);
-      if (((ArcPlayer *)Player[p]) && ((ArcPlayer *)Player[p])->b88) {
-        ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
+      if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->b88) {
+        ((GameObject_s *)Player[p])->b88->f4 = 1.5f;
       }
       if (g_unk00aca448.f_0_2[p] >=
           ArcadeModes[HubArcadeEntries[1].index].target) {
         Arcade_AwardPoint(p, 0, 0);
         g_unk00aca448.f_0_2[0] = 0;
         g_unk00aca448.f_0_2[1] = 0;
-        if (((ArcPlayer *)Player[p == 0]) &&
-            ((ArcPlayer *)Player[p == 0])->b88) {
-          ((ArcPlayer *)Player[p == 0])->b88->f4 = 1.5f;
+        if (((GameObject_s *)Player[p == 0]) &&
+            ((GameObject_s *)Player[p == 0])->b88) {
+          ((GameObject_s *)Player[p == 0])->b88->f4 = 1.5f;
         }
       }
     } else {
       GameAudio_PlaySfx(0x45, NULL, 0, 0);
-      if (((ArcPlayer *)Player[p]) && ((ArcPlayer *)Player[p])->b88) {
-        ((ArcPlayer *)Player[p])->b88->f4 = 1.5f;
+      if (((GameObject_s *)Player[p]) && ((GameObject_s *)Player[p])->b88) {
+        ((GameObject_s *)Player[p])->b88->f4 = 1.5f;
       }
       // GLOBAL: LEGOBATMAN 0x00966914
       Arcade_NeedTwoPlayers_Scale = 1.5f;
@@ -369,7 +362,7 @@ void Arcade_AIKilled(i32 p) {
 
 // FUNCTION: LEGOBATMAN 0x00648850
 void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
-  ArcPlayer *object;
+  GameObject_s *object;
   ArcPlayerB88 *packet;
   i32 other;
   if ((player_index != 0 && player_index != 1) ||
@@ -377,7 +370,7 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
     return;
   }
   if (Players_BothActive()) {
-    object = (ArcPlayer *)Player[player_index];
+    object = (GameObject_s *)Player[player_index];
     if (object == NULL || object->b88 == NULL) {
       return;
     }
@@ -386,11 +379,11 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
       return;
     }
     Arcade_AwardPoint(player_index, 0, 0);
-    object = (ArcPlayer *)Player[0];
+    object = (GameObject_s *)Player[0];
     if (object != NULL && object->b88 != NULL) {
       object->b88->count = 0;
     }
-    object = (ArcPlayer *)Player[1];
+    object = (GameObject_s *)Player[1];
     if (object != NULL && object->b88 != NULL) {
       object->b88->count = 0;
     }
@@ -399,7 +392,7 @@ void FUN_00648850(i32 player_index, u32 *score, u32 previous_score) {
     } else {
       other = 0;
     }
-    object = (ArcPlayer *)Player[other];
+    object = (GameObject_s *)Player[other];
     if (object != NULL && object->b88 != NULL) {
       object->b88->f4 = 1.5f;
     }

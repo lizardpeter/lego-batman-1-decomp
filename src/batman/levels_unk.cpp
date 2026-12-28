@@ -871,7 +871,7 @@ struct GameObject_s;
 struct AIAREA_s;
 void SurfaceMaskOn(u32 *surface_mask);
 extern u32 g_unk009623b4;
-struct Unk508840Entry;
+struct AIAREA_s;
 struct AILOCATOR_s;
 // GLOBAL: LEGOBATMAN 0x00aca1f4
 extern u32 g_unk00aca1f4;
@@ -882,7 +882,7 @@ void RoofTops_B_Reset(WORLDINFO_s *world) {
   SurfaceMaskOn(&g_unk00aca1f4);
   g_unk009c9fd0.f_0_5 =
       (char *)GetNamedGameObject(world->aiSys2bf8, "GyroCopter_1");
-  ((i32 *)&(*(Unk508840Entry **)g_unk009ca160))[0] =
+  ((i32 *)&(*(AIAREA_s **)g_unk009ca160))[0] =
       (i32)AISysFindArea(world->aiSys2bf8, "NoFlyZone");
   ((i32 *)&(*(AILOCATOR_s **)g_unk009ca2dc))[0] =
       (i32)AIPathFindLocator(world->aiSys2bf8, "hele_pickup");
@@ -912,17 +912,17 @@ struct AIAREA_s {
   u8 pad3c[0x40 - 0x3c];
 };
 
-struct Unk5f8e80View;
+struct GameObject_s;
 void InitSurfaceInfo(GameObject_s *game_object);
 
 // FUNCTION: LEGOBATMAN 0x00509fe0
 void RoofTops_B_Update(WORLDINFO_s *) {
   GameObject_s *boss = (GameObject_s *)g_unk009c9fd0.f_0_5;
-  if (boss != NULL && ((i32 *)&(*(Unk508840Entry **)g_unk009ca160))[0] != 0 &&
+  if (boss != NULL && ((i32 *)&(*(AIAREA_s **)g_unk009ca160))[0] != 0 &&
       ((i32 *)&(*(AILOCATOR_s **)g_unk009ca2dc))[0] != 0 &&
       (boss->flags1fc & 0x1000) && boss->b257 == 0 &&
-      ((1i64 << ((AIAREA_s *)((i32 *)&(*(Unk508840Entry **)g_unk009ca160))[0] -
-                 ((AIAREA_s *)((i32 *)&(*(Unk508840Entry **)g_unk009ca160))[0])
+      ((1i64 << ((AIAREA_s *)((i32 *)&(*(AIAREA_s **)g_unk009ca160))[0] -
+                 ((AIAREA_s *)((i32 *)&(*(AIAREA_s **)g_unk009ca160))[0])
                      ->sys->areas)) &
        boss->area_mask)) {
     KillParts(boss, -1, -1, 1, 0.0f, 0, NULL, 0.0f);

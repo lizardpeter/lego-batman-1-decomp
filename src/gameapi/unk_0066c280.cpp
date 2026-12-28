@@ -45,39 +45,45 @@ void Unk_InlineUser_0066c280(f32 *v, f32 a, i32 i) {
 #include <stddef.h>
 
 typedef struct TELEPORT_s {
-  char name[0x10]; // 0x00
-  u8 pad10[0x40 - 0x10];
+  char name[0x10]; // 0x0
+  u8 pad_10[0x40 - 0x10];
   nuvec_s v40; // 0x40
   nuvec_s v4c; // 0x4c
   nuvec_s v58; // 0x58
   nuvec_s v64; // 0x64
   nuvec_s v70; // 0x70
   nuvec_s v7c; // 0x7c
-  f32 f88;     // 0x88
-  f32 f8c;     // 0x8c
-  f32 f90;     // 0x90
-  f32 f94;     // 0x94
-  f32 f98;     // 0x98
-  f32 f9c;     // 0x9c
-  u8 pada0[0xaa - 0xa0];
-  u16 saa;        // 0xaa
-  u16 sac;        // 0xac
-  u16 sae;        // 0xae
-  u8 visible : 1; // 0xb0
-  u8 enabled : 1; // 0xb0 bit 1
-  u8 active : 1;  // 0xb0 bit 2, occupied
-  u8 padb1[0xb4 - 0xb1];
+  f32 f88; // 0x88
+  f32 f8c; // 0x8c
+  f32 f90; // 0x90
+  f32 f94; // 0x94
+  f32 f98; // 0x98
+  f32 f9c; // 0x9c
+  u8 pad_a0[0xaa - 0xa0];
+  u16 saa; // 0xaa
+  u16 sac; // 0xac
+  u16 sae; // 0xae
+  u8 visible : 1; // 0xb0:0
+  u8 enabled : 1; // 0xb0:1, bit 1
+  u8 active : 1; // 0xb0:2, bit 2, occupied
+  u8 pad_b1[0xb4 - 0xb1];
   nuhspecial_s special_b4; // 0xb4
   nuhspecial_s special_c0; // 0xc0
   nuhspecial_s special_cc; // 0xcc
   nuhspecial_s special_d8; // 0xd8
-  u16 rot[4];              // 0xe4
-  numtx_s mtx[2];          // 0xec
-  u16 s16c;                // 0x16c
-  u16 s16e;                // 0x16e
-  u16 s170;                // 0x170
-  u16 s172;                // 0x172
-  f32 f174;                // 0x174
+  union {
+    u16 rot[4]; // 0xe4
+    struct {
+      u8 pad_e4[0xe8 - 0xe4];
+      i32 f_e8; // 0xe8
+    };
+  };
+  numtx_s mtx[2]; // 0xec
+  u16 s16c; // 0x16c
+  u16 s16e; // 0x16e
+  u16 s170; // 0x170
+  u16 s172; // 0x172
+  f32 f174; // 0x174
 } TELEPORT;
 
 typedef struct TELEPORTPROGRESS_s {
@@ -419,11 +425,6 @@ TELEPORT *FUN_0066cc20(TpFindObj *object, f32 range, TELEPORT *only) {
   return best;
 }
 
-struct TeleportE8 {
-  char pad0[0xe8];
-  i32 f_e8;
-  char pad1[0x178 - 0xec];
-};
 
 struct Obj0066ce30Inner {
   char pad0[0xae];
@@ -491,7 +492,7 @@ static void FUN_0066cec0(char *o, i32 to, i32 from) {
 
 // FUNCTION: LEGOBATMAN 0x0066cf70
 void Teleports_ClearE8(WORLDINFO_s *world) {
-  TeleportE8 *t = (TeleportE8 *)world->teleports;
+  TELEPORT_s *t = (TELEPORT_s *)world->teleports;
   if (t != NULL) {
     for (i32 i = 0; i < WORLD->teleport_count; i++, t++) {
       t->f_e8 = 0;
@@ -823,14 +824,6 @@ struct Unk0066da00Data {
   u32 flags; // 0x04
 };
 
-struct Unk0066da00Obj {
-  u8 pad0[0x54];
-  Unk0066da00Data *data; // 0x54
-  u8 pad58[0x1fc - 0x58];
-  u32 flags1fc; // 0x1fc
-  u8 pad200[0x1310 - 0x200];
-  u8 flags1310; // 0x1310
-};
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -846,7 +839,7 @@ i32 FUN_0066da00(i16 *id) {
   if (*id == g_unk00960dc4) {
     if (WORLD->teleport_count != 0) {
       for (i32 i = 0; i < PLAYERCOUNT; i++) {
-        Unk0066da00Obj *o = (Unk0066da00Obj *)Player[i];
+        GameObject_s *o = (GameObject_s *)Player[i];
         if (o != NULL && (o->flags1fc & 1) != 0 &&
             (o->flags1fc & 0x1000) != 0 && (o->flags1fc & 0x80) != 0 &&
             (o->data->flags & 0x40000) == 0 &&
@@ -857,9 +850,9 @@ i32 FUN_0066da00(i16 *id) {
     }
   } else if (WORLD->teleport_count > 0) {
     if ((Player[0] != NULL &&
-         (((Unk0066da00Obj *)Player[0])->flags1310 & 0x80) != 0) ||
+         (((GameObject_s *)Player[0])->flags1310_1310 & 0x80) != 0) ||
         (Player[1] != NULL &&
-         (((Unk0066da00Obj *)Player[1])->flags1310 & 0x80) != 0)) {
+         (((GameObject_s *)Player[1])->flags1310_1310 & 0x80) != 0)) {
       return 1;
     }
   }

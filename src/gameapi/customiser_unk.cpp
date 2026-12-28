@@ -373,7 +373,7 @@ struct CustomiserModel {
   u8 loaded;
 };
 
-struct CharPlayerView;
+struct CustomiserData;
 
 i32 g_unk009c5874;
 i32 g_unk00963508 = -1;

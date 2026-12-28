@@ -12825,14 +12825,14 @@ struct Unk6af250Arg;
 struct CC_Obj_s;
 struct Slot006a7200;
 struct Obj00663ec0;
-struct Ent00663ec0;
+struct Unk663db0Entry;
 struct ANIMPACKET_s;
 void AILocatorSet_CheckLocatorsStillAssigned(Unk6af250Obj *obj,
                                              Unk6af250Arg *arg);
 extern "C" f32 NuFsqrt(f32 f);
 Slot006a7200 *FUN_006a7200(char *obj, i32 type, f32 a, f32 b, f32 c);
 void CreateCrateDebrisPart(CC_Obj_s *obj, f32 y_offset, f32 arg3);
-Ent00663ec0 *FUN_00663ec0(Obj00663ec0 *obj, void *key);
+Unk663db0Entry *FUN_00663ec0(Obj00663ec0 *obj, void *key);
 i32 NuCameraClipTestSphere(nuvec_s *pos, f32 radius, numtx_s *mtx);
 extern numtx_s numtx_identity;
 // GLOBAL: LEGOBATMAN 0x00960684

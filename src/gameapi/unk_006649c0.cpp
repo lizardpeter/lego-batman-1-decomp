@@ -27,6 +27,7 @@
 #include "unk_00584780_vars.h"
 #include "unk_0062bf50_api.h"
 #include "utilities_unk_vars.h"
+#include "addpart_unk.h"
 
 struct WORLDINFO;
 
@@ -245,9 +246,6 @@ void FUN_00664f90(char *o, f32 *m) {
   m[14] = pos[2] + (off[2] - pos[2]) * t;
 }
 
-struct Unk00665120Part {
-  u32 w[0x36];
-};
 struct ADDPART_s;
 // GLOBAL: LEGOBATMAN 0x00967cf4
 f32 g_unk00967cf4 = 5.5f;
@@ -271,14 +269,14 @@ f32 NuRandFloat(void);
 void FUN_00665120(char *o) {
   f32 m[16];
   f32 vel[3];
-  Unk00665120Part part;
+  AddPartParams part;
   char *p;
   if (*(u8 *)(o + 0x1fc) & 0x80) {
     NuSoundAddRumble(**(nupad_s ***)(o + 0x112c), 0.1f, 0, 0.0f, 0.2f);
   }
   GameCam_HitJudder();
   FUN_00664f90(o, m);
-  part = (*(Unk00665120Part *)&(*(ADDPART_s *)&g_unk0095e070));
+  part = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
   part.w[0] = (u32)m;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11e) = (i8)g_unk00967d08;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11f) = (i8)(NuRandFloat() * g_unk00967d00);

@@ -1306,7 +1306,7 @@ extern char *txt_UNKNOWN;
 extern i16 *g_unk00a9581c;
 
 // The two weirdo character ids (saga's id_WEIRDO1/id_WEIRDO2).
-struct CharPlayerView;
+struct CustomiserData;
 
 // saga's Game.customizer[i] fields
 struct CustomiserSaveView {

@@ -184,16 +184,11 @@ unsigned char JobOccPointInQuad(const float *p, VuVec *quad) {
   return (unsigned char)count;
 }
 
-struct JobOccSrc {
-  const VuVec *verts; // 0x0, 4 clip-space points per item
-  int unk4;
-  unsigned int *countPtr; // 0x8
-};
 
 // Projects each item's 4 points, builds a min/max pair per item and drops
 // the items whose box is outside clip space; returns the number kept.
 // FUNCTION: LEGOBATMAN 0x0073c770
-int JobOccUnk0073c770(VuVec **out, JobOccSrc *src, const float *m) {
+int JobOccUnk0073c770(VuVec **out, _NuStreamProcessArgument *src, const float *m) {
   // The local names and their declaration order give the /Od stack slots.
   VuVec *numP; // corner being projected
   unsigned int j;
@@ -301,7 +296,7 @@ void job_occlusion(_NuStreamProcessArgument **job, u32) {
   countBuf = boxInfo->local_offset;
   limit = *(unsigned int *)theHeader->local_offset;
   buffer = 0;
-  keptData = (void *)JobOccUnk0073c770((VuVec **)&buffer, (JobOccSrc *)source,
+  keptData = (void *)JobOccUnk0073c770((VuVec **)&buffer, (_NuStreamProcessArgument *)source,
                                        (const float *)countBuf);
   n = 0;
   pos = 0;

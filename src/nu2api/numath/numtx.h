@@ -6,22 +6,27 @@
 #include "nuvec4_unk_api.h"
 
 typedef struct numtx_s {
-  f32 m00;
-  f32 m01;
-  f32 m02;
-  f32 m03;
-  f32 m10;
-  f32 m11;
-  f32 m12;
-  f32 m13;
-  f32 m20;
-  f32 m21;
-  f32 m22;
-  f32 m23;
-  f32 m30;
-  f32 m31;
-  f32 m32;
-  f32 m33;
+  union {
+    struct {
+      f32 m00; // 0x0
+      f32 m01; // 0x4
+      f32 m02; // 0x8
+      f32 m03; // 0xc
+      f32 m10; // 0x10
+      f32 m11; // 0x14
+      f32 m12; // 0x18
+      f32 m13; // 0x1c
+      f32 m20; // 0x20
+      f32 m21; // 0x24
+      f32 m22; // 0x28
+      f32 m23; // 0x2c
+      f32 m30; // 0x30
+      f32 m31; // 0x34
+      f32 m32; // 0x38
+      f32 m33; // 0x3c
+    };
+    f32 m[4][4]; // 0x0
+  };
 } NUMTX;
 
 // GLOBAL: LEGOBATMAN 0x009696f0

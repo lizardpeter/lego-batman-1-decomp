@@ -14,6 +14,7 @@
 #include "../nu2api/nu3d/nu3d_pc_includes_api.h"
 #include "../nu2api/nu3d/nu3d_includes_api.h"
 #include "../nu2api/nucore/nupad_gen_api.h"
+#include "../nu2api/nu3d/nucamera.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x00655770
@@ -94,10 +95,6 @@ void HideAllFaderSpecials(Unk00655990Obj *obj) {
   }
 }
 
-struct Unk006559e0Cam {
-  u8 pad0[0x30];
-  nuvec_s pos;
-};
 struct nucamera_s;
 struct numtx_s;
 extern numtx_s *pNuCam;
@@ -127,7 +124,7 @@ void DrawFaders(WORLDINFO_s *world) {
     } else {
       f32 distance =
           NuVecDist((nuvec_s *)((u8 *)&matrix + 0x30),
-                    &((Unk006559e0Cam *)((nucamera_s *)pNuCam))->pos, NULL);
+                    &((nucamera_s *)((nucamera_s *)pNuCam))->pos, NULL);
       if (distance < 0.5f) {
         continue;
       }

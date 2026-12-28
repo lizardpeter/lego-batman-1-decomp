@@ -2274,9 +2274,9 @@ void (*Bolt_HitCustomFn)(BOLT *, NUVEC *);
 extern i32 HIGHGAMEOBJECT;
 
 struct GIZMOSYS_s;
-struct Unk0048acaBolt;
+struct bolt_s;
 struct TechnoFlagView;
-i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
+i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, bolt_s *bolt,
                      nuvec_s *points, nuvec_s *minimum, nuvec_s *maximum,
                      f32 radius, u8 *hit_flags);
 extern "C" void NewTerrHitInfo(u8 *info);
@@ -2410,7 +2410,7 @@ void Bolts_Update(BTWorld_s *world) {
           }
           hit = 1;
         } else if (GizmoSys_BoltHit(world->gizmo_sys, world,
-                                    (Unk0048acaBolt *)bolt, points,
+                                    (bolt_s *)bolt, points,
                                     &bolt->bounds_min, &bolt->bounds_max,
                                     bolt->collision_radius, NULL)) {
           hit = 1;
@@ -2543,7 +2543,7 @@ void Bolts_Update(BTWorld_s *world) {
       if ((bolt->flags & 0x13) != 0 ||
           (bolt->owner != NULL && ((bolt->owner->flags_1410 & 1) != 0 ||
                                    bolt->owner->use_action == 5))) {
-        if (GizmoSys_BoltHit(world->gizmo_sys, world, (Unk0048acaBolt *)bolt,
+        if (GizmoSys_BoltHit(world->gizmo_sys, world, (bolt_s *)bolt,
                              points, &bolt->bounds_min, &bolt->bounds_max,
                              bolt->collision_radius, processed)) {
           continue;
@@ -2824,8 +2824,8 @@ void AddFiniteShotDebrisEffect2(i32 *handle, i32 effect, NUVEC *position,
                                 NUVEC *emitter_momentum,
                                 NUVEC *particle_momentum, i32 count);
 struct GIZMOSYS_s;
-struct Unk0048acaBolt;
-i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, Unk0048acaBolt *bolt,
+struct bolt_s;
+i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, bolt_s *bolt,
                      nuvec_s *points, nuvec_s *minimum, nuvec_s *maximum,
                      f32 radius, u8 *hit_flags);
 
@@ -3099,7 +3099,7 @@ void Bolt_Init(BOLT *bolt, NETMESSAGE &message) {
               ((bolt->hit_platform != -1 &&
                 Bolt_HitPlatformPrivate(bolt, NULL)) ||
                GizmoSys_BoltHit(*(GIZMOSYS_s **)((u8 *)world + 0x2b0c), world,
-                                (Unk0048acaBolt *)bolt, points,
+                                (bolt_s *)bolt, points,
                                 &bolt->bounds_min, &bolt->bounds_max,
                                 bolt->collision_radius, NULL) ||
                Bolt_HitBlowupPrivate(bolt, points, &bolt->bounds_min,

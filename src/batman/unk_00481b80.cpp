@@ -17,6 +17,7 @@
 #include "gameobjects_unk_api.h"
 #include "players_unk_api.h"
 #include "unk_0041d1c0_api.h"
+#include "worldinfo_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00481b80
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -82,10 +83,6 @@ void GizAction_ActivatePartEffect(void *flow, void *box, char **params,
 struct Special00481d70 {
   int a, b, c;
 };
-struct World00481d70 {
-  char pad0[0x140];
-  void *scn140;
-};
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
@@ -98,7 +95,7 @@ void GizAction_SetVisibility(void *a, void *b, char **args, i32 count) {
     char *s = NuStrIStr(args[i], "name=");
     if (s != 0) {
       s += NuStrLen("name=");
-      NuSpecialFind((nugscn_s *)((World00481d70 *)WORLD)->scn140,
+      NuSpecialFind((nugscn_s *)((WORLDINFO_s *)WORLD)->scn140_140,
                     (nuhspecial_s *)&special, s, 1);
     } else if (NuStrIStr(args[i], "FALSE") != 0) {
       visible = 0;
@@ -148,19 +145,8 @@ struct List00482180 {
   char *entries;
 };
 
-struct Entry00481fa0 {
-  char pad0[0x17];
-  u8 id;
-  u16 f0 : 1;
-  u16 f1 : 1;
-  u16 f2 : 1;
-  u16 f3 : 1;
-  u16 f4 : 3;
-  u16 f7 : 1;
-  char pad1a[0x2c - 0x1a];
-};
 struct List00481fa0 {
-  Entry00481fa0 *first;
+  Unk_WorldInfo5220Entry *first;
   int b;
   int count;
 };
@@ -179,13 +165,13 @@ void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
   i32 i;
   i32 id = -1;
   i32 visible = 1;
-  Entry00481fa0 *pickup = NULL;
+  Unk_WorldInfo5220Entry *pickup = NULL;
   for (i = 0; i < count; ++i) {
     char *value = NuStrIStr(params[i], "name=");
     if (value != NULL) {
       value += NuStrLen("name=");
-      pickup = (Entry00481fa0 *)GizmoPickup_FindByName(
-          (WORLDINFO_s *)((World00481d70 *)WORLD), value);
+      pickup = (Unk_WorldInfo5220Entry *)GizmoPickup_FindByName(
+          (WORLDINFO_s *)((WORLDINFO_s *)WORLD), value);
     } else if ((value = NuStrIStr(params[i], "id=")) != NULL) {
       value += NuStrLen("id") + 1;
       id = NuAToI(value);
@@ -194,22 +180,22 @@ void GizAction_SetPickupVisibility(void *flow, void *box, char **params,
     }
   }
   if (pickup != NULL) {
-    pickup->f1 = visible;
-    pickup->f2 = visible;
-    pickup->f7 = visible;
+    pickup->enabled = visible;
+    pickup->visible = visible;
+    pickup->activated = visible;
     return;
   }
   if (id < 0) {
     return;
   }
-  pickup = ((World00481fa0 *)((World00481d70 *)WORLD))->list->first;
+  pickup = ((World00481fa0 *)((WORLDINFO_s *)WORLD))->list->first;
   for (i = 0; pickup != NULL &&
-              i < ((World00481fa0 *)((World00481d70 *)WORLD))->list->count;
+              i < ((World00481fa0 *)((WORLDINFO_s *)WORLD))->list->count;
        ++i, ++pickup) {
-    if (pickup->f3 == 0 && pickup->id == id) {
-      pickup->f1 = visible;
-      pickup->f2 = visible;
-      pickup->f7 = visible;
+    if (pickup->collected == 0 && pickup->b17 == id) {
+      pickup->enabled = visible;
+      pickup->visible = visible;
+      pickup->activated = visible;
     }
   }
 }
@@ -496,9 +482,9 @@ void GizAction_ChangeTechnoTgt(void *flow, void *box, char **params,
     return;
   }
   void **gizmo = (void **)GizmoFindByName(
-      (GIZMOSYS_s *)((GizWorld00482aa0 *)((World00481d70 *)WORLD))->gizmo_sys,
+      (GIZMOSYS_s *)((GizWorld00482aa0 *)((WORLDINFO_s *)WORLD))->gizmo_sys,
       GizmoGetTypeIDByName(
-          (GIZMOSYS_s *)((GizWorld00482aa0 *)((World00481d70 *)WORLD))
+          (GIZMOSYS_s *)((GizWorld00482aa0 *)((WORLDINFO_s *)WORLD))
               ->gizmo_sys,
           "Techno"),
       techno_name);

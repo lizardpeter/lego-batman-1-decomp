@@ -649,7 +649,7 @@ void FUN_004e6e80(char *s, i32) {
                 *(f32 *)(s + 0x10bc), 0, *(u16 *)(s + 0x13f4), 0);
 }
 
-struct Unk5d51e0Hint;
+struct HINT;
 void FUN_005d50f0(i32 id, f32 duration, f32 repeat);
 // GLOBAL: LEGOBATMAN 0x00943cd8
 static f32 g_unk00943cd8 = 0.35f;
@@ -701,7 +701,7 @@ i32 BuyShopItem(char *shop, ShopListItem *items, i32 index, i32 charge) {
             [(*(ShopListItem **)(shop + 0xc80))[*(i32 *)(shop + 0x1344)].id]
                 .id,
         6.0f, 2.0f);
-    Hint_SetHint((Unk5d51e0Hint *)hintsys.active_hint, 1, 1);
+    Hint_SetHint((HINT *)hintsys.active_hint, 1, 1);
   }
   if (charge != 0) {
     PlaySfx("Shop_BuyCheat", 0);
@@ -2837,7 +2837,7 @@ i32 FUN_004ed1e0(i32 index, i32 *out) {
   return *(u16 *)(*(char **)(p + 0xc7c) + index * 0x74 + 0x60);
 }
 
-struct Unk5d51e0Hint;
+struct HINT;
 struct Unk4e94e0Row {
   u32 w[21];
 };
@@ -2902,7 +2902,7 @@ i32 FUN_004ed2d0(void) {
                 .id,
             6.0f, 2.0f);
       }
-      Hint_SetHint((Unk5d51e0Hint *)&g_unk00ac6f04, 1, 1);
+      Hint_SetHint((HINT *)&g_unk00ac6f04, 1, 1);
     } else {
       Hint_CancelCurrent();
     }

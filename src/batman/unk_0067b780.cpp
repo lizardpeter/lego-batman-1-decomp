@@ -30,16 +30,25 @@ static i32 NuFadeMaxDataPC;
 // GLOBAL: LEGOBATMAN 0x00ad3954
 i32 NuFadeObjDataIndex;
 
+struct numtx_s;
 // saga-pc nu2api/nu3d/nuobject.h, size 0x40; only `active` has evidence here.
 struct PC_NUFADEGROUP_s {
-  i16 active; // 0x00
-  u8 pad2[0xc - 2];
-  void *terrain; // 0x0c
-  u8 pad10[0x18 - 0x10];
+  i16 active; // 0x0
+  u8 pad_2[0x4 - 0x2];
+  void *scene; // 0x4
+  void *special; // 0x8
+  void *terrain; // 0xc
+  u8 pad_10[0x14 - 0x10];
+  numtx_s *matrices; // 0x14
   i16 *platforms; // 0x18
-  u8 pad1c[0x2a - 0x1c];
+  u8 pad_1c[0x28 - 0x1c];
+  u8 drawn; // 0x28
+  u8 in_range; // 0x29
   i16 count; // 0x2a
-  u8 pad2c[0x40 - 0x2c];
+  u8 pad_2c[0x30 - 0x2c];
+  f32 near_distance; // 0x30
+  f32 far_distance; // 0x34
+  u8 pad_38[0x40 - 0x38];
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad396c
@@ -139,30 +148,10 @@ i32 NuFadeSetFxCodeMtls(FadeGeom *geometry, u8 *codes) {
 }
 
 #include "../nu2api/numath/numtx.h"
+#include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/numath/numtx_api.h"
-struct FadeGrpView {
-  i16 active;
-  u8 pad2[2];
-  void *scene;
-  void *special;
-  u8 pad10[8];
-  numtx_s *matrices;
-  u8 pad18[0x28 - 0x18];
-  u8 drawn;
-  u8 in_range;
-  i16 count;
-  u8 pad2c[4];
-  f32 near_distance;
-  f32 far_distance;
-  u8 pad38[8];
-};
-struct FadeSpecial {
-  void *scene;
-  void *b;
-  void *special;
-};
 i32 NuFadeObjEnabled = 1;
-FadeGrpView *NuFadeObjCurGrp;
+PC_NUFADEGROUP_s *NuFadeObjCurGrp;
 
 struct FadeDispSpecial {
   u8 pad[0xc0];
@@ -384,16 +373,16 @@ void NuFadeObjDraw(void) {
   i32 i;
   i32 g;
   numtx_s *matrix;
-  FadeGrpView *group;
+  PC_NUFADEGROUP_s *group;
   f32 near_squared;
   f32 far_squared;
   f32 distance_squared;
-  FadeSpecial special;
+  nuhspecial_s special;
   special.b = NULL;
   if (NuFadeObjEnabled == 0) {
     return;
   }
-  group = (FadeGrpView *)NuFadeObjGroup;
+  group = (PC_NUFADEGROUP_s *)NuFadeObjGroup;
   for (g = 0; g < NuFadeMaxGroupsPC; ++g, ++group) {
     if (group->active && group->in_range) {
       NuFadeObjCurGrp = group;
@@ -417,8 +406,8 @@ void NuFadeObjDraw(void) {
           } else {
             matrix->m23 = 1.0e-11f;
           }
-          special.scene = group->scene;
-          special.special = group->special;
+          special.scene_0 = group->scene;
+          special.special_8 = group->special;
           if (NuSpecialDrawAt((nuhspecial_s *)&special, matrix)) {
             group->drawn = 1;
           }

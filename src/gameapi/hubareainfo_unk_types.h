@@ -6,7 +6,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct GIZMO_s;
-struct HIAREADATA_s;
+struct AREADATA_s;
 struct nugspline_s;
 // 0x40 bytes, terminated by a NULL area name.
 typedef struct HUBAREAINFO_s {
@@ -20,7 +20,7 @@ typedef struct HUBAREAINFO_s {
   u8 f_1c;  // 0x1c
   u8 b1d;   // 0x1d
   u8 pad1e[0x20 - 0x1e];
-  HIAREADATA_s *areadata;     // 0x20
+  AREADATA_s *areadata;     // 0x20
   GIZMO_s *gizmo_ptr;         // 0x24
   nuhspecial_s *sp_dummy[3];  // 0x28, an nuhspecial_s
   GIZMO_s *gizmo2_ptr;        // 0x34

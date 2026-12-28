@@ -4,7 +4,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct WORLDINFO_s;
-struct Unk0065ecb0Owner;
+struct WORLDINFO_s;
 struct nuvec_s;
 
 struct SPLINETYPE_s {

@@ -5,7 +5,7 @@
 
 struct GIZMO_s;
 struct SCGizmoPickup;
-struct SC_COUNTER;
+struct SUPERCOUNTER;
 struct SC_PICKUP;
 struct SC_WORLD2;
 struct SUPERCOUNTER;
@@ -17,7 +17,7 @@ u8 *SuperCounters_FindPickup(u8 *world, void *gizmo, nuvec_s *position,
                              u8 **out);
 void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
                                       SCGizmoPickup *gizmo_pickup);
-SC_COUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
+SUPERCOUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
                                               SC_PICKUP **pickup_out);
 i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_);
 i32 SuperCounter_CharCheck(i32 id1, nuvec_s *pos, i32 id3, char *base,

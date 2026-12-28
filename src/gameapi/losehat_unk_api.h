@@ -4,6 +4,6 @@
 #include "../nu2api/nucore/common.h"
 
 struct GameObject_s;
-struct HatObjView;
+struct GameObject_s;
 
 void HatTimerUpdate(GameObject_s *o);

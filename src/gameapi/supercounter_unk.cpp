@@ -144,14 +144,6 @@ struct SC_PICKUP {
   i16 level_index;
   u8 pad1a[0x34 - 0x2e];
 };
-struct SC_COUNTER {
-  u8 pad0[0x514];
-  u16 pickup_count;
-};
-struct SC_WORLD {
-  u8 pad0[0x124];
-  i32 area_index;
-};
 struct SC_MINI {
   char name[8];
   i16 level;
@@ -167,7 +159,7 @@ extern PICKUPLEVELLIST_s *g_unk00aca8fc;
 struct SC_AREA {
   u8 pad0[0x87];
   u8 super_counter_count;
-  SC_COUNTER *super_counters;
+  SUPERCOUNTER *super_counters;
 };
 struct SC_WORLD2 {
   u8 pad0[0x120];
@@ -261,6 +253,8 @@ void SuperCounters_FixUpGizmos(u8 *wp) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "gameobject_unk.h"
+#include "../batman/worldinfo_unk.h"
 struct SCPickupView {
   u8 pad0[4];
   void *position_gizmo;
@@ -281,10 +275,6 @@ struct SCCounterView {
 struct SCCamView {
   u8 pad0[0x11c];
   nuvec_s position;
-};
-struct SCWorldView {
-  u8 pad0[0x2b0c];
-  void *gizmo_sys;
 };
 struct GAMECAMERA_s;
 extern GAMECAMERA_s *GameCam;
@@ -375,7 +365,7 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
   }
   SCPickupView *pickup;
   SCCounterView *counter = (SCCounterView *)SuperCounters_FindPickup(
-      (u8 *)((SCWorldView *)WORLD), gizmo, &position, (u8 **)&pickup);
+      (u8 *)((WORLDINFO_s *)WORLD), gizmo, &position, (u8 **)&pickup);
   if (counter != NULL) {
     gizmo_pickup->flags &= (u16)~6;
     if (counter->collected_count < counter->pickup_count) {
@@ -387,7 +377,7 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
       void *special;
       if (pickup->position_gizmo != NULL) {
         message_position = (nuvec_s *)GizmoGetPos(
-            (GIZMOSYS_s *)((SCWorldView *)WORLD)->gizmo_sys,
+            (GIZMOSYS_s *)((WORLDINFO_s *)WORLD)->gizmo_sys,
             (GIZMO_s *)pickup->position_gizmo);
       } else if (special = &pickup->position_special,
                  NuSpecialExistsFn((nuhspecial_s *)special) != 0) {
@@ -404,15 +394,15 @@ void SuperCounter_ActivateGizmoPickup(GIZMO_s *gizmo,
 }
 
 // FUNCTION: LEGOBATMAN 0x006529f0
-SC_COUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
+SUPERCOUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
                                               SC_PICKUP **pickup_out) {
   if (world->area != NULL && world->area->super_counters != NULL) {
-    SC_COUNTER *counter = world->area->super_counters;
+    SUPERCOUNTER *counter = world->area->super_counters;
     for (i32 counter_index = 0;
          counter_index < world->area->super_counter_count;
-         ++counter_index, counter = (SC_COUNTER *)((u8 *)counter + 0x51c)) {
+         ++counter_index, counter = (SUPERCOUNTER *)((u8 *)counter + 0x51c)) {
       SC_PICKUP *pickup = (SC_PICKUP *)counter;
-      for (i32 pickup_index = 0; pickup_index < counter->pickup_count;
+      for (i32 pickup_index = 0; pickup_index < counter->count;
            ++pickup_index, ++pickup) {
         if (pickup->level_index == world->level_idx &&
             NuStrICmp(pickup->name, name) == 0) {
@@ -433,14 +423,14 @@ SC_COUNTER *SuperCounter_FindFromNameAndLevel(char *name, SC_WORLD2 *world,
 
 // FUNCTION: LEGOBATMAN 0x00652ab0
 i32 SuperCounter_AnyCollected(SUPERCOUNTER *counter_, WORLDINFO_s *world_) {
-  SC_COUNTER *counter = (SC_COUNTER *)counter_;
-  SC_WORLD *world = (SC_WORLD *)world_;
+  SUPERCOUNTER *counter = (SUPERCOUNTER *)counter_;
+  WORLDINFO_s *world = (WORLDINFO_s *)world_;
   SC_PICKUP *pickup = (SC_PICKUP *)counter;
   i32 index;
   i32 saved;
   SC_LEVELSAVE *save;
-  for (index = 0; index < counter->pickup_count; ++index, ++pickup) {
-    if (world->area_index != -1) {
+  for (index = 0; index < counter->count; ++index, ++pickup) {
+    if (world->i124 != -1) {
       for (saved = 0; saved < g_unk00aca428; ++saved) {
         if (((SC_MINI *)&g_unk00ad10e0)[saved].level == pickup->level_index &&
             NuStrICmp(((SC_MINI *)&g_unk00ad10e0)[saved].name, pickup->name) ==
@@ -531,13 +521,6 @@ void SuperCounters_SetFromSave(char *obj, u16 *mask, i32 n) {
 }
 
 extern i32 HIGHGAMEOBJECT;
-struct Obj00652d00 {
-  char pad0[0x1fc];
-  u32 flags;
-  char pad200[0x15b0 - 0x200];
-  i16 type;
-  char pad15b2[0x1648 - 0x15b2];
-};
 struct GameObject_s;
 extern GameObject_s *Obj;
 
@@ -553,10 +536,10 @@ void SuperCounters_TurnOffChars(char *base, u16 *mask, i32 count) {
         i32 v = counter->pickups[i].character;
         if (v != -1) {
           for (i32 j = 0; j < HIGHGAMEOBJECT; j++) {
-            if ((((Obj00652d00 *)Obj)[j].flags & 1) &&
-                ((Obj00652d00 *)Obj)[j].type == v) {
-              ((Obj00652d00 *)Obj)[j].flags &= ~1u;
-              ((Obj00652d00 *)Obj)[j].flags &= ~0x1000u;
+            if ((((GameObject_s *)Obj)[j].flags1fc & 1) &&
+                ((GameObject_s *)Obj)[j].type15b0 == v) {
+              ((GameObject_s *)Obj)[j].flags1fc &= ~1u;
+              ((GameObject_s *)Obj)[j].flags1fc &= ~0x1000u;
             }
           }
         }

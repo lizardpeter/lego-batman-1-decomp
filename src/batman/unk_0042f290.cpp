@@ -30,6 +30,7 @@
 #include "players_unk_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_004b5e80_api.h"
+#include "../gameapi/anim_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x0042f290
 static f32 NuSinApprox(i32 angle);
@@ -105,10 +106,6 @@ struct Unk42fe30 {
   char enabled;
 };
 
-struct Unk0042f410Info {
-  char pad0[8];
-  u64 flags;
-};
 struct Unk0042f410Ext {
   char pad0[0x104];
   i32 f104;
@@ -144,7 +141,7 @@ i32 FUN_0042f410(Unk0042f410Obj *o) {
     Unk0042f410Ext *e = o->inner->ext;
     if (e->f104 != 0) {
       signed char c = o->f9db;
-      if ((((Unk0042f410Info *)CInfo)[c].flags & 0x8000) == 0) {
+      if ((((CHARCONTEXTINFO_s *)CInfo)[c].flags & 0x8000) == 0) {
         if (o->ref->flags4 & 0x20) {
           if (e->f108 == 0 || e->f10c == 0 || e->f110 == 0)
             return 0;
@@ -179,10 +176,6 @@ struct Zap4e0Char {
   char pad8[0x24 - 8];
   Zap4e0Game *game;
 };
-struct Zap4e0Model {
-  char pad0[0xc];
-  void **table;
-};
 struct Zap4e0Pad {
   nupad_s *pad;
 };
@@ -190,7 +183,7 @@ struct Zap4e0Obj {
   char pad0[8];
   u32 packet[1];
   char padc[0x50 - 0xc];
-  Zap4e0Model *model;
+  CHARACTERMODEL_s *model;
   Zap4e0Char *ch;
   char pad58[0x5a - 0x58];
   u16 angle;
@@ -313,7 +306,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
       }
     }
   after_event:
-    animation_end = NuAnimEndFrame(obj->model->table[obj->anim]);
+    animation_end = NuAnimEndFrame(obj->model->model_data_b[obj->anim]);
     lightning_start =
         AnimListFrame((CHARACTERMODEL_s *)obj->model, obj->anim, 1);
     if (lightning_start >= 1.0f && lightning_start < animation_end) {
@@ -386,7 +379,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
     if (obj->state != 0xff) {
       return;
     }
-    if (obj->model->table[0x3c] == 0) {
+    if (obj->model->model_data_b[0x3c] == 0) {
       return;
     }
     anim = 0x3c;
@@ -395,7 +388,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
     if (obj->b24d == 0 || ObjLandReady((GameObject_s *)obj) == 0) {
       return;
     }
-    table = obj->model->table;
+    table = obj->model->model_data_b;
     if (table[0x1a2] != 0) {
       anim = 0x1a2;
     } else {
@@ -427,7 +420,7 @@ void FUN_0042f4e0(Zap4e0Obj *obj, i32 unused, i32 pressed) {
           continue;
         }
         if ((obj->ch->flags4 & 0x40) == 0 || cand->ch->game->f22b != 1) {
-          if (Cheat_IsOn(&Cheat[40]) == 0 || cand->model->table[0x41] == 0) {
+          if (Cheat_IsOn(&Cheat[40]) == 0 || cand->model->model_data_b[0x41] == 0) {
             continue;
           }
         }
@@ -862,7 +855,7 @@ void ElectricShock_MoveCode(GameObject_s *go, int unused, int pressed) {
     if (obj->b24d != 0 && obj->padh->f28 == 0.0f &&
         obj->model->table[obj->weapon_anim] != 0) {
       if (obj->state == -1 ||
-          (((Unk0042f410Info *)CInfo)[obj->state].flags & 4) != 0) {
+          (((CHARCONTEXTINFO_s *)CInfo)[obj->state].flags & 4) != 0) {
         SlowWeaponIn((GameObject_s *)obj);
         return;
       }

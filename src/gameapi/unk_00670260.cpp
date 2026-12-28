@@ -337,25 +337,20 @@ i32 GizMiniCut_ActivateRev(GIZMO *gizmo, i32 value, i32 query);
 i32 minicut_gizmotype_id = -1;
 
 extern i32 MiniCutCam;
-struct MiniCutEntry {
-  char pad0[0x18];
-  u8 state;
-  char pad19[0x17];
-};
 struct MiniCutWorld {
   char pad0[0x5260];
-  MiniCutEntry *entries;
+  MINICUT_s *entries;
   char pad5264[4];
   i32 count;
 };
 
 // Empty hook: keeps cases 0 and 4 distinct until after the switch is lowered to
 // a jump table.
-static inline void MiniCut_Idle(MiniCutEntry *e) {}
+static inline void MiniCut_Idle(MINICUT_s *e) {}
 
 // FUNCTION: LEGOBATMAN 0x006709f0
 void MiniCut_UpdateStates(MiniCutWorld *world, void *, f32) {
-  MiniCutEntry *e = world->entries;
+  MINICUT_s *e = world->entries;
   if (e == 0) {
     return;
   }

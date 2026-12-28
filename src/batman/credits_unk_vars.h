@@ -6,7 +6,7 @@
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "../nu2api/nucore/common.h"
 
-struct Unk508840Entry;
+struct AIAREA_s;
 // GLOBAL: LEGOBATMAN 0x009ca160
 extern i32 g_unk009ca160[8];
 

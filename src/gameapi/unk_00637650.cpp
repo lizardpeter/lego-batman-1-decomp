@@ -56,6 +56,7 @@ void Unk_InlineUser_unk_00637650(f32 *v, f32 a, i32 i) {
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "../batman/worldinfo_unk.h"
 
 // TCS layout, from saga-pc legoapi/actions/character/tagging.h
 typedef struct tag_transfer_s { // size 0x38
@@ -117,10 +118,6 @@ struct TagWorldInner00637c00 {
   char pad68[0xd8 - 0x68];
   i8 b_d8;
 };
-struct TagWorld00637c00 {
-  char pad0[0x12c];
-  TagWorldInner00637c00 *p12c;
-};
 // GLOBAL: LEGOBATMAN 0x00acde98
 TagEntry00637c00 g_unk00acde98[8];
 i32 g_unk00ace068;
@@ -131,10 +128,6 @@ i32 (*g_unk00ace078)(void *obj);
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;
 
-struct Unk637a70Info {
-  i32 pad0[2];
-  u64 f8;
-};
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
 extern i32 g_unk0096058c;
@@ -185,7 +178,7 @@ i32 Tag_FindGameObject_TOGGLE(char *obj) {
         continue;
       if ((*(u8 *)(o + 0x9ed) & 2) || (*(u8 *)(o + 0x1414) & 0x10))
         continue;
-      if (((Unk637a70Info *)CInfo)[*(i8 *)(o + 0x9db)].f8 & 0x8800ULL)
+      if (((CHARCONTEXTINFO_s *)CInfo)[*(i8 *)(o + 0x9db)].flags & 0x8800ULL)
         continue;
       if (g_unk00ace06c > 0.0f) {
         f64 range = g_unk00ace06c;
@@ -228,7 +221,7 @@ char *Tag_FindGameObject_TRANSFER(char *me) {
         o != me && *(u8 *)(o + 0x257) == 0 && !(*(u8 *)(o + 0x9ed) & 2) &&
         (g_unk0096058c == -1 || *(i8 *)(o + 0x9db) != g_unk0096058c) &&
         (g_unk00960590 == -1 || *(i8 *)(o + 0x9db) != g_unk00960590) &&
-        !(((Unk637a70Info *)CInfo)[*(i8 *)(o + 0x9db)].f8 & 0x8800ULL) &&
+        !(((CHARCONTEXTINFO_s *)CInfo)[*(i8 *)(o + 0x9db)].flags & 0x8800ULL) &&
         !(*(u8 *)(o + 0x1414) & 0x10)) {
       NUVEC d;
       f32 dist = NuVecDistSqr((NUVEC *)(me + 0x5c), (NUVEC *)(o + 0x5c), &d);
@@ -262,7 +255,7 @@ char *Tag_FindGameObject_HUBTOGGLE(char *src) {
         o != src && *(u8 *)(o + 0x257) == 0 && !(*(u8 *)(o + 0x9ed) & 2) &&
         (g_unk0096058c == -1 || *(i8 *)(o + 0x9db) != g_unk0096058c) &&
         (g_unk00960590 == -1 || *(i8 *)(o + 0x9db) != g_unk00960590) &&
-        !(((Unk637a70Info *)CInfo)[*(i8 *)(o + 0x9db)].f8 & 0x8800ULL) &&
+        !(((CHARCONTEXTINFO_s *)CInfo)[*(i8 *)(o + 0x9db)].flags & 0x8800ULL) &&
         !(*(u8 *)(o + 0x1414) & 0x10) && Collection_Got(*(i16 *)(o + 0x15b0))) {
       NUVEC d;
       if (NuVecDistSqr((NUVEC *)(src + 0x5c), (NUVEC *)(o + 0x5c), &d) < 1.2f) {
@@ -290,8 +283,8 @@ void RegisterTakeOverObject(GameObject_s *obj_) {
   char *obj = (char *)obj_;
   if (!(*(u8 *)(*(char **)(*(char **)(obj + 0x54) + 0x24) + 0x13c) & 0x80) &&
       (*(u32 *)(obj + 0x1f8) & 0x4000) &&
-      !(((TagWorld00637c00 *)WORLD)->p12c->f64 & 0x100000)) {
-    i32 v = ((TagWorld00637c00 *)WORLD)->p12c->b_d8;
+      !(((WORLDINFO_s *)WORLD)->p12c->f64 & 0x100000)) {
+    i32 v = ((WORLDINFO_s *)WORLD)->p12c->b_d8;
     if (g_unk00ace068 < 8 && (*(u32 *)(obj + 0x1f8) & 0x400)) {
       i32 i;
       for (i = 0; i < g_unk00ace068; i++) {
@@ -349,7 +342,7 @@ void FUN_00637cf0(void) {
   if (netclient != 0) {
     return;
   }
-  level = ((TagWorld00637c00 *)WORLD)->p12c->b_d8;
+  level = ((WORLDINFO_s *)WORLD)->p12c->b_d8;
   for (index = 0; index < g_unk00ace068; ++index) {
     object = takeoverobjects[index].object;
     if (object == NULL) {
@@ -394,7 +387,7 @@ void TakeOverGameObject(GameObject_s *rider, GameObject_s *vehicle,
 void FUN_00637e50(i32 restore_progress) {
   if (netclient != 0)
     return;
-  i32 level = ((TagWorld00637c00 *)WORLD)->p12c->b_d8;
+  i32 level = ((WORLDINFO_s *)WORLD)->p12c->b_d8;
   TakeOver00637e50 *takeover = (TakeOver00637e50 *)g_unk00acde98;
   for (i32 i = 0; i < g_unk00ace068; ++i) {
     if (restore_progress != 0 || takeover[i].current_level != level)
@@ -497,23 +490,13 @@ i16 g_unk009619e8 = -1;
 
 extern i32 HIGHGAMEOBJECT;
 
-struct Unk006380a0Src {
-  char pad0[0x80];
-  f32 f80;
-  char pad84[4];
-  f32 f88;
-  char pad8c[0x17c - 0x8c];
-  f32 f17c;
-  char pad180[8];
-  f32 f188;
-};
 struct Unk006380a0Player {
   char pad0[0x24c];
   i8 b24c;
 };
 
 // FUNCTION: LEGOBATMAN 0x006380a0
-void FUN_006380a0(Unk006380a0Src *s, Unk006380a0Player *p) {
+void FUN_006380a0(GameObject_s *s, Unk006380a0Player *p) {
   if (g_unk00ace070 & 2) {
     if (p->b24c == 0 || p->b24c == 1) {
       Tag_Transfer[p->b24c].source = (GameObject_s *)s;
@@ -523,10 +506,10 @@ void FUN_006380a0(Unk006380a0Src *s, Unk006380a0Player *p) {
             (f32)((f64)qrand() * 1.5259021893143654e-05 * 0.4f + 0.4f);
         f32 r = Tag_Transfer[p->b24c].height_fraction[i];
         nuvec_s *pt = &Tag_Transfer[p->b24c].previous[i];
-        pt->x = s->f80;
-        pt->z = s->f88;
-        f32 a = s->f17c;
-        pt->y = a + (s->f188 - a) * r;
+        pt->x = s->v80.x;
+        pt->z = s->v80.z;
+        f32 a = s->collision_min.y;
+        pt->y = a + (s->collision_max.y - a) * r;
       }
     }
   }
@@ -755,12 +738,6 @@ struct Unk638900Tab {
   i32 present[20];
 };
 
-struct Unk638900World {
-  char pad0[0x130];
-  char *area;
-  char pad134[0x2b04 - 0x134];
-  char *items;
-};
 
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
@@ -783,7 +760,7 @@ struct CHARACTERDATA_s;
 // FUNCTION: LEGOBATMAN 0x00638900
 void FUN_00638900(char *o, i32 alpha) {
   ADDGAMEMSG msg;
-  Unk638900World *world = (Unk638900World *)WorldInfo_CurrentlyActive();
+  WORLDINFO_s *world = (WORLDINFO_s *)WorldInfo_CurrentlyActive();
   nuvec_s pos;
   f32 half;
   nuvec_s hi, lo;

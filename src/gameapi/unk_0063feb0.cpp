@@ -24,6 +24,7 @@
 #include "screen_unk_vars.h"
 #include "unk_00648950_api.h"
 #include "timer_unk.h"
+#include "../batman/batman_types.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad0bf0
 i32 g_unk00ad0bf0;
@@ -59,10 +60,6 @@ struct COLLECTION_s {     // size 0x18
   f32 unknown_14;         // 0x14
 };
 
-struct CollectEntry_s {
-  i16 id;
-  char pad2[0x1c - 2];
-};
 struct GCDataView_s {
   char pad0[0x13c];
   u32 f13c;
@@ -70,11 +67,11 @@ struct GCDataView_s {
   i16 s1c8;
   char pad1ca[0x240 - 0x1ca];
 };
-static CollectEntry_s *g_unk00ad0bf4;
+static COLLECTID *g_unk00ad0bf4;
 struct GAMECHARACTERDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x0063ff70
-i32 InCollectList_Index(i32 id, CollectEntry_s *list, i32 count) {
+i32 InCollectList_Index(i32 id, COLLECTID *list, i32 count) {
   if (id == -1)
     return -1;
   if (list && list != g_unk00ad0bf4) {
@@ -115,7 +112,7 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
 
   entry = (CollectCfg_s *)((buffer->addr + 3) & ~3u);
   buffer->void_ptr = entry;
-  g_unk00ad0bf4 = (CollectEntry_s *)entry;
+  g_unk00ad0bf4 = (COLLECTID *)entry;
   g_unk00ad0bf0 = 0;
   g_unk00ad0bf8 = 0;
 
@@ -208,7 +205,7 @@ void Collection_Configure(char *file, VARIPTR *buffer, VARIPTR *end) {
 }
 
 struct Unk640420View {
-  CollectEntry_s *list; // 0x00
+  COLLECTID *list; // 0x00
   u16 count_x;          // 0x04
   u16 count_y;          // 0x06
   void *p8;             // 0x08
@@ -353,10 +350,6 @@ struct Rec6 {
   u8 b4;
   char pad5;
 };
-struct CompletionView {
-  char pad0[2];
-  u8 b2;
-};
 // GLOBAL: LEGOBATMAN 0x00aca594
 extern AREASAVE_s *Game_AreaSave;
 struct STATUSCOLLECT_s;
@@ -366,7 +359,7 @@ extern SUPERCOUNTER *g_unk00ab096c;
 extern Rec6 *g_unk00ab09b0;
 extern i32 g_unk00ab09b4;
 
-static __forceinline i32 Collection_IsUnlocked(CollectEntry_s *list, i32 idx,
+static __forceinline i32 Collection_IsUnlocked(COLLECTID *list, i32 idx,
                                                i32 id) {
   i32 total;
   COLLECTID *e;
@@ -420,10 +413,10 @@ static __forceinline i32 Collection_IsUnlocked(CollectEntry_s *list, i32 idx,
     }
     return 1;
   case 10:
-    if (((CompletionView *)Game_CompletionSave) == 0) {
+    if (((STATUSCOLLECT_s *)Game_CompletionSave) == 0) {
       return 0;
     }
-    if ((u16)((CompletionView *)Game_CompletionSave)->b2 < e->gold_bricks) {
+    if ((u16)((STATUSCOLLECT_s *)Game_CompletionSave)->gold_bricks < e->gold_bricks) {
       return 0;
     }
     return 1;
@@ -439,7 +432,7 @@ static __forceinline i32 Collection_IsUnlocked(CollectEntry_s *list, i32 idx,
 COLLECTID *CollectIDUnlocked(i32 id) {
   i32 idx;
   i32 n;
-  CollectEntry_s *list;
+  COLLECTID *list;
   n = g_unk00ad0bf0;
   list = g_unk00ad0bf4;
   idx = InCollectList_Index(id, list, n);

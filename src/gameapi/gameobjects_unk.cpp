@@ -19,6 +19,7 @@
 #include "../nu2api/numath/numath_includes_api.h"
 #include "characters_unk_vars.h"
 #include "unk_0063feb0_api.h"
+#include "../batman/leveldata_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005c11b0
@@ -45,10 +46,6 @@ extern GameObject_s *Player[8];
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 
-struct RememberLevelData_s {
-  u8 pad0[0x64];
-  u32 flags; // 0x64
-};
 
 struct RememberCharData_s {
   u8 pad0[4];
@@ -103,7 +100,7 @@ void RememberPlayerIDs(i32 a, i32 b, i32 c) {
     return;
   }
   if (a == 0) {
-    u32 flags = ((RememberLevelData_s *)WORLD->current_level)->flags;
+    u32 flags = ((LEVELDATA_s *)WORLD->current_level)->flags;
     if (!(flags & 2) || (flags & 0x4e0)) {
       return;
     }

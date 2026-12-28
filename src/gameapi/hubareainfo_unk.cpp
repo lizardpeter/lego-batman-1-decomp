@@ -32,11 +32,6 @@ struct nugspline_s {
   nuvec_s *pts; // 0x08
 };
 
-// Raw view: only the area index is evidenced.
-struct HIAREADATA_s {
-  u8 pad00[0x84];
-  u8 index; // 0x84
-};
 
 // Raw view of LEVELDATA_s: only the episode is evidenced.
 struct HILEVELDATA_s {
@@ -46,6 +41,7 @@ struct HILEVELDATA_s {
 };
 
 #include "hubareainfo_unk_types.h"
+#include "area_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x00acb6e4
 HUBAREAINFO *g_unk00acb6e4;
@@ -92,7 +88,7 @@ void HubAreaInfo_Init(WORLDINFO_s *world) {
         if (e->camera_spline != NULL && e->camera_spline->len < 2)
           e->camera_spline = NULL;
       }
-      e->areadata = (HIAREADATA_s *)Area_FindByName(e->area, NULL);
+      e->areadata = (AREADATA_s *)Area_FindByName(e->area, NULL);
       if (e->special != NULL)
         NuSpecialFind(world->scn140, (nuhspecial_s *)e->sp_dummy, e->special,
                       1);
@@ -220,13 +216,6 @@ HUBEPISODEINFO *HubEpisodeInfo_FindNearestMapToPlayers(u32 players) {
   return best;
 }
 
-// Raw view of AREADATA_s (0xbc bytes, area_unk.cpp).
-struct HIADATA_s {
-  u8 pad00[0x60];
-  i16 levels[0xe]; // 0x60
-  u32 flags;       // 0x7c
-  u8 pad80[0xbc - 0x80];
-};
 // Raw view of LEVELDATA_s: only the area index is evidenced.
 struct HIDOORLEVEL_s {
   u8 pad00[0xab];
@@ -270,12 +259,12 @@ void Hub_ActivateDoorMenu(WORLDINFO_s *world, DOOR_s *door,
     *level = NULL;
     return;
   }
-  menu = (((HIADATA_s *)ADataList)[area].flags & 4) ? g_unk009630b4
+  menu = (((AREADATA_s *)ADataList)[area].flags & 4) ? g_unk009630b4
                                                     : g_unk009630b8;
   if (menu == -1)
     return;
   MakeMenuPacket();
-  hub_new_level = ((HIADATA_s *)ADataList)[area].levels[0];
+  hub_new_level = ((AREADATA_s *)ADataList)[area].levels[0];
   *level = NULL;
   hub_episode_time = 0.0f;
   hub_area_time = 0.0f;

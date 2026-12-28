@@ -12,6 +12,8 @@
 #include "../nu2api/nucore/nupad_gen_api.h"
 #include "terrain_unk_api.h"
 #include "utilities_unk_api.h"
+#include "../nu2api/nu3d/nuhspecial.h"
+#include "../batman/worldinfo_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00656750
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -25,22 +27,15 @@ void *Unk_00656770(i32 size, variptr_u *buf, variptr_u *buf_end) {
   return GameBufferAlloc(buf, buf_end, size);
 }
 
-struct Special00656990 {
-  u32 v[3];
-};
 
-struct World00656990 {
-  char pad0[0x140];
-  void *scn140;
-};
 
 struct SpecialList00656990 {
   char pad0[2];
   char count;
   char pad1[5];
-  Special00656990 specials[16];
+  nuhspecial_s specials[16];
 
-  void AddHidden(World00656990 *world, char *name);
+  void AddHidden(WORLDINFO_s *world, char *name);
 };
 
 struct List00656910 {
@@ -50,11 +45,11 @@ struct List00656910 {
   char count2;
   char count3;
   char pad4[4];
-  Special00656990 a[16];
+  nuhspecial_s a[16];
   struct {
     u8 b0;
     char pad1[7];
-    Special00656990 sp;
+    nuhspecial_s sp;
     char pad14[4];
   } b[16];
   char pad[0x3d0 - 0xc8 - 0x18 * 16];
@@ -87,7 +82,7 @@ extern numtl_s *g_unk029edb64;
 
 struct Entry00656a10 {
   void *id;
-  Special00656990 sp;
+  nuhspecial_s sp;
   u32 pad[2];
 };
 struct LightningManager {
@@ -109,7 +104,7 @@ struct LightningManager {
   NUMTL *m3dc; // 0x3dc
   NUMTL *m3e0; // 0x3e0
   void FUN_006567d0();
-  int Add(void *id, Special00656990 *sp);
+  int Add(void *id, nuhspecial_s *sp);
   int AddId(void *id);
 };
 
@@ -160,9 +155,9 @@ void List00656910::Reset() {
 }
 
 // FUNCTION: LEGOBATMAN 0x00656990
-void SpecialList00656990::AddHidden(World00656990 *world, char *name) {
+void SpecialList00656990::AddHidden(WORLDINFO_s *world, char *name) {
   if (count < 16) {
-    NuSpecialFind((nugscn_s *)world->scn140, (nuhspecial_s *)&specials[count],
+    NuSpecialFind((nugscn_s *)world->scn140_140, (nuhspecial_s *)&specials[count],
                   name, 0);
     NuSpecialSetVisibility(&specials[count], 0);
     count++;
@@ -208,7 +203,7 @@ int LightningManager::AddId(void *id) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00656a10
-int LightningManager::Add(void *id, Special00656990 *sp) {
+int LightningManager::Add(void *id, nuhspecial_s *sp) {
   if (b3 >= 32) {
     return 0;
   }
@@ -253,12 +248,12 @@ char *Pick00656a70::Pick() {
 struct Obj00656ab0Arg {
   u8 b0;
   char pad1[7];
-  Special00656990 sp;
+  nuhspecial_s sp;
 };
 
 struct Obj00656ab0 {
   char pad0[4];
-  Special00656990 *special;
+  nuhspecial_s *special;
   char pad8[0x3c8 - 8];
   f32 f3c8;
   f32 f3cc;
@@ -312,13 +307,13 @@ struct Obj00656ce0 {
   u8 flags;
   char pad2;
   char count;
-  Special00656990 *cur;
+  nuhspecial_s *cur;
   char pad8[0xc8 - 8];
   struct {
     u8 on;
     char pad1[3];
     i32 value;
-    Special00656990 sp;
+    nuhspecial_s sp;
     char pad14[4];
   } e[16];
   char pad248[0x3c8 - 0xc8 - 0x18 * 16];
@@ -378,10 +373,6 @@ struct World00656ce0List {
   World00656ce0Inner **items;
   i32 count;
 };
-struct World00656ce0 {
-  char pad0[0x2af0];
-  World00656ce0List *list;
-};
 
 // GLOBAL: LEGOBATMAN 0x009672e0
 u8 g_unk009672e0 = 40;
@@ -393,7 +384,7 @@ u8 g_unk009672e8 = 35;
 // FUNCTION: LEGOBATMAN 0x00656ce0
 void Obj00656ce0::Trigger() {
   World00656ce0List *list =
-      ((World00656ce0 *)WorldInfo_CurrentlyActive())->list;
+      ((WORLDINFO_s *)WorldInfo_CurrentlyActive())->list;
   if (list != 0) {
     i32 n = list->count;
     i32 i = 0;
@@ -465,7 +456,7 @@ void Obj00656ce0::Unk_00656db0() {
   }
   if (f3c8 > 0.0f) {
     if (f3c8 == f3cc) {
-      cur = (Special00656990 *)((Pick00656a70 *)this)->Pick();
+      cur = (nuhspecial_s *)((Pick00656a70 *)this)->Pick();
       if (cur != 0) {
         NuSpecialSetVisibility(cur, 1);
       }
@@ -514,7 +505,7 @@ void Unk_00657110(void) {
 void ParseHiddenSpecial(ParserView *parser) {
   if (NuFParGetWord((nufpar_s *)parser)) {
     ((WORLDINFO *)WorldInfo_CurrentlyLoading())
-        ->hidden->AddHidden((World00656990 *)WorldInfo_CurrentlyLoading(),
+        ->hidden->AddHidden((WORLDINFO_s *)WorldInfo_CurrentlyLoading(),
                             parser->name);
   }
 }

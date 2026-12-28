@@ -11,16 +11,10 @@
 struct AIPATH_s;
 #include "../gameapi/utilities_unk_api.h"
 #include "aiconditions_unk_api.h"
+#include "../gameapi/ai/aisys_unk.h"
 // FUNCTION: LEGOBATMAN 0x00511810
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 
-// AI locator: only the fields used here.
-struct Unk00511870Locator {
-  u8 pad0[0x10];
-  nuvec_s position; // 0x10
-  u8 pad1c[0x20 - 0x1c];
-  u8 path_info[1]; // 0x20
-};
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -29,14 +23,14 @@ struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3980
 extern GameObject_s *player;
 // GLOBAL: LEGOBATMAN 0x009cf568
-static Unk00511870Locator *g_unk009cf568;
+static AILOCATOR_s *g_unk009cf568;
 
 struct AILOCATOR_s *AIPathFindLocator(AISYS_s *sys, char *name);
 
 // FUNCTION: LEGOBATMAN 0x00511840
 void fairgroundBad_a_Init(WORLDINFO_s *world) {
   g_unk009cf568 =
-      (Unk00511870Locator *)AIPathFindLocator(world->aiSys2bf8, "Split_Party");
+      (AILOCATOR_s *)AIPathFindLocator(world->aiSys2bf8, "Split_Party");
 }
 
 // FUNCTION: LEGOBATMAN 0x00511870
@@ -73,7 +67,7 @@ void FUN_00511870(WORLDINFO_s *world) {
   g_unk009cf568->position.y =
       GameShadow(NULL, &g_unk009cf568->position, 0.2f, -1);
   AISysGetPathPos2((AISYS_s *)world->aiSys2bf8, &g_unk009cf568->position,
-                   (AIPATHINFO_s *)g_unk009cf568->path_info,
+                   (AIPATHINFO_s *)g_unk009cf568->path_info_20,
                    &g_unk009cf568->position, NULL, 0xff);
 }
 

@@ -9,8 +9,19 @@ struct nuspecial_s;
 struct NUDISPLAYSPECIAL;
 
 struct nuhspecial_s {
-  nugscn_s *scene;
-  nuspecial_s *special;
-  NUDISPLAYSPECIAL *display_special;
+  union {
+    struct {
+      nugscn_s *scene; // 0x0
+      nuspecial_s *special; // 0x4
+      NUDISPLAYSPECIAL *display_special; // 0x8
+    };
+    u32 v[3]; // 0x0
+    void *scene_0; // 0x0
+    struct {
+      u8 pad_0[0x4 - 0x0];
+      void *b; // 0x4
+      void *special_8; // 0x8
+    };
+  };
 };
 typedef struct nuhspecial_s NUHSPECIAL;

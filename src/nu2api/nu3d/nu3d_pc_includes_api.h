@@ -122,14 +122,14 @@ i32 __stdcall FUN_006e92e0(Unk006e94b0Arg *a);
 i32 __stdcall FUN_006e94b0(Unk006e94b0Arg *a);
 
 struct SCREENGRAB_TILE_PARAMS;
-struct SceNumtx;
+struct numtx_s;
 struct debris_info_s;
 struct nuhspecial_s;
 struct nuvec4_s;
 
 extern "C" void NuRndrSwapStreamBuffers(void);
 extern "C" void NuRndrStreamInit(i32 size, variptr_u *buffer);
-i32 Unk_ReturnOne_006ecb20(SceNumtx *);
+i32 Unk_ReturnOne_006ecb20(numtx_s *);
 void NuRndrStateInit006ecbd0(void);
 extern "C" void NuRndrFx(i32 paused, nuvec_s *);
 extern "C" void *NuRndrGobj(void *, numtx_s *);

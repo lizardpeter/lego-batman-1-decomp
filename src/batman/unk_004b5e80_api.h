@@ -7,7 +7,7 @@ struct GameObject_s;
 struct Unk4b5eb0View;
 struct Unk4b5ed0Obj;
 struct Unk4b5f50Obj;
-struct Unk4b6540Obj;
+struct GameObject_s;
 struct WORLDINFO_s;
 struct nuvec_s;
 

@@ -17,6 +17,8 @@
 #include "credits_unk_vars.h"
 #include "levels_unk_vars.h"
 #include "players_unk_api.h"
+#include "../gameapi/gizmo_unk.h"
+#include "../gameapi/gizobstacle_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00501900
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -37,10 +39,6 @@ struct Mid00501bd0 {
   char pad[0x24];
   Node00501bd0 *head;
 };
-struct Top00501bd0 {
-  char pad[0x34];
-  Mid00501bd0 *mid;
-};
 struct Obj00501bd0 {
   char pad[0x15b0];
   u16 key;
@@ -52,9 +50,6 @@ struct GIZOBSTACLE_s;
 struct Unk00501a40Obj {
   char pad[0xd8];
   void *f_d8;
-};
-struct Unk00501a40Gizmo {
-  void *first;
 };
 struct Unk00501a40World {
   char pad[0x2b0c];
@@ -76,18 +71,18 @@ void Cathedral_A_Reset(WORLDINFO_s *world) {
   NuSpecialFind((nugscn_s *)*(void **)((char *)world + 0x140), LevHSpecial,
                 "parallax", 0);
   NuSpecialSetVisibility(LevHSpecial, 0);
-  ((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[0] =
-      (Unk00501a40Gizmo *)GizmoFindByName(
+  ((GIZMO_s **)&g_unk009ca180.f_0_2)[0] =
+      (GIZMO_s *)GizmoFindByName(
           (GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
           blowup_gizmotype_id, "Police_van31");
-  ((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[1] =
-      (Unk00501a40Gizmo *)GizmoFindByName(
+  ((GIZMO_s **)&g_unk009ca180.f_0_2)[1] =
+      (GIZMO_s *)GizmoFindByName(
           (GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
           blowup_gizmotype_id, "Police_van32");
   for (i32 i = 0; i < 2; i++) {
-    if (((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i] != 0) {
+    if (((GIZMO_s **)&g_unk009ca180.f_0_2)[i] != 0) {
       GizmoActivate((GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
-                    (GIZMO_s *)((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i],
+                    (GIZMO_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i],
                     0, 1);
     }
   }
@@ -103,14 +98,14 @@ void Unk00501a40(Unk00501a40Obj *obj, i32) {
   if (v == 0)
     return;
   for (i32 i = 0; i < 2; i++) {
-    if (((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i] != 0 &&
-        ((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i]->first == v) {
+    if (((GIZMO_s **)&g_unk009ca180.f_0_2)[i] != 0 &&
+        ((GIZMO_s **)&g_unk009ca180.f_0_2)[i]->object == v) {
       GizmoActivate((GIZMOSYS_s *)((Unk00501a40World *)WORLD)->gizmoSys,
-                    (GIZMO_s *)((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i],
+                    (GIZMO_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i],
                     1, 1);
       GizmoBlowupBlowup(
-          (GIZMOBLOWUP_s *)((Unk00501a40Gizmo **)&g_unk009ca180.f_0_2)[i]
-              ->first,
+          (GIZMOBLOWUP_s *)((GIZMO_s **)&g_unk009ca180.f_0_2)[i]
+              ->object,
           1, -1, 1, 0, 1);
       if (g_unk009c9fd0.f_0_2[i] != 0) {
         KillParts((GameObject_s *)g_unk009c9fd0.f_0_2[i], -1, -1, 1, 0.0f, 0, 0,
@@ -151,11 +146,11 @@ void Cathedral_C_Reset(WORLDINFO_s *world) {
 
 // FUNCTION: LEGOBATMAN 0x00501bd0
 void FUN_00501bd0(Obj00501bd0 *obj, i32 *out, i32 *count) {
-  Top00501bd0 *t;
+  GIZOBSTACLE_s *t;
   if (obj->key == dat_009363e4) {
-    t = ((Top00501bd0 *)g_fa0.f_0[0]);
+    t = ((GIZOBSTACLE_s *)g_fa0.f_0[0]);
   } else if (obj->key == g_unk00936498) {
-    t = ((Top00501bd0 *)g_fa0.f_0[1]);
+    t = ((GIZOBSTACLE_s *)g_fa0.f_0[1]);
   } else {
     return;
   }
@@ -183,6 +178,7 @@ void FUN_00501bd0(Obj00501bd0 *obj, i32 *out, i32 *count) {
 // of four anchor points, with camera shake and a laser beam in between.
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "../gameapi/gameobject_unk.h"
 struct Unk00501c60State {
   char pad0[0x68];
   u8 state;
@@ -210,10 +206,6 @@ struct Unk00501c60ObjData {
 struct Unk00501c60Obj {
   char pad0[0xd0];
   Unk00501c60ObjData *data;
-};
-struct Unk00501c60Player {
-  char pad0[0x19c];
-  nuvec_s v19c;
 };
 // GLOBAL: LEGOBATMAN 0x00945394
 nuvec_s g_unk00945394[4] = {{-1.3f, 1.6f, 6.4f},
@@ -460,9 +452,9 @@ i32 Action_JokerCopter_CathC(void *sys, Unk00501c60State *s,
       }
     }
   }
-  nuvec_s *pv = (((Unk00501c60Player *)player2) != 0 && s->flip != 0)
-                    ? &((Unk00501c60Player *)player2)->v19c
-                    : &((Unk00501c60Player *)player)->v19c;
+  nuvec_s *pv = (((GameObject_s *)player2) != 0 && s->flip != 0)
+                    ? &((GameObject_s *)player2)->lower_position
+                    : &((GameObject_s *)player)->lower_position;
   t = g_unk009453dc * FRAMETIME;
   s->pos78.x = SeekLinearF(s->pos78.x, pv->x, t);
   s->pos78.y = pv->y;

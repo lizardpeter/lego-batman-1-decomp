@@ -4504,7 +4504,7 @@ i32 Customiser_GetSlotState_00610300(i32 i);
 struct Unk631c30Obj;
 i32 GetUnk0093618c(void);
 void Hint_SetComplete(i32 id);
-struct CollectEntry_s;
+struct COLLECTID;
 i32 AreaFromMiniKitID(i32 minikitId);
 void RememberPlayerIDs(i32 a, i32 b, i32 c);
 struct GAMECHARACTERDATA_s;
@@ -5267,7 +5267,7 @@ extern STATUSCOLLECT_s *Game_CompletionSave;
 i32 g_unk00ab39c0;
 
 // The two customisable character ids (saga CharacterCustomiser).
-struct CharPlayerView;
+struct CustomiserData;
 
 // saga misc/supportall.cpp body (player, 100% flag, customiser ids) behind
 // one more Batman global; Mac file order puts SuperWeirdo here.

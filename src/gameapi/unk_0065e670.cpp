@@ -96,12 +96,19 @@ union variptr_u;
 struct nugscn_s;
 struct nuhspecial_s;
 
+struct Unk0065ecb0Slot;
 struct WORLDINFO_s {
-  char pad0[0x140];
-  nugscn_s *scene;
-  char pad144[0x481c - 0x144];
-  SpecialObj0065e720 *splines;
-  i32 spline_count;
+  char pad0[0x140]; // 0x0
+  union {
+    nugscn_s *scene; // 0x140
+    void *scene_140; // 0x140
+  };
+  u8 pad_144[0x481c - 0x144];
+  union {
+    SpecialObj0065e720 *splines; // 0x481c
+    Unk0065ecb0Slot *slots; // 0x481c
+  };
+  i32 spline_count; // 0x4820
 };
 
 extern "C" void EdFileSetMedia(i32 media);
@@ -258,21 +265,14 @@ struct Unk0065ecb0Slot {
   char pad4[0x14];
 };
 
-struct Unk0065ecb0Owner {
-  char pad0[0x140];
-  void *scene;
-  char pad144[0x4818 - 0x144 + 4];
-  Unk0065ecb0Slot *slots;
-  i32 slot_count;
-};
 
 // FUNCTION: LEGOBATMAN 0x0065ecb0
 void *edSpline_SplineFind(WORLDINFO_s *owner_, char *name) {
-  Unk0065ecb0Owner *owner = (Unk0065ecb0Owner *)owner_;
-  void *scene = owner->scene;
+  WORLDINFO_s *owner = (WORLDINFO_s *)owner_;
+  void *scene = owner->scene_140;
   i32 i;
   if (owner->slots != 0) {
-    for (i = 0; i < owner->slot_count; i++) {
+    for (i = 0; i < owner->spline_count; i++) {
       if (NuStrICmp(owner->slots[i].item->name, name) == 0) {
         return owner->slots[i].item;
       }

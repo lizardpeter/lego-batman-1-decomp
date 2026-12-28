@@ -147,27 +147,34 @@ typedef struct AIPATHINFO_s {
   u32 unk_0x18; // Batman only: copied as 7 dwords (rep movsd), role unknown
 } AIPATHINFO;
 
+struct Unk508840Table;
 struct AIAREA_s {        // size 0x40
-  char name[0x10];       // 0x00
-  nuvec_s position;      // 0x10
-  f32 half_width;        // 0x1c
-  f32 height;            // 0x20
-  f32 half_depth;        // 0x24
-  i16 rotation;          // 0x28
-  u8 unknown_2a;         // 0x2a
-  u8 game_flags;         // 0x2b
-  u8 pad2c[0x38 - 0x2c]; // 0x2c
-  AISYS_s *system;       // 0x38
-  u8 pad3c[4];           // 0x3c
+  char name[0x10]; // 0x0
+  nuvec_s position; // 0x10
+  f32 half_width; // 0x1c
+  f32 height; // 0x20
+  f32 half_depth; // 0x24
+  i16 rotation; // 0x28
+  u8 pad_2a[0x2b - 0x2a];
+  u8 game_flags; // 0x2b
+  u8 pad_2c[0x38 - 0x2c];
+  union {
+    AISYS_s *system; // 0x38
+    Unk508840Table *f38; // 0x38
+  };
+  u8 pad_3c[0x40 - 0x3c];
 };
 
 struct AILOCATOR_s {    // size 0x44
-  char name[0x10];      // 0x00
-  nuvec_s position;     // 0x10
-  i32 rotation;         // 0x1c
-  AIPATHINFO path_info; // 0x20
-  i32 rotation_offset;  // 0x3c
-  u8 pad40[4];          // 0x40
+  char name[0x10]; // 0x0
+  nuvec_s position; // 0x10
+  i32 rotation; // 0x1c
+  union {
+    AIPATHINFO path_info; // 0x20
+    u8 path_info_20[1]; // 0x20
+  };
+  i32 rotation_offset; // 0x3c
+  u8 pad_40[0x44 - 0x40];
 };
 
 struct AILOCATORSET_s { // size 0x1c

@@ -183,10 +183,6 @@ i32 List00430f60Add(List00430f60 *l, Src00430f60 *src) {
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
 #include "../nu2api/numath/nuvec.h"
-struct World00430ff0 {
-  char pad0[0x13c];
-  void *debris;
-};
 
 // FUNCTION: LEGOBATMAN 0x00430ff0
 void FUN_00430ff0(List00430f60 *l, f32 dt) {
@@ -207,7 +203,7 @@ void FUN_00430ff0(List00430f60 *l, f32 dt) {
           m = *(numtx_s *)p;
           NuMtxPreRotateZ(&m, 0x4000);
           NuMtxTranslate(&m, &v);
-          AddPartDebris((partdebrissys_s *)((World00430ff0 *)WORLD)->debris, 3,
+          AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris, 3,
                         (nuvec_s *)&m.m30);
           v.x = 1.0f;
           v.y = 0.175f;
@@ -216,7 +212,7 @@ void FUN_00430ff0(List00430f60 *l, f32 dt) {
           m = *(numtx_s *)p;
           NuMtxPreRotateZ(&m, -0x4000);
           NuMtxTranslate(&m, &v);
-          AddPartDebris((partdebrissys_s *)((World00430ff0 *)WORLD)->debris, 3,
+          AddPartDebris((partdebrissys_s *)((WORLDINFO_s *)WORLD)->part_debris, 3,
                         (nuvec_s *)&m.m30);
         }
       }
@@ -300,13 +296,13 @@ void FUN_00431190(List00430f60 *l) {
         NuMtxPreRotateZ(&m, ang);
         NuMtxTranslate(&m, &v);
         NuSpecialDrawAt(
-            (nuhspecial_s *)(((World00431190 *)((World00430ff0 *)WORLD))
+            (nuhspecial_s *)(((World00431190 *)((WORLDINFO_s *)WORLD))
                                  ->special +
                              0x450),
             &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((World00431190 *)((World00430ff0 *)WORLD))->fx->eff->effect,
+              ((World00431190 *)((WORLDINFO_s *)WORLD))->fx->eff->effect,
               (nuvec_s *)&m.m30, 0x43, FRAMETIME, 0, 0, 0);
         }
         v.x = b;
@@ -317,13 +313,13 @@ void FUN_00431190(List00430f60 *l) {
         NuMtxPreRotateZ(&m, -ang);
         NuMtxTranslate(&m, &v);
         NuSpecialDrawAt(
-            (nuhspecial_s *)(((World00431190 *)((World00430ff0 *)WORLD))
+            (nuhspecial_s *)(((World00431190 *)((WORLDINFO_s *)WORLD))
                                  ->special +
                              0x460),
             &m);
         if (fin) {
           AddVariableShotDebrisEffectTimed1(
-              ((World00431190 *)((World00430ff0 *)WORLD))->fx->eff->effect,
+              ((World00431190 *)((WORLDINFO_s *)WORLD))->fx->eff->effect,
               (nuvec_s *)&m.m30, 0x43, FRAMETIME, 0, 0, 0);
         }
         if (sfx) {
@@ -380,7 +376,7 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
   }
   f32 *pos = (f32 *)(obj + 0x80);
   AddVariableShotDebrisEffectTimed1(
-      *(i32 *)(*(char **)(*(char **)((char *)((World00430ff0 *)WORLD) + 0x138) +
+      *(i32 *)(*(char **)(*(char **)((char *)((WORLDINFO_s *)WORLD) + 0x138) +
                           8) +
                0x640),
       (nuvec_s *)pos, 0x39, FRAMETIME, 0, 0, 0);
@@ -389,10 +385,10 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
       obj[0x9db] = (char)0xff;
     *(u32 *)(obj + 0x1418) &= 0xffffbfff;
     List00430f60Add(
-        (List00430f60 *)*(i32 *)((char *)((World00430ff0 *)WORLD) + 0x5300),
+        (List00430f60 *)*(i32 *)((char *)((WORLDINFO_s *)WORLD) + 0x5300),
         (Src00430f60 *)(obj + 0xb8));
     AddVariableShotDebrisEffectTimed1(
-        *(i32 *)(*(char **)(*(char **)((char *)((World00430ff0 *)WORLD) +
+        *(i32 *)(*(char **)(*(char **)((char *)((WORLDINFO_s *)WORLD) +
                                        0x138) +
                             8) +
                  0x62c),

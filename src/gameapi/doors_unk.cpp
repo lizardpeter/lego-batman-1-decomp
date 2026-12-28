@@ -600,7 +600,7 @@ struct AREADATA_s {
 // Per-player state at 0x00ab3661, stride 0x14.
 struct AISYS_s;
 struct GAMECAMERA_s;
-struct Unk5f8e80View;
+struct GameObject_s;
 
 typedef void (*DoorCallback)(WORLDINFO_s *world, DOOR_s *door);
 

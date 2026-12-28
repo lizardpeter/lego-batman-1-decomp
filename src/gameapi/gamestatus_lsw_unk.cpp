@@ -673,7 +673,7 @@ struct StatusCollect64d2c0 {
 };
 struct MISSIONSYS;
 typedef struct MISSIONDATA_s MISSIONDATA;
-struct AreaList00648de0;
+struct EpLevelEntry;
 struct Unk00648d80Obj;
 void FUN_00647f80(i32 idx);
 void FUN_005fcbd0(i32 v);
@@ -1177,7 +1177,7 @@ void FUN_0064d2c0(void *world) {
         gold = Unk_AddBrickEntry((char *)p, *g_unk00a95838);
       }
       if (p->episode != 0 &&
-          Episode_CountOpenAreas((AreaList00648de0 *)p->episode, 0) != 0) {
+          Episode_CountOpenAreas((EpLevelEntry *)p->episode, 0) != 0) {
         completed_episode = p->area->episode_index;
       }
       if (p->area_callback != 0) {
@@ -1533,7 +1533,7 @@ i16 g_unk00ad1260[8];
 // GLOBAL: LEGOBATMAN 0x00ad0bd8
 Unk_00ad0bd8_s g_unk00ad0bd8;
 extern i32 g_unk00ab08d0;
-struct CollectEntry_s;
+struct COLLECTID;
 
 struct StatusLighting64 {
   char pad0[0xb0];
@@ -1699,7 +1699,7 @@ int FUN_0064f380(u8 *p) {
         if (Game_CharacterSave == 0 || (Game_CharacterSave[id] & 1) == 0 ||
             EpisodeObjMatchesFirst((EpisodeCheckObj *)p) != 0) {
           i32 idx = InCollectList_Index(
-              id, (CollectEntry_s *)g_unk00ad0bd8.f_0_2, g_unk00ad0bd8.f_6);
+              id, (COLLECTID *)g_unk00ad0bd8.f_0_2, g_unk00ad0bd8.f_6);
           if (idx != -1) {
             u8 *fl = (u8 *)g_unk00ad0bd8.f_0_2 + idx * 28 + 8;
             if ((*fl & 2) == 0) {

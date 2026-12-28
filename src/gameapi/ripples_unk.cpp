@@ -555,7 +555,7 @@ int NuAToI(const char *s);
 // WORLDINFO +0x53b4
 class LightningManager {
 public:
-  i32 Add(void *frame, struct Special00656990 *special);
+  i32 Add(void *frame, struct nuhspecial_s *special);
   LightningManager();
   void FUN_006567d0();
   static void Lightning_Configure(WORLDINFO_s *world, char *buffer);
@@ -586,7 +586,7 @@ void LMC_AddCutSceneStrike(NUFPAR *parser) {
   if (frame != -1) {
     if (special_name != NULL) {
       NuSpecialFind(world->scn140, &special, special_name, 0);
-      LM_OF(world)->Add((void *)frame, (Special00656990 *)&special);
+      LM_OF(world)->Add((void *)frame, (nuhspecial_s *)&special);
       return;
     }
     LightningManager *lm = LM_OF(world);

@@ -37,6 +37,7 @@
 #include "unk_00415b90_api.h"
 #include "unk_004395a0_api.h"
 #include "unk_00501900_api.h"
+#include "../gameapi/addpart_unk.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x004f9c20
@@ -213,10 +214,6 @@ i32 RotDiff(u16 current, u16 target);
 
 struct CHEAT_s;
 
-struct WorldInfoView {
-  char pad0[0x12c];
-  i32 f12c;
-};
 // FUNCTION: LEGOBATMAN 0x004fa2b0
 void PartKill_ThermalDetonator(PART_s *obj_, i32 arg) {
   u8 *obj = (u8 *)obj_;
@@ -240,42 +237,12 @@ void PartKill_ThermalDetonator(PART_s *obj_, i32 arg) {
         }
       }
     }
-    if (((WorldInfoView *)WORLD)->f12c == g_unk009ca868) {
+    if (((WORLDINFO_s *)WORLD)->f12c_12c == g_unk009ca868) {
       Unk00501a40((Unk00501a40Obj *)obj, arg);
     }
   }
 }
 
-struct TdAddPart {
-  numtx_s *matrix;
-  u32 pad4;
-  nuvec_s *velocity;
-  GameObject_s *owner;
-  void *target;
-  f32 start_radius;
-  f32 end_radius;
-  f32 gravity;
-  u32 pad20;
-  nuhspecial_s *special;
-  u32 pad28;
-  u32 flags;
-  u32 pad30[3];
-  void (*impact_fn)(PART_s *);
-  void (*collide)(PART_s *);
-  void (*kill_fn)(PART_s *, i32);
-  u32 pad48[2];
-  void (*stop_fn)(PART_s *);
-  u32 pad54;
-  i32 (*draw_fn)(PART_s *);
-  u32 pad5c[(0x9c - 0x5c) / 4];
-  f32 time_step;
-  u32 pada0[(0xb4 - 0xa0) / 4];
-  f32 fade_time;
-  u32 padb8[(0xd4 - 0xb8) / 4];
-  u8 flicker;
-  u8 padd5;
-  u16 padd6;
-};
 struct ADDPART_s;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
@@ -294,7 +261,7 @@ void FUN_004fa390(GameObject_s *object) {
   nuvec_s origin;
   nuvec_s centre;
   nuvec_s velocity;
-  TdAddPart params = (*(TdAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
+  AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
   numtx_s matrix;
   void *target = NULL;
   i32 locator;
@@ -379,12 +346,12 @@ done:
   params.fade_time = 10.0f;
   params.owner = object;
   params.target = target;
-  params.flicker = 1;
+  params.flicker_flags = 1;
   params.stop_fn = PartStop_Flickerer;
   params.draw_fn = PartDraw_ThermalDetonator;
   params.impact_fn = PartImpact_ThermalDetonator;
   params.kill_fn = (void (*)(PART_s *, i32))PartKill_ThermalDetonator;
-  params.collide = PartCollide_3D;
+  params.collision_fn = PartCollide_3D;
   part = AddPart((AddPartParams *)&params);
   if (part != NULL) {
     TAT(part, 0x228, u32) = ObjHitObj_Flags(object);
@@ -409,7 +376,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
   f32 speed;
   f32 cur;
   f32 hi;
-  TdAddPart params = (*(TdAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
+  AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   i32 blocked;
@@ -502,12 +469,12 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
     params.flags = 0x390;
     params.fade_time = 10.0f;
     params.owner = object;
-    params.flicker = 1;
+    params.flicker_flags = 1;
     params.stop_fn = PartStop_Flickerer;
     params.draw_fn = PartDraw_ThermalDetonator;
     params.impact_fn = PartImpact_ThermalDetonator;
     params.kill_fn = (void (*)(PART_s *, i32))PartKill_ThermalDetonator;
-    params.collide = PartCollide_3D;
+    params.collision_fn = PartCollide_3D;
     part = AddPart((AddPartParams *)&params);
     if (part != NULL) {
       TAT(part, 0x228, u32) = ObjHitObj_Flags(object);
@@ -529,7 +496,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
   nuvec_s movement;
   nuvec_s origin;
   nuvec_s centre;
-  TdAddPart params = (*(TdAddPart *)&(*(ADDPART_s *)&g_unk0095e070));
+  AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   PART_s *part;
@@ -565,12 +532,12 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
   params.flags = 0x08000292;
   params.fade_time = 10.0f;
   params.owner = object;
-  params.flicker = 1;
+  params.flicker_flags = 1;
   params.stop_fn = PartStop_Flickerer;
   params.draw_fn = PartDraw_ThermalDetonator;
   params.impact_fn = PartImpact_ThermalDetonator;
   params.kill_fn = (void (*)(PART_s *, i32))PartKill_ThermalDetonator;
-  params.collide = PartCollide_3D;
+  params.collision_fn = PartCollide_3D;
   part = AddPart((AddPartParams *)&params);
   if (part != NULL) {
     TAT(part, 0x228, u32) = ObjHitObj_Flags(object);

@@ -51,14 +51,14 @@ typedef struct PC_VIEWPORT { // size 0x18
 } PC_VIEWPORT;
 
 struct Unk693340Desc;
-struct Unk693340Mtl;
+struct numtl_s;
 struct ShaderMtlDescFilter {
   union {
     Unk693340Desc *desc; // 0x0
     i32 p0;              // 0x0
   };
   union {
-    Unk693340Mtl *mtl; // 0x4
+    numtl_s *mtl; // 0x4
     i32 p1;            // 0x4
   };
   i32 f8; // 0x8

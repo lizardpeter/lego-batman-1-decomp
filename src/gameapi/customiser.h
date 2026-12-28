@@ -32,10 +32,17 @@ enum MenuItemType {
 
 // What Configure reads; only what the methods of CustomiserInternal use.
 struct CustomiserData {
-  char pad0[0x2c];
+  u8 pad_0[0x2c - 0x0];
   void *pieces[11]; // 0x2c, by set
-  i32 counts[11];   // 0x58
-  i16 ids[2];       // 0x84, the two characters
+  i32 counts[11]; // 0x58
+  union {
+    i16 ids[2]; // 0x84, the two characters
+    i16 a; // 0x84
+    struct {
+      u8 pad_84[0x86 - 0x84];
+      i16 b; // 0x86
+    };
+  };
 };
 
 struct CustomPieceAnim;

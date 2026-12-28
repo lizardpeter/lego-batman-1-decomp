@@ -597,9 +597,9 @@ void legoSetMusicVolume(float v);
 void MusicClearAll(void);
 void FUN_0055acd0(void);
 void FinishLoop(i32 frames);
-struct Unk5a08a0Obj;
+struct LEVELDATA_s;
 struct Unk5a0960Flag;
-void FUN_005a0960(Unk5a08a0Obj *o, i32 same, Unk5a0960Flag *f, i32 flag);
+void FUN_005a0960(LEVELDATA_s *o, i32 same, Unk5a0960Flag *f, i32 flag);
 void BackupMenu(void);
 // GLOBAL: LEGOBATMAN 0x009cae68
 i32 g_unk009cae68;
@@ -698,7 +698,7 @@ static i32 FUN_004b2a10(MENU *menu) {
         g_unk009cace4 = 0.5f;
         if (g_unk00a28b4c == 0 && NOMUSIC == 0) {
           music_man.StopAll(0);
-          FUN_005a0960(*(Unk5a08a0Obj **)(((char *)WORLD) + 0x12c), 0,
+          FUN_005a0960(*(LEVELDATA_s **)(((char *)WORLD) + 0x12c), 0,
                        (Unk5a0960Flag *)(((char *)Game_) + 4), 0);
         }
       }

@@ -915,7 +915,7 @@ static void Hub_MakeFreePlayList(i32 first_model, i32 second_model) {
            0x4000000) == 0 ||
           InCollectList_Index(
               model,
-              (CollectEntry_s *)(*(HubCollectionView *)&(
+              (COLLECTID *)(*(HubCollectionView *)&(
                                      *(COLLECTION_s *)&g_unk009c591c))
                   .list,
               (*(HubCollectionView *)&(*(COLLECTION_s *)&g_unk009c591c))
@@ -1088,7 +1088,7 @@ void Unk_00494f30(void) {
       g_unk009c90a0 = 0.0f;
       for (player = 0; player < 2; ++player) {
         g_unk009c9174[player] = InCollectList_Index(
-            HubFreePlayModel.f_0[player], (CollectEntry_s *)collection->list,
+            HubFreePlayModel.f_0[player], (COLLECTID *)collection->list,
             collection->count);
         if (g_unk009c9174[player] == -1) {
           g_unk009c9174[player] = player;
@@ -1548,7 +1548,7 @@ static void HubDrawIconCursors(HubCursorCollection *collection,
   for (i32 player = 1; player >= 0; --player) {
     const i32 wibble = player << 1;
     i32 model = HubFreePlayModel.f_0[player];
-    i32 index = InCollectList_Index(model, (CollectEntry_s *)collection->list,
+    i32 index = InCollectList_Index(model, (COLLECTID *)collection->list,
                                     collection->count);
     if (index == -1) {
       continue;
@@ -4335,7 +4335,7 @@ void HubDrawFreePlaySelect(void) {
         frame = 0x84;
       } else {
         const i32 index = InCollectList_Index(
-            model, (CollectEntry_s *)collection->list, collection->count);
+            model, (COLLECTID *)collection->list, collection->count);
         if (index == -1) {
           continue;
         }
@@ -5596,7 +5596,7 @@ struct HubUpdateEpisode {
   u8 pad4[0x14 - 4];
   u8 b14; // 0x14
   u8 pad15[0x18 - 0x15];
-  struct AreaList00648de0 *areas; // 0x18
+  struct EpLevelEntry *areas; // 0x18
   HubResetGizRef *gizmo;          // 0x1c
   nuhspecial_s special;           // 0x20
   u8 pad2c[0x3c - 0x2c];

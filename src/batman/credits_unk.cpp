@@ -4106,7 +4106,7 @@ struct Unk00ad2a50 {
   virtual void v24();
   virtual void v28(i32 a);
 };
-struct Unk5a08a0Obj;
+struct LEVELDATA_s;
 struct Unk5a0960Flag;
 struct OPTIONSSAVE_s;
 struct AreaExtraModel;
@@ -4293,7 +4293,7 @@ void FindSpecialSlots(void);
 void FUN_004f4720(f32 t, f32 p);
 void FUN_004f4e40(void);
 void Unk_005a0e30(void);
-void FUN_005a0960(Unk5a08a0Obj *o, i32 same, Unk5a0960Flag *f, i32 flag);
+void FUN_005a0960(LEVELDATA_s *o, i32 same, Unk5a0960Flag *f, i32 flag);
 extern "C" void NuIsRenderingPossible();
 void ReadPads(void);
 void legoSetMusicVolume(float v);
@@ -4597,7 +4597,7 @@ void FUN_004ac000(void) {
                    (void *)((i32)NewLData) == ((void *)TITLES_LDATA))) ||
                  (((void *)CREDITS_LDATA) != 0 &&
                   g_unk00aca8c4 == LEV((void *)CREDITS_LDATA)->index))) {
-      FUN_005a0960((Unk5a08a0Obj *)((void *)TITLES_LDATA), 0,
+      FUN_005a0960((LEVELDATA_s *)((void *)TITLES_LDATA), 0,
                    (Unk5a0960Flag *)(((char *)Game_) + 4), 1);
     }
     music_man.SetFader(1.0f, 0.25f);

@@ -93,6 +93,7 @@ extern i32 techno_gizmotype_id;
 
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "../gameapi/gameobject_unk.h"
 struct GameObject_s;
 struct GIZMO_s;
 struct AISYS_s;
@@ -357,34 +358,10 @@ extern i32 g_unk009604e8;
 // GLOBAL: LEGOBATMAN 0x00960558
 extern i32 LEGOCONTEXT_TECHNO;
 
-struct Object00409a20 { // size 0x1648
-  u8 pad0[0x1fc];
-  u32 flags_1fc; // 0x1fc
-  u8 pad200[0x257 - 0x200];
-  u8 dead; // 0x257
-  u8 pad258[0x3c0 - 0x258];
-  u64 route_mask; // 0x3c0
-  u8 pad3c8[0x3dc - 0x3c8];
-  nuvec_s terrain_origin; // 0x3dc
-  u8 pad3e8[0x48c - 0x3e8];
-  u32 capabilities; // 0x48c
-  u8 pad490[0x9bc - 0x490];
-  void *grapple; // 0x9bc
-  u8 pad9c0[0x9db - 0x9c0];
-  i8 character_context; // 0x9db
-  u8 pad9dc[0x1408 - 0x9dc];
-  u32 ignore_trigger_sets; // 0x1408
-  u32 flags_140c;          // 0x140c
-  u32 flags_1410;          // 0x1410
-  u32 flags_1414;          // 0x1414
-  u8 pad1418[0x1628 - 0x1418];
-  struct TriggerSet00409a20 *active_trigger_set; // 0x1628
-  u8 pad162c[0x1648 - 0x162c];
-};
 struct Obstacle00409a20 {
   u8 pad0[0x34];
   AnimSet004098e0 *anim_set;         // 0x34
-  Object00409a20 *triggering_object; // 0x38
+  GameObject_s *triggering_object; // 0x38
   u8 pad3c[0xc8 - 0x3c];
   u32 progress_flags; // 0xc8
 };
@@ -402,7 +379,7 @@ struct Spinner00409a20 {
 };
 struct Techno00409a20 {
   u8 pad0[0x70];
-  Object00409a20 *user; // 0x70
+  GameObject_s *user; // 0x70
 };
 struct Gizmo00409a20 {
   union {
@@ -478,8 +455,8 @@ void FUN_00409a20(char *sys) {
   i32 player_count;
   i32 count;
   i8 assigned;
-  Object00409a20 *object;
-  if (system == 0 || ((Object00409a20 *)player) == 0) {
+  GameObject_s *object;
+  if (system == 0 || ((GameObject_s *)player) == 0) {
     return;
   }
   set = system->sets;
@@ -499,21 +476,21 @@ void FUN_00409a20(char *sys) {
       if (set->gizmos[index] != 0) {
         if (set->gizmos[index]->type_id == lever_gizmotype_id) {
           LEVER_s *lever = (LEVER_s *)set->gizmos[index]->object;
-          if (((Object00409a20 *)player)->character_context == 0x4a &&
-              ((Object00409a20 *)player)->grapple == lever) {
+          if (((GameObject_s *)player)->context_id == 0x4a &&
+              ((GameObject_s *)player)->grapple == lever) {
             set->occupied |= 1 << index;
-          } else if (((Object00409a20 *)player2) != 0 &&
-                     (((Object00409a20 *)player2)->character_context == 0x4a &&
-                      ((Object00409a20 *)player2)->grapple == lever)) {
+          } else if (((GameObject_s *)player2) != 0 &&
+                     (((GameObject_s *)player2)->context_id == 0x4a &&
+                      ((GameObject_s *)player2)->grapple == lever)) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0 &&
                      !Lever_BeingPulled(lever)) {
             set->occupied &= ~(1 << index);
           }
           if (Lever_BeingPulled(lever) && set->trigger_indices[index] != -1) {
-            object = &((Object00409a20 *)Obj)[set->trigger_indices[index]];
-            if ((object->flags_1fc & 1) == 0 ||
-                (object->flags_1fc & 0x1000) == 0 ||
+            object = &((GameObject_s *)Obj)[set->trigger_indices[index]];
+            if ((object->flags1fc & 1) == 0 ||
+                (object->flags1fc & 0x1000) == 0 ||
                 !Obj004099f0Check((Obj004099f0 *)object, (i32)lever)) {
               if (set->trigger_indices[index] != -1) {
                 system->assigned_set[set->trigger_indices[index]] = -1;
@@ -523,11 +500,11 @@ void FUN_00409a20(char *sys) {
             }
           }
         } else if (set->gizmos[index]->type_id == obstacle_gizmotype_id) {
-          if (((Object00409a20 *)player) ==
+          if (((GameObject_s *)player) ==
               set->gizmos[index]->obstacle->triggering_object) {
             set->occupied |= 1 << index;
-          } else if (((Object00409a20 *)player2) != 0 &&
-                     ((Object00409a20 *)player2) ==
+          } else if (((GameObject_s *)player2) != 0 &&
+                     ((GameObject_s *)player2) ==
                          set->gizmos[index]->obstacle->triggering_object) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
@@ -551,12 +528,12 @@ void FUN_00409a20(char *sys) {
           if (spinner->b1 || spinner->b2 || spinner->progress == 1.0f ||
               (spinner->state_flags & 0x20) != 0) {
             set->occupied &= ~(1 << index);
-          } else if (((Object00409a20 *)player)->character_context == 0x28 &&
-                     ((Object00409a20 *)player)->grapple == spinner) {
+          } else if (((GameObject_s *)player)->context_id == 0x28 &&
+                     ((GameObject_s *)player)->grapple == spinner) {
             set->occupied |= 1 << index;
-          } else if (((Object00409a20 *)player2) != 0 &&
-                     ((Object00409a20 *)player2)->character_context == 0x28 &&
-                     ((Object00409a20 *)player2)->grapple == spinner) {
+          } else if (((GameObject_s *)player2) != 0 &&
+                     ((GameObject_s *)player2)->context_id == 0x28 &&
+                     ((GameObject_s *)player2)->grapple == spinner) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0 &&
                      spinner->room_index == -1) {
@@ -565,11 +542,11 @@ void FUN_00409a20(char *sys) {
         } else if (set->gizmos[index]->type_id == force_gizmotype_id) {
           char *force = (char *)set->gizmos[index]->object;
           if (GizForce_GameObjUsingForce(
-                  (Unk487630View *)((Object00409a20 *)player),
+                  (Unk487630View *)((GameObject_s *)player),
                   (GIZFORCE_s *)force)) {
             set->occupied |= 1 << index;
           } else if (GizForce_GameObjUsingForce(
-                         (Unk487630View *)((Object00409a20 *)player2),
+                         (Unk487630View *)((GameObject_s *)player2),
                          (GIZFORCE_s *)force)) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
@@ -583,23 +560,23 @@ void FUN_00409a20(char *sys) {
           }
         } else if (set->gizmos[index]->type_id == grapple_gizmotype_id) {
           void *grapple = set->gizmos[index]->object;
-          object = assigned != -1 ? &((Object00409a20 *)Obj)[assigned] : 0;
-          if (((Object00409a20 *)player)->character_context != -1 &&
-              (((Object00409a20 *)player)->character_context == g_unk009604e0 ||
-               ((Object00409a20 *)player)->character_context == g_unk009604e4 ||
-               ((Object00409a20 *)player)->character_context ==
+          object = assigned != -1 ? &((GameObject_s *)Obj)[assigned] : 0;
+          if (((GameObject_s *)player)->context_id != -1 &&
+              (((GameObject_s *)player)->context_id == g_unk009604e0 ||
+               ((GameObject_s *)player)->context_id == g_unk009604e4 ||
+               ((GameObject_s *)player)->context_id ==
                    g_unk009604e8) &&
-              ((Object00409a20 *)player)->grapple == grapple) {
+              ((GameObject_s *)player)->grapple == grapple) {
             set->occupied |= 1 << index;
-          } else if (((Object00409a20 *)player2) != 0 &&
-                     ((Object00409a20 *)player2)->character_context != -1 &&
-                     (((Object00409a20 *)player2)->character_context ==
+          } else if (((GameObject_s *)player2) != 0 &&
+                     ((GameObject_s *)player2)->context_id != -1 &&
+                     (((GameObject_s *)player2)->context_id ==
                           g_unk009604e0 ||
-                      ((Object00409a20 *)player2)->character_context ==
+                      ((GameObject_s *)player2)->context_id ==
                           g_unk009604e4 ||
-                      ((Object00409a20 *)player2)->character_context ==
+                      ((GameObject_s *)player2)->context_id ==
                           g_unk009604e8) &&
-                     ((Object00409a20 *)player2)->grapple == grapple) {
+                     ((GameObject_s *)player2)->grapple == grapple) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
             set->occupied &= ~(1 << index);
@@ -613,17 +590,17 @@ void FUN_00409a20(char *sys) {
           }
         } else if (set->gizmos[index]->type_id == techno_gizmotype_id) {
           Techno00409a20 *techno = set->gizmos[index]->techno;
-          object = assigned != -1 ? &((Object00409a20 *)Obj)[assigned] : 0;
+          object = assigned != -1 ? &((GameObject_s *)Obj)[assigned] : 0;
           if (LEGOCONTEXT_TECHNO != -1 &&
-              ((Object00409a20 *)player)->character_context ==
+              ((GameObject_s *)player)->context_id ==
                   LEGOCONTEXT_TECHNO &&
-              ((Object00409a20 *)player)->grapple == techno) {
+              ((GameObject_s *)player)->grapple == techno) {
             set->occupied |= 1 << index;
-          } else if (((Object00409a20 *)player2) != 0 &&
+          } else if (((GameObject_s *)player2) != 0 &&
                      LEGOCONTEXT_TECHNO != -1 &&
-                     ((Object00409a20 *)player2)->character_context ==
+                     ((GameObject_s *)player2)->context_id ==
                          LEGOCONTEXT_TECHNO &&
-                     ((Object00409a20 *)player2)->grapple == techno) {
+                     ((GameObject_s *)player2)->grapple == techno) {
             set->occupied |= 1 << index;
           } else if ((set->occupied & (1 << index)) != 0) {
             set->occupied &= ~(1 << index);
@@ -645,13 +622,13 @@ void FUN_00409a20(char *sys) {
         }
       }
     }
-    player_count = (((Object00409a20 *)player2) != 0) + 1;
+    player_count = (((GameObject_s *)player2) != 0) + 1;
     if ((set->occupied != 0 || (set->flags_word & 2) != 0) && complete == 0) {
       if (has_assignments != 0 && set->occupied == 0) {
         for (index = 0; index < set->trigger_count; ++index) {
           if (set->trigger_indices[index] != -1 &&
-              ((Object00409a20 *)Obj)[set->trigger_indices[index]]
-                      .active_trigger_set != set) {
+              ((GameObject_s *)Obj)[set->trigger_indices[index]]
+                      .active_trigger_set_1628 != set) {
             system->assigned_set[set->trigger_indices[index]] = -1;
             system->assigned_trigger[set->trigger_indices[index]] = -1;
             set->trigger_indices[index] = -1;
@@ -679,7 +656,7 @@ void FUN_00409a20(char *sys) {
               }
             }
           }
-          object = (Object00409a20 *)Obj;
+          object = (GameObject_s *)Obj;
           for (object_index = 0; object_index < HIGHGAMEOBJECT;
                ++object_index, ++object) {
             nuvec_s difference;
@@ -687,28 +664,28 @@ void FUN_00409a20(char *sys) {
             if (system->assigned_trigger[object_index] != -1) {
               continue;
             }
-            if ((object->flags_1fc & 1) == 0 ||
-                (object->flags_1fc & 0x1000) == 0 || object->dead != 0 ||
-                (object->flags_1fc & 0x80) != 0 ||
-                (object->flags_1410 & 0x10000000) != 0) {
+            if ((object->flags1fc & 1) == 0 ||
+                (object->flags1fc & 0x1000) == 0 || object->dead != 0 ||
+                (object->flags1fc & 0x80) != 0 ||
+                (object->flags1410 & 0x10000000) != 0) {
               continue;
             }
             if (character_mask != 0 &&
                 (object->route_mask & character_mask) == 0) {
               continue;
             }
-            if ((object->flags_1414 & 0x100000) == 0) {
+            if ((object->flags1414 & 0x100000) == 0) {
               continue;
             }
             if ((object->ignore_trigger_sets & (1 << set_index)) != 0) {
               continue;
             }
-            if (set->occupied == 0 && object->active_trigger_set != set) {
+            if (set->occupied == 0 && object->active_trigger_set_1628 != set) {
               continue;
             }
             if (FreePlay == 0) {
               if (set->gizmos[index]->type_id == lever_gizmotype_id &&
-                  (((Object00409a20 *)Obj)[object_index].flags_1410 &
+                  (((GameObject_s *)Obj)[object_index].flags1410 &
                    0x8000000) == 0) {
                 continue;
               }

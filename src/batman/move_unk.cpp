@@ -6417,7 +6417,7 @@ static void FUN_004c2340(GameObject_s *obj, i32 pressed, i32 held,
       move.stage = 0;
     } else if (rail_fighter) {
       i32 rail = Rail_GetRailId((List006326a0 *)((PunchWorld *)world)->rails,
-                                (Big006326e0 *)object);
+                                (GameObject_s *)object);
       if (rail < 0 || rail >= ((PunchWorld *)world)->rails->count) {
         return;
       }
@@ -10585,7 +10585,7 @@ struct MoveBoltSys {
   i32 (*shoot_direction)(GameObject_s *object, nuvec_s *direction,
                          MoveBolt *bolt); // 0x18
 };
-struct Unk415bc0Obj;
+struct GameObject_s;
 struct BTWorld_s;
 struct BoltTypeKw_s;
 BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
@@ -11407,7 +11407,7 @@ struct SmartBombObj {
   i16 id; // 0x15b0
 };
 struct GAMECAMERA_s;
-struct CollectEntry_s;
+struct COLLECTID;
 struct EXPLOSION;
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
@@ -14017,7 +14017,7 @@ void FUN_004d1100(Unk4d1100Obj *object) {
     }
   } else if (object->character_context == 0x33) {
     move_vertical =
-        FUN_005f9ce0((Obj005f9ce0 *)object, input_angle, desired_speed,
+        FUN_005f9ce0((GameObject_s *)object, input_angle, desired_speed,
                      ((Unk4d1100Level *)levelconfig_ldata)->f148,
                      ((Unk4d1100Level *)levelconfig_ldata)->f14c);
   } else if (object->character_context == 0x5a) {
@@ -15550,7 +15550,7 @@ struct VehJoint {
 };
 
 struct GRAPPLE;
-struct Unk415bc0Obj;
+struct GameObject_s;
 struct Unk43d5b0;
 void KeepWeaponOut(GameObject_s *o);
 void FUN_005051d0(char *self);
@@ -15573,7 +15573,7 @@ u16 TurnRot(u16 current, u16 target, i32 rate, i32 *difference);
 i32 FUN_00631c30(GameObject_s *o);
 i32 Techno_GetFlag25(GameObject_s *o);
 
-struct CollectEntry_s;
+struct COLLECTID;
 struct EXPLOSION;
 EXPLOSION *AddExplosion(nuvec_s *position, float radius, float strength,
                         GameObject_s *object, i32 effect, i32 flags, i32 b);
@@ -15801,7 +15801,7 @@ void Move_CANNON(GameObject_s *go) {
   ApplyGravity(go, NULL, hover, 8.0f, NULL);
   FUN_004bf320((JObj *)go);
   FUN_004317e0(go, FRAMETIME);
-  FUN_00500590((FzWorld *)((WORLDINFO_s *)WORLD), (Tf590Obj *)go,
+  FUN_00500590((Tf450World *)((WORLDINFO_s *)WORLD), (Tf590Obj *)go,
                (((u32)GAMEPAD_SPECIAL) | ((u32)GAMEPAD_ACTION)) &
                    OF(PlayerPad *, 0x112c)->lo,
                10.0f);
@@ -16706,7 +16706,7 @@ void Move_CHARACTER(GameObject_s *object) {
     KeepWeaponOut(object);
   }
   DropInOutCode((Unk42de40 *)object);
-  FUN_00637200((Unk637200Obj *)object);
+  FUN_00637200((GameObject_s *)object);
   FUN_004ccc30((char *)object);
   FUN_004cdfd0((Unk4cdfd0Obj *)object);
   if (*(i8 *)(c + 0x9db) == 0x73) {
@@ -16865,7 +16865,7 @@ after_move:
     }
   }
   if (!(*(u8 *)(*(char **)(c + 0x54) + 4) & 8)) {
-    FUN_00500590((FzWorld *)((WORLDINFO_s *)WORLD), (Tf590Obj *)object,
+    FUN_00500590((Tf450World *)((WORLDINFO_s *)WORLD), (Tf590Obj *)object,
                  pa_30 | pb_30, 2.0f);
   }
   FUN_0066d190(object, pb_30);

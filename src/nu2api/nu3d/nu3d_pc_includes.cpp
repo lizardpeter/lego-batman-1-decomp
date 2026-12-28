@@ -6748,7 +6748,7 @@ void RndrSetTextures006eca90(RndrTexParams006eca90 *p) {
 void Unk_006ecb10(void) {}
 
 // FUNCTION: LEGOBATMAN 0x006ecb20
-int Unk_ReturnOne_006ecb20(SceNumtx *) { return 1; }
+int Unk_ReturnOne_006ecb20(numtx_s *) { return 1; }
 
 i32 g_rndr_size_c;
 i32 g_rndr_size_8;

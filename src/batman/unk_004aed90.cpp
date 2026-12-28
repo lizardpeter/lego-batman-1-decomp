@@ -326,7 +326,7 @@ struct Ai446990Sys;
 struct Ai447fb0System;
 struct Unk431ac0Ctr;
 struct SockOwnerView;
-struct Unk5a08a0Obj;
+struct LEVELDATA_s;
 struct MusicOptions005a0af0;
 struct CutWorld;
 struct NuWVec;
@@ -336,7 +336,7 @@ struct Unk639100Sys;
 struct Unk5f3630Set;
 struct Unk5e30f0World;
 struct BDSYS_s;
-struct SpecialSfxWorld;
+struct WORLDINFO_s;
 struct RUMBLE_PACKET_RESOURCE;
 struct LEVEL_SFX_PULSE;
 struct Unk0060ef10Obj;
@@ -437,7 +437,7 @@ void PauseGame(i32 pad_index);
 void NuSound3Update();
 void UpdateLevelSfx(WORLDINFO_s *world, i32 paused);
 void SoundUpdate(f32 frame_time);
-void ProcessMusicChanges(Unk5a08a0Obj *level, MusicOptions005a0af0 *options);
+void ProcessMusicChanges(LEVELDATA_s *level, MusicOptions005a0af0 *options);
 void SetUnk009a7284(f32 v);
 void SetUnk009a6dd8(u16 v);
 void SetUnk029f3f84(i32 v);
@@ -465,7 +465,7 @@ void Grabber_Update(GRVWorld *world);
 void FUN_006595f0(TRAFFICANIMSYS_s *system);
 void FUN_00658990(BDSYS_s *sys);
 void GizmoSysEarlyUpdate(GIZMOSYS_s *gizmo_sys, void *world, f32 delta_time);
-void UpdateSpecialSfx(SpecialSfxWorld *world);
+void UpdateSpecialSfx(WORLDINFO_s *world);
 void Teleports_ClearE8(WORLDINFO_s *world);
 void FUN_005f0420(void);
 void FUN_0043acd0(void);
@@ -720,7 +720,7 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
     Unk_00535b80(FRAMETIME);
     SoundUpdate(FRAMETIME);
     ProcessMusicChanges(
-        (Unk5a08a0Obj *)world->current_level,
+        (LEVELDATA_s *)world->current_level,
         (MusicOptions005a0af0 *)&((GameSave004aee90 *)Game_)->options);
   }
   for (i = 0; i < 8; ++i) {
@@ -792,7 +792,7 @@ static __declspec(noinline) void NuMainUpdateFrame(World004afd60 *world,
     if (world->current_level->bits.terrain) {
       TerrainPlatformNewUpdate();
     }
-    UpdateSpecialSfx((SpecialSfxWorld *)world);
+    UpdateSpecialSfx((WORLDINFO_s *)world);
     Teleports_ClearE8((WORLDINFO_s *)world);
     FUN_005f0420();
     if (g_unk00a97bac.f_0_2 > 0.0f) {
@@ -1393,7 +1393,7 @@ void CableInitScale(void);
 void InitSnakes(WORLDINFO_s *world);
 void FUN_004785a0(char *obj);
 void FUN_004abda0(void);
-void FUN_005a0960(Unk5a08a0Obj *o, i32 same, Unk5a0960Flag *f, i32 flag);
+void FUN_005a0960(LEVELDATA_s *o, i32 same, Unk5a0960Flag *f, i32 flag);
 void legoSetMusicVolume(float v);
 void ResetFrameCounters(void);
 void FUN_006424c0(UnkWorldPage2 *w);
@@ -1663,7 +1663,7 @@ i32 Batte_main(i32 argc, char **argv) {
         g_unk00aca570 != 0) {
       FUN_004abda0();
     }
-    FUN_005a0960((Unk5a08a0Obj *)((World004afd60 *)WORLD)->current_level, 0,
+    FUN_005a0960((LEVELDATA_s *)((World004afd60 *)WORLD)->current_level, 0,
                  (Unk5a0960Flag *)&((GameSave004aee90 *)Game_)->options, 0);
     if (((World004afd60 *)WORLD)->current_level ==
             ((LevelData004afd60 *)TITLES_LDATA) &&
@@ -1702,7 +1702,7 @@ i32 Batte_main(i32 argc, char **argv) {
       MainRenderTime = 1.0f;
       CheckResetBits();
       music_man.SetFader(1.0f, 0.0f);
-      FUN_005a0960((Unk5a08a0Obj *)((World004afd60 *)WORLD)->current_level, 1,
+      FUN_005a0960((LEVELDATA_s *)((World004afd60 *)WORLD)->current_level, 1,
                    (Unk5a0960Flag *)&((GameSave004aee90 *)Game_)->options, 0);
       if (((World004afd60 *)WORLD)->current_level ==
               ((LevelData004afd60 *)TITLES_LDATA) &&

@@ -26,19 +26,39 @@ struct APIDEBRISENTRY_s {
   char name[0x10]; // 0x04
 };
 
+struct PulseDebrisEntry;
 struct APIDEBRISSYS_s {
-  i32 named_count;           // 0x00
-  i32 capacity;              // 0x04
-  APIDEBRISENTRY_s *entries; // 0x08
+  i32 named_count; // 0x0
+  i32 capacity; // 0x4
+  union {
+    APIDEBRISENTRY_s *entries; // 0x8
+    PulseDebrisEntry *entries_8; // 0x8
+  };
 };
 
 typedef struct AREASAVE_s {
-  u8 done[2];
-  u8 pad2;
-  u8 area_complete;
-  u8 pad_0x4[0x2];
-  u8 minikit_complete;
-  u8 pad_0x7[0x5];
+  union {
+    struct {
+      u8 done[2]; // 0x0
+      u8 pad2; // 0x2
+      u8 area_complete; // 0x3
+      u8 pad_0x4[0x2]; // 0x4
+      u8 minikit_complete; // 0x6
+      u8 red_brick_complete : 1; // 0x7:0
+      u8 challenge_complete : 1; // 0x7:1
+      f32 time_trial_time; // 0x8
+    };
+    char b[12]; // 0x0
+    u8 story_complete; // 0x0
+    struct {
+      u8 pad_0[0x1 - 0x0];
+      u8 freeplay_complete; // 0x1
+      u8 complete; // 0x2
+      char done_3; // 0x3
+      u8 pad_4[0x5 - 0x4];
+      u8 minikit_count; // 0x5
+    };
+  };
 } AREASAVE_s;
 
 typedef struct COINPACKET_s {
@@ -236,28 +256,31 @@ struct GIZMOPICKUPSYS_s {
 };
 
 typedef struct HINT { // size 0x1c
-
-  union { // size 0xc
-
-    struct {                // size 0xc
-      i16 id;               // 0x00
-      u8 flags;             // 0x02
-      i8 colour_index;      // 0x03
-      u32 price;            // 0x04
-      f32 display_duration; // 0x08
+  union {
+    struct {
+      i16 id; // 0x0
+      u8 flags; // 0x2
+      i8 colour_index; // 0x3
+      u32 price; // 0x4
+      f32 display_duration; // 0x8
     };
-  }; // 0x00
-
-  f32 repeat_delay; // 0x0c
-
-  union { // size 0x4
-    i32 (*update_fn)(struct HINT *);
-    u8 unknown_10[4];
-  }; // 0x10
-
-  u8 completed;     // 0x14
-  u8 unknown_15[3]; // 0x15
-  f32 cooldown;     // 0x18
+  };
+  f32 repeat_delay; // 0xc
+  union {
+    i32 (*update_fn)(struct HINT *); // 0x10
+  };
+  union {
+    struct {
+      u8 completed; // 0x14
+      u8 unknown_15[3]; // 0x15
+    };
+    u16 count; // 0x14
+    struct {
+      u8 pad_14[0x16 - 0x14];
+      u8 completed_16; // 0x16
+    };
+  };
+  f32 cooldown; // 0x18
 } HINT;
 
 typedef struct HINTSYS { // size 0x1c

@@ -561,7 +561,7 @@ void FUN_004199a0(void) {
                                    (nuvec_s *)&c, 0.0f, 1.0f, 0, 0);
         }
       }
-      if (Obj_CheckSurfaceHeight((Obj005f8fb0 *)p) != 0 && p->surf != 0 &&
+      if (Obj_CheckSurfaceHeight((SurfaceObjView *)p) != 0 && p->surf != 0 &&
           (p->surf->flags14 & 0x10) != 0 &&
           (((Unk4199a0World *)WORLD)->level->flags64 & 0x10000000) != 0) {
         p->fl.grounded = 1;

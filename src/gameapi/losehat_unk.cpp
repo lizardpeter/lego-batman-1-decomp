@@ -36,29 +36,6 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 // Hat drop at a locator matrix; name unknown.
 void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b);
 
-struct HatPartView {
-  char pad0[0x100];
-  f32 f100;
-  char pad104[0x240 - 0x104];
-  u32 f240;
-};
-struct HatObjView {
-  char pad0[8];
-  char packet[0x50 - 8];
-  void *model;
-  char pad54[0x98c - 0x54];
-  f32 timer;
-  char pad990[0x9bc - 0x990];
-  HatPartView *part;
-  char pad9c0[0x9d0 - 0x9c0];
-  short anim;
-  char pad9d2[0x9d8 - 0x9d2];
-  unsigned char flag;
-  char pad9d9[2];
-  signed char slot;
-  char pad9dc[0x1574 - 0x9dc];
-  u32 f1574;
-};
 extern i32 g_unk009605a0;
 extern f32 FRAMETIME;
 
@@ -305,7 +282,7 @@ i32 FUN_0065bed0(HatPartDraw *p) {
 
 // FUNCTION: LEGOBATMAN 0x0065c0b0
 void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
-  HatObjView *o = (HatObjView *)object;
+  GameObject_s *o = (GameObject_s *)object;
   nuvec_s dir;
   if (mtx == 0 || o == 0 || o->f1574 == 0)
     return;
@@ -340,27 +317,27 @@ void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
 
 // FUNCTION: LEGOBATMAN 0x0065c1e0
 void HatTimerUpdate(GameObject_s *o_) {
-  HatObjView *o = (HatObjView *)o_;
-  if (o->slot != g_unk009605a0)
+  GameObject_s *o = (GameObject_s *)o_;
+  if (o->context_id != g_unk009605a0)
     return;
-  o->timer = o->timer - FRAMETIME;
+  o->f98c = o->f98c - FRAMETIME;
   if (o->part != 0)
     o->part->f100 = 5.0f;
-  f32 a = AnimListFrame((CHARACTERMODEL_s *)o->model, o->anim, 0);
-  f32 b = AnimListFrame((CHARACTERMODEL_s *)o->model, o->anim, 1);
-  f32 *p = AnimPlaying((ANIMPACKET_s *)o->packet, o->anim, 1, 0);
-  if ((a > 1.0f && p != 0 && *p >= a) || o->timer <= 0.0f) {
+  f32 a = AnimListFrame((CHARACTERMODEL_s *)o->model_50, o->s9d0, 0);
+  f32 b = AnimListFrame((CHARACTERMODEL_s *)o->model_50, o->s9d0, 1);
+  f32 *p = AnimPlaying((ANIMPACKET_s *)o->packet, o->s9d0, 1, 0);
+  if ((a > 1.0f && p != 0 && *p >= a) || o->f98c <= 0.0f) {
     if (o->part != 0) {
       o->f1574 = o->part->f240;
       KillPart((PART_s *)o->part, 2);
       o->part = 0;
     }
-    if (o->timer <= 0.0f)
-      o->slot = -1;
+    if (o->f98c <= 0.0f)
+      o->context_id = -1;
   }
-  if (o->flag == 0) {
+  if (o->b9d8 == 0) {
     if (b > 1.0f && p != 0 && *p >= b)
-      o->flag = 1;
+      o->b9d8 = 1;
   }
 }
 

@@ -162,6 +162,7 @@ void FUN_004f2bc0(char *world) {
 }
 
 #include "../nu2api/numath/nuvec.h"
+#include "../gameapi/gameapi_types.h"
 // GLOBAL: LEGOBATMAN 0x00ab3648
 i32 HIGHGAMEOBJECT;
 struct GameObject_s;
@@ -454,10 +455,6 @@ extern i32 g_unk00960e1c;
 extern u16 g_unk00961b10;
 // GLOBAL: LEGOBATMAN 0x00961b14
 extern i16 g_unk00961b14;
-struct Unk004f37e0CInfo {
-  char pad0[8];
-  u64 flags;
-};
 // GLOBAL: LEGOBATMAN 0x0094176c
 struct CHARCONTEXTINFO_s;
 extern CHARCONTEXTINFO_s *CInfo;
@@ -528,7 +525,7 @@ void FUN_004f37e0(void *w, GameObject_s *o2) {
             U8(o, 0x24c) != 0xff || *(i32 *)(o + 0x1158) != 0 ||
             U8(o, 0x24d) == 0)
           continue;
-        if (((Unk004f37e0CInfo *)CInfo)[(i8)U8(o, 0x9db)].flags &
+        if (((CHARCONTEXTINFO_s *)CInfo)[(i8)U8(o, 0x9db)].flags &
             0x432008000ULL)
           continue;
         if (F32(o, 0x80) < lo.x || F32(o, 0x80) > hi.x || F32(o, 0x88) < lo.z ||

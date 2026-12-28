@@ -6696,11 +6696,11 @@ void FUN_00449ff0(void) {
           i32 bolt_id;
           if ((object->character_data->model_flags & 0x4000000) != 0) {
             bolt_id = PlayerItems_GetSlotValue(
-                (GameObject_s *)((struct Unk415bc0Obj *)object),
+                (GameObject_s *)((struct GameObject_s *)object),
                 FireBoltCreatureMinikit);
           } else {
             bolt_id = PlayerItems_GetSlotValue(
-                (GameObject_s *)((struct Unk415bc0Obj *)object),
+                (GameObject_s *)((struct GameObject_s *)object),
                 FireBoltCreatureDefault);
           }
           bolt = BoltType_FindByID(bolt_id, (struct BTWorld_s *)WORLD);
