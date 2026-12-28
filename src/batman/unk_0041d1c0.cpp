@@ -12,16 +12,16 @@
 #include "../gameapi/characters_unk_vars.h"
 #include "../gameapi/charconfig_unk_vars.h"
 #include "../gameapi/gameapi_types.h"
-#include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gameliball_vars.h"
+#include "../gameapi/gameobject_unk.h"
 #include "../gameapi/screen_unk_vars.h"
 #include "../gameapi/terrsurface.h"
 #include "../gameapi/timer_unk.h"
 #include "../gameapi/utilities_unk_vars.h"
+#include "../nu2api/nu3d/nu3d_includes_vars.h"
 #include "../nu2api/nu3d/nu3d_types.h"
 #include "../nu2api/nucore/common.h"
 #include "../nu2api/nucore/nustring.h"
-#include "../nu2api/nu3d/nu3d_includes_vars.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
@@ -31,9 +31,9 @@
 #include "../nu2api/numath/nutrig.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/numath/nuvec.h"
-#include "unk_0041d1c0_vars.h"
 #include "levels_unk_types.h"
 #include "players_unk_vars.h"
+#include "unk_0041d1c0_vars.h"
 #include "unk_004aed90_vars.h"
 #include "worldinfo_unk.h"
 #include <stddef.h>
@@ -45,6 +45,8 @@
 #include "../gameapi/characters_unk_api.h"
 #include "../gameapi/cheats_unk_api.h"
 #include "../gameapi/customiser_unk_api.h"
+#include "../gameapi/gameliball_api.h"
+#include "../gameapi/gamemenuall_api.h"
 #include "../gameapi/gamemessages_unk_api.h"
 #include "../gameapi/gameobjects_unk_api.h"
 #include "../gameapi/gamepads_unk_api.h"
@@ -52,8 +54,6 @@
 #include "../gameapi/gizmoblowups_unk_api.h"
 #include "../gameapi/lighting_unk_api.h"
 #include "../gameapi/playeritems_unk_api.h"
-#include "../gameapi/gamemenuall_api.h"
-#include "../gameapi/gameliball_api.h"
 #include "../gameapi/specialmove_unk_api.h"
 #include "../gameapi/techno_unk_api.h"
 #include "../gameapi/terrain_unk_api.h"
@@ -318,7 +318,92 @@ typedef struct CHARACTERDATA_s {
 extern i32 CHARCOUNT;
 i32 MakeLayerList_Index(CHARACTERMODEL_s *model, i16 *layers, u32 mask);
 // GLOBAL: LEGOBATMAN 0x00963cd0
-GCDATA g_unk00963cd0 = {MakeLayerList_Index, {0}, 0.2f, 0.2f, 0.2f, -0.2f, -1, {0}, 2.0f, 2.0f, 1.0f, 0.82f, {0}, 0xff0000, {0}, 2.0f, 2.0f, 1.0f, 0.82f, {0}, 0xff0000, {0}, 0.1f, {0}, 1.0f, 2.0f, 3.0f, 0.75f, -5.0f, {0}, 2.0f, 1.0f, 1.0f, 2.0f, 1.0f, 1.0f, 5.0f, {0}, 0.3375f, 1.0471976f, 0.34906587f, 10.0f, -1.8325958f, {0}, 6.0f, 3.0f, 0.5f, -0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, {0}, 99.0f, 1.0f, 0.5f, {0}, 1.0f, {0}, 0, 0, 0, 0, {0}, 1, 1, 1, 1, 1, {0}, 2.75f, 5.5f, {0}, 10.0f, 5.0f, {0}, {516, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1110, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 8224, 8224, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1}, -1, -1, {-1, -1, -1, -1, 0, 0, 0, 0, -1, -1, -1, 0, -1, -1}};
+GCDATA g_unk00963cd0 = {
+    MakeLayerList_Index,
+    {0},
+    0.2f,
+    0.2f,
+    0.2f,
+    -0.2f,
+    -1,
+    {0},
+    2.0f,
+    2.0f,
+    1.0f,
+    0.82f,
+    {0},
+    0xff0000,
+    {0},
+    2.0f,
+    2.0f,
+    1.0f,
+    0.82f,
+    {0},
+    0xff0000,
+    {0},
+    0.1f,
+    {0},
+    1.0f,
+    2.0f,
+    3.0f,
+    0.75f,
+    -5.0f,
+    {0},
+    2.0f,
+    1.0f,
+    1.0f,
+    2.0f,
+    1.0f,
+    1.0f,
+    5.0f,
+    {0},
+    0.3375f,
+    1.0471976f,
+    0.34906587f,
+    10.0f,
+    -1.8325958f,
+    {0},
+    6.0f,
+    3.0f,
+    0.5f,
+    -0.5f,
+    1.0f,
+    1.0f,
+    1.0f,
+    1.0f,
+    1.0f,
+    {0},
+    99.0f,
+    1.0f,
+    0.5f,
+    {0},
+    1.0f,
+    {0},
+    0,
+    0,
+    0,
+    0,
+    {0},
+    1,
+    1,
+    1,
+    1,
+    1,
+    {0},
+    2.75f,
+    5.5f,
+    {0},
+    10.0f,
+    5.0f,
+    {0},
+    {516, 0,  -1, -1, -1,   -1, -1, -1, -1,   -1,   -1, -1, -1, -1, -1, -1,
+     -1,  -1, -1, -1, -1,   -1, -1, -1, -1,   -1,   -1, -1, -1, -1, -1, -1,
+     -1,  -1, -1, -1, 1110, -1, -1, -1, -1,   -1,   -1, -1, -1, -1, -1, -1,
+     -1,  -1, -1, -1, -1,   -1, -1, -1, 8224, 8224, -1, -1, -1, -1, -1, -1,
+     -1,  -1, -1, -1, -1,   -1, -1, -1, -1,   -1,   -1, 1,  -1},
+    -1,
+    -1,
+    {-1, -1, -1, -1, 0, 0, 0, 0, -1, -1, -1, 0, -1, -1}};
 // GLOBAL: LEGOBATMAN 0x009cd6c8
 extern i16 tUNKNOWN;
 
@@ -972,62 +1057,77 @@ void FUN_0041eb50(GameObject_s *obj) {
     return;
   }
   if (VehicleArea == 0) {
-    if (obj == (GameObject_s *)((char **)Player)[0] && ((char **)Player)[1] != 0 &&
+    if (obj == (GameObject_s *)((char **)Player)[0] &&
+        ((char **)Player)[1] != 0 &&
         (!(At<u8>(((char **)Player)[1], 0x1fc) & 0x80) ||
          At<u8>(((char **)Player)[1], 0x9db) == 0x2b)) {
       return;
     }
-    if (obj == (GameObject_s *)((char **)Player)[1] && ((char **)Player)[0] != 0 &&
+    if (obj == (GameObject_s *)((char **)Player)[1] &&
+        ((char **)Player)[0] != 0 &&
         (!(At<u8>(((char **)Player)[0], 0x1fc) & 0x80) ||
          At<u8>(((char **)Player)[0], 0x9db) == 0x2b)) {
       return;
     }
   }
-  two_players =
-      ((char **)Player)[0] != 0 && (At<u8>(((char **)Player)[0], 0x1fc) & 0x80) &&
-      ((char **)Player)[1] != 0 && (At<u8>(((char **)Player)[1], 0x1fc) & 0x80);
+  two_players = ((char **)Player)[0] != 0 &&
+                (At<u8>(((char **)Player)[0], 0x1fc) & 0x80) &&
+                ((char **)Player)[1] != 0 &&
+                (At<u8>(((char **)Player)[1], 0x1fc) & 0x80);
   push_distance = VehicleArea != 0 ? At<f32>(obj->p54->p24, 0xac)
                                    : At<f32>(obj->p54->p24, 0xb0);
   movement = At<nuvec_s>(obj, 0x68);
   constrained = 0;
-  if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80), &((Unk41eb50Plane *)&PlayPlane)[0].point,
+  if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80),
+                      &((Unk41eb50Plane *)&PlayPlane)[0].point,
                       &((Unk41eb50Plane *)&PlayPlane)[0].normal, 0, 0.0f, 0)) {
-    FUN_005f9110(&((Unk41eb50Plane *)&PlayPlane)[0].normal, &movement, &movement, 0);
+    FUN_005f9110(&((Unk41eb50Plane *)&PlayPlane)[0].normal, &movement,
+                 &movement, 0);
     movement.x += ((Unk41eb50Plane *)&PlayPlane)[0].normal.x * push_distance;
     movement.z += ((Unk41eb50Plane *)&PlayPlane)[0].normal.z * push_distance;
     constrained = 1;
   }
-  if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80), &((Unk41eb50Plane *)&PlayPlane)[2].point,
-                      &((Unk41eb50Plane *)&PlayPlane)[2].normal, 0, -At<f32>(obj, 0x1dc), 0)) {
-    FUN_005f9110(&((Unk41eb50Plane *)&PlayPlane)[2].normal, &At<nuvec_s>(obj, 0x68), &movement, 0);
+  if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80),
+                      &((Unk41eb50Plane *)&PlayPlane)[2].point,
+                      &((Unk41eb50Plane *)&PlayPlane)[2].normal, 0,
+                      -At<f32>(obj, 0x1dc), 0)) {
+    FUN_005f9110(&((Unk41eb50Plane *)&PlayPlane)[2].normal,
+                 &At<nuvec_s>(obj, 0x68), &movement, 0);
     movement.x += ((Unk41eb50Plane *)&PlayPlane)[2].normal.x * push_distance;
     movement.z += ((Unk41eb50Plane *)&PlayPlane)[2].normal.z * push_distance;
     constrained = 1;
-  } else if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80), &((Unk41eb50Plane *)&PlayPlane)[1].point,
-                             &((Unk41eb50Plane *)&PlayPlane)[1].normal, 0, -At<f32>(obj, 0x1dc),
-                             0)) {
-    FUN_005f9110(&((Unk41eb50Plane *)&PlayPlane)[1].normal, &At<nuvec_s>(obj, 0x68), &movement, 0);
+  } else if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80),
+                             &((Unk41eb50Plane *)&PlayPlane)[1].point,
+                             &((Unk41eb50Plane *)&PlayPlane)[1].normal, 0,
+                             -At<f32>(obj, 0x1dc), 0)) {
+    FUN_005f9110(&((Unk41eb50Plane *)&PlayPlane)[1].normal,
+                 &At<nuvec_s>(obj, 0x68), &movement, 0);
     movement.x += ((Unk41eb50Plane *)&PlayPlane)[1].normal.x * push_distance;
     movement.z += ((Unk41eb50Plane *)&PlayPlane)[1].normal.z * push_distance;
     constrained = 1;
   }
   if (VehicleArea != 0 || g_unk009c582c == 0 ||
       (two_players && abs(RotDiff(0, At<u16>(GameCam, 0x1f8))) > 0x2000)) {
-    if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80), &((Unk41eb50Plane *)&PlayPlane)[4].point,
-                        &((Unk41eb50Plane *)&PlayPlane)[4].normal, 0, -At<f32>(obj, 0x1e0), 0)) {
+    if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80),
+                        &((Unk41eb50Plane *)&PlayPlane)[4].point,
+                        &((Unk41eb50Plane *)&PlayPlane)[4].normal, 0,
+                        -At<f32>(obj, 0x1e0), 0)) {
       index = At<f32>(GameCam, 0x114) <= 0.0f ? 0 : 5;
-    } else if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80), &((Unk41eb50Plane *)&PlayPlane)[3].point,
-                               &((Unk41eb50Plane *)&PlayPlane)[3].normal, 0, -At<f32>(obj, 0x1e0),
-                               0)) {
+    } else if (OnOrInsidePlane(&At<nuvec_s>(obj, 0x80),
+                               &((Unk41eb50Plane *)&PlayPlane)[3].point,
+                               &((Unk41eb50Plane *)&PlayPlane)[3].normal, 0,
+                               -At<f32>(obj, 0x1e0), 0)) {
       index = At<f32>(GameCam, 0x114) <= 0.0f ? 5 : 0;
     } else {
       index = -1;
     }
     if (index != -1) {
-      FUN_005f9110(&((Unk41eb50Plane *)&PlayPlane)[index].normal, &At<nuvec_s>(obj, 0x68), &movement,
-                   0);
-      movement.x += ((Unk41eb50Plane *)&PlayPlane)[index].normal.x * push_distance;
-      movement.z += ((Unk41eb50Plane *)&PlayPlane)[index].normal.z * push_distance;
+      FUN_005f9110(&((Unk41eb50Plane *)&PlayPlane)[index].normal,
+                   &At<nuvec_s>(obj, 0x68), &movement, 0);
+      movement.x +=
+          ((Unk41eb50Plane *)&PlayPlane)[index].normal.x * push_distance;
+      movement.z +=
+          ((Unk41eb50Plane *)&PlayPlane)[index].normal.z * push_distance;
       constrained = 1;
     }
   }
@@ -1650,7 +1750,8 @@ void MovePlayer(GameObject_s *obj) {
     object->catch_up = 0;
     menu_id = GetMenuID();
     if (object->player_active && !object->flag1fc_100) {
-      if (g_unk00a97d6c.FadeSysFade > 0.0f || g_unk009cae58 != 0 || MiniCutCam == 2 ||
+      if (g_unk00a97d6c.FadeSysFade > 0.0f || g_unk009cae58 != 0 ||
+          MiniCutCam == 2 ||
           (menu_id != -1 && menu_id != 14 && menu_id != 15 && menu_id != 16)) {
         input.x = input.z = 0.0f;
         pad->input_mode = 1;
@@ -1927,7 +2028,6 @@ static __declspec(noinline) void FUN_00420700(char *obj) {
   }
 }
 
-
 // FUNCTION: LEGOBATMAN 0x00420770
 static __declspec(noinline) i32 FUN_00420770(i32 idx, char *obj, f32 *p) {
   u32 flags = TerSurface[idx].flags;
@@ -2114,10 +2214,11 @@ u32 Unk_GetByte16_005d4830(const u8 *p);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void FUN_005f9110(nuvec_s *normal, nuvec_s *movement, nuvec_s *result,
                   i32 mode);
-extern "C" void NewTerrainScaleYMask(nuvec_s *position, nuvec_s *movement, u8 *hit_flags,
-                          i32 object_index, f32 radius, f32 collision_radius,
-                          f32 object_scale, i32 embedded_retry, i32 scan_flags,
-                          i32 terrain_mask);
+extern "C" void NewTerrainScaleYMask(nuvec_s *position, nuvec_s *movement,
+                                     u8 *hit_flags, i32 object_index,
+                                     f32 radius, f32 collision_radius,
+                                     f32 object_scale, i32 embedded_retry,
+                                     i32 scan_flags, i32 terrain_mask);
 NUANG NuAngAdd(NUANG a, NUANG b);
 void NuVecSinCosScale(f32 *out, f32 scale, i32 angle);
 void GetSurfaceInfo(GameObject_s *object, i32 update_fields, f32 floor_height);
@@ -2901,8 +3002,7 @@ void TerrainPlayer(GameObject_s *obj) {
               NoLayerKill((GameObject_s *)object) == 0 &&
               object->character_context != 0x5d) {
             i32 sinking = 0;
-            u32 layer_flags =
-                TerLayer[object->ground_layer].flags;
+            u32 layer_flags = TerLayer[object->ground_layer].flags;
             if (((layer_flags & 1) != 0 &&
                  object->position.y < object->water_height &&
                  !(VehicleArea != 0 && BonusArea != 0 &&
@@ -3002,16 +3102,15 @@ void TerrainPlayer(GameObject_s *obj) {
                         BonusWinner == -1) {
                       i32 coins = FUN_0048df00((Unk0048df00Obj *)object, 2);
                       if (coins > 0) {
-                        AddPickups(coins, 0, 0, 0, &object->collision_position,
-                                   NULL, 2.0f, object->player_index, 1.0f,
-                                   object->water_height != 2000000.0f &&
-                                           (TerLayer
-                                                [object->ground_layer]
-                                                    .flags &
-                                            1) != 0
-                                       ? object->water_height
-                                       : 2000000.0f,
-                                   NULL, 1, 0);
+                        AddPickups(
+                            coins, 0, 0, 0, &object->collision_position, NULL,
+                            2.0f, object->player_index, 1.0f,
+                            object->water_height != 2000000.0f &&
+                                    (TerLayer[object->ground_layer].flags &
+                                     1) != 0
+                                ? object->water_height
+                                : 2000000.0f,
+                            NULL, 1, 0);
                       }
                       object->coin_packet->scale = 1.5f;
                     }
@@ -4214,14 +4313,14 @@ void FUN_00425ed0(i32 slot, CHARACTERMODEL_s *model, ANIMPACKET_s *packet,
           NuMtxTranslate(&m, pos);
           m.m31 = NuSinApprox((i32)(last * 32768.0f)) * 0.2f + m.m31;
           if (special == 0) {
-            DrawObjectOnCharacter((WORLDINFO_s *)((World0041e4f0 *)WORLD),
-                                  obj, 0xda, 0, 0, -1, (numtx_s *)&m,
+            DrawObjectOnCharacter((WORLDINFO_s *)((World0041e4f0 *)WORLD), obj,
+                                  0xda, 0, 0, -1, (numtx_s *)&m,
                                   At<u8>(obj, 0x15c4), At<u32>(obj, 0x1584), 0,
                                   0, 1.0f, 1.0f, 0, 0);
           } else {
-            DrawObjectOnCharacter((WORLDINFO_s *)((World0041e4f0 *)WORLD),
-                                  obj, -1, special, 0, -1, (numtx_s *)&m, 0,
-                                  layers, 0, 0, 1.0f, 1.0f, 0, 0);
+            DrawObjectOnCharacter((WORLDINFO_s *)((World0041e4f0 *)WORLD), obj,
+                                  -1, special, 0, -1, (numtx_s *)&m, 0, layers,
+                                  0, 0, 1.0f, 1.0f, 0, 0);
           }
         }
       }
@@ -4315,9 +4414,255 @@ extern EXTRAMODEL_s *g_unk009363ac;
 // GLOBAL: LEGOBATMAN 0x00aca8e0
 extern i32 LEVELOBJECTCOUNT;
 // GLOBAL: LEGOBATMAN 0x00938378
-// Every object of the game in "things", by index, up to the 0xff; the levels add their
-// own after it (LevelObject_AddExtra).
-LEVELOBJECT g_unk00938378[750] = {{4, 0, 0, "save_icon"}, {1, 0, 0, "parallax"}, {1, 0, 0, "legal"}, {1, 0, 0, "status_01"}, {1, 0, 0, "status_02"}, {1, 0, 0, "status_03"}, {1, 0, 0, "status_04"}, {1, 0, 0, "status_05"}, {1, 0, 0, "status_06"}, {0, 0, 0, "machinegun"}, {0}, {0, 0, 0, "walkie_talkie"}, {0}, {0, 0, 0, "lever"}, {0}, {0, 0, 0, "lever_base"}, {0, 0, 0, "lever_nob1"}, {0, 0, 0, "lever_nob2"}, {0, 0, 0, "lever_nob3"}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0, 0, 0, "lever_on"}, {0, 0, 0, "lever_off"}, {0, 0, 0, "hack_control"}, {0, 0, 0, "hack_door1"}, {0, 0, 0, "hack_door2"}, {0, 0, 0, "batarang"}, {0, 1, 0, "batarang_glow"}, {0, 0, 0, "robinarang"}, {0, 1, 0, "robinarang_glow"}, {0, 1, 0, "pistolflash"}, {5, 1, 0, "freezeflash"}, {0, 0, 0, "signal_base"}, {0, 0, 0, "bat_signal_off"}, {0, 0, 0, "bat_signal_on"}, {0, 0, 0, "bat_signal_light"}, {0, 0, 0, "robin_signal_off"}, {0, 0, 0, "robin_signal_on"}, {0, 0, 0, "robin_signal_light"}, {0, 0, 0, "grapple_point"}, {0, 0, 0, "grapple_point1"}, {0, 0, 0, "tightrope_base1"}, {0, 0, 0, "tightrope_base2"}, {0, 0, 0, "metal_bit1"}, {0, 0, 0, "metal_bit2"}, {0, 0, 0, "metal_bit3"}, {0, 0, 0, "metal_bit4"}, {0, 0, 0, "metal_bit5"}, {0, 0, 0, "metal_bit6"}, {0, 0, 0, "metal_bit7"}, {0, 0, 0, "attract_o_matic"}, {0, 0, 0, "accessbase"}, {0, 0, 0, "access1"}, {0, 0, 0, "access2"}, {0, 0, 0, "Access3"}, {0, 0, 0, "Access4"}, {0}, {0}, {0}, {0, 0, 0, "jokertarget"}, {0, 0, 0, "target"}, {0, 0, 0, "Spinner_default_Base"}, {0, 0, 0, "Spinner_default_Arm"}, {0, 0, 0, "ice_cube"}, {0, 0, 0, "ice_1"}, {0, 0, 0, "ice_2"}, {1, 0, 0, "Water_droplet"}, {3, 0, 0, "Detonator"}, {3, 0, 0, "SonicGun"}, {3, 0, 0, "VacuumGun"}, {3, 0, 0, "VacuumGun1"}, {3, 0, 0, "MadHatterThing"}, {0, 0, 0, "orange_1x1_brick"}, {0, 0, 0, "yellow_1x1_brick"}, {0, 0, 0, "brown_1x1_brick"}, {0, 0, 0, "sand_1x1_brick"}, {0, 0, 0, "lite_grey_1x1_brick"}, {0, 0, 0, "blue_1x1_brick"}, {0, 0, 0, "grey_brick"}, {0, 0, 0, "purple_brick"}, {0}, {0}, {0}, {0}, {2}, {0, 0, 1, NULL}, {0, 0, 1, NULL}, {0, 0, 1, NULL}, {0, 0, 1, NULL}, {0, 0, 1, NULL}, {0, 0, 1, NULL}, {0, 0, 1, NULL}, {0, 0, 1, NULL}, {0, 0, 1, NULL}, {0, 0, 1, NULL}, {3, 0, 1, NULL}, {3, 0, 1, NULL}, {5, 0, 1, "vehicle_thruster"}, {5, 0, 1, "vehicle_thruster_glow"}, {5, 0, 1, "wingMissile"}, {5, 0, 1, "torpGood"}, {5, 0, 1, "torpBad"}, {5, 0, 1, "scareBomb"}, {5, 0, 1, "photontorpedo"}, {5, 0, 1, "weaponGlow"}, {5, 0, 1, "photontorpedoglow1"}, {5, 0, 1, "weaponGlowSC"}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {3, 0, 2, NULL}, {3, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {0, 0, 2, NULL}, {3, 0, 0, "icon_question"}, {3, 0, 0, "silhouette_icon"}, {3, 0, 0, "silhouette_icon"}, {0, 0, 0, "icon_back_green"}, {0, 0, 0, "icon_back_blue"}, {0, 0, 0, "icon_back_neutral"}, {0}, {0, 0, 0, "coin_side1"}, {0, 0, 0, "coin_side2"}, {0, 0, 0, "coin_side3"}, {0, 0, 0, "coin_side4"}, {0, 0, 0, "coin_side5"}, {0, 0, 0, "coin_side6"}, {0, 0, 0, "coin_side7"}, {0, 0, 0, "coin_side8"}, {0, 0, 0, "coin_side9"}, {0, 0, 0, "coin_side10"}, {0, 0, 0, "silver_pan_coin1"}, {0, 0, 0, "silver_pan_coin2"}, {0, 0, 0, "silver_pan_coin3"}, {0, 0, 0, "silver_pan_coin4"}, {0, 0, 0, "silver_coin1"}, {0, 0, 0, "silver_coin2"}, {0, 0, 0, "silver_coin3"}, {0, 0, 0, "silver_coin4"}, {0, 0, 0, "gold_pan_coin1"}, {0, 0, 0, "gold_pan_coin2"}, {0, 0, 0, "gold_pan_coin3"}, {0, 0, 0, "gold_pan_coin4"}, {0, 0, 0, "gold_coin1"}, {0, 0, 0, "gold_coin2"}, {0, 0, 0, "gold_coin3"}, {0, 0, 0, "gold_coin4"}, {0, 0, 0, "blue_pan_coin1"}, {0, 0, 0, "blue_pan_coin2"}, {0, 0, 0, "blue_pan_coin3"}, {0, 0, 0, "blue_pan_coin4"}, {0, 0, 0, "blue_coin1"}, {0, 0, 0, "blue_coin2"}, {0, 0, 0, "blue_coin3"}, {0, 0, 0, "blue_coin4"}, {0, 0, 0, "heart"}, {0, 0, 0, "flat_heart"}, {0, 0, 0, "silver_heart"}, {0, 0, 0, "mini_kit_pickup"}, {0, 0, 0, "minikit_glow"}, {0, 0, 0, "minikit_glow2"}, {0, 0, 0, "itemglow1"}, {0}, {0}, {0}, {0, 0, 0, "red_brick"}, {0}, {0, 0, 0, "hint1"}, {0, 0, 0, "hint2"}, {0, 0, 0, "purple_coin1"}, {0, 0, 0, "purple_coin2"}, {0, 0, 0, "purple_coin3"}, {0, 0, 0, "purple_coin4"}, {0, 0, 0, "purple_pan_coin1"}, {0, 0, 0, "purple_pan_coin2"}, {0, 0, 0, "purple_pan_coin3"}, {0, 0, 0, "purple_pan_coin4"}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0, 0, 0, "signalglow1a"}, {0, 0, 0, "signalglow1b"}, {0}, {0}, {0}, {0}, {0, 0, 0, "moustache"}, {0, 0, 0, "rocket"}, {2, 0, 0, "thermal"}, {0}, {0}, {0, 0, 0, "bomb_main"}, {0, 0, 0, "bomb_off"}, {0, 0, 0, "bomb_red_off"}, {0, 0, 0, "bomb_red_on"}, {3, 0, 0, "IconObject_RGoon"}, {3, 0, 0, "IconObject_JGoon"}, {3, 0, 0, "IconObject_PGoon"}, {3, 0, 0, "twoface_coin"}, {0}, {0, 0, 0, "BatGrapple"}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0}, {0, 0, 0, "joker_base"}, {0, 0, 0, "joker_ant_1"}, {0, 0, 0, "joker_ant_2"}, {0, 0, 0, "Joker_Spin"}, {0, 0, 0, "Joker_lightOff"}, {0, 0, 0, "Joker_lightOn"}, {3, 0, 0, "skeleton_base"}, {1, 0, 0, "Mind_Control"}, {1, 0, 0, "Question_Mark"}, {0xff}};
+// Every object of the game in "things", by index, up to the 0xff; the levels
+// add their own after it (LevelObject_AddExtra).
+LEVELOBJECT g_unk00938378[750] = {{4, 0, 0, "save_icon"},
+                                  {1, 0, 0, "parallax"},
+                                  {1, 0, 0, "legal"},
+                                  {1, 0, 0, "status_01"},
+                                  {1, 0, 0, "status_02"},
+                                  {1, 0, 0, "status_03"},
+                                  {1, 0, 0, "status_04"},
+                                  {1, 0, 0, "status_05"},
+                                  {1, 0, 0, "status_06"},
+                                  {0, 0, 0, "machinegun"},
+                                  {0},
+                                  {0, 0, 0, "walkie_talkie"},
+                                  {0},
+                                  {0, 0, 0, "lever"},
+                                  {0},
+                                  {0, 0, 0, "lever_base"},
+                                  {0, 0, 0, "lever_nob1"},
+                                  {0, 0, 0, "lever_nob2"},
+                                  {0, 0, 0, "lever_nob3"},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0, 0, 0, "lever_on"},
+                                  {0, 0, 0, "lever_off"},
+                                  {0, 0, 0, "hack_control"},
+                                  {0, 0, 0, "hack_door1"},
+                                  {0, 0, 0, "hack_door2"},
+                                  {0, 0, 0, "batarang"},
+                                  {0, 1, 0, "batarang_glow"},
+                                  {0, 0, 0, "robinarang"},
+                                  {0, 1, 0, "robinarang_glow"},
+                                  {0, 1, 0, "pistolflash"},
+                                  {5, 1, 0, "freezeflash"},
+                                  {0, 0, 0, "signal_base"},
+                                  {0, 0, 0, "bat_signal_off"},
+                                  {0, 0, 0, "bat_signal_on"},
+                                  {0, 0, 0, "bat_signal_light"},
+                                  {0, 0, 0, "robin_signal_off"},
+                                  {0, 0, 0, "robin_signal_on"},
+                                  {0, 0, 0, "robin_signal_light"},
+                                  {0, 0, 0, "grapple_point"},
+                                  {0, 0, 0, "grapple_point1"},
+                                  {0, 0, 0, "tightrope_base1"},
+                                  {0, 0, 0, "tightrope_base2"},
+                                  {0, 0, 0, "metal_bit1"},
+                                  {0, 0, 0, "metal_bit2"},
+                                  {0, 0, 0, "metal_bit3"},
+                                  {0, 0, 0, "metal_bit4"},
+                                  {0, 0, 0, "metal_bit5"},
+                                  {0, 0, 0, "metal_bit6"},
+                                  {0, 0, 0, "metal_bit7"},
+                                  {0, 0, 0, "attract_o_matic"},
+                                  {0, 0, 0, "accessbase"},
+                                  {0, 0, 0, "access1"},
+                                  {0, 0, 0, "access2"},
+                                  {0, 0, 0, "Access3"},
+                                  {0, 0, 0, "Access4"},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0, 0, 0, "jokertarget"},
+                                  {0, 0, 0, "target"},
+                                  {0, 0, 0, "Spinner_default_Base"},
+                                  {0, 0, 0, "Spinner_default_Arm"},
+                                  {0, 0, 0, "ice_cube"},
+                                  {0, 0, 0, "ice_1"},
+                                  {0, 0, 0, "ice_2"},
+                                  {1, 0, 0, "Water_droplet"},
+                                  {3, 0, 0, "Detonator"},
+                                  {3, 0, 0, "SonicGun"},
+                                  {3, 0, 0, "VacuumGun"},
+                                  {3, 0, 0, "VacuumGun1"},
+                                  {3, 0, 0, "MadHatterThing"},
+                                  {0, 0, 0, "orange_1x1_brick"},
+                                  {0, 0, 0, "yellow_1x1_brick"},
+                                  {0, 0, 0, "brown_1x1_brick"},
+                                  {0, 0, 0, "sand_1x1_brick"},
+                                  {0, 0, 0, "lite_grey_1x1_brick"},
+                                  {0, 0, 0, "blue_1x1_brick"},
+                                  {0, 0, 0, "grey_brick"},
+                                  {0, 0, 0, "purple_brick"},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {2},
+                                  {0, 0, 1, NULL},
+                                  {0, 0, 1, NULL},
+                                  {0, 0, 1, NULL},
+                                  {0, 0, 1, NULL},
+                                  {0, 0, 1, NULL},
+                                  {0, 0, 1, NULL},
+                                  {0, 0, 1, NULL},
+                                  {0, 0, 1, NULL},
+                                  {0, 0, 1, NULL},
+                                  {0, 0, 1, NULL},
+                                  {3, 0, 1, NULL},
+                                  {3, 0, 1, NULL},
+                                  {5, 0, 1, "vehicle_thruster"},
+                                  {5, 0, 1, "vehicle_thruster_glow"},
+                                  {5, 0, 1, "wingMissile"},
+                                  {5, 0, 1, "torpGood"},
+                                  {5, 0, 1, "torpBad"},
+                                  {5, 0, 1, "scareBomb"},
+                                  {5, 0, 1, "photontorpedo"},
+                                  {5, 0, 1, "weaponGlow"},
+                                  {5, 0, 1, "photontorpedoglow1"},
+                                  {5, 0, 1, "weaponGlowSC"},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {3, 0, 2, NULL},
+                                  {3, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {0, 0, 2, NULL},
+                                  {3, 0, 0, "icon_question"},
+                                  {3, 0, 0, "silhouette_icon"},
+                                  {3, 0, 0, "silhouette_icon"},
+                                  {0, 0, 0, "icon_back_green"},
+                                  {0, 0, 0, "icon_back_blue"},
+                                  {0, 0, 0, "icon_back_neutral"},
+                                  {0},
+                                  {0, 0, 0, "coin_side1"},
+                                  {0, 0, 0, "coin_side2"},
+                                  {0, 0, 0, "coin_side3"},
+                                  {0, 0, 0, "coin_side4"},
+                                  {0, 0, 0, "coin_side5"},
+                                  {0, 0, 0, "coin_side6"},
+                                  {0, 0, 0, "coin_side7"},
+                                  {0, 0, 0, "coin_side8"},
+                                  {0, 0, 0, "coin_side9"},
+                                  {0, 0, 0, "coin_side10"},
+                                  {0, 0, 0, "silver_pan_coin1"},
+                                  {0, 0, 0, "silver_pan_coin2"},
+                                  {0, 0, 0, "silver_pan_coin3"},
+                                  {0, 0, 0, "silver_pan_coin4"},
+                                  {0, 0, 0, "silver_coin1"},
+                                  {0, 0, 0, "silver_coin2"},
+                                  {0, 0, 0, "silver_coin3"},
+                                  {0, 0, 0, "silver_coin4"},
+                                  {0, 0, 0, "gold_pan_coin1"},
+                                  {0, 0, 0, "gold_pan_coin2"},
+                                  {0, 0, 0, "gold_pan_coin3"},
+                                  {0, 0, 0, "gold_pan_coin4"},
+                                  {0, 0, 0, "gold_coin1"},
+                                  {0, 0, 0, "gold_coin2"},
+                                  {0, 0, 0, "gold_coin3"},
+                                  {0, 0, 0, "gold_coin4"},
+                                  {0, 0, 0, "blue_pan_coin1"},
+                                  {0, 0, 0, "blue_pan_coin2"},
+                                  {0, 0, 0, "blue_pan_coin3"},
+                                  {0, 0, 0, "blue_pan_coin4"},
+                                  {0, 0, 0, "blue_coin1"},
+                                  {0, 0, 0, "blue_coin2"},
+                                  {0, 0, 0, "blue_coin3"},
+                                  {0, 0, 0, "blue_coin4"},
+                                  {0, 0, 0, "heart"},
+                                  {0, 0, 0, "flat_heart"},
+                                  {0, 0, 0, "silver_heart"},
+                                  {0, 0, 0, "mini_kit_pickup"},
+                                  {0, 0, 0, "minikit_glow"},
+                                  {0, 0, 0, "minikit_glow2"},
+                                  {0, 0, 0, "itemglow1"},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0, 0, 0, "red_brick"},
+                                  {0},
+                                  {0, 0, 0, "hint1"},
+                                  {0, 0, 0, "hint2"},
+                                  {0, 0, 0, "purple_coin1"},
+                                  {0, 0, 0, "purple_coin2"},
+                                  {0, 0, 0, "purple_coin3"},
+                                  {0, 0, 0, "purple_coin4"},
+                                  {0, 0, 0, "purple_pan_coin1"},
+                                  {0, 0, 0, "purple_pan_coin2"},
+                                  {0, 0, 0, "purple_pan_coin3"},
+                                  {0, 0, 0, "purple_pan_coin4"},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0, 0, 0, "signalglow1a"},
+                                  {0, 0, 0, "signalglow1b"},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0, 0, 0, "moustache"},
+                                  {0, 0, 0, "rocket"},
+                                  {2, 0, 0, "thermal"},
+                                  {0},
+                                  {0},
+                                  {0, 0, 0, "bomb_main"},
+                                  {0, 0, 0, "bomb_off"},
+                                  {0, 0, 0, "bomb_red_off"},
+                                  {0, 0, 0, "bomb_red_on"},
+                                  {3, 0, 0, "IconObject_RGoon"},
+                                  {3, 0, 0, "IconObject_JGoon"},
+                                  {3, 0, 0, "IconObject_PGoon"},
+                                  {3, 0, 0, "twoface_coin"},
+                                  {0},
+                                  {0, 0, 0, "BatGrapple"},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0},
+                                  {0, 0, 0, "joker_base"},
+                                  {0, 0, 0, "joker_ant_1"},
+                                  {0, 0, 0, "joker_ant_2"},
+                                  {0, 0, 0, "Joker_Spin"},
+                                  {0, 0, 0, "Joker_lightOff"},
+                                  {0, 0, 0, "Joker_lightOn"},
+                                  {3, 0, 0, "skeleton_base"},
+                                  {1, 0, 0, "Mind_Control"},
+                                  {1, 0, 0, "Question_Mark"},
+                                  {0xff}};
 // GLOBAL: LEGOBATMAN 0x00960894
 extern WORLDINFO_s *WORLD;
 
@@ -4822,7 +5167,6 @@ i32 FUN_00426f80(Unk426f80Obj *obj) {
   return 0;
 }
 
-
 // FUNCTION: LEGOBATMAN 0x00426fc0
 static __declspec(noinline) void Unk_00426fc0(f32 *dst) {
   NuMtxCopyInline(dst, (f32 *)&vumtx_identity);
@@ -5150,7 +5494,7 @@ extern i32 ResetBits;
 i32 GetMaxHitPoints(GameObject_s *object);
 void SetHitPoints(GameObject_s *object, i32 hp);
 
-// FUNCTION: LEGOBATMAN 0x00427660
+// STUB: LEGOBATMAN 0x00427660
 void ResetPlayer(char *object, i32 reset_moves, nuvec_s *position,
                  i32 snap_to_surface) {
   GameObject_s *object_ = (GameObject_s *)object;
@@ -5265,8 +5609,8 @@ void ResetPlayer(char *object, i32 reset_moves, nuvec_s *position,
     if (OF(f32, object, 0x1254) > 0.0f) {
       OF(f32, object, 0x68) =
           NuSinApprox(OF(u16, object, 0x58)) * OF(f32, object, 0x1254);
-      OF(f32, object, 0x70) = NuSinApprox(OF(u16, object, 0x58) + 0x4000) *
-                              OF(f32, object, 0x1254);
+      OF(f32, object, 0x70) =
+          NuSinApprox(OF(u16, object, 0x58) + 0x4000) * OF(f32, object, 0x1254);
     }
   } else {
     OF(f32, object, 0x1254) = 0.0f;
@@ -5435,34 +5779,30 @@ i32 NewPlayerCharacter(char *object, i32 id, i32 old_id, i32 unused) {
       (OF(u32, OF(char *, object, 0x54), 4) & 0x2000) != 0) {
     OF(u16, object, 0x1304) = (u16)lean;
   }
-  OF(f32, object, 0x230) =
-      OF(f32,
-         OF(char *,
-            OF(char *, (CharSysView2 *)apicharsys, 0x20) +
-                OF(i16, object, 0x15b0) * 0x48,
-            0x24),
-         0xf8);
-  OF(f32, object, 0x234) =
-      OF(f32,
-         OF(char *,
-            OF(char *, (CharSysView2 *)apicharsys, 0x20) +
-                OF(i16, object, 0x15b0) * 0x48,
-            0x24),
-         0xfc);
-  OF(f32, object, 0x238) =
-      OF(f32,
-         OF(char *,
-            OF(char *, (CharSysView2 *)apicharsys, 0x20) +
-                OF(i16, object, 0x15b0) * 0x48,
-            0x24),
-         0x100);
-  OF(f32, object, 0x23c) =
-      OF(f32,
-         OF(char *,
-            OF(char *, (CharSysView2 *)apicharsys, 0x20) +
-                OF(i16, object, 0x15b0) * 0x48,
-            0x24),
-         0x104);
+  OF(f32, object, 0x230) = OF(f32,
+                              OF(char *,
+                                 OF(char *, (CharSysView2 *)apicharsys, 0x20) +
+                                     OF(i16, object, 0x15b0) * 0x48,
+                                 0x24),
+                              0xf8);
+  OF(f32, object, 0x234) = OF(f32,
+                              OF(char *,
+                                 OF(char *, (CharSysView2 *)apicharsys, 0x20) +
+                                     OF(i16, object, 0x15b0) * 0x48,
+                                 0x24),
+                              0xfc);
+  OF(f32, object, 0x238) = OF(f32,
+                              OF(char *,
+                                 OF(char *, (CharSysView2 *)apicharsys, 0x20) +
+                                     OF(i16, object, 0x15b0) * 0x48,
+                                 0x24),
+                              0x100);
+  OF(f32, object, 0x23c) = OF(f32,
+                              OF(char *,
+                                 OF(char *, (CharSysView2 *)apicharsys, 0x20) +
+                                     OF(i16, object, 0x15b0) * 0x48,
+                                 0x24),
+                              0x104);
   if (OF(i16, object, 0x15b0) == g_unk00936400) {
     FUN_00426d10(object);
   } else if ((OF(u8, OF(char *, OF(char *, object, 0x54), 0x24), 0x146) & 1) !=
@@ -5884,8 +6224,7 @@ i32 GameDrawCharacterModel(CHARACTERMODEL_s *model, ANIMPACKET_s *animation,
       if (level_alpha > 0 && OF(f32, object, 0x1554) > 0.0f &&
           OF(f32, object, 0x1450) > 0.0f &&
           (OF(f32, object, 0x220) == -1.0f ||
-           (TerLayer[OF(i8, object, 0x24f)].flags &
-            1) == 0) &&
+           (TerLayer[OF(i8, object, 0x24f)].flags & 1) == 0) &&
           g_unk00964e54 != 0) {
         config = OF(char *, OF(char *, object, 0x54), 0x24);
         if (OF(u8, config, 0x1da) < 0xff) {
@@ -6543,7 +6882,10 @@ struct RemoteNumberText_unk {
   f32 scale_add;  // 0x10
 };
 // GLOBAL: LEGOBATMAN 0x00935750
-RemoteNumberText_unk g_unk00935750[3] = {{0, 0.04f, -0.0175f, 0.7f, 0.3f}, {(i16 *)&g_unk009363c0, 0.0375f, -0.035f, 0.65f, 0.3f}, {(i16 *)&g_unk009364e4, 0.0375f, -0.035f, 0.65f, 0.3f}};
+RemoteNumberText_unk g_unk00935750[3] = {
+    {0, 0.04f, -0.0175f, 0.7f, 0.3f},
+    {(i16 *)&g_unk009363c0, 0.0375f, -0.035f, 0.65f, 0.3f},
+    {(i16 *)&g_unk009364e4, 0.0375f, -0.035f, 0.65f, 0.3f}};
 // GLOBAL: LEGOBATMAN 0x0093691c
 i32 g_unk0093691c = 1;
 // GLOBAL: LEGOBATMAN 0x00936920
@@ -6650,10 +6992,9 @@ void FUN_0042ad10(void *object) {
     if (OF(u8, carried, 0x15c3) != 0 && OF(f32, carried, 0x1548) != 2000000.0 &&
         OF(f32, obj, 0x1550) <
             (f32)OF(u8, OF(char *, (char *)WORLD, 0x12c), 0xdd) &&
-        MatrixReflection(&matrix, OF(u8, carried, 0x15c3),
-                         OF(f32, carried, 0x1548),
-                         OF(f32, OF(char *, (char *)WORLD, 0x12c), 0xd0),
-                         &reflected) != 0) {
+        MatrixReflection(
+            &matrix, OF(u8, carried, 0x15c3), OF(f32, carried, 0x1548),
+            OF(f32, OF(char *, (char *)WORLD, 0x12c), 0xd0), &reflected) != 0) {
       reflection = &reflected;
     } else {
       reflection = 0;
@@ -6738,8 +7079,8 @@ void FUN_0042ad10(void *object) {
                  ? OF(numtx_s, obj + locator * 0x40, 0xb98)
                  : OF(numtx_s, obj, 0xb8);
     reflected = OF(numtx_s, obj, 0x138);
-    CharScene_Draw((CSWORLD_s *)((char *)WORLD), OF(i16, obj, 0x15b0),
-                   &matrix, OF(u8, obj, 0x15c4) != 0 ? &reflected : 0);
+    CharScene_Draw((CSWORLD_s *)((char *)WORLD), OF(i16, obj, 0x15b0), &matrix,
+                   OF(u8, obj, 0x15c4) != 0 ? &reflected : 0);
   }
   if (OF(f32, obj, 0x11d8) > 0.0f) {
     DrawWeapons((Unk42a440Obj *)obj, OF(u8, obj, 0x15c4), OF(f32, obj, 0x11d8));
@@ -7130,8 +7471,10 @@ drawn:
         NuMtxPreScale(&matrix2, &ice_scale);
       }
       if (OF(f32, obj, 0x988) < 2.0f) {
-        offset.x = (1.0f - OF(f32, obj, 0x988) * 0.5f) *
-                   (0.025f - NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 0.05f);
+        offset.x =
+            (1.0f - OF(f32, obj, 0x988) * 0.5f) *
+            (0.025f -
+             NuFloatRand((nurand_s *)&(*(NURAND_s *)&g_unk0095fd58)) * 0.05f);
         offset.y = 0.0f;
         offset.z = 0.0f;
         NuVecRotateY(&offset, &offset, OF(u16, obj, 0x246));

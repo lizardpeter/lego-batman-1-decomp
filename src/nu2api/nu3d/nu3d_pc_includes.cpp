@@ -1,34 +1,33 @@
 // nu2api/nu3d/nu3d_includes.cpp: placed by tools/new.py; file name unproven.
 
-
-#include "../../batman/cnuconsole_unk_vars.h"
-#include "../nucore/common.h"
-#include "../nucore/nuthread.h"
-#include "nu3d_includes_vars.h"
-#include "../numath/nufloat.h"
-#include "../numath/nutrig.h"
-#include "../numath/nutrig_unk.h"
-#include "../numath/nuvec4_state.h"
-#include "nu3d_types.h"
-#include <string.h>
 #include "../../batman/cnuconsole_unk_api.h"
+#include "../../batman/cnuconsole_unk_vars.h"
 #include "../../batman/pc/d3dCore.h"
 #include "../../batman/pcsettings.h"
 #include "../gamelib/listman_gen_api.h"
+#include "../nucore/common.h"
 #include "../nucore/numem_unk_api.h"
+#include "../nucore/nuthread.h"
 #include "../nucore/pc/nufile_pc_api.h"
-#include "nu3d_includes_api.h"
+#include "../numath/nufloat.h"
 #include "../numath/numath_includes_api.h"
+#include "../numath/nutrig.h"
+#include "../numath/nutrig_unk.h"
+#include "../numath/nuvec.h"
+#include "../numath/nuvec4_state.h"
 #include "../numath/nuvec4_unk_api.h"
 #include "../nustreamprocess/nustreamprocess.h"
 #include "../nuwin32/d3dCalls_unk_api.h"
+#include "nu3d_includes_api.h"
+#include "nu3d_includes_vars.h"
+#include "nu3d_pc_includes_api.h"
+#include "nu3d_pc_includes_vars.h"
+#include "nu3d_types.h"
 #include "numtl.h"
 #include "nurndrstat.h"
 #include "nutex.h"
-#include "nu3d_pc_includes_api.h"
-#include "nu3d_pc_includes_vars.h"
 #include "unk_00528e10_api.h"
-#include "../numath/nuvec.h"
+#include <string.h>
 // nu2api/nu3d: NuMainFilterGen (RTTI vtable 0x8982bc; saga
 // nupostfilter_generic.cpp). File name by analogy with the
 // nu3d_includes.cpp anchor at 0x701e80; unproven.
@@ -39,22 +38,22 @@
 #include "../numath/numtx_api.h"
 #include "../numath/numtx_identity.h"
 #include "../numath/numtx_inline_unk.h"
-#include <math.h>
-#include "nupostfilter.h"
-#include "../nuwin32/pcdevicestatecache.h"
 #include "../numath/nuvec4.h"
+#include "../nuwin32/pcdevicestatecache.h"
+#include "nupostfilter.h"
+#include <math.h>
 // nu2api/nu3d_includes.cpp: placed by tools/new.py; file name unproven.
 
-#include <stddef.h>
 #include "../nu2api_types.h"
-#include "../nucore/numem.h"
-#include "../nucore/nustring.h"
-#include "../numath/nuplane.h"
-#include "nurndr_dbg.h"
-#include "../nucore/nupad_gen_api.h"
-#include "../nucore/nutime_unk_api.h"
-#include "nucamera.h"
 #include "../nucore/nuapi_unk.h"
+#include "../nucore/numem.h"
+#include "../nucore/nupad_gen_api.h"
+#include "../nucore/nustring.h"
+#include "../nucore/nutime_unk_api.h"
+#include "../numath/nuplane.h"
+#include "nucamera.h"
+#include "nurndr_dbg.h"
+#include <stddef.h>
 // nu2api/nu3d: NuEdgeAAFilterGen (RTTI vtable 0x897d7c; saga
 // nupostfilter_generic.cpp), after the nu3d_includes.cpp anchor
 // at 0x701e80. File boundary unproven.
@@ -62,8 +61,8 @@
 // nu2api/nu3d: NuSSAOFilterGen (RTTI vtable 0x897dc4; saga
 // nupostfilter_generic.cpp). File boundary unproven.
 
-#include <stdlib.h>
 #include "../numath/numath_includes_vars.h"
+#include <stdlib.h>
 // nu2api/nu3d/nu3d_includes.cpp is named by the allocations in
 // NuMovieGrabBegin. The Mac symbols place NuFileWriteBlockHeader,
 // NuFileEndBlock and WriteAVIIndexEntry immediately before the public
@@ -73,44 +72,44 @@
 #include <stdio.h>
 // nu2api/nu3d/nu3d_includes.cpp (leaked __FILE__ in Destroy).
 
+#include "../../batman/job_occlusion_api.h"
+#include "../../batman/move_unk_api.h"
 #include "../../batman/unk_005be5b0_api.h"
+#include "../../gameapi/ai/aisys_unk.h"
 #include "../../gameapi/gameobject_unk.h"
-#include <xmmintrin.h>
 #include "../nucore/nufile.h"
-#include "../numath/numath_types.h"
-#include "../numath/nufloat_unk_api.h"
-#include "nuhgobj_unk.h"
-#include "nuspecial.h"
-#include "../numath/nuvec_api.h"
-#include "nuqfnt.h"
-#include <stdarg.h>
+#include "../nucore/virtualstackallocator.h"
 #include "../nufile/nufpar.h"
 #include "../nufile/nufpar_com_unk_api.h"
+#include "../numath/nufloat_unk_api.h"
+#include "../numath/numath_types.h"
+#include "../numath/nuvec_api.h"
 #include "nugscn_unk.h"
-#include <float.h>
-#include "../../gameapi/ai/aisys_unk.h"
-#include "nuwind.h"
+#include "nuhgobj_unk.h"
 #include "nuhspecial.h"
+#include "nuqfnt.h"
+#include "nuspecial.h"
+#include "nuwind.h"
 #include "pc/effectsurface.h"
-#include "../../batman/job_occlusion_api.h"
-#include "../nucore/virtualstackallocator.h"
 #include "pc/pc_types.h"
-#include <d3d9.h>
-#include "unk_0069c950_api.h"
-#include <windows.h>
-#include "unk_00694a00_api.h"
-#include <xmemory>
 #include "shader_uniforms.h"
+#include "unk_00694a00_api.h"
+#include "unk_0069c950_api.h"
+#include <d3d9.h>
 #include <d3dx9math.h>
-#include "../../batman/move_unk_api.h"
+#include <float.h>
+#include <stdarg.h>
+#include <windows.h>
+#include <xmemory>
+#include <xmmintrin.h>
 // nu2api/nu3d, file unknown (between nugscn_dlist.cpp and numtl_dlist.cpp,
 // after NuPostFilter::copy/blur7x7): NuDeferredFilter (RTTI vtable 0x89835c),
 // the PC NuDeferredFilterGen.
 
-#include <stdexcept>
-#include <xutility>
 #include "../../batman/unk_0051e910_api.h"
+#include <stdexcept>
 #include <vector>
+#include <xutility>
 
 // GLOBAL: LEGOBATMAN 0x029e3dc0
 Unk_029f2b30_s g_unk029e3dc0[16];
@@ -127,8 +126,8 @@ i32 FUN_007a46d0(i32 a, i32 b);
 
 // Debug reports, empty in this build. VC8 drops the format string of a call of
 // such a static function, but keeps the call and its other arguments, once a
-// pointer was among those in an earlier call. The texts are not known. Names made
-// up.
+// pointer was among those in an earlier call. The texts are not known. Names
+// made up.
 // FUNCTION: LEGOBATMAN 0x006e40c0
 static void NuErrorUnk006e40c0(const char *format, ...) {}
 
@@ -215,8 +214,8 @@ static void PCSpecialTransposeMatrix(NUMTX *out, NUMTX *matrix) {
 
 // Keeps PCSpecialTransposeMatrix alive, emitted out-of-line with the original's
 // convention (out->ecx, matrix->eax). Its real caller (0x6f1720) is matched in
-// nu3d_pc_includes.cpp against a second static copy; this stand-in goes when the
-// two files become the one translation unit they were.
+// nu3d_pc_includes.cpp against a second static copy; this stand-in goes when
+// the two files become the one translation unit they were.
 void Unk_InlineUser_006e4320(NUMTX *out, NUMTX *matrix) {
   PCSpecialTransposeMatrix(out, matrix);
 }
@@ -704,7 +703,6 @@ void FUN_006e4dd0(nueffecttex_s *t) {
   SafeRelease_006e4dd0(&t->surface);
 }
 
-
 static inline void SamplerReset_006e5060(void **tuple) {
   *(i32 *)(tuple + 1) = 0;
   *tuple = g_unk012449d0;
@@ -1010,7 +1008,6 @@ u8 *Unk_006e54e0(void) { return ((u8 *)&g_unk00b10a18.f_30); }
 // FUNCTION: LEGOBATMAN 0x006e54f0
 char *Unk_006e54f0(void) { return g_unk00b10a18.f_0; }
 
-
 // FUNCTION: LEGOBATMAN 0x006e5500
 u8 *Unk_006e5500(void) { return (u8 *)g_unk00b10a18.f_90; }
 
@@ -1049,7 +1046,6 @@ static void FUN_006e5590(i32 *s) {
   g_unk00b10a18.f_2c = s[11];
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006e5600
 static void FUN_006e5600(i32 *s) {
   g_unk00b10a18.f_90[0] = s[0];
@@ -1065,7 +1061,6 @@ static void FUN_006e5600(i32 *s) {
   g_unk00b10a18.f_90[10] = s[10];
   g_unk00b10a18.f_90[11] = s[11];
 }
-
 
 // FUNCTION: LEGOBATMAN 0x006e5670
 static void FUN_006e5670(i32 *s) {
@@ -1336,7 +1331,8 @@ void Unk_InlineUser_006e5b20(u32 attribs) { SetDepthMode((attribs >> 14) & 3); }
 
 // FUNCTION: LEGOBATMAN 0x006e5bb0
 static void FUN_006e5bb0(i32 mode, u32 arg) {
-  if (PCDeviceStateCacheEnabled != 0 && g_unk009d6978.state_key == mode && mode != 10) {
+  if (PCDeviceStateCacheEnabled != 0 && g_unk009d6978.state_key == mode &&
+      mode != 10) {
     return;
   }
   PCDeviceSetRenderState(0xce, 0);
@@ -2954,7 +2950,11 @@ void NuMtxGetFrustumD3D(NUMTX *matrix, f32 *left, f32 *right, f32 *bottom,
 void NuMtxGetPerspectiveD3D(NUMTX *mtx, f32 *fovy, f32 *aspect, f32 *zNear,
                             f32 *zFar);
 // GLOBAL: LEGOBATMAN 0x009a19e8
-RenderPostViewportPrefix_vars RenderPostViewportPrefix = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 68, 0, 0, 96, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 68, 0, 0, 96, 67, 0, 0, 128, 63, 0, 0, 128, 63}, 1.0f, 1.0f};
+RenderPostViewportPrefix_vars RenderPostViewportPrefix = {
+    {0, 0, 0, 0, 0, 0, 0,  0,  0, 0, 32, 68, 0, 0, 96,  67, 0, 0, 0,   0,
+     0, 0, 0, 0, 0, 0, 32, 68, 0, 0, 96, 67, 0, 0, 128, 63, 0, 0, 128, 63},
+    1.0f,
+    1.0f};
 
 // FUNCTION: LEGOBATMAN 0x006e7280
 void FUN_006e7280(NUMTX *view, NUMTX *projection) {
@@ -3065,10 +3065,10 @@ void PCGraphicsSetSamplerTuple(u32 stage, const u32 *tuple) {
   PCDeviceSamplerInvalidation[stage][1] = tuple[1];
 }
 
-#define NUMTL_ZMODE_OFF 3 /* no z buffer */
-#define NUMTL_ZMODE_ALWAYS 2 /* z write without a z test */
+#define NUMTL_ZMODE_OFF 3       /* no z buffer */
+#define NUMTL_ZMODE_ALWAYS 2    /* z write without a z test */
 #define NUMTL_ZMODE_READ_ONLY 1 /* z test, no z write */
-#define NUMTL_ZMODE_NORMAL 0 /* z test (less or equal) and z write */
+#define NUMTL_ZMODE_NORMAL 0    /* z test (less or equal) and z write */
 static i32 NuDisplayHandlerZMode;
 
 static void PCDisplayHandlerSetZMode(i32 mode) {
@@ -4215,8 +4215,7 @@ i32 FUN_006e8f40(i32 n, HANDLE *handles) {
     }
     for (i32 i = 0; i < n; i++) {
       i32 code;
-      if (GetExitCodeThread(handles[i], (unsigned long *)&code) ==
-              0x103 ||
+      if (GetExitCodeThread(handles[i], (unsigned long *)&code) == 0x103 ||
           !CloseHandle(handles[i])) {
         NuErrorUnk006e40d0("");
         return 0;
@@ -4260,11 +4259,14 @@ i32 NuMovieGrabRunThreads(i32 start, i32 end, i32 minsz,
   }
   (*(MovieGrabThreads *)&g_movieGrabThreads).chunks[count - 1].f8 = end;
   for (i32 i = 1; i < count; i++) {
-    (*(MovieGrabThreads *)&g_movieGrabThreads).handles[i] =
-        CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)fn, &(*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i], 0, NULL);
+    (*(MovieGrabThreads *)&g_movieGrabThreads).handles[i] = CreateThread(
+        NULL, 0, (LPTHREAD_START_ROUTINE)fn,
+        &(*(MovieGrabThreads *)&g_movieGrabThreads).chunks[i], 0, NULL);
   }
   fn(&(*(MovieGrabThreads *)&g_movieGrabThreads).chunks[0]);
-  return FUN_006e8f40(count - 1, &(*(MovieGrabThreads *)&g_movieGrabThreads).handles[1]) != 0;
+  return FUN_006e8f40(count - 1,
+                      &(*(MovieGrabThreads *)&g_movieGrabThreads).handles[1]) !=
+         0;
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -4898,7 +4900,6 @@ extern u32 g_rndr_299658c;
 // FUNCTION: LEGOBATMAN 0x006ea3d0
 void Unk_006ea3d0(void) {}
 
-
 // FUNCTION: LEGOBATMAN 0x006ea3e0
 void NuMovieGrabClear(u32 flags, u32 color, f32 z) {
   i32 mode = g_unk029dcc24;
@@ -5211,7 +5212,9 @@ void FUN_006ea9b0() {
 }
 
 // FUNCTION: LEGOBATMAN 0x006eab50
-void FUN_006eab50() { PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&g_unk029dcc44); }
+void FUN_006eab50() {
+  PCDeviceReleaseTexture((IDirect3DBaseTexture9 **)&g_unk029dcc44);
+}
 
 // FUNCTION: LEGOBATMAN 0x006eab60
 void MovieReleaseTextureAndFinish() {
@@ -5241,20 +5244,34 @@ void PCEnqueueHierarchyShadowGroup(NUMTX *matrix, void *ellipse,
   if (PCShadowPacketCount >= 280) {
     return;
   }
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].near_value = PCShadowNearValue;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].far_value = PCShadowFarValue;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state0 = (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).state0;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state1 = (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).state1;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state2 = (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).state2;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state_byte = ((i8 *)&g_rndr_299658c)[3];
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].matrix = *matrix;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].ellipse = ellipse;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].ellipse_count = (u8)ellipse_count;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].cylinder = cylinder;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].cylinder_count = (u8)cylinder_count;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].third_shape = third;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].third_count = (u8)third_count;
-  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].sequence = (u8)PCShadowPacketSequence;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount]
+      .near_value = PCShadowNearValue;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount]
+      .far_value = PCShadowFarValue;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state0 =
+      (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).state0;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state1 =
+      (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).state1;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].state2 =
+      (*(union PC_HG_SHADOW_STATE *)&g_unk029dcc34).state2;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount]
+      .state_byte = ((i8 *)&g_rndr_299658c)[3];
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].matrix =
+      *matrix;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].ellipse =
+      ellipse;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount]
+      .ellipse_count = (u8)ellipse_count;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].cylinder =
+      cylinder;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount]
+      .cylinder_count = (u8)cylinder_count;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount]
+      .third_shape = third;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount]
+      .third_count = (u8)third_count;
+  ((struct PC_HG_SHADOW_PACKET *)&g_unk029e6960)[PCShadowPacketCount].sequence =
+      (u8)PCShadowPacketSequence;
   ++PCShadowPacketCount;
   ++PCShadowPacketSequence;
 }
@@ -5529,9 +5546,12 @@ void FUN_006eb080(nuvec_s *a0, nuvec_s *a1, nuvec_s *a2, nuvec_s *a3,
   NuVecMtxRotate(&render_state.light_direction_07c[0], a0, (numtx_s *)vp);
   NuVecMtxRotate(&render_state.light_direction_07c[1], a2, (numtx_s *)vp);
   NuVecMtxRotate(&render_state.light_direction_07c[2], a4, (numtx_s *)vp);
-  NuVecNorm(&render_state.light_direction_07c[0], &render_state.light_direction_07c[0]);
-  NuVecNorm(&render_state.light_direction_07c[1], &render_state.light_direction_07c[1]);
-  NuVecNorm(&render_state.light_direction_07c[2], &render_state.light_direction_07c[2]);
+  NuVecNorm(&render_state.light_direction_07c[0],
+            &render_state.light_direction_07c[0]);
+  NuVecNorm(&render_state.light_direction_07c[1],
+            &render_state.light_direction_07c[1]);
+  NuVecNorm(&render_state.light_direction_07c[2],
+            &render_state.light_direction_07c[2]);
   ++render_state.global_id;
   ++render_state.lights_id;
   render_state.light_packet_cache = 0;
@@ -5543,8 +5563,8 @@ i32 FUN_006eb170(nuvec4_s *position, nuvec_s *colour, u32 count) {
   render_state.point_light_count = (u8)count;
   NuMemCpy(render_state.point_light_colour, colour, count * sizeof(nuvec_s));
   for (u32 i = 0; i != count; i++) {
-    NuVecMtxTransform((nuvec_s *)&render_state.point_lights[i].position, (nuvec_s *)&position[i],
-                      vp);
+    NuVecMtxTransform((nuvec_s *)&render_state.point_lights[i].position,
+                      (nuvec_s *)&position[i], vp);
     render_state.point_lights[i].inverse_range = 1.0f / position[i].w;
   }
   ++render_state.global_id;
@@ -5557,7 +5577,8 @@ i32 FUN_006eb170(nuvec4_s *position, nuvec_s *colour, u32 count) {
 void FUN_006eb200(nuvec4_s *position, nuvec4_s *direction, nuvec_s *colour) {
   numtx_s *vp = (numtx_s *)NuCameraGetViewportMtx();
   render_state.spot_colour = *colour;
-  NuVecMtxTransform((nuvec_s *)&render_state.spot_position, (nuvec_s *)position, vp);
+  NuVecMtxTransform((nuvec_s *)&render_state.spot_position, (nuvec_s *)position,
+                    vp);
   NuVecMtxRotate(&render_state.spot_direction, (nuvec_s *)direction, vp);
   render_state.spot_inverse_range = 1.0f / position->w;
   render_state.spot_angle = direction->w;
@@ -6421,7 +6442,8 @@ void NuDisplayListDrawFaceOn(void *arg) {
     return;
   }
   PCDeviceSetStreamSource(0, packet->vertex_buffer, 0, 32);
-  PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)4, packet->first_vertex, packet->primitive_count * 2u);
+  PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)4, packet->first_vertex,
+                        packet->primitive_count * 2u);
 }
 
 struct RndrVec5View {
@@ -6533,19 +6555,23 @@ void FUN_006ec540(f32 *p) {
       FUN_00692d10(7, (*(Unk6ec540Lights *)&g_unk00b10a18).v[4]);
       FUN_00692d10(8, (*(Unk6ec540Lights *)&g_unk00b10a18).v[5]);
     }
-    f32 *extra = NuTexAnm_GetUnk009a6ea4() != 0 ? (*(Unk6ec540Lights *)&g_unk00b10a18).v[6]
-                                                : (*(Unk6ec540Lights *)&g_unk00b10a18).v[0];
+    f32 *extra = NuTexAnm_GetUnk009a6ea4() != 0
+                     ? (*(Unk6ec540Lights *)&g_unk00b10a18).v[6]
+                     : (*(Unk6ec540Lights *)&g_unk00b10a18).v[0];
     if (PCDeviceHardwareVertexProcessingPC >= 4) {
       FUN_00692d10(0x75, extra);
     }
   }
   if (light != 0) {
     col[0] = RNDR_MAX((*(Unk6ec540Lights *)&g_unk00b10a18).v[0][0],
-                      RNDR_MAX((*(Unk6ec540Lights *)&g_unk00b10a18).v[1][0], (*(Unk6ec540Lights *)&g_unk00b10a18).v[2][0]));
+                      RNDR_MAX((*(Unk6ec540Lights *)&g_unk00b10a18).v[1][0],
+                               (*(Unk6ec540Lights *)&g_unk00b10a18).v[2][0]));
     col[1] = RNDR_MAX((*(Unk6ec540Lights *)&g_unk00b10a18).v[0][1],
-                      RNDR_MAX((*(Unk6ec540Lights *)&g_unk00b10a18).v[1][1], (*(Unk6ec540Lights *)&g_unk00b10a18).v[2][1]));
+                      RNDR_MAX((*(Unk6ec540Lights *)&g_unk00b10a18).v[1][1],
+                               (*(Unk6ec540Lights *)&g_unk00b10a18).v[2][1]));
     col[2] = RNDR_MAX((*(Unk6ec540Lights *)&g_unk00b10a18).v[0][2],
-                      RNDR_MAX((*(Unk6ec540Lights *)&g_unk00b10a18).v[1][2], (*(Unk6ec540Lights *)&g_unk00b10a18).v[2][2]));
+                      RNDR_MAX((*(Unk6ec540Lights *)&g_unk00b10a18).v[1][2],
+                               (*(Unk6ec540Lights *)&g_unk00b10a18).v[2][2]));
     col[3] = 1.0f;
   } else {
     col[0] = col[1] = col[2] = col[3] = 1.0f;
@@ -6607,7 +6633,9 @@ void Unk_006ec850(const Unk006ec850State *src) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ec880
-void Unk_006ec880(i32 value) { g_rndr_tex_state_cur = (RndrTexState006ec890 *)value; }
+void Unk_006ec880(i32 value) {
+  g_rndr_tex_state_cur = (RndrTexState006ec890 *)value;
+}
 
 // FUNCTION: LEGOBATMAN 0x006ec890
 void FUN_006ec890(void) {
@@ -6973,7 +7001,8 @@ void Unk_006ecf20(void) {}
 // FUNCTION: LEGOBATMAN 0x006ecf30
 void RendererClearUpdate(i32 frames) {
   for (i32 i = 0; i < 32; i++) {
-    RENDERER_CLEAR_RECORD *record = &((RENDERER_CLEAR_RECORD *)&g_unk00b0bb00)[i];
+    RENDERER_CLEAR_RECORD *record =
+        &((RENDERER_CLEAR_RECORD *)&g_unk00b0bb00)[i];
     if (record->active != 0) {
       record->active -= frames;
       if (record->active <= 0) {
@@ -7390,15 +7419,15 @@ void NuVpRestore(void) {
 void NuVpSetClipRect(f32 min_x, f32 min_y, f32 max_x, f32 max_y) {
   f32 left = (f32)(*(VpDevView *)&vpCurrent).x;
   f32 top;
-  (*(VpDevView *)&vpCurrent).clip_min_x =
-      VP_MIN(VP_MAX(min_x, left), left + (*(VpDevView *)&vpCurrent).width * 0.0625);
+  (*(VpDevView *)&vpCurrent).clip_min_x = VP_MIN(
+      VP_MAX(min_x, left), left + (*(VpDevView *)&vpCurrent).width * 0.0625);
   top = (f32)(*(VpDevView *)&vpCurrent).y;
-  (*(VpDevView *)&vpCurrent).clip_min_y =
-      VP_MIN(VP_MAX(min_y, top), top + (*(VpDevView *)&vpCurrent).height * 0.0625);
-  (*(VpDevView *)&vpCurrent).clip_max_x =
-      VP_MIN(VP_MAX(max_x, left), left + (*(VpDevView *)&vpCurrent).width * 0.0625);
-  (*(VpDevView *)&vpCurrent).clip_max_y =
-      VP_MIN(VP_MAX(max_y, top), top + (*(VpDevView *)&vpCurrent).height * 0.0625);
+  (*(VpDevView *)&vpCurrent).clip_min_y = VP_MIN(
+      VP_MAX(min_y, top), top + (*(VpDevView *)&vpCurrent).height * 0.0625);
+  (*(VpDevView *)&vpCurrent).clip_max_x = VP_MIN(
+      VP_MAX(max_x, left), left + (*(VpDevView *)&vpCurrent).width * 0.0625);
+  (*(VpDevView *)&vpCurrent).clip_max_y = VP_MIN(
+      VP_MAX(max_y, top), top + (*(VpDevView *)&vpCurrent).height * 0.0625);
   vport_inval = 1;
 }
 
@@ -7503,9 +7532,11 @@ extern "C" void NuVpUpdate(void) {
       rounded_height = (f32)height;
       g_unk00b0bab0 = (f64)(*(VpDevView *)&vpCurrent).height / rounded_height;
       g_unk00b1bf6c =
-          (f64)(i32)((u32)(*(VpDevView *)&vpCurrent).width - (u32)width) / rounded_width;
-      g_unk00b0baf8 = -(f32)(i32)((u32)(*(VpDevView *)&vpCurrent).height - (u32)height) /
-                      rounded_height;
+          (f64)(i32)((u32)(*(VpDevView *)&vpCurrent).width - (u32)width) /
+          rounded_width;
+      g_unk00b0baf8 =
+          -(f32)(i32)((u32)(*(VpDevView *)&vpCurrent).height - (u32)height) /
+          rounded_height;
       if (clipped_left != 0) {
         g_unk00b1bf6c = -g_unk00b1bf6c;
       }
@@ -7533,7 +7564,8 @@ extern "C" void NuVpUpdate(void) {
     reciprocal = (f32)(1.0 / ((f64)(*(VpDevView *)&vpCurrent).clip_max_x -
                               (f64)(*(VpDevView *)&vpCurrent).clip_min_x));
     (*(VpDevView *)&vpCurrent).scissor_scale_x = reciprocal;
-    (*(VpDevView *)&vpCurrent).projection_scale_x = (*(VpDevView *)&vpCurrent).scissor_scale_x;
+    (*(VpDevView *)&vpCurrent).projection_scale_x =
+        (*(VpDevView *)&vpCurrent).scissor_scale_x;
   }
   if ((*(VpDevView *)&vpCurrent).clip_min_y == 0.0f &&
       (*(VpDevView *)&vpCurrent).clip_max_y == 1.0f) {
@@ -7544,7 +7576,8 @@ extern "C" void NuVpUpdate(void) {
     reciprocal = (f32)(1.0 / ((f64)(*(VpDevView *)&vpCurrent).clip_max_y -
                               (f64)(*(VpDevView *)&vpCurrent).clip_min_y));
     (*(VpDevView *)&vpCurrent).scissor_scale_y = reciprocal;
-    (*(VpDevView *)&vpCurrent).projection_scale_y = (*(VpDevView *)&vpCurrent).scissor_scale_y;
+    (*(VpDevView *)&vpCurrent).projection_scale_y =
+        (*(VpDevView *)&vpCurrent).scissor_scale_y;
   }
 }
 
@@ -7579,9 +7612,11 @@ void NuVpSetRegions(f32 source_x, f32 source_y, f32 source_right,
   (*(RPV_PREFIX *)&RenderPostViewportPrefix).x_offset = dest_x;
   (*(RPV_PREFIX *)&RenderPostViewportPrefix).y_offset = dest_y;
   f32 width = (f32)PS2_VREZ_W;
-  (*(RPV_PREFIX *)&RenderPostViewportPrefix).width_scale = (dest_right - dest_x) / width;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).width_scale =
+      (dest_right - dest_x) / width;
   f32 height = (f32)PS2_VREZ_H;
-  (*(RPV_PREFIX *)&RenderPostViewportPrefix).height_scale = (dest_bottom - dest_y) / height;
+  (*(RPV_PREFIX *)&RenderPostViewportPrefix).height_scale =
+      (dest_bottom - dest_y) / height;
   (*(RPV_PREFIX *)&RenderPostViewportPrefix).projection_adjust.x_scale =
       width / (source_right - source_x);
   (*(RPV_PREFIX *)&RenderPostViewportPrefix).projection_adjust.y_scale =
@@ -7720,36 +7755,46 @@ void Unk_006ede20(void) {
     idx = 0;
   }
   if (idx != -1) {
-    i32 any = g_unk029e6380.nuspecial_shadow_manager_2 != 0 || g_unk029e6380.f_84 != 0;
+    i32 any = g_unk029e6380.nuspecial_shadow_manager_2 != 0 ||
+              g_unk029e6380.f_84 != 0;
     if (any) {
       n = 0;
       for (i = 0; i != g_unk029e6380.f_84; i++) {
         i32 count = 0;
-        FUN_0073a5e0((Unk73a5e0Light *)g_unk029e6380.f_4[i], (char **)mem, extra,
-                     (void **)&g_unk029dcb28[n], &count);
+        FUN_0073a5e0((Unk73a5e0Light *)g_unk029e6380.f_4[i], (char **)mem,
+                     extra, (void **)&g_unk029dcb28[n], &count);
         n += count;
       }
-      if (g_unk029e6380.nuspecial_shadow_manager_2 && g_PCSettings.shadows_enabled &&
-          g_PCSettings.shadow_method == 2) {
+      if (g_unk029e6380.nuspecial_shadow_manager_2 &&
+          g_PCSettings.shadows_enabled && g_PCSettings.shadow_method == 2) {
         i32 count = 0;
-        FUN_0073a5e0((Unk73a5e0Light *)g_unk029e6380.nuspecial_shadow_manager_2, (char **)mem,
-                     extra, (void **)&((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].flag10, &count);
+        FUN_0073a5e0(
+            (Unk73a5e0Light *)g_unk029e6380.nuspecial_shadow_manager_2,
+            (char **)mem, extra,
+            (void **)&((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx]
+                .flag10,
+            &count);
         if (count == 0) {
           ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].flag10 = 0;
         }
       } else {
         ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].flag10 = 0;
       }
-      ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].items = g_unk029dcb28;
+      ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].items =
+          g_unk029dcb28;
       ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].count = n;
       ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].active =
-          (n > 0 || ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].flag10 != 0) ? 1 : 0;
+          (n > 0 ||
+           ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].flag10 != 0)
+              ? 1
+              : 0;
     } else {
       ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].active = 0;
     }
   }
   if (g_PCSettings.dynamic_light_quality == 1 && idx != -1 &&
-      (g_unk029dcc12 = 1, ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].count > 0)) {
+      (g_unk029dcc12 = 1,
+       ((Unk6ede20Slot *)((u8 *)g_unk029e3dc0 + 0x3c))[idx].count > 0)) {
     return;
   }
   g_unk029dcc12 = 0;
@@ -7791,7 +7836,8 @@ extern "C" i32 NuRndrSetSpecularLightPS(const NUVEC *direction,
   if (intensity != NULL) {
     rndrstream_specular_intensity = *intensity;
   }
-  NuVecInvMtxRotate(&view_direction, &rndrstream_specular_dir, &global_camera.mtx);
+  NuVecInvMtxRotate(&view_direction, &rndrstream_specular_dir,
+                    &global_camera.mtx);
   NuVecLerp(&half_direction, &view_direction, &camvec, 0.5f);
   NuVecMtxRotate(&half_direction, &half_direction, &global_camera.mtx);
   NuVecNorm(&half_direction, &half_direction);
@@ -8024,7 +8070,8 @@ void NuDisplayListDrawDebris(void *arg) {
     PCDeviceSetStreamSource(
         0, (void *)((void **)&NuDebrisVertexBuffers)[packet->buffer_index], 0,
         24);
-    PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)4, packet->first_vertex, packet->vertex_count / 3u);
+    PCDeviceDrawPrimitive((_D3DPRIMITIVETYPE)4, packet->first_vertex,
+                          packet->vertex_count / 3u);
   }
 }
 
@@ -8526,10 +8573,8 @@ void NuPrimFlushCount2(void) {
 // FUNCTION: LEGOBATMAN 0x006ef270
 // from saga-pc nu2api/nu3d_pc_includes.cpp
 void NuPrim2DAddXYZ(f32 x, f32 y, f32 z) {
-  (*g_NuPrim_StreamBufferPtr)->x =
-      NuPrimXScale * x + NuPrimXBias;
-  (*g_NuPrim_StreamBufferPtr)->y =
-      NuPrimYScale * y + NuPrimYBias;
+  (*g_NuPrim_StreamBufferPtr)->x = NuPrimXScale * x + NuPrimXBias;
+  (*g_NuPrim_StreamBufferPtr)->y = NuPrimYScale * y + NuPrimYBias;
   (*g_NuPrim_StreamBufferPtr)->z = z;
   (*g_NuPrim_StreamBufferPtr)++;
   g_NuPrim_VertexCount++;
@@ -8897,7 +8942,6 @@ void NuMtlSetShaderDesc(NUMTL *mtl, NUMTLSHADER *src) {
   mtl->diffuse_b = (f32)(b / k);
 }
 
-
 // FUNCTION: LEGOBATMAN 0x006efac0
 void NuMtlAnimateShaderMtlTextures(f32 frame_time) {
   i32 i;
@@ -9208,7 +9252,7 @@ char g_unk009a1e20[16] = {0, 0, -128, 63, 0, 0, -128, 63,
 extern char g_unk009a1e20[];
 // GLOBAL: LEGOBATMAN 0x009a1e30
 static char g_unk009a1e30[16] = {0, 0, -128, 63, 0, 0, -128, -65,
-                          0, 0, -128, 63, 0, 0, -128, 63};
+                                 0, 0, -128, 63, 0, 0, -128, 63};
 
 // FUNCTION: LEGOBATMAN 0x006effa0
 void FUN_006effa0(i32 *p) {
@@ -9547,13 +9591,15 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
     g_unk029dcde0 = g_unk029dcdd8 + g_unk009a1e70;
   }
   g_unk029dcddc = g_unk029dcdd8;
-  memset(&(*(SceneVideoResources *)&g_unk00b109a8), 0, sizeof((*(SceneVideoResources *)&g_unk00b109a8)));
+  memset(&(*(SceneVideoResources *)&g_unk00b109a8), 0,
+         sizeof((*(SceneVideoResources *)&g_unk00b109a8)));
   bytes_read = NuFileRead(file, &section_size, 4);
   if (scene != 0) {
     (*(SceneVideoResources *)&g_unk00b109a8).texture_count = (u16)scene->count;
     (*(SceneVideoResources *)&g_unk00b109a8).textures = (void **)g_unk029dcddc;
     g_unk029dcddc += scene->count * 4;
-    memset((*(SceneVideoResources *)&g_unk00b109a8).textures, 0, scene->count * 4);
+    memset((*(SceneVideoResources *)&g_unk00b109a8).textures, 0,
+           scene->count * 4);
     for (i = 0; i != scene->count; i++) {
       Unk6f0520Entry *entry = scene->items[i];
       data = g_unk029dcddc;
@@ -9564,18 +9610,22 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
         NudxFw_D3DBeginCriticalSection();
         PCDeviceUnk005313f0(
             data, entry->size,
-            (IDirect3DCubeTexture9 **)&(*(SceneVideoResources *)&g_unk00b109a8).textures[i]);
+            (IDirect3DCubeTexture9 **)&(*(SceneVideoResources *)&g_unk00b109a8)
+                .textures[i]);
         NudxFw_D3DEndCriticalSection();
         i += 5;
       } else {
         (*(SceneVideoResources *)&g_unk00b109a8).textures[i] = 0;
-        FUN_006e6920((Unk6e6920Info *)entry, (Unk6e6920Tex *)data, entry->size,
-                     (IDirect3DTexture9 **)&(*(SceneVideoResources *)&g_unk00b109a8).textures[i]);
+        FUN_006e6920(
+            (Unk6e6920Info *)entry, (Unk6e6920Tex *)data, entry->size,
+            (IDirect3DTexture9 **)&(*(SceneVideoResources *)&g_unk00b109a8)
+                .textures[i]);
       }
       g_unk029dcddc -= entry->size;
     }
   } else {
-    bytes_read += NuFileRead(file, &(*(SceneVideoResources *)&g_unk00b109a8).texture_count, 2);
+    bytes_read += NuFileRead(
+        file, &(*(SceneVideoResources *)&g_unk00b109a8).texture_count, 2);
     (*(SceneVideoResources *)&g_unk00b109a8).textures = (void **)g_unk029dcddc;
     g_unk029dcddc += (*(SceneVideoResources *)&g_unk00b109a8).texture_count * 4;
     if (g_unk029dcddc >= g_unk029dcde0) {
@@ -9584,7 +9634,8 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
     }
     memset((*(SceneVideoResources *)&g_unk00b109a8).textures, 0,
            (*(SceneVideoResources *)&g_unk00b109a8).texture_count * 4);
-    for (i = 0; i != (*(SceneVideoResources *)&g_unk00b109a8).texture_count; i++) {
+    for (i = 0; i != (*(SceneVideoResources *)&g_unk00b109a8).texture_count;
+         i++) {
       Unk6f0520Hdr hdr;
       bytes_read += NuFileRead(file, &hdr, 0x18);
       if (hdr.size == 0) {
@@ -9611,9 +9662,10 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
         if (hdr.width < 0) {
           hdr.width = -hdr.width;
           NudxFw_D3DBeginCriticalSection();
-          PCDeviceUnk005313f0(
-              data, hdr.size,
-              (IDirect3DCubeTexture9 **)&(*(SceneVideoResources *)&g_unk00b109a8).textures[i]);
+          PCDeviceUnk005313f0(data, hdr.size,
+                              (IDirect3DCubeTexture9 **)&(
+                                  *(SceneVideoResources *)&g_unk00b109a8)
+                                  .textures[i]);
           NudxFw_D3DEndCriticalSection();
           (*(SceneVideoResources *)&g_unk00b109a8).textures[i + 1] = 0;
           (*(SceneVideoResources *)&g_unk00b109a8).textures[i + 2] = 0;
@@ -9627,10 +9679,10 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
             skip = 1;
           (*(SceneVideoResources *)&g_unk00b109a8).textures[i] = 0;
           NudxFw_D3DBeginCriticalSection();
-          PCDeviceCreateTextureFromMemoryEx(data, hdr.size, -3, -3, -1, 0, 0, 1,
-                                            -1, ((skip & 0x1f) << 26) | 5, 0, 0,
-                                            0,
-                                            &(*(SceneVideoResources *)&g_unk00b109a8).textures[i]);
+          PCDeviceCreateTextureFromMemoryEx(
+              data, hdr.size, -3, -3, -1, 0, 0, 1, -1,
+              ((skip & 0x1f) << 26) | 5, 0, 0, 0,
+              &(*(SceneVideoResources *)&g_unk00b109a8).textures[i]);
           NudxFw_D3DEndCriticalSection();
           if ((*(SceneVideoResources *)&g_unk00b109a8).textures[i] == 0) {
             NuErrorUnk006e40c0("", a4);
@@ -9643,15 +9695,19 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
   }
   {
     void *locked = 0;
-    bytes_read +=
-        NuFileRead(file, &(*(SceneVideoResources *)&g_unk00b109a8).vertex_buffer_count, 2);
-    (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers = (void **)g_unk029dcddc;
-    g_unk029dcddc += (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffer_count * 4;
+    bytes_read += NuFileRead(
+        file, &(*(SceneVideoResources *)&g_unk00b109a8).vertex_buffer_count, 2);
+    (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers =
+        (void **)g_unk029dcddc;
+    g_unk029dcddc +=
+        (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffer_count * 4;
     if (g_unk029dcddc >= g_unk029dcde0) {
       NuErrorUnk006e40c0("", a4);
       return -1;
     }
-    for (i = 0; i != (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffer_count; i++) {
+    for (i = 0;
+         i != (*(SceneVideoResources *)&g_unk00b109a8).vertex_buffer_count;
+         i++) {
       u32 size = 0;
       bytes_read += NuFileRead(file, &size, 4);
       if (size == 0) {
@@ -9666,16 +9722,21 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
         }
         bytes_read += NuFileRead(file, data, size);
         NudxFw_D3DBeginCriticalSection();
-        PCDeviceCreateVertexBuffer(size, 0, 0, 1,
-                                   &(*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers[i]);
-        ((Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers[i])
+        PCDeviceCreateVertexBuffer(
+            size, 0, 0, 1,
+            &(*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers[i]);
+        ((Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8)
+             .vertex_buffers[i])
             ->vtbl->Lock(
-                (Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers[i], 0, 0,
-                &locked, 0);
+                (Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8)
+                    .vertex_buffers[i],
+                0, 0, &locked, 0);
         memcpy(locked, data, size);
-        ((Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers[i])
+        ((Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8)
+             .vertex_buffers[i])
             ->vtbl->Unlock(
-                (Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8).vertex_buffers[i]);
+                (Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8)
+                    .vertex_buffers[i]);
         NudxFw_D3DEndCriticalSection();
         g_unk029dcddc -= size;
       }
@@ -9683,15 +9744,19 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
   }
   {
     void *locked = 0;
-    bytes_read +=
-        NuFileRead(file, &(*(SceneVideoResources *)&g_unk00b109a8).index_buffer_count, 2);
-    (*(SceneVideoResources *)&g_unk00b109a8).index_buffers = (void **)g_unk029dcddc;
-    g_unk029dcddc += (*(SceneVideoResources *)&g_unk00b109a8).index_buffer_count * 4;
+    bytes_read += NuFileRead(
+        file, &(*(SceneVideoResources *)&g_unk00b109a8).index_buffer_count, 2);
+    (*(SceneVideoResources *)&g_unk00b109a8).index_buffers =
+        (void **)g_unk029dcddc;
+    g_unk029dcddc +=
+        (*(SceneVideoResources *)&g_unk00b109a8).index_buffer_count * 4;
     if (g_unk029dcddc >= g_unk029dcde0) {
       NuErrorUnk006e40c0("", a4);
       return -1;
     }
-    for (i = 0; i != (*(SceneVideoResources *)&g_unk00b109a8).index_buffer_count; i++) {
+    for (i = 0;
+         i != (*(SceneVideoResources *)&g_unk00b109a8).index_buffer_count;
+         i++) {
       u32 size = 0;
       bytes_read += NuFileRead(file, &size, 4);
       if (size == 0) {
@@ -9705,15 +9770,21 @@ i32 FUN_006f0520(VARIPTR *cursor, VARIPTR end, i32 file, void *a4,
         }
         bytes_read += NuFileRead(file, data, size);
         NudxFw_D3DBeginCriticalSection();
-        PCDeviceCreateIndexBuffer(size, 0, 0x65, 1,
-                                  &(*(SceneVideoResources *)&g_unk00b109a8).index_buffers[i], 0);
-        ((Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8).index_buffers[i])
-            ->vtbl->Lock((Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8).index_buffers[i],
-                         0, 0, &locked, 0);
+        PCDeviceCreateIndexBuffer(
+            size, 0, 0x65, 1,
+            &(*(SceneVideoResources *)&g_unk00b109a8).index_buffers[i], 0);
+        ((Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8)
+             .index_buffers[i])
+            ->vtbl->Lock(
+                (Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8)
+                    .index_buffers[i],
+                0, 0, &locked, 0);
         memcpy(locked, data, size);
-        ((Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8).index_buffers[i])
+        ((Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8)
+             .index_buffers[i])
             ->vtbl->Unlock(
-                (Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8).index_buffers[i]);
+                (Unk6f0520Buf *)(*(SceneVideoResources *)&g_unk00b109a8)
+                    .index_buffers[i]);
         NudxFw_D3DEndCriticalSection();
         g_unk029dcddc -= size;
       }
@@ -9899,7 +9970,8 @@ void FUN_006f0da0(Unk006f0da0Scene *scene) {
   u8 dynamic = 0;
   for (u32 i = 0; i != native->geometry_count; ++i) {
     Unk006f0da0Geom *geometry = native->geometries[i];
-    geometry->index_buffer = (void **)g_unk00b109a8.f_c[(u32)geometry->index_buffer];
+    geometry->index_buffer =
+        (void **)g_unk00b109a8.f_c[(u32)geometry->index_buffer];
     geometry->vertex_buffer =
         (void **)g_unk00b109a8.f_4[(u32)geometry->vertex_buffer];
     if (geometry->vertex_format != 0 &&
@@ -9937,7 +10009,8 @@ void FUN_006f0da0(Unk006f0da0Scene *scene) {
   }
   native->vertex_buffer_count = g_unk00b109a8.SceneVideoResourcesPC;
   native->index_buffer_count = g_unk00b109a8.f_8;
-  memcpy(native->vertex_buffers, g_unk00b109a8.f_4, g_unk00b109a8.SceneVideoResourcesPC * 4);
+  memcpy(native->vertex_buffers, g_unk00b109a8.f_4,
+         g_unk00b109a8.SceneVideoResourcesPC * 4);
   memcpy(native->index_buffers, g_unk00b109a8.f_c, g_unk00b109a8.f_8 * 4);
   for (i32 m = 0; m < scene->material_count; ++m) {
     NuMtlUpdate((numtl_s *)scene->materials[m]);
@@ -10951,7 +11024,8 @@ extern NUMTX g_unk009a6fd0;
 extern "C" void NuCameraSet(nucamera_s *a) {
   FUN_0072ffc0(a, 0);
   FUN_0071a710((nuvpcurrent_s *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
-  NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0, (NUMTX *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
+  NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0,
+            (NUMTX *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
   vpc_sci_mtx = vpc_vport_mtx;
 }
 
@@ -10969,10 +11043,13 @@ void FUN_006f1ed0(NUMTX *m, f32 a, f32 b, f32 c, f32 d, f32 e) {
   cam.portal_nearclip = e;
   FUN_0072ffc0(&cam, 0);
   FUN_0071a710((nuvpcurrent_s *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
-  NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0, (NUMTX *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
+  NuMtxMulH(&vpc_vport_mtx, &g_unk009a6fd0,
+            (NUMTX *)&(*(Unk6f1e80Vp *)&g_unk009a6f50));
   vpc_sci_mtx = vpc_vport_mtx;
-  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)2, (const _D3DMATRIX *)&(*(NUMTX *)&g_unk009a6ed0));
-  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)3, (const _D3DMATRIX *)&g_unk009a6f10);
+  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)2,
+                       (const _D3DMATRIX *)&(*(NUMTX *)&g_unk009a6ed0));
+  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)3,
+                       (const _D3DMATRIX *)&g_unk009a6f10);
 }
 
 // name is a pairing hint (saga-pc-guess): verify
@@ -11443,7 +11520,8 @@ void FUN_006f2af0(i32 handle) {
     global_camera = state->camera;
     (*(NUMTX *)&g_unk009a6ed0) = state->view;
     g_unk009a6f10 = state->projection;
-    *(NUMTX *)((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40))) = state->screen;
+    *(NUMTX *)((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40))) =
+        state->screen;
     g_unk009a6fd0 = state->view_projection;
     vpc_sci_mtx = state->view_projection_scissor;
     vpc_vport_mtx = state->view_projection_viewport;
@@ -11460,7 +11538,9 @@ void FUN_006f2af0(i32 handle) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006f2c20
-u8 *Unk_006f2c20(void) { return ((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40))); }
+u8 *Unk_006f2c20(void) {
+  return ((u8 *)&(*(numtx_s *)((u8 *)&g_unk009a6f50 + 0x40)));
+}
 
 // FUNCTION: LEGOBATMAN 0x006f2c30
 void NuMtxSetPerspectiveUnk(f32 *m, f32 fov, f32 aspect, f32 n, f32 f) {
@@ -11708,8 +11788,9 @@ struct POST_SHADER_PROGRAM_POOL {
 // GLOBAL: LEGOBATMAN 0x029dd988
 static POST_SHADER_PROGRAM_POOL PostShaderProgramPool;
 
-// The shaders that the filters use, with the token stream that each was compiled
-// from. Mac: POST_VERTEX_SHADER_CACHE_ENTRY; the other's name follows it.
+// The shaders that the filters use, with the token stream that each was
+// compiled from. Mac: POST_VERTEX_SHADER_CACHE_ENTRY; the other's name follows
+// it.
 struct POST_VERTEX_SHADER_CACHE_ENTRY {
   void *shader;
   const u32 *tokens;
@@ -12220,20 +12301,445 @@ struct VtxElem {
 void FUN_006f4b90(void);
 void Unk_006ea580(i32 *width, i32 *height);
 // GLOBAL: LEGOBATMAN 0x008933b0
-extern const u32 g_unk008933b0[] = {0xfffe0300, 0x0053fffe, 0x42415443, 0x0000001c, 0x00000117, 0xfffe0300, 0x00000007, 0x0000001c, 0x20000100, 0x00000110, 0x000000a8, 0x00c80002, 0x03220001, 0x000000b4, 0x00000000, 0x000000c4, 0x00c90002, 0x03260001, 0x000000b4, 0x00000000, 0x000000ce, 0x00000002, 0x00020004, 0x000000d8, 0x00000000, 0x000000e8, 0x002d0002, 0x00b60001, 0x000000b4, 0x00000000, 0x000000f6, 0x000c0002, 0x00320003, 0x000000d8, 0x00000000, 0x000000fe, 0x00100002, 0x00420004, 0x000000d8, 0x00000000, 0x00000104, 0x00270002, 0x009e0001, 0x000000b4, 0x00000000, 0x61505356, 0x736d6172, 0xababab00, 0x00030001, 0x00040001, 0x00000001, 0x00000000, 0x61505356, 0x736d6172, 0x69760032, 0x72507765, 0xab006a6f, 0x00030003, 0x00040004, 0x00000001, 0x00000000, 0x735f7376, 0x65657263, 0x7a69536e, 0x73760065, 0x6569765f, 0x6f770077, 0x00646c72, 0x6c726f77, 0x6d614364, 0x00736f50, 0x335f7376, 0x4d00305f, 0x6f726369, 0x74666f73, 0x29522820, 0x534c4820, 0x6853204c, 0x72656461, 0x6d6f4320, 0x656c6970, 0x2e392072, 0x392e3931, 0x312e3934, 0x00343031, 0x05000051, 0xa00f0004, 0xc0400000, 0x41100000, 0xc1100000, 0x40400000, 0x05000051, 0xa00f0005, 0x40c00000, 0xc1400000, 0x00000000, 0x38d1b717, 0x05000051, 0xa00f0006, 0x3f800000, 0x40400000, 0xc0400000, 0x3f000000, 0x05000051, 0xa00f0007, 0x3f800000, 0x40000000, 0x00000000, 0x00000000, 0x0200001f, 0x80000000, 0x900f0000, 0x0200001f, 0x80010000, 0x900f0001, 0x0200001f, 0x80020000, 0x900f0002, 0x0200001f, 0x80030000, 0x900f0003, 0x0200001f, 0x80040000, 0x900f0004, 0x0200001f, 0x80050000, 0x900f0005, 0x0200001f, 0x80000000, 0xe00f0000, 0x0200001f, 0x80000005, 0xe0070001, 0x0200001f, 0x80010005, 0xe00f0002, 0x0200001f, 0x80020005, 0xe0070003, 0x0200001f, 0x80030005, 0xe0070004, 0x0200001f, 0x80040005, 0xe00f0005, 0x0200001f, 0x80050005, 0xe00f0006, 0x0200001f, 0x80060005, 0xe00f0007, 0x03000005, 0x80070000, 0xa0550006, 0x90e40002, 0x03000002, 0x80080000, 0xa0000006, 0x91000000, 0x03000005, 0x80010001, 0x80ff0000, 0x80ff0000, 0x03000005, 0x80020001, 0x80000001, 0x90000000, 0x03000005, 0x80010001, 0x80ff0000, 0x80000001, 0x03000005, 0x80070000, 0x80e40000, 0x80550001, 0x04000004, 0x80070000, 0x90e40001, 0x80000001, 0x80e40000, 0x03000005, 0x80070001, 0xa0550006, 0x90e40003, 0x03000005, 0x80080001, 0x90000000, 0x90000000, 0x03000005, 0x80010002, 0x80ff0000, 0x80ff0001, 0x04000004, 0x80070000, 0x80e40001, 0x80000002, 0x80e40000, 0x03000005, 0x80010001, 0x80ff0001, 0x90000000, 0x03000005, 0x800f0002, 0x80ff0001, 0xa0e40004, 0x04000004, 0x80070001, 0x90e40004, 0x80000001, 0x80e40000, 0x03000002, 0x80070000, 0x81d20001, 0xa0d20027, 0x03000008, 0x80010003, 0x80e40000, 0x80e40000, 0x02000007, 0x80010003, 0x80000003, 0x02000006, 0xe0080006, 0x80000003, 0x03000005, 0x80070000, 0x80e40000, 0x80000003, 0x02000001, 0x80080001, 0xa0000006, 0x03000009, 0x80010003, 0x80e40001, 0xa0e40003, 0x02000006, 0x80010003, 0x80000003, 0x03000009, 0x80020003, 0x80e40001, 0xa0e40000, 0x03000009, 0x80040003, 0x80e40001, 0xa0e40001, 0x03000005, 0x80030003, 0x80000003, 0x80e90003, 0x02000001, 0x80010004, 0x90000000, 0x03000005, 0x80080001, 0x80000004, 0x90ff0004, 0x04000004, 0x80080000, 0x90ff0003, 0x80ff0000, 0x80ff0001, 0x03000005, 0x80080000, 0x80ff0000, 0x90550000, 0x03000008, 0x80080001, 0x90e40005, 0x90e40005, 0x02000007, 0x80080001, 0x80ff0001, 0x03000005, 0x80070004, 0x80ff0001, 0x90d20005, 0x04000012, 0x80070005, 0xa05500c8, 0x80e40004, 0x80e40000, 0x04000004, 0x800f0002, 0x90000000, 0xa0840005, 0x80e40002, 0x03000002, 0x80030000, 0x80e40002, 0xa0e60006, 0x03000005, 0x80070004, 0x80550000, 0x90e40002, 0x04000004, 0x80070000, 0x90e40001, 0x80000000, 0x80e40004, 0x04000004, 0x80070000, 0x90e40003, 0x80aa0002, 0x80e40000, 0x04000004, 0x80070000, 0x90e40004, 0x80ff0002, 0x80e40000, 0x02000024, 0x80070002, 0x80e40000, 0x03000005, 0x80070000, 0x80e40005, 0x80c90002, 0x04000004, 0x80070000, 0x80d20005, 0x80d20002, 0x81e40000, 0x02000024, 0x80070004, 0x80e40000, 0x04000004, 0x80070005, 0x80e40004, 0x81ff0000, 0x80e40001, 0x02000001, 0x80080005, 0xa0000006, 0x03000009, 0x80010000, 0x80e40005, 0xa0e40003, 0x02000006, 0x80010000, 0x80000000, 0x03000009, 0x80020000, 0x80e40005, 0xa0e40000, 0x03000009, 0x80040000, 0x80e40005, 0xa0e40001, 0x04000004, 0x80030000, 0x80e90000, 0x80000000, 0x81e40003, 0x03000005, 0x80030000, 0x80e40000, 0xa0e4002d, 0x03000005, 0x80030000, 0x80e40000, 0xa0ff0006, 0x03000005, 0x80030000, 0x80e40000, 0x80e40000, 0x03000002, 0x80010000, 0x80550000, 0x80000000, 0x02000007, 0x80010000, 0x80000000, 0x02000006, 0x80010000, 0x80000000, 0x0300000b, 0x80010000, 0x80000000, 0xa0ff0005, 0x03000005, 0x80120000, 0x80000000, 0xa00000c9, 0x0300000a, 0x80010000, 0x80000000, 0xa0000006, 0x04000012, 0x80040000, 0x90000000, 0xa0ff00c8, 0xa0aa00c8, 0x03000005, 0xe0080005, 0x80550000, 0x80aa0000, 0x03000008, 0xe0010001, 0x80e40002, 0xa0e4000c, 0x03000008, 0xe0020001, 0x80e40002, 0xa0e4000d, 0x03000008, 0xe0040001, 0x80e40002, 0xa0e4000e, 0x03000008, 0xe0010002, 0x80e40004, 0xa0e4000c, 0x03000008, 0xe0020002, 0x80e40004, 0xa0e4000d, 0x03000008, 0xe0040002, 0x80e40004, 0xa0e4000e, 0x02000006, 0x80010000, 0x80000000, 0x03000002, 0x80020000, 0x81000000, 0xa0000006, 0x04000004, 0x80010000, 0xa05500c8, 0x80550000, 0x80000000, 0x03000005, 0x80010000, 0x80ff0000, 0x80000000, 0x04000004, 0x80070000, 0x80e40004, 0x81000000, 0x80e40001, 0x02000001, 0x80080000, 0xa0000006, 0x03000009, 0xe0010003, 0x80e40000, 0xa0e4000c, 0x03000009, 0xe0020003, 0x80e40000, 0xa0e4000d, 0x03000009, 0xe0040003, 0x80e40000, 0xa0e4000e, 0x03000008, 0xe0010004, 0x90e40005, 0xa0e4000c, 0x03000008, 0xe0020004, 0x90e40005, 0xa0e4000d, 0x03000008, 0xe0040004, 0x90e40005, 0xa0e4000e, 0x03000009, 0x80010001, 0x80e40000, 0xa0e40010, 0x03000009, 0x80040001, 0x80e40000, 0xa0e40012, 0x03000009, 0x80080001, 0x80e40000, 0xa0e40013, 0x03000009, 0x80020001, 0x80e40000, 0xa0e40011, 0x03000009, 0x80010000, 0x80e40001, 0xa0e40000, 0x03000009, 0x80020000, 0x80e40001, 0xa0e40001, 0x03000009, 0x80040000, 0x80e40001, 0xa0e40002, 0x03000009, 0x80080000, 0x80e40001, 0xa0e40003, 0x02000001, 0xe0080002, 0x80550001, 0x02000001, 0xe00f0000, 0x80e40000, 0x02000001, 0xe00f0007, 0x80e40000, 0x04000004, 0xe0070005, 0x90c40000, 0xa0e40007, 0xa0ca0007, 0x02000001, 0xe0010006, 0x90ff0001, 0x02000001, 0xe0020006, 0x90ff0002, 0x02000001, 0xe0040006, 0x90ff0003, 0x0000ffff};
+extern const u32 g_unk008933b0[] = {
+    0xfffe0300, 0x0053fffe, 0x42415443, 0x0000001c, 0x00000117, 0xfffe0300,
+    0x00000007, 0x0000001c, 0x20000100, 0x00000110, 0x000000a8, 0x00c80002,
+    0x03220001, 0x000000b4, 0x00000000, 0x000000c4, 0x00c90002, 0x03260001,
+    0x000000b4, 0x00000000, 0x000000ce, 0x00000002, 0x00020004, 0x000000d8,
+    0x00000000, 0x000000e8, 0x002d0002, 0x00b60001, 0x000000b4, 0x00000000,
+    0x000000f6, 0x000c0002, 0x00320003, 0x000000d8, 0x00000000, 0x000000fe,
+    0x00100002, 0x00420004, 0x000000d8, 0x00000000, 0x00000104, 0x00270002,
+    0x009e0001, 0x000000b4, 0x00000000, 0x61505356, 0x736d6172, 0xababab00,
+    0x00030001, 0x00040001, 0x00000001, 0x00000000, 0x61505356, 0x736d6172,
+    0x69760032, 0x72507765, 0xab006a6f, 0x00030003, 0x00040004, 0x00000001,
+    0x00000000, 0x735f7376, 0x65657263, 0x7a69536e, 0x73760065, 0x6569765f,
+    0x6f770077, 0x00646c72, 0x6c726f77, 0x6d614364, 0x00736f50, 0x335f7376,
+    0x4d00305f, 0x6f726369, 0x74666f73, 0x29522820, 0x534c4820, 0x6853204c,
+    0x72656461, 0x6d6f4320, 0x656c6970, 0x2e392072, 0x392e3931, 0x312e3934,
+    0x00343031, 0x05000051, 0xa00f0004, 0xc0400000, 0x41100000, 0xc1100000,
+    0x40400000, 0x05000051, 0xa00f0005, 0x40c00000, 0xc1400000, 0x00000000,
+    0x38d1b717, 0x05000051, 0xa00f0006, 0x3f800000, 0x40400000, 0xc0400000,
+    0x3f000000, 0x05000051, 0xa00f0007, 0x3f800000, 0x40000000, 0x00000000,
+    0x00000000, 0x0200001f, 0x80000000, 0x900f0000, 0x0200001f, 0x80010000,
+    0x900f0001, 0x0200001f, 0x80020000, 0x900f0002, 0x0200001f, 0x80030000,
+    0x900f0003, 0x0200001f, 0x80040000, 0x900f0004, 0x0200001f, 0x80050000,
+    0x900f0005, 0x0200001f, 0x80000000, 0xe00f0000, 0x0200001f, 0x80000005,
+    0xe0070001, 0x0200001f, 0x80010005, 0xe00f0002, 0x0200001f, 0x80020005,
+    0xe0070003, 0x0200001f, 0x80030005, 0xe0070004, 0x0200001f, 0x80040005,
+    0xe00f0005, 0x0200001f, 0x80050005, 0xe00f0006, 0x0200001f, 0x80060005,
+    0xe00f0007, 0x03000005, 0x80070000, 0xa0550006, 0x90e40002, 0x03000002,
+    0x80080000, 0xa0000006, 0x91000000, 0x03000005, 0x80010001, 0x80ff0000,
+    0x80ff0000, 0x03000005, 0x80020001, 0x80000001, 0x90000000, 0x03000005,
+    0x80010001, 0x80ff0000, 0x80000001, 0x03000005, 0x80070000, 0x80e40000,
+    0x80550001, 0x04000004, 0x80070000, 0x90e40001, 0x80000001, 0x80e40000,
+    0x03000005, 0x80070001, 0xa0550006, 0x90e40003, 0x03000005, 0x80080001,
+    0x90000000, 0x90000000, 0x03000005, 0x80010002, 0x80ff0000, 0x80ff0001,
+    0x04000004, 0x80070000, 0x80e40001, 0x80000002, 0x80e40000, 0x03000005,
+    0x80010001, 0x80ff0001, 0x90000000, 0x03000005, 0x800f0002, 0x80ff0001,
+    0xa0e40004, 0x04000004, 0x80070001, 0x90e40004, 0x80000001, 0x80e40000,
+    0x03000002, 0x80070000, 0x81d20001, 0xa0d20027, 0x03000008, 0x80010003,
+    0x80e40000, 0x80e40000, 0x02000007, 0x80010003, 0x80000003, 0x02000006,
+    0xe0080006, 0x80000003, 0x03000005, 0x80070000, 0x80e40000, 0x80000003,
+    0x02000001, 0x80080001, 0xa0000006, 0x03000009, 0x80010003, 0x80e40001,
+    0xa0e40003, 0x02000006, 0x80010003, 0x80000003, 0x03000009, 0x80020003,
+    0x80e40001, 0xa0e40000, 0x03000009, 0x80040003, 0x80e40001, 0xa0e40001,
+    0x03000005, 0x80030003, 0x80000003, 0x80e90003, 0x02000001, 0x80010004,
+    0x90000000, 0x03000005, 0x80080001, 0x80000004, 0x90ff0004, 0x04000004,
+    0x80080000, 0x90ff0003, 0x80ff0000, 0x80ff0001, 0x03000005, 0x80080000,
+    0x80ff0000, 0x90550000, 0x03000008, 0x80080001, 0x90e40005, 0x90e40005,
+    0x02000007, 0x80080001, 0x80ff0001, 0x03000005, 0x80070004, 0x80ff0001,
+    0x90d20005, 0x04000012, 0x80070005, 0xa05500c8, 0x80e40004, 0x80e40000,
+    0x04000004, 0x800f0002, 0x90000000, 0xa0840005, 0x80e40002, 0x03000002,
+    0x80030000, 0x80e40002, 0xa0e60006, 0x03000005, 0x80070004, 0x80550000,
+    0x90e40002, 0x04000004, 0x80070000, 0x90e40001, 0x80000000, 0x80e40004,
+    0x04000004, 0x80070000, 0x90e40003, 0x80aa0002, 0x80e40000, 0x04000004,
+    0x80070000, 0x90e40004, 0x80ff0002, 0x80e40000, 0x02000024, 0x80070002,
+    0x80e40000, 0x03000005, 0x80070000, 0x80e40005, 0x80c90002, 0x04000004,
+    0x80070000, 0x80d20005, 0x80d20002, 0x81e40000, 0x02000024, 0x80070004,
+    0x80e40000, 0x04000004, 0x80070005, 0x80e40004, 0x81ff0000, 0x80e40001,
+    0x02000001, 0x80080005, 0xa0000006, 0x03000009, 0x80010000, 0x80e40005,
+    0xa0e40003, 0x02000006, 0x80010000, 0x80000000, 0x03000009, 0x80020000,
+    0x80e40005, 0xa0e40000, 0x03000009, 0x80040000, 0x80e40005, 0xa0e40001,
+    0x04000004, 0x80030000, 0x80e90000, 0x80000000, 0x81e40003, 0x03000005,
+    0x80030000, 0x80e40000, 0xa0e4002d, 0x03000005, 0x80030000, 0x80e40000,
+    0xa0ff0006, 0x03000005, 0x80030000, 0x80e40000, 0x80e40000, 0x03000002,
+    0x80010000, 0x80550000, 0x80000000, 0x02000007, 0x80010000, 0x80000000,
+    0x02000006, 0x80010000, 0x80000000, 0x0300000b, 0x80010000, 0x80000000,
+    0xa0ff0005, 0x03000005, 0x80120000, 0x80000000, 0xa00000c9, 0x0300000a,
+    0x80010000, 0x80000000, 0xa0000006, 0x04000012, 0x80040000, 0x90000000,
+    0xa0ff00c8, 0xa0aa00c8, 0x03000005, 0xe0080005, 0x80550000, 0x80aa0000,
+    0x03000008, 0xe0010001, 0x80e40002, 0xa0e4000c, 0x03000008, 0xe0020001,
+    0x80e40002, 0xa0e4000d, 0x03000008, 0xe0040001, 0x80e40002, 0xa0e4000e,
+    0x03000008, 0xe0010002, 0x80e40004, 0xa0e4000c, 0x03000008, 0xe0020002,
+    0x80e40004, 0xa0e4000d, 0x03000008, 0xe0040002, 0x80e40004, 0xa0e4000e,
+    0x02000006, 0x80010000, 0x80000000, 0x03000002, 0x80020000, 0x81000000,
+    0xa0000006, 0x04000004, 0x80010000, 0xa05500c8, 0x80550000, 0x80000000,
+    0x03000005, 0x80010000, 0x80ff0000, 0x80000000, 0x04000004, 0x80070000,
+    0x80e40004, 0x81000000, 0x80e40001, 0x02000001, 0x80080000, 0xa0000006,
+    0x03000009, 0xe0010003, 0x80e40000, 0xa0e4000c, 0x03000009, 0xe0020003,
+    0x80e40000, 0xa0e4000d, 0x03000009, 0xe0040003, 0x80e40000, 0xa0e4000e,
+    0x03000008, 0xe0010004, 0x90e40005, 0xa0e4000c, 0x03000008, 0xe0020004,
+    0x90e40005, 0xa0e4000d, 0x03000008, 0xe0040004, 0x90e40005, 0xa0e4000e,
+    0x03000009, 0x80010001, 0x80e40000, 0xa0e40010, 0x03000009, 0x80040001,
+    0x80e40000, 0xa0e40012, 0x03000009, 0x80080001, 0x80e40000, 0xa0e40013,
+    0x03000009, 0x80020001, 0x80e40000, 0xa0e40011, 0x03000009, 0x80010000,
+    0x80e40001, 0xa0e40000, 0x03000009, 0x80020000, 0x80e40001, 0xa0e40001,
+    0x03000009, 0x80040000, 0x80e40001, 0xa0e40002, 0x03000009, 0x80080000,
+    0x80e40001, 0xa0e40003, 0x02000001, 0xe0080002, 0x80550001, 0x02000001,
+    0xe00f0000, 0x80e40000, 0x02000001, 0xe00f0007, 0x80e40000, 0x04000004,
+    0xe0070005, 0x90c40000, 0xa0e40007, 0xa0ca0007, 0x02000001, 0xe0010006,
+    0x90ff0001, 0x02000001, 0xe0020006, 0x90ff0002, 0x02000001, 0xe0040006,
+    0x90ff0003, 0x0000ffff};
 // GLOBAL: LEGOBATMAN 0x00894a68
-extern const u32 g_unk00894a68[] = {0xffff0300, 0x0139fffe, 0x42415443, 0x0000001c, 0x000004ad, 0xffff0300, 0x0000001f, 0x0000001c, 0x20000100, 0x000004a6, 0x00000288, 0x00d30002, 0x034e0001, 0x00000294, 0x00000000, 0x000002a4, 0x00d40002, 0x03520001, 0x00000294, 0x00000000, 0x000002ae, 0x00d50002, 0x03560001, 0x00000294, 0x00000000, 0x000002b8, 0x00da0002, 0x036a0001, 0x00000294, 0x00000000, 0x000002c8, 0x00000003, 0x00020001, 0x000002d8, 0x00000000, 0x000002e8, 0x00050003, 0x00160001, 0x000002d8, 0x00000000, 0x000002f5, 0x00060003, 0x001a0001, 0x00000304, 0x00000000, 0x00000314, 0x00d60002, 0x035a0003, 0x0000031c, 0x00000000, 0x0000032c, 0x00310002, 0x00c60001, 0x00000294, 0x00000000, 0x00000341, 0x002d0002, 0x00b60001, 0x00000294, 0x00000000, 0x0000034f, 0x00cc0002, 0x03320001, 0x00000364, 0x00000000, 0x00000374, 0x00ca0002, 0x032a0001, 0x00000364, 0x00000000, 0x00000380, 0x00ce0002, 0x033a0001, 0x00000364, 0x00000000, 0x00000395, 0x00cd0002, 0x03360001, 0x00000364, 0x00000000, 0x000003a7, 0x00cb0002, 0x032e0001, 0x00000364, 0x00000000, 0x000003b2, 0x001d0002, 0x00760001, 0x00000294, 0x00000000, 0x000003be, 0x001e0002, 0x007a0001, 0x00000294, 0x00000000, 0x000003ca, 0x001f0002, 0x007e0001, 0x00000294, 0x00000000, 0x000003d6, 0x00200002, 0x00820001, 0x00000294, 0x00000000, 0x000003e5, 0x00210002, 0x00860001, 0x00000294, 0x00000000, 0x000003f4, 0x00220002, 0x008a0001, 0x00000294, 0x00000000, 0x00000403, 0x001c0002, 0x00720001, 0x00000294, 0x00000000, 0x00000415, 0x00510002, 0x01460001, 0x00000294, 0x00000000, 0x00000425, 0x00520002, 0x014a0001, 0x00000294, 0x00000000, 0x00000435, 0x00530002, 0x014e0001, 0x00000294, 0x00000000, 0x00000445, 0x00540002, 0x01520001, 0x00000294, 0x00000000, 0x00000458, 0x00550002, 0x01560001, 0x00000294, 0x00000000, 0x0000046b, 0x00560002, 0x015a0001, 0x00000294, 0x00000000, 0x0000047e, 0x00020003, 0x000a0001, 0x000002d8, 0x00000000, 0x0000048b, 0x00040003, 0x00120001, 0x000002d8, 0x00000000, 0x00000499, 0x00030003, 0x000e0001, 0x000002d8, 0x00000000, 0x61505350, 0x736d6172, 0xababab00, 0x00030001, 0x00040001, 0x00000001, 0x00000000, 0x61505350, 0x736d6172, 0x53500032, 0x61726150, 0x0033736d, 0x65525350, 0x63656c66, 0x72615074, 0x00736d61, 0x65736162, 0x6669645f, 0x65745f66, 0xabab0078, 0x000c0004, 0x00010001, 0x00000001, 0x00000000, 0x74706564, 0x75625f68, 0x72656666, 0x66696400, 0x766e6566, 0x7865745f, 0xababab00, 0x000e0004, 0x00010001, 0x00000001, 0x00000000, 0x4d766e65, 0xab007874, 0x00030003, 0x00040004, 0x00000001, 0x00000000, 0x705f7366, 0x656a6f72, 0x6f697463, 0x61705f6e, 0x736d6172, 0x5f736600, 0x65726373, 0x69536e65, 0x6b00657a, 0x65736142, 0x69626d41, 0x43746e65, 0x756f6c6f, 0xabab0072, 0x00030001, 0x00030001, 0x00000001, 0x00000000, 0x7361426b, 0x6c6f4365, 0x0072756f, 0x706e496b, 0x70537475, 0x6c756365, 0x6f437261, 0x72756f6c, 0x69546b00, 0x626d4170, 0x746e6569, 0x6f6c6f43, 0x6b007275, 0x43706954, 0x756f6c6f, 0x696c0072, 0x43746867, 0x726f6c6f, 0x696c0030, 0x43746867, 0x726f6c6f, 0x696c0031, 0x43746867, 0x726f6c6f, 0x696c0032, 0x50746867, 0x7469736f, 0x306e6f69, 0x67696c00, 0x6f507468, 0x69746973, 0x00316e6f, 0x6867696c, 0x736f5074, 0x6f697469, 0x7300326e, 0x656e6563, 0x69626d41, 0x43746e65, 0x726f6c6f, 0x65707300, 0x67694c63, 0x6f437468, 0x30726f6c, 0x65707300, 0x67694c63, 0x6f437468, 0x31726f6c, 0x65707300, 0x67694c63, 0x6f437468, 0x32726f6c, 0x65707300, 0x67694c63, 0x6f507468, 0x69746973, 0x00306e6f, 0x63657073, 0x6867694c, 0x736f5074, 0x6f697469, 0x7300316e, 0x4c636570, 0x74686769, 0x69736f50, 0x6e6f6974, 0x70730032, 0x6c756365, 0x745f7261, 0x73007865, 0x5f667275, 0x63657073, 0x7865745f, 0x70697400, 0x6669645f, 0x65745f66, 0x73700078, 0x305f335f, 0x63694d00, 0x6f736f72, 0x28207466, 0x48202952, 0x204c534c, 0x64616853, 0x43207265, 0x69706d6f, 0x2072656c, 0x39312e39, 0x3934392e, 0x3031312e, 0xabab0034, 0x05000051, 0xa00f0000, 0x3f000000, 0x3f800000, 0x447a0000, 0x3a83126f, 0x05000051, 0xa00f0001, 0x00000000, 0x3f800000, 0x3e99999a, 0xbf800000, 0x05000051, 0xa00f0002, 0x3f000000, 0xbf800000, 0x3f800000, 0x00000000, 0x0200001f, 0x80000005, 0x90070000, 0x0200001f, 0x80010005, 0x90080001, 0x0200001f, 0x80020005, 0x90070002, 0x0200001f, 0x80030005, 0x90070003, 0x0200001f, 0x80040005, 0x900b0004, 0x0200001f, 0x80050005, 0x90030005, 0x0200001f, 0x80060005, 0x900f0006, 0x0200001f, 0x90000000, 0xa00f0800, 0x0200001f, 0x90000000, 0xa00f0802, 0x0200001f, 0x90000000, 0xa00f0803, 0x0200001f, 0x90000000, 0xa00f0804, 0x0200001f, 0x90000000, 0xa00f0805, 0x0200001f, 0x98000000, 0xa00f0806, 0x02000006, 0x80010000, 0x90ff0006, 0x03000005, 0x80070000, 0x80000000, 0x90e40006, 0x03000005, 0x80070001, 0x80e40000, 0xa0d00000, 0x02000001, 0x800f0002, 0xa0e40000, 0x04000004, 0x80010000, 0x80aa0000, 0xa1ff0031, 0x80550002, 0x02000001, 0x80080001, 0x81550001, 0x03000002, 0x80060000, 0x80f00001, 0xa0000000, 0x02000001, 0x800f0803, 0x80aa0001, 0x04000004, 0x80060000, 0xa0f8002d, 0x80000002, 0x80e40000, 0x03000042, 0x800f0001, 0x80e90000, 0xa0e40805, 0x04000004, 0x80060000, 0x80000001, 0x80aa0002, 0xa0d000d5, 0x02000006, 0x80010000, 0x80000000, 0x04000004, 0x80010001, 0xa0000031, 0x80000000, 0x81550000, 0x04000004, 0x800e0001, 0xa0000031, 0x81000000, 0x80aa0000, 0x04000004, 0x800f0000, 0x80e40001, 0xa0fe00d5, 0x80ff0002, 0x0300000a, 0x80010001, 0x80ff0000, 0x80000000, 0x01000041, 0x800f0000, 0x02000024, 0x80070000, 0x90e40000, 0x03000008, 0x80020001, 0x80e40000, 0xa0e40020, 0x03000008, 0x80040001, 0x80e40000, 0xa0e40021, 0x03000008, 0x80080001, 0x80e40000, 0xa0e40022, 0x04000004, 0x800e0001, 0x80e40001, 0x81e40001, 0xa0550000, 0x02000007, 0x80080000, 0x80550001, 0x02000006, 0x80110002, 0x80ff0000, 0x02000007, 0x80080000, 0x80aa0001, 0x02000007, 0x80020001, 0x80ff0001, 0x02000006, 0x80120002, 0x80ff0000, 0x02000006, 0x80140002, 0x80550001, 0x02000001, 0x80040001, 0xa0aa0001, 0x03000005, 0x80080000, 0x80aa0001, 0xa00000d4, 0x02000024, 0x80070003, 0x90e40003, 0x03000008, 0x80020001, 0x80e40003, 0xa0e40020, 0x03000008, 0x80040001, 0x80e40003, 0xa0e40021, 0x03000008, 0x80080001, 0x80e40003, 0xa0e40022, 0x04000004, 0x80170004, 0x80f90001, 0x80ff0000, 0xa0550000, 0x0300000b, 0x80070005, 0x80f90001, 0xa0000001, 0x03000005, 0x800e0001, 0x80900002, 0x80900004, 0x03000005, 0x80070002, 0x80aa0001, 0xa0e4001e, 0x04000004, 0x80070002, 0xa0e4001d, 0x80550001, 0x80e40002, 0x04000004, 0x800e0001, 0xa090001f, 0x80ff0001, 0x80900002, 0x03000005, 0x80070002, 0x80550003, 0xa0e400d7, 0x04000004, 0x80070002, 0xa0e400d6, 0x80000003, 0x80e40002, 0x04000004, 0x80070002, 0xa0e400d8, 0x80aa0003, 0x80e40002, 0x03000042, 0x800f0002, 0x80e40002, 0xa0e40806, 0x04000004, 0x800e0001, 0x80900002, 0xa05500d4, 0x80e40001, 0x02000001, 0x80070002, 0xa0e400ca, 0x03000002, 0x80070002, 0x81e40002, 0xa0e400cb, 0x04000004, 0x80070002, 0x90000004, 0x80e40002, 0xa0e400ca, 0x04000004, 0x800f0004, 0x90040005, 0xa00d0001, 0xa0040001, 0x0300005f, 0x800f0006, 0x80e40004, 0xa0e40800, 0x0300005f, 0x800f0007, 0x80e40004, 0xa0e40803, 0x0300005f, 0x800f0004, 0x80e40004, 0xa0e40804, 0x04000012, 0x80070008, 0x90000004, 0x80e40007, 0x80e40006, 0x03000005, 0x80070002, 0x80e40002, 0x80e40008, 0x02000024, 0x80070006, 0x90e40002, 0x03000008, 0x80080000, 0x80e40006, 0x80e40003, 0x03000002, 0x80080002, 0x80ff0000, 0x80ff0000, 0x03000002, 0x80080000, 0x8cff0000, 0xa0550000, 0x04000004, 0x80070007, 0x80e40003, 0x81ff0002, 0x80e40006, 0x03000008, 0x80080002, 0x80e40006, 0x80e40000, 0x04000004, 0x80030003, 0x80e40003, 0xa0000000, 0xa0000000, 0x03000005, 0x80070006, 0x80550007, 0xa0e400d7, 0x04000004, 0x80070006, 0xa0e400d6, 0x80000007, 0x80e40006, 0x04000004, 0x80070006, 0xa0e400d8, 0x80aa0007, 0x80e40006, 0x03000042, 0x800f0006, 0x80e40006, 0xa0e40806, 0x03000005, 0x80070006, 0x80e40006, 0xa0aa00d4, 0x03000020, 0x80080003, 0x80ff0000, 0xa0ff00d4, 0x03000005, 0x80070006, 0x80e40006, 0x80ff0003, 0x04000004, 0x800e0001, 0x80900002, 0x80e40001, 0x80900006, 0x03000008, 0x80010006, 0x80e40000, 0xa0e40054, 0x03000008, 0x80020006, 0x80e40000, 0xa0e40055, 0x03000008, 0x80040006, 0x80e40000, 0xa0e40056, 0x03000005, 0x80070000, 0x80ff0002, 0x80e40006, 0x04000004, 0x80070006, 0x80e40006, 0x81e40006, 0xa0550000, 0x04000004, 0x80080000, 0x80ff0002, 0x81ff0002, 0xa0550000, 0x02000007, 0x80080002, 0x80000006, 0x02000006, 0x80110007, 0x80ff0002, 0x02000007, 0x80080002, 0x80550006, 0x02000007, 0x80080003, 0x80aa0006, 0x02000006, 0x80120007, 0x80ff0002, 0x02000006, 0x80140007, 0x80ff0003, 0x02000007, 0x80080000, 0x80ff0000, 0x02000006, 0x80080000, 0x80ff0000, 0x04000004, 0x80070000, 0x80e40007, 0x80ff0000, 0x80e40000, 0x0300000b, 0x80070006, 0x80e40000, 0xa0000001, 0x0200000f, 0x80010000, 0x80000006, 0x0200000f, 0x80020000, 0x80550006, 0x0200000f, 0x80040000, 0x80aa0006, 0x03000005, 0x80070000, 0x80e40000, 0xa00000d3, 0x0200000e, 0x80010006, 0x80000000, 0x0200000e, 0x80020006, 0x80550000, 0x0200000e, 0x80040006, 0x80aa0000, 0x03000005, 0x80070000, 0x80e40005, 0x80e40006, 0x03000005, 0x80070005, 0x80550000, 0xa0e40052, 0x04000004, 0x800b0000, 0xa0a40051, 0x80000000, 0x80a40005, 0x04000004, 0x80070000, 0xa0e40053, 0x80aa0000, 0x80f40000, 0x04000004, 0x80030005, 0x90e10004, 0xa0e40002, 0xa0e80002, 0x03000042, 0x800f0005, 0x80e40005, 0xa0e40802, 0x03000005, 0x80070005, 0x80e40005, 0xa0e400ce, 0x03000005, 0x80070004, 0x80e40004, 0x80e40005, 0x04000004, 0x80070000, 0x80e40004, 0x80e40000, 0x80f90001, 0x02000001, 0x80070004, 0xa0e400cc, 0x03000002, 0x800e0001, 0x81900004, 0xa09000cd, 0x04000004, 0x800e0001, 0x90000004, 0x80e40001, 0xa09000cc, 0x03000005, 0x800e0001, 0x80900008, 0x80e40001, 0x04000004, 0x80070000, 0x80f90001, 0xa0e4001c, 0x80e40000, 0x03000002, 0x80080000, 0xa00000da, 0x90ff0001, 0x02000006, 0x80020001, 0xa00000da, 0x03000005, 0x80180000, 0x80ff0000, 0x80550001, 0x03000020, 0x80020001, 0x80ff0000, 0xa05500da, 0x03000005, 0x80080000, 0x80550001, 0xa0aa00da, 0x04000058, 0x80020001, 0x90ff0001, 0xa0550001, 0xa0000001, 0x0300000b, 0x80080002, 0x80550001, 0x80ff0000, 0x03000005, 0x80070000, 0x80e40000, 0x80ff0002, 0x0300000a, 0x80080002, 0x80000001, 0xa0550000, 0x02000023, 0x80110001, 0x90550004, 0x03000020, 0x80080003, 0x80000001, 0xa05500d3, 0x03000002, 0x80010001, 0x81ff0003, 0xa0550000, 0x03000005, 0x80110001, 0x80000001, 0x90ff0004, 0x03000005, 0x80080000, 0x80ff0002, 0x80000001, 0x03000002, 0x80010001, 0x81ff0002, 0xa0ff0000, 0x04000058, 0x800f0800, 0x80000001, 0xa0150001, 0x80e40000, 0x02000001, 0x80040003, 0xa0550000, 0x04000058, 0x800b0801, 0x80000001, 0xa0600001, 0x80a40003, 0x04000058, 0x80070802, 0x80000001, 0xa0000001, 0x80e40002, 0x04000058, 0x80010000, 0x80000001, 0xa0000001, 0xa0550001, 0x02000001, 0x80040801, 0x80000000, 0x02000001, 0x80080802, 0x80000000, 0x0000ffff};
+extern const u32 g_unk00894a68[] = {
+    0xffff0300, 0x0139fffe, 0x42415443, 0x0000001c, 0x000004ad, 0xffff0300,
+    0x0000001f, 0x0000001c, 0x20000100, 0x000004a6, 0x00000288, 0x00d30002,
+    0x034e0001, 0x00000294, 0x00000000, 0x000002a4, 0x00d40002, 0x03520001,
+    0x00000294, 0x00000000, 0x000002ae, 0x00d50002, 0x03560001, 0x00000294,
+    0x00000000, 0x000002b8, 0x00da0002, 0x036a0001, 0x00000294, 0x00000000,
+    0x000002c8, 0x00000003, 0x00020001, 0x000002d8, 0x00000000, 0x000002e8,
+    0x00050003, 0x00160001, 0x000002d8, 0x00000000, 0x000002f5, 0x00060003,
+    0x001a0001, 0x00000304, 0x00000000, 0x00000314, 0x00d60002, 0x035a0003,
+    0x0000031c, 0x00000000, 0x0000032c, 0x00310002, 0x00c60001, 0x00000294,
+    0x00000000, 0x00000341, 0x002d0002, 0x00b60001, 0x00000294, 0x00000000,
+    0x0000034f, 0x00cc0002, 0x03320001, 0x00000364, 0x00000000, 0x00000374,
+    0x00ca0002, 0x032a0001, 0x00000364, 0x00000000, 0x00000380, 0x00ce0002,
+    0x033a0001, 0x00000364, 0x00000000, 0x00000395, 0x00cd0002, 0x03360001,
+    0x00000364, 0x00000000, 0x000003a7, 0x00cb0002, 0x032e0001, 0x00000364,
+    0x00000000, 0x000003b2, 0x001d0002, 0x00760001, 0x00000294, 0x00000000,
+    0x000003be, 0x001e0002, 0x007a0001, 0x00000294, 0x00000000, 0x000003ca,
+    0x001f0002, 0x007e0001, 0x00000294, 0x00000000, 0x000003d6, 0x00200002,
+    0x00820001, 0x00000294, 0x00000000, 0x000003e5, 0x00210002, 0x00860001,
+    0x00000294, 0x00000000, 0x000003f4, 0x00220002, 0x008a0001, 0x00000294,
+    0x00000000, 0x00000403, 0x001c0002, 0x00720001, 0x00000294, 0x00000000,
+    0x00000415, 0x00510002, 0x01460001, 0x00000294, 0x00000000, 0x00000425,
+    0x00520002, 0x014a0001, 0x00000294, 0x00000000, 0x00000435, 0x00530002,
+    0x014e0001, 0x00000294, 0x00000000, 0x00000445, 0x00540002, 0x01520001,
+    0x00000294, 0x00000000, 0x00000458, 0x00550002, 0x01560001, 0x00000294,
+    0x00000000, 0x0000046b, 0x00560002, 0x015a0001, 0x00000294, 0x00000000,
+    0x0000047e, 0x00020003, 0x000a0001, 0x000002d8, 0x00000000, 0x0000048b,
+    0x00040003, 0x00120001, 0x000002d8, 0x00000000, 0x00000499, 0x00030003,
+    0x000e0001, 0x000002d8, 0x00000000, 0x61505350, 0x736d6172, 0xababab00,
+    0x00030001, 0x00040001, 0x00000001, 0x00000000, 0x61505350, 0x736d6172,
+    0x53500032, 0x61726150, 0x0033736d, 0x65525350, 0x63656c66, 0x72615074,
+    0x00736d61, 0x65736162, 0x6669645f, 0x65745f66, 0xabab0078, 0x000c0004,
+    0x00010001, 0x00000001, 0x00000000, 0x74706564, 0x75625f68, 0x72656666,
+    0x66696400, 0x766e6566, 0x7865745f, 0xababab00, 0x000e0004, 0x00010001,
+    0x00000001, 0x00000000, 0x4d766e65, 0xab007874, 0x00030003, 0x00040004,
+    0x00000001, 0x00000000, 0x705f7366, 0x656a6f72, 0x6f697463, 0x61705f6e,
+    0x736d6172, 0x5f736600, 0x65726373, 0x69536e65, 0x6b00657a, 0x65736142,
+    0x69626d41, 0x43746e65, 0x756f6c6f, 0xabab0072, 0x00030001, 0x00030001,
+    0x00000001, 0x00000000, 0x7361426b, 0x6c6f4365, 0x0072756f, 0x706e496b,
+    0x70537475, 0x6c756365, 0x6f437261, 0x72756f6c, 0x69546b00, 0x626d4170,
+    0x746e6569, 0x6f6c6f43, 0x6b007275, 0x43706954, 0x756f6c6f, 0x696c0072,
+    0x43746867, 0x726f6c6f, 0x696c0030, 0x43746867, 0x726f6c6f, 0x696c0031,
+    0x43746867, 0x726f6c6f, 0x696c0032, 0x50746867, 0x7469736f, 0x306e6f69,
+    0x67696c00, 0x6f507468, 0x69746973, 0x00316e6f, 0x6867696c, 0x736f5074,
+    0x6f697469, 0x7300326e, 0x656e6563, 0x69626d41, 0x43746e65, 0x726f6c6f,
+    0x65707300, 0x67694c63, 0x6f437468, 0x30726f6c, 0x65707300, 0x67694c63,
+    0x6f437468, 0x31726f6c, 0x65707300, 0x67694c63, 0x6f437468, 0x32726f6c,
+    0x65707300, 0x67694c63, 0x6f507468, 0x69746973, 0x00306e6f, 0x63657073,
+    0x6867694c, 0x736f5074, 0x6f697469, 0x7300316e, 0x4c636570, 0x74686769,
+    0x69736f50, 0x6e6f6974, 0x70730032, 0x6c756365, 0x745f7261, 0x73007865,
+    0x5f667275, 0x63657073, 0x7865745f, 0x70697400, 0x6669645f, 0x65745f66,
+    0x73700078, 0x305f335f, 0x63694d00, 0x6f736f72, 0x28207466, 0x48202952,
+    0x204c534c, 0x64616853, 0x43207265, 0x69706d6f, 0x2072656c, 0x39312e39,
+    0x3934392e, 0x3031312e, 0xabab0034, 0x05000051, 0xa00f0000, 0x3f000000,
+    0x3f800000, 0x447a0000, 0x3a83126f, 0x05000051, 0xa00f0001, 0x00000000,
+    0x3f800000, 0x3e99999a, 0xbf800000, 0x05000051, 0xa00f0002, 0x3f000000,
+    0xbf800000, 0x3f800000, 0x00000000, 0x0200001f, 0x80000005, 0x90070000,
+    0x0200001f, 0x80010005, 0x90080001, 0x0200001f, 0x80020005, 0x90070002,
+    0x0200001f, 0x80030005, 0x90070003, 0x0200001f, 0x80040005, 0x900b0004,
+    0x0200001f, 0x80050005, 0x90030005, 0x0200001f, 0x80060005, 0x900f0006,
+    0x0200001f, 0x90000000, 0xa00f0800, 0x0200001f, 0x90000000, 0xa00f0802,
+    0x0200001f, 0x90000000, 0xa00f0803, 0x0200001f, 0x90000000, 0xa00f0804,
+    0x0200001f, 0x90000000, 0xa00f0805, 0x0200001f, 0x98000000, 0xa00f0806,
+    0x02000006, 0x80010000, 0x90ff0006, 0x03000005, 0x80070000, 0x80000000,
+    0x90e40006, 0x03000005, 0x80070001, 0x80e40000, 0xa0d00000, 0x02000001,
+    0x800f0002, 0xa0e40000, 0x04000004, 0x80010000, 0x80aa0000, 0xa1ff0031,
+    0x80550002, 0x02000001, 0x80080001, 0x81550001, 0x03000002, 0x80060000,
+    0x80f00001, 0xa0000000, 0x02000001, 0x800f0803, 0x80aa0001, 0x04000004,
+    0x80060000, 0xa0f8002d, 0x80000002, 0x80e40000, 0x03000042, 0x800f0001,
+    0x80e90000, 0xa0e40805, 0x04000004, 0x80060000, 0x80000001, 0x80aa0002,
+    0xa0d000d5, 0x02000006, 0x80010000, 0x80000000, 0x04000004, 0x80010001,
+    0xa0000031, 0x80000000, 0x81550000, 0x04000004, 0x800e0001, 0xa0000031,
+    0x81000000, 0x80aa0000, 0x04000004, 0x800f0000, 0x80e40001, 0xa0fe00d5,
+    0x80ff0002, 0x0300000a, 0x80010001, 0x80ff0000, 0x80000000, 0x01000041,
+    0x800f0000, 0x02000024, 0x80070000, 0x90e40000, 0x03000008, 0x80020001,
+    0x80e40000, 0xa0e40020, 0x03000008, 0x80040001, 0x80e40000, 0xa0e40021,
+    0x03000008, 0x80080001, 0x80e40000, 0xa0e40022, 0x04000004, 0x800e0001,
+    0x80e40001, 0x81e40001, 0xa0550000, 0x02000007, 0x80080000, 0x80550001,
+    0x02000006, 0x80110002, 0x80ff0000, 0x02000007, 0x80080000, 0x80aa0001,
+    0x02000007, 0x80020001, 0x80ff0001, 0x02000006, 0x80120002, 0x80ff0000,
+    0x02000006, 0x80140002, 0x80550001, 0x02000001, 0x80040001, 0xa0aa0001,
+    0x03000005, 0x80080000, 0x80aa0001, 0xa00000d4, 0x02000024, 0x80070003,
+    0x90e40003, 0x03000008, 0x80020001, 0x80e40003, 0xa0e40020, 0x03000008,
+    0x80040001, 0x80e40003, 0xa0e40021, 0x03000008, 0x80080001, 0x80e40003,
+    0xa0e40022, 0x04000004, 0x80170004, 0x80f90001, 0x80ff0000, 0xa0550000,
+    0x0300000b, 0x80070005, 0x80f90001, 0xa0000001, 0x03000005, 0x800e0001,
+    0x80900002, 0x80900004, 0x03000005, 0x80070002, 0x80aa0001, 0xa0e4001e,
+    0x04000004, 0x80070002, 0xa0e4001d, 0x80550001, 0x80e40002, 0x04000004,
+    0x800e0001, 0xa090001f, 0x80ff0001, 0x80900002, 0x03000005, 0x80070002,
+    0x80550003, 0xa0e400d7, 0x04000004, 0x80070002, 0xa0e400d6, 0x80000003,
+    0x80e40002, 0x04000004, 0x80070002, 0xa0e400d8, 0x80aa0003, 0x80e40002,
+    0x03000042, 0x800f0002, 0x80e40002, 0xa0e40806, 0x04000004, 0x800e0001,
+    0x80900002, 0xa05500d4, 0x80e40001, 0x02000001, 0x80070002, 0xa0e400ca,
+    0x03000002, 0x80070002, 0x81e40002, 0xa0e400cb, 0x04000004, 0x80070002,
+    0x90000004, 0x80e40002, 0xa0e400ca, 0x04000004, 0x800f0004, 0x90040005,
+    0xa00d0001, 0xa0040001, 0x0300005f, 0x800f0006, 0x80e40004, 0xa0e40800,
+    0x0300005f, 0x800f0007, 0x80e40004, 0xa0e40803, 0x0300005f, 0x800f0004,
+    0x80e40004, 0xa0e40804, 0x04000012, 0x80070008, 0x90000004, 0x80e40007,
+    0x80e40006, 0x03000005, 0x80070002, 0x80e40002, 0x80e40008, 0x02000024,
+    0x80070006, 0x90e40002, 0x03000008, 0x80080000, 0x80e40006, 0x80e40003,
+    0x03000002, 0x80080002, 0x80ff0000, 0x80ff0000, 0x03000002, 0x80080000,
+    0x8cff0000, 0xa0550000, 0x04000004, 0x80070007, 0x80e40003, 0x81ff0002,
+    0x80e40006, 0x03000008, 0x80080002, 0x80e40006, 0x80e40000, 0x04000004,
+    0x80030003, 0x80e40003, 0xa0000000, 0xa0000000, 0x03000005, 0x80070006,
+    0x80550007, 0xa0e400d7, 0x04000004, 0x80070006, 0xa0e400d6, 0x80000007,
+    0x80e40006, 0x04000004, 0x80070006, 0xa0e400d8, 0x80aa0007, 0x80e40006,
+    0x03000042, 0x800f0006, 0x80e40006, 0xa0e40806, 0x03000005, 0x80070006,
+    0x80e40006, 0xa0aa00d4, 0x03000020, 0x80080003, 0x80ff0000, 0xa0ff00d4,
+    0x03000005, 0x80070006, 0x80e40006, 0x80ff0003, 0x04000004, 0x800e0001,
+    0x80900002, 0x80e40001, 0x80900006, 0x03000008, 0x80010006, 0x80e40000,
+    0xa0e40054, 0x03000008, 0x80020006, 0x80e40000, 0xa0e40055, 0x03000008,
+    0x80040006, 0x80e40000, 0xa0e40056, 0x03000005, 0x80070000, 0x80ff0002,
+    0x80e40006, 0x04000004, 0x80070006, 0x80e40006, 0x81e40006, 0xa0550000,
+    0x04000004, 0x80080000, 0x80ff0002, 0x81ff0002, 0xa0550000, 0x02000007,
+    0x80080002, 0x80000006, 0x02000006, 0x80110007, 0x80ff0002, 0x02000007,
+    0x80080002, 0x80550006, 0x02000007, 0x80080003, 0x80aa0006, 0x02000006,
+    0x80120007, 0x80ff0002, 0x02000006, 0x80140007, 0x80ff0003, 0x02000007,
+    0x80080000, 0x80ff0000, 0x02000006, 0x80080000, 0x80ff0000, 0x04000004,
+    0x80070000, 0x80e40007, 0x80ff0000, 0x80e40000, 0x0300000b, 0x80070006,
+    0x80e40000, 0xa0000001, 0x0200000f, 0x80010000, 0x80000006, 0x0200000f,
+    0x80020000, 0x80550006, 0x0200000f, 0x80040000, 0x80aa0006, 0x03000005,
+    0x80070000, 0x80e40000, 0xa00000d3, 0x0200000e, 0x80010006, 0x80000000,
+    0x0200000e, 0x80020006, 0x80550000, 0x0200000e, 0x80040006, 0x80aa0000,
+    0x03000005, 0x80070000, 0x80e40005, 0x80e40006, 0x03000005, 0x80070005,
+    0x80550000, 0xa0e40052, 0x04000004, 0x800b0000, 0xa0a40051, 0x80000000,
+    0x80a40005, 0x04000004, 0x80070000, 0xa0e40053, 0x80aa0000, 0x80f40000,
+    0x04000004, 0x80030005, 0x90e10004, 0xa0e40002, 0xa0e80002, 0x03000042,
+    0x800f0005, 0x80e40005, 0xa0e40802, 0x03000005, 0x80070005, 0x80e40005,
+    0xa0e400ce, 0x03000005, 0x80070004, 0x80e40004, 0x80e40005, 0x04000004,
+    0x80070000, 0x80e40004, 0x80e40000, 0x80f90001, 0x02000001, 0x80070004,
+    0xa0e400cc, 0x03000002, 0x800e0001, 0x81900004, 0xa09000cd, 0x04000004,
+    0x800e0001, 0x90000004, 0x80e40001, 0xa09000cc, 0x03000005, 0x800e0001,
+    0x80900008, 0x80e40001, 0x04000004, 0x80070000, 0x80f90001, 0xa0e4001c,
+    0x80e40000, 0x03000002, 0x80080000, 0xa00000da, 0x90ff0001, 0x02000006,
+    0x80020001, 0xa00000da, 0x03000005, 0x80180000, 0x80ff0000, 0x80550001,
+    0x03000020, 0x80020001, 0x80ff0000, 0xa05500da, 0x03000005, 0x80080000,
+    0x80550001, 0xa0aa00da, 0x04000058, 0x80020001, 0x90ff0001, 0xa0550001,
+    0xa0000001, 0x0300000b, 0x80080002, 0x80550001, 0x80ff0000, 0x03000005,
+    0x80070000, 0x80e40000, 0x80ff0002, 0x0300000a, 0x80080002, 0x80000001,
+    0xa0550000, 0x02000023, 0x80110001, 0x90550004, 0x03000020, 0x80080003,
+    0x80000001, 0xa05500d3, 0x03000002, 0x80010001, 0x81ff0003, 0xa0550000,
+    0x03000005, 0x80110001, 0x80000001, 0x90ff0004, 0x03000005, 0x80080000,
+    0x80ff0002, 0x80000001, 0x03000002, 0x80010001, 0x81ff0002, 0xa0ff0000,
+    0x04000058, 0x800f0800, 0x80000001, 0xa0150001, 0x80e40000, 0x02000001,
+    0x80040003, 0xa0550000, 0x04000058, 0x800b0801, 0x80000001, 0xa0600001,
+    0x80a40003, 0x04000058, 0x80070802, 0x80000001, 0xa0000001, 0x80e40002,
+    0x04000058, 0x80010000, 0x80000001, 0xa0000001, 0xa0550001, 0x02000001,
+    0x80040801, 0x80000000, 0x02000001, 0x80080802, 0x80000000, 0x0000ffff};
 // GLOBAL: LEGOBATMAN 0x00893be0
-extern const u32 g_unk00893be0[] = {0xffff0300, 0x0141fffe, 0x42415443, 0x0000001c, 0x000004cc, 0xffff0300, 0x00000020, 0x0000001c, 0x20000100, 0x000004c5, 0x0000029c, 0x00d30002, 0x034e0001, 0x000002a8, 0x00000000, 0x000002b8, 0x00d40002, 0x03520001, 0x000002a8, 0x00000000, 0x000002c2, 0x00d50002, 0x03560001, 0x000002a8, 0x00000000, 0x000002cc, 0x00da0002, 0x036a0001, 0x000002a8, 0x00000000, 0x000002dc, 0x00050003, 0x00160001, 0x000002ec, 0x00000000, 0x000002fc, 0x00060003, 0x001a0001, 0x00000308, 0x00000000, 0x00000318, 0x00000003, 0x00020001, 0x000002ec, 0x00000000, 0x00000324, 0x00d60002, 0x035a0003, 0x0000032c, 0x00000000, 0x0000033c, 0x00310002, 0x00c60001, 0x000002a8, 0x00000000, 0x00000351, 0x002d0002, 0x00b60001, 0x000002a8, 0x00000000, 0x0000035f, 0x00cc0002, 0x03320001, 0x00000374, 0x00000000, 0x00000384, 0x00ca0002, 0x032a0001, 0x00000374, 0x00000000, 0x00000390, 0x00ce0002, 0x033a0001, 0x00000374, 0x00000000, 0x000003a5, 0x00cd0002, 0x03360001, 0x00000374, 0x00000000, 0x000003b7, 0x00cb0002, 0x032e0001, 0x00000374, 0x00000000, 0x000003c2, 0x001d0002, 0x00760001, 0x000002a8, 0x00000000, 0x000003ce, 0x001e0002, 0x007a0001, 0x000002a8, 0x00000000, 0x000003da, 0x001f0002, 0x007e0001, 0x000002a8, 0x00000000, 0x000003e6, 0x00200002, 0x00820001, 0x000002a8, 0x00000000, 0x000003f5, 0x00210002, 0x00860001, 0x000002a8, 0x00000000, 0x00000404, 0x00220002, 0x008a0001, 0x000002a8, 0x00000000, 0x00000413, 0x00010003, 0x00060001, 0x000002ec, 0x00000000, 0x00000421, 0x001c0002, 0x00720001, 0x000002a8, 0x00000000, 0x00000433, 0x00510002, 0x01460001, 0x000002a8, 0x00000000, 0x00000443, 0x00520002, 0x014a0001, 0x000002a8, 0x00000000, 0x00000453, 0x00530002, 0x014e0001, 0x000002a8, 0x00000000, 0x00000463, 0x00540002, 0x01520001, 0x000002a8, 0x00000000, 0x00000476, 0x00550002, 0x01560001, 0x000002a8, 0x00000000, 0x00000489, 0x00560002, 0x015a0001, 0x000002a8, 0x00000000, 0x0000049c, 0x00020003, 0x000a0001, 0x000002ec, 0x00000000, 0x000004a9, 0x00030003, 0x000e0001, 0x000002ec, 0x00000000, 0x000004b7, 0x00040003, 0x00120001, 0x000002ec, 0x00000000, 0x61505350, 0x736d6172, 0xababab00, 0x00030001, 0x00040001, 0x00000001, 0x00000000, 0x61505350, 0x736d6172, 0x53500032, 0x61726150, 0x0033736d, 0x65525350, 0x63656c66, 0x72615074, 0x00736d61, 0x74706564, 0x75625f68, 0x72656666, 0xababab00, 0x000c0004, 0x00010001, 0x00000001, 0x00000000, 0x66666964, 0x5f766e65, 0x00786574, 0x000e0004, 0x00010001, 0x00000001, 0x00000000, 0x66666964, 0x5f657375, 0x00786574, 0x4d766e65, 0xab007874, 0x00030003, 0x00040004, 0x00000001, 0x00000000, 0x705f7366, 0x656a6f72, 0x6f697463, 0x61705f6e, 0x736d6172, 0x5f736600, 0x65726373, 0x69536e65, 0x6b00657a, 0x65736142, 0x69626d41, 0x43746e65, 0x756f6c6f, 0xabab0072, 0x00030001, 0x00030001, 0x00000001, 0x00000000, 0x7361426b, 0x6c6f4365, 0x0072756f, 0x706e496b, 0x70537475, 0x6c756365, 0x6f437261, 0x72756f6c, 0x69546b00, 0x626d4170, 0x746e6569, 0x6f6c6f43, 0x6b007275, 0x43706954, 0x756f6c6f, 0x696c0072, 0x43746867, 0x726f6c6f, 0x696c0030, 0x43746867, 0x726f6c6f, 0x696c0031, 0x43746867, 0x726f6c6f, 0x696c0032, 0x50746867, 0x7469736f, 0x306e6f69, 0x67696c00, 0x6f507468, 0x69746973, 0x00316e6f, 0x6867696c, 0x736f5074, 0x6f697469, 0x6e00326e, 0x616d726f, 0x70616d6c, 0x7865745f, 0x65637300, 0x6d41656e, 0x6e656962, 0x6c6f4374, 0x7300726f, 0x4c636570, 0x74686769, 0x6f6c6f43, 0x73003072, 0x4c636570, 0x74686769, 0x6f6c6f43, 0x73003172, 0x4c636570, 0x74686769, 0x6f6c6f43, 0x73003272, 0x4c636570, 0x74686769, 0x69736f50, 0x6e6f6974, 0x70730030, 0x694c6365, 0x50746867, 0x7469736f, 0x316e6f69, 0x65707300, 0x67694c63, 0x6f507468, 0x69746973, 0x00326e6f, 0x63657073, 0x72616c75, 0x7865745f, 0x72757300, 0x69645f66, 0x745f6666, 0x73007865, 0x5f667275, 0x63657073, 0x7865745f, 0x5f737000, 0x00305f33, 0x7263694d, 0x666f736f, 0x52282074, 0x4c482029, 0x53204c53, 0x65646168, 0x6f432072, 0x6c69706d, 0x39207265, 0x2e39312e, 0x2e393439, 0x34303131, 0xababab00, 0x05000051, 0xa00f0000, 0x3f000000, 0x3f800000, 0x447a0000, 0x3a83126f, 0x05000051, 0xa00f0001, 0x00000000, 0x3f800000, 0x3e99999a, 0xbf800000, 0x05000051, 0xa00f0002, 0x3f000000, 0xbf800000, 0x3f800000, 0xbb800000, 0x0200001f, 0x80000005, 0x90070000, 0x0200001f, 0x80010005, 0x900f0001, 0x0200001f, 0x80020005, 0x90070002, 0x0200001f, 0x80030005, 0x90070003, 0x0200001f, 0x80040005, 0x90030004, 0x0200001f, 0x80050005, 0x90030005, 0x0200001f, 0x80060005, 0x900f0006, 0x0200001f, 0x90000000, 0xa00f0800, 0x0200001f, 0x90000000, 0xa00f0801, 0x0200001f, 0x90000000, 0xa00f0802, 0x0200001f, 0x90000000, 0xa00f0803, 0x0200001f, 0x90000000, 0xa00f0804, 0x0200001f, 0x90000000, 0xa00f0805, 0x0200001f, 0x98000000, 0xa00f0806, 0x02000006, 0x80010000, 0x90ff0006, 0x03000005, 0x80070000, 0x80000000, 0x90e40006, 0x03000005, 0x80070001, 0x80e40000, 0xa0d00000, 0x02000001, 0x800f0002, 0xa0e40000, 0x04000004, 0x80010000, 0x80aa0000, 0xa1ff0031, 0x80550002, 0x02000001, 0x80080001, 0x81550001, 0x03000002, 0x80060000, 0x80f00001, 0xa0000000, 0x02000001, 0x800f0803, 0x80aa0001, 0x04000004, 0x80060000, 0xa0f8002d, 0x80000002, 0x80e40000, 0x03000042, 0x800f0001, 0x80e90000, 0xa0e40805, 0x04000004, 0x80060000, 0x80000001, 0x80aa0002, 0xa0d000d5, 0x02000006, 0x80010000, 0x80000000, 0x04000004, 0x80010001, 0xa0000031, 0x80000000, 0x81550000, 0x04000004, 0x800e0001, 0xa0000031, 0x81000000, 0x80aa0000, 0x04000004, 0x800f0000, 0x80e40001, 0xa0fe00d5, 0x80ff0002, 0x0300000a, 0x80010001, 0x80ff0000, 0x80000000, 0x01000041, 0x800f0000, 0x0300000a, 0x80010000, 0x80000001, 0xa0550000, 0x03000002, 0x80020000, 0x81000000, 0xa0ff0000, 0x04000058, 0x80040000, 0x80550000, 0xa0000001, 0xa0550001, 0x04000004, 0x800f0001, 0x90040005, 0xa00d0001, 0xa0040001, 0x0300005f, 0x800f0002, 0x80e40001, 0xa0e40803, 0x0300005f, 0x800f0001, 0x80e40001, 0xa0e40804, 0x03000002, 0x80080000, 0x80ff0002, 0xa0ff0002, 0x03000005, 0x800f0003, 0x80aa0000, 0x80ff0000, 0x01000041, 0x800f0003, 0x02000024, 0x80070003, 0x90e40000, 0x04000004, 0x80030004, 0x90e10004, 0xa0e40002, 0xa0e80002, 0x03000042, 0x800f0005, 0x80e40004, 0xa0e40801, 0x03000002, 0x80080000, 0x80000005, 0xa1000000, 0x03000002, 0x80080000, 0x80ff0000, 0x80ff0000, 0x03000002, 0x80080001, 0x8cff0000, 0xa0550000, 0x02000007, 0x80080001, 0x80ff0001, 0x02000006, 0x80080001, 0x80ff0001, 0x02000024, 0x80070005, 0x90e40001, 0x03000005, 0x80070005, 0x80ff0000, 0x80e40005, 0x04000004, 0x80070003, 0x80e40003, 0x80ff0001, 0x80e40005, 0x02000024, 0x80070005, 0x80e40003, 0x03000008, 0x80010003, 0x80e40005, 0xa0e40020, 0x03000008, 0x80020003, 0x80e40005, 0xa0e40021, 0x03000008, 0x80040003, 0x80e40005, 0xa0e40022, 0x04000004, 0x80070003, 0x80e40003, 0x81e40003, 0xa0550000, 0x02000007, 0x80080000, 0x80000003, 0x02000006, 0x80110006, 0x80ff0000, 0x02000007, 0x80080000, 0x80550003, 0x02000007, 0x80080001, 0x80aa0003, 0x02000006, 0x80120006, 0x80ff0000, 0x02000006, 0x80140006, 0x80ff0001, 0x02000001, 0x80040003, 0xa0aa0001, 0x03000005, 0x80080000, 0x80aa0003, 0xa00000d4, 0x02000024, 0x80070003, 0x90e40003, 0x03000008, 0x80010007, 0x80e40003, 0xa0e40020, 0x03000008, 0x80020007, 0x80e40003, 0xa0e40021, 0x03000008, 0x80040007, 0x80e40003, 0xa0e40022, 0x04000004, 0x80170008, 0x80e40007, 0x80ff0000, 0xa0550000, 0x0300000b, 0x80070009, 0x80e40007, 0xa0000001, 0x03000005, 0x80070006, 0x80e40006, 0x80e40008, 0x03000005, 0x80070007, 0x80550006, 0xa0e4001e, 0x04000004, 0x800b0006, 0xa0a4001d, 0x80000006, 0x80a40007, 0x04000004, 0x80070006, 0xa0e4001f, 0x80aa0006, 0x80f40006, 0x03000005, 0x80070007, 0x80550003, 0xa0e400d7, 0x04000004, 0x80070007, 0xa0e400d6, 0x80000003, 0x80e40007, 0x04000004, 0x80070007, 0xa0e400d8, 0x80aa0003, 0x80e40007, 0x03000042, 0x800f0007, 0x80e40007, 0xa0e40806, 0x04000004, 0x80070006, 0x80e40007, 0xa05500d4, 0x80e40006, 0x03000042, 0x800f0007, 0x80e40004, 0xa0e40800, 0x03000042, 0x800f0004, 0x80e40004, 0xa0e40802, 0x03000005, 0x800f0002, 0x80e40002, 0x80e40007, 0x02000001, 0x80070007, 0xa0e400ca, 0x03000002, 0x80070007, 0x81e40007, 0xa0e400cb, 0x04000004, 0x80070007, 0x90000004, 0x80e40007, 0xa0e400ca, 0x02000001, 0x80080007, 0xa0550000, 0x03000005, 0x800f0007, 0x80930002, 0x80930007, 0x02000024, 0x80070008, 0x90e40002, 0x03000008, 0x80080000, 0x80e40008, 0x80e40003, 0x03000002, 0x80080001, 0x80ff0000, 0x80ff0000, 0x03000002, 0x80080000, 0x8cff0000, 0xa0550000, 0x04000004, 0x8007000a, 0x80e40003, 0x81ff0001, 0x80e40008, 0x03000008, 0x80080001, 0x80e40008, 0x80e40005, 0x04000004, 0x80030003, 0x80e40003, 0xa0000000, 0xa0000000, 0x03000005, 0x80070008, 0x8055000a, 0xa0e400d7, 0x04000004, 0x80070008, 0xa0e400d6, 0x8000000a, 0x80e40008, 0x04000004, 0x80070008, 0xa0e400d8, 0x80aa000a, 0x80e40008, 0x03000042, 0x800f0008, 0x80e40008, 0xa0e40806, 0x03000005, 0x80070008, 0x80e40008, 0xa0aa00d4, 0x03000020, 0x80080002, 0x80ff0000, 0xa0ff00d4, 0x03000005, 0x80070008, 0x80e40008, 0x80ff0002, 0x04000004, 0x80070006, 0x80f90007, 0x80e40006, 0x80e40008, 0x03000005, 0x80070001, 0x80e40001, 0x80e40004, 0x03000005, 0x80070001, 0x80e40001, 0xa0e400ce, 0x03000008, 0x80010004, 0x80e40005, 0xa0e40054, 0x03000008, 0x80020004, 0x80e40005, 0xa0e40055, 0x03000008, 0x80040004, 0x80e40005, 0xa0e40056, 0x03000005, 0x80070005, 0x80ff0001, 0x80e40004, 0x04000004, 0x80070004, 0x80e40004, 0x81e40004, 0xa0550000, 0x04000004, 0x80080000, 0x80ff0001, 0x81ff0001, 0xa0550000, 0x02000007, 0x80080001, 0x80000004, 0x02000006, 0x80110008, 0x80ff0001, 0x02000007, 0x80080001, 0x80550004, 0x02000007, 0x80080002, 0x80aa0004, 0x02000006, 0x80120008, 0x80ff0001, 0x02000006, 0x80140008, 0x80ff0002, 0x02000007, 0x80080000, 0x80ff0000, 0x02000006, 0x80080000, 0x80ff0000, 0x04000004, 0x80070004, 0x80e40008, 0x80ff0000, 0x80e40005, 0x0300000b, 0x80070005, 0x80e40004, 0xa0000001, 0x0200000f, 0x80010004, 0x80000005, 0x0200000f, 0x80020004, 0x80550005, 0x0200000f, 0x80040004, 0x80aa0005, 0x03000005, 0x80070004, 0x80e40004, 0xa00000d3, 0x0200000e, 0x80010005, 0x80000004, 0x0200000e, 0x80020005, 0x80550004, 0x0200000e, 0x80040005, 0x80aa0004, 0x03000005, 0x80070004, 0x80e40009, 0x80e40005, 0x03000005, 0x80070005, 0x80550004, 0xa0e40052, 0x04000004, 0x800b0004, 0xa0a40051, 0x80000004, 0x80a40005, 0x04000004, 0x80070004, 0xa0e40053, 0x80aa0004, 0x80f40004, 0x04000004, 0x80070001, 0x80e40001, 0x80e40004, 0x80e40006, 0x02000001, 0x80070004, 0xa0e400cc, 0x03000002, 0x80070004, 0x81e40004, 0xa0e400cd, 0x04000004, 0x80070004, 0x90000004, 0x80e40004, 0xa0e400cc, 0x03000005, 0x80070002, 0x80e40002, 0x80e40004, 0x04000004, 0x80070001, 0x80e40002, 0xa0e4001c, 0x80e40001, 0x03000002, 0x80080000, 0xa00000da, 0x90ff0001, 0x02000006, 0x80080001, 0xa00000da, 0x03000005, 0x80180000, 0x80ff0000, 0x80ff0001, 0x03000020, 0x80080001, 0x80ff0000, 0xa05500da, 0x03000005, 0x80080000, 0x80ff0001, 0xa0aa00da, 0x04000058, 0x80080001, 0x90ff0001, 0xa0550001, 0xa0000001, 0x0300000b, 0x80010002, 0x80ff0001, 0x80ff0000, 0x03000005, 0x80070001, 0x80e40001, 0x80000002, 0x02000001, 0x80110007, 0x80000007, 0x04000058, 0x80070802, 0x80550000, 0xa0000001, 0x80f90007, 0x03000005, 0x80080001, 0x80000000, 0x80000007, 0x04000058, 0x800f0800, 0x80550000, 0xa0150001, 0x80e40001, 0x02000001, 0x80040003, 0xa0550000, 0x04000058, 0x800b0801, 0x80550000, 0xa0600001, 0x80a40003, 0x02000001, 0x80040801, 0x80aa0000, 0x02000001, 0x80080802, 0x80aa0000, 0x0000ffff};
+extern const u32 g_unk00893be0[] = {
+    0xffff0300, 0x0141fffe, 0x42415443, 0x0000001c, 0x000004cc, 0xffff0300,
+    0x00000020, 0x0000001c, 0x20000100, 0x000004c5, 0x0000029c, 0x00d30002,
+    0x034e0001, 0x000002a8, 0x00000000, 0x000002b8, 0x00d40002, 0x03520001,
+    0x000002a8, 0x00000000, 0x000002c2, 0x00d50002, 0x03560001, 0x000002a8,
+    0x00000000, 0x000002cc, 0x00da0002, 0x036a0001, 0x000002a8, 0x00000000,
+    0x000002dc, 0x00050003, 0x00160001, 0x000002ec, 0x00000000, 0x000002fc,
+    0x00060003, 0x001a0001, 0x00000308, 0x00000000, 0x00000318, 0x00000003,
+    0x00020001, 0x000002ec, 0x00000000, 0x00000324, 0x00d60002, 0x035a0003,
+    0x0000032c, 0x00000000, 0x0000033c, 0x00310002, 0x00c60001, 0x000002a8,
+    0x00000000, 0x00000351, 0x002d0002, 0x00b60001, 0x000002a8, 0x00000000,
+    0x0000035f, 0x00cc0002, 0x03320001, 0x00000374, 0x00000000, 0x00000384,
+    0x00ca0002, 0x032a0001, 0x00000374, 0x00000000, 0x00000390, 0x00ce0002,
+    0x033a0001, 0x00000374, 0x00000000, 0x000003a5, 0x00cd0002, 0x03360001,
+    0x00000374, 0x00000000, 0x000003b7, 0x00cb0002, 0x032e0001, 0x00000374,
+    0x00000000, 0x000003c2, 0x001d0002, 0x00760001, 0x000002a8, 0x00000000,
+    0x000003ce, 0x001e0002, 0x007a0001, 0x000002a8, 0x00000000, 0x000003da,
+    0x001f0002, 0x007e0001, 0x000002a8, 0x00000000, 0x000003e6, 0x00200002,
+    0x00820001, 0x000002a8, 0x00000000, 0x000003f5, 0x00210002, 0x00860001,
+    0x000002a8, 0x00000000, 0x00000404, 0x00220002, 0x008a0001, 0x000002a8,
+    0x00000000, 0x00000413, 0x00010003, 0x00060001, 0x000002ec, 0x00000000,
+    0x00000421, 0x001c0002, 0x00720001, 0x000002a8, 0x00000000, 0x00000433,
+    0x00510002, 0x01460001, 0x000002a8, 0x00000000, 0x00000443, 0x00520002,
+    0x014a0001, 0x000002a8, 0x00000000, 0x00000453, 0x00530002, 0x014e0001,
+    0x000002a8, 0x00000000, 0x00000463, 0x00540002, 0x01520001, 0x000002a8,
+    0x00000000, 0x00000476, 0x00550002, 0x01560001, 0x000002a8, 0x00000000,
+    0x00000489, 0x00560002, 0x015a0001, 0x000002a8, 0x00000000, 0x0000049c,
+    0x00020003, 0x000a0001, 0x000002ec, 0x00000000, 0x000004a9, 0x00030003,
+    0x000e0001, 0x000002ec, 0x00000000, 0x000004b7, 0x00040003, 0x00120001,
+    0x000002ec, 0x00000000, 0x61505350, 0x736d6172, 0xababab00, 0x00030001,
+    0x00040001, 0x00000001, 0x00000000, 0x61505350, 0x736d6172, 0x53500032,
+    0x61726150, 0x0033736d, 0x65525350, 0x63656c66, 0x72615074, 0x00736d61,
+    0x74706564, 0x75625f68, 0x72656666, 0xababab00, 0x000c0004, 0x00010001,
+    0x00000001, 0x00000000, 0x66666964, 0x5f766e65, 0x00786574, 0x000e0004,
+    0x00010001, 0x00000001, 0x00000000, 0x66666964, 0x5f657375, 0x00786574,
+    0x4d766e65, 0xab007874, 0x00030003, 0x00040004, 0x00000001, 0x00000000,
+    0x705f7366, 0x656a6f72, 0x6f697463, 0x61705f6e, 0x736d6172, 0x5f736600,
+    0x65726373, 0x69536e65, 0x6b00657a, 0x65736142, 0x69626d41, 0x43746e65,
+    0x756f6c6f, 0xabab0072, 0x00030001, 0x00030001, 0x00000001, 0x00000000,
+    0x7361426b, 0x6c6f4365, 0x0072756f, 0x706e496b, 0x70537475, 0x6c756365,
+    0x6f437261, 0x72756f6c, 0x69546b00, 0x626d4170, 0x746e6569, 0x6f6c6f43,
+    0x6b007275, 0x43706954, 0x756f6c6f, 0x696c0072, 0x43746867, 0x726f6c6f,
+    0x696c0030, 0x43746867, 0x726f6c6f, 0x696c0031, 0x43746867, 0x726f6c6f,
+    0x696c0032, 0x50746867, 0x7469736f, 0x306e6f69, 0x67696c00, 0x6f507468,
+    0x69746973, 0x00316e6f, 0x6867696c, 0x736f5074, 0x6f697469, 0x6e00326e,
+    0x616d726f, 0x70616d6c, 0x7865745f, 0x65637300, 0x6d41656e, 0x6e656962,
+    0x6c6f4374, 0x7300726f, 0x4c636570, 0x74686769, 0x6f6c6f43, 0x73003072,
+    0x4c636570, 0x74686769, 0x6f6c6f43, 0x73003172, 0x4c636570, 0x74686769,
+    0x6f6c6f43, 0x73003272, 0x4c636570, 0x74686769, 0x69736f50, 0x6e6f6974,
+    0x70730030, 0x694c6365, 0x50746867, 0x7469736f, 0x316e6f69, 0x65707300,
+    0x67694c63, 0x6f507468, 0x69746973, 0x00326e6f, 0x63657073, 0x72616c75,
+    0x7865745f, 0x72757300, 0x69645f66, 0x745f6666, 0x73007865, 0x5f667275,
+    0x63657073, 0x7865745f, 0x5f737000, 0x00305f33, 0x7263694d, 0x666f736f,
+    0x52282074, 0x4c482029, 0x53204c53, 0x65646168, 0x6f432072, 0x6c69706d,
+    0x39207265, 0x2e39312e, 0x2e393439, 0x34303131, 0xababab00, 0x05000051,
+    0xa00f0000, 0x3f000000, 0x3f800000, 0x447a0000, 0x3a83126f, 0x05000051,
+    0xa00f0001, 0x00000000, 0x3f800000, 0x3e99999a, 0xbf800000, 0x05000051,
+    0xa00f0002, 0x3f000000, 0xbf800000, 0x3f800000, 0xbb800000, 0x0200001f,
+    0x80000005, 0x90070000, 0x0200001f, 0x80010005, 0x900f0001, 0x0200001f,
+    0x80020005, 0x90070002, 0x0200001f, 0x80030005, 0x90070003, 0x0200001f,
+    0x80040005, 0x90030004, 0x0200001f, 0x80050005, 0x90030005, 0x0200001f,
+    0x80060005, 0x900f0006, 0x0200001f, 0x90000000, 0xa00f0800, 0x0200001f,
+    0x90000000, 0xa00f0801, 0x0200001f, 0x90000000, 0xa00f0802, 0x0200001f,
+    0x90000000, 0xa00f0803, 0x0200001f, 0x90000000, 0xa00f0804, 0x0200001f,
+    0x90000000, 0xa00f0805, 0x0200001f, 0x98000000, 0xa00f0806, 0x02000006,
+    0x80010000, 0x90ff0006, 0x03000005, 0x80070000, 0x80000000, 0x90e40006,
+    0x03000005, 0x80070001, 0x80e40000, 0xa0d00000, 0x02000001, 0x800f0002,
+    0xa0e40000, 0x04000004, 0x80010000, 0x80aa0000, 0xa1ff0031, 0x80550002,
+    0x02000001, 0x80080001, 0x81550001, 0x03000002, 0x80060000, 0x80f00001,
+    0xa0000000, 0x02000001, 0x800f0803, 0x80aa0001, 0x04000004, 0x80060000,
+    0xa0f8002d, 0x80000002, 0x80e40000, 0x03000042, 0x800f0001, 0x80e90000,
+    0xa0e40805, 0x04000004, 0x80060000, 0x80000001, 0x80aa0002, 0xa0d000d5,
+    0x02000006, 0x80010000, 0x80000000, 0x04000004, 0x80010001, 0xa0000031,
+    0x80000000, 0x81550000, 0x04000004, 0x800e0001, 0xa0000031, 0x81000000,
+    0x80aa0000, 0x04000004, 0x800f0000, 0x80e40001, 0xa0fe00d5, 0x80ff0002,
+    0x0300000a, 0x80010001, 0x80ff0000, 0x80000000, 0x01000041, 0x800f0000,
+    0x0300000a, 0x80010000, 0x80000001, 0xa0550000, 0x03000002, 0x80020000,
+    0x81000000, 0xa0ff0000, 0x04000058, 0x80040000, 0x80550000, 0xa0000001,
+    0xa0550001, 0x04000004, 0x800f0001, 0x90040005, 0xa00d0001, 0xa0040001,
+    0x0300005f, 0x800f0002, 0x80e40001, 0xa0e40803, 0x0300005f, 0x800f0001,
+    0x80e40001, 0xa0e40804, 0x03000002, 0x80080000, 0x80ff0002, 0xa0ff0002,
+    0x03000005, 0x800f0003, 0x80aa0000, 0x80ff0000, 0x01000041, 0x800f0003,
+    0x02000024, 0x80070003, 0x90e40000, 0x04000004, 0x80030004, 0x90e10004,
+    0xa0e40002, 0xa0e80002, 0x03000042, 0x800f0005, 0x80e40004, 0xa0e40801,
+    0x03000002, 0x80080000, 0x80000005, 0xa1000000, 0x03000002, 0x80080000,
+    0x80ff0000, 0x80ff0000, 0x03000002, 0x80080001, 0x8cff0000, 0xa0550000,
+    0x02000007, 0x80080001, 0x80ff0001, 0x02000006, 0x80080001, 0x80ff0001,
+    0x02000024, 0x80070005, 0x90e40001, 0x03000005, 0x80070005, 0x80ff0000,
+    0x80e40005, 0x04000004, 0x80070003, 0x80e40003, 0x80ff0001, 0x80e40005,
+    0x02000024, 0x80070005, 0x80e40003, 0x03000008, 0x80010003, 0x80e40005,
+    0xa0e40020, 0x03000008, 0x80020003, 0x80e40005, 0xa0e40021, 0x03000008,
+    0x80040003, 0x80e40005, 0xa0e40022, 0x04000004, 0x80070003, 0x80e40003,
+    0x81e40003, 0xa0550000, 0x02000007, 0x80080000, 0x80000003, 0x02000006,
+    0x80110006, 0x80ff0000, 0x02000007, 0x80080000, 0x80550003, 0x02000007,
+    0x80080001, 0x80aa0003, 0x02000006, 0x80120006, 0x80ff0000, 0x02000006,
+    0x80140006, 0x80ff0001, 0x02000001, 0x80040003, 0xa0aa0001, 0x03000005,
+    0x80080000, 0x80aa0003, 0xa00000d4, 0x02000024, 0x80070003, 0x90e40003,
+    0x03000008, 0x80010007, 0x80e40003, 0xa0e40020, 0x03000008, 0x80020007,
+    0x80e40003, 0xa0e40021, 0x03000008, 0x80040007, 0x80e40003, 0xa0e40022,
+    0x04000004, 0x80170008, 0x80e40007, 0x80ff0000, 0xa0550000, 0x0300000b,
+    0x80070009, 0x80e40007, 0xa0000001, 0x03000005, 0x80070006, 0x80e40006,
+    0x80e40008, 0x03000005, 0x80070007, 0x80550006, 0xa0e4001e, 0x04000004,
+    0x800b0006, 0xa0a4001d, 0x80000006, 0x80a40007, 0x04000004, 0x80070006,
+    0xa0e4001f, 0x80aa0006, 0x80f40006, 0x03000005, 0x80070007, 0x80550003,
+    0xa0e400d7, 0x04000004, 0x80070007, 0xa0e400d6, 0x80000003, 0x80e40007,
+    0x04000004, 0x80070007, 0xa0e400d8, 0x80aa0003, 0x80e40007, 0x03000042,
+    0x800f0007, 0x80e40007, 0xa0e40806, 0x04000004, 0x80070006, 0x80e40007,
+    0xa05500d4, 0x80e40006, 0x03000042, 0x800f0007, 0x80e40004, 0xa0e40800,
+    0x03000042, 0x800f0004, 0x80e40004, 0xa0e40802, 0x03000005, 0x800f0002,
+    0x80e40002, 0x80e40007, 0x02000001, 0x80070007, 0xa0e400ca, 0x03000002,
+    0x80070007, 0x81e40007, 0xa0e400cb, 0x04000004, 0x80070007, 0x90000004,
+    0x80e40007, 0xa0e400ca, 0x02000001, 0x80080007, 0xa0550000, 0x03000005,
+    0x800f0007, 0x80930002, 0x80930007, 0x02000024, 0x80070008, 0x90e40002,
+    0x03000008, 0x80080000, 0x80e40008, 0x80e40003, 0x03000002, 0x80080001,
+    0x80ff0000, 0x80ff0000, 0x03000002, 0x80080000, 0x8cff0000, 0xa0550000,
+    0x04000004, 0x8007000a, 0x80e40003, 0x81ff0001, 0x80e40008, 0x03000008,
+    0x80080001, 0x80e40008, 0x80e40005, 0x04000004, 0x80030003, 0x80e40003,
+    0xa0000000, 0xa0000000, 0x03000005, 0x80070008, 0x8055000a, 0xa0e400d7,
+    0x04000004, 0x80070008, 0xa0e400d6, 0x8000000a, 0x80e40008, 0x04000004,
+    0x80070008, 0xa0e400d8, 0x80aa000a, 0x80e40008, 0x03000042, 0x800f0008,
+    0x80e40008, 0xa0e40806, 0x03000005, 0x80070008, 0x80e40008, 0xa0aa00d4,
+    0x03000020, 0x80080002, 0x80ff0000, 0xa0ff00d4, 0x03000005, 0x80070008,
+    0x80e40008, 0x80ff0002, 0x04000004, 0x80070006, 0x80f90007, 0x80e40006,
+    0x80e40008, 0x03000005, 0x80070001, 0x80e40001, 0x80e40004, 0x03000005,
+    0x80070001, 0x80e40001, 0xa0e400ce, 0x03000008, 0x80010004, 0x80e40005,
+    0xa0e40054, 0x03000008, 0x80020004, 0x80e40005, 0xa0e40055, 0x03000008,
+    0x80040004, 0x80e40005, 0xa0e40056, 0x03000005, 0x80070005, 0x80ff0001,
+    0x80e40004, 0x04000004, 0x80070004, 0x80e40004, 0x81e40004, 0xa0550000,
+    0x04000004, 0x80080000, 0x80ff0001, 0x81ff0001, 0xa0550000, 0x02000007,
+    0x80080001, 0x80000004, 0x02000006, 0x80110008, 0x80ff0001, 0x02000007,
+    0x80080001, 0x80550004, 0x02000007, 0x80080002, 0x80aa0004, 0x02000006,
+    0x80120008, 0x80ff0001, 0x02000006, 0x80140008, 0x80ff0002, 0x02000007,
+    0x80080000, 0x80ff0000, 0x02000006, 0x80080000, 0x80ff0000, 0x04000004,
+    0x80070004, 0x80e40008, 0x80ff0000, 0x80e40005, 0x0300000b, 0x80070005,
+    0x80e40004, 0xa0000001, 0x0200000f, 0x80010004, 0x80000005, 0x0200000f,
+    0x80020004, 0x80550005, 0x0200000f, 0x80040004, 0x80aa0005, 0x03000005,
+    0x80070004, 0x80e40004, 0xa00000d3, 0x0200000e, 0x80010005, 0x80000004,
+    0x0200000e, 0x80020005, 0x80550004, 0x0200000e, 0x80040005, 0x80aa0004,
+    0x03000005, 0x80070004, 0x80e40009, 0x80e40005, 0x03000005, 0x80070005,
+    0x80550004, 0xa0e40052, 0x04000004, 0x800b0004, 0xa0a40051, 0x80000004,
+    0x80a40005, 0x04000004, 0x80070004, 0xa0e40053, 0x80aa0004, 0x80f40004,
+    0x04000004, 0x80070001, 0x80e40001, 0x80e40004, 0x80e40006, 0x02000001,
+    0x80070004, 0xa0e400cc, 0x03000002, 0x80070004, 0x81e40004, 0xa0e400cd,
+    0x04000004, 0x80070004, 0x90000004, 0x80e40004, 0xa0e400cc, 0x03000005,
+    0x80070002, 0x80e40002, 0x80e40004, 0x04000004, 0x80070001, 0x80e40002,
+    0xa0e4001c, 0x80e40001, 0x03000002, 0x80080000, 0xa00000da, 0x90ff0001,
+    0x02000006, 0x80080001, 0xa00000da, 0x03000005, 0x80180000, 0x80ff0000,
+    0x80ff0001, 0x03000020, 0x80080001, 0x80ff0000, 0xa05500da, 0x03000005,
+    0x80080000, 0x80ff0001, 0xa0aa00da, 0x04000058, 0x80080001, 0x90ff0001,
+    0xa0550001, 0xa0000001, 0x0300000b, 0x80010002, 0x80ff0001, 0x80ff0000,
+    0x03000005, 0x80070001, 0x80e40001, 0x80000002, 0x02000001, 0x80110007,
+    0x80000007, 0x04000058, 0x80070802, 0x80550000, 0xa0000001, 0x80f90007,
+    0x03000005, 0x80080001, 0x80000000, 0x80000007, 0x04000058, 0x800f0800,
+    0x80550000, 0xa0150001, 0x80e40001, 0x02000001, 0x80040003, 0xa0550000,
+    0x04000058, 0x800b0801, 0x80550000, 0xa0600001, 0x80a40003, 0x02000001,
+    0x80040801, 0x80aa0000, 0x02000001, 0x80080802, 0x80aa0000, 0x0000ffff};
 // GLOBAL: LEGOBATMAN 0x00895a20
-extern const u32 g_unk00895a20[] = {0xffff0300, 0x0025fffe, 0x42415443, 0x0000001c, 0x0000005f, 0xffff0300, 0x00000001, 0x0000001c, 0x20000100, 0x00000058, 0x00000030, 0x00310002, 0x00c60001, 0x00000048, 0x00000000, 0x705f7366, 0x656a6f72, 0x6f697463, 0x61705f6e, 0x736d6172, 0xababab00, 0x00030001, 0x00040001, 0x00000001, 0x00000000, 0x335f7370, 0x4d00305f, 0x6f726369, 0x74666f73, 0x29522820, 0x534c4820, 0x6853204c, 0x72656461, 0x6d6f4320, 0x656c6970, 0x2e392072, 0x392e3931, 0x312e3934, 0x00343031, 0x05000051, 0xa00f0000, 0x3f800000, 0x3a83126f, 0x00000000, 0x00000000, 0x0200001f, 0x80060005, 0x900c0000, 0x02000006, 0x80010000, 0x90ff0000, 0x03000005, 0x80010000, 0x80000000, 0x90aa0000, 0x02000001, 0x80010001, 0xa0000000, 0x04000004, 0x80010000, 0x80000000, 0xa1ff0031, 0x80000001, 0x02000006, 0x80010000, 0x80000000, 0x03000005, 0x80010000, 0x80000000, 0xa0000031, 0x03000005, 0x800f0800, 0x80000000, 0xa0550000, 0x02000001, 0x800f0801, 0xa0aa0000, 0x02000001, 0x800f0802, 0xa0aa0000, 0x02000001, 0x800f0803, 0xa0aa0000, 0x0000ffff};
+extern const u32 g_unk00895a20[] = {
+    0xffff0300, 0x0025fffe, 0x42415443, 0x0000001c, 0x0000005f, 0xffff0300,
+    0x00000001, 0x0000001c, 0x20000100, 0x00000058, 0x00000030, 0x00310002,
+    0x00c60001, 0x00000048, 0x00000000, 0x705f7366, 0x656a6f72, 0x6f697463,
+    0x61705f6e, 0x736d6172, 0xababab00, 0x00030001, 0x00040001, 0x00000001,
+    0x00000000, 0x335f7370, 0x4d00305f, 0x6f726369, 0x74666f73, 0x29522820,
+    0x534c4820, 0x6853204c, 0x72656461, 0x6d6f4320, 0x656c6970, 0x2e392072,
+    0x392e3931, 0x312e3934, 0x00343031, 0x05000051, 0xa00f0000, 0x3f800000,
+    0x3a83126f, 0x00000000, 0x00000000, 0x0200001f, 0x80060005, 0x900c0000,
+    0x02000006, 0x80010000, 0x90ff0000, 0x03000005, 0x80010000, 0x80000000,
+    0x90aa0000, 0x02000001, 0x80010001, 0xa0000000, 0x04000004, 0x80010000,
+    0x80000000, 0xa1ff0031, 0x80000001, 0x02000006, 0x80010000, 0x80000000,
+    0x03000005, 0x80010000, 0x80000000, 0xa0000031, 0x03000005, 0x800f0800,
+    0x80000000, 0xa0550000, 0x02000001, 0x800f0801, 0xa0aa0000, 0x02000001,
+    0x800f0802, 0xa0aa0000, 0x02000001, 0x800f0803, 0xa0aa0000, 0x0000ffff};
 // GLOBAL: LEGOBATMAN 0x00895830
-extern const u32 g_unk00895830[] = {0xffff0300, 0x0031fffe, 0x42415443, 0x0000001c, 0x0000008f, 0xffff0300, 0x00000002, 0x0000001c, 0x20000100, 0x00000088, 0x00000044, 0x00000003, 0x00020001, 0x00000050, 0x00000000, 0x00000060, 0x00310002, 0x00c60001, 0x00000078, 0x00000000, 0x66666964, 0x5f657375, 0x00786574, 0x000c0004, 0x00010001, 0x00000001, 0x00000000, 0x705f7366, 0x656a6f72, 0x6f697463, 0x61705f6e, 0x736d6172, 0xababab00, 0x00030001, 0x00040001, 0x00000001, 0x00000000, 0x335f7370, 0x4d00305f, 0x6f726369, 0x74666f73, 0x29522820, 0x534c4820, 0x6853204c, 0x72656461, 0x6d6f4320, 0x656c6970, 0x2e392072, 0x392e3931, 0x312e3934, 0x00343031, 0x05000051, 0xa00f0000, 0x3f000000, 0xbf800000, 0x3f800000, 0xbb800000, 0x05000051, 0xa00f0001, 0x3a83126f, 0x00000000, 0x00000000, 0x00000000, 0x0200001f, 0x80040005, 0x90030000, 0x0200001f, 0x80060005, 0x900c0001, 0x0200001f, 0x90000000, 0xa00f0800, 0x04000004, 0x80030000, 0x90e10000, 0xa0e40000, 0xa0e80000, 0x03000042, 0x800f0000, 0x80e40000, 0xa0e40800, 0x03000002, 0x800f0000, 0x80ff0000, 0xa0ff0000, 0x01000041, 0x800f0000, 0x02000006, 0x80010000, 0x90ff0001, 0x03000005, 0x80010000, 0x80000000, 0x90aa0001, 0x02000001, 0x80040000, 0xa0aa0000, 0x04000004, 0x80010000, 0x80000000, 0xa1ff0031, 0x80aa0000, 0x02000006, 0x80010000, 0x80000000, 0x03000005, 0x80010000, 0x80000000, 0xa0000031, 0x03000005, 0x800f0800, 0x80000000, 0xa0000001, 0x02000001, 0x800f0801, 0xa0550001, 0x02000001, 0x800f0802, 0xa0550001, 0x02000001, 0x800f0803, 0xa0550001, 0x0000ffff};
+extern const u32 g_unk00895830[] = {
+    0xffff0300, 0x0031fffe, 0x42415443, 0x0000001c, 0x0000008f, 0xffff0300,
+    0x00000002, 0x0000001c, 0x20000100, 0x00000088, 0x00000044, 0x00000003,
+    0x00020001, 0x00000050, 0x00000000, 0x00000060, 0x00310002, 0x00c60001,
+    0x00000078, 0x00000000, 0x66666964, 0x5f657375, 0x00786574, 0x000c0004,
+    0x00010001, 0x00000001, 0x00000000, 0x705f7366, 0x656a6f72, 0x6f697463,
+    0x61705f6e, 0x736d6172, 0xababab00, 0x00030001, 0x00040001, 0x00000001,
+    0x00000000, 0x335f7370, 0x4d00305f, 0x6f726369, 0x74666f73, 0x29522820,
+    0x534c4820, 0x6853204c, 0x72656461, 0x6d6f4320, 0x656c6970, 0x2e392072,
+    0x392e3931, 0x312e3934, 0x00343031, 0x05000051, 0xa00f0000, 0x3f000000,
+    0xbf800000, 0x3f800000, 0xbb800000, 0x05000051, 0xa00f0001, 0x3a83126f,
+    0x00000000, 0x00000000, 0x00000000, 0x0200001f, 0x80040005, 0x90030000,
+    0x0200001f, 0x80060005, 0x900c0001, 0x0200001f, 0x90000000, 0xa00f0800,
+    0x04000004, 0x80030000, 0x90e10000, 0xa0e40000, 0xa0e80000, 0x03000042,
+    0x800f0000, 0x80e40000, 0xa0e40800, 0x03000002, 0x800f0000, 0x80ff0000,
+    0xa0ff0000, 0x01000041, 0x800f0000, 0x02000006, 0x80010000, 0x90ff0001,
+    0x03000005, 0x80010000, 0x80000000, 0x90aa0001, 0x02000001, 0x80040000,
+    0xa0aa0000, 0x04000004, 0x80010000, 0x80000000, 0xa1ff0031, 0x80aa0000,
+    0x02000006, 0x80010000, 0x80000000, 0x03000005, 0x80010000, 0x80000000,
+    0xa0000031, 0x03000005, 0x800f0800, 0x80000000, 0xa0000001, 0x02000001,
+    0x800f0801, 0xa0550001, 0x02000001, 0x800f0802, 0xa0550001, 0x02000001,
+    0x800f0803, 0xa0550001, 0x0000ffff};
 // GLOBAL: LEGOBATMAN 0x009a18f0
 static VtxElem g_unk009a18f0[7] = {{0, 0, 3},           {1, 0, 3, 0, 0, 1},
-                            {1, 16, 3, 0, 0, 2}, {1, 32, 3, 0, 0, 3},
-                            {1, 48, 3, 0, 0, 4}, {1, 64, 3, 0, 0, 5},
-                            {255, 0, 17}};
+                                   {1, 16, 3, 0, 0, 2}, {1, 32, 3, 0, 0, 3},
+                                   {1, 48, 3, 0, 0, 4}, {1, 64, 3, 0, 0, 5},
+                                   {255, 0, 17}};
 struct Unk006e92e0Geom;
 // GLOBAL: LEGOBATMAN 0x029f1b08
 static void *g_unk029f1b08;
@@ -12366,12 +12872,19 @@ i32 FUN_006f3f00(void) {
   g_nuInstSurfGeomUnk029f1b3c = 0;
   g_nuInstSurfGeomUnk029f1b38 = Unk006f3990(1, 1, 10);
   g_nuInstSurfGeomUnk029f1b3c = Unk006f3990(1, 1, 4);
-  PCDeviceCreateVertexShader((const unsigned long *)g_unk008933b0, (IDirect3DVertexShader9 **)&g_unk029f1b20);
-  PCDeviceCreatePixelShader((const unsigned long *)g_unk00894a68, (IDirect3DPixelShader9 **)&g_unk029f1b24);
-  PCDeviceCreatePixelShader((const unsigned long *)g_unk00893be0, (IDirect3DPixelShader9 **)&g_unk029f1b28);
-  PCDeviceCreatePixelShader((const unsigned long *)g_unk00895a20, (IDirect3DPixelShader9 **)&g_unk029f1b2c);
-  PCDeviceCreatePixelShader((const unsigned long *)g_unk00895830, (IDirect3DPixelShader9 **)&g_unk029f1b30);
-  PCDeviceCreateVertexDeclaration((const _D3DVERTEXELEMENT9 *)g_unk009a18f0, (IDirect3DVertexDeclaration9 **)&g_unk029f1b34);
+  PCDeviceCreateVertexShader((const unsigned long *)g_unk008933b0,
+                             (IDirect3DVertexShader9 **)&g_unk029f1b20);
+  PCDeviceCreatePixelShader((const unsigned long *)g_unk00894a68,
+                            (IDirect3DPixelShader9 **)&g_unk029f1b24);
+  PCDeviceCreatePixelShader((const unsigned long *)g_unk00893be0,
+                            (IDirect3DPixelShader9 **)&g_unk029f1b28);
+  PCDeviceCreatePixelShader((const unsigned long *)g_unk00895a20,
+                            (IDirect3DPixelShader9 **)&g_unk029f1b2c);
+  PCDeviceCreatePixelShader((const unsigned long *)g_unk00895830,
+                            (IDirect3DPixelShader9 **)&g_unk029f1b30);
+  PCDeviceCreateVertexDeclaration(
+      (const _D3DVERTEXELEMENT9 *)g_unk009a18f0,
+      (IDirect3DVertexDeclaration9 **)&g_unk029f1b34);
   return 1;
 }
 
@@ -12703,7 +13216,9 @@ void FUN_006f4b90(void) {
 // FUNCTION: LEGOBATMAN 0x006f4c90
 void FUN_006f4c90(int a, int b) {
   VtxElem elems[2] = {{0, 0, 2, 0, 0, 0}, {0xff, 0, 0x11, 0, 0, 0}};
-  PCDeviceCreateVertexDeclaration((const _D3DVERTEXELEMENT9 *)elems, (IDirect3DVertexDeclaration9 **)&g_unk029dcc40);
+  PCDeviceCreateVertexDeclaration(
+      (const _D3DVERTEXELEMENT9 *)elems,
+      (IDirect3DVertexDeclaration9 **)&g_unk029dcc40);
   MovieGrab_CreateQuadVB();
   FUN_006f4b90();
   FUN_00725880((u32 *)a, b);
@@ -12854,7 +13369,8 @@ void FUN_006f4d60(PartList_s *list_in, void *global_in) {
           ((Unk006f16d0Cursor *)NuDisplayListStreamCursor);
       global->cache298 = (void *)(((u32)cursor->p + 3) & ~3u);
       cursor->p = (u8 *)((((u32)cursor->p + 3) & ~3u) + 0x20);
-      *(Unk006f4d60Blk *)global->cache298 = (*(Unk006f4d60Blk *)&(*(Blk8 *)&g_unk029f1920));
+      *(Unk006f4d60Blk *)global->cache298 =
+          (*(Unk006f4d60Blk *)&(*(Blk8 *)&g_unk029f1920));
     }
     NuDisplayListLinkItem((Unk006f1650List *)list, 0xb1, global->cache298);
     list->state->id20 = global->id20;
@@ -13363,8 +13879,8 @@ void FUN_006f5b20(u32 primitive_type, u32 vertex_format, PrimMtl *material) {
 }
 
 // GLOBAL: LEGOBATMAN 0x009a1a30
-static DLMtx g_unk009a1a30 = {{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
-                        0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f}};
+static DLMtx g_unk009a1a30 = {{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                               0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f}};
 
 // FUNCTION: LEGOBATMAN 0x006f5cc0
 void FUN_006f5cc0(u32 primitive_type, u32 vertex_format, PrimMtl *material,
@@ -13498,7 +14014,8 @@ i32 g_unk029dcd94;
 
 static __forceinline void Unk6f5e60Mtx(void) {
   f32 a[16];
-  NuMtxTranspose((numtx_s *)a, (numtx_s *)((char *)&(*(NuTexMat16 *)&g_unk00b08080)));
+  NuMtxTranspose((numtx_s *)a,
+                 (numtx_s *)((char *)&(*(NuTexMat16 *)&g_unk00b08080)));
   PCDeviceSetVertexShaderConstantsF(0, a, 4);
   NuMtxTranspose((numtx_s *)a, (numtx_s *)((char *)&g_unk00b109d0));
   PCDeviceSetVertexShaderConstantsF(0xc, a, 4);
@@ -13518,7 +14035,8 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
   bool tail_tex = true;
   if (o->f1f0 & 0x100000) {
     NuShaderManagerBindShader(0);
-    PCDeviceSetVertexDeclaration((IDirect3DVertexDeclaration9 *)((i32)g_unk029dcd88));
+    PCDeviceSetVertexDeclaration(
+        (IDirect3DVertexDeclaration9 *)((i32)g_unk029dcd88));
     nushaderprogram_s *sh = g_unk029dcd5c;
     if (o->f99 != 0x97) {
       sh = g_unk029dcd58;
@@ -13556,9 +14074,11 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
     PCDeviceSetPixelShader(0);
     g_curShaders.vertex = 0;
     g_curShaders.pixel = 0;
-    PCDeviceSetVertexDeclaration((IDirect3DVertexDeclaration9 *)((i32)g_unk029dcd8c));
-    nushaderprogram_s *sh = d3dCore.render_textures[1] && (o->f268 & 0xf) ? g_unk029dcd60
-                                                             : g_unk029dcd64;
+    PCDeviceSetVertexDeclaration(
+        (IDirect3DVertexDeclaration9 *)((i32)g_unk029dcd8c));
+    nushaderprogram_s *sh = d3dCore.render_textures[1] && (o->f268 & 0xf)
+                                ? g_unk029dcd60
+                                : g_unk029dcd64;
     FUN_006e7020(sh);
     if (PCDeviceHardwareVertexProcessingPC != 4) {
       Unk6f5e60Mtx();
@@ -13573,7 +14093,8 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
     if (PCDeviceHardwareVertexProcessingPC != 4) {
       FUN_006e7280((numtx_s *)((char *)&g_unk00b109d0),
                    (numtx_s *)((char *)&g_unk029965b0));
-      PCDeviceSetVertexShaderConstantsF(0x10, ShaderUniformRecords[17].values, 4);
+      PCDeviceSetVertexShaderConstantsF(0x10, ShaderUniformRecords[17].values,
+                                        4);
     }
     NuShaderManagerBindShader(0);
     FUN_006e7020(g_unk029dcd74);
@@ -13582,7 +14103,8 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
     g_curShaders.vertex = 0;
     g_curShaders.pixel = 0;
     FUN_006e7020(g_unk029dcd78);
-    PCDeviceSetVertexDeclaration((IDirect3DVertexDeclaration9 *)((i32)g_unk029dcd90));
+    PCDeviceSetVertexDeclaration(
+        (IDirect3DVertexDeclaration9 *)((i32)g_unk029dcd90));
     f32 c[4];
     c[0] = o->f80;
     c[1] = o->f84;
@@ -13604,7 +14126,8 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
       if (PCDeviceHardwareVertexProcessingPC != 4) {
         FUN_006e7280((numtx_s *)((char *)&g_unk00b109d0),
                      (numtx_s *)((char *)&g_unk029965b0));
-        PCDeviceSetVertexShaderConstantsF(0x10, ShaderUniformRecords[17].values, 4);
+        PCDeviceSetVertexShaderConstantsF(0x10, ShaderUniformRecords[17].values,
+                                          4);
       }
     } else {
       generic = true;
@@ -13644,8 +14167,8 @@ void FUN_006f5e60(Unk006efb80Obj *o) {
       FUN_00692d10(7, g_unk00b10a18.f_40);
       FUN_00692d10(8, g_unk00b10a18.f_50);
     }
-    char *sel =
-        NuTexAnm_GetUnk009a6ea4() ? ((char *)&g_unk00b10a18.f_60) : g_unk00b10a18.f_0;
+    char *sel = NuTexAnm_GetUnk009a6ea4() ? ((char *)&g_unk00b10a18.f_60)
+                                          : g_unk00b10a18.f_0;
     if (PCDeviceHardwareVertexProcessingPC >= 4) {
       FUN_00692d10(0x75, sel);
     }
@@ -14220,9 +14743,9 @@ struct Unk6f7b30View {
   char pad74[0x7c - 0x74];
   Unk6f7b30Params *bloom; // 0x7c
   char pad80[0x150 - 0x80];
-  nushaderprogram_s *plain;    // 0x150
-  nushaderprogram_s *program;  // 0x154
-  u32 uniforms[4]; // 0x158
+  nushaderprogram_s *plain;   // 0x150
+  nushaderprogram_s *program; // 0x154
+  u32 uniforms[4];            // 0x158
 };
 
 // GLOBAL: LEGOBATMAN 0x029dcbf8
@@ -15025,7 +15548,7 @@ void NuRndrGetFogParams(f32 *a, f32 *b, f32 *c);
 
 // Draws the last instanced surface of a list, depth-peeled in slabs when
 // NuInstSurfGeom asks for it.
-// FUNCTION: LEGOBATMAN 0x006f9060
+// STUB: LEGOBATMAN 0x006f9060
 void FUN_006f9060(Unk6f9060Obj *obj) {
   i32 instances = obj->instance_count;
   i32 layer = 0;
@@ -15496,7 +16019,8 @@ void NuPostFilter::blur7x7(nueffecttex_s *src, i32 src_level,
   if (PCDeviceHardwareVertexProcessingPC >= 2)
     Unk007002c0(src, src_level, dst, dst_level, a, b, c, scale, program);
   else
-    blurSM1(src, src_level, dst, dst_level, a, b, c, scale, NuPostFilter::blurSM1Program);
+    blurSM1(src, src_level, dst, dst_level, a, b, c, scale,
+            NuPostFilter::blurSM1Program);
 }
 
 // FUNCTION: LEGOBATMAN 0x006fa8d0
@@ -15641,8 +16165,10 @@ extern "C" i32 NuRndrSwapScreen(i32 mode) {
   PCDeviceSetStreamSource(1, 0, 0, 0);
   PCDeviceSetStreamSource(2, 0, 0, 0);
   PCDeviceSetStreamSource(3, 0, 0, 0);
-  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)2, (const _D3DMATRIX *)NuCameraGetViewportMtx());
-  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)3, (const _D3DMATRIX *)NuCameraGetScissorMtx());
+  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)2,
+                       (const _D3DMATRIX *)NuCameraGetViewportMtx());
+  PCDeviceSetTransform((_D3DTRANSFORMSTATETYPE)3,
+                       (const _D3DMATRIX *)NuCameraGetScissorMtx());
   NuShaderManagerBindShader(0);
   g_curShaders.vertex = 0;
   g_curShaders.pixel = 0;
@@ -15903,7 +16429,7 @@ struct PartPacket_s;
 extern NUMTX *g_unk_029dcd0c; // NuRndr_DebrisRotMtxPtr
 
 // from saga-pc nu2api/nu3d_pc_includes.cpp (NuRndrParticleGroup)
-// FUNCTION: LEGOBATMAN 0x006fb1e0
+// STUB: LEGOBATMAN 0x006fb1e0
 void FUN_006fb1e0(void *chunks, void *header_p, DdMaterial *material, f32 time,
                   NUMTX *matrix, i32 particle_type, f32 a, f32 b, f32 c,
                   f32 near_clip) {
@@ -16077,7 +16603,8 @@ nushaderprogram_s *Unk006fc180(i32 count, va_list shaders) {
     }
   }
   if (vertex.shader == 0) {
-    PCDeviceCreateVertexShader((const unsigned long *)vertex.tokens, (IDirect3DVertexShader9 **)&vertex.shader);
+    PCDeviceCreateVertexShader((const unsigned long *)vertex.tokens,
+                               (IDirect3DVertexShader9 **)&vertex.shader);
     PostVertexShaderCache.push_back(vertex);
   }
   for (std::vector<POST_PIXEL_SHADER_CACHE_ENTRY>::iterator j =
@@ -16089,7 +16616,8 @@ nushaderprogram_s *Unk006fc180(i32 count, va_list shaders) {
     }
   }
   if (pixel.shader == 0) {
-    PCDeviceCreatePixelShader((const unsigned long *)pixel.tokens, (IDirect3DPixelShader9 **)&pixel.shader);
+    PCDeviceCreatePixelShader((const unsigned long *)pixel.tokens,
+                              (IDirect3DPixelShader9 **)&pixel.shader);
     PostPixelShaderCache.push_back(pixel);
   }
   void *vertex_shader = vertex.Get();
@@ -16137,7 +16665,19 @@ static u8 g_unk0088f9e0[] = {
 #include "shaders/0088f9e0.h"
 };
 // GLOBAL: LEGOBATMAN 0x0088fc60
-static u8 g_unk0088fc60[] = {1, 1, 254, 255, 254, 255, 22, 0, 67, 84, 65, 66, 28, 0, 0, 0, 35, 0, 0, 0, 1, 1, 254, 255, 0, 0, 0, 0, 0, 0, 0, 0, 32, 1, 0, 32, 28, 0, 0, 0, 118, 115, 95, 49, 95, 49, 0, 77, 105, 99, 114, 111, 115, 111, 102, 116, 32, 40, 82, 41, 32, 72, 76, 83, 76, 32, 83, 104, 97, 100, 101, 114, 32, 67, 111, 109, 112, 105, 108, 101, 114, 32, 57, 46, 49, 57, 46, 57, 52, 57, 46, 49, 49, 48, 52, 0, 81, 0, 0, 0, 0, 0, 15, 160, 0, 0, 0, 63, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 128, 0, 0, 15, 144, 1, 0, 0, 0, 0, 0, 15, 192, 0, 0, 228, 144, 4, 0, 0, 0, 0, 0, 3, 224, 0, 0, 228, 144, 0, 0, 228, 160, 0, 0, 0, 160, 255, 255, 0, 0};
+static u8 g_unk0088fc60[] = {
+    1,   1,   254, 255, 254, 255, 22,  0,   67,  84,  65,  66,  28,  0,
+    0,   0,   35,  0,   0,   0,   1,   1,   254, 255, 0,   0,   0,   0,
+    0,   0,   0,   0,   32,  1,   0,   32,  28,  0,   0,   0,   118, 115,
+    95,  49,  95,  49,  0,   77,  105, 99,  114, 111, 115, 111, 102, 116,
+    32,  40,  82,  41,  32,  72,  76,  83,  76,  32,  83,  104, 97,  100,
+    101, 114, 32,  67,  111, 109, 112, 105, 108, 101, 114, 32,  57,  46,
+    49,  57,  46,  57,  52,  57,  46,  49,  49,  48,  52,  0,   81,  0,
+    0,   0,   0,   0,   15,  160, 0,   0,   0,   63,  0,   0,   0,   191,
+    0,   0,   0,   0,   0,   0,   0,   0,   31,  0,   0,   0,   0,   0,
+    0,   128, 0,   0,   15,  144, 1,   0,   0,   0,   0,   0,   15,  192,
+    0,   0,   228, 144, 4,   0,   0,   0,   0,   0,   3,   224, 0,   0,
+    228, 144, 0,   0,   228, 160, 0,   0,   0,   160, 255, 255, 0,   0};
 // GLOBAL: LEGOBATMAN 0x0088fd08
 static u8 g_unk0088fd08[] = {
 #include "shaders/0088fd08.h"

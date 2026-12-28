@@ -8,8 +8,10 @@
 #include "../nu2api/numath/nufloat.h"
 #include "../nu2api/numath/nuinline_unk.h"
 #include "../nu2api/numath/nuvec_api.h"
+#include "displaymaterials.h"
 #include "interactivedisplaymanager.h"
 #include "unk_00679840_vars.h"
+#include "worldinfo_unk.h"
 #include "worldmap.h"
 #include <string.h>
 
@@ -145,6 +147,32 @@ f32 WorldMapBase::GetTotalDistance(int from, int to) {
     }
   }
   return total;
+}
+
+// GLOBAL: LEGOBATMAN 0x009c5a00
+extern i32 g_unk009c5a00;
+// GLOBAL: LEGOBATMAN 0x00968c74
+f32 g_unk00968c74 = 4.0f;
+
+// FUNCTION: LEGOBATMAN 0x00678ef0
+void WorldMapBase::InitializeLevel(WORLDINFO_s *world) {
+  nuhspecial_s special;
+  InteractiveDisplay::InitializeLevel(world);
+  if (NuStrICmp((char *)world, level_name) == 0) {
+    pointer_scene = NULL;
+    memset(pointer_mtls, 0, sizeof(pointer_mtls));
+    i32 plane = NuMtlSetCurrentRenderPlane(3);
+    pointer_scene = NuGScnRead(
+        &world->buf104, world->bufEnd108,
+        "stuff/interactivedisplay/worldmap/map_pointers/map_pointers.gsc");
+    NuMtlSetCurrentRenderPlane(plane);
+    for (i32 i = 0; i < 3; i++) {
+      NuSpecialFind(pointer_scene, &special, GetPointerSpecialName(world, i),
+                    0);
+      if (NuSpecialExistsFn(&special))
+        pointer_mtls[i] = NuSpecialGetMtl(&special, 0);
+    }
+  }
 }
 
 // FUNCTION: LEGOBATMAN 0x00678fc0
@@ -507,6 +535,31 @@ f32 InteractiveDisplayManager::GetTimeSinceLastInput() {
 
 // FUNCTION: LEGOBATMAN 0x00679c90
 void WorldMapBase::FUN_00679c90() { UpdateLocationNodesScale(0.0f, 1); }
+
+// FUNCTION: LEGOBATMAN 0x00679ca0
+void WorldMapBase::InitializePerm(char *name, variptr_u *buffer,
+                                  variptr_u *buffer_end) {
+  fade_end = 1.0f;
+  alpha = 1.0f;
+  fade_duration = 2.0f;
+  pointer_pos.y = 0.5f;
+  pointer_pos.x = 0.5f;
+  pointer_pos.z = 0.0f;
+  mode = 0;
+  fade_mode = 0;
+  LoadSettings(name);
+  InteractiveDisplay::InitializePerm(name, buffer, buffer_end);
+  mtl974 =
+      DynamicMaterialManager::m_oSingleton.GetMaterial_Internal(NULL, NULL, 2);
+  f34c = 0.005f;
+  if (g_unk009c5a00)
+    f350 = g_unk00968c74;
+  else
+    f350 = g_unk00968c74 * 0.5;
+  pointer_scene = NULL;
+  memset(pointer_mtls, 0, sizeof(pointer_mtls) + sizeof(angles));
+  active = 1;
+}
 
 // FUNCTION: LEGOBATMAN 0x00679d90
 void WorldMapBase::ZoomFull(f32 duration) {
