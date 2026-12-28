@@ -54,9 +54,9 @@ struct GAMEPAD_s {               // size 0x60
   union {
     u16 runtime_flags; // 0x5a
     struct {
-      u16 allocated : 1; // 0x5a:0, 0, 0, 0 (GamePad_Allocate)
+      u16 allocated : 1; // 0x5a:0 (GamePad_Allocate)
       u16 : 2;
-      u16 waggle : 1; // 0x5a:3, 3, 3, 3 (GAMEPAD_WAGGLE)
+      u16 waggle : 1; // 0x5a:3 (GAMEPAD_WAGGLE)
     };
     u8 flags5a; // 0x5a
     struct {

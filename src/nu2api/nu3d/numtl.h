@@ -84,11 +84,11 @@ typedef struct numtl_s { // size 0x2c4
     u32 head; // 0x0
     u16 flags; // 0x0
     struct {
-      i16 in_use : 1; // 0x0:0, 0
-      i16 flag_02 : 1; // 0x0:1, 1
-      i16 flag_04 : 1; // 0x0:2, 2
-      i16 flag_08 : 1; // 0x0:3, 3
-      i16 sort_layer : 8; // 0x0:4, 4, major display sort key
+      i16 in_use : 1; // 0x0:0
+      i16 flag_02 : 1; // 0x0:1
+      i16 flag_04 : 1; // 0x0:2
+      i16 flag_08 : 1; // 0x0:3
+      i16 sort_layer : 8; // 0x0:4, major display sort key
     };
   };
   u8 pad4[0x30 - 4]; // 0x4

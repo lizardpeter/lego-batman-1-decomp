@@ -64,15 +64,15 @@ typedef struct SPINNER_s {
   u8 pad_a9[0xaa - 0xa9];
   union {
     struct {
-      u16 add_gizmo : 1; // 0xaa:0, 0
-      u16 paused : 1; // 0xaa:1, 1, bit 1
-      u16 baa_2 : 1; // 0xaa:2, 2, bit 2
-      u16 baa_3 : 2; // 0xaa:3, 3, bits 3-4
-      u16 baa_5 : 1; // 0xaa:5, 5, bit 5
-      u16 baa_6 : 1; // 0xaa:6, 6, bit 6
-      u16 baa_7 : 1; // 0xaa:7, 7, bit 7
-      u16 baa_8 : 1; // 0xaa:8, 8, bit 8
-      u16 baa_9 : 1; // 0xaa:9, 9, bit 9
+      u16 add_gizmo : 1; // 0xaa:0
+      u16 paused : 1; // 0xaa:1, bit 1
+      u16 baa_2 : 1; // 0xaa:2, bit 2
+      u16 baa_3 : 2; // 0xaa:3, bits 3-4
+      u16 baa_5 : 1; // 0xaa:5, bit 5
+      u16 baa_6 : 1; // 0xaa:6, bit 6
+      u16 baa_7 : 1; // 0xaa:7, bit 7
+      u16 baa_8 : 1; // 0xaa:8, bit 8
+      u16 baa_9 : 1; // 0xaa:9, bit 9
     };
     i16 flagsaa; // 0xaa
     u16 uflagsaa; // 0xaa

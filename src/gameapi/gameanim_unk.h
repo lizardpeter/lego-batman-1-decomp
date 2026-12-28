@@ -61,12 +61,12 @@ typedef struct GAMEANIMSET_s {
     u16 flags; // 0xa, 1, 2 stop requested, 4 active, 8 stopped
     u8 flags_low; // 0xa
     struct {
-      u16 playing : 1; // 0xa:0, 0
-      u16 stopped : 1; // 0xa:1, 1
-      u16 in_active_list : 1; // 0xa:2, 2
+      u16 playing : 1; // 0xa:0
+      u16 stopped : 1; // 0xa:1
+      u16 in_active_list : 1; // 0xa:2
     };
     struct {
-      u8 playing_a_0 : 1; // 0xa:0, 0
+      u8 playing_a_0 : 1; // 0xa:0
     };
   };
   f32 fc; // 0xc

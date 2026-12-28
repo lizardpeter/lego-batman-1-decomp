@@ -107,40 +107,40 @@ typedef struct PUSHBLOCK_s {
   union {
     u32 flags; // 0xe4
     struct {
-      u32 b0 : 1; // 0xe4:0, 0, 0, bit 0, pushed this frame
-      u32 b1 : 1; // 0xe4:1, 1, 1, pushed last frame
-      u32 b2 : 1; // 0xe4:2, 2, 2
-      u32 b3 : 1; // 0xe4:3, 3, 3, falling
-      u32 b4 : 1; // 0xe4:4, 4, 4
-      u32 b5 : 1; // 0xe4:5, 5, 5
-      u32 b6 : 1; // 0xe4:6, 6, 6
-      u32 b7 : 1; // 0xe4:7, 7, 7
-      u32 b8 : 1; // 0xe4:8, 8, 8
-      u32 b9 : 1; // 0xe4:9, 9, 9, snapping
-      u32 b10 : 1; // 0xe4:10, 10, 10, back to snap_origin
-      u32 b11 : 1; // 0xe4:11, 11, 11, landed
-      u32 anim_count : 3; // 0xe4:12, 12, 12, bits 12-14
-      u32 snap_index : 3; // 0xe4:15, 15, 15, bits 15-17
-      u32 visible : 1; // 0xe4:18, 18, 18, bit 18
-      u32 b19 : 1; // 0xe4:19, 19, 19
-      u32 b20 : 1; // 0xe4:20, 20, 20
-      u32 b21 : 1; // 0xe4:21, 21, 21
-      u32 b22 : 1; // 0xe4:22, 22, 22
-      u32 b23 : 1; // 0xe4:23, 23, 23
-      u32 active : 1; // 0xe4:24, 24, 24, bit 24
-      u32 b25 : 1; // 0xe4:25, 25, 25
-      u32 b26 : 1; // 0xe4:26, 26, 26
-      u32 b27 : 1; // 0xe4:27, 27, 27
-      u32 b28 : 1; // 0xe4:28, 28, 28
-      u32 b29 : 1; // 0xe4:29, 29, 29
-      u32 b30 : 1; // 0xe4:30, 30, 30
-      u32 b31 : 1; // 0xe4:31, 31, 31
+      u32 b0 : 1; // 0xe4:0, bit 0, pushed this frame
+      u32 b1 : 1; // 0xe4:1, pushed last frame
+      u32 b2 : 1; // 0xe4:2
+      u32 b3 : 1; // 0xe4:3, falling
+      u32 b4 : 1; // 0xe4:4
+      u32 b5 : 1; // 0xe4:5
+      u32 b6 : 1; // 0xe4:6
+      u32 b7 : 1; // 0xe4:7
+      u32 b8 : 1; // 0xe4:8
+      u32 b9 : 1; // 0xe4:9, snapping
+      u32 b10 : 1; // 0xe4:10, back to snap_origin
+      u32 b11 : 1; // 0xe4:11, landed
+      u32 anim_count : 3; // 0xe4:12, bits 12-14
+      u32 snap_index : 3; // 0xe4:15, bits 15-17
+      u32 visible : 1; // 0xe4:18, bit 18
+      u32 b19 : 1; // 0xe4:19
+      u32 b20 : 1; // 0xe4:20
+      u32 b21 : 1; // 0xe4:21
+      u32 b22 : 1; // 0xe4:22
+      u32 b23 : 1; // 0xe4:23
+      u32 active : 1; // 0xe4:24, bit 24
+      u32 b25 : 1; // 0xe4:25
+      u32 b26 : 1; // 0xe4:26
+      u32 b27 : 1; // 0xe4:27
+      u32 b28 : 1; // 0xe4:28
+      u32 b29 : 1; // 0xe4:29
+      u32 b30 : 1; // 0xe4:30
+      u32 b31 : 1; // 0xe4:31
     };
   };
-  u32 c0 : 1; // 0xe8:0, 0, 0
-  u32 c1 : 1; // 0xe8:1, 1, 1
-  u32 c2 : 1; // 0xe8:2, 2, 2
-  u32 c3 : 1; // 0xe8:3, 3, 3
+  u32 c0 : 1; // 0xe8:0
+  u32 c1 : 1; // 0xe8:1
+  u32 c2 : 1; // 0xe8:2
+  u32 c3 : 1; // 0xe8:3
   u8 complete; // 0xec, bit n = target n reached
   u8 num_parts; // 0xed
   u8 num_outputs; // 0xee

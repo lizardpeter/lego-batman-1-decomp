@@ -19,7 +19,7 @@ struct nuinstanim_s {
   union {
     unsigned char flags50; // 0x50, bit 0: playing
     struct {
-      u8 playing : 1; // 0x50:0, 0
+      u8 playing : 1; // 0x50:0
     };
     u32 f50; // 0x50
   };

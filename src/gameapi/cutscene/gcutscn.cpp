@@ -801,52 +801,52 @@ typedef struct instnugcutscene_s {    // size 0xf8
   union {
     u32 flags_88; // 0x88
     struct {
-      u32 flags_88_bits_0_1 : 2; // 0x88:0, 0, 0
-      u32 paused : 1; // 0x88:2, 2, 2
-      u32 flags_88_bits_3_12 : 10; // 0x88:3, 3, 3
-      i32 repeat_count : 5; // 0x88:13, 13, 13
-      u32 flags_88_bit_18 : 1; // 0x88:18, 18, 18
-      u32 synchro : 8; // 0x88:19, 19, 19
-      u32 flags_88_bit_27 : 1; // 0x88:27, 27, 27
-      i32 active_stream_buffer : 1; // 0x88:28, 28, 28
-      u32 flags_88_bit_29 : 1; // 0x88:29, 29, 29
+      u32 flags_88_bits_0_1 : 2; // 0x88:0
+      u32 paused : 1; // 0x88:2
+      u32 flags_88_bits_3_12 : 10; // 0x88:3
+      i32 repeat_count : 5; // 0x88:13
+      u32 flags_88_bit_18 : 1; // 0x88:18
+      u32 synchro : 8; // 0x88:19
+      u32 flags_88_bit_27 : 1; // 0x88:27
+      i32 active_stream_buffer : 1; // 0x88:28
+      u32 flags_88_bit_29 : 1; // 0x88:29
     };
     struct {
-      u32 advancing : 1; // 0x88:0, 0
-      u32 playing : 1; // 0x88:1, 1
+      u32 advancing : 1; // 0x88:0
+      u32 playing : 1; // 0x88:1
       u32 : 1;
-      u32 loop : 1; // 0x88:3, 3
-      u32 ping_pong : 1; // 0x88:4, 4
-      u32 hold_first_frame : 1; // 0x88:5, 5
-      u32 auto_start : 1; // 0x88:6, 6
-      u32 flags_88_bits_7_9 : 3; // 0x88:7, 7
-      u32 visible : 1; // 0x88:10, 10
-      u32 suspended : 1; // 0x88:11, 11
-      u32 ended : 1; // 0x88:12, 12
+      u32 loop : 1; // 0x88:3
+      u32 ping_pong : 1; // 0x88:4
+      u32 hold_first_frame : 1; // 0x88:5
+      u32 auto_start : 1; // 0x88:6
+      u32 flags_88_bits_7_9 : 3; // 0x88:7
+      u32 visible : 1; // 0x88:10
+      u32 suspended : 1; // 0x88:11
+      u32 ended : 1; // 0x88:12
       u32 : 17;
-      u32 skipping : 1; // 0x88:30, 30
-      u32 flags_88_bit_31 : 1; // 0x88:31, 31
+      u32 skipping : 1; // 0x88:30
+      u32 flags_88_bit_31 : 1; // 0x88:31
     };
   };
   union {
     u32 flags_8c; // 0x8c
     struct {
-      i32 skip_frames : 4; // 0x8c:0, 0, 0
-      u32 flags_8c_bits_4_12 : 9; // 0x8c:4, 4, 4
-      i32 flags_8c_bit_13 : 1; // 0x8c:13, 13, 13
-      u32 flags_8c_bit_14 : 1; // 0x8c:14, 14, 14
+      i32 skip_frames : 4; // 0x8c:0
+      u32 flags_8c_bits_4_12 : 9; // 0x8c:4
+      i32 flags_8c_bit_13 : 1; // 0x8c:13
+      u32 flags_8c_bit_14 : 1; // 0x8c:14
     };
     struct {
       u32 : 4;
-      u32 skippable : 1; // 0x8c:4, 4
-      u32 sfx_fixup : 1; // 0x8c:5, 5
-      u32 hold_last_frame : 1; // 0x8c:6, 6
-      u32 stream_loading : 1; // 0x8c:7, 7
-      u32 flags_8c_bit_8 : 1; // 0x8c:8, 8
-      u32 lock_player : 1; // 0x8c:9, 9
-      u32 stream_skip : 1; // 0x8c:10, 10
-      u32 flags_8c_bit_11 : 1; // 0x8c:11, 11
-      u32 camera_changed : 1; // 0x8c:12, 12
+      u32 skippable : 1; // 0x8c:4
+      u32 sfx_fixup : 1; // 0x8c:5
+      u32 hold_last_frame : 1; // 0x8c:6
+      u32 stream_loading : 1; // 0x8c:7
+      u32 flags_8c_bit_8 : 1; // 0x8c:8
+      u32 lock_player : 1; // 0x8c:9
+      u32 stream_skip : 1; // 0x8c:10
+      u32 flags_8c_bit_11 : 1; // 0x8c:11
+      u32 camera_changed : 1; // 0x8c:12
     };
   };
   f32 current_frame; // 0x90

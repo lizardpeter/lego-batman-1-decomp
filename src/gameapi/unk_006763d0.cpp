@@ -72,11 +72,11 @@ typedef struct PUZZLE_s {
   f32 f50; // 0x50
   union {
     struct {
-      u16 active : 1; // 0x54:0, 0, 0, 0
-      u16 visible : 1; // 0x54:1, 1, 1, 1, bit 1
-      u16 solved : 1; // 0x54:2, 2, 2, 2, bit 2
-      u16 b3 : 3; // 0x54:3, 3, 3, 3, bits 3-5
-      u16 b6 : 4; // 0x54:6, 6, 6, 6, bits 6-9
+      u16 active : 1; // 0x54:0
+      u16 visible : 1; // 0x54:1, bit 1
+      u16 solved : 1; // 0x54:2, bit 2
+      u16 b3 : 3; // 0x54:3, bits 3-5
+      u16 b6 : 4; // 0x54:6, bits 6-9
     };
     u16 f54; // 0x54
     struct {

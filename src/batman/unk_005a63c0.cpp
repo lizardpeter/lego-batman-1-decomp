@@ -387,11 +387,11 @@ struct Unk5a7140Ent {
   union {
     u8 flags8b; // 0x8b
     struct {
-      u8 in_use : 1; // 0x8b:0, 0
-      u8 unk1 : 1; // 0x8b:1, 1
-      u8 near_player : 1; // 0x8b:2, 2
-      u8 unk3 : 1; // 0x8b:3, 3
-      u8 built : 1; // 0x8b:4, 4
+      u8 in_use : 1; // 0x8b:0
+      u8 unk1 : 1; // 0x8b:1
+      u8 near_player : 1; // 0x8b:2
+      u8 unk3 : 1; // 0x8b:3
+      u8 built : 1; // 0x8b:4
     };
   };
   u8 pad_8c[0xb8 - 0x8c];

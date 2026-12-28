@@ -80,23 +80,23 @@ typedef struct GIZOBSTACLE_s {
   union {
     u32 flags; // 0xc8
     struct {
-      u32 active : 1; // 0xc8:0, 0, 0, 0, 0, 0, 0, bit 0
-      u32 visible : 1; // 0xc8:1, 1, 1, 1, 1, 1, 1, bit 1
-      u32 techno_controlled : 1; // 0xc8:2, 2, 2, 2, 2, 2, 2, bit 2
-      u32 push_controlled : 1; // 0xc8:3, 3, 3, 3, 3, 3, 3, bit 3
-      u32 b4 : 7; // 0xc8:4, 4, 4, 4, 4, 4, 4
-      u32 b11 : 1; // 0xc8:11, 11, 11, 11, 11, 11, 11, bit 11
-      u32 b12 : 1; // 0xc8:12, 12, 12, 12, 12, 12, 12
-      u32 stay_open : 1; // 0xc8:13, 13, 13, 13, 13, 13, 13, bit 13
-      u32 stay_shut : 1; // 0xc8:14, 14, 14, 14, 14, 14, 14, bit 14
-      u32 b15 : 1; // 0xc8:15, 15, 15, 15, 15, 15, 15, bit 15
-      u32 b16 : 1; // 0xc8:16, 16, 16, 16, 16, 16, 16, bit 16
-      u32 b17 : 1; // 0xc8:17, 17, 17, 17, 17, 17, 17, bit 17
-      u32 b18 : 1; // 0xc8:18, 18, 18, 18, 18, 18, 18, bit 18
-      u32 b19 : 1; // 0xc8:19, 19, 19, 19, 19, 19, 19, bit 19
-      u32 b20 : 1; // 0xc8:20, 20, 20, 20, 20, 20, 20, bit 20
-      u32 b21 : 1; // 0xc8:21, 21, 21, 21, 21, 21, 21
-      u32 b22 : 1; // 0xc8:22, 22, 22, 22, 22, 22, 22, bit 22
+      u32 active : 1; // 0xc8:0, bit 0
+      u32 visible : 1; // 0xc8:1, bit 1
+      u32 techno_controlled : 1; // 0xc8:2, bit 2
+      u32 push_controlled : 1; // 0xc8:3, bit 3
+      u32 b4 : 7; // 0xc8:4
+      u32 b11 : 1; // 0xc8:11, bit 11
+      u32 b12 : 1; // 0xc8:12
+      u32 stay_open : 1; // 0xc8:13, bit 13
+      u32 stay_shut : 1; // 0xc8:14, bit 14
+      u32 b15 : 1; // 0xc8:15, bit 15
+      u32 b16 : 1; // 0xc8:16, bit 16
+      u32 b17 : 1; // 0xc8:17, bit 17
+      u32 b18 : 1; // 0xc8:18, bit 18
+      u32 b19 : 1; // 0xc8:19, bit 19
+      u32 b20 : 1; // 0xc8:20, bit 20
+      u32 b21 : 1; // 0xc8:21
+      u32 b22 : 1; // 0xc8:22, bit 22
     };
   };
 } GIZOBSTACLE;

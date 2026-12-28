@@ -318,7 +318,7 @@ struct APIOBJECT_s {     // size 0x270
     u32 flags; // 0x1fc, bit 0: in use
     struct {
       u32 : 7;
-      u32 player_controlled : 1; // 0x1fc:7, 7
+      u32 player_controlled : 1; // 0x1fc:7
     };
   };
   u8 pad_200[0x20c - 0x200];
@@ -571,9 +571,9 @@ typedef struct AISCRIPT_s {
   AISTATE *base_state; // 0x3c
   union {
     struct {
-      u32 is_level_script : 1; // 0x40:0, 0, 0
-      u32 is_derived : 1; // 0x40:1, 1, 1
-      u32 is_derived_from_level_script : 1; // 0x40:2, 2, 2
+      u32 is_level_script : 1; // 0x40:0
+      u32 is_derived : 1; // 0x40:1
+      u32 is_derived_from_level_script : 1; // 0x40:2
     };
     u32 flags; // 0x40
   };
@@ -780,13 +780,13 @@ struct AIPACKET_s {                // size 0x29c
   union {
     u32 flags; // 0x1f0
     struct {
-      u32 movement_mode : 3; // 0x1f0:0, 0, 0, 0, 0, 0, bits 0-2, AIMoveInstruction
+      u32 movement_mode : 3; // 0x1f0:0, bits 0-2, AIMoveInstruction
       u32 : 6;
-      u32 circle_clockwise : 1; // 0x1f0:9, 9, 9, 9, 9, 9, bit 9, Action_CircleLocator
+      u32 circle_clockwise : 1; // 0x1f0:9, bit 9, Action_CircleLocator
       u32 : 1;
-      u32 opponent_is_a_threat : 1; // 0x1f0:11, 11, 11, 11, 11, 11, bit 11
+      u32 opponent_is_a_threat : 1; // 0x1f0:11, bit 11
       u32 : 3;
-      u32 antinode_clockwise : 1; // 0x1f0:15, 15, 15, 15, 15, 15, bit 15
+      u32 antinode_clockwise : 1; // 0x1f0:15, bit 15
     };
   };
   u32 navigation_flags; // 0x1f4
