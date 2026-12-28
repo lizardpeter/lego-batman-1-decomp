@@ -2067,7 +2067,7 @@ void FUN_005a6750(char *t, char *o) {
       case 0: {
         u32 b = ((u32)GAMEPAD_SPECIAL);
         u32 m =
-            *(u32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 4) & (((u32)GAMEPAD_ACTION) | b);
+            ((GameObject_s *)o)->pad_gamepad->buttons_held & (((u32)GAMEPAD_ACTION) | b);
         if (m == b) {
           ((TechnoTarget_s *)t)->f_74 = 1.0f;
         } else if (m == ((u32)GAMEPAD_ACTION)) {
@@ -2086,7 +2086,7 @@ void FUN_005a6750(char *t, char *o) {
         break;
       case 2:
         if ((*(u8 *)(((TechnoTarget_s *)t)->f_78 + 0x12) & 0x10) != 0) {
-          u32 m = *(u32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 4) &
+          u32 m = ((GameObject_s *)o)->pad_gamepad->buttons_held &
                   (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL));
           if (m == ((u32)GAMEPAD_SPECIAL)) {
             ((TechnoTarget_s *)t)->f_74 = 1.0f;
@@ -2098,7 +2098,7 @@ void FUN_005a6750(char *t, char *o) {
           }
         }
         if (((TechnoTarget_s *)t)->f_74 == 0.0f) {
-          f32 a = *(f32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 0x3c);
+          f32 a = ((GameObject_s *)o)->pad_gamepad->waggle_magnitude;
           ((TechnoTarget_s *)t)->f_74 = a;
           if (a == 0.0f && hold && linked != 0) {
             t[0x8b] |= 0x20;
@@ -2110,10 +2110,10 @@ void FUN_005a6750(char *t, char *o) {
         }
         break;
       case 3:
-        ((TechnoTarget_s *)t)->f_74 = *(f32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 0x30);
+        ((TechnoTarget_s *)t)->f_74 = ((GameObject_s *)o)->pad_gamepad->input_direction_x;
         break;
       case 4:
-        ((TechnoTarget_s *)t)->f_74 = *(f32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 0x2c);
+        ((TechnoTarget_s *)t)->f_74 = ((GameObject_s *)o)->pad_gamepad->input_direction_z;
         break;
       }
     }
@@ -2130,9 +2130,9 @@ void FUN_005a6750(char *t, char *o) {
     if (t[0x82] == 2 && o != 0 && (o[0x24c] == 0 || o[0x24c] == 1)) {
       f32 step;
       if (((*(u8 *)(((TechnoTarget_s *)t)->f_78 + 0x12) & 0x10) != 0 &&
-           (*(u32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 4) &
+           (((GameObject_s *)o)->pad_gamepad->buttons_held &
             (((u32)GAMEPAD_ACTION) | ((u32)GAMEPAD_SPECIAL))) != 0) ||
-          *(f32 *)(*(char **)&((GameObject_s *)o)->pad_gamepad + 0x3c) != 0.0f) {
+          ((GameObject_s *)o)->pad_gamepad->waggle_magnitude != 0.0f) {
         step = FRAMETIME * 3.0;
       } else {
         step = FRAMETIME + FRAMETIME;
@@ -2144,7 +2144,7 @@ void FUN_005a6750(char *t, char *o) {
     } else {
       GizObstacle_SetTechnoControlled((GIZOBSTACLE_s *)g, ((TechnoTarget_s *)t)->f_74);
     }
-    if (g[0xc4] != 4 && o != 0 && *(i32 *)(*(char **)&((GIZOBSTACLE_s *)g)->parts + 0x18) == 2) {
+    if (g[0xc4] != 4 && o != 0 && ((GIZOBSTACLE_s *)g)->parts->state == 2) {
       o[0x9db] = -1;
       if (((TechnoTarget_s *)t)->f_6c > 0.0f) {
         GameCam_Blend(GameCam, 0.75f, 0.0f, 1);

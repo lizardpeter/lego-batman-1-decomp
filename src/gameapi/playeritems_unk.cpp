@@ -2401,7 +2401,7 @@ i32 FUN_005f1ff0(char *o) {
       f32 s = AnimSpeedZ((CHARACTERMODEL_s *)((GameObject_s *)o)->model_50,
                          ((GameObject_s *)o)->s9d0);
       if (s <= 0.0f) {
-        s = *(f32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0xac);
+        s = *(f32 *)(((GameObject_s *)o)->character_data->game_24 + 0xac);
       }
       i32 ang = ((GameObject_s *)o)->move_angle;
       vel->x = NuSinApprox(ang) * s;

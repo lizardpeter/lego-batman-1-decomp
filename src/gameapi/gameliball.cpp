@@ -6622,7 +6622,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
     if (g_unk00960574 == -1 || hold != g_unk00960574)
       return;
     signed char s =
-        *(signed char *)(((GameObject_s *)obj)->character_data->game_24 + 0x214);
+        ((GameObject_s *)obj)->character_data->character_24->f_214;
     if (s == -1 || (((GameObject_s *)obj)->slots_50)[s + 5] == 0)
       return;
     vals[0] = 0.075f;
@@ -6681,7 +6681,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
     i32 mode = 1;
     if (((GameObject_s *)obj)->platform_id != -1) {
       signed char s =
-          *(signed char *)(((GameObject_s *)obj)->character_data->game_24 + 0x222);
+          ((GameObject_s *)obj)->character_data->character_24->f_222;
       if (s != -1 && (((GameObject_s *)obj)->slots_50)[s + 5] != 0)
         mode = 0x21;
     }
@@ -6689,7 +6689,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
     if (flags[i] == 0)
       continue;
     if (!(((GameObject_s *)obj)->b1fc & 0x80) && !(((GameObject_s *)obj)->flags1414 & 0x400) &&
-        !(*(u32 *)(((GameObject_s *)obj)->character_data->game_24 + 0x14c) &
+        !(((GameObject_s *)obj)->character_data->character_24->flags14c &
           0x1000)) {
       if (((GameObject_s *)obj)->i1164 != 2 || *(i32 *)&((GameObject_s *)obj)->coupled_trailer == 0)
         continue;
@@ -6725,7 +6725,7 @@ void FUN_00675b60(GameObject_s *obj_, i32 a2, i32 a3, i32 a4) {
         if (ClimbType_Allowed(obj, NewRayCastGetImpactTerrainType()) != 0)
           continue;
         t = Obj_GetAnimSpeed((Obj0065cc10 *)obj) /
-            *(f32 *)(((GameObject_s *)obj)->character_data->game_24 + 0xb0) * 1.25;
+            ((GameObject_s *)obj)->character_data->character_24->run_speed * 1.25;
       }
       char *who = obj;
       if (((GameObject_s *)obj)->i1164 == 2 && *(char **)&((GameObject_s *)obj)->coupled_trailer != 0)

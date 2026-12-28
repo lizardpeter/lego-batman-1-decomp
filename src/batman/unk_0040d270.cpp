@@ -659,11 +659,11 @@ void FUN_0040e830(char *o) {
     ((GameObject_s *)o)->s9d0 = 0x65;
   }
   if (((GameObject_s *)o)->b9db == 0x6b &&
-      *(i32 *)(*(char **)(((GameObject_s *)o)->f50 + 0xc) + 0x574) != 0) {
+      *(i32 *)(*(char **)&((GameObject_s *)o)->model->tab + 0x574) != 0) {
     ((GameObject_s *)o)->s9d0 = 0x15d;
   }
   if (((GameObject_s *)o)->b9db == 0x6e &&
-      *(i32 *)(*(char **)(((GameObject_s *)o)->f50 + 0xc) + 0x588) != 0) {
+      *(i32 *)(*(char **)&((GameObject_s *)o)->model->tab + 0x588) != 0) {
     ((GameObject_s *)o)->s9d0 = 0x162;
   }
   ((GameObject_s *)o)->f998 =
@@ -674,7 +674,7 @@ void FUN_0040e830(char *o) {
   ((GameObject_s *)o)->flags9e4 &= 0xffffffbf;
   ((GameObject_s *)o)->f98c = 0.0f;
   i32 anim = ((GameObject_s *)o)->s9d0;
-  if (*(i32 *)(*(char **)(((GameObject_s *)o)->f50 + 0xc) + anim * 4) != 0 &&
+  if (*(i32 *)(*(char **)&((GameObject_s *)o)->model->tab + anim * 4) != 0 &&
       AnimListFrame(((GameObject_s *)o)->model, anim, 0) == 0.0f) {
     ((GameObject_s *)o)->flags9e4 &= 0xffffffbf;
   } else {

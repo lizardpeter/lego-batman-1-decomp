@@ -6313,7 +6313,7 @@ f32 FUN_004b87f0(char *p) {
         char *w = ((Unk4c3920World *)WORLD)->p12c;
         if (((LEVELDATA_s *)w)->hover_height != 0.0f)
           return lo + ((LEVELDATA_s *)w)->hover_height + v;
-        return lo + *(f32 *)(*(char **)&((Unk4b8690Obj *)p)->f54->f24 + 0xbc) +
+        return lo + ((Unk4b8690Obj *)p)->f54->f24->f_bc +
                v;
       }
       return 2000000.0f;
@@ -9975,7 +9975,7 @@ i32 FUN_004cb620(char *a, char *b) {
     ((GameObject_s *)a)->pos_1108[1] = ((GameObject_s *)b)->v80.y_4;
     ((GameObject_s *)a)->pos_1108[2] = ((GameObject_s *)b)->v80.z_8;
   }
-  if ((*(u32 *)(((GameObject_s *)a)->character_data_54_ + 4) & 0x2000) == 0 &&
+  if ((((GameObject_s *)a)->character_data->model_flags & 0x2000) == 0 &&
       (((GameObject_s *)a)->flags_1f8 & 1) != 0) {
     ((GameObject_s *)a)->loc[21].m31 =
         Bolt_ObjTargetPosYAdjust((BTObject_s *)b) + ((GameObject_s *)a)->loc[21].m31;
@@ -10296,7 +10296,7 @@ u16 FUN_004cb3a0(GameObject_s *object, nuvec_s *direction, MoveBolt *bolt) {
 // FUNCTION: LEGOBATMAN 0x004cb870
 static i32 FUN_004cb870(char *obj, char *other, i32 a, i32 b) {
   u32 v =
-      (*(u32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x148) >> 2) & 1;
+      (*(u32 *)(((GameObject_s *)obj)->character_data->game_24 + 0x148) >> 2) & 1;
   if (other != 0 && *(u16 *)(other + 0xc8) == 0x56) {
     v = 1;
   }

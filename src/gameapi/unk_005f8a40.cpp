@@ -159,7 +159,7 @@ void GetSurfaceInfo(GameObject_s *game_object, i32 update_fields,
       surface_index = 0;
     }
     object->reflection_enabled = 2;
-    if ((*(u32 *)(*(char **)&object->p54->p24 + 0x13c) &
+    if ((object->p54->p24->flags13c &
          0x8000) == 0 &&
         (TerSurface[surface_index].flags & 2) != 0) {
       object->f1548 = floor_height;
@@ -823,7 +823,7 @@ void InitSurfaceInfo(GameObject_s *game_object) {
   object->b250 = -1;
   GetSurfaceInfo(game_object, 1, object->f21c);
 
-  if ((*(u32 *)(*(char **)&object->p54->p24 + 0x13c) & 0x8000) ==
+  if ((object->p54->p24->flags13c & 0x8000) ==
           0 &&
       object->f1548 == 2000000.0 &&
       object->s15b8 != -1) {

@@ -636,7 +636,7 @@ void GizObstacleUpdate_Proximity(GIZOBSTACLE *obstacle) {
         if (((GameObject_s *)o)->b24c_24c != 0xff) {
           mask &= ~(1 << ((GameObject_s *)o)->b24c_24c);
         }
-        f32 a = *(f32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x124);
+        f32 a = ((GameObject_s *)o)->p54->p24->f_124;
         if (obstacle->flags90 & 0x8000) {
           dist = NuFsqrt(dist);
           f32 f = (obstacle->trigger_radius - dist) / obstacle->trigger_radius;
@@ -1577,7 +1577,7 @@ i32 Unk5b98a0(void) {
   for (i32 i = 0; i < HIGHGAMEOBJECT; i++, p += 0x1648) {
     if (p != NULL && (((GameObject_s *)p)->b1fc & 1) && ((GameObject_s *)p)->dead == 0 &&
         ((GameObject_s *)p)->b24c_24c != 0xff &&
-        (*(u32 *)(*(char **)&((GameObject_s *)p)->p54->p24 + 0x13c) &
+        (((GameObject_s *)p)->p54->p24->flags13c &
          0x800000)) {
       GIZOBSTACLE *o =
           GizObstacle_FindNearest(WORLD->giz_obstacle_sys,

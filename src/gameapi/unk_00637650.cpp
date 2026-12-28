@@ -294,7 +294,7 @@ void ClearTakeOverObjectSys(void) {
 // FUNCTION: LEGOBATMAN 0x00637c00
 void RegisterTakeOverObject(GameObject_s *obj_) {
   char *obj = (char *)obj_;
-  if (!(*(u8 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x13c) & 0x80) &&
+  if (!(*(u8 *)&((GameObject_s *)obj)->p54->p24->flags13c & 0x80) &&
       (((GameObject_s *)obj)->flags1f8 & 0x4000) &&
       !(((WORLDINFO_s *)WORLD)->current_level->flags & 0x100000)) {
     i32 v = ((WORLDINFO_s *)WORLD)->current_level->area_level_index;
@@ -580,7 +580,7 @@ void FUN_00638420(char *obj, char *target) {
   *(i32 *)(*(char **)(obj + 0x112c) + 4) = 0;
   *(i32 *)(*(char **)(obj + 0x112c) + 8) = 0;
   f32 h = ((GameObject_s *)target)->upper_position.min[1];
-  if ((*(u32 *)(*(char **)&((GameObject_s *)target)->p54->p24 + 0x144) &
+  if ((((GameObject_s *)target)->p54->p24->flags144 &
        0x20000000) &&
       g_unk00960530 != -1 && ((GameObject_s *)target)->context_id == g_unk00960530) {
     h += g_unk0096549c;

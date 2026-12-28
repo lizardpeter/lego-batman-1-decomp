@@ -704,7 +704,7 @@ f32 FUN_0062f230(char *obj) {
     }
     u8 d = (u8)move[0x99];
     if (d != 0) {
-      char *anim = (*(char ***)(((GameObject_s *)obj)->f50 + 8))[idx];
+      char *anim = (*(char ***)&((GameObject_s *)obj)->model->anims)[idx];
       return (f32)d / (f32)(i8)anim[0xe];
     }
   }
@@ -844,11 +844,11 @@ i32 SpecialMove_Check(char *player, char *target, u32 flags, i32 type) {
               SpecialMove_CanUse_0062f320(i, player, target, flags)) {
             i32 b = ((GameObject_s *)player)->type15b0;
             if ((*(u32 *)(p + (b / 32) * 4 - 0x90) & (1 << (b % 32))) &&
-                *(i32 *)(*(char **)(((GameObject_s *)player)->f50 + 0xc) +
+                *(i32 *)(*(char **)&((GameObject_s *)player)->model->tab +
                          *(i16 *)(p - 0x98) * 4) != 0) {
               b = ((GameObject_s *)target)->type15b0;
               if ((*(u32 *)(p + (b / 32) * 4 - 0x64) & (1 << (b % 32))) &&
-                  *(i32 *)(*(char **)(((GameObject_s *)target)->f50 + 0xc) +
+                  *(i32 *)(*(char **)&((GameObject_s *)target)->model->tab +
                            *(i16 *)(p - 0x96) * 4) != 0 &&
                   (r < *(u8 *)(p - 0x22) || (flags & 0x100))) {
                 mask |= (u64)1 << i;
@@ -959,7 +959,7 @@ void SpecialMove_Start(char *a, char *b, i32 idx, i32 flag) {
   SetWeaponIn((GameObject_s *)a);
   if (flag)
     ResetAnimPacket(&((GameObject_s *)a)->anim_packet, -1);
-  if (*(u32 *)(*(char **)&((GameObject_s *)a)->p54->p24 + 0x13c) & 0x800000) {
+  if (((GameObject_s *)a)->p54->p24->flags13c & 0x800000) {
     Hint_SetComplete(g_unk00960ea4);
   } else {
     i16 id = ((GameObject_s *)a)->type15b0;
@@ -1195,7 +1195,7 @@ void FUN_0062ffc0(char *obj) {
           AnimSpeedZ(((GameObject_s *)obj)->model,
                      SpecialMoves[((GameObject_s *)obj)->b9de].attacker_move_action);
       if (speed <= 0.0f)
-        speed = *(f32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0xac);
+        speed = *(f32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0xac);
       ((GameObject_s *)obj)->target_velocity_x = NuSinApprox(((GameObject_s *)obj)->u246) * speed;
       ((GameObject_s *)obj)->target_velocity_z =
           NuSinApprox(((GameObject_s *)obj)->u246 + 0x4000) * speed;
@@ -1208,7 +1208,7 @@ void FUN_0062ffc0(char *obj) {
         AnimSpeedZ(((GameObject_s *)obj)->model,
                    SpecialMoves[((GameObject_s *)obj)->b9de].attacker_move_action);
     if (speed <= 0.0f)
-      speed = *(f32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0xac);
+      speed = *(f32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0xac);
     ((GameObject_s *)obj)->target_velocity_x = NuSinApprox(((GameObject_s *)obj)->u246) * speed;
     ((GameObject_s *)obj)->target_velocity_z =
         NuSinApprox(((GameObject_s *)obj)->u246 + 0x4000) * speed;
@@ -1585,9 +1585,9 @@ void FUN_00630910(char *obj, u32 mask, i32 a3, i32 a4, f32 dt) {
       if (!(r > 0.0f))
         return;
     }
-    if (!(*(u8 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x14c) & 0x80))
+    if (!(*(u8 *)&((GameObject_s *)obj)->p54->p24->flags14c & 0x80))
       ResetAnimPacket(&((GameObject_s *)obj)->anim_packet, -1);
-    if (!(*(u32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x148) &
+    if (!(((GameObject_s *)obj)->p54->p24->flags148 &
           0x20000))
       FUN_005a0200(obj);
     SpecialMove_Start(obj, (char *)ctx.object, idx, 1);

@@ -191,7 +191,7 @@ void FUN_00664e00(char *o) {
         dist = NuFabs(
             NuVecDist(&((GameObject_s *)t)->v80, (nuvec_s *)pos, (nuvec_s *)d));
         if (dist <
-            *(f32 *)((char *)*p + 0x1dc) + *(f32 *)(o + 0xe0) + (f64)0.1f) {
+            (*p)->radius + *(f32 *)(o + 0xe0) + (f64)0.1f) {
           ObjHitObj((GameObject_s *)pl, *p, 2, 0, 0, 1);
           NewRumble((nupad_s *)*((GameObject_s *)pl)->f_112c__________, 0.5f, 0);
           NewBuzz((nupad_s *)*((GameObject_s *)pl)->f_112c__________, 0.1f, 0);
@@ -337,7 +337,7 @@ void FUN_00665380(GameObject_s *o_) {
   f32 c[3];
   i8 st = ((GameObject_s *)o)->context_id;
   if ((st == -1 || st == *(i32 *)(u8 *)&g_unk009605a4) &&
-      (*(u32 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x13c) & 0x800000)) {
+      (*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) & 0x800000)) {
     if (st == -1) {
       void *p = FUN_00664ab0(((WORLDINFO_s *)WorldInfo_CurrentlyActive()), o);
       if (p != 0) {
@@ -371,7 +371,7 @@ void FUN_00665380(GameObject_s *o_) {
         f32 *p =
             AnimPlaying(&((GameObject_s *)o)->anim_packet, ((GameObject_s *)o)->s9d0, 1, 0);
         f32 frame;
-        if (p != 0 || *(i32 *)(*(char **)(((GameObject_s *)o)->f50 + 0xc) +
+        if (p != 0 || *(i32 *)(*(char **)&((GameObject_s *)o)->model->tab +
                                ((GameObject_s *)o)->s9d0 * 4) == 0) {
           if (((GameObject_s *)o)->f98c == ((GameObject_s *)o)->f998) {
             GameAudio_PlaySfx(0xc4, &((GameObject_s *)o)->v80, 0, 0);

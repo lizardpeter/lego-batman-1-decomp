@@ -26,6 +26,7 @@
 #include "worldinfo_unk.h"
 #include "../gameapi/gameobject_unk.h"
 #include "../gameapi/gamepads_unk.h"
+#include "icondrawname.h"
 
 // How close a blowup has to be for the sonar to find it.
 // GLOBAL: LEGOBATMAN 0x0085d378
@@ -650,12 +651,12 @@ i32 FUN_004f41e0(void) {
     if (obj != NULL && (((GameObject_s *)obj)->b1fc & 0x80) &&
         ((GameObject_s *)obj)->f1158 == 0 &&
         (g_unk009604c0 == -1 || ((GameObject_s *)obj)->context_id != g_unk009604c0)) {
-      if (*(u32 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x148) &
+      if (*(u32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x148) &
           0x800000) {
         return 1;
       }
       char *part = ((GameObject_s *)obj)->item;
-      if (part != NULL && (*(u8 *)(part + 0x14) & 8)) {
+      if (part != NULL && (((IconDrawName *)part)->f14 & 8)) {
         return 1;
       }
     }

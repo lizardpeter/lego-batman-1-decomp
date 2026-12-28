@@ -251,7 +251,7 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
   f32 c[3];
   char *hit = (char *)Plug_FindNearest(
       (Unk66e8b0List *)*(void **)(((char *)WORLD) + 0x52f8), (nuvec_s *)pos,
-      &dist, 1, *(u16 *)(inner + 0xaa), 0);
+      &dist, 1, ((GIZMOBLOWUP_s *)inner)->saa, 0);
   if (hit != 0 && dist < ((PLUG_s *)hit)->f40 * ((PLUG_s *)hit)->f40) {
     if (from != 0) {
       i32 i;
@@ -278,7 +278,7 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
       }
     }
     Plug_MakeDrawMtx((PLUG_s *)hit, (numtx_s *)inner);
-    Plug_Plug((Unk66ebf0 *)hit, 0, *(u16 *)(inner + 0xaa));
+    Plug_Plug((Unk66ebf0 *)hit, 0, ((GIZMOBLOWUP_s *)inner)->saa);
     ((PLUG_s *)hit)->i28 =
         (i32)(inner - *(char **)(((char *)WORLD) + 0x5230)) / 300;
     Hint_SetComplete(g_unk00960e14);
@@ -290,20 +290,20 @@ static i32 FUN_00642e40(f32 *from, char *inner, char *pos, u16 rot, char flag) {
     } else {
       GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)inner, 0);
     }
-    *(u32 *)(inner + 0xa0) = (*(u32 *)(inner + 0xa0) & 0x9fffffff) | 0x10010000;
+    ((GIZMOBLOWUP_s *)inner)->flags = (((GIZMOBLOWUP_s *)inner)->flags & 0x9fffffff) | 0x10010000;
     return 1;
   }
   if (flag == 0) {
     if (g_unk00966720 != 0) {
       NuMtxSetRotationY((numtx_s *)inner, rot);
-      *(u16 *)(inner + 0xf6) = rot;
+      ((GIZMOBLOWUP_s *)inner)->rot_y = rot;
     } else {
       *(numtx_s *)inner = (*(numtx_s *)&numtx_identity);
     }
     NuMtxTranslate((numtx_s *)inner, (nuvec_s *)pos);
-    *(u32 *)(inner + 0xa0) = (*(u32 *)(inner + 0xa0) & 0x9fffffff) | 0x800000;
+    ((GIZMOBLOWUP_s *)inner)->flags = (((GIZMOBLOWUP_s *)inner)->flags & 0x9fffffff) | 0x800000;
     GizmoBlowup_SetVisibility((GIZMOBLOWUP_s *)inner, 1);
-    *(u32 *)(inner + 0xa0) |= 0x10000;
+    ((GIZMOBLOWUP_s *)inner)->flags |= 0x10000;
   }
   return 0;
 }
@@ -720,7 +720,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
     Hint_SetComplete(g_unk00960e10);
   }
   ((GameObject_s *)obj)->flags9e4 |= 0x20000000;
-  idx[0] = *(i8 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x208);
+  idx[0] = *(i8 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x208);
   if (mode == 2) {
     numtx_s R;
     nuvec_s v;
@@ -751,7 +751,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
       } else {
         A = *(numtx_s *)(obj + idx[0] * 0x40 + 0xb98);
       }
-      idx[1] = *(i8 *)(*(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24) + 0x209);
+      idx[1] = *(i8 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x209);
       if (idx[1] != -1 &&
           *(i32 *)(((GameObject_s *)obj)->f50 + idx[1] * 4 + 0x14) != 0) {
         pos = *(nuvec_s *)&fa[12];
@@ -838,9 +838,9 @@ void FUN_00643ec0(char *obj, i32 mode) {
   part.w[0x58 / 4] = (u32)&FUN_006433f0;
   PART_s *ps = AddPart((AddPartParams *)&part);
   if (ps != 0) {
-    *(i32 *)((char *)ps + 0x228) = ObjHitObj_Flags((GameObject_s *)obj);
-    *(u32 *)((char *)ps + 0x228) = *(u32 *)&((GameObject_s *)obj)->det;
-    *(u16 *)((char *)ps + 0x13e) = ((GameObject_s *)obj)->start_angle + ((GameObject_s *)obj)->move_angle;
+    ps->force_flags = ObjHitObj_Flags((GameObject_s *)obj);
+    ps->f228 = *(u32 *)&((GameObject_s *)obj)->det;
+    ps->rotation_y = ((GameObject_s *)obj)->start_angle + ((GameObject_s *)obj)->move_angle;
   }
   GameAudio_PlaySfx(0x91, &((GameObject_s *)obj)->v80, 0, 0);
 }

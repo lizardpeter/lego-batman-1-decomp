@@ -2531,7 +2531,7 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
     if (stage->duration <= stage->timer) {
       if (previous < stage->duration) {
         if (AllMiniKitsDone((char *)((u8 *)Game_AreaSave),
-                            *(u32 *)(((Unk47d2a0Packet *)raw)->area_20 + 0x7c) & 0xc000)) {
+                            ((Unk47d2a0Packet *)raw)->area->flags & 0xc000)) {
           FUN_0064ef10(0x14, 3);
         } else {
           FUN_0064ef10(0xa, 2);

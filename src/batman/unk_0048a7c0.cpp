@@ -230,7 +230,7 @@ i32 GizmoSys_BoltHit(GIZMOSYS_s *system, void *world, bolt_s *bolt,
               maximum, bolt, 1, hit_flags) != 0) {
         ((BTSys_s *)BoltSys)->debris_10(bolt, points, -1, NULL, 0);
         if (bolt->owner_4 != NULL) {
-          NewRumble(**(nupad_s ***)(bolt->owner_4 + 0x112c), 0.6f, 0);
+          NewRumble(*bolt->owner_4_->f_112c__, 0.6f, 0);
         }
         Bolt_End((bolt_s *)bolt, 1);
         Bolt_PlayHitSfx((bolt_s *)bolt);
@@ -305,7 +305,7 @@ static i32 Unk_0048aea0(char *obstacle, char *object, u8 *state) {
       return 1;
     return 0;
   }
-  if (*(i32 *)(((char *)WORLD) + 0x12c) == ((i32)g_unk009ca854) &&
+  if (WORLD->f12c_12c == ((i32)g_unk009ca854) &&
       (i32)obstacle == ((i32 *)&g_fa0.f_0[0])[0] && ((i32)g_unk009cf40c) == 0)
     return 0;
   if (flags & 0x100)
@@ -327,8 +327,8 @@ void Unk0048af80(void *unused, char *obj) {
     pos[0] = *(u32 *)(obj + 0x28);
     pos[1] = *(u32 *)(obj + 0x2c);
     pos[2] = *(u32 *)(obj + 0x30);
-    f64 scale = *(char **)(((char *)WORLD) + 0x130) != 0
-                    ? *(f32 *)(*(char **)(((char *)WORLD) + 0x130) + 0xb8)
+    f64 scale = WORLD->area_130 != 0
+                    ? *(f32 *)(WORLD->area_130 + 0xb8)
                     : AreaPickupScale;
     char *m = (char *)AddGameMessage(g_unk00936e6c[1], (nuvec_s *)pos,
                                      scale * (*(const f32 *)&g_unk00960c94), 0,
@@ -374,7 +374,7 @@ i32 GizmoSysWriteWastage(GIZMOSYS_s *sys, char *path) {
       NuStrCat(text, line);
       NuSPrintf(line, "max_pickups %d\n",
                 *(char **)&((WORLDINFO_s *)world)->p5220
-                    ? *(i32 *)(*(char **)&((WORLDINFO_s *)world)->p5220 + 8)
+                    ? ((WORLDINFO_s *)world)->p5220->count
                     : 0);
       NuStrCat(text, line);
       NuSPrintf(line, "max_obstacles %d\n",

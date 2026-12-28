@@ -477,7 +477,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
           char *area = (char *)AISysFindArea(
               ((WORLDINFO_s *)WORLD)->aiSys2bf8, (char *)e->ref);
           if (area != 0 && *(char **)&((AIAREA_s *)area)->system != 0) {
-            i32 idx = (area - *(char **)(*(char **)&((AIAREA_s *)area)->system + 0x244)) >> 6;
+            i32 idx = (area - ((AIAREA_s *)area)->system->f244) >> 6;
             if (((i64)(1 << idx) & other->mask) != 0) {
               inArea = 1;
             }

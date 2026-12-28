@@ -760,9 +760,9 @@ void ResetCharacterIdle(char *obj, i32 mode, i32 anim) {
   if (anim == 0x97 || anim == 0x15f || anim == 0x164)
     return;
   f32 d;
-  *(f32 *)(obj + 0x284) = 0.0f;
-  AnimTabs *t = *(AnimTabs **)(obj + 0x50);
-  *(i16 *)(obj + 0x28c) = (i16)anim;
+  *(f32 *)&((GameObject_s *)obj)->pos_80_[516] = 0.0f;
+  AnimTabs *t = *(AnimTabs **)&((GameObject_s *)obj)->model;
+  *(i16 *)&((GameObject_s *)obj)->pos_80_[524] = (i16)anim;
   i32 lo = 0;
   if (t->b[(i16)anim] != 0)
     lo = t->a[(i16)anim][0xc];
@@ -770,17 +770,17 @@ void ResetCharacterIdle(char *obj, i32 mode, i32 anim) {
     i32 hi = t->a[(i16)anim][0xd];
     if (hi > lo)
       lo += qrand() / (0xffff / (hi - lo) + 1);
-    *(f32 *)(obj + 0x288) = AnimDuration(*(i16 *)(obj + 0x15b0),
-                                         *(i16 *)(obj + 0x28c), 0.0f, 0.0f, 0) *
+    *(f32 *)&((GameObject_s *)obj)->pos_80_[520] = AnimDuration(((GameObject_s *)obj)->type15b0,
+                                         *(i16 *)&((GameObject_s *)obj)->pos_80_[524], 0.0f, 0.0f, 0) *
                                 lo -
                             animduration_blendouttime;
   } else {
-    *(f32 *)(obj + 0x288) = qrand() * (f64)(1.0f / 65535.0f) * 7.0 + 8.0;
+    *(f32 *)&((GameObject_s *)obj)->pos_80_[520] = qrand() * (f64)(1.0f / 65535.0f) * 7.0 + 8.0;
   }
   if (mode > 0) {
-    *(f32 *)(obj + 0x280) = 0.0f;
+    *(f32 *)&((GameObject_s *)obj)->pos_80_[512] = 0.0f;
     if (mode > 1)
-      *(i16 *)(obj + 0x28e) = -1;
+      *(i16 *)&((GameObject_s *)obj)->pos_80_[526] = -1;
   }
 }
 
@@ -1903,7 +1903,7 @@ static __declspec(noinline) void FUN_00420700(char *obj) {
   if (ParticlesPerSecond(3.0f, FRAMETIME) > 0) {
     NewBuzzFrames(**(nupad_s ***)&((Unk41f150Obj *)obj)->pad, 1, 0);
   }
-  if (*(u32 *)(*(char **)(*(char **)&((Unk41f150Obj *)obj)->character_data + 0x24) + 0x148) & 0x1000) {
+  if (*(u32 *)(*(char **)&((Unk41f150Obj *)obj)->character_data->game_character + 0x148) & 0x1000) {
     Hint_SetComplete(g_unk00960e48);
   }
 }

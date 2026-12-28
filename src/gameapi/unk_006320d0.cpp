@@ -453,7 +453,7 @@ i32 MovePlayer_Rails(GameObject_s *object) {
   if (sys != 0) {
     fa = rd->fa;
     fb = rd->fb;
-    if (*(u32 *)(*(char **)&object->p54->p24 + 0x148) &
+    if (object->p54->p24->flags148 &
         0x20000000) {
       idx = Rail_GetRailId((List006326a0 *)sys, (GameObject_s *)object);
       if (idx != -1) {

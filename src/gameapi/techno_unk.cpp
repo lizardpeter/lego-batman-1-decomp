@@ -388,10 +388,9 @@ i32 Techno_GetOutput(GIZMO_s *gizmo, i32 output, i32 unused) {
                 gizmotypes->types[((GIZMO *)techno->controlled_object)->type_id]
                     .name,
                 "GIZOBSTACLE") == 0) {
-          return *(i32 *)(*(char **)&((GIZMO *)
+          return ((GIZMO *)
                                                   techno->controlled_object)
-                                         ->object_0->parts +
-                          0x18) == 2;
+                                         ->object_0->parts->state == 2;
         }
         break;
       }
@@ -1290,7 +1289,7 @@ void FUN_005aa370(void *a, i32 b) {
   i32 i, j, k;
 
   if (!UNK5AA370_GRAPPLE(obj)->disabled && (((GameObject_s *)obj)->flags9e4 & 0x400000)) {
-    if (*(i32 *)(*(char **)(((GameObject_s *)obj)->f50 + 0xc) +
+    if (*(i32 *)(*(char **)&((GameObject_s *)obj)->model->tab +
                  ((GameObject_s *)obj)->s9d0 * 4) != 0)
       return;
   }
@@ -1739,7 +1738,7 @@ void Grapples_Update(char *world, void *, f32) {
       if (pl && g_unk009604c0 != -1 && *(i8 *)(pl + 0x9db) == g_unk009604c0) {
         dg->position = ((GameObject_s *)o)->lower_position;
         if (((GameObject_s *)o)->flags1310 & 0x20) {
-          i32 s = *(i8 *)(*(char **)(((GameObject_s *)o)->character_data_54_ + 0x24) + 0x20a);
+          i32 s = *(i8 *)(((GameObject_s *)o)->character_data->game_24 + 0x20a);
           if (s != -1 && *(i32 *)(((GameObject_s *)o)->f50 + s * 4 + 0x14) != 0) {
             dg->position = *(nuvec_s *)(o + 0xbc8 + s * 0x40);
           }
