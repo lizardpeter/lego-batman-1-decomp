@@ -1543,10 +1543,6 @@ struct GameObject_s;
 
 extern void (*g_unkac74ec)(void *);
 
-struct CharItemsView {
-  char pad0[0x1cc];
-  i16 items[5];
-};
 
 // Name of one of a character's items (the item type starts with its name).
 // FUNCTION: LEGOBATMAN 0x00447180
@@ -1558,7 +1554,7 @@ static const char *FUN_00447180(i32 charidx, i16 item) {
     const char *name = (const char *)PlayerItemType_FindFromIx(
         ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
             ->chars_20[charidx]
-            .data->items[item]);
+            .data->default_items[item]);
     if (name != NULL) {
       return name;
     }
@@ -1577,7 +1573,7 @@ i16 FindCharItemByName(i32 charidx, const char *name) {
       const char *temp4 = (const char *)PlayerItemType_FindFromIx(
           ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
               ->chars_20[charidx]
-              .data->items[i]);
+              .data->default_items[i]);
       if (NuStrICmp(name, temp4) == 0) {
         return i;
       }

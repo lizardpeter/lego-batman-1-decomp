@@ -16,14 +16,24 @@ struct MoveCharData {
     };
   };
   i32 i14; // 0x14
-  char pad18[0xac - 0x18]; // 0x18
+  union {
+    char pad18[0xac - 0x18]; // 0x18
+    struct {
+      u8 pad_18[0x68 - 0x18];
+      i32 f68; // 0x68
+      i32 f6c; // 0x6c
+      i32 f70; // 0x70
+    };
+  };
   i32 i0ac; // 0xac
   u8 pad_b0[0x104 - 0xb0];
   i32 i104; // 0x104
   i32 f108; // 0x108
   i32 f10c; // 0x10c
   i32 f110; // 0x110
-  u8 pad_114[0x14c - 0x114];
+  u8 pad_114[0x138 - 0x114];
+  i32 f138; // 0x138
+  u8 pad_13c[0x14c - 0x13c];
   i32 i14c; // 0x14c
   i32 i150; // 0x150
   u8 pad_154[0x164 - 0x154];

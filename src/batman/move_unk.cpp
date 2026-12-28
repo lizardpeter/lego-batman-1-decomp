@@ -376,16 +376,6 @@ struct JumpScalePlayer {
   JumpScaleAux *f112c;
 };
 
-struct Unk4b8690Inner {
-  union {
-    char pad0[0x11c]; // 0x0
-    struct {
-      u8 pad_0[0xbc - 0x0];
-      f32 f_bc; // 0xbc
-    };
-  };
-  f32 f11c; // 0x11c
-};
 
 struct Unk4b8420Inner {
   char pad0[0x28];
@@ -540,7 +530,7 @@ static i32 IsAFallAnim(i32 animation) {
 f32 FUN_004b8690(GameObject_s *o) {
   if (o->character_context == 0x2a) {
     f32 v;
-    Unk4b8690Inner *in = o->f54_54->f24_24_;
+    CHARCONFIG_RUNTIME_s *in = o->f54_54->f24_24_;
     if (*(u32 *)((char *)in + 0x14c) & 0x8000) {
       v = NuSinApprox(0x4000 - (i32)((1.0f - o->f98c / o->f998) * -16384.0));
     } else {
@@ -549,14 +539,14 @@ f32 FUN_004b8690(GameObject_s *o) {
       f32 w = 1.0f - s;
       v = w * 0.5;
     }
-    return in->f11c * v * 0.5;
+    return in->loop_height * v * 0.5;
   }
   if (o->character_context == 0x36) {
     f32 t = 1.0f - o->f98c / o->f998;
     f32 s = NuSinApprox(0x4000 - (i32)(t * -65536.0));
     f32 w = 1.0f - s;
     f32 w2 = w * 0.5;
-    return w2 * o->f54_54->f24_24_->f11c;
+    return w2 * o->f54_54->f24_24_->loop_height;
   }
   return 0.0f;
 }
@@ -3036,6 +3026,7 @@ static void FUN_004be680(GameObject_s *go) {
 #include "../gameapi/gizaimessage_s.h"
 #include "../gameapi/contextopponent_unk.h"
 #include "gamecharacterdata_s.h"
+#include "movechardata.h"
 struct CHEAT_s;
 extern f32 FRAMETIME;
 extern GameObject_s *PlayerIdToGameObj(i32 id);
@@ -3473,10 +3464,6 @@ struct Unk4be910Config {
   i32 pad0;
   u8 flags; // 0x4
 };
-struct Unk4be910GameChar {
-  char pad0[0x1d8];
-  u16 coin_value; // 0x1d8
-};
 
 // FUNCTION: LEGOBATMAN 0x004be910
 void FUN_004be910(GameObject_s *obj) {
@@ -3603,7 +3590,7 @@ void FUN_004be910(GameObject_s *obj) {
     return;
   }
   if (BonusArea != 0) {
-    coins = object->character_data_54___->game_character_24__->coin_value;
+    coins = object->character_data_54___->game_character_24__->f1d8;
   } else if (Cheat_IsOn(&Cheat[18]) != 0) {
     coins = 350;
   }
@@ -3992,10 +3979,6 @@ void ReleaseEat(GameObject_s *o_) {
   o->flags1310 &= ~4;
 }
 
-struct Unk4bfe50Cls {
-  char pad0[0x138];
-  i32 f138;
-};
 
 // FUNCTION: LEGOBATMAN 0x004bf930
 void GrabVictim(GameObject_s *o_, i32 v) {
@@ -4899,19 +4882,13 @@ void ComboRotateCode(GameObject_s *go, i32 action_held) {
 }
 // write it here
 
-struct Unk4c1900Cfg {
-  char pad0[0x68];
-  i32 f68;
-  i32 f6c;
-  i32 f70;
-};
 
 // FUNCTION: LEGOBATMAN 0x004c1900
 i32 GameObject_s::run() {
   GameObject_s *p = this;
   if (p->b24c_24c == 0xff)
     return 0;
-  Unk4c1900Cfg *c = p->a_50->c;
+  MoveCharData *c = p->a_50->c;
   if (c->f68 == 0 && c->f6c == 0 && c->f70 == 0)
     return 0;
   f32 m = p->height > p->radius ? p->height : p->radius;
@@ -5376,19 +5353,6 @@ struct PunchRail {
   f32 side; // 0xa70
   char pada74[0xa84 - 0xa74];
 };
-struct PunchType {
-  char pad0[0x13c - 0x0];
-  u32 flags13c; // 0x13c
-  char pad140[0x148 - 0x140];
-  union {
-    u32 flags148;
-    struct {
-      u32 : 29;
-      u32 rail_fighter : 1;
-    };
-  };
-  u32 flags14c; // 0x14c
-};
 
 // FUNCTION: LEGOBATMAN 0x004c2340
 // Saga PunchCode.
@@ -5480,7 +5444,7 @@ static void FUN_004c2340(GameObject_s *obj, i32 pressed, i32 held,
       if (g_9c34f8 != 0 && object->context_id == -1 &&
           object->move.input_latched == 0 && held != 0 && object->b1fc_1fc.player &&
           object->ground_flags != 0 &&
-          (object->data_54->type->flags13c & 0x20000000) != 0 &&
+          (object->data_54->type->gcdata_flags & 0x20000000) != 0 &&
           object->p1148 != NULL && object->p1148[0x189] == 0 &&
           object->b15c1 > 0 && (object->flags1310 & 0x20) != 0 &&
           object->b254 != 0 && object->screen_z > 0.0f) {
@@ -5623,7 +5587,7 @@ static void FUN_004c2340(GameObject_s *obj, i32 pressed, i32 held,
     return;
   }
   if (g_unk00ace094 != 0 && require_target == 0 &&
-      (object->data_54->type->flags13c & 0x20000000) != 0 &&
+      (object->data_54->type->gcdata_flags & 0x20000000) != 0 &&
       (g_9c34f8 == 0 || !(object->aux->input_magnitude > 0.0f))) {
     if (!((object->b1fc_1fc.player && (object->flags1310 & 0x200) != 0) ||
           (!object->b1fc_1fc.player && pressed != 0))) {
@@ -5818,13 +5782,13 @@ selected_animation:
     if (!object->move.behind) {
       object->move.timer = duration + extra;
     }
-    if (switched == 0 && (object->data_54->type->flags14c & 0x80) == 0) {
+    if (switched == 0 && (object->data_54->type->flags & 0x80) == 0) {
       ResetAnimPacket((ANIMPACKET_s *)object->anim_packet_8_, -1);
     }
     if ((object->data_54->type->flags148 & 0x20000) == 0) {
       FUN_005a0200((char *)object);
     }
-    if ((object->data_54->type->flags13c & 0x20) != 0) {
+    if ((object->data_54->type->gcdata_flags & 0x20) != 0) {
       object->flags1310 |= 1;
       SetWeaponOut((GameObject_s *)object);
     } else {
@@ -5944,7 +5908,7 @@ f32 FUN_004b87f0(char *p) {
         char *w = ((WORLDINFO_s *)WORLD)->p12c_12c;
         if (((LEVELDATA_s *)w)->hover_height != 0.0f)
           return lo + ((LEVELDATA_s *)w)->hover_height + v;
-        return lo + ((GameObject_s *)p)->f54_54->f24_24_->f_bc +
+        return lo + ((GameObject_s *)p)->f54_54->f24_24_->hover_height +
                v;
       }
       return 2000000.0f;
@@ -5997,16 +5961,6 @@ struct StreakModel {
   void *poi[0x40]; // 0x14
 };
 
-struct StreakData {
-  u8 pad0[0xac];
-  f32 walk_speed; // 0xac
-  f32 run_speed;  // 0xb0
-  u8 padb4[0x13c - 0xb4];
-  u32 flags_13c; // 0x13c
-  u8 pad140[0x200 - 0x140];
-  u8 streak_time[0x2b]; // 0x200
-  u8 variant;           // 0x22b
-};
 
 
 
@@ -6055,7 +6009,7 @@ u8 *Unk_005f40d0(u8 *obj, u64 need, u64 excl, i32 c, i32 b);
 static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
   i32 joints[2];
   i32 streak_blade;
-  StreakData *data;
+  CHARCONFIG_RUNTIME_s *data;
   i32 joint_a;
   i32 joint_b;
   nuvec_s points[3];
@@ -6146,7 +6100,7 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
     effect = BladeTypes[3].hit_effect;
   }
   data = object->character_data_54->game_character_24;
-  if (data->variant == 6 && object->context_id == 5 &&
+  if (data->b22b == 6 && object->context_id == 5 &&
       object->b9d8 == 2 && object->s9d0 == 0x34 &&
       object->character_model_50->poi[4] != NULL) {
     points[0] = object->locator_matrices_b98[4].translation;
@@ -6217,7 +6171,7 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
               0) {
         continue;
       }
-      if ((target->character_data_54->game_character_24->flags_13c & 0x8000) != 0) {
+      if ((target->character_data_54->game_character_24->gcdata_flags & 0x8000) != 0) {
         continue;
       }
       if (DAT_00965618 == 0 && (object->flags1414 & 0x4000) == 0 &&
@@ -6244,7 +6198,7 @@ static void FUN_004c3ab0(GameObject_s *object, i32 blade, i32 effect) {
         }
         if ((object->b131e & 1) != 0) {
           if (!target->dont_push &&
-              (target->character_data_54->game_character_24->flags_13c & 0x1040) ==
+              (target->character_data_54->game_character_24->gcdata_flags & 0x1040) ==
                   0) {
             f32 maximum_speed;
             f32 magnitude_squared;
@@ -7123,11 +7077,6 @@ struct Unk4c6e90Slot {
   char pad0[0x14];
   i32 v14[1];
 };
-struct Unk4c6e90Info {
-  char pad0[0x208];
-  char i208;
-  char i209;
-};
 
 struct Unk4c6e90V3 {
   i32 a, b, c;
@@ -7464,12 +7413,6 @@ void SetForceBack(GameObject_s *object, NUVEC *position, f32 radius, i32 type) {
 
 extern i32 VehicleArea;
 
-struct Unk004caa70Lim {
-  char pad0[0xa8];
-  f32 a8;
-  f32 ac;
-  f32 b0;
-};
 
 struct nuhspecial_s;
 typedef numtx_s DrawMtx;
@@ -7501,9 +7444,9 @@ void DrawForceBackEffect(nuhspecial_s *special) {
 
 // FUNCTION: LEGOBATMAN 0x004caa70
 static void Unk004caa70Pick(GameObject_s *self, f32 x, i32 flag) {
-  if (flag != 0 && (self->inner->lim->ac + self->inner->lim->a8) * 0.5 >= x) {
+  if (flag != 0 && (self->inner->lim->walk_speed + self->inner->lim->tiptoe_speed) * 0.5 >= x) {
     self->requested_anim = self->s0;
-  } else if ((self->inner->lim->b0 + self->inner->lim->ac) * 0.5 >= x) {
+  } else if ((self->inner->lim->run_speed + self->inner->lim->walk_speed) * 0.5 >= x) {
     self->requested_anim = self->s1;
   } else {
     self->requested_anim = self->f_1632;
@@ -7529,7 +7472,6 @@ extern u16 g_unk00936490;
 #include "../nu2api/numath/numtx_inline_unk.h"
 #include "../nu2api/numath/nutrig_unk.h"
 #include "../nu2api/nu3d/nucamera.h"
-#include "movechardata.h"
 #include "../gameapi/bolts_unk_types.h"
 #include "gamecamera_s.h"
 #include "moveglowtarget.h"
@@ -9931,12 +9873,6 @@ extern f32 FRAMETIME;
 // GLOBAL: LEGOBATMAN 0x0095f730
 extern i32 GAMEPAD_SPECIAL;
 
-struct PooGameCharData {
-  u8 pad0[0x148];
-  u32 flags148; // 0x148
-  u8 pad14c[0x21b - 0x14c];
-  i8 poo_locator; // 0x21b
-};
 struct AddPartParams;
 struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00963240
@@ -14419,20 +14355,14 @@ void Move_BARMAN(GameObject_s *object) {
   ApplyGravity(object, NULL, 0.0f, 0.0f, NULL);
 }
 
-struct Unk4d9290Cfg {
-  char pad0[0x1ae];
-  i16 f1ae;
-  char pad1[0x233 - 0x1b0];
-  u8 f233;
-};
 
 // FUNCTION: LEGOBATMAN 0x004d9290
 void FUN_004d9290(GameObject_s *o_) {
   GameObject_s *o = (GameObject_s *)o_;
   FUN_0062c8e0((char *)o);
   o->attack_override = 0;
-  if (o->a->c_24->f1ae != -1) {
-    ChatterSfx((GameObject_s *)o, o->a->c_24->f1ae, (f32)o->a->c_24->f233);
+  if (o->a->c_24->sfx_chatter != -1) {
+    ChatterSfx((GameObject_s *)o, o->a->c_24->sfx_chatter, (f32)o->a->c_24->chatter_delay);
   }
   if (o->a->f18 != (i32)Move_VEHICLE && o->f1308_1308 != 0 && !(o->f1312 & 1)) {
     o->f1308_1308 = 0;

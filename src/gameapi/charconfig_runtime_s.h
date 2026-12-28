@@ -92,6 +92,10 @@ typedef struct CHARCONFIG_RUNTIME_s {
     u32 flags148; // 0x148
     u8 f148; // 0x148
     i32 f148_148; // 0x148
+    struct {
+      u32 : 29;
+      u32 rail_fighter : 1; // 0x148:29
+    };
   };
   u32 flags; // 0x14c
   u32 flags150; // 0x150
@@ -160,6 +164,11 @@ typedef struct CHARCONFIG_RUNTIME_s {
   union {
     i8 hand_locators[2]; // 0x208
     i8 f208; // 0x208
+    char i208; // 0x208
+    struct {
+      u8 pad_208[0x209 - 0x208];
+      char i209; // 0x209
+    };
   };
   i8 grapple_locator[2]; // 0x20a
   i8 pivot_locator_1; // 0x20c

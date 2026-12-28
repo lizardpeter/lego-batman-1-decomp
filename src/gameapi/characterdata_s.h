@@ -68,15 +68,15 @@ struct CHARCONFIG_RUNTIME_s;
 struct CHARCONFIG_RUNTIME_s;
 struct CHARCONFIG_RUNTIME_s;
 struct CHARCONFIG_RUNTIME_s;
-struct CharItemsView;
-struct Unk4b8690Inner;
-struct Unk4d9290Cfg;
-struct Unk004caa70Lim;
-struct PunchType;
-struct StreakData;
-struct PooGameCharData;
-struct Unk4c6e90Info;
-struct Unk4be910GameChar;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
+struct CHARCONFIG_RUNTIME_s;
 typedef struct CHARACTERDATA_s {
   union {
     i32 name_id; // 0x0
@@ -133,15 +133,15 @@ typedef struct CHARACTERDATA_s {
   } *f24_24__; // 0x24
     Unk_GameObject54_24 *character_24; // 0x24
     CHARCONFIG_RUNTIME_s *runtime; // 0x24
-    CharItemsView *data; // 0x24
-    Unk4b8690Inner *f24_24_; // 0x24
-    Unk4d9290Cfg *c_24; // 0x24
-    Unk004caa70Lim *lim; // 0x24
-    PunchType *type; // 0x24
-    StreakData *game_character_24; // 0x24
-    PooGameCharData *game_character_24_; // 0x24
-    Unk4c6e90Info *p24; // 0x24
-    Unk4be910GameChar *game_character_24__; // 0x24
+    CHARCONFIG_RUNTIME_s *data; // 0x24
+    CHARCONFIG_RUNTIME_s *f24_24_; // 0x24
+    CHARCONFIG_RUNTIME_s *c_24; // 0x24
+    CHARCONFIG_RUNTIME_s *lim; // 0x24
+    CHARCONFIG_RUNTIME_s *type; // 0x24
+    CHARCONFIG_RUNTIME_s *game_character_24; // 0x24
+    CHARCONFIG_RUNTIME_s *game_character_24_; // 0x24
+    CHARCONFIG_RUNTIME_s *p24; // 0x24
+    CHARCONFIG_RUNTIME_s *game_character_24__; // 0x24
   };
   union {
     void *effects; // 0x28

@@ -65,8 +65,8 @@ struct NUHGOBJ_EVAL;
 struct COINPACKET_s;
 struct Unk5f4e00Slot;
 struct Unk4be910Config;
-struct Unk4bfe50Cls;
-struct Unk4c1900Cfg;
+struct MoveCharData;
+struct MoveCharData;
 // A loaded character model; APICHARSYS_s::models holds these.
 struct CHARACTERMODEL_s {
   i16 model_id; // 0x0
@@ -90,8 +90,8 @@ struct CHARACTERMODEL_s {
     void **model_data_b; // 0xc
     i32 *tab; // 0xc
     MoveCharData *ext; // 0xc
-    Unk4bfe50Cls *p0c; // 0xc
-    Unk4c1900Cfg *c; // 0xc
+    MoveCharData *p0c; // 0xc
+    MoveCharData *c; // 0xc
   };
   union {
     u8 pad10[0x6c - 0x10]; // 0x10

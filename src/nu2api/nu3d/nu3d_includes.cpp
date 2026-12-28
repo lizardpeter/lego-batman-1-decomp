@@ -22196,12 +22196,6 @@ struct Unk720f40Inst {
   } *mtx;
 };
 
-struct Unk720f40List {
-  char pad0[0x44];
-  NUVEC4 *clip;
-  char pad48[0x74 - 0x48];
-  u32 render_flags;
-};
 
 
 
@@ -22218,7 +22212,7 @@ static __declspec(noinline) void Unk720f40Abs(NUVEC4 *destination,
 // from saga nu2api/nu3d_includes.cpp
 // FUNCTION: LEGOBATMAN 0x00720a30
 void xxxNuDisplayListUpdateSpecial(nuhspecial_s *special) {
-  Unk720f40List *scene = special->scene_0_->list;
+  nudisplay_list_s *scene = special->scene_0_->list;
   NUDISPLAYSPECIAL *display = special->disp;
   NUMTX *src;
   if (special->inst) {
@@ -22299,11 +22293,11 @@ void xxxNuDisplayListUpdateSpecial(nuhspecial_s *special) {
     extent.y *= 0.5f;
     extent.z *= 0.5f;
     center.w = NuFsqrt(extent.y + extent.x + extent.z);
-    scene->clip[display->instance_ix * 2] = center;
-    scene->clip[display->instance_ix * 2 + 1] = extent;
+    scene->clip_bounds[display->instance_ix * 2] = center;
+    scene->clip_bounds[display->instance_ix * 2 + 1] = extent;
   } else {
-    scene->clip[display->instance_ix * 2] = minimum;
-    scene->clip[display->instance_ix * 2 + 1] = maximum;
+    scene->clip_bounds[display->instance_ix * 2] = minimum;
+    scene->clip_bounds[display->instance_ix * 2 + 1] = maximum;
   }
   FUN_006f1bc0(special, &matrix);
 }
@@ -22311,7 +22305,7 @@ void xxxNuDisplayListUpdateSpecial(nuhspecial_s *special) {
 // FUNCTION: LEGOBATMAN 0x00720f40
 extern "C" void NuDisplayListUpdateSpecial(nuhspecial_s *special) {
   NUDISPLAYSPECIAL *display = special->disp;
-  Unk720f40List *display_scene = special->scene_0_->list;
+  nudisplay_list_s *display_scene = special->scene_0_->list;
   NUMTX *src;
   if (special->inst) {
     src = special->inst->mtx->m;
@@ -22358,8 +22352,8 @@ extern "C" void NuDisplayListUpdateSpecial(nuhspecial_s *special) {
   NuVecMtxTransform((nuvec_s *)&center, (nuvec_s *)&center, &draw_matrix);
   center.w = NuFsqrt(extent.x + extent.y + extent.z);
   if ((display_scene->render_flags & 0x4000) != 0) {
-    display_scene->clip[display->instance_ix * 2] = center;
-    display_scene->clip[display->instance_ix * 2 + 1] = extent;
+    display_scene->clip_bounds[display->instance_ix * 2] = center;
+    display_scene->clip_bounds[display->instance_ix * 2 + 1] = extent;
   } else {
     NUVEC4 maximum;
     maximum.x = center.x + extent.x;
@@ -22368,8 +22362,8 @@ extern "C" void NuDisplayListUpdateSpecial(nuhspecial_s *special) {
     extent.x = center.x - extent.x;
     extent.y = center.y - extent.y;
     extent.z = center.z - extent.z;
-    display_scene->clip[display->instance_ix * 2] = extent;
-    display_scene->clip[display->instance_ix * 2 + 1] = maximum;
+    display_scene->clip_bounds[display->instance_ix * 2] = extent;
+    display_scene->clip_bounds[display->instance_ix * 2 + 1] = maximum;
   }
   FUN_006f1bc0(special, &draw_matrix);
 }

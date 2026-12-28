@@ -141,7 +141,7 @@ struct NUDISPLAYSPECIAL {
 
 struct Unk4aa1b0Bounds;
 struct nudisplay_list_s;
-struct Unk720f40List;
+struct nudisplay_list_s;
 struct nugscn_s {
   unsigned char pad0[0x18]; // 0x0
   nugobject_s **objects; // 0x18, indexed by nuinstance_s::object_index
@@ -170,7 +170,7 @@ struct nugscn_s {
   union {
     struct nudisplay_list_s *display_list; // 0x110, non-zero once specials became display specials
     u8 *extra; // 0x110, flags dword at +0x74
-    Unk720f40List *list; // 0x110
+    nudisplay_list_s *list; // 0x110
   };
 };
 

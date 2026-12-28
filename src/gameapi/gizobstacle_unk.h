@@ -13,7 +13,7 @@ struct VehiclePadAnim;
 struct GAMEANIMSET_s;
 struct GAMEANIMSET_s;
 struct Unk0050df70Flags;
-struct Unk663930Scene;
+struct GAMEANIMSET_s;
 typedef struct GIZOBSTACLE_s {
   union {
     char name[0x10]; // 0x0
@@ -36,7 +36,7 @@ typedef struct GIZOBSTACLE_s {
     char pad0[0x18];
     i32 f18;
   } *f34; // 0x34
-    Unk663930Scene *scene; // 0x34
+    GAMEANIMSET_s *scene; // 0x34
   };
   GameObject_s *pusher; // 0x38
   GameObject_s *object3c; // 0x3c, the object named name40

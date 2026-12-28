@@ -62,12 +62,6 @@ struct Unk663930Elem {
   u16 flags;          // 0x20
   char pad22[6];
 };
-struct Unk663930Scene {
-  char pad0[8];
-  u8 count; // 0x08
-  char pad9[0x24 - 9];
-  Unk663930Elem *elems; // 0x24
-};
 
 // FUNCTION: LEGOBATMAN 0x00663930
 void Unk_00663930(GIZOBSTACLE_s *key, GIZOBSTACLE_s *other, const char *name,
@@ -79,7 +73,7 @@ void Unk_00663930(GIZOBSTACLE_s *key, GIZOBSTACLE_s *other, const char *name,
       T[i].key_0 = key;
       if (other != 0) {
         T[i].other = other;
-        for (i32 j = 0; j < T[i].other->scene->count; j++)
+        for (i32 j = 0; j < T[i].other->scene->object_count; j++)
           T[i].other->scene->elems[j].flags |= 8;
       }
       T[i].b24 = 1;
@@ -91,9 +85,9 @@ void Unk_00663930(GIZOBSTACLE_s *key, GIZOBSTACLE_s *other, const char *name,
       T[i].w26 = w;
       T[i].off = *off;
       T[i].radius_sqr = range * range;
-      Unk663930Scene *scene = T[i].key_0->scene;
+      GAMEANIMSET_s *scene = T[i].key_0->scene;
       if (NuStrCmp(name, "") != 0) {
-        for (i32 j = 0; j < scene->count; j++) {
+        for (i32 j = 0; j < scene->object_count; j++) {
           if (NuSpecialExistsFn((nuhspecial_s *)scene->elems[j].special) &&
               NuStrCmp(
                   NuSpecialGetName((nuhspecial_s *)scene->elems[j].special),

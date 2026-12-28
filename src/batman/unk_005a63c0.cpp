@@ -884,10 +884,6 @@ struct TechnoHoldType {
   i16 action; // 0x10
   u8 flags;   // 0x12
 };
-struct TechnoHoldEffect {
-  i32 id;
-  i32 unk[4];
-};
 
 // FUNCTION: LEGOBATMAN 0x005a8400
 void FUN_005a8400(WORLDINFO_s *world, GameObject_s *player) {
@@ -955,7 +951,7 @@ void FUN_005a8400(WORLDINFO_s *world, GameObject_s *player) {
                 *(char **)&WorldInfo_CurrentlyActive()->aiSys2bf8,
                 techno->partner->name);
             techno->partner->flags140c |= 0x1000000;
-            AddVariableShotDebrisEffect(world->effects->list[g_unk00966624].id,
+            AddVariableShotDebrisEffect(world->effects->list[g_unk00966624].effect,
                                         (nuvec_s *)&techno->partner->v80.x, 1,
                                         0, 0);
             Detonate((nuvec_s *)&techno->partner->v80.x, 7, 1.0f);
