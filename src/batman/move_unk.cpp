@@ -1220,7 +1220,7 @@ CHARCONTEXTINFO_s CInfo_List[124] = {{"Jump", -1, 549772591104},
                                      {"Dodge", -1, 4294967442},
                                      {"Punch", -1, 4295032882},
                                      {"Push", -1, 8240},
-                                     {"SPINNER_s", -1, 12304},
+                                     {"PushSpinner", -1, 12304},
                                      {"LandCombatRoll", -1, 180},
                                      {"Turn", -1, 400},
                                      {"Doomed", -1, 2199027450128},
@@ -1269,7 +1269,7 @@ CHARCONTEXTINFO_s CInfo_List[124] = {{"Jump", -1, 549772591104},
                                      {"Transform", -1, 51},
                                      {"WallJumpWait", -1, 9265},
                                      {"SuperCarry", -1, 51},
-                                     {"GIZOBSTACLE_s", -1, 12304},
+                                     {"PushObstacle", -1, 12304},
                                      {"Stunned", -1, 4398314946609},
                                      {"Ledge", -1, 962072675377},
                                      {"Security", -1, 2199090364723},
@@ -9668,7 +9668,7 @@ extern const f32 g_unk0085425c;
 
 // FUNCTION: LEGOBATMAN 0x004cc880
 // saga-pc JumpAnimCode
-void GameObject_s::Update() {
+void GameObject_s::JumpAnimCode() {
   GameObject_s *object = (GameObject_s *)this;
   i32 landing = (object->flags9e4 >> 15) & 1;
   if (landing) {
@@ -10292,7 +10292,7 @@ void Animate_CHARACTER(GameObject_s *obj) {
   } else {
     ((MoveUnk4cc9f0Obj *)obj)->Update();
     if (obj->b9db == 0) {
-      ((GameObject_s *)obj)->Update();
+      ((GameObject_s *)obj)->JumpAnimCode();
     } else if (Unk005cfd70((char *)obj) != 0) {
       obj->requested_anim = 5;
     } else if (obj->b9db == -1 && obj->b131c == 1) {
@@ -10785,7 +10785,7 @@ void Animate_JEDI(GameObject_s *object) {
     } else {
       ((MoveUnk4cc9f0Obj *)object)->Update();
       if (object->b9db == 0) {
-        ((GameObject_s *)object)->Update();
+        ((GameObject_s *)object)->JumpAnimCode();
       } else if (Unk005cfd70((char *)object) != 0) {
         object->requested_anim = 5;
       } else if (object->b9db == 0x1b && (object->flags130c & 0x80) == 0 &&

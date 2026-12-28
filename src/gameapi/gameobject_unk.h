@@ -2211,6 +2211,7 @@ struct GameObject_s {
   };
 
   void Update();
+  void JumpAnimCode();
   f32 Calc();
   iptr run();
 };
