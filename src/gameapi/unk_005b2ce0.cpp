@@ -83,6 +83,7 @@ void Unk_InlineUser_2_unk_005b2ce0(f32 *v, f32 a, i32 i) {
 #include "gameobject_unk.h"
 #include "utilities_unk_vars.h"
 #include "spinner_s.h"
+#include "bolt_s.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -1109,20 +1110,6 @@ struct BoltTypeKw_s {
   u16 far_angle;             // 0x70
 };
 
-struct BOLT_s {
-  BoltTypeKw_s *type;
-  GameObject_s *owner; // 0x04
-  u8 pad8[0x88 - 8];
-  nuvec_s position; // 0x88
-  u8 pad94[0xa0 - 0x94];
-  nuvec_s velocity; // 0xa0
-  u8 padac[0x100 - 0xac];
-  u16 platform_id; // 0x100
-  u8 pad102[0x106 - 0x102];
-  i8 b106; // 0x106
-  u8 pad107[0x120 - 0x107];
-  nuvec_s normal; // 0x120
-};
 
 // FUNCTION: LEGOBATMAN 0x005b5230
 static void FUN_005b5230(SPINNER *spinner, BOLT_s *bolt, u8 *hit_flags) {

@@ -22,25 +22,6 @@ void Unk_InlineUser_005d77c0(f32 *v, f32 a, i32 i) { NuVec4Set(v, a, a, a, a); }
 #include "../nu2api/numath/nuvec_api.h"
 #include "nurnd_vertex3d.h"
 
-struct Unk5d83f0B {
-  Unk5d83f0B *next;
-  Unk5d83f0B *prev;
-  char pad8[0xe0];
-};
-struct Unk5d7ee0Node;
-// GLOBAL: LEGOBATMAN 0x00ac6f60
-Unk5d7ee0Node *g_unk00ac6f60;
-struct Unk5d7ee0Node;
-// GLOBAL: LEGOBATMAN 0x00ac6f64
-static Unk5d7ee0Node *g_unk00ac6f64 = 0;
-// GLOBAL: LEGOBATMAN 0x00ac6f50
-static Unk5d83f0B *g_unk00ac6f50;
-static int g_unk00ac6f58;
-// GLOBAL: LEGOBATMAN 0x00ac6f5c
-static Unk5d83f0B *g_unk00ac6f5c;
-// GLOBAL: LEGOBATMAN 0x00ac6f68
-static Unk5d7ee0Node *g_unk00ac6f68;
-
 struct Unk5d7ee0Child {
   Unk5d7ee0Child *next;
   Unk5d7ee0Child *prev;
@@ -53,6 +34,20 @@ struct Unk5d7ee0Child {
   i32 segment_count;
   f32 time;
 };
+struct Unk5d7ee0Node;
+// GLOBAL: LEGOBATMAN 0x00ac6f60
+Unk5d7ee0Node *g_unk00ac6f60;
+struct Unk5d7ee0Node;
+// GLOBAL: LEGOBATMAN 0x00ac6f64
+static Unk5d7ee0Node *g_unk00ac6f64 = 0;
+// GLOBAL: LEGOBATMAN 0x00ac6f50
+static Unk5d7ee0Child *g_unk00ac6f50;
+static int g_unk00ac6f58;
+// GLOBAL: LEGOBATMAN 0x00ac6f5c
+static Unk5d7ee0Child *g_unk00ac6f5c;
+// GLOBAL: LEGOBATMAN 0x00ac6f68
+static Unk5d7ee0Node *g_unk00ac6f68;
+
 struct Unk5d7ee0Node {
   Unk5d7ee0Node *next; // 0x0
   Unk5d7ee0Node *prev; // 0x4
@@ -79,7 +74,7 @@ static void StreakNodeFree(Unk5d7ee0Child *node, Unk5d7ee0Node *header) {
   if (node->next != 0)
     node->next->prev = node->prev;
   node->next = (Unk5d7ee0Child *)g_unk00ac6f5c;
-  g_unk00ac6f5c = (Unk5d83f0B *)node;
+  g_unk00ac6f5c = (Unk5d7ee0Child *)node;
 }
 
 // from saga-pc legoapi/streaks.cpp StreakNodeAlloc
@@ -88,7 +83,7 @@ static Unk5d7ee0Child *StreakNodeAlloc(Unk5d7ee0Node *header) {
   Unk5d7ee0Child *node = (Unk5d7ee0Child *)g_unk00ac6f5c;
   if (node != 0) {
     Unk5d7ee0Child *first;
-    g_unk00ac6f5c = (Unk5d83f0B *)node->next;
+    g_unk00ac6f5c = (Unk5d7ee0Child *)node->next;
     first = header->child;
     node->next = first;
     if (first != 0)
@@ -324,7 +319,7 @@ void FUN_005d7ee0(f32 dt) {
               c->next->prev = c->prev;
             }
             c->next = (Unk5d7ee0Child *)g_unk00ac6f5c;
-            g_unk00ac6f5c = (Unk5d83f0B *)c;
+            g_unk00ac6f5c = (Unk5d7ee0Child *)c;
             break;
           }
           c = c->next;
@@ -413,7 +408,7 @@ void DrawStreaks(void) {
 
 // FUNCTION: LEGOBATMAN 0x005d83f0
 void FUN_005d83f0(void) {
-  Unk5d83f0B *b;
+  Unk5d7ee0Child *b;
   Unk5d7ee0Node *a = g_unk00ac6f68;
   int i;
   for (i = 0; i < 32; i++) {
@@ -441,7 +436,7 @@ struct Unk5d7ee0Node;
 
 // FUNCTION: LEGOBATMAN 0x005d8480
 void FUN_005d8480(u32 *cursor, void *tex, char *path) {
-  g_unk00ac6f50 = (Unk5d83f0B *)((*cursor + 3) & 0xfffffffc);
+  g_unk00ac6f50 = (Unk5d7ee0Child *)((*cursor + 3) & 0xfffffffc);
   g_unk00ac6f68 = (Unk5d7ee0Node *)(((u32)g_unk00ac6f50 + 0x7403) & 0xfffffffc);
   *cursor = ((u32)g_unk00ac6f68) + 0x400;
   g_unk00ac6f6c = NuMtlCreate3D(1);

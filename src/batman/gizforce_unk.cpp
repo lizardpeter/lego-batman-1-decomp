@@ -112,7 +112,7 @@ struct GIZFORCEV {
 void SetGizActionDefs(GIZACTIONDEFN_s *defs);
 extern GIZACTIONDEFN_s g_gizActionDefs[];
 
-struct Unk00487280Player;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -689,19 +689,10 @@ struct Unk00487280World {
   char pad0[0x130];
   Unk00487280Cam *cam;
 };
-struct Unk00487280Player {
-  char pad0[0x1fc];
-  u8 flags;
-  char pad1fd[0xb64 - 0x1fd];
-  i32 b64;
-  char padb68[4];
-  f32 b6c;
-  char padb70[0xb82 - 0xb70];
-  u8 b82;
-};
 
 #include "../nu2api/numath/nuvec.h"
 #include "../gameapi/addpart_unk.h"
+#include "../gameapi/bolts_unk_types.h"
 struct Unk004870b0Node {
   Unk004870b0Node *next;
   char special[4];
@@ -898,9 +889,9 @@ i32 FUN_00487280() {
       !(((Unk00487280World *)WORLD)->cam->flags & 0x40)) {
     index = 0;
     while (!found && index < 2) {
-      Unk00487280Player *object = (Unk00487280Player *)Player[index];
-      if (object != 0 && (object->flags & 0x80) != 0 && object->b6c > 0.0f &&
-          object->b64 != 0 && object->b82 == 0) {
+      GameObject_s *object = (GameObject_s *)Player[index];
+      if (object != 0 && (object->b1fc & 0x80) != 0 && object->glow.glow_alpha > 0.0f &&
+          object->b64 != 0 && object->glow.glow_kind == 0) {
         found = 1;
       } else {
         ++index;
@@ -1366,11 +1357,6 @@ struct GizForceHitSys {
   u8 padc[0x12 - 0xc];
   u16 count; // 0x12
 };
-struct GizForceBoltSys {
-  u8 pad0[0xc];
-  void (*stop_targeting)(GameObject_s *object, nuvec_s *points,
-                         i32 a); // 0x0c
-};
 struct BTSys_s;
 // GLOBAL: LEGOBATMAN 0x00962094
 extern BTSys_s *BoltSys;
@@ -1596,8 +1582,8 @@ i32 GizForces_BoltHit(WORLDINFO_s *world, GizForceHitSys *sys,
       Bolt_AddDeflectedBolt((bolt_s *)bolt, &bolt->direction, &normal,
                             hit_flags);
     }
-    if (((GizForceBoltSys *)BoltSys)->stop_targeting != NULL)
-      ((GizForceBoltSys *)BoltSys)->stop_targeting(object, points, 1);
+    if (((BTSys_s *)BoltSys)->stop_targeting_c != NULL)
+      ((BTSys_s *)BoltSys)->stop_targeting_c(object, points, 1);
     return 1;
   }
   return 0;

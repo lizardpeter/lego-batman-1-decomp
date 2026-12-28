@@ -99,7 +99,7 @@ struct ChainNode {
 };
 
 struct FreeNode00590df0;
-struct Unk005912b0Link;
+struct ChainNodeW;
 struct GMemPool {
   i32 count; // 0x0
   union {
@@ -125,9 +125,9 @@ struct GMemPool {
   union {
     struct {
       ChainNode *bucket_258[0x8b]; // 0x258
-      Unk005912b0Link *head_484;   // 0x484
-      Unk005912b0Link *cur;        // 0x488
-      Unk005912b0Link *sub;        // 0x48c
+      ChainNodeW *head_484;   // 0x484
+      ChainNodeW *cur;        // 0x488
+      ChainNodeW *sub;        // 0x48c
     };
     ChainNodeB *bucket[0x8b];     // 0x258
     void *lists[0x8b];            // 0x258

@@ -50,6 +50,7 @@
 #include "unk_0065d8a0_api.h"
 #include "utilities_unk_api.h"
 #include "utilities_unk_vars.h"
+#include "playeritemtype_s.h"
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
 // FUNCTION: LEGOBATMAN 0x005d8680
@@ -123,15 +124,6 @@ u32 RemapAllTypeFlagsToBlowupFlags(u32 flags) {
   return result;
 }
 
-struct Unk5d87d0Vec {
-  i32 x;
-  i32 y;
-  i32 z;
-};
-struct PLAYERITEMTYPE_s {
-  char pad0[0x100];
-  Unk5d87d0Vec v100;
-};
 
 struct Unk5d87d0Type {
   char pad0[0x30];
@@ -912,16 +904,6 @@ void EvaluateBlowupAnimToMtx(GIZMOBLOWUP_s *blowup, GIZMOBLOWUPTYPE_s *type,
 numtx_s *NuSpecialGetInstanceMtx(nuhspecial_s *special);
 i32 IsSfxLooping(i32 sfx);
 
-typedef struct BLOWUPHITOBJ_s {
-  u8 pad0[0x80];
-  nuvec_s pos; // 0x80
-  u8 pad8c[0x1fc - 0x8c];
-  u32 flags; // 0x1fc
-  u8 pad200[0x257 - 0x200];
-  u8 b257; // 0x257
-  u8 pad258[0x1544 - 0x258];
-  f32 f1544; // 0x1544
-} BLOWUPHITOBJ;
 
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
@@ -1041,12 +1023,12 @@ i32 GizmoBlowupBlowup(GIZMOBLOWUP_s *blowup, i32 effects, i32 hit_type,
                !(blowup->fb8 <= 0.0f && blowup->fbc > 0.0f)) {
       f32 radius_sq = blowup->fb8 * blowup->fb8;
       for (i32 i = 0; i < 8; i++) {
-        BLOWUPHITOBJ *p = (BLOWUPHITOBJ *)Player[i];
-        if (p != NULL && (p->flags & 1) && (p->flags & 0x1000) &&
-            p->b257 == 0 && !(p->f1544 > 0.0f)) {
-          f32 x = blowup->mid_position.x - p->pos.x;
-          f32 y = blowup->mid_position.y - p->pos.y;
-          f32 z = blowup->mid_position.z - p->pos.z;
+        GameObject_s *p = (GameObject_s *)Player[i];
+        if (p != NULL && (p->flags1fc & 1) && (p->flags1fc & 0x1000) &&
+            p->dead == 0 && !(p->f1544 > 0.0f)) {
+          f32 x = blowup->mid_position.x - p->v80.x;
+          f32 y = blowup->mid_position.y - p->v80.y;
+          f32 z = blowup->mid_position.z - p->v80.z;
           if (x * x + y * y + z * z < radius_sq)
             ObjHitObj(NULL, (GameObject_s *)p, blowup->b11a, 1, 0, hit_context);
         }
@@ -1615,27 +1597,6 @@ void FUN_005dcfe0(WORLDINFO_s *world) {
   GizBlowup_InitTerrain();
 }
 
-typedef struct BlowupOpponentObj_s {
-  u8 pad0[0x50];
-  void *anims; // 0x50
-  u8 pad54[0x5a - 0x54];
-  u16 angle; // 0x5a
-  u8 pad5c[0x80 - 0x5c];
-  nuvec_s pos; // 0x80
-  u8 pad8c[0x17c - 0x8c];
-  f32 top; // 0x17c
-  u8 pad180[0x188 - 0x180];
-  f32 bottom; // 0x188
-  u8 pad18c[0x1dc - 0x18c];
-  f32 radius; // 0x1dc
-  u8 pad1e0[0x1fc - 0x1e0];
-  u8 b1fc; // 0x1fc
-  u8 pad1fd[0x24a - 0x1fd];
-  i16 platform; // 0x24a
-  u8 b24c;      // 0x24c
-  u8 pad24d[0x15b8 - 0x24d];
-  i16 platform2; // 0x15b8
-} BlowupOpponentObj;
 
 struct BlowupTarget_s;
 
@@ -1662,7 +1623,7 @@ BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
   nuvec_s delta;
   i32 i;
   i32 behind;
-  BlowupOpponentObj *&obj = (BlowupOpponentObj *&)game_object;
+  GameObject_s *&obj = (GameObject_s *&)game_object;
   if (blowup == NULL)
     return NULL;
   g_unk00ac7380 = 0;
@@ -1678,8 +1639,8 @@ BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
         !(status & 0x8000))
       continue;
     if ((obj->b1fc & 0x80) && blowup->platform_id != -1 &&
-        blowup->platform_id == obj->platform &&
-        blowup->platform_id == obj->platform2)
+        blowup->platform_id == obj->supporting_platform_id &&
+        blowup->platform_id == obj->s15b8)
       continue;
     if (g_unk00ac7390 == 0 && mode != 5 && blowup->sa8 != 0)
       continue;
@@ -1687,7 +1648,7 @@ BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
       UNK005EE1A0 *item =
           (UNK005EE1A0 *)PlayerItemType_FindFromIx(blowup->type->b106);
       if (item != NULL) {
-        if (obj->b24c != 0xff && (item->flags & 0x2000000000ULL))
+        if (obj->b24c_24c != 0xff && (item->flags & 0x2000000000ULL))
           continue;
         if (item->flags & 0x40000000)
           continue;
@@ -1710,13 +1671,13 @@ BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
     if ((mode == 4 || mode == 3) && !(blowup->draw_flags & 0x80))
       continue;
     if (mode == 5) {
-      if (obj->bottom < blowup->bounds_min.y || obj->top > blowup->bounds_max.y)
+      if (obj->collision_max.y < blowup->bounds_min.y || obj->collision_min.y > blowup->bounds_max.y)
         continue;
-      distance = NuVecXZDistSqr(&obj->pos, &blowup->mid_position, &delta);
+      distance = NuVecXZDistSqr(&obj->v80, &blowup->mid_position, &delta);
     } else {
-      if (obj->bottom < blowup->bounds_min.y)
+      if (obj->collision_max.y < blowup->bounds_min.y)
         continue;
-      distance = NuVecDistSqr(&obj->pos, &blowup->mid_position, &delta);
+      distance = NuVecDistSqr(&obj->v80, &blowup->mid_position, &delta);
     }
     if (!(distance < nearest_distance))
       continue;
@@ -1736,11 +1697,11 @@ BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
           continue;
       }
     }
-    NuVecRotateY(&delta, &delta, -obj->angle);
+    NuVecRotateY(&delta, &delta, -obj->move_angle);
     if (delta.z >= 0.0f) {
       behind = 1;
       if (mode != 4 || g_unk009618e0 == -1 ||
-          (*(void ***)((char *)obj->anims + 0xc))[g_unk009618e0] == NULL)
+          (*(void ***)((char *)obj->model_50 + 0xc))[g_unk009618e0] == NULL)
         continue;
     } else {
       behind = 0;

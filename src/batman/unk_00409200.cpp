@@ -88,6 +88,7 @@ extern i32 techno_gizmotype_id;
 #include "../nu2api/numath/nuvec.h"
 #include "../nu2api/numath/nuvec_api.h"
 #include "../gameapi/gameobject_unk.h"
+#include "../gameapi/gizmo_unk.h"
 struct GameObject_s;
 struct GIZMO_s;
 struct AISYS_s;
@@ -97,11 +98,6 @@ char *GizmoGetName(GIZMO_s *gizmo);
 AILOCATOR_s *AIPathFindLocator(AISYS_s *sys, char *name);
 extern f32 g_unk009ca98c;
 
-struct Gizmo004092e0 {
-  void *object;
-  u8 pad4[2];
-  u8 type_id; // 0x6
-};
 struct PathInfo004092e0 {
   void *path;
   void *connection;
@@ -115,7 +111,7 @@ struct Locator004092e0 { // size 0x44
 };
 struct TriggerSet004092e0 {
   u32 f0;
-  Gizmo004092e0 *gizmos[8];    // 0x4
+  GIZMO_s *gizmos[8];    // 0x4
   Locator004092e0 locators[8]; // 0x24
   u8 pad244[8];
   u8 trigger_count; // 0x24c
@@ -165,7 +161,7 @@ struct Grapple004092e0 {
 // from saga-pc legogame/aitrigger.cpp (AITriggerSetAddTrigger)
 // FUNCTION: LEGOBATMAN 0x004092e0
 i32 FUN_004092e0(AISYS_s *system, TriggerSet004092e0 *set,
-                 Gizmo004092e0 *gizmo) {
+                 GIZMO_s *gizmo) {
   AILOCATOR_s *locator = 0;
   if (system == 0 || set == 0 || (set->flags & 1) == 0 ||
       set->trigger_count >= 8 || gizmo == 0)
@@ -280,7 +276,7 @@ struct ForceFlags004098e0 {
 };
 
 // FUNCTION: LEGOBATMAN 0x004098e0
-static i32 FUN_004098e0(Gizmo004092e0 *gizmo) {
+static i32 FUN_004098e0(GIZMO_s *gizmo) {
   if (gizmo->type_id == lever_gizmotype_id) {
     LeverFlags004098e0 *lever = (LeverFlags004098e0 *)gizmo->object;
     if ((lever->flags & 0x80) && !(lever->flags & 2)) {
@@ -635,7 +631,7 @@ void FUN_00409a20(char *sys) {
            ++index) {
         if ((set->occupied & (1 << index)) == 0 &&
             set->trigger_indices[index] == -1 &&
-            FUN_004098e0((Gizmo004092e0 *)set->gizmos[index])) {
+            FUN_004098e0((GIZMO_s *)set->gizmos[index])) {
           u16 routes = set->locators[index].path_info.connection->route_mask;
           Locator00409a20 *locator = &set->locators[index];
           f32 best_distance = 1e9f;
@@ -731,7 +727,7 @@ void FUN_00409a20(char *sys) {
 struct FlowBoxData0040a6b0 {
   i32 gizmo_count;
   u8 pad4[4];
-  Gizmo004092e0 ***gizmos; // 0x8, each points to a {gizmo, ...} record
+  GIZMO_s ***gizmos; // 0x8, each points to a {gizmo, ...} record
 };
 struct FlowBox0040a6b0 { // size 0x20
   u8 pad0[3];

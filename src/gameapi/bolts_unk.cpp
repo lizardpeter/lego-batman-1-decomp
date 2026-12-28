@@ -212,6 +212,7 @@ typedef struct nufpar_s NUFPAR;
 
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "bolttypekw_s.h"
+#include "btworld_s.h"
 
 
 struct BoltTypeKw_s;
@@ -823,16 +824,6 @@ struct BoltFlagName_s {
 
 i32 PARTLookupType(char *name);
 
-struct BTWorld_s {
-  u8 pad0[0x138];
-  i32 i138; // 0x138
-  u8 pad13c[0x140 - 0x13c];
-  nugscn_s *current_gscn; // 0x140
-  u8 pad144[0x2b0c - 0x144];
-  struct GIZMOSYS_s *gizmo_sys; // 0x2b0c
-  u8 pad2b10[0x4c28 - 0x2b10];
-  BoltTypeKw_s bolt_types[8]; // 0x4c28
-};
 
 // GLOBAL: LEGOBATMAN 0x00ac7590
 static nugscn_s *BT_scene = 0;

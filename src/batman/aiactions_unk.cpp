@@ -8334,7 +8334,7 @@ i32 Action_GetInRideObject(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   if (obj == 0)
     return 0;
   RIDEOBJECT_s *ride =
-      (RIDEOBJECT_s *)RideObject_FindAvailable((Unk663e30Obj *)obj, 0);
+      (RIDEOBJECT_s *)RideObject_FindAvailable((GameObject_s *)obj, 0);
   if (ride != 0) {
     numtx_s *mtx = NuSpecialGetDrawMtx(ride->special);
     pos.x = mtx->m30 + ride->offset.x;
@@ -12036,7 +12036,7 @@ i32 Action_PullLever(AISYS_s *sys, AISCRIPTPROCESS_s *process,
 
 
 struct GameObject_s;
-struct SwOther;
+struct GIZPANEL_s;
 // GLOBAL: LEGOBATMAN 0x0093e710
 extern i32 panel_gizmotype_id;
 
@@ -12081,7 +12081,7 @@ i32 Action_UsePanel(AISYS_s *sys, AISCRIPTPROCESS_s *process,
   }
   AIMoveInstruction(packet, &process->action_pos, 0.0f, &process->path_info, 1,
                     0.0f);
-  if (Unk_ObjectWeirdTest((GameObject_s *)object, (SwOther *)panel) == 0) {
+  if (Unk_ObjectWeirdTest((GameObject_s *)object, (GIZPANEL_s *)panel) == 0) {
     if (FreePlay != 0) {
       process->action_timer -= time;
       if (process->action_timer < 0.0f) {

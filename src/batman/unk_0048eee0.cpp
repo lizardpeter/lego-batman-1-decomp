@@ -46,46 +46,10 @@ void Unk_InlineUser_0048eee0(f32 *v, f32 a, i32 i) {
 #include "../nu2api/numath/nuvec.h"
 #include "leveldata_unk.h"
 #include "worldinfo_unk.h"
+#include "gizpanelmoveobject.h"
 #include <stddef.h>
 #include <string.h>
 
-typedef struct GIZPANEL_s {
-  u8 pad_0[0x40 - 0x0];
-  char name[0x10]; // 0x40
-  nuvec_s position; // 0x50
-  u16 y_rotation; // 0x5c
-  u8 pad_5e[0x61 - 0x5e];
-  u8 model_variant; // 0x61
-  union {
-    struct {
-      u8 b62_0 : 1; // 0x62:0
-      u8 output : 1; // 0x62:1, bit 1
-      u8 b62_2 : 1; // 0x62:2, bit 2
-      u8 b62_3 : 1; // 0x62:3, bit 3
-      u8 b62_4 : 1; // 0x62:4, bit 4
-      u8 hide_base : 1; // 0x62:5, bit 5
-      u8 hide_target : 1; // 0x62:6, bit 6
-      u8 baddie : 1; // 0x62:7, bit 7
-    };
-    u8 flags; // 0x62
-  };
-  u8 alt_model : 1; // 0x63:0
-  u8 no_shadow_reset : 1; // 0x63:1, bit 1
-  u8 legacy : 1; // 0x63:2, bit 2
-  u8 pad_64[0x68 - 0x64];
-  f32 f68; // 0x68
-  u8 pad_6c[0x70 - 0x6c];
-  nuvec_s target_offset; // 0x70
-  u16 arm_pitch; // 0x7c
-  u16 arm_roll; // 0x7e
-  u16 arm_x_rotation; // 0x80
-  u16 target_pitch; // 0x82
-  u16 target_roll; // 0x84
-  i16 platform_id; // 0x86
-  f32 activation_time; // 0x88
-  f32 target_scale; // 0x8c
-  f32 anim_time; // 0x90
-} GIZPANEL;
 
 typedef struct GIZPANELSYS_s {
   i32 count;        // 0x00
@@ -303,18 +267,14 @@ struct SwObjInner {
   char pad0[0x24];
   SwObjFlags *f;
 };
-struct SwOther {
-  char pad0[0x61];
-  u8 f61;
-};
 
 // FUNCTION: LEGOBATMAN 0x0048f520
-i32 Unk_ObjectWeirdTest(GameObject_s *obj, SwOther *other) {
+i32 Unk_ObjectWeirdTest(GameObject_s *obj, GIZPANEL_s *other) {
   if (other != 0 && obj != 0) {
     if (SuperWeirdo((GameObject_s *)obj) != 0) {
       return 1;
     }
-    if (other->f61 == 0 && (obj->inner_54->f->flags & 1)) {
+    if (other->model_variant == 0 && (obj->inner_54->f->flags & 1)) {
       return 1;
     }
   }
@@ -377,7 +337,7 @@ GIZPANEL_s *FUN_0048f5f0(WORLDINFO_s *world, nuvec_s *pos, void *obj,
       if (obj != NULL) {
         if ((p->flags & 8) && (p->flags & 4) && !(p->flags & 3) &&
             p->f68 != 2000000.0 &&
-            (!check || Unk_ObjectWeirdTest((GameObject_s *)obj, (SwOther *)p) != 0)) {
+            (!check || Unk_ObjectWeirdTest((GameObject_s *)obj, (GIZPANEL_s *)p) != 0)) {
           nuvec_s target;
           ((void (*)(HATMACHINE *, nuvec_s *, i32))Hat_GetAbsTargetPos)(
               (HATMACHINE *)p, &target, 0);
@@ -921,46 +881,6 @@ struct GizPanelMoveFlags {
 };
 struct GizPanelMovePad {
   nupad_s *nupad;
-};
-struct GizPanelMoveObject {
-  u8 pad0[0x50];
-  GizPanelMoveModel *model; // 0x50
-  GizPanelMoveFlags *f54;   // 0x54
-  u8 pad58[0x5a - 0x58];
-  u16 h5a; // 0x5a
-  nuvec_s position;
-  u8 pad68[0x80 - 0x68];
-  nuvec_s coll_pos; // 0x80
-  u8 pad8c[0x1dc - 0x8c];
-  f32 radius; // 0x1dc
-  u8 pad1e0[0x1fc - 0x1e0];
-  u32 flags1fc; // 0x1fc
-  u8 pad200[0x24c - 0x200];
-  u8 player_index; // 0x24c
-  u8 pad24d[0x988 - 0x24d];
-  f32 use_time;  // 0x988
-  f32 anim_time; // 0x98c
-  u8 pad990[0x9bc - 0x990];
-  GIZPANEL *panel; // 0x9bc
-  i32 f9c0;        // 0x9c0
-  i32 f9c4;        // 0x9c4
-  u8 pad9c8[0x9d0 - 0x9c8];
-  i16 context_animation; // 0x9d0
-  u8 pad9d2[0x9d9 - 0x9d2];
-  u8 f9d9; // 0x9d9
-  u8 pad9da;
-  signed char context; // 0x9db
-  u8 pad9dc[0x112c - 0x9dc];
-  GizPanelMovePad *pad; // 0x112c
-  u8 pad1130[0x11e4 - 0x1130];
-  f32 f11e4; // 0x11e4
-  u8 pad11e8[0x1240 - 0x11e8];
-  f32 panel_delay; // 0x1240
-  u8 pad1244[0x130c - 0x1244];
-  u32 flags130c; // 0x130c
-  u32 flags1310; // 0x1310
-  u8 pad1314[0x15b0 - 0x1314];
-  i16 character_id; // 0x15b0
 };
 
 // GLOBAL: LEGOBATMAN 0x00936c64

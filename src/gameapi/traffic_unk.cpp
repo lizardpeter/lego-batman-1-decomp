@@ -61,9 +61,14 @@ struct TRAFFICANIMSYS_s {
   i8 vehicle_count;             // 0x77e1
 };
 
-struct TRAFFICWORLD_s {
-  u8 pad0[0x140];
+struct TWorldView {
+  char pad0[0x104];
+  VARIPTR giz_buffer; // 0x104
+  VARIPTR buffer_end; // 0x108
+  char pad10c[0x140 - 0x10c];
   nugscn_s *current_gscn; // 0x140
+  char pad144[0x52f0 - 0x144];
+  TRAFFICANIMSYS_s *trafficanim_sys; // 0x52f0
 };
 
 // GLOBAL: LEGOBATMAN 0x00ad1c08
@@ -73,7 +78,7 @@ static TRAFFICANIM_s *parse_trafficanim;
 // GLOBAL: LEGOBATMAN 0x00ad1c10
 static TRAFFICANIM_s reference_trafficanim;
 // GLOBAL: LEGOBATMAN 0x00ad1d50
-static TRAFFICWORLD_s *parse_worldinfo;
+static TWorldView *parse_worldinfo;
 
 // FUNCTION: LEGOBATMAN 0x00658e60
 void TrafficAnim_yoffset(NUFPAR *parser) {
@@ -187,15 +192,6 @@ void Unk_InlineUser_traffic_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct TWorldView {
-  char pad0[0x104];
-  VARIPTR giz_buffer; // 0x104
-  VARIPTR buffer_end; // 0x108
-  char pad10c[0x140 - 0x10c];
-  nugscn_s *current_gscn; // 0x140
-  char pad144[0x52f0 - 0x144];
-  TRAFFICANIMSYS_s *trafficanim_sys; // 0x52f0
-};
 
 // FUNCTION: LEGOBATMAN 0x00659110
 void TrafficAnimSys_Configure(TWorldView *world, char *config) {
@@ -225,7 +221,7 @@ void TrafficAnimSys_Configure(TWorldView *world, char *config) {
   if (sys == NULL) {
     return;
   }
-  parse_worldinfo = (TRAFFICWORLD_s *)world;
+  parse_worldinfo = (TWorldView *)world;
   parse_trafficanimsys = sys;
   memset(&reference_trafficanim, 0, sizeof(reference_trafficanim));
   NuFParPushCom(parser, g_unk009674e8);

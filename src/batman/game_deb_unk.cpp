@@ -431,10 +431,6 @@ extern "C" i32 DebrisSingleCollisionCheckScaleYFlag(i32 key_index,
   return 0;
 }
 
-struct SphereCollEntry {
-  i32 key_index;
-  u32 flags;
-};
 struct DebCollEntry;
 DebCollEntry *spherecolldata;
 
@@ -443,11 +439,11 @@ i32 DebrisCollisionCheckScaleYFlag(NUVEC *position, f32 radius, f32 y_scale,
                                    u8 flags) {
   i32 i;
   for (i = 0; i < numspherecolldata; ++i) {
-    if ((((SphereCollEntry *)spherecolldata)[i].flags & flags) != 0 &&
+    if ((((DebCollEntry *)spherecolldata)[i].flags_4 & flags) != 0 &&
         DebrisSingleCollisionCheckScaleYFlag(
-            ((SphereCollEntry *)spherecolldata)[i].key_index, position, radius,
+            ((DebCollEntry *)spherecolldata)[i].key_index, position, radius,
             y_scale, flags) != 0) {
-      return ((SphereCollEntry *)spherecolldata)[i].key_index;
+      return ((DebCollEntry *)spherecolldata)[i].key_index;
     }
   }
   return -1;

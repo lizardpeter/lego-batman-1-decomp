@@ -687,26 +687,20 @@ i32 Unk_InlineUser_00606430(GameObject_s *v, i32 a, i32 b) {
   return FUN_00606430(v, a) + FUN_00606430(v, b);
 }
 
-struct PickView00606520 {
-  char pad0[0x50];
-  PickSub00606430 *p50;
-  char pad54[0x9d0 - 0x54];
-  i16 f9d0;
-};
 
 // FUNCTION: LEGOBATMAN 0x00606520
-static i32 FUN_00606520(PickView00606520 *v) {
+static i32 FUN_00606520(GameObject_s *v) {
   i32 cand[3];
   i32 n;
   i32 i;
   i32 *tbl;
-  if (v->f9d0 != -1 && v->p50->tbl[v->f9d0] != 0) {
-    tbl = v->p50->tbl;
+  if (v->s9d0 != -1 && v->p50_50__->tbl[v->s9d0] != 0) {
+    tbl = v->p50_50__->tbl;
     for (i = 0; i < 3; i++) {
-      if ((&g_unk00962eb0)[i] && v->f9d0 == *(&g_unk00962eb0)[i] &&
+      if ((&g_unk00962eb0)[i] && v->s9d0 == *(&g_unk00962eb0)[i] &&
           (&g_unk00962ebc)[i] && *(&g_unk00962ebc)[i] != -1 &&
           tbl[*(&g_unk00962ebc)[i]] != 0) {
-        v->f9d0 = *(&g_unk00962ebc)[i];
+        v->s9d0 = *(&g_unk00962ebc)[i];
         return 1;
       }
     }
@@ -714,22 +708,22 @@ static i32 FUN_00606520(PickView00606520 *v) {
   }
   n = 0;
   i32 a = *g_unk00962ebc;
-  if (a != -1 && v->p50->tbl[a] != 0) {
+  if (a != -1 && v->p50_50__->tbl[a] != 0) {
     cand[0] = a;
     n = 1;
   }
   i32 b = *g_unk00962ec0;
-  if (b != -1 && v->p50->tbl[b] != 0) {
+  if (b != -1 && v->p50_50__->tbl[b] != 0) {
     cand[n] = b;
     n++;
   }
   i32 c = *g_unk00962ec4;
-  if (c != -1 && v->p50->tbl[c] != 0) {
+  if (c != -1 && v->p50_50__->tbl[c] != 0) {
     cand[n] = c;
     n++;
   }
   if (n > 0) {
-    v->f9d0 = cand[qrand() / (0xffff / n + 1)];
+    v->s9d0 = cand[qrand() / (0xffff / n + 1)];
     return 1;
   }
   return 0;
@@ -842,7 +836,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
   case 5:
     if (o->p9bc_9bc && (o->p9bc_9bc->flagsa0 & 0x4000) &&
         (o->p9bc_9bc->flagsa0 & 0x800000)) {
-      if (!FUN_00606520((PickView00606520 *)o)) {
+      if (!FUN_00606520((GameObject_s *)o)) {
         o->s9d0 = g_unk00961a10;
       }
       o->f98c = 0.0f;
@@ -857,7 +851,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
   case 6:
     if (o->p9bc_9bc && (o->p9bc_9bc->flagsa0 & 0x4000) &&
         (o->p9bc_9bc->flagsa0 & 0x800000)) {
-      if (!FUN_00606520((PickView00606520 *)o)) {
+      if (!FUN_00606520((GameObject_s *)o)) {
         o->s9d0 = g_unk00961a10;
       }
       o->f98c = 0.0f;
@@ -871,7 +865,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
     break;
   case 4:
     if (o->p9bc_9bc && (o->p9bc_9bc->flags148 & 1) && (o->p9bc_9bc->flags21a & 4)) {
-      if (!FUN_00606520((PickView00606520 *)o)) {
+      if (!FUN_00606520((GameObject_s *)o)) {
         o->s9d0 = g_unk00961a10;
       }
       o->f98c = 0.0f;
@@ -889,7 +883,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
       if ((o->flags9e4 & 0x100) && g_unk00961a18 != -1 &&
           o->model->tab[g_unk00961a18] != 0) {
         o->s9d0 = g_unk00961a18;
-      } else if (!FUN_00606520((PickView00606520 *)o)) {
+      } else if (!FUN_00606520((GameObject_s *)o)) {
         o->s9d0 = g_unk00961a14;
       }
       o->f98c = 0.0f;
@@ -906,7 +900,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
       if ((o->flags9e4 & 0x100) && g_unk00961a18 != -1 &&
           o->model->tab[g_unk00961a18] != 0) {
         o->s9d0 = g_unk00961a18;
-      } else if (!FUN_00606520((PickView00606520 *)o)) {
+      } else if (!FUN_00606520((GameObject_s *)o)) {
         o->s9d0 = g_unk009619f4;
       }
       o->f98c = 0.0f;
@@ -942,7 +936,7 @@ static void FUN_00606640(GameObject_s *o, Unk606640Target *a,
     o->b9e1_9e1 = 1;
     break;
   }
-  if (!FUN_00606520((PickView00606520 *)o)) {
+  if (!FUN_00606520((GameObject_s *)o)) {
     o->s9d0 = g_unk009619f4;
   }
   o->f98c = 0.0f;

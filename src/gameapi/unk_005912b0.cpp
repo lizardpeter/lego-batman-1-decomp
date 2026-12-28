@@ -1095,10 +1095,12 @@ void Unk_InlineUser_unk_005912b0(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct Unk005912b0Link {
-  char pad0[8];
-  Unk005912b0Link *next;
-  Unk005912b0Link *prev;
+struct ChainNodeW {
+  u32 low : 31;
+  u32 hi : 1;
+  i32 val;
+  ChainNodeW *next;
+  ChainNodeW *prev;
 };
 i32 g_unk00a93ff8;
 
@@ -1235,10 +1237,10 @@ Unk005926a0Str::Unk005926a0Str(const Unk005926a0Str &o) {
 // FUNCTION: LEGOBATMAN 0x00592740
 void GMemPool::WalkChain() {
   if (enabled && g_unk00a93ff8) {
-    Unk005912b0Link *node = head_484;
+    ChainNodeW *node = head_484;
     while (node) {
       cur = node;
-      Unk005912b0Link *n = node->next;
+      ChainNodeW *n = node->next;
       while (n) {
         sub = n;
         n = n->next;
@@ -1303,13 +1305,6 @@ ParseNode::~ParseNode() { ((UnkList00591d20 *)&head)->Clear(); }
 
 // SYNTHETIC: LEGOBATMAN 0x00592840 ParseNode::`scalar deleting destructor'
 
-struct ChainNodeW {
-  u32 low : 31;
-  u32 hi : 1;
-  i32 val;
-  Unk005912b0Link *next;
-  Unk005912b0Link *prev;
-};
 
 // FUNCTION: LEGOBATMAN 0x00592930
 ParseNode *ParseNode::AddNode(ParseNodeSource *a) {
@@ -1630,9 +1625,9 @@ void GMemPool::Link(char *arg, u32 mask, i32 val, i32 set) {
     node->next = head_484;
     node->prev = 0;
     if (head_484) {
-      head_484->prev = (Unk005912b0Link *)node;
+      head_484->prev = (ChainNodeW *)node;
     }
-    head_484 = (Unk005912b0Link *)node;
+    head_484 = (ChainNodeW *)node;
     WalkChain();
   }
 }
@@ -1640,8 +1635,8 @@ void GMemPool::Link(char *arg, u32 mask, i32 val, i32 set) {
 // FUNCTION: LEGOBATMAN 0x00593020
 void GMemPool::Unlink(char *arg, i32 unused) {
   if (enabled) {
-    Unk005912b0Link *next = *(Unk005912b0Link **)(arg - 0x18);
-    Unk005912b0Link *node = (Unk005912b0Link *)(arg - 0x20);
+    ChainNodeW *next = *(ChainNodeW **)(arg - 0x18);
+    ChainNodeW *node = (ChainNodeW *)(arg - 0x20);
     if (next) {
       next->prev = node->prev;
     }

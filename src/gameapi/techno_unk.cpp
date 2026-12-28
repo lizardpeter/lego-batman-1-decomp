@@ -35,6 +35,7 @@
 #include "unk_005cf5c0_api.h"
 #include "utilities_unk_api.h"
 #include "gizobstacle_unk.h"
+#include "../batman/worldinfo_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x00961960
 i16 g_unk00961960 = -1;
@@ -143,10 +144,6 @@ i32 FUN_005a7d80(Unk5a7d80Obj *object) {
 }
 
 struct nuhspecial_s;
-struct TechnoWorldView {
-  char pad0[0x2b0c];
-  GIZMOSYS_s *gizmo_sys;
-};
 extern WORLDINFO_s *WORLD;
 
 // FUNCTION: LEGOBATMAN 0x005a7dd0
@@ -163,7 +160,7 @@ void *FUN_005a7dd0(char *obj) {
   case 2:
     return NuSpecialGetPos(*(nuhspecial_s **)(obj + 0xb8));
   case 3:
-    return GizmoGetPos(((TechnoWorldView *)WORLD)->gizmo_sys,
+    return GizmoGetPos(((WORLDINFO_s *)WORLD)->gizmoSys2b0c,
                        *(GIZMO **)(obj + 0xb8));
   }
   return 0;
@@ -578,7 +575,6 @@ static __declspec(noinline) Unk5a9830Inner *Unk5a9830(Unk5a9830Obj *o) {
 
 
 #include "../batman/leveldata_unk.h"
-#include "../batman/worldinfo_unk.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -1249,6 +1245,7 @@ void Grapples_Reset(void *world_ptr, void *unused, void *progress_ptr) {
 #include "../nu2api/numath/nuvec.h"
 #include "anim_unk.h"
 #include "gamepads_unk.h"
+#include "../batman/gamecamera_s.h"
 // FUNCTION: LEGOBATMAN 0x005aa2b0
 void MtxCalcCheapFaceY(f32 *m, f32 *pos) {
   f32 *vp = (f32 *)NuCameraGetViewportMtx();
@@ -1865,9 +1862,28 @@ void Unk_InlineUser_AddSub_005a8d80(f32 *v) {
 // Keeps the vector wrapper copies above alive.
 void Unk_InlineUser_VecWrap_005a8de0(f32 *v) { NuVec4NormInline(v, v + 4); }
 
-struct GrappleAngleObj {
-  u8 pad[0x20];
-  u16 angle; // 0x20
+struct GrappleMoveTarget {
+  char pad0[0x10];
+  nuvec_s position; // 0x10
+  u8 unk1c;
+  char pad1d;
+  u16 active : 1; // 0x1e
+  u16 flag2 : 1;
+  u16 swings : 1; // the player hangs from it and swings
+  u16 paired : 1; // two players hang from it
+  u16 angle;      // 0x20
+  u16 pitch;      // 0x22
+  char pad24[0x28 - 0x24];
+  f32 ground; // 0x28, 2000000.0 when there is none
+  char pad2c[0x30 - 0x2c];
+  nuvec_s look_at; // 0x30
+  char pad3c[0x40 - 0x3c];
+  f32 top; // 0x40
+  char pad44[0x4c - 0x44];
+  f32 unk4c;
+  char pad50[0x54 - 0x50];
+  i32 unk54;
+  f32 cooldown; // 0x58
 };
 
 i32 RotDiff(u16 current, u16 target);
@@ -1948,14 +1964,14 @@ f32 Unk5aba20::Calc() {
 }
 
 // FUNCTION: LEGOBATMAN 0x005abae0
-static u16 Grapple_QuantizeAngle(GrappleAngleObj *obj, u16 angle) {
+static u16 Grapple_QuantizeAngle(GrappleMoveTarget *obj, u16 angle) {
   if (abs(RotDiff(angle, (u16)(obj->angle + 0x4000))) <= 0x4000) {
     return obj->angle + 0x4000;
   }
   return obj->angle - 0x4000;
 }
 
-void Unk_InlineUser_Grapple_005abae0(GrappleAngleObj *obj, u16 angle,
+void Unk_InlineUser_Grapple_005abae0(GrappleMoveTarget *obj, u16 angle,
                                      u16 *out) {
   out[0] = Grapple_QuantizeAngle(obj, angle);
 }
@@ -1989,7 +2005,7 @@ struct Unk5abb10 {
   u8 pad6c[0x70 - 0x6c];
   f32 f70;
   u8 pad74[0x9bc - 0x74];
-  GrappleAngleObj *p9bc;
+  GrappleMoveTarget *p9bc;
   u8 pad9c0[0x9ca - 0x9c0];
   u16 s9ca;
   u8 pad9cc[0x112c - 0x9cc];
@@ -2325,29 +2341,6 @@ static void FUN_005ac110(TechnoView_005ac110 *t, u16 angle, i32 flag) {
   }
 }
 
-struct GrappleMoveTarget {
-  char pad0[0x10];
-  nuvec_s position; // 0x10
-  u8 unk1c;
-  char pad1d;
-  u16 active : 1; // 0x1e
-  u16 flag2 : 1;
-  u16 swings : 1; // the player hangs from it and swings
-  u16 paired : 1; // two players hang from it
-  u16 angle;      // 0x20
-  u16 pitch;      // 0x22
-  char pad24[0x28 - 0x24];
-  f32 ground; // 0x28, 2000000.0 when there is none
-  char pad2c[0x30 - 0x2c];
-  nuvec_s look_at; // 0x30
-  char pad3c[0x40 - 0x3c];
-  f32 top; // 0x40
-  char pad44[0x4c - 0x44];
-  f32 unk4c;
-  char pad50[0x54 - 0x50];
-  i32 unk54;
-  f32 cooldown; // 0x58
-};
 
 struct GrappleMovePad {
   char pad0[8];
@@ -2455,10 +2448,6 @@ struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
 struct GameObject_s;
 
-struct GrappleCameraView {
-  char pad0[0x11c];
-  nuvec_s position; // 0x11c
-};
 
 // GLOBAL: LEGOBATMAN 0x0095f624
 extern GAMECAMERA_s *GameCam;
@@ -2498,7 +2487,7 @@ extern "C" float NuAnimEndFrame(void *animation_data);
 void SetWeaponIn(GameObject_s *object);
 
 #define GRAPPLE_PACKET(obj) ((ANIMPACKET_s *)((char *)(obj) + 8))
-#define GRAPPLE_CAMERA ((GrappleCameraView *)GameCam)
+#define GRAPPLE_CAMERA ((GAMECAMERA_s *)GameCam)
 
 // FUNCTION: LEGOBATMAN 0x005ac180
 void Grapple_MoveObject(GrappleMoveObj *obj) {
@@ -2927,7 +2916,7 @@ void Grapple_MoveObject(GrappleMoveObj *obj) {
           }
           if (g_unk0095fc20 == 1) {
             heading =
-                Grapple_QuantizeAngle((GrappleAngleObj *)obj->target, heading);
+                Grapple_QuantizeAngle((GrappleMoveTarget *)obj->target, heading);
           }
           if (g_unk0095fc20 == 0) {
             difference = abs(RotDiff(heading, angle)) < 0x4000 ? 10 : -20;

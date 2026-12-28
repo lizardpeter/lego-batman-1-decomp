@@ -1755,13 +1755,13 @@ i32 Tag_UpdateHint(HINT_s *hint) {
   return 0;
 }
 
-struct Unk663e30Obj;
+struct GameObject_s;
 struct COLLECTID;
 struct GameObject_s;
 struct Unk006380a0Player;
 struct CamResetView;
 struct TIMER_s;
-int FUN_00664920(void *unused, Unk663e30Obj *o);
+int FUN_00664920(void *unused, GameObject_s *o);
 i32 Customiser_GetSlotState_00610300(i32 i);
 char *Tag_FindGameObject_TRANSFER(char *me);
 char *Tag_FindGameObject_HUBTOGGLE(char *src);
@@ -1857,7 +1857,7 @@ void Tag_Check(GameObject_s *object) {
   GameObject_s *to = NULL;
   i32 result;
 
-  if (FUN_00664920(WORLD, (Unk663e30Obj *)object) != 0) {
+  if (FUN_00664920(WORLD, (GameObject_s *)object) != 0) {
     return;
   }
   if (object->b9db == 0x72) {

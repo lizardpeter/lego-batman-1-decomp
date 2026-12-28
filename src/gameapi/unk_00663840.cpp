@@ -308,13 +308,9 @@ struct Unk663e30Ref {
   char pad0[0x34];
   Unk663e30Mid *mid;
 };
-struct Unk663e30Obj {
-  char pad0[0x24a];
-  unsigned short id;
-};
 
 // FUNCTION: LEGOBATMAN 0x00663e30
-Unk663db0Entry *RideObject_FindAvailable(Unk663e30Obj *obj, int flag) {
+Unk663db0Entry *RideObject_FindAvailable(GameObject_s *obj, int flag) {
   int i;
   for (i = 0; i < 4; i++) {
 #define E ((Unk663db0Entry *)lbl_00ad2198)[i]
@@ -646,7 +642,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
     nuvec_s dd;
     f32 d;
     Unk663db0Entry *e =
-        (Unk663db0Entry *)RideObject_FindAvailable((Unk663e30Obj *)obj, 1);
+        (Unk663db0Entry *)RideObject_FindAvailable((GameObject_s *)obj, 1);
     if ((obj->flags1fc & 0x80) == 0 || e == 0) {
       return;
     }
@@ -674,7 +670,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00664920
-int FUN_00664920(void *unused, Unk663e30Obj *o) {
+int FUN_00664920(void *unused, GameObject_s *o) {
   Unk664920Obj *obj = (Unk664920Obj *)o;
   f32 d;
   Unk663db0Entry *e = (Unk663db0Entry *)RideObject_FindAvailable(o, 1);

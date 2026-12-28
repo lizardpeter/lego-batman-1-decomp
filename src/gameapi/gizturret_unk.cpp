@@ -39,6 +39,7 @@
 #include "gameanim_unk.h"
 #include "bolt_unk.h"
 #include "gizturret_s.h"
+#include "bolttypekw_s.h"
 
 struct TurretCandidate;
 
@@ -605,12 +606,6 @@ struct BTWorld_s;
 struct BoltTypeKw_s;
 struct BoltObj_s;
 struct BOLT_s;
-struct TurretUpdateBoltType {
-  u8 pad0[0x10];
-  f32 speed; // 0x10
-  u8 pad14[0x3c - 0x14];
-  i32 spread; // 0x3c
-};
 
 BoltTypeKw_s *BoltType_FindByID(i32 id, BTWorld_s *world);
 f32 NuRandFloat(void);
@@ -661,8 +656,8 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
       if (turret->visible) {
         if (turret->active) {
           if (!turret->b5) {
-            TurretUpdateBoltType *bolt_type =
-                (TurretUpdateBoltType *)BoltType_FindByID(turret->b12d,
+            BoltTypeKw_s *bolt_type =
+                (BoltTypeKw_s *)BoltType_FindByID(turret->b12d,
                                                           (BTWorld_s *)context);
             TurretCandidate *autoaim_target = NULL;
             should_fire = 0;
@@ -984,14 +979,14 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
               }
               i32 scatter_pitch;
               i32 scatter_yaw;
-              if (bolt_type->spread != 0) {
+              if (bolt_type->rand_angle != 0) {
                 scatter_pitch =
-                    (i32)((f64)bolt_type->spread -
-                          (f64)bolt_type->spread * NuRandFloat() * 2.0) /
+                    (i32)((f64)bolt_type->rand_angle -
+                          (f64)bolt_type->rand_angle * NuRandFloat() * 2.0) /
                     2;
                 scatter_yaw =
-                    (i32)((f64)bolt_type->spread -
-                          (f64)bolt_type->spread * NuRandFloat() * 2.0);
+                    (i32)((f64)bolt_type->rand_angle -
+                          (f64)bolt_type->rand_angle * NuRandFloat() * 2.0);
               } else {
                 scatter_pitch = 0;
                 scatter_yaw = 0;
@@ -1016,7 +1011,7 @@ void GizTurrets_Update(void *context, void *system_ptr, f32 frame_time) {
                   NuMtxPreRotateX(&direction_matrix, turret->pitch);
                 }
                 NuMtxPreRotateY(&direction_matrix, 0x8000);
-                if (bolt_type->spread != 0) {
+                if (bolt_type->rand_angle != 0) {
                   NuMtxPreRotateX(&direction_matrix, scatter_pitch);
                   NuMtxPreRotateY(&direction_matrix, scatter_yaw);
                 }
@@ -1573,16 +1568,6 @@ struct TurretTargetSet {
   i32 pad8;
   GIZMO *gizmos; // 0x0c
 };
-struct TurretTargetBoltType {
-  u8 pad0[0x58];
-  unsigned __int64 flags; // 0x58
-  u8 pad60[0x64 - 0x60];
-  f32 near_distance; // 0x64
-  f32 mid_distance;  // 0x68
-  u16 near_angle;    // 0x6c
-  u16 mid_angle;     // 0x6e
-  u16 far_angle;     // 0x70
-};
 struct TurretTargetObject {
   u8 pad0[0x1150];
   GIZMO *collision_target; // 0x1150
@@ -1622,10 +1607,6 @@ struct BoltHitBolt {
   u8 pad104[0x120 - 0x104];
   nuvec_s normal; // 0x120
 };
-struct BoltHitBoltType {
-  u8 pad0[0x3a];
-  u8 damage; // 0x3a
-};
 struct bolt_s;
 void GameCam_HitJudder(void);
 
@@ -1645,7 +1626,7 @@ i32 GizTurrets_BoltHitPlat(void *world, void *system_ptr, BOLT_s *bolt_in,
       for (Unk661d60Obj *object = set->objects; object != 0;
            object = object->next) {
         if (*(u16 *)(object->data + 2) == bolt->platform_id) {
-          BoltHitBoltType *type = (BoltHitBoltType *)BoltType_FindByID(
+          BoltTypeKw_s *type = (BoltTypeKw_s *)BoltType_FindByID(
               bolt->type_id, (BTWorld_s *)world);
           i32 damage;
           if (turret->flags108 & 0x100000) {
@@ -1690,8 +1671,8 @@ GIZMO *GizTurrets_GetBestBoltTarget(TurretTargetSet *set, f32 *output_distance,
                                     nuvec_s *direction, f32 radius,
                                     f32 range_squared, i32 directional,
                                     i32 planar, i32 bolt_id) {
-  TurretTargetBoltType *type =
-      (TurretTargetBoltType *)BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
+  BoltTypeKw_s *type =
+      (BoltTypeKw_s *)BoltType_FindByID(bolt_id, (BTWorld_s *)WORLD);
   nuvec_s *previous_position = 0;
   nuvec_s *best_position = 0;
   GIZMO *gizmo;
@@ -1754,12 +1735,12 @@ GIZMO *GizTurrets_GetBestBoltTarget(TurretTargetSet *set, f32 *output_distance,
       }
       NuVecNorm(&delta, &delta);
       dot = NuVecDot(&delta, &direction_copy);
-      if (distance < type->near_distance && directional != 0) {
-        target_angle = type->near_angle;
-      } else if (type->mid_distance > distance) {
-        target_angle = type->mid_angle;
+      if (distance < type->target_dist_near && directional != 0) {
+        target_angle = type->target_deg_near;
+      } else if (type->target_dist_mid > distance) {
+        target_angle = type->target_deg_mid;
       } else {
-        target_angle = type->far_angle;
+        target_angle = type->target_deg_far;
       }
       if (!(dot > NuSinApprox(target_angle + 0x4000)) ||
           !(distance < best_distance)) {
@@ -1883,7 +1864,7 @@ i32 GizTurrets_BoltHit(void *world, GIZTURRETSYS_s *system,
     } else {
       damage = 1;
       if (bolt != 0) {
-        damage = ((BoltHitBoltType *)BoltType_FindByID(bolt->type_id,
+        damage = ((BoltTypeKw_s *)BoltType_FindByID(bolt->type_id,
                                                        (BTWorld_s *)WORLD))
                      ->damage;
         if (Cheats_CheckFlags(2) && (bolt->flags & 3)) {
