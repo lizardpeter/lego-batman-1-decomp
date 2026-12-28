@@ -13,14 +13,19 @@ struct TurretResetObjData;
 struct TurretResetObjData;
 typedef struct GAMEANIMOBJ_s {
   struct GAMEANIMOBJ_s *next; // 0x0
-  nuhspecial_s special; // 0x4
   union {
-    nuinstanim_s *instance_anim; // 0x10
-    struct OBSTACLEANIM_s *anim; // 0x10
+    struct {
+      nuhspecial_s special; // 0x4
+      union {
+        nuinstanim_s *instance_anim; // 0x10
+        struct OBSTACLEANIM_s *anim; // 0x10
+      };
+      void *animation; // 0x14
+      f32 start_frame; // 0x18
+      f32 end_frame; // 0x1c
+    };
+    char special_4[0x1c]; // 0x4
   };
-  void *animation; // 0x14
-  f32 start_frame; // 0x18
-  f32 end_frame; // 0x1c
   union {
     u16 serialized_flags; // 0x20, as the .giz file has them
     u8 flags20; // 0x20
@@ -62,7 +67,7 @@ typedef struct GAMEANIMSYS_s {
 struct GAMEANIMOBJ_s;
 struct GAMEANIMOBJ_s;
 struct GAMEANIMOBJ_s;
-struct Unk663930Elem;
+struct GAMEANIMOBJ_s;
 typedef struct GAMEANIMSET_s {
   NULISTLNK links; // 0x0
   u8 object_count; // 0x8
@@ -87,6 +92,6 @@ typedef struct GAMEANIMSET_s {
   GAMEANIMSYS *system; // 0x20
   union {
     GAMEANIMOBJ *objects; // 0x24
-    Unk663930Elem *elems; // 0x24
+    GAMEANIMOBJ_s *elems; // 0x24
   };
 } GAMEANIMSET;

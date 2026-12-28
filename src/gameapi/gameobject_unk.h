@@ -411,7 +411,7 @@ struct IsAliveAIUnk_s;
 struct bolt_s;
 struct CHARACTERDATA_s;
 struct IconDrawName;
-struct Unk4d1100Part;
+struct Unk4c6fa0Tgt;
 struct Unk4d1100Push;
 union Unk4d1100Attached;
 struct CHARACTERDATA_s;
@@ -1733,7 +1733,7 @@ struct GameObject_s {
       u8 pad_1130_[0x1138 - 0x1130];
       void *incoming_part; // 0x1138
       void *blocked_part; // 0x113c
-      Unk4d1100Part *force_part; // 0x1140
+      Unk4c6fa0Tgt *force_part; // 0x1140
       u8 pad_1144[0x1148 - 0x1144];
       char *p1148; // 0x1148
       TORPEDOPACKET_s *anim_114c; // 0x114c
@@ -1767,8 +1767,8 @@ struct GameObject_s {
       u8 pad_c08[0x112c - 0xc08];
       void *f_112c; // 0x112c
       u8 pad_1130__[0x1138 - 0x1130];
-      Unk4d1100Part *incoming_part_1138; // 0x1138
-      Unk4d1100Part *blocked_part_113c; // 0x113c
+      Unk4c6fa0Tgt *incoming_part_1138; // 0x1138
+      Unk4c6fa0Tgt *blocked_part_113c; // 0x113c
       Unk4c6fa0Tgt *p1140; // 0x1140
       u8 pad_1144_[0x114c - 0x1144];
       void *f114c_114c; // 0x114c

@@ -56,12 +56,6 @@ void FUN_00663910(void) { memset(lbl_00ad2198, 0, 0xe0); }
 struct nuhspecial_s;
 int NuStrCmp(const char *a, const char *b);
 
-struct Unk663930Elem {
-  char pad0[4];
-  char special[0x1c]; // 0x04
-  u16 flags;          // 0x20
-  char pad22[6];
-};
 
 // FUNCTION: LEGOBATMAN 0x00663930
 void Unk_00663930(GIZOBSTACLE_s *key, GIZOBSTACLE_s *other, const char *name,
@@ -74,7 +68,7 @@ void Unk_00663930(GIZOBSTACLE_s *key, GIZOBSTACLE_s *other, const char *name,
       if (other != 0) {
         T[i].other = other;
         for (i32 j = 0; j < T[i].other->scene->object_count; j++)
-          T[i].other->scene->elems[j].flags |= 8;
+          T[i].other->scene->elems[j].serialized_flags |= 8;
       }
       T[i].b24 = 1;
       T[i].b25 = 0;
@@ -88,17 +82,17 @@ void Unk_00663930(GIZOBSTACLE_s *key, GIZOBSTACLE_s *other, const char *name,
       GAMEANIMSET_s *scene = T[i].key_0->scene;
       if (NuStrCmp(name, "") != 0) {
         for (i32 j = 0; j < scene->object_count; j++) {
-          if (NuSpecialExistsFn((nuhspecial_s *)scene->elems[j].special) &&
+          if (NuSpecialExistsFn((nuhspecial_s *)scene->elems[j].special_4) &&
               NuStrCmp(
-                  NuSpecialGetName((nuhspecial_s *)scene->elems[j].special),
+                  NuSpecialGetName((nuhspecial_s *)scene->elems[j].special_4),
                   name) == 0) {
-            T[i].special_14 = scene->elems[j].special;
+            T[i].special_14 = scene->elems[j].special_4;
             break;
           }
         }
       }
       if (T[i].special_14 == 0)
-        T[i].special_14 = scene->elems[0].special;
+        T[i].special_14 = scene->elems[0].special_4;
       return;
     }
   }

@@ -202,7 +202,7 @@ struct CHARACTERMODEL_s;
 struct bolt_s;
 struct CHARACTERDATA_s;
 struct IconDrawName;
-struct Unk4d1100Part;
+struct Unk4c6fa0Tgt;
 struct Unk4d1100Push;
 struct nuvec_s;
 union Unk4d1100Attached;
@@ -7232,10 +7232,19 @@ void ForceLightning_Origin(GameObject_s *obj_, nuvec_s *out_, nuvec_s *p_) {
 
 extern f32 ForceThrowGravity;
 struct Unk4c6fa0Tgt {
-  char pad0[0xe8];
-  f32 fe8;
-  char padec[0x216 - 0xec];
-  u8 b216;
+  union {
+    char pad0[0xe8]; // 0x0
+    struct {
+      u8 pad_0[0x30 - 0x0];
+      nuvec_s position; // 0x30
+    };
+  };
+  f32 fe8; // 0xe8
+  u8 pad_ec[0x148 - 0xec];
+  u8 active; // 0x148, 1 = in use
+  u8 pad_149[0x216 - 0x149];
+  u8 b216; // 0x216
+  u8 pad_217[0x218 - 0x217];
 };
 
 // FUNCTION: LEGOBATMAN 0x004c6fa0
@@ -11407,12 +11416,6 @@ union Unk4d1100Attached {
     u8 pade2[0xe8 - 0xe2];
     u8 flagse8; // 0xe8
   } zipup;
-};
-struct Unk4d1100Part {
-  u8 pad00[0x30];
-  nuvec_s position; // 0x30
-  u8 pad3c[0x148 - 0x3c];
-  u8 active; // 0x148, 1 = in use
 };
 struct Unk4d1100Push {
   void *surface; // 0x00
