@@ -214,7 +214,10 @@ struct CharacterConfig {
   union {
     char pad0[0xc0]; // 0x0
     struct {
-      u8 pad_0[0xb8 - 0x0];
+      u8 pad_0[0xac - 0x0];
+      f32 f_ac; // 0xac
+      f32 f_b0; // 0xb0
+      u8 pad_b4[0xb8 - 0xb4];
       f32 f_b8; // 0xb8
     };
   };
@@ -231,7 +234,9 @@ struct CharacterConfig {
   u8 pad_140[0x144 - 0x140];
   u32 flags_144; // 0x144
   u32 flags_148; // 0x148
-  u8 pad_14c[0x22b - 0x14c];
+  u8 pad_14c[0x14f - 0x14c];
+  u8 f_14f; // 0x14f
+  u8 pad_150[0x22b - 0x150];
   u8 hover_fall_mode; // 0x22b
 };
 

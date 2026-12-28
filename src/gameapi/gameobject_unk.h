@@ -82,7 +82,10 @@ struct Unk_GameObject54_24 {
   u8 b1dc[1]; // 0x1dc
   u8 pad_1dd[0x1f0 - 0x1dd];
   char f_1f0; // 0x1f0
-  u8 pad_1f1[0x213 - 0x1f1];
+  u8 pad_1f1[0x208 - 0x1f1];
+  i8 f_208; // 0x208
+  i8 f_209; // 0x209
+  u8 pad_20a[0x213 - 0x20a];
   i8 collision_locator; // 0x213, GameObjectDimensions: -1 = none
   i8 f_214; // 0x214
   i8 model_origin_locator; // 0x215, GameObjectOrigin: -1 = none (saga model_origin_joint)
