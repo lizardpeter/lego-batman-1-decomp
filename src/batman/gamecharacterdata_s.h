@@ -46,7 +46,9 @@ typedef struct GAMECHARACTERDATA_s {
   i16 s1c8; // 0x1c8
   u8 pad_1ca[0x1da - 0x1ca];
   u8 blob_shadow_alpha; // 0x1da
-  u8 pad_1db[0x214 - 0x1db];
+  u8 pad_1db[0x1f4 - 0x1db];
+  i8 blade_colour[4]; // 0x1f4
+  u8 pad_1f8[0x214 - 0x1f8];
   i8 head_locator; // 0x214
   u8 pad_215[0x216 - 0x215];
   i8 thingy_locator; // 0x216

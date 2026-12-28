@@ -3715,13 +3715,6 @@ struct AISysPathSys_s {
 };
 
 
-struct GFPPacket {
-  u8 pad0[0xd0];
-  u8 *owner;
-  u8 pad1[0x13f - 0xd4];
-  u8 goal_speed[0x45];
-  f32 param;
-};
 struct GFPPad {
   u8 pad0[4];
   u32 b4;
@@ -3736,7 +3729,7 @@ extern f32 party_follow_offsets[];
 void FollowAPIObject(APIOBJECT_s *api, void *target_, u8 flags,
                      f32 movement_parameter);
 
-#define packet ((GFPPacket *)packet_)
+#define packet ((AIPACKET_s *)packet_)
 #define processor ((AISCRIPTPROCESS_s *)processor_)
 
 // FUNCTION: LEGOBATMAN 0x00468ea0
@@ -3745,12 +3738,12 @@ i32 Action_GameFollowPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor_,
                             i32 first_time, f32 elapsed) {
   u8 *object;
   i32 index;
-  if (packet == NULL || packet->owner == NULL ||
-      *(u8 **)packet->owner == NULL || sys == NULL ||
+  if (packet == NULL || packet->owner_d0 == NULL ||
+      *(u8 **)packet->owner_d0 == NULL || sys == NULL ||
       *(void **)&sys->player_1 == NULL) {
     return 1;
   }
-  object = *(u8 **)packet->owner;
+  object = *(u8 **)packet->owner_d0;
   if (first_time != 0) {
     for (index = 0; index < count; index++) {
       if (AIActionParseSpeedFn != NULL &&
@@ -3765,9 +3758,9 @@ i32 Action_GameFollowPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor_,
         processor->action_data_2 = 1;
       } else if (NuStrICmp(params[index], "nearest") == 0) {
         if (player != NULL && player2 != NULL) {
-          f32 distance = NuVecDist(&((APIOBJECT_s *)packet->owner)->position,
+          f32 distance = NuVecDist(&((APIOBJECT_s *)packet->owner_d0)->position,
                                    &player->position, NULL);
-          if (distance <= NuVecDist(&((APIOBJECT_s *)packet->owner)->position,
+          if (distance <= NuVecDist(&((APIOBJECT_s *)packet->owner_d0)->position,
                                     &player2->position, NULL)) {
             processor->action_data_3 = player;
           } else {
@@ -3776,29 +3769,29 @@ i32 Action_GameFollowPlayer(AISYS_s *sys, AISCRIPTPROCESS_s *processor_,
         } else {
           processor->action_data_3 = player;
         }
-      } else if (packet->param == 0.0f) {
-        packet->param = AIParamToFloat(processor_, params[index]);
+      } else if (packet->movement_instruction_parameter == 0.0f) {
+        packet->movement_instruction_parameter = AIParamToFloat(processor_, params[index]);
       }
     }
   }
   if ((processor->action_data_3 != NULL ? processor->action_data_3 : (void *)player) == NULL) {
     return 0;
   }
-  if ((i8)packet->owner[0x24c] != -1 && drop_back_in_timer > 0.0f) {
-    FollowAPIObject((APIOBJECT_s *)packet->owner, player, processor->hold_special_button,
+  if ((i8)packet->owner_d0[0x24c] != -1 && drop_back_in_timer > 0.0f) {
+    FollowAPIObject((APIOBJECT_s *)packet->owner_d0, player, processor->hold_special_button,
                     0.01f);
-  } else if ((i8)packet->owner[0x24c] != -1) {
+  } else if ((i8)packet->owner_d0[0x24c] != -1) {
     f32 distance =
-        party_follow_offsets[(i8)packet->owner[0x24c]] + packet->param;
-    FollowAPIObject((APIOBJECT_s *)packet->owner, player, processor->hold_special_button,
+        party_follow_offsets[(i8)packet->owner_d0[0x24c]] + packet->movement_instruction_parameter;
+    FollowAPIObject((APIOBJECT_s *)packet->owner_d0, player, processor->hold_special_button,
                     distance);
   } else if (*(f32 *)(object + 0x135c) > 0.0f) {
-    f32 distance = packet->param + 0.5;
-    FollowAPIObject((APIOBJECT_s *)packet->owner, player, processor->hold_special_button,
+    f32 distance = packet->movement_instruction_parameter + 0.5;
+    FollowAPIObject((APIOBJECT_s *)packet->owner_d0, player, processor->hold_special_button,
                     distance);
   } else {
-    FollowAPIObject((APIOBJECT_s *)packet->owner, player, processor->hold_special_button,
-                    packet->param);
+    FollowAPIObject((APIOBJECT_s *)packet->owner_d0, player, processor->hold_special_button,
+                    packet->movement_instruction_parameter);
   }
   if (processor->action_data_2 != 0) {
     ((GFPPad *)((GFPObj *)object)->pad)->b8 |= ((u32)GAMEPAD_SPECIAL);
@@ -5616,7 +5609,7 @@ i32 Action_LetGoOfBalloon(AISYS_s *sys, AISCRIPTPROCESS_s *process,
                           AIPACKET_s *packet, char **args, int argc, int flags,
                           f32 time) {
   if (packet != 0 && packet->owner != 0)
-    LetGoOfBalloon((Unk4c0de0Obj *)packet->owner->obj);
+    LetGoOfBalloon((GameObject_s *)packet->owner->obj);
   return 1;
 }
 

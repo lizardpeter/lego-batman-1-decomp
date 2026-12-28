@@ -19,26 +19,31 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "gameliball_vars.h"
 
-typedef struct SOUNDINFO_00558580 {
+typedef struct SOUNDINFO_00558c20 {
   union {
-    char pad0[4]; // 0x0
+    char pad0[0x14]; // 0x0
     char *sfx_name; // 0x0
-  };
-  union {
     struct {
-      i32 sfx_id : 15; // 0x4:0
+      u8 pad_0[0x4 - 0x0];
+      u32 f_4[3]; // 0x4
+      i16 next; // 0x10
+      u16 f12; // 0x12
     };
-    u32 f_4[3]; // 0x4
-    u32 flags; // 0x4
     struct {
-      u8 pad_4[0x8 - 0x4];
+      u8 pad_0_[0x4 - 0x0];
+      u32 flags; // 0x4
       i32 f08; // 0x8
       u8 f0c; // 0xc
     };
+    struct {
+      u8 pad_0__[0x4 - 0x0];
+      i32 sfx_id : 15; // 0x4:0
+    };
   };
-  i16 next; // 0x10
-  u16 f12; // 0x12
-  u16 f14; // 0x14
+  union {
+    i16 group; // 0x14
+    u16 f14; // 0x14
+  };
   u16 f16; // 0x16
   f32 f18; // 0x18
   f32 f1c; // 0x1c
@@ -50,16 +55,11 @@ typedef struct SOUNDINFO_00558580 {
   f32 f34; // 0x34
   f32 f38; // 0x38
   const char *f3c; // 0x3c
-} SOUNDINFO_00558580;
+} SOUNDINFO_00558c20;
 // GLOBAL: LEGOBATMAN 0x00a0f7e4
 extern "C" {
-SOUNDINFO_00558580 *g_soundInfo;
+SOUNDINFO_00558c20 *g_soundInfo;
 }
-typedef struct SOUNDINFO_00558c20 {
-  char pad0[0x14];
-  i16 group;
-  char pad1[0x2a];
-} SOUNDINFO_00558c20;
 
 // FUNCTION: LEGOBATMAN 0x00557fc0
 static void NuMtxCopyInline(f32 *dst, f32 *src);
@@ -284,7 +284,7 @@ void SetSfxBitOnByIndex(i32 index) {
   i32 sfx_id;
   i32 word;
   if (index >= 0 && g_soundInfo != 0) {
-    sfx_id = ((SOUNDINFO_00558580 *)g_soundInfo)[index].sfx_id;
+    sfx_id = ((SOUNDINFO_00558c20 *)g_soundInfo)[index].sfx_id;
     if ((u32)sfx_id <= 0x63f) {
       word = sfx_id / 16;
       if (word < 100) {
@@ -298,14 +298,14 @@ void SetSfxBitOnByIndex(i32 index) {
 // FUNCTION: LEGOBATMAN 0x005585d0
 void SetSfxBit_Off(i32 index) {
   if (index >= 0 && g_soundInfo != 0) {
-    SetSfxBit_OffEx(((SOUNDINFO_00558580 *)g_soundInfo)[index].sfx_id);
+    SetSfxBit_OffEx(((SOUNDINFO_00558c20 *)g_soundInfo)[index].sfx_id);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00558630
 i32 SfxBit(i32 index) {
   if (index >= 0 && g_soundInfo != 0) {
-    return SfxBitEx(((SOUNDINFO_00558580 *)g_soundInfo)[index].sfx_id);
+    return SfxBitEx(((SOUNDINFO_00558c20 *)g_soundInfo)[index].sfx_id);
   }
   return 0;
 }
@@ -354,7 +354,7 @@ i32 SfxBitTabEx(const u16 *bits, i32 sfx_id) {
 // FUNCTION: LEGOBATMAN 0x00558720
 void SetSfxBitTab_On(u16 *bits, i32 index) {
   if (index >= 0 && g_soundInfo != 0) {
-    SetSfxBitTab_OnEx(bits, ((SOUNDINFO_00558580 *)g_soundInfo)[index].sfx_id);
+    SetSfxBitTab_OnEx(bits, ((SOUNDINFO_00558c20 *)g_soundInfo)[index].sfx_id);
   }
 }
 
@@ -362,14 +362,14 @@ void SetSfxBitTab_On(u16 *bits, i32 index) {
 // FUNCTION: LEGOBATMAN 0x00558770
 void SetSfxBitTab_Off(u16 *bits, i32 index) {
   if (index >= 0 && g_soundInfo != 0) {
-    SetSfxBitTab_OffEx(bits, ((SOUNDINFO_00558580 *)g_soundInfo)[index].sfx_id);
+    SetSfxBitTab_OffEx(bits, ((SOUNDINFO_00558c20 *)g_soundInfo)[index].sfx_id);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x005587d0
 i32 SfxBitTab(const u16 *bits, i32 index) {
   if (index >= 0 && g_soundInfo != 0) {
-    return SfxBitTabEx(bits, ((SOUNDINFO_00558580 *)g_soundInfo)[index].sfx_id);
+    return SfxBitTabEx(bits, ((SOUNDINFO_00558c20 *)g_soundInfo)[index].sfx_id);
   }
   return 0;
 }
@@ -655,7 +655,7 @@ void GroupBuffer_RemoveGroup(i32 group_id) {
 i32 GetSfxId(const char *name) {
   if (name == 0)
     return -1;
-  SOUNDINFO_00558580 *info = g_soundInfo;
+  SOUNDINFO_00558c20 *info = g_soundInfo;
   if (info == 0)
     return -1;
   i16 *map = g_soundMap;
@@ -678,6 +678,7 @@ i32 GetSfxId(const char *name) {
 
 #include "../nu2api/nufile/nufpar.h"
 #include "../nu2api/numath/nuvec.h"
+#include "sfxplayinfo.h"
 
 void PlaySfxByIdEx(i32 sfx_id, nuvec_s *position, f32 volume, f32 pitch);
 
@@ -758,39 +759,6 @@ i32 IsSfxLooping(i32 id) {
   return (g_soundInfo[id].f_4[0] >> 15) & 1;
 }
 
-struct SfxPlayInfo {
-  char *name; // 0x00
-  union {
-    u32 sample_flags;
-    struct {
-      i32 index : 15;
-      u32 loop : 1;
-      u32 seq : 1;
-      u32 global : 1;
-      u32 disabled : 1;
-      u32 comment : 1;
-      u32 dirty : 1;
-      u32 revertable : 1;
-      u32 nofade : 1;
-    };
-  }; // 0x04
-  i32 pitch;   // 0x08
-  i8 priority; // 0x0c
-  u8 pad0d[5];
-  i16 volume; // 0x12
-  i16 group;  // 0x14
-  u16 pad16;
-  f32 pan;             // 0x18
-  f32 pitch_rnd;       // 0x1c
-  f32 volume_rnd;      // 0x20
-  f32 falloff_near;    // 0x24
-  f32 falloff_far;     // 0x28
-  f32 buzz_timer;      // 0x2c
-  i32 rumble_strength; // 0x30
-  f32 rumble_sustain;  // 0x34
-  f32 rumble_release;  // 0x38
-  u8 pad3c[4];
-};
 
 struct SfxListenerView {
   u8 pad0[0x20];
@@ -1044,7 +1012,7 @@ void PlaySfxAndSetVolumeAndPitch(char *name, NUVEC *position, f32 volume,
 
 
 // GLOBAL: LEGOBATMAN 0x009f7a34
-SOUNDINFO_00558580 *g_soundInfoDefaults;
+SOUNDINFO_00558c20 *g_soundInfoDefaults;
 // GLOBAL: LEGOBATMAN 0x009f7a38
 NUVEC edanim_cam_pos;
 i32 edanim_next_param;
@@ -1057,7 +1025,7 @@ void SfxResetEntry(i32 id) {
   if (g_soundInfo == 0) {
     return;
   }
-#define SFXE ((SOUNDINFO_00558580 *)g_soundInfo)[id]
+#define SFXE ((SOUNDINFO_00558c20 *)g_soundInfo)[id]
   SFXE.flags |= 0x7fff;
   SFXE.sfx_name = g_soundNames + g_soundNameIndex * 32;
   SFXE.f08 = 0x5622;
@@ -1136,7 +1104,7 @@ void fnAudioSample(NUFPAR *fpar) {
   if (g_soundInfo == 0) {
     return;
   }
-#define SFXE ((SOUNDINFO_00558580 *)g_soundInfo)[g_soundNameIndex]
+#define SFXE ((SOUNDINFO_00558c20 *)g_soundInfo)[g_soundNameIndex]
   SfxResetEntry(g_soundNameIndex);
   while (NuFParGetWord(fpar) != 0) {
     if (NuStrICmp(fpar->word_buf, "disable") == 0) {
@@ -1487,12 +1455,12 @@ void InitSfx(VARIPTR *cursor, VARIPTR end, const char *file) {
   g_sfxFileInfo = (SFX_FILE_INFO *)((cursor->addr + 3) & ~3u);
   cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(SFX_FILE_INFO);
   memset(g_sfxFileInfo, 0, 1600 * sizeof(SFX_FILE_INFO));
-  g_soundInfo = (SOUNDINFO_00558580 *)((cursor->addr + 3) & ~3u);
-  cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(SOUNDINFO_00558580);
-  memset(g_soundInfo, 0, 1600 * sizeof(SOUNDINFO_00558580));
-  g_soundInfoDefaults = (SOUNDINFO_00558580 *)((cursor->addr + 3) & ~3u);
-  cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(SOUNDINFO_00558580);
-  memset(g_soundInfoDefaults, 0, 1600 * sizeof(SOUNDINFO_00558580));
+  g_soundInfo = (SOUNDINFO_00558c20 *)((cursor->addr + 3) & ~3u);
+  cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(SOUNDINFO_00558c20);
+  memset(g_soundInfo, 0, 1600 * sizeof(SOUNDINFO_00558c20));
+  g_soundInfoDefaults = (SOUNDINFO_00558c20 *)((cursor->addr + 3) & ~3u);
+  cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(SOUNDINFO_00558c20);
+  memset(g_soundInfoDefaults, 0, 1600 * sizeof(SOUNDINFO_00558c20));
   CRC_Init(cursor, end);
   for (i = 0; i < 256; ++i) {
     g_soundMap[i] = -1;

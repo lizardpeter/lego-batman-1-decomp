@@ -746,6 +746,7 @@ struct AIPACKET_s {                // size 0x29c
     nuvec_s pos;
   } *inner; // 0xd0
     Unk6ad660Inner *inner_d0; // 0xd0
+    u8 *owner_d0; // 0xd0
   };
   APIOBJECT_s *nearest_opponent; // 0xd4
   f32 f_d8; // 0xd8
@@ -771,52 +772,60 @@ struct AIPACKET_s {                // size 0x29c
   u8 creature_index; // 0x138, into AISYS_s::creatures
   u8 path_update_flag; // 0x139
   u16 available_routes; // 0x13a
-  u8 current_route; // 0x13c
-  u8 next_route; // 0x13d
-  u8 pad_13e[0x13f - 0x13e];
-  u8 goal_speed_mode; // 0x13f
-  u8 pad_140[0x142 - 0x140];
-  u8 b142; // 0x142
-  u8 b143; // 0x143
-  AIGROUP_s *group; // 0x144
-  u8 group_member_index; // 0x148
-  u8 group_column; // 0x149
-  u8 group_row; // 0x14a
-  u8 movement_target_direction; // 0x14b
-  nuvec_s terrain_origin; // 0x14c, Action_SetLocator nearest origin
   union {
     struct {
+      u8 current_route; // 0x13c
+      u8 next_route; // 0x13d
+      u8 pad_13e[0x13f - 0x13e];
+      u8 goal_speed_mode; // 0x13f
+      u8 pad_140[0x142 - 0x140];
+      u8 b142; // 0x142
+      u8 b143; // 0x143
+      AIGROUP_s *group; // 0x144
+      u8 group_member_index; // 0x148
+      u8 group_column; // 0x149
+      u8 group_row; // 0x14a
+      u8 movement_target_direction; // 0x14b
+      nuvec_s terrain_origin; // 0x14c, Action_SetLocator nearest origin
       union {
-        AIPATHINFO path_info; // 0x158
-        Unk6ac2b0Node *ctx; // 0x158
-        BugRouteGraph6ac580 *graph; // 0x158
         struct {
-          u8 pad_158[0x15c - 0x158];
-          Unk6addf0Sel *pair; // 0x15c
-        };
-        struct {
+          union {
+            AIPATHINFO path_info; // 0x158
+            Unk6ac2b0Node *ctx; // 0x158
+            BugRouteGraph6ac580 *graph; // 0x158
+            struct {
+              u8 pad_158[0x15c - 0x158];
+              Unk6addf0Sel *pair; // 0x15c
+            };
+            struct {
     AIRoutePathView *path;
     AIPATHCNX_s *connection;
   } path_info_158; // 0x158
+            struct {
+              u8 pad_158_[0x15c - 0x158];
+              int a15c; // 0x15c
+            };
+          };
+          nuvec_s last_path_position; // 0x174, AIMoveInstruction target
+          AIPATHNODE_s *goal_path_node; // 0x180
+          f32 movement_instruction_parameter; // 0x184
+          void *path_target; // 0x188
+          AIPATHCNX_s *movement_target; // 0x18c
+          f32 antinode_timer; // 0x190
+          AIPATHCNX_s *intersection_connection; // 0x194
+          AIPATHCNX_s *intersection_target_connection; // 0x198
+          nuvec_s right_diversion; // 0x19c
+          nuvec_s left_diversion; // 0x1a8
+        };
+        char b158[0x1b8 - 0x158]; // 0x158
         struct {
-          u8 pad_158_[0x15c - 0x158];
-          int a15c; // 0x15c
+          Unk6ac4a0Ctx *ctx_158; // 0x158
         };
       };
-      nuvec_s last_path_position; // 0x174, AIMoveInstruction target
-      AIPATHNODE_s *goal_path_node; // 0x180
-      f32 movement_instruction_parameter; // 0x184
-      void *path_target; // 0x188
-      AIPATHCNX_s *movement_target; // 0x18c
-      f32 antinode_timer; // 0x190
-      AIPATHCNX_s *intersection_connection; // 0x194
-      AIPATHCNX_s *intersection_target_connection; // 0x198
-      nuvec_s right_diversion; // 0x19c
-      nuvec_s left_diversion; // 0x1a8
     };
-    char b158[0x1b8 - 0x158]; // 0x158
     struct {
-      Unk6ac4a0Ctx *ctx_158; // 0x158
+      u8 pad_13c[0x13f - 0x13c];
+      u8 goal_speed[0x45]; // 0x13f
     };
   };
   union {

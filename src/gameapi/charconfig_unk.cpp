@@ -300,16 +300,33 @@ static void CC_anim_start(NUFPAR *parser, CCEntry00621e10 *animation,
   }
 }
 
-struct CCList00621e10 {
-  char pad0[0x10];
-  CCEntry00621e10 *entries;
-  u16 count;
+struct CCCharacter_s {
+  i32 name_id; // 0x0
+  u32 model_flags; // 0x4
+  union {
+    struct {
+      u8 pad8[0x16 - 8]; // 0x8
+      i16 icon; // 0x16
+    };
+    struct {
+      u8 pad_8[0xc - 0x8];
+      char *f_c; // 0xc
+      CCEntry00621e10 *entries; // 0x10
+      u16 count; // 0x14
+    };
+  };
+  u8 pad18[0x2c - 0x18]; // 0x18
+  f32 mass; // 0x2c
+  f32 radius; // 0x30
+  f32 miny; // 0x34
+  f32 maxy; // 0x38
+  f32 scale; // 0x3c
 };
 struct ACTIONINFO_s;
 extern ACTIONINFO_s *g_unk00942cb0;
 struct CCCharacter_s;
 
-#define CCL ((CCList00621e10 *)charconfig.character)
+#define CCL ((CCCharacter_s *)charconfig.character)
 static __inline CCEntry00621e10 *CCEntries00621e10() {
   if (CCL != 0)
     return CCL->entries;
@@ -1585,26 +1602,6 @@ void CC_hit_points(NUFPAR *parser) {
   charconfig.runtime->hit_points = NuFParGetInt(parser);
 }
 
-struct CCCharacter_s {
-  i32 name_id; // 0x0
-  u32 model_flags; // 0x4
-  union {
-    struct {
-      u8 pad8[0x16 - 8]; // 0x8
-      i16 icon; // 0x16
-    };
-    struct {
-      u8 pad_8[0xc - 0x8];
-      char *f_c; // 0xc
-    };
-  };
-  u8 pad18[0x2c - 0x18]; // 0x18
-  f32 mass; // 0x2c
-  f32 radius; // 0x30
-  f32 miny; // 0x34
-  f32 maxy; // 0x38
-  f32 scale; // 0x3c
-};
 
 // saga's charconfig.character; charconfig.runtime follows it.
 

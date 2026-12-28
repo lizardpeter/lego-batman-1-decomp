@@ -101,28 +101,14 @@ i32 LEGOCONTEXT_SPECIALMOVE2 = -1;
 // TCS layout, from saga-pc nu2api/numath/nuang.h
 typedef i32 NUANG;
 
-struct Unk43d5b0 {
-  char pad0[0x50];
-  char **p50;
-  char pad54[0x98c - 0x54];
-  f32 f98c;
-  char pad990[0x998 - 0x990];
-  f32 f998;
-  char pad99c[0x9d0 - 0x99c];
-  i16 s9d0;
-  char pad9d2[0x9db - 0x9d2];
-  char c9db;
-  char pad9dc[0x15b0 - 0x9dc];
-  i16 s15b0;
-};
 
 // FUNCTION: LEGOBATMAN 0x0043d5b0
-void FUN_0043d5b0(Unk43d5b0 *p) {
-  p->c9db = -1;
-  if (*(i32 *)(p->p50[3] + 0x200) != 0) {
-    p->c9db = 0x41;
+void FUN_0043d5b0(GameObject_s *p) {
+  p->b9db = -1;
+  if (*(i32 *)(p->p50_50_____[3] + 0x200) != 0) {
+    p->b9db = 0x41;
     p->s9d0 = 0x80;
-    p->f98c = AnimDuration(p->s15b0, 0x80, 0.0f, 0.0f, 1);
+    p->f98c = AnimDuration(p->type15b0, 0x80, 0.0f, 0.0f, 1);
     p->f998 = 0.0f;
   }
 }
@@ -167,37 +153,22 @@ struct Unk43d6a0Data {
   Unk43d6a0GameChar *gc;
   char pad28[0x48 - 0x28];
 };
-struct Unk43d6a0Obj {
-  char pad0[0x50];
-  i16 *model;
-  Unk43d6a0Data *data;
-  char pad58[0x257 - 0x58];
-  u8 dead;
-  char pad258[0x1550 - 0x258];
-  f32 distance;
-  f32 shadow_opacity;
-  char pad1558[0x1584 - 0x1558];
-  u32 layers;
-  u32 extra_layers;
-  u32 hidden_layers;
-  u8 lod;
-};
 struct APICHARSYS_s;
 
 // from saga-pc legogame/game_obj.cpp
 // FUNCTION: LEGOBATMAN 0x0043d6a0
-void FUN_0043d6a0(Unk43d6a0Obj *object) {
+void FUN_0043d6a0(GameObject_s *object) {
   Unk43d6a0GameChar *data;
   u32 mask;
 
   if (((u32)GameTimer.update_count) != 0 &&
-      object->distance <
+      object->camera_distance <
           ((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_far) {
-    if (object->distance >
+    if (object->camera_distance >
         ((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_near) {
       object->shadow_opacity =
           1.0f -
-          (object->distance -
+          (object->camera_distance -
            ((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_near) /
               (((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_far -
                ((LEVELDATA_s *)WORLD->current_level)->blob_shadow_fade_near);
@@ -211,23 +182,23 @@ void FUN_0043d6a0(Unk43d6a0Obj *object) {
     data = object->data->gc;
     if ((data->flags144 & 0x8000) == 0) {
       if (object->dead != 0 && (mask = ((APICHARSYS_s *)apicharsys)
-                                           ->char_data_20__[*object->model]
+                                           ->char_data_20__[*object->model_50__]
                                            .gc->layer_mask_dead) != 0) {
-        object->lod = 4;
-        object->layers = mask;
-      } else if (object->distance > data->layer_distance_low) {
-        object->layers = data->layer_mask_low;
-        object->lod = 3;
-      } else if (object->distance > data->layer_distance_medium) {
-        object->layers = data->layer_mask_medium;
-        object->lod = 2;
+        object->b1590 = 4;
+        object->u1584 = mask;
+      } else if (object->camera_distance > data->layer_distance_low) {
+        object->u1584 = data->layer_mask_low;
+        object->b1590 = 3;
+      } else if (object->camera_distance > data->layer_distance_medium) {
+        object->u1584 = data->layer_mask_medium;
+        object->b1590 = 2;
       } else {
-        object->layers = data->layer_mask;
-        object->lod = 1;
+        object->u1584 = data->layer_mask;
+        object->b1590 = 1;
       }
-      object->layers =
-          (object->extra_layers | object->layers) & ~object->hidden_layers;
-      object->layers = FUN_004269a0(object->layers, (GameObject_s *)object);
+      object->u1584 =
+          (object->f_1588 | object->u1584) & ~object->hidden_layers;
+      object->u1584 = FUN_004269a0(object->u1584, (GameObject_s *)object);
     }
   }
 }
@@ -850,7 +821,7 @@ struct GAMECAMERA_s;
 struct TORPEDOPACKET;
 struct adaptivedifficulty_vars;
 struct GameObject_s;
-struct Unk4c6980Obj;
+struct GameObject_s;
 struct GameObject_s;
 struct Unk5ccee0Obj;
 struct Unk5f1330Obj;
@@ -1373,7 +1344,7 @@ i32 ObjHitObj(GameObject_s *attacker, GameObject_s *target, i32 damage,
         GizBuildIt_SetToStart((Unk5ccee0Obj *)target->techno, 1, 1);
       }
       Player_ClearContext(target, 0);
-      FUN_004c6fa0((Unk4c6980Obj *)target, 1);
+      FUN_004c6fa0((GameObject_s *)target, 1);
       if (!g_unk009c5a00) {
         LoseHat(target);
       }
@@ -2060,7 +2031,7 @@ Unk_WorldInfo5220Entry *GizmoPickups_Collide(WORLDINFO_s *world,
                                              GameObject_s *object, i32 unused);
 struct NUGSCN_s;
 struct Unk4b7950Arg;
-struct Unk4d9290;
+struct GameObject_s;
 struct GameObject_s;
 struct TechnoFlagView;
 struct TECHNO_s;
@@ -2167,7 +2138,7 @@ static __forceinline void UgoEndUpdate(UgoObj *object) {
     object->b15c1++;
   NuCameraTransformScreenClip((nuvec_s *)&object->screen_position,
                               (nuvec_s *)&object->v80, 1, 0);
-  FUN_0043d6a0((Unk43d6a0Obj *)object);
+  FUN_0043d6a0((GameObject_s *)object);
 }
 
 static __forceinline void UgoRidePosition(UgoObj *object, nuvec_s *position) {

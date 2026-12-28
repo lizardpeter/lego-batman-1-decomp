@@ -591,8 +591,12 @@ typedef struct cut_load_locator_instance_s { // size 0x8
   } effect; // 0x4
 } CUT_LOAD_LOCATOR_INSTANCE;
 
+struct Unk006ca670Entry;
 typedef struct cut_load_locator_instance_system_s {
-  CUT_LOAD_LOCATOR_INSTANCE *locators;
+  union {
+    CUT_LOAD_LOCATOR_INSTANCE *locators; // 0x0
+    Unk006ca670Entry *entries; // 0x0
+  };
 } CUT_LOAD_LOCATOR_INSTANCE_SYSTEM;
 
 typedef struct cut_load_trigger_entry_s { // size 0x34
@@ -1005,9 +1009,6 @@ struct Unk006ca670Entry {
   int mark;
 };
 
-struct Unk006ca670Out {
-  Unk006ca670Entry *entries;
-};
 
 struct LkLocator {
   char pad0[0x5b];
@@ -1471,8 +1472,8 @@ FUN_006ca4f0(CUT_LOAD_LOCATOR_SYSTEM *system, VARIPTR *buffer) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ca670
-static void CutSceneLocatorSysStart(Unk006ca670 *sys, Unk006ca670Out *out) {
-  Unk006ca670Out *out_local = out;
+static void CutSceneLocatorSysStart(Unk006ca670 *sys, cut_load_locator_instance_system_s *out) {
+  cut_load_locator_instance_system_s *out_local = out;
 
   int temp3;
   unsigned char temp5;
@@ -1495,7 +1496,7 @@ static void CutSceneLocatorSysStart(Unk006ca670 *sys, Unk006ca670Out *out) {
   }
 }
 
-void Unk006ca670User(Unk006ca670 *sys, Unk006ca670Out *out) {
+void Unk006ca670User(Unk006ca670 *sys, cut_load_locator_instance_system_s *out) {
   CutSceneLocatorSysStart(sys, out);
 }
 
@@ -4599,7 +4600,7 @@ extern "C" void instNuGCutSceneStart(INSTNUGCUTSCENE *instance) {
   }
   if (instance->locator_instance != NULL) {
     CutSceneLocatorSysStart((Unk006ca670 *)instance->scene->locator_system,
-                            (Unk006ca670Out *)instance->locator_instance);
+                            (cut_load_locator_instance_system_s *)instance->locator_instance);
   }
   if (instance->trigger_instance != NULL) {
     CutTriggerSysStart(instance);

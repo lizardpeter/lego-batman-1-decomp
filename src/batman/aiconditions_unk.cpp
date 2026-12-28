@@ -1058,42 +1058,26 @@ struct WallShufflePath {
   u8 pad0[0x7c];
   u8 *nodes; // 0x7c, stride 0x5c, position at +4
 };
-struct WallShuffleObj {
-  u8 pad0[0x5c];
-  nuvec_s position; // 0x5c
-  u8 pad68[0x3a4 - 0x68];
-  nuvec_s movement_position; // 0x3a4
-  u8 pad3b0[0x3e8 - 0x3b0];
-  WallShufflePath *path; // 0x3e8
-  AIPATHCNX_s *conn; // 0x3ec
-  u8 direction;          // 0x3f0
-  u8 pad3f1[0x9ca - 0x3f1];
-  u16 takeover_angle; // 0x9ca
-  u8 pad9cc[0x9db - 0x9cc];
-  u8 character_context; // 0x9db, 0x45 = wall shuffle
-  u8 pad9dc[0x1414 - 0x9dc];
-  u32 flags_1414; // 0x1414
-};
 // GLOBAL: LEGOBATMAN 0x00aca1f0
 extern u32 g_unk00aca1f0;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
 
 // FUNCTION: LEGOBATMAN 0x00446080
-static i32 GameAIWallShuffle(WallShuffleObj *object) {
+static i32 GameAIWallShuffle(GameObject_s *object) {
   nuvec_s wall_direction = {0.0f, 0.0f, 0.0f};
   nuvec_s lateral, ray, opposite, movement;
   f32 first_distance, second_distance, distance, scale;
   u16 angle;
   u8 *other_node, *node;
 
-  object->flags_1414 |= 0x40000;
+  object->flags1414 |= 0x40000;
   other_node = object->path->nodes +
-               object->conn->node_indices[object->direction == 0] * 0x5c;
+               object->conn->node_indices[object->f3f0 == 0] * 0x5c;
   node = object->path->nodes +
-         object->conn->node_indices[object->direction] * 0x5c;
+         object->conn->node_indices[object->f3f0] * 0x5c;
   if (object->character_context == 0x45) {
-    angle = object->takeover_angle;
+    angle = object->start_angle;
     wall_direction.x = 0.0f;
     wall_direction.y = 0.0f;
     wall_direction.z = 1.0f;
@@ -1129,9 +1113,9 @@ static i32 GameAIWallShuffle(WallShuffleObj *object) {
     }
     angle = (u16)NuAtan2D(wall_direction.x, wall_direction.z);
   }
-  movement.x = object->movement_position.x - object->position.x;
+  movement.x = object->pos3a4.x - object->position.x;
   movement.y = 0.0f;
-  movement.z = object->movement_position.z - object->position.z;
+  movement.z = object->pos3a4.z - object->position.z;
   distance = NuVecMag(&movement);
   if (distance > ai_moveradius) {
     scale = ai_moveradius / distance;
@@ -1143,9 +1127,9 @@ static i32 GameAIWallShuffle(WallShuffleObj *object) {
   NuVecRotateY(&movement, &movement, angle);
   NuVecScale(&wall_direction, &wall_direction, ai_moveradius);
   NuVecAdd(&movement, &movement, &wall_direction);
-  object->movement_position.x = object->position.x + movement.x;
-  object->movement_position.y = object->position.y;
-  object->movement_position.z = object->position.z + movement.z;
+  object->pos3a4.x = object->position.x + movement.x;
+  object->pos3a4.y = object->position.y;
+  object->pos3a4.z = object->position.z + movement.z;
   return 1;
 }
 
@@ -1568,10 +1552,6 @@ struct CharItemsEntry {
   CharItemsView *data;
   char pad28[0x48 - 0x28];
 };
-struct CharItemsSys {
-  char pad0[0x20];
-  CharItemsEntry *chars;
-};
 
 // Name of one of a character's items (the item type starts with its name).
 // FUNCTION: LEGOBATMAN 0x00447180
@@ -1581,8 +1561,8 @@ static const char *FUN_00447180(i32 charidx, i16 item) {
   }
   if (charidx < CHARCOUNT && item < 5) {
     const char *name = (const char *)PlayerItemType_FindFromIx(
-        ((CharItemsSys *)((APICHARSYS_s *)apicharsys))
-            ->chars[charidx]
+        ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
+            ->chars_20[charidx]
             .data->items[item]);
     if (name != NULL) {
       return name;
@@ -1600,8 +1580,8 @@ i16 FindCharItemByName(i32 charidx, const char *name) {
     i16 i = 0;
     do {
       const char *temp4 = (const char *)PlayerItemType_FindFromIx(
-          ((CharItemsSys *)((APICHARSYS_s *)apicharsys))
-              ->chars[charidx]
+          ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
+              ->chars_20[charidx]
               .data->items[i]);
       if (NuStrICmp(name, temp4) == 0) {
         return i;
@@ -5933,7 +5913,7 @@ void FUN_00449ff0(void) {
                     object->ai_packet_290.capabilities
               : 0;
       if ((traversal & LEGO_AIPATHCNX_WALLSHUFFLE) != 0) {
-        GameAIWallShuffle((WallShuffleObj *)object);
+        GameAIWallShuffle((GameObject_s *)object);
       } else if ((traversal & g_unk00ab0804) != 0 &&
                  object->context_id == g_unk0096048c) {
         FUN_00445f00((GameObject_s *)object);

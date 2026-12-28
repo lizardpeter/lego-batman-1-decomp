@@ -11,13 +11,21 @@ struct nuhspecial_s;
 struct GIZOBSTACLE_s;
 struct GameObject_s;
 struct Unk663e30Ref;
+struct Unk663930Ref;
+struct Unk663930Vec {
+  u32 x, y, z;
+};
 struct RIDEOBJECT_s {
   union {
     struct TECHNO_s *techno; // 0x0
     void *key; // 0x0
     Unk663e30Ref *ref; // 0x0
+    Unk663930Ref *key_0; // 0x0
   };
-  GIZOBSTACLE_s *obst; // 0x4
+  union {
+    GIZOBSTACLE_s *obst; // 0x4
+    Unk663930Ref *other; // 0x4
+  };
   union {
     GameObject_s *rider; // 0x8
     void *owner; // 0x8
@@ -48,7 +56,11 @@ struct RIDEOBJECT_s {
       u8 pad_18_[0x24 - 0x18];
       char f24; // 0x24
       u8 b25; // 0x25
+      u16 w26; // 0x26
     };
   };
-  nuvec_s offset; // 0x2c
+  union {
+    nuvec_s offset; // 0x2c
+    Unk663930Vec off; // 0x2c
+  };
 };

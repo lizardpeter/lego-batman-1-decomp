@@ -1268,16 +1268,16 @@ struct CHARACTERMODEL_s;
 struct Unk0062bf50;
 struct GameObject_s;
 struct WHIPPER_s;
-struct Unk0062bf60Obj;
+struct GameObject_s;
 struct Unk0062c0f0Target;
-struct Unk0062bf60Obj;
+struct GameObject_s;
 struct Unk0062bff0Target;
-struct Unk0062bf60Obj;
+struct GameObject_s;
 struct Unk0062bf60Target;
 struct V5f1620;
 struct GameObject_s;
 struct Unk5f3520Target;
-struct Unk5f3520Res;
+struct PART_s;
 struct GameObject_s;
 struct Dst005f1580;
 struct GIZMOBLOWUP_s;
@@ -1304,14 +1304,14 @@ extern nuvec_s v001;
 
 f32 PushingTowardsAngle(u16 input_angle, u16 direction);
 void PlayLandSfx(GameObject_s *object, i32 type, i32 unk);
-Unk5f3520Res *FUN_005f3520(GameObject_s *src, Unk5f3520Target *dst);
+PART_s *FUN_005f3520(GameObject_s *src, Unk5f3520Target *dst);
 void SuperCarry_PickUpBlowUp(GameObject_s *obj);
 i32 FUN_005f1580(GameObject_s *src, Dst005f1580 *dst);
 i32 FUN_005cfdc0(char *obj);
 __int64 PlayerItems_GetField64(char *p);
 WHIPPER_s *FUN_0062c1d0(GameObject_s *o);
 V5f1620 *FUN_005f1620(V5f1620 *ref, f32 range, f32 extra, V5f1620 *only);
-Unk0062c0f0Target *FUN_0062c0f0(Unk0062bf60Obj *o);
+Unk0062c0f0Target *FUN_0062c0f0(GameObject_s *o);
 i32 FUN_00644560(char *obj, i32 flag);
 GameObject_s *TargetGameObject(GameObject_s *object, nuvec_s *position,
                                nuvec_s *direction, f32 radius,
@@ -1633,7 +1633,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (pressed) {
-          item = (V5f1620 *)FUN_0062c0f0((Unk0062bf60Obj *)object);
+          item = (V5f1620 *)FUN_0062c0f0((GameObject_s *)object);
           if (item != NULL) {
             item = FUN_005f1620((V5f1620 *)object, 1.0f, 0.24f, item);
             if (item != NULL) {
@@ -1655,7 +1655,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (pressed) {
-          blowup = (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
+          blowup = (GameObject_s *)FUN_0062bff0((GameObject_s *)object);
           if (blowup != NULL) {
             blowup = (GameObject_s *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.0f, 0.24f, 5, 0, 0, 4, 0x42, 0,
@@ -1680,7 +1680,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
         }
         if (pressed) {
-          blowup = (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
+          blowup = (GameObject_s *)FUN_0062bff0((GameObject_s *)object);
           if (blowup != NULL) {
             blowup = (GameObject_s *)GizmoBlowUpOpponent(
                 object, 2.0f, 1.0f, 0.24f, 5, 0, 0, 1, 0x42, 0,
@@ -1708,7 +1708,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
         }
         if (pressed) {
           GameObject_s *near_target =
-              (GameObject_s *)FUN_0062bf60((Unk0062bf60Obj *)object);
+              (GameObject_s *)FUN_0062bf60((GameObject_s *)object);
           if (near_target != NULL) {
             target = (GameObject_s *)TargetGameObject(
                 object, &WHIP(object)->v80, &dir, 0.34f,
@@ -1731,7 +1731,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
           target = NULL;
           if (pressed) {
-            target = (GameObject_s *)FUN_0062bf60((Unk0062bf60Obj *)object);
+            target = (GameObject_s *)FUN_0062bf60((GameObject_s *)object);
             if (target != NULL) {
               target = (GameObject_s *)TargetGameObject(
                   object, &WHIP(object)->v80, &dir, 1.0f, 1.0f,
@@ -1754,7 +1754,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
             }
           }
           if (pressed) {
-            target = (GameObject_s *)FUN_0062bf60((Unk0062bf60Obj *)object);
+            target = (GameObject_s *)FUN_0062bf60((GameObject_s *)object);
             if (target != NULL) {
               target = (GameObject_s *)TargetGameObject(
                   object, &WHIP(object)->v80, &dir, 1.8f,
@@ -1779,7 +1779,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
           if (pressed) {
             GameObject_s *near_blowup =
-                (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
+                (GameObject_s *)FUN_0062bff0((GameObject_s *)object);
             if (near_blowup != NULL) {
               blowup = (GameObject_s *)GizmoBlowUpOpponent(
                   object, 2.0f, 0.34f, 0.0f, 5, 0x18080, 0, 0, 0x42, 0,
@@ -1804,7 +1804,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
           if (pressed) {
             GameObject_s *near_blowup =
-                (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
+                (GameObject_s *)FUN_0062bff0((GameObject_s *)object);
             if (near_blowup != NULL) {
               blowup = (GameObject_s *)GizmoBlowUpOpponent(
                   object, 2.0f, 1.0f, 0.24f, 5, 0x18080, 0, 0, 0x42, 0,
@@ -1834,7 +1834,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
           if (pressed) {
             GameObject_s *near_blowup =
-                (GameObject_s *)FUN_0062bff0((Unk0062bf60Obj *)object);
+                (GameObject_s *)FUN_0062bff0((GameObject_s *)object);
             if (near_blowup != NULL) {
               blowup = (GameObject_s *)GizmoBlowUpOpponent(
                   object, 2.0f, 1.8f, 0.75f, 5, 0x18080, 0, 0, 0x42, 1,
@@ -1861,7 +1861,7 @@ void FUN_006073a0(GameObject_s *object, i32 mode) {
           }
           if (pressed) {
             GameObject_s *near_target =
-                (GameObject_s *)FUN_0062bf60((Unk0062bf60Obj *)object);
+                (GameObject_s *)FUN_0062bf60((GameObject_s *)object);
             if (near_target != NULL) {
               TargetGameObject(object, &WHIP(object)->v80, &dir,
                                1.0f, 1.0f, 0, 1, 1, -1, 0.0576f,

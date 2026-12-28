@@ -304,7 +304,7 @@ static i32 FUN_004098e0(GIZMO_s *gizmo) {
       return 1;
     }
   } else if (gizmo->type_id == techno_gizmotype_id) {
-    if (Unk5a7b30((Unk5a7140Ent *)gizmo->object)) {
+    if (Unk5a7b30((TechnoTarget_s *)gizmo->object)) {
       return 1;
     }
   }

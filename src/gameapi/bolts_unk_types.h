@@ -24,10 +24,14 @@ struct BTSys_s {
     void (*debris)(struct bolt_s *, NUVEC *, i32, NUVEC *, i32); // 0x10
     void (*debris_10)(bolt_s *bolt, nuvec_s *points, i32 a, void *b, i32 c); // 0x10
   };
-  void (*shoot_origin)(struct BoltObj_s *, NUVEC *); // 0x14
+  union {
+    void (*shoot_origin)(struct BoltObj_s *, NUVEC *); // 0x14
+    void (*shoot_origin_14)(GameObject_s *object, nuvec_s *origin); // 0x14
+  };
   union {
     i32 (*shoot_direction)(struct BoltObj_s *, NUVEC *, struct BoltTypeKw_s *); // 0x18
     i32 (*shoot_direction_18)(char *object, nuvec_s *direction, void *bolt); // 0x18
+    i32 (*shoot_direction_18_)(GameObject_s *object, nuvec_s *direction, BoltTypeKw_s *bolt); // 0x18
   };
   i32 (*hit_part)(struct bolt_s *, void *); // 0x1c
   i32 (*alternate_fire)(struct BoltObj_s *, i32); // 0x20

@@ -743,7 +743,7 @@ i32 TagCode(GameObject_s *source_in, GameObject_s *destination_in, i32 takeover,
       FUN_0041e4f0((char *)source);
       source->ai_controlled = destination_ai;
       destination->ai_controlled = source_ai;
-      FUN_004c6fa0((Unk4c6980Obj *)source, 0);
+      FUN_004c6fa0((GameObject_s *)source, 0);
       ReleaseBuildIt((GameObject_s *)source, 0);
       ReleasePush((GameObject_s *)source);
       Player_ResetContexts((GameObject_s *)source);
@@ -1101,7 +1101,7 @@ void SetWeaponIn(struct GameObject_s *object);
 
 // FUNCTION: LEGOBATMAN 0x004a4750
 i32 TakeOverStart_004a4750(char *obj, char *other, i32 blend, i32) {
-  FUN_004c6fa0((Unk4c6980Obj *)obj, 0);
+  FUN_004c6fa0((GameObject_s *)obj, 0);
   ReleaseBuildIt((GameObject_s *)obj, 0);
   ReleasePush((GameObject_s *)obj);
   Player_ResetContexts((GameObject_s *)obj);

@@ -61,15 +61,6 @@ void FUN_0065bb40(void *);
 struct PART_s;
 void PartCollide_3D(PART_s *part);
 
-struct HatPartDraw {
-  u8 pad0[0x30];
-  nuvec_s pos; // 0x30
-  u8 pad3c[0x148 - 0x3c];
-  u32 flags;    // 0x148
-  u32 hasLight; // 0x14c
-  u8 special[0x21a - 0x150];
-  u8 f21a;
-};
 
 struct PART_s;
 // GLOBAL: LEGOBATMAN 0x00a361b0
@@ -192,19 +183,19 @@ void FUN_0065bb40(void *vp) {
 // FUNCTION: LEGOBATMAN 0x0065bed0
 // Part draw callback: lights the part, draws its special, and draws the
 // level object marker rotating beside it.
-i32 FUN_0065bed0(HatPartDraw *p) {
+i32 FUN_0065bed0(PART_s *p) {
   numtx_s m;
   f32 sign;
   i32 r = PartDraw_Flickerer((PART_s *)p);
-  if (r != 0 && (p->flags & 2) != 0 && (p->f21a & 0x20) != 0) {
-    p->flags &= ~0x200;
-    if (p->hasLight != 0) {
+  if (r != 0 && (p->flags148 & 2) != 0 && (p->state21a & 0x20) != 0) {
+    p->flags148 &= ~0x200;
+    if (p->f14c != 0) {
       u16 t;
       u32 idx = (u32)((char *)p - ((char *)Part)) / 0x250;
       m = *(numtx_s *)p;
       SetLevelLights(WORLD->rtl_set, g_unk00966734[(i32)(idx & 3)]);
-      if (NuSpecialDrawAt((nuhspecial_s *)p->special, &m) != 0) {
-        p->flags |= 0x600;
+      if (NuSpecialDrawAt((nuhspecial_s *)p->special_150_, &m) != 0) {
+        p->flags148 |= 0x600;
         if (g_unk009631cc != -1 && WORLD->lev_objs[g_unk009631cc].active != 0) {
           sign = (idx & 1) ? 1.0f : -1.0f;
           t = (u16)(NuFmod(GameTimer.time_elapsed, 15.0f) / 15.0 * 65536.0);

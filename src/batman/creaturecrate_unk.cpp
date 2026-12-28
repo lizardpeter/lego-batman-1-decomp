@@ -537,7 +537,7 @@ struct APIDEBRISSYS_s;
 struct LightingWorld_s;
 struct SnakeObject_s;
 struct GRAPPLE;
-struct Unk4c6980Obj;
+struct GameObject_s;
 
 // GLOBAL: LEGOBATMAN 0x0093ae64
 i32 g_unk0093ae64 = 1;
@@ -848,7 +848,7 @@ i32 KillGameObject(GameObject_s *obj, i32 reason, i32 unused) {
         continue;
       }
       if (candidate->context_id == 0x1b && candidate->force_target == object) {
-        FUN_004c6fa0((Unk4c6980Obj *)candidate, 0);
+        FUN_004c6fa0((GameObject_s *)candidate, 0);
       }
       if (candidate->force_target == object) {
         candidate->force_target = NULL;

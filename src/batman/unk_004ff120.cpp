@@ -482,7 +482,7 @@ typedef struct {
 } GIZOBSTACLE;
 struct Unk0062bf50;
 struct Unk0062bff0Target;
-struct Unk0062bf60Obj;
+struct GameObject_s;
 struct Unk0062c070Target;
 struct GameObject_s;
 struct nupad_s;
@@ -655,7 +655,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
     }
     FUN_0062c880((char *)obj, (i32)item, 0x25);
     if (obj->glow.glow_object != 0 && obj->glow.glow_kind == 0x25) {
-      near_item = (GIZMOBLOWUP_s *)FUN_0062bff0((Unk0062bf60Obj *)obj);
+      near_item = (GIZMOBLOWUP_s *)FUN_0062bff0((GameObject_s *)obj);
     }
     if (near_item != item) {
       return;

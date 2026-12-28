@@ -71,8 +71,8 @@ void FUN_0065c530(GameObject_s *obj) {
 }
 
 extern f32 FRAMETIME;
-struct Obj631c70;
-void FUN_00631c70(Obj631c70 *obj);
+struct GameObject_s;
+void FUN_00631c70(GameObject_s *obj);
 struct Obj0065c570 {
   char pad0[0x988];
   f32 f988;
@@ -87,7 +87,7 @@ void Obj0065c570::Tick() {
   f988 = t;
   if (t <= 0.0f) {
     b9d9 = 0;
-    FUN_00631c70((Obj631c70 *)this);
+    FUN_00631c70((GameObject_s *)this);
   }
 }
 
@@ -655,7 +655,7 @@ void FUN_0065cc60(char *o) {
     ((GameObject_s *)o)->b9d9 = 0;
     FUN_0065c720((Obj65c720 *)o);
     FastWeaponIn((GameObject_s *)o, 0);
-    FUN_004c6fa0((Unk4c6980Obj *)o, 0);
+    FUN_004c6fa0((GameObject_s *)o, 0);
     if (GameTimer.time_elapsed >= 0.1f) {
       FUN_0065c900((Obj0065c900 *)o);
       if (g_unk00aca588 != 0) {

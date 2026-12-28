@@ -21719,13 +21719,9 @@ struct DLCtx71ff40 {
   DLNode71ff40 *last;
 };
 
-struct DLMtl71ff40 {
-  char pad[0x74];
-  i16 id;
-};
 
 // FUNCTION: LEGOBATMAN 0x0071ff40
-void FUN_0071ff40(DLCtx71ff40 *ctx, DLMtl71ff40 *mtl) {
+void FUN_0071ff40(DLCtx71ff40 *ctx, numtl_s *mtl) {
   if (mtl == ctx->st->cur) {
     return;
   }
@@ -21734,7 +21730,7 @@ void FUN_0071ff40(DLCtx71ff40 *ctx, DLMtl71ff40 *mtl) {
   char **g = ((char **)NuDisplayListStreamCursor);
   ctx->last->arg = *g;
   char *base;
-  if (mtl->id > 0 && mtl->id != ctx->st->val) {
+  if (mtl->tex_id > 0 && mtl->tex_id != ctx->st->val) {
     base = *g;
     *g = base + 0x60;
     ((DLNode71ff40 *)base)->op = 0x87;
@@ -21744,7 +21740,7 @@ void FUN_0071ff40(DLCtx71ff40 *ctx, DLMtl71ff40 *mtl) {
     ((DLNode71ff40 *)base)->op = 0x87;
     ((DLNode71ff40 *)base)->arg = 0;
     ((DLNode71ff40 *)base)->b = 0;
-    i32 id = mtl->id;
+    i32 id = mtl->tex_id;
     base += 0x10;
     ctx->st->val = id;
   } else {
@@ -22790,7 +22786,7 @@ static __forceinline void *DisplayListItemGetNext(NUDISPLAYLISTITEM *item) {
   NuSetInnerClamped((Unk006f1c80Obj *)(first), (i32)(last), alpha)
 #define DisplayListSetShadowCasterFlagPS(first, last, shadow)                  \
   Unk_006f1cd0((Unk006f1cd0Obj *)(first), (i32)(last), shadow)
-struct PartList_s;
+struct Unk_029f44d0_s;
 
 // The fields NuDisplayListBurstRndrSpecial reads.
 struct Unk721a80ClipObject { // size 0xc
@@ -22864,7 +22860,7 @@ void NuDisplayListBurstRndrSpecial(nuhspecial_s *handle, u32 count,
     ((u8 *)scene->material_used[(scene->render_flags >> 15) &
                                 1])[list->material_id / 8] |=
         (u8)(1 << (list->material_id % 8));
-    FUN_006f4d60((PartList_s *)list, &render_state);
+    FUN_006f4d60((Unk_029f44d0_s *)list, &render_state);
     VARIPTR *buffer = (variptr_u *)NuDisplayListLinkItems(
         (Unk006f16d0Item *)list, visible_count * 2);
     u32 i;
@@ -23215,10 +23211,10 @@ void FUN_00722430(void) {
         material = *(Unk722430Mtl **)((u8 *)scene->display_materials + off);
         if (scene->local_state != NULL && (scene->render_flags & 4) != 0) {
           if (list->mtl_last != list->first) {
-            FUN_006f4d60((PartList_s *)list, scene->local_state);
+            FUN_006f4d60((Unk_029f44d0_s *)list, scene->local_state);
             last_local = (NUDISPLAY_LIST *)scene->local_state;
           } else if (last_local != (NUDISPLAY_LIST *)scene->local_state) {
-            FUN_006f4d60((PartList_s *)list, scene->local_state);
+            FUN_006f4d60((Unk_029f44d0_s *)list, scene->local_state);
             last_local = (NUDISPLAY_LIST *)scene->local_state;
           }
         } else {
@@ -35015,7 +35011,7 @@ extern "C" int NuDisplayListRndrSpecial(nuhspecial_s *sp, numtx_s *matrix,
             ->material_used[(((Unk73a000Scene *)list->scene)->flags >> 15) & 1]
                            [list->material_id / 8] |=
             1 << (list->material_id % 8);
-        FUN_006f4d60((PartList_s *)list, &render_state);
+        FUN_006f4d60((Unk_029f44d0_s *)list, &render_state);
         i32 index = object->item_indices[i];
         Unk73a000Item *geometry = scene->items + index;
         DisplayListProcessSpecialItemPC(

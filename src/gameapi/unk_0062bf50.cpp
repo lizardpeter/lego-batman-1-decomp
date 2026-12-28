@@ -174,55 +174,38 @@ struct Unk0062bf60Target {
   char pad258[0x1544 - 0x258];
   f32 f1544;
 };
-struct Unk0062bf60Obj {
-  char pad0[0xb64]; // 0x0
-  union {
-    Unk0062bf60Target *target; // 0xb64
-    Unk0062c0f0Target *target_b64; // 0xb64
-    Unk0062bff0Target *target_b64_; // 0xb64
-  };
-  i32 fb68; // 0xb68
-  f32 fb6c; // 0xb6c
-  f32 fb70; // 0xb70
-  f32 fb74; // 0xb74
-  u8 pad_b78[0xb7c - 0xb78];
-  f32 fb7c; // 0xb7c
-  u8 pad_b80[0xb82 - 0xb80];
-  u8 index; // 0xb82
-  u8 pad_b83[0xb84 - 0xb83];
-};
 
 // FUNCTION: LEGOBATMAN 0x0062bf60
-Unk0062bf60Target *FUN_0062bf60(Unk0062bf60Obj *o) {
-  Unk0062bf60Target *t = o->target;
-  if (t != 0 && g_unk0062c340Table[o->index].a == 1) {
+Unk0062bf60Target *FUN_0062bf60(GameObject_s *o) {
+  Unk0062bf60Target *t = o->target_b64___;
+  if (t != 0 && g_unk0062c340Table[o->glow.glow_kind].a == 1) {
     if ((t->flags & 1) && (t->flags & 0x1000) && t->b257 == 0 &&
         !(t->f1544 > 0.0f)) {
       return t;
     }
-    o->fb6c = 0.0f;
-    o->target = 0;
-    o->fb70 = 0.0f;
-    o->fb68 = 0;
-    o->fb7c = 0.0f;
-    o->fb74 = 0.2f;
+    o->glow.glow_alpha = 0.0f;
+    o->target_b64___ = 0;
+    o->glow.glow_target = 0.0f;
+    o->b68 = 0;
+    o->glow.glow_hold = 0.0f;
+    o->glow.glow_recovery = 0.2f;
   }
   return 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x0062bff0
-Unk0062bff0Target *FUN_0062bff0(Unk0062bf60Obj *o) {
-  Unk0062bff0Target *t = o->target_b64_;
-  if (t != 0 && g_unk0062c340Table[o->index].a == 2) {
+Unk0062bff0Target *FUN_0062bff0(GameObject_s *o) {
+  Unk0062bff0Target *t = o->target_b64__b64;
+  if (t != 0 && g_unk0062c340Table[o->glow.glow_kind].a == 2) {
     u32 f = t->flags;
     if ((f & 1) != 0 || (f & 0x4000) == 0 || (f & 0x800000) == 0 ||
         (f & 0x20000000) != 0) {
-      o->target_b64_ = 0;
-      o->fb6c = 0.0f;
-      o->fb68 = 0;
-      o->fb70 = 0.0f;
-      o->fb7c = 0.0f;
-      o->fb74 = 0.2f;
+      o->target_b64__b64 = 0;
+      o->glow.glow_alpha = 0.0f;
+      o->b68 = 0;
+      o->glow.glow_target = 0.0f;
+      o->glow.glow_hold = 0.0f;
+      o->glow.glow_recovery = 0.2f;
       return 0;
     }
     return t;
@@ -250,17 +233,17 @@ Unk0062c070Target *FUN_0062c070(GameObject_s *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062c0f0
-Unk0062c0f0Target *FUN_0062c0f0(Unk0062bf60Obj *o) {
-  Unk0062c0f0Target *t = o->target_b64;
-  if (t != 0 && g_unk0062c340Table[o->index].a == 4) {
+Unk0062c0f0Target *FUN_0062c0f0(GameObject_s *o) {
+  Unk0062c0f0Target *t = o->target_b64_b64;
+  if (t != 0 && g_unk0062c340Table[o->glow.glow_kind].a == 4) {
     u32 f = t->flags;
     if ((f & 1) == 0 || (f & 2) == 0) {
-      o->target_b64 = 0;
-      o->fb6c = 0.0f;
-      o->fb68 = 0;
-      o->fb70 = 0.0f;
-      o->fb7c = 0.0f;
-      o->fb74 = 0.2f;
+      o->target_b64_b64 = 0;
+      o->glow.glow_alpha = 0.0f;
+      o->b68 = 0;
+      o->glow.glow_target = 0.0f;
+      o->glow.glow_hold = 0.0f;
+      o->glow.glow_recovery = 0.2f;
       return 0;
     }
     return t;
@@ -496,7 +479,7 @@ Unk0062c4c0Target *FUN_0062c4c0(Unk0062c4c0Obj *o) {
   Unk0062c4c0Target *t = o->target;
   if (t != 0 && g_unk0062c340Table[o->index].a == 0xc) {
     u8 f = t->flags;
-    if ((f & 1) == 0 || (f & 2) == 0 || Unk5a7b30((Unk5a7140Ent *)t) == 0) {
+    if ((f & 1) == 0 || (f & 2) == 0 || Unk5a7b30((TechnoTarget_s *)t) == 0) {
       o->target = 0;
       o->fb6c = 0.0f;
       o->fb68 = 0;
@@ -543,13 +526,13 @@ static char *FUN_0062c5e0(char *obj) {
   if (((GameObject_s *)obj)->b64 != 0) {
     switch (g_unk0062c340Table[((GameObject_s *)obj)->glow.glow_kind].a) {
     case 1: {
-      char *t = (char *)FUN_0062bf60((Unk0062bf60Obj *)obj);
+      char *t = (char *)FUN_0062bf60((GameObject_s *)obj);
       if (t != 0)
         return t + 0x80;
       break;
     }
     case 2: {
-      char *t = (char *)FUN_0062bff0((Unk0062bf60Obj *)obj);
+      char *t = (char *)FUN_0062bff0((GameObject_s *)obj);
       if (t != 0) {
         if (*(u8 *)(t + 0xa8) & 8)
           return t + 0x40;
@@ -564,7 +547,7 @@ static char *FUN_0062c5e0(char *obj) {
       break;
     }
     case 4: {
-      char *t = (char *)FUN_0062c0f0((Unk0062bf60Obj *)obj);
+      char *t = (char *)FUN_0062c0f0((GameObject_s *)obj);
       if (t != 0)
         return t + 0x30;
       break;
@@ -648,15 +631,15 @@ static int FUN_0062c690(int target, int idx, char *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062c810
-int FUN_0062c810(Unk0062bf60Obj *o) {
-  if (o->target != 0) {
-    switch (g_unk0062c340Table[o->index].a) {
+int FUN_0062c810(GameObject_s *o) {
+  if (o->target_b64___ != 0) {
+    switch (g_unk0062c340Table[o->glow.glow_kind].a) {
     case 1:
       if (FUN_0062bf60(o))
         return 1;
       break;
     case 2:
-      if (FUN_0062bff0((Unk0062bf60Obj *)o))
+      if (FUN_0062bff0((GameObject_s *)o))
         return 1;
       break;
     case 3:
@@ -664,7 +647,7 @@ int FUN_0062c810(Unk0062bf60Obj *o) {
         return 1;
       break;
     case 4:
-      if (FUN_0062c0f0((Unk0062bf60Obj *)o))
+      if (FUN_0062c0f0((GameObject_s *)o))
         return 1;
       break;
     }

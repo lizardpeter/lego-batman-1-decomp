@@ -78,7 +78,7 @@ struct numtldiffuse_s {
   f32 r, g, b;
 };
 
-struct PartList_s;
+struct Unk_029f44d0_s;
 typedef struct numtl_s { // size 0x2c4
   union {
     u32 head; // 0x0
@@ -96,7 +96,7 @@ typedef struct numtl_s { // size 0x2c4
   u8 pad_34[0x3c - 0x34];
   union {
     struct nudisplaylist_s *display_list; // 0x3c
-    PartList_s *display_list_3c; // 0x3c
+    Unk_029f44d0_s *display_list_3c; // 0x3c
   };
   NUMTLATTRIB attribs; // 0x40
   u8 pad48[0x54 - 0x48]; // 0x48

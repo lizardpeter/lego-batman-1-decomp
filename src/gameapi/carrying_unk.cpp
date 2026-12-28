@@ -1151,7 +1151,7 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
         FUN_0062c880((char *)object, (i32)blowup, 0xc);
       }
     }
-    target = (char *)FUN_0062bff0((Unk0062bf60Obj *)object);
+    target = (char *)FUN_0062bff0((GameObject_s *)object);
     if (target == 0) {
       return;
     }

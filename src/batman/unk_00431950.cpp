@@ -651,7 +651,7 @@ void ReleaseTakeOverIfFlagged(GameObject_s *obj);
 
 // FUNCTION: LEGOBATMAN 0x00432420
 void GameObject_Release_00432420(GameObject_s *obj, i32 flag) {
-  FUN_004c6fa0((Unk4c6980Obj *)obj, 0);
+  FUN_004c6fa0((GameObject_s *)obj, 0);
   ReleaseEat((GameObject_s *)obj);
   TightRope_Release(obj);
   Obj00490af0ClearFlag(obj);

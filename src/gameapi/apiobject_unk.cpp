@@ -1491,17 +1491,8 @@ static i32 FUN_00598e00(char *name, char *buf, i32 flag) {
   return 0;
 }
 
-struct Unk598eb0Sys {
-  char pad0[0x14];
-  i32 capacity;
-  char pad18[0x24 - 0x18];
-  char *entries;
-  i32 f28;
-  i32 f2c;
-  i32 f30;
-};
 #define SYS598EB0                                                              \
-  ((Unk598eb0Sys *)((APICHARSYS_s *)((APICHARSYS_s *)apicharsys)))
+  ((APICHARSYS_s *)((APICHARSYS_s *)((APICHARSYS_s *)apicharsys)))
 
 // FUNCTION: LEGOBATMAN 0x00598eb0
 static void *FUN_00598eb0(char *name, void *block, i32 flag, i32 tag,
@@ -1510,9 +1501,9 @@ static void *FUN_00598eb0(char *name, void *block, i32 flag, i32 tag,
   i32 found = FUN_00598e00(name, buf, which);
   if (found != 0)
     return (void *)found;
-  Unk598eb0Sys *s = SYS598EB0;
-  if (s->f2c < s->capacity) {
-    char *e = s->entries + s->f2c * 0x34;
+  APICHARSYS_s *s = SYS598EB0;
+  if (s->f2c < s->animation_capacity) {
+    char *e = s->names + s->f2c * 0x34;
     NuStrCpy(e, buf);
     void *r = FUN_007398c0((Hdr00737650 *)block, tag);
     *(void **)(e + 0x30) = r;
@@ -1539,9 +1530,9 @@ static void *FUN_00598f60(char *name, i32 *block, i32 flag, i32 tag,
     return (void *)found;
   if (!NuFileExists(name))
     return 0;
-  Unk598eb0Sys *s = SYS598EB0;
-  if (s->f2c < s->capacity) {
-    char *e = s->entries + s->f2c * 0x34;
+  APICHARSYS_s *s = SYS598EB0;
+  if (s->f2c < s->animation_capacity) {
+    char *e = s->names + s->f2c * 0x34;
     NuStrCpy(e, buf);
     *block = (*block + 3) & ~3;
     void *r = FUN_00737880((i32)name, (i32)block, tag);
@@ -1641,9 +1632,9 @@ static void FUN_00599260(char *sys, char *name, char *h, u16 tag,
     *(u8 *)(esi + 0x12) = 1;
   }
   (*(char ***)&((APICHARACTERMODEL *)sys)->anims)[idx->animation_id] = esi;
-  Unk598eb0Sys *s = SYS598EB0;
-  if (s->f2c < s->capacity) {
-    char *e = s->entries + s->f2c * 0x34;
+  APICHARSYS_s *s = SYS598EB0;
+  if (s->f2c < s->animation_capacity) {
+    char *e = s->names + s->f2c * 0x34;
     FUN_00598e00(name, buf, 0);
     *(void **)(e + 0x30) = (*(char ***)&((APICHARACTERMODEL *)sys)->anims)[idx->animation_id];
     NuStrCpy(e, buf);

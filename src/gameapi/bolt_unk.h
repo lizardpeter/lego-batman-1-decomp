@@ -21,7 +21,13 @@ typedef struct bolt_s {        // size 0x138
     BoltHitOwner *owner_4__; // 0x4
     void *owner_4___; // 0x4
   };
-  NUMTX orientation; // 0x8
+  union {
+    NUMTX orientation; // 0x8
+    struct {
+      u8 pad_8[0x30 - 0x8];
+      u64 f_30; // 0x30
+    };
+  };
   NUMTX effect_orientation; // 0x48
   NUVEC position; // 0x88
   NUVEC previous_position; // 0x94

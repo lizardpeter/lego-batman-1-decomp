@@ -172,7 +172,7 @@ struct Unk42d220Story {
 extern "C" void *memset(void *dst, int c, unsigned int n);
 // GLOBAL: LEGOBATMAN 0x009cb33c
 extern i32 netclient;
-struct Unk42de40;
+struct Unk42def0B;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -207,7 +207,7 @@ char g_unk009c62d8[2][0x630];
 struct ItemTable;
 // GLOBAL: LEGOBATMAN 0x00965a14
 extern ItemTable *g_itemTable;
-struct Unk4d9290;
+struct GameObject_s;
 struct TORPEDOPACKET_s;
 i32 GetMaxHitPoints(GameObject_s *obj);
 void SetHitPoints(GameObject_s *obj, i32 hp);
@@ -217,7 +217,7 @@ void RememberPlayerIDs(i32 a, i32 b, i32 c);
 void Players_Init() {
   i16 *list;
   i32 index;
-  memset((Unk42de40 **)Player, 0, sizeof(Player));
+  memset((Unk42def0B **)Player, 0, sizeof(Player));
   if (netclient != 0) {
     return;
   }
@@ -463,21 +463,24 @@ struct Unk42de40Flags {
   int pad0;
   unsigned int flags;
 };
-struct Unk42de40 {
-  char pad0[0x54];
-  Unk42de40Flags *fl;
-  char pad58[4];
-  nuvec_s pos;
-  f32 f68;
-  f32 f6c;
-  char pad70[0x24d - 0x70];
-  char f24d;
-  char pad24e[0x98c - 0x24e];
-  f32 timer;
-  char pad990[8];
-  f32 limit;
-  char pad99c[0x9db - 0x99c];
-  unsigned char type;
+struct Unk42def0B {
+  char pad0[0x54]; // 0x0
+  union {
+    CHARACTERDATA_s *f54; // 0x54
+    Unk42de40Flags *fl; // 0x54
+  };
+  u8 pad_58[0x5c - 0x58];
+  nuvec_s pos; // 0x5c
+  f32 f68; // 0x68
+  f32 f6c; // 0x6c
+  u8 pad_70[0x24d - 0x70];
+  char f24d; // 0x24d
+  u8 pad_24e[0x98c - 0x24e];
+  f32 timer; // 0x98c
+  u8 pad_990[0x998 - 0x990];
+  f32 limit; // 0x998
+  u8 pad_99c[0x9db - 0x99c];
+  u8 f9db; // 0x9db
 };
 extern f32 FRAMETIME;
 struct GameObject_s;
@@ -518,17 +521,17 @@ static void FUN_0042de00(GameObject_s *o) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0042de40
-void DropInOutCode(Unk42de40 *o) {
-  if (o->type == 0x23 || o->type == 0x24) {
+void DropInOutCode(Unk42def0B *o) {
+  if (o->f9db == 0x23 || o->f9db == 0x24) {
     o->timer = o->timer + FRAMETIME;
     if (o->timer >= o->limit) {
-      if (o->type == 0x24) {
-        Unk42de40 *p = ((Unk42de40 **)Player)[0];
+      if (o->f9db == 0x24) {
+        Unk42def0B *p = ((Unk42def0B **)Player)[0];
         if (o == p)
-          p = ((Unk42de40 *)((GameObject_s *)Player[1]));
+          p = ((Unk42def0B *)((GameObject_s *)Player[1]));
         o->pos = p->pos;
       }
-      o->type = 0xff;
+      o->f9db = 0xff;
       if (!(o->fl->flags & 0x2000)) {
         o->f6c = -0.1f;
         o->f24d = 0;
@@ -546,12 +549,6 @@ struct Unk42e480 {
   char kind;
 };
 
-struct Unk42def0B {
-  char pad0[0x54];
-  CHARACTERDATA_s *f54;
-  char pad1[0x9db - 0x58];
-  u8 f9db;
-};
 struct Unk42def0A {
   char pad0[0x1fc];
   u32 f1fc;
@@ -571,12 +568,12 @@ struct Unk42def0C {
 // FUNCTION: LEGOBATMAN 0x0042dfc0
 i32 GetNumLocalPlayers(void) {
   i32 count = 0;
-  if (((Unk42de40 **)Player)[0] != 0 &&
-      (((Unk42def0A *)((Unk42de40 **)Player)[0])->f1fc & 0x80)) {
+  if (((Unk42def0B **)Player)[0] != 0 &&
+      (((Unk42def0A *)((Unk42def0B **)Player)[0])->f1fc & 0x80)) {
     count = 1;
   }
-  if (((Unk42de40 **)Player)[1] != 0 &&
-      (((Unk42def0A *)((Unk42de40 **)Player)[1])->f1fc & 0x80)) {
+  if (((Unk42def0B **)Player)[1] != 0 &&
+      (((Unk42def0A *)((Unk42def0B **)Player)[1])->f1fc & 0x80)) {
     count++;
   }
   return count < 0 ? 0 : count;
@@ -584,12 +581,12 @@ i32 GetNumLocalPlayers(void) {
 
 // FUNCTION: LEGOBATMAN 0x0042def0
 void FUN_0042def0() {
-  Unk42de40 **a = ((Unk42de40 **)Player);
+  Unk42def0B **a = ((Unk42def0B **)Player);
   for (i32 ii = 0; ii < 2; ii++) {
-    Unk42de40 **i = &((Unk42de40 **)Player)[ii];
+    Unk42def0B **i = &((Unk42def0B **)Player)[ii];
     if (*i != 0 && !(((Unk42def0A *)*i)->f1fc & 0x1000)) {
       for (i32 jj = 2; jj < 8; jj++) {
-        Unk42de40 *o = ((Unk42de40 **)Player)[jj];
+        Unk42def0B *o = ((Unk42def0B **)Player)[jj];
         if (o != 0 && !(((Unk42def0C *)o)->f9ed & 2) &&
             !(((Unk42def0C *)o)->f140c & 0x40000000) &&
             ((Unk42def0B *)o)->f9db != 0x24 &&

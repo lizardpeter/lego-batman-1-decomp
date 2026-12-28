@@ -65,42 +65,43 @@ extern u32 PCDeviceSamplerInvalidation[][2];
 struct IDirect3DSurface9;
 struct nueffecttex_s {
   union {
-    void *resource;
-    IDirect3DTexture9 *d3dtex;
+    void *resource; // 0x0
+    IDirect3DTexture9 *d3dtex; // 0x0
   };
-  u16 width;
-  u16 height;
-  u16 depth;
-  u16 mip_count; // 0x0a
-  u16 requested_levels;
-  u8 pade[2];
-  i32 f10;
-  i32 format;
-  i32 usage;
-  i32 pool;
+  u16 width; // 0x4
+  u16 height; // 0x6
+  u16 depth; // 0x8
+  u16 mip_count; // 0xa
+  u16 requested_levels; // 0xc
+  u8 pad_e[0x10 - 0xe];
+  i32 f10; // 0x10
+  i32 format; // 0x14
+  i32 usage; // 0x18
+  i32 pool; // 0x1c
   union {
     u32 sampler[2]; // 0x20
     struct {
       union {
-        u32 flags;
-        void *sampler_default;
+        u32 flags; // 0x20
+        void *sampler_default; // 0x20
         struct {
-          u32 low : 8;
-          u32 address_u : 3;
-          u32 address_v : 3;
-          u32 address_w : 3;
-          u32 min_filter : 3;
-          u32 mag_filter : 3;
-          u32 mip_filter : 3;
+          u32 low : 8; // 0x20:0
+          u32 address_u : 3; // 0x20:8
+          u32 address_v : 3; // 0x20:11
+          u32 address_w : 3; // 0x20:14
+          u32 min_filter : 3; // 0x20:17
+          u32 mag_filter : 3; // 0x20:20
+          u32 mip_filter : 3; // 0x20:23
         };
       };
-      u32 sampler_extra;
+      u32 sampler_extra; // 0x24
     };
+    i32 flags_20; // 0x20
   };
   IDirect3DSurface9 *surface; // 0x28
-  i32 texture_id;
-  i32 f30;
-  i32 f34;
+  i32 texture_id; // 0x2c
+  i32 f30; // 0x30
+  i32 f34; // 0x34
 };
 
 extern nueffecttex_s g_unk00b10ad8[32];

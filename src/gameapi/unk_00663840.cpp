@@ -71,34 +71,15 @@ struct Unk663930Ref {
   char pad0[0x34];
   Unk663930Scene *scene;
 };
-struct Unk663930Vec {
-  u32 x, y, z;
-};
-struct Unk663930Entry {
-  Unk663930Ref *key;   // 0x00
-  Unk663930Ref *other; // 0x04
-  char pad8[8];
-  f32 rangeSqr;     // 0x10
-  void *special;    // 0x14
-  i32 action0;      // 0x18
-  i32 action1;      // 0x1c
-  i32 action2;      // 0x20
-  u8 b24;           // 0x24
-  u8 b25;           // 0x25
-  u16 w26;          // 0x26
-  u8 b28;           // 0x28
-  char pad29[3];    //
-  Unk663930Vec off; // 0x2c
-};
 
 // FUNCTION: LEGOBATMAN 0x00663930
 void Unk_00663930(Unk663930Ref *key, Unk663930Ref *other, const char *name,
                   const char *a0, const char *a1, const char *a2,
                   Unk663930Vec *off, u16 w, f32 range, u8 b) {
-#define T ((Unk663930Entry *)lbl_00ad2198)
+#define T ((RIDEOBJECT_s *)lbl_00ad2198)
   for (i32 i = 0; i < 4; i++) {
-    if (T[i].key == 0) {
-      T[i].key = key;
+    if (T[i].key_0 == 0) {
+      T[i].key_0 = key;
       if (other != 0) {
         T[i].other = other;
         for (i32 j = 0; j < T[i].other->scene->count; j++)
@@ -107,26 +88,26 @@ void Unk_00663930(Unk663930Ref *key, Unk663930Ref *other, const char *name,
       T[i].b24 = 1;
       T[i].b25 = 0;
       T[i].b28 = b;
-      T[i].action0 = ActionFromName(a0);
-      T[i].action1 = ActionFromName(a1);
-      T[i].action2 = ActionFromName(a2);
+      T[i].anim18 = ActionFromName(a0);
+      T[i].anim1c = ActionFromName(a1);
+      T[i].anim20 = ActionFromName(a2);
       T[i].w26 = w;
       T[i].off = *off;
-      T[i].rangeSqr = range * range;
-      Unk663930Scene *scene = T[i].key->scene;
+      T[i].radius_sqr = range * range;
+      Unk663930Scene *scene = T[i].key_0->scene;
       if (NuStrCmp(name, "") != 0) {
         for (i32 j = 0; j < scene->count; j++) {
           if (NuSpecialExistsFn((nuhspecial_s *)scene->elems[j].special) &&
               NuStrCmp(
                   NuSpecialGetName((nuhspecial_s *)scene->elems[j].special),
                   name) == 0) {
-            T[i].special = scene->elems[j].special;
+            T[i].special_14 = scene->elems[j].special;
             break;
           }
         }
       }
-      if (T[i].special == 0)
-        T[i].special = scene->elems[0].special;
+      if (T[i].special_14 == 0)
+        T[i].special_14 = scene->elems[0].special;
       return;
     }
   }

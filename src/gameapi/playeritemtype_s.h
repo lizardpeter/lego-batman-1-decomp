@@ -46,7 +46,7 @@ struct PLAYERITEMTYPE_s {
       i16 f_f0; // 0xf0
       i16 f_f2; // 0xf2
       u16 hit_sfx; // 0xf4
-      u8 pad_f6[0xf8 - 0xf6];
+      u16 f6; // 0xf6
       i16 wf8; // 0xf8
       u8 ffa; // 0xfa
       u8 pad_fb[0xfd - 0xfb];

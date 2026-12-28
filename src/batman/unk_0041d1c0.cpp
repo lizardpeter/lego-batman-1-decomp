@@ -4767,12 +4767,12 @@ u8 g_unk00936b50[4] = {1, 3, 5};
 u8 g_unk00936b54[4] = {8, 9, 10};
 
 // FUNCTION: LEGOBATMAN 0x00426960
-struct gameobject_s *GetOtherActivePlayer(struct gameobject_s *object) {
-  struct gameobject_s *other = 0;
-  if (object == (gameobject_s *)Player[0]) {
-    other = (gameobject_s *)Player[1];
-  } else if (object == (gameobject_s *)Player[1]) {
-    other = (gameobject_s *)Player[0];
+struct GameObject_s *GetOtherActivePlayer(struct GameObject_s *object) {
+  struct GameObject_s *other = 0;
+  if (object == (GameObject_s *)Player[0]) {
+    other = (GameObject_s *)Player[1];
+  } else if (object == (GameObject_s *)Player[1]) {
+    other = (GameObject_s *)Player[0];
   } else {
     return 0;
   }

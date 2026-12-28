@@ -220,17 +220,12 @@ struct ShopObj {
 // GLOBAL: LEGOBATMAN 0x009c58ec
 Unk_009c58ec_s g_unk009c58ec;
 
-struct Unk4e5b70Spline {
-  i16 count;
-  char pad2[6];
-  nuvec_s *pts;
-};
 
 struct Unk4e5b70Shop {
   char pad0[0xc90];
-  Unk4e5b70Spline *top;
-  Unk4e5b70Spline *bottom;
-  Unk4e5b70Spline *codes;
+  nugspline_s *top;
+  nugspline_s *bottom;
+  nugspline_s *codes;
   char padc9c[0xfc0 - 0xc9c];
   nuvec_s shelf_pos[6];
   nuvec_s sub_pos[7];
@@ -243,13 +238,13 @@ static __declspec(noinline) void FUN_004e5b70(char *name) {
   Unk4e5b70Shop *s = (Unk4e5b70Shop *)WORLD->shop;
   if (s == 0)
     return;
-  s->top = (Unk4e5b70Spline *)NuSplineFind(WORLD->scn140, name);
-  s->bottom = (Unk4e5b70Spline *)NuSplineFind(WORLD->scn140, name);
-  s->codes = (Unk4e5b70Spline *)NuSplineFind(WORLD->scn140, name);
+  s->top = (nugspline_s *)NuSplineFind(WORLD->scn140, name);
+  s->bottom = (nugspline_s *)NuSplineFind(WORLD->scn140, name);
+  s->codes = (nugspline_s *)NuSplineFind(WORLD->scn140, name);
   if (s->top == 0 || s->bottom == 0 || s->codes == 0)
     return;
-  i32 n1 = s->top->count;
-  i32 n2 = s->bottom->count;
+  i32 n1 = s->top->length;
+  i32 n2 = s->bottom->length;
   i32 i;
   nuvec_s first;
   nuvec_s last;
@@ -282,11 +277,11 @@ static void FUN_004e5e00(struct nugscn_s *scene, char *name, i32 count,
                          struct nugspline_s **out, u16 *angle) {
   *out = NuSplineFind(scene, name);
   if (*out != 0) {
-    if (((Unk4e5b70Spline *)*out)->count != count) {
+    if (((nugspline_s *)*out)->length != count) {
       *out = 0;
       return;
     }
-    nuvec_s *pts = ((Unk4e5b70Spline *)*out)->pts;
+    nuvec_s *pts = ((nugspline_s *)*out)->pts;
     *angle = NuAtan2D(pts[5].x - pts[0].x, pts[5].z - pts[0].z) - 0x4000;
   }
 }
@@ -799,7 +794,7 @@ struct ShopData {
   nuvec_s letters[(0x628 - 0x104) / 0xc]; // 0x104
   char pad620[0x628 - 0x620];
   i32 cheat_count;             // 0x628
-  Unk4e5b70Spline *characters; // 0x62c
+  nugspline_s *characters; // 0x62c
   void *character_cam;         // 0x630
   void *character_spline;      // 0x634
   u16 character_angle;         // 0x638
@@ -809,7 +804,7 @@ struct ShopData {
   void *cutscene_cam;    // 0x644
   char pad648[0x9ac - 0x648];
   i32 suit_count;              // 0x9ac
-  Unk4e5b70Spline *cam;        // 0x9b0
+  nugspline_s *cam;        // 0x9b0
   nuvec_s *cam_from;           // 0x9b4
   nuvec_s *cam_to;             // 0x9b8
   ShopRecord categories[6];    // 0x9bc
@@ -1009,7 +1004,7 @@ void FUN_004e70a0(char *world) {
     }
     s->hints[i].special = s->letters[i];
   }
-  s->cam = (Unk4e5b70Spline *)NuSplineFind(
+  s->cam = (nugspline_s *)NuSplineFind(
       (nugscn_s *)((WORLDINFO_s *)world)->scn140_140, "shop_cam");
   if (s->cam != 0) {
     s->cam_from = &s->cam->pts[0];

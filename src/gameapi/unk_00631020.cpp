@@ -515,39 +515,22 @@ struct Anim631c70 {
   i32 a[5];
   i32 b[16];
 };
-struct Obj631c70 {
-  char pad0[0x58];
-  u16 f58;
-  u16 f5a;
-  char pad5c[0x246 - 0x5c];
-  u16 f246;
-  char pad248[0x114c - 0x248];
-  Anim631c70 *anim;
-  char pad1150[0x1254 - 0x1150];
-  f32 f1254;
-  char pad1258[0x1304 - 0x1258];
-  u16 f1304;
-  u16 f1306;
-  u16 f1308;
-  char pad130a[6];
-  u32 flags;
-};
 // FUNCTION: LEGOBATMAN 0x00631c70
-void FUN_00631c70(Obj631c70 *obj) {
-  obj->flags &= ~8u;
-  obj->f58 = obj->f5a = obj->f246 = obj->f58 + 0x8000;
-  if (obj->anim) {
-    for (i32 i = 0; i < obj->anim->n; i++) {
-      obj->anim->a[i] += 0x8000;
-      i32 *q = &obj->anim->a[i];
-      obj->anim->b[i] = 0x8000 - obj->anim->b[i];
+void FUN_00631c70(GameObject_s *obj) {
+  obj->flags1310 &= ~8u;
+  obj->yaw58 = obj->move_angle = obj->u246 = obj->yaw58 + 0x8000;
+  if (obj->anim_114c) {
+    for (i32 i = 0; i < obj->anim_114c->n; i++) {
+      obj->anim_114c->a[i] += 0x8000;
+      i32 *q = &obj->anim_114c->a[i];
+      obj->anim_114c->b[i] = 0x8000 - obj->anim_114c->b[i];
     }
   }
-  obj->flags &= ~0x10u;
+  obj->flags1310 &= ~0x10u;
   obj->f1254 = 1.0f;
-  obj->f1306 = 0;
-  obj->f1304 = 0;
-  obj->f1308 = 0;
+  obj->secondary_lean_angle = 0;
+  obj->f1304_1304 = 0;
+  obj->f1308_1308 = 0;
 }
 
 // FUNCTION: LEGOBATMAN 0x00631d20

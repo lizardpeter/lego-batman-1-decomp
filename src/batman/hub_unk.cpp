@@ -5162,14 +5162,6 @@ i32 Missions_NumCompleted(MISSIONSYS_s *system, UnkMissionSave *save,
                           i32 complete);
 void Unk004ecb50();
 
-struct HubPanelArea {
-  u8 pad0[0x7c];
-  i32 flags; // 0x7c
-  u8 pad80[0x8c - 0x80];
-  u16 challenge_trial_time; // 0x8c
-  i8 episode_index;         // 0x8e
-  u8 pad8f[0xbc - 0x8f];
-};
 struct HubPanelSave {
   u8 pad0[3];
   u8 area_complete; // 0x03
@@ -5331,26 +5323,26 @@ void Hub_DrawPanel(WORLDINFO_s *world) {
     } else if (HubArea == 102) {
       i32 gold_total = 0;
       i32 gold_count = 0;
-      HubPanelArea *area = (HubPanelArea *)((char *)ADataList);
+      AREADATA_s *area = (AREADATA_s *)((char *)ADataList);
       HubPanelSave *save = (HubPanelSave *)(((char *)Game_) + 0x77d8);
       for (i32 i = 0; i < AREACOUNT; ++i, ++area) {
-        if ((area->flags & 0x62) != 0 || area->episode_index != -1 ||
-            (area->flags & 0x10) != 0 || (area->flags & 0x2000) != 0) {
+        if ((area->flags_7c & 0x62) != 0 || area->b8e != -1 ||
+            (area->flags_7c & 0x10) != 0 || (area->flags_7c & 0x2000) != 0) {
           continue;
         }
-        if ((area->flags & 0x100) != 0) {
+        if ((area->flags_7c & 0x100) != 0) {
           if (EpisodeGoldBrickForSuperBonus != 0) {
             ++gold_total;
             if (save[i].area_complete != 0) {
               ++gold_count;
             }
           }
-        } else if ((area->flags & 4) != 0) {
+        } else if ((area->flags_7c & 4) != 0) {
           ++gold_total;
           if (save[i].challenge_trial_time < area->challenge_trial_time) {
             ++gold_count;
           }
-        } else if ((area->flags & 0x800) == 0) {
+        } else if ((area->flags_7c & 0x800) == 0) {
           ++gold_total;
           if (save[i].area_complete != 0) {
             ++gold_count;
@@ -5369,11 +5361,11 @@ void Hub_DrawPanel(WORLDINFO_s *world) {
   }
 
   if (HubLastArea != -1 && hub_area_time > 0.0f) {
-    if (((HubPanelArea *)((char *)ADataList))[HubLastArea].flags & 0x100) {
+    if (((AREADATA_s *)((char *)ADataList))[HubLastArea].flags_7c & 0x100) {
       HubDrawSuperBonusStats(
-          (AREADATA_s *)&((HubPanelArea *)((char *)ADataList))[HubLastArea],
+          (AREADATA_s *)&((AREADATA_s *)((char *)ADataList))[HubLastArea],
           hub_area_time);
-    } else if (((HubPanelArea *)((char *)ADataList))[HubLastArea].flags & 4) {
+    } else if (((AREADATA_s *)((char *)ADataList))[HubLastArea].flags_7c & 4) {
       HubDrawBonusStats(hub_area_time, HubLastArea, -1, -1);
     } else {
       FUN_00496b60(hub_area_time, HubLastArea, -1);

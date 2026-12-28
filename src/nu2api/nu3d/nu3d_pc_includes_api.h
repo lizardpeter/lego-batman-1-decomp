@@ -19,7 +19,7 @@ i32 NuHGobjRndr(struct NUHGOBJ_EVAL *object, struct numtx_s *matrix, i32 count,
                 i16 *layers);
 struct NUHGOBJ_POI *NuHGobjGetPOI(struct NUHGOBJ_EVAL *object, u8 index);
 i32 NuRndrSetAmbientLightSpecular(const struct nuvec4_s *colour);
-struct Unk006f16d0Cursor *NuDisplayListLinkItems(struct Unk006f16d0Item *item,
+struct DLVari *NuDisplayListLinkItems(struct Unk006f16d0Item *item,
                                                  i32 count);
 #ifdef __cplusplus
 }
@@ -156,7 +156,7 @@ struct Unk006f0bb0Obj;
 struct Unk006f0cd0Obj;
 struct NUGSCN_s;
 struct Unk6f9060Obj;
-struct Unk006f16d0Cursor;
+struct DLVari;
 struct Unk006f16d0Item;
 struct Unk006f1c80Obj;
 struct Unk006f4920Arg;
@@ -169,9 +169,9 @@ struct nueffecttex_s *Unk006f3990(u32 div, i32 levels, i32 usage);
 struct DebrisPartHeader;
 struct DebrisChunk;
 struct DebrisMaterial;
-struct PartList_s;
-struct PartPacket_s;
-void AddParticleGroupToDisplayList(PartPacket_s *group);
+struct Unk_029f44d0_s;
+struct DebrisPacket;
+void AddParticleGroupToDisplayList(DebrisPacket *group);
 void BuildDebrisVerts(DebrisPartHeader *header, DebrisChunk *chunk,
                       DebrisMaterial *material, f32 time, numtx_s *matrix,
                       i32 particle_type, f32 unused_a, f32 unused_b,
@@ -207,7 +207,7 @@ i32 FUN_006fa630(struct nueffecttex_s *src);
 void Unk_006f11e0(f32, f32, i32);
 void NuSetInnerClamped(struct Unk006f1c80Obj *obj, i32, f32 v);
 
-void FUN_006f4d60(PartList_s *list, void *state);
+void FUN_006f4d60(Unk_029f44d0_s *list, void *state);
 void FUN_006f9060(Unk6f9060Obj *obj);
 
 extern "C" i32 NuRndrSwapScreen(i32 mode);

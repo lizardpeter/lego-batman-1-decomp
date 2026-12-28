@@ -550,20 +550,6 @@ struct SMShortView_s {
   char pad2[0x9c - 2];
 };
 
-struct SMObj0062f070 {
-  char pad0[0x42];
-  u16 w42;
-  char pad44[0x9a8 - 0x44];
-  SMObj0062f070 *p9a8;
-  char pad9ac[0x9d0 - 0x9ac];
-  u16 w9d0;
-  char pad9d2[0x9db - 0x9d2];
-  i8 b9db;
-  char pad9dc[2];
-  i8 b9de;
-  char pad9df[0x9e4 - 0x9df];
-  u32 f9e4;
-};
 struct SMMove0062f070 {
   u16 w0;
   u16 w2;
@@ -575,7 +561,7 @@ struct SMMove0062f070 {
 struct SMObj0062ef90 {
   char pad0[8];
   char packet[0x9a8 - 8];
-  SMObj0062f070 *p9a8;
+  GameObject_s *p9a8;
   char pad9ac[0x9db - 0x9ac];
   i8 b9db;
   char pad9dc[2];
@@ -599,7 +585,7 @@ f32 *__fastcall FUN_0062ef90(SMObj0062ef90 *obj) {
         SMMove0062f070 *m =
             (SMMove0062f070 *)((char *)SpecialMoves + obj->b9de * 0x9c);
         u16 v = m->w6;
-        if ((i16)v != -1 && (obj->p9a8->f9e4 & 0x400)) {
+        if ((i16)v != -1 && (obj->p9a8->flags9e4 & 0x400)) {
           return AnimPlaying((ANIMPACKET_s *)obj->packet, (i16)v, 1, 1);
         }
         return AnimPlaying((ANIMPACKET_s *)obj->packet, (i16)m->w2, 1, 1);
@@ -610,26 +596,26 @@ f32 *__fastcall FUN_0062ef90(SMObj0062ef90 *obj) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0062f070
-void SpecialMove_PickAnim_0062f070(SMObj0062f070 *obj) {
+void SpecialMove_PickAnim_0062f070(GameObject_s *obj) {
   if (obj != 0 && LEGOCONTEXT_SPECIALMOVE != -1) {
     if (LEGOCONTEXT_SPECIALMOVE2 != -1) {
-      if (obj->b9db == LEGOCONTEXT_SPECIALMOVE) {
+      if (obj->context_id == LEGOCONTEXT_SPECIALMOVE) {
         SMMove0062f070 *m =
             (SMMove0062f070 *)((char *)SpecialMoves + obj->b9de * 0x9c);
-        if (obj->f9e4 & 0x400) {
-          obj->w42 = m->w4;
+        if (obj->flags9e4 & 0x400) {
+          obj->anim_packet.requested_animation_3a = m->w4;
         } else {
-          obj->w42 = m->w0;
+          obj->anim_packet.requested_animation_3a = m->w0;
         }
-      } else if (obj->b9db == LEGOCONTEXT_SPECIALMOVE2) {
+      } else if (obj->context_id == LEGOCONTEXT_SPECIALMOVE2) {
         SMMove0062f070 *m =
             (SMMove0062f070 *)((char *)SpecialMoves + obj->b9de * 0x9c);
-        if ((obj->p9a8->f9e4 & 0x400) && (i16)m->w6 != -1) {
-          obj->w42 = m->w6;
+        if ((obj->force_target->flags9e4 & 0x400) && (i16)m->w6 != -1) {
+          obj->anim_packet.requested_animation_3a = m->w6;
         } else {
-          obj->w42 = m->w2;
+          obj->anim_packet.requested_animation_3a = m->w2;
         }
-        obj->w9d0 = obj->w42;
+        obj->h9d0 = obj->anim_packet.requested_animation_3a;
       }
     }
   }

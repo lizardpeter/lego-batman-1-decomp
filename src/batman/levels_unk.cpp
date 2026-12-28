@@ -86,6 +86,7 @@ struct AIPATH_s;
 #include "unk_0060ce80_api.h"
 #include "../gameapi/bolt_unk.h"
 #include "tube_s.h"
+#include "../gameapi/addpart_unk.h"
 
 // GLOBAL: LEGOBATMAN 0x009cea80
 Unk00508e60State g_unk009cea80;
@@ -933,40 +934,6 @@ struct CutStopInfo_unk;
 extern CutStopInfo_unk *g_unk00acb71c;
 extern u8 debris_object_switches[];
 
-struct Unk50b530Part {
-  numtx_s *matrix;
-  u32 pad4;
-  nuvec_s *velocity;
-  u32 padc[2];
-  f32 start_radius;
-  f32 end_radius;
-  f32 gravity;
-  u32 pad20;
-  nuhspecial_s *special;
-  u32 pad28;
-  u32 flags;
-  u32 pad30[3];
-  void (*impact_fn)(PART_s *);
-  void (*collide)(PART_s *);
-  void (*kill_fn)(PART_s *);
-  u32 pad48[2];
-  u32 pad50;
-  u32 pad54;
-  u32 f58;
-  u32 f5c;
-  u32 pad60[(0x9c - 0x60) / 4];
-  f32 time_step;
-  u32 pada0[(0xb4 - 0xa0) / 4];
-  f32 fade_time;
-  u32 padb8;
-  u32 fbc;
-  u32 padc0[2];
-  u32 fc8;
-  u32 padcc[(0xd4 - 0xcc) / 4];
-  u8 flicker;
-  u8 padd5;
-  u16 padd6;
-};
 struct Unk_0095e070_s;
 extern f32 FRAMETIME;
 struct PART_s;
@@ -1005,7 +972,7 @@ void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
       sp = &g_unk009cec88.f_24;
     }
     if (NuSpecialExistsFn(sp) != 0) {
-      Unk50b530Part part = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+      AddPartParams part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
       numtx_s mtx;
       nuvec_s vec;
       nuvec_s centre;
@@ -1026,18 +993,18 @@ void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
       part.end_radius = part.start_radius;
       part.gravity = 0.0f;
       part.special = sp;
-      part.padc[0] = (u32)obj;
-      part.padc[1] = 0;
-      part.flicker = 1;
-      part.pad48[1] = (u32)FUN_00509410;
-      part.pad50 = (u32)FUN_005093e0;
-      part.kill_fn = FUN_00509620;
+      part.pc[0] = (u32)obj;
+      part.pc[1] = 0;
+      part.flicker_flags = 1;
+      part.f_48[1] = (u32)FUN_00509410;
+      part.f_50 = (u32)FUN_005093e0;
+      part.kill_fn_44 = FUN_00509620;
       if (a == 0) {
         part.start_radius = part.start_radius * (f64)0.15f;
         part.flags = 0x10120310;
         part.f5c =
             *(u32 *)(*(char **)&WORLD->game_debris_sys_138->entries + 0x910);
-        part.f58 = (u32)PartDraw_Flickerer;
+        part.f58_58 = (u32)PartDraw_Flickerer;
         part.fc8 = 0xaab;
         part.fbc = 0x8000;
       } else {
@@ -1047,7 +1014,7 @@ void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
       }
       part.fade_time = a == 0 ? 4.0f : 3.0f;
       part.time_step = FRAMETIME;
-      part.collide = PartCollide_2D;
+      part.collision_fn = PartCollide_2D;
       PART_s *p = (PART_s *)AddPart((AddPartParams *)&part);
       if (p != 0) {
         i32 hit = ObjHitObj_Flags(obj);
@@ -1188,7 +1155,7 @@ void RoofBottoms_A_Update(WORLDINFO_s *world) {
 // FUNCTION: LEGOBATMAN 0x0050a3e0
 void FUN_0050a3e0(GameObject_s *obj, nuvec_s *pos) {
   if (obj != 0 && pos != 0 && NuSpecialExistsFn(&trenchrun.bomb) != 0) {
-    Unk50b530Part part = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+    AddPartParams part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
     numtx_s mtx;
     nuvec_s vec;
     nuvec_s centre;
@@ -1209,18 +1176,18 @@ void FUN_0050a3e0(GameObject_s *obj, nuvec_s *pos) {
     part.end_radius = part.start_radius;
     part.gravity = 0.0f;
     part.special = &trenchrun.bomb;
-    part.padc[0] = (u32)obj;
+    part.pc[0] = (u32)obj;
     part.start_radius = part.start_radius * 0.75;
-    part.padc[1] = 0;
-    part.flicker = 1;
+    part.pc[1] = 0;
+    part.flicker_flags = 1;
     part.flags = 0x18800393;
-    part.pad48[1] = 0;
-    part.pad50 = 0;
+    part.f_48[1] = 0;
+    part.f_50 = 0;
     part.time_step = FRAMETIME;
     part.impact_fn = PartImpact_ThermalDetonator;
-    part.kill_fn = (void (*)(PART_s *))PartKill_ThermalDetonator;
+    part.kill_fn_44 = (void (*)(PART_s *))PartKill_ThermalDetonator;
     part.fade_time = 4.5f;
-    part.collide = PartCollide_3D;
+    part.collision_fn = PartCollide_3D;
     PART_s *p = (PART_s *)AddPart((AddPartParams *)&part);
     if (p != 0) {
       i32 hit = ObjHitObj_Flags(obj);
@@ -1440,7 +1407,7 @@ void FUN_0050b410(PART_s *obj_) {
 // FUNCTION: LEGOBATMAN 0x0050b530
 void FUN_0050b530(void) {
   nuvec_s vel;
-  Unk50b530Part params = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+  AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   nuvec_s centre;
   numtx_s matrix;
   NuMtxSetIdentity(&matrix);
@@ -1454,19 +1421,19 @@ void FUN_0050b530(void) {
   NuSpecialGetRadius(&EvilArcticC.dabomb, &centre, &params.start_radius);
   params.end_radius = params.start_radius;
   params.special = &EvilArcticC.dabomb;
-  params.padc[0] = 0;
+  params.pc[0] = 0;
   params.start_radius = params.start_radius * 0.75;
-  params.padc[1] = 0;
+  params.pc[1] = 0;
   params.gravity = -1.0f;
-  params.flicker = 1;
-  params.pad50 = 0;
-  params.kill_fn = (void (*)(PART_s *))FUN_0050b410;
+  params.flicker_flags = 1;
+  params.f_50 = 0;
+  params.kill_fn_44 = (void (*)(PART_s *))FUN_0050b410;
   params.time_step = FRAMETIME;
   params.flags = 0x8800393;
   params.fade_time = 6.0f;
   params.flags = 0x8800393;
   params.impact_fn = PartImpact_Brick;
-  params.collide = PartCollide_3D;
+  params.collision_fn = PartCollide_3D;
 
   AddPart((AddPartParams *)&params);
 }
@@ -2096,7 +2063,7 @@ static void FUN_00508a10(PART_s *part) {
 // FUNCTION: LEGOBATMAN 0x00508b40
 void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
   if (obj != 0 && pos != 0 && NuSpecialExistsFn(&g_unk009cea80.f_18) != 0) {
-    Unk50b530Part part = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+    AddPartParams part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
     numtx_s mtx;
     nuvec_s vec;
     nuvec_s centre;
@@ -2119,20 +2086,20 @@ void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
     part.end_radius = part.start_radius;
     part.gravity = -2.0f;
     part.special = &g_unk009cea80.f_18;
-    part.padc[0] = (u32)obj;
-    part.padc[1] = 0;
+    part.pc[0] = (u32)obj;
+    part.pc[1] = 0;
     part.start_radius = part.start_radius * 0.75;
-    part.flicker = 1;
-    part.pad48[1] = (u32)FUN_00508a10;
-    part.pad50 = (u32)PartStop_Flickerer;
+    part.flicker_flags = 1;
+    part.f_48[1] = (u32)FUN_00508a10;
+    part.f_50 = (u32)PartStop_Flickerer;
     part.flags = 0x10000390;
     if (mode != 1)
       part.flags = 0x18800392;
     part.impact_fn = 0;
     part.time_step = FRAMETIME;
     part.fade_time = 4.5f;
-    part.kill_fn = (void (*)(PART_s *))PartKill_ThermalDetonator;
-    part.collide = PartCollide_2D;
+    part.kill_fn_44 = (void (*)(PART_s *))PartKill_ThermalDetonator;
+    part.collision_fn = PartCollide_2D;
     PART_s *p = (PART_s *)AddPart((AddPartParams *)&part);
     if (p != 0) {
       ObjHitObj_Flags(obj);
@@ -2232,7 +2199,7 @@ float NuRandFloat(void);
 
 // FUNCTION: LEGOBATMAN 0x00504cf0
 void BotanicGardens_D_FireSeed(GameObject_s *obj, i32 type) {
-  Unk50b530Part part = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
+  AddPartParams part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   nuhspecial_s special;
   numtx_s mtx;
   nuvec_s vec;
@@ -2253,7 +2220,7 @@ void BotanicGardens_D_FireSeed(GameObject_s *obj, i32 type) {
     NuSpecialFind(WorldInfo_CurrentlyActive()->scn140, &special, "BOMB_SEED",
                   0);
     part.impact_fn = (void (*)(PART_s *))PartImpact_BlackSeed;
-    part.kill_fn = (void (*)(PART_s *))PartKill_BlackSeed;
+    part.kill_fn_44 = (void (*)(PART_s *))PartKill_BlackSeed;
     NuMtxSetIdentity(&mtx);
     NuMtxSetTranslation(&mtx, (nuvec_s *)&obj->locator_mtx[1].m[12]);
     mtx.m31 = mtx.m31 + (f64)0.12f;
@@ -2276,13 +2243,13 @@ void BotanicGardens_D_FireSeed(GameObject_s *obj, i32 type) {
   part.velocity = &vec;
   part.special = &special;
   part.time_step = FRAMETIME;
-  part.padc[0] = (u32)obj;
-  part.padc[1] = 0;
-  part.flicker = 1;
+  part.pc[0] = (u32)obj;
+  part.pc[1] = 0;
+  part.flicker_flags = 1;
   part.fade_time = 6.0f;
-  part.pad50 = 0;
+  part.f_50 = 0;
   part.flags = 0x8800393;
-  part.collide = PartCollide_3D;
+  part.collision_fn = PartCollide_3D;
   AddPart((AddPartParams *)&part);
 }
 

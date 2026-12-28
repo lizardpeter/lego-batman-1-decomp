@@ -119,15 +119,28 @@ extern Unk_029e6380_s g_unk029e6380;
 
 struct DynItem732a40;
 struct Unk6eaf10;
+struct PartScene_s;
+struct RndrListState;
+struct Unk006f16d0Cmd;
 typedef struct Unk_029f44d0_s { // size 0x44
   union {
     u8 f_0[68]; // 0x0
     struct {
-      u8 pad1_0[0x8];
+      PartScene_s *scene; // 0x0
+      i32 material_id; // 0x4
       Unk6eaf10 *f_8; // 0x8
-      u8 pad1_c[0x4];
+      u8 pad_c[0x10 - 0xc];
       DynItem732a40 *f_10; // 0x10
       DynItem732a40 *f_14; // 0x14
+      u8 *dynamic_geometry; // 0x18
+      u8 pad_1c[0x24 - 0x1c];
+      u8 *items; // 0x24
+    };
+    struct {
+      u8 pad_0[0x8 - 0x0];
+      RndrListState *state; // 0x8
+      u8 pad_c_[0x14 - 0xc];
+      Unk006f16d0Cmd *mtl_last; // 0x14
     };
   };
 } Unk_029f44d0_s;
