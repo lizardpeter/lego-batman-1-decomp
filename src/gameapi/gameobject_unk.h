@@ -365,13 +365,13 @@ struct Unk5abbd0Target;
 struct CHARACTERDATA_s;
 struct Unk5aba20Inner;
 struct GrappleSelA;
-struct GrappleSelB;
-struct Unk5abb10Inner;
-struct Obj005dfba0B;
-struct Unk675ab0B;
-struct Unk440fd0CharacterData;
+struct GAMEPAD_s;
+struct GAMEPAD_s;
+struct CHARACTERDATA_s;
+struct CHARACTERDATA_s;
+struct CHARACTERDATA_s;
 struct Unk440fd0Target;
-struct Unk43eb20Hold;
+struct CHARACTERDATA_s;
 struct GameObject_s {
   union {
     GameObject_s *objptr; // 0x0, AddGameObject: itself
@@ -540,11 +540,11 @@ struct GameObject_s {
     };
     struct {
       u8 pad_8_____________[0x54 - 0x8];
-      Obj005dfba0B *f54_54_________; // 0x54
+      CHARACTERDATA_s *f54_54_________; // 0x54
     };
     struct {
       u8 pad_8______________[0x54 - 0x8];
-      Unk675ab0B *p54_54___________; // 0x54
+      CHARACTERDATA_s *p54_54___________; // 0x54
     };
     struct {
       u8 pad_8_______________[0x54 - 0x8];
@@ -565,11 +565,11 @@ struct GameObject_s {
     };
     struct {
       u8 pad_8_________________[0x54 - 0x8];
-      Unk440fd0CharacterData *character_data_54________; // 0x54
+      CHARACTERDATA_s *character_data_54________; // 0x54
     };
     struct {
       u8 pad_8__________________[0x54 - 0x8];
-      Unk43eb20Hold *hold; // 0x54
+      CHARACTERDATA_s *hold; // 0x54
     };
   };
   union {
@@ -1418,11 +1418,11 @@ struct GameObject_s {
     };
     struct {
       u8 pad_b98_______[0x112c - 0xb98];
-      struct GrappleSelB *b_112c; // 0x112c
+      struct GAMEPAD_s *b_112c; // 0x112c
     };
     struct {
       u8 pad_b98________[0x112c - 0xb98];
-      Unk5abb10Inner *p112c_112c_; // 0x112c
+      GAMEPAD_s *p112c_112c_; // 0x112c
     };
     struct {
       u8 pad_b98_________[0x112c - 0xb98];

@@ -29,6 +29,7 @@
 #include "gameobject_unk.h"
 #include "../batman/apicharsys_s.h"
 #include "../batman/worldinfo_unk.h"
+#include "../batman/punchrails.h"
 
 // FUNCTION: LEGOBATMAN 0x006320d0
 static f32 NuFabs(f32 f);
@@ -77,24 +78,19 @@ struct EntryList00632630 {
   i16 count;
 };
 
-struct FUN_00632110_sys {
-  char *forces;
-  short count;
-  short pad6;
-};
 
 
 // FUNCTION: LEGOBATMAN 0x00632110
 void FUN_00632110(WORLDINFO_s *w) {
   w->sys_528c = 0;
   if ((u8)w->p12c_12c[0x11b] > 0) {
-    w->sys_528c = (FUN_00632110_sys *)GameBufferAlloc((variptr_u *)w->buf104_104_,
+    w->sys_528c = (PunchRails *)GameBufferAlloc((variptr_u *)w->buf104_104_,
                                                  (variptr_u *)w->buf108, 8);
-    w->sys_528c->pad6 = 0;
-    w->sys_528c->count = (u8)w->p12c_12c[0x11b];
+    w->sys_528c->count = 0;
+    w->sys_528c->count_4 = (u8)w->p12c_12c[0x11b];
     w->sys_528c->forces = (char *)GameBufferAlloc(
-        (variptr_u *)w->buf104_104_, (variptr_u *)w->buf108, w->sys_528c->count * 0xa84);
-    for (i32 i = 0; i < w->sys_528c->count; i++) {
+        (variptr_u *)w->buf104_104_, (variptr_u *)w->buf108, w->sys_528c->count_4 * 0xa84);
+    for (i32 i = 0; i < w->sys_528c->count_4; i++) {
       *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa64) = -1;
       *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa68) = -1;
       *(i32 *)(w->sys_528c->forces + i * 0xa84 + 0xa6c) = -1;

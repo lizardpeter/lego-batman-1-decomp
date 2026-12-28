@@ -796,10 +796,6 @@ struct Unk0063c2e0Node {
   char pad4[0x20];
   Unk0063c2e0Data *data;
 };
-struct Unk0063c2e0Anim {
-  char pad0[0x24];
-  Unk0063c2e0Node *head;
-};
 struct Unk0063c2e0B {
   char pad0[0x15b8];
   u16 id;

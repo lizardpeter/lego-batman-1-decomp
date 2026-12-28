@@ -847,6 +847,7 @@ void CustomiserFlushMaterials(i32 a) {
 
 #include "../nu2api/numath/numtx.h"
 #include "../nu2api/numath/numtx_api.h"
+#include "unk611640list.h"
 struct Res00610df0 {
   i32 pad0;
   i32 special[8];
@@ -1119,11 +1120,6 @@ i32 FUN_006115a0() {
 extern char **TTab;
 i16 g_unk009cdaac;
 
-struct Unk611640List {
-  char pad0[0xc];
-  NUMTL **arr;
-  i32 count;
-};
 
 // FUNCTION: LEGOBATMAN 0x00611640
 void FUN_00611640() {
@@ -1519,6 +1515,7 @@ i16 g_unk009cdb54;
 #include "../nu2api/nu3d/nuhspecial.h"
 #include "anim_unk.h"
 #include "addpart_unk.h"
+#include "../nu2api/nu3d/nuhgobj_unk.h"
 
 // FUNCTION: LEGOBATMAN 0x00612340
 void FUN_00612340() {
@@ -1619,11 +1616,6 @@ u64 Cheats_CheckFlags(u64 flags);
 struct ModelRef006125f0 {
   i16 id;
   i16 pad2;
-};
-struct Hier006125f0 {
-  char pad0[0xc];
-  NUMTL **materials;
-  i32 material_count;
 };
 struct Res006125f0 {
   void *scene;

@@ -59,8 +59,8 @@ struct MoveCharData;
 struct MoveCharData;
 struct MoveCharData;
 struct PTH_Tab_s;
-struct Hier006125f0;
-struct CutDrawAnimConfig;
+struct NUHGOBJ_EVAL;
+struct PTH_Tab_s;
 struct NUHGOBJ_EVAL;
 // A loaded character model; APICHARSYS_s::models holds these.
 struct CHARACTERMODEL_s {
@@ -69,15 +69,16 @@ struct CHARACTERMODEL_s {
   u8 loaded; // 0x3
   union {
     struct GRVHierarchy *hierarchy; // 0x4
-    Hier006125f0 *hierarchy_4_; // 0x4
+    NUHGOBJ_EVAL *hierarchy_4_; // 0x4
     NUHGOBJ_EVAL *hierarchy_4__; // 0x4
+    void *ptr; // 0x4
   };
   union {
     void **model_data_a; // 0x8
     PTH_Tab_s **animation_configs; // 0x8
     u32 **anims; // 0x8
     MoveCharData *p08; // 0x8
-    CutDrawAnimConfig **animation_configs_8; // 0x8
+    PTH_Tab_s **animation_configs_8; // 0x8
   };
   union {
     void **model_data_b; // 0xc

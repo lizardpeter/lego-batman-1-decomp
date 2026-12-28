@@ -393,10 +393,6 @@ i32 Unk_004374d0(void) { return ((i32)g_customiserInternal.data); }
 
 struct GAMESAVE_s;
 
-struct AreaView004374e0 {
-  u8 pad0[0x7c];
-  u32 flags; // 0x7c
-};
 
 
 struct BuildItView004374e0 {

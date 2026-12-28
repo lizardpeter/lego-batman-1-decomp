@@ -35,10 +35,14 @@ struct APIDEBRISENTRY_s {
 };
 
 struct APIDEBRISENTRY_s;
+struct Unk43d9d0Fx;
 struct APIDEBRISSYS_s {
   i32 named_count; // 0x0
   i32 capacity; // 0x4
-  APIDEBRISENTRY_s *entries; // 0x8
+  union {
+    APIDEBRISENTRY_s *entries; // 0x8
+    Unk43d9d0Fx *p8; // 0x8
+  };
 };
 
 typedef struct AREASAVE_s {
@@ -318,12 +322,12 @@ typedef struct HINTSYS { // size 0x1c
 } HINTSYS;
 
 struct Unk5f4e00Seek;
-struct Unk5f4e00Type;
+struct PLAYERITEMTYPE_s;
 struct PLAYERITEM_s {
   NULISTLNK link; // 0x0
   union {
     PLAYERITEMTYPE_s *type; // 0x8
-    Unk5f4e00Type *type_8; // 0x8
+    PLAYERITEMTYPE_s *type_8; // 0x8
   };
   union {
     nuvec_s pos; // 0xc

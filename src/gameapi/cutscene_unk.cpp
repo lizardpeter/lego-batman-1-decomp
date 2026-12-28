@@ -775,6 +775,8 @@ f32 CUTSUBTITLEDEFAULT_FITWIDTH = 1.7f;
 #include "cutdrawcharsys.h"
 #include "../batman/gamecharacterdata_s.h"
 #include "itemtable.h"
+#include "../batman/icondrawname.h"
+#include "../batman/pth_tab_s.h"
 
 MINICAM_ADDSUBTITLE_s g_unk00963860 = {-1,
                                        CUTSUBTITLEDEFAULT_R,
@@ -1092,10 +1094,6 @@ static void CutScene_Configure(CUTINFO_s *cut, char *name, VARIPTR *buf,
   }
 }
 
-struct CutCharEntry {
-  i16 id; // 0x00
-  u8 pad2[0x6c - 2];
-};
 struct CutPlayerName {
   u8 pad0[0xc];
   char *name; // 0x0c
@@ -1125,7 +1123,7 @@ struct CutWorld2 {
   u8 pad0[0x130];
   CutLevelChars *level_chars; // 0x130
   u8 pad134[0x5398 - 0x134];
-  CutCharEntry *chars; // 0x5398
+  CHARACTERMODEL_s *chars; // 0x5398
   i32 char_count;      // 0x539c
 };
 struct APICHARSYS_s;
@@ -1145,10 +1143,10 @@ static void *CutSceneFindModel(char *name, i32 flag, i32 *out) {
     for (i = 0; i < ((APICHARSYS_s *)apicharsys)->count; i++) {
       if (NuStrICmp(name,
                     ((CHARACTERDATA_s *)
-                         CDataList)[((APICHARSYS_s *)apicharsys)->chars[i].id]
+                         CDataList)[((APICHARSYS_s *)apicharsys)->chars[i].model_id]
                         .name) == 0) {
         if (out != NULL) {
-          *out = ((APICHARSYS_s *)apicharsys)->chars[i].id;
+          *out = ((APICHARSYS_s *)apicharsys)->chars[i].model_id;
         }
         return &((APICHARSYS_s *)apicharsys)->chars[i];
       }
@@ -1156,10 +1154,10 @@ static void *CutSceneFindModel(char *name, i32 flag, i32 *out) {
     if (world != NULL) {
       for (i = 0; i < world->char_count; i++) {
         if (NuStrICmp(name,
-                      ((CHARACTERDATA_s *)CDataList)[world->chars[i].id].name) ==
+                      ((CHARACTERDATA_s *)CDataList)[world->chars[i].model_id].name) ==
             0) {
           if (out != NULL) {
-            *out = world->chars[i].id;
+            *out = world->chars[i].model_id;
           }
           return &world->chars[i];
         }
@@ -1174,7 +1172,7 @@ static void *CutSceneFindModel(char *name, i32 flag, i32 *out) {
                           ->playermodelids[world->level_chars->list[i].alt];
             if (idx != -1) {
               if (out != NULL) {
-                *out = ((APICHARSYS_s *)apicharsys)->chars[idx].id;
+                *out = ((APICHARSYS_s *)apicharsys)->chars[idx].model_id;
               }
               return &((APICHARSYS_s *)apicharsys)->chars[idx];
             }
@@ -2078,10 +2076,6 @@ void CutScene_Cb_0061b9d0(void *rigid, nuhspecial_s *instance, NUMTX *matrix) {
   NuRndrEndReflectionRender();
 }
 
-struct CutDrawAnimConfig {
-  u32 pad0;
-  u8 flags; // 0x04: 2 cycle
-};
 
 
 
@@ -2182,11 +2176,6 @@ struct GCutscene {
   CutDrawLocatorInstSys *locator_instance; // 0xa8
 };
 
-struct CutDrawItem { // size 0x50
-  u8 pad0[0x1a];
-  i16 model_id; // 0x1a
-  u8 pad1c[0x50 - 0x1c];
-};
 
 // GLOBAL: LEGOBATMAN 0x00acb7d8
 i32 (*g_unk00acb7d8)(CUTINFO_s *cut, CutDrawCharacter *character);
@@ -2458,7 +2447,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
       end_frame = AnimEndFrame((CHARACTERMODEL_s *)model, current_animation);
       instance->frame_b += FRAMETIME * 60.0f * animation_rate;
       if (instance->frame_b > end_frame) {
-        CutDrawAnimConfig *animation_info =
+        PTH_Tab_s *animation_info =
             model->animation_configs_8[current_animation];
         if ((animation_info->flags & 2) != 0) {
           instance->frame_b = instance->frame_b - end_frame + 1.0f;
@@ -2498,7 +2487,7 @@ void CutScene_Cb_0061bb10(int index, GCutscene *cs, float frame, i32 paused) {
     end_frame = AnimEndFrame((CHARACTERMODEL_s *)model, current_animation);
     instance->frame_a += FRAMETIME * 60.0f * animation_rate;
     if (instance->frame_a > end_frame) {
-      CutDrawAnimConfig *animation_info =
+      PTH_Tab_s *animation_info =
           model->animation_configs_8[current_animation];
       if ((animation_info->flags & 2) != 0) {
         instance->frame_a = instance->frame_a - end_frame + 1.0f;

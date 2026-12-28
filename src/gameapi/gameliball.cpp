@@ -4407,6 +4407,7 @@ extern i32 debrisseed;
 #include "thing.h"
 #include "debcollentry.h"
 #include "gameobject_unk.h"
+#include "characterdata_s.h"
 
 // FUNCTION: LEGOBATMAN 0x005798d0
 // from saga-pc gameapi/gameliball.cpp
@@ -6539,10 +6540,6 @@ void GameThingManager_Create(void) {
 // FUNCTION: LEGOBATMAN 0x00674d00
 void Unk_00674d00(void) {}
 
-struct Unk675ab0B {
-  char pad0[0x24];
-  char *p24;
-};
 
 i32 RotDiff(u16 current, u16 target);
 extern f32 FRAMETIME;
@@ -6572,16 +6569,16 @@ int FUN_00675ab0(GameObject_s *obj, void **out, int *flags, f32 *vals,
   do {
     if (n >= count)
       break;
-    char *d = obj->p54_54___________->p24;
+    char *d = obj->p54_54___________->game_24;
     int idx = d[j + 0x30];
     if (idx == -1)
       break;
     if (obj->slots_50[idx + 5] != 0) {
       out[n] = (char *)obj + idx * 64 + 0xbc8;
       if (flags)
-        flags[n] = (unsigned char)obj->p54_54___________->p24[j + 0x34];
+        flags[n] = (unsigned char)obj->p54_54___________->game_24[j + 0x34];
       if (vals)
-        vals[n] = *(f32 *)(obj->p54_54___________->p24 + off);
+        vals[n] = *(f32 *)(obj->p54_54___________->game_24 + off);
       n++;
     }
     j++;

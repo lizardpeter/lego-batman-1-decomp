@@ -156,7 +156,7 @@ struct Unk4b5f50Mid;
 struct GAMEANIMSYS_s;
 struct GIZFLOW;
 struct LevelData004afd60;
-struct List00430f60;
+struct Sys004316f0;
 struct Obj00656ce0;
 struct Parallax004afd60;
 struct TRAFFICANIMSYS_s;
@@ -196,19 +196,19 @@ struct AREADATA_s;
 struct APIDEBRISSYS_s;
 struct level_sfx_pulse_prefix_s;
 struct vufnt_s;
-struct Unk479990Flags;
-struct AreaView004374e0;
+struct AREADATA_s;
+struct AREADATA_s;
 struct partdebrissys_s;
-struct LFO_AREADATA;
+struct AREADATA_s;
 struct BDSYS_s;
-struct FUN_00632110_sys;
+struct PunchRails;
 struct HubMkLevel;
 struct MINIKIT;
 struct Sys004316f0;
-struct AreaData0060ea60;
-struct LevelObject0060ea60;
-struct Unk43d9d0P8;
-struct Unk005c2250Area;
+struct AREADATA_s;
+struct LEVEL_OBJECT_RUNTIME_s;
+struct APIDEBRISSYS_s;
+struct AREADATA_s;
 struct WORLDINFO_s {
   union {
     u8 pad0[0x80]; // 0x0
@@ -263,11 +263,11 @@ struct WORLDINFO_s {
     char *area_130; // 0x130
     i32 level2; // 0x130
     void *area_130___; // 0x130
-    Unk479990Flags *p130_130_; // 0x130
-    AreaView004374e0 *area_130____; // 0x130
-    LFO_AREADATA *area_130_____; // 0x130
-    AreaData0060ea60 *area_130______; // 0x130
-    Unk005c2250Area *area_130_______; // 0x130
+    AREADATA_s *p130_130_; // 0x130
+    AREADATA_s *area_130____; // 0x130
+    AREADATA_s *area_130_____; // 0x130
+    AREADATA_s *area_130______; // 0x130
+    AREADATA_s *area_130_______; // 0x130
   };
   CutLevelProgress *level_progress; // 0x134
   union {
@@ -276,7 +276,7 @@ struct WORLDINFO_s {
     char *p138_138_; // 0x138
     i32 i138; // 0x138
     APIDEBRISSYS_s *game_debris_sys_138; // 0x138
-    Unk43d9d0P8 *p138_138_____; // 0x138
+    APIDEBRISSYS_s *p138_138_____; // 0x138
   };
   union {
     void *part_debris; // 0x13c
@@ -355,7 +355,7 @@ struct WORLDINFO_s {
     u8 *specials; // 0x2b04, 0x10 per special
     char *items; // 0x2b04
     Parallax004afd60 *parallax; // 0x2b04
-    LevelObject0060ea60 *lev_objs_2b04; // 0x2b04
+    LEVEL_OBJECT_RUNTIME_s *lev_objs_2b04; // 0x2b04
   };
   union {
     u8 pad6[0x2b0c - 0x2b08]; // 0x2b08
@@ -528,7 +528,7 @@ struct WORLDINFO_s {
   union {
     PunchRails *rails; // 0x528c
     void *f528c; // 0x528c
-    FUN_00632110_sys *sys_528c; // 0x528c
+    PunchRails *sys_528c; // 0x528c
   };
   Unk636f40Aux *aux; // 0x5290
   union {
@@ -553,7 +553,7 @@ struct WORLDINFO_s {
   struct PLUGSYS_s *plug_sys; // 0x52f8
   struct PUZZLESYS_s *puzzle_sys; // 0x52fc
   union {
-    struct List00430f60 *f5300; // 0x5300
+    struct Sys004316f0 *f5300; // 0x5300
     Sys004316f0 *sys_5300; // 0x5300
   };
   i32 enabled; // 0x5304

@@ -279,19 +279,29 @@ struct Unk43eb20Stat {
 struct Unk43eb20Tgt {
   char pad0[0x54];
 };
-struct Unk43eb20Hold {
-  char pad0[0x24];
-  Unk43eb20Stat *stat;
+struct Unk440fd0Data;
+struct CHARACTERDATA_s {
+  u8 pad0[4]; // 0x0
+  u32 model_flags; // 0x4
+  u8 pad8[0x16 - 8]; // 0x8
+  i16 icon_special; // 0x16
+  union {
+    u8 pad18[0x48 - 0x18]; // 0x18
+    struct {
+      u8 pad_18[0x24 - 0x18];
+      Unk43eb20Stat *stat; // 0x24
+    };
+    struct {
+      u8 pad_18_[0x24 - 0x18];
+      Unk440fd0Data *game_character; // 0x24
+    };
+  };
 };
 
 
 struct Unk43d9d0Fx {
   char pad0[0x960];
   i32 f960;
-};
-struct Unk43d9d0P8 {
-  char pad0[8];
-  Unk43d9d0Fx *p8;
 };
 struct Unk43d9d0Obj {
   f32 mtx[12];
@@ -1734,10 +1744,6 @@ struct Unk440fd0Data {
   i8 platform_locator; // 0x222
 };
 
-struct Unk440fd0CharacterData {
-  u8 pad0[0x24];
-  Unk440fd0Data *game_character; // 0x24
-};
 
 
 extern CHARCONTEXTINFO *CInfo;
@@ -3778,19 +3784,7 @@ nuvec_s *Player_StartPos(GameObject_s *obj) {
                                          : PlayerStart.f_0[0].pos;
 }
 
-struct CHARACTERDATA_s {
-  u8 pad0[4];
-  u32 model_flags; // 0x04
-  u8 pad8[0x16 - 8];
-  i16 icon_special; // 0x16
-  u8 pad18[0x48 - 0x18];
-};
 
-struct Unk00a94740Entry {
-  u8 pad0[0xc];
-  i32 *abilities; // 0x0c
-  u8 pad10[0x6c - 0x10];
-};
 
 
 // GLOBAL: LEGOBATMAN 0x00961a44
@@ -3806,7 +3800,7 @@ i32 CanPullLevers(i32 character_id) {
   if (g_unk00961a44 != 0) {
     i16 entry = ((APICHARSYS_s *)apicharsys)->playermodelids[character_id];
     if (entry != -1 &&
-        ((APICHARSYS_s *)apicharsys)->entries_18[entry].abilities[g_unk00961a44] !=
+        ((APICHARSYS_s *)apicharsys)->entries_18[entry].tab[g_unk00961a44] !=
             0)
       return 1;
   }
@@ -4088,10 +4082,6 @@ bool FindFurthestPlayerFromVec(nuvec_s *position, GameObject_s **found,
   return *found ? true : false;
 }
 
-struct Unk005c2250Area {
-  u8 pad0[0x7c];
-  u8 flags7c; // 0x7c
-};
 struct Unk005c2250Model {
   i16 id;     // 0x00
   u8 flags02; // 0x02
@@ -4220,7 +4210,7 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
   i32 i;
 
   FULLDEBUGTOGGLE = 0;
-  if ((world->area_130_______ != NULL && (world->area_130_______->flags7c & 0x40) &&
+  if ((world->area_130_______ != NULL && (world->area_130_______->f7c & 0x40) &&
        Customiser_GetSlotState_00610300(0) != 2 &&
        Customiser_GetSlotState_00610300(1) != 2) ||
       g_unk00a97d6c.FadeSysFade != 0.0f ||

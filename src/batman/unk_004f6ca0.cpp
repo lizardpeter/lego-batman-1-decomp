@@ -1482,11 +1482,6 @@ union variptr_u;
 
 i32 GetMenuID();
 
-// Raw view of WORLD->area (0x130) and its flags byte (0x7c).
-struct LFO_AREADATA {
-  u8 pad[0x7c];
-  u8 flags; // 0x7c, 0x40 = lights flicker
-};
 
 extern WORLDINFO_s *WORLD; // 0x00960894
 
@@ -1743,7 +1738,7 @@ const char *LightFlickerOverlay::GetClassNameA() const {
 // FUNCTION: LEGOBATMAN 0x004f74d0
 i32 LightFlickerOverlay::Unk004f74d0() const {
   if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area_130_____ != 0 &&
-      (((WORLDINFO_s *)WORLD)->area_130_____->flags & 0x40))
+      (((WORLDINFO_s *)WORLD)->area_130_____->f7c & 0x40))
     return 1;
   return 0;
 }
@@ -1751,7 +1746,7 @@ i32 LightFlickerOverlay::Unk004f74d0() const {
 // FUNCTION: LEGOBATMAN 0x004f7500
 i32 LightFlickerOverlay::ShouldUpdate() const {
   if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area_130_____ != 0 &&
-      (((WORLDINFO_s *)WORLD)->area_130_____->flags & 0x40))
+      (((WORLDINFO_s *)WORLD)->area_130_____->f7c & 0x40))
     return 1;
   return 0;
 }
@@ -1759,7 +1754,7 @@ i32 LightFlickerOverlay::ShouldUpdate() const {
 // FUNCTION: LEGOBATMAN 0x004f7530
 i32 LightFlickerOverlay::IsVisible() const {
   if (WORLD != 0 && ((WORLDINFO_s *)WORLD)->area_130_____ != 0 &&
-      (((WORLDINFO_s *)WORLD)->area_130_____->flags & 0x40))
+      (((WORLDINFO_s *)WORLD)->area_130_____->f7c & 0x40))
     return 1;
   return 0;
 }

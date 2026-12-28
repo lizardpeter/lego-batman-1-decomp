@@ -20,7 +20,7 @@ typedef struct Unk_00ad0bd8_s { // size 0x18
 // GLOBAL: LEGOBATMAN 0x00ad0bd8
 extern Unk_00ad0bd8_s g_unk00ad0bd8;
 
-struct Mission004aee90;
+struct STATUS_STAGE_s;
 struct AREADATA_s;
 struct MISSIONDATA_s;
 struct STATUS_STAGE_s;
@@ -132,7 +132,7 @@ typedef struct Unk_00ad18a8_s { // size 0x160
       u8 pad_12d[0x130 - 0x12d];
       STATUS_STAGE_s *previous2; // 0x130
       STATUS_STAGE_s *previous; // 0x134
-      Mission004aee90 *f_138; // 0x138
+      STATUS_STAGE_s *f_138; // 0x138
       STATUS_STAGE_s *next_stage; // 0x13c
     };
     struct {

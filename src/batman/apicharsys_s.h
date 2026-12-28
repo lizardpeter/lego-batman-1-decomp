@@ -11,9 +11,9 @@ struct CHARACTERMODEL_s;
 struct CHARACTERDATA_s;
 struct CHARACTERMODEL_s;
 struct CHARACTERMODEL_s;
-struct CutCharEntry;
-struct Unk4a9310CharEntry;
-struct Unk00a94740Entry;
+struct CHARACTERMODEL_s;
+struct CHARACTERMODEL_s;
+struct CHARACTERMODEL_s;
 struct Unk43d6a0Data;
 struct APICHARSYS_s {
   union {
@@ -33,15 +33,15 @@ struct APICHARSYS_s {
     };
     struct {
       u8 pad_0_[0x18 - 0x0];
-      CutCharEntry *chars; // 0x18
+      CHARACTERMODEL_s *chars; // 0x18
     };
     struct {
       u8 pad_0__[0x18 - 0x0];
-      Unk4a9310CharEntry *entries; // 0x18
+      CHARACTERMODEL_s *entries; // 0x18
     };
     struct {
       u8 pad_0___[0x18 - 0x0];
-      Unk00a94740Entry *entries_18; // 0x18
+      CHARACTERMODEL_s *entries_18; // 0x18
     };
   };
   union {

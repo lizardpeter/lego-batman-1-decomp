@@ -3532,6 +3532,7 @@ static void FUN_004be680(GameObject_s *go) {
 }
 
 #include "../nu2api/numath/nuvec.h"
+#include "punchrails.h"
 struct CHEAT_s;
 extern f32 FRAMETIME;
 extern GameObject_s *PlayerIdToGameObj(i32 id);
@@ -6011,11 +6012,6 @@ struct PunchRail {
   char pad0[0xa70 - 0x0];
   f32 side; // 0xa70
   char pada74[0xa84 - 0xa74];
-};
-struct PunchRails {
-  PunchRail *rails; // 0x0
-  char pad4[0x6 - 0x4];
-  i16 count; // 0x6
 };
 struct PunchType {
   char pad0[0x13c - 0x0];

@@ -4273,21 +4273,6 @@ struct Unk63a200Ent;
 struct ACTIONINFO_s;
 // GLOBAL: LEGOBATMAN 0x00942cb0
 extern ACTIONINFO_s *g_unk00942cb0;
-struct Unk5f4e00Seek {
-  char pad0[0x1c];
-  f32 f1c;
-};
-struct Unk5f4e00Type {
-  char pad0[4];
-  u32 f4;
-  char pad8[0x30 - 8];
-  u64 flags;
-  f32 f38;
-  char pad3c[4];
-  f32 f40;
-  char pad44[0x5c - 0x44];
-  Unk5f4e00Seek f5c;
-};
 struct Unk5f4e00Slot {
   char pad0[4];
   u32 f4;

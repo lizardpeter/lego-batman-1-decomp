@@ -60,6 +60,7 @@ typedef struct GAMEANIMSYS_s {
 
 struct GAMEANIMOBJ_s;
 struct GAMEANIMOBJ_s;
+struct Unk0063c2e0Node;
 typedef struct GAMEANIMSET_s {
   NULISTLNK links; // 0x0
   u8 object_count; // 0x8
@@ -82,5 +83,8 @@ typedef struct GAMEANIMSET_s {
   i32 state; // 0x18
   GAMEANIMOBJPOOL *pool; // 0x1c
   GAMEANIMSYS *system; // 0x20
-  GAMEANIMOBJ *objects; // 0x24
+  union {
+    GAMEANIMOBJ *objects; // 0x24
+    Unk0063c2e0Node *head; // 0x24
+  };
 } GAMEANIMSET;

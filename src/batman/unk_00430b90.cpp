@@ -135,9 +135,13 @@ extern GameObject_s *player2;
 
 union variptr_u;
 
+struct Slot00430f60;
 struct Sys004316f0 {
-  i32 count;
-  void *items;
+  i32 count; // 0x0
+  union {
+    void *items; // 0x4
+    Slot00430f60 *items_4; // 0x4
+  };
 };
 
 
@@ -148,10 +152,6 @@ struct Slot00430f60 {
   char sfx_played : 1;
   u8 pad45[0x48 - 0x45];
 };
-struct List00430f60 {
-  i32 count;
-  Slot00430f60 *items;
-};
 struct Src00430f60 {
   f32 m[12];
   f32 pos[3];
@@ -159,9 +159,9 @@ struct Src00430f60 {
 };
 
 // FUNCTION: LEGOBATMAN 0x00430f60
-i32 List00430f60Add(List00430f60 *l, Src00430f60 *src) {
+i32 List00430f60Add(Sys004316f0 *l, Src00430f60 *src) {
   if (l && src) {
-    Slot00430f60 *p = l->items;
+    Slot00430f60 *p = l->items_4;
     for (i32 i = 0; i < l->count; i++, p++) {
       if (!p->active) {
         p->active = 1;
@@ -183,11 +183,11 @@ i32 List00430f60Add(List00430f60 *l, Src00430f60 *src) {
 #include "drawbeamp8.h"
 
 // FUNCTION: LEGOBATMAN 0x00430ff0
-void FUN_00430ff0(List00430f60 *l, f32 dt) {
+void FUN_00430ff0(Sys004316f0 *l, f32 dt) {
   nuvec_s v;
   numtx_s m;
   if (l) {
-    Slot00430f60 *p = l->items;
+    Slot00430f60 *p = l->items_4;
     for (i32 i = 0; i < l->count; i++, p++) {
       if (p->active) {
         f32 t = dt + p->f40;
@@ -221,9 +221,9 @@ void FUN_00430ff0(List00430f60 *l, f32 dt) {
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x00431190
-void FUN_00431190(List00430f60 *l) {
+void FUN_00431190(Sys004316f0 *l) {
   if (l) {
-    Slot00430f60 *p = l->items;
+    Slot00430f60 *p = l->items_4;
     for (i32 i = 0; i < l->count; i++, p++) {
       if (p->active) {
         f32 a;
@@ -369,7 +369,7 @@ void FUN_004317e0(GameObject_s *obj_, f32 dt) {
       obj[0x9db] = (char)0xff;
     *(u32 *)(obj + 0x1418) &= 0xffffbfff;
     List00430f60Add(
-        (List00430f60 *)*(i32 *)((char *)((WORLDINFO_s *)WORLD) + 0x5300),
+        (Sys004316f0 *)*(i32 *)((char *)((WORLDINFO_s *)WORLD) + 0x5300),
         (Src00430f60 *)(obj + 0xb8));
     AddVariableShotDebrisEffectTimed1(
         *(i32 *)(*(char **)(*(char **)((char *)((WORLDINFO_s *)WORLD) +

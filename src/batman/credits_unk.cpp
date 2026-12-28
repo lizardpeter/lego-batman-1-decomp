@@ -81,6 +81,7 @@
 #include "../gameapi/characterdata_s.h"
 #include "gamecharacterdata_s.h"
 #include "../gameapi/collection_s.h"
+#include "../gameapi/charconfig_runtime_s.h"
 
 // GLOBAL: LEGOBATMAN 0x00ab086c
 i32 g_unk00ab086c;
@@ -199,13 +200,6 @@ static i32 Unk_AddCreditEntry(i32 id, u8 flag) {
   return 1;
 }
 
-struct Unk4a84c0Cd2 {
-  u8 pad0[0xa8];
-  f32 fa8;
-  f32 fac;
-  u8 padb0[0x221 - 0xb0];
-  i8 b221;
-};
 struct COLLECTION_s;
 struct COLLECTION_s;
 struct EXTRAMODEL_s;
@@ -885,6 +879,7 @@ extern i32 g_unk00aca880[4];
 #include "../gameapi/ai/aisys_unk.h"
 #include "apicharsys_s.h"
 #include "../gameapi/apicharactermodel.h"
+#include "../gameapi/unk611640list.h"
 extern AIANTINODE dynamic_antinodes[64];
 
 // FUNCTION: LEGOBATMAN 0x004a7b80
@@ -1081,10 +1076,6 @@ void FUN_004a8340(void) {
 }
 
 struct APICHARACTERMODEL;
-struct Unk4a84c0Mp4 {
-  u8 pad0[0x1a0];
-  u8 f1a0;
-};
 // The first 0x280 bytes of a GameObject_s (saga APIOBJECT).
 struct Unk4a84c0Api {
   i32 pad0[0x14];
@@ -1243,9 +1234,9 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
         speed = 0.0f;
         if (g_unk009ca96c->f10 != 0) {
           if (g_unk009ca96c->model_flags & 0x2000) {
-            speed = g_unk009ca96c->p24_24____->fa8;
+            speed = g_unk009ca96c->p24_24____->tiptoe_speed;
           } else {
-            speed = g_unk009ca96c->p24_24____->fac;
+            speed = g_unk009ca96c->p24_24____->walk_speed;
           }
         }
         UpdateAnimPacket((PoiLayersAt59a2c0 *)g_unk009ca968,
@@ -1262,7 +1253,7 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
                 : ClimbDefault;
         UpdateAnimPacket((PoiLayersAt59a2c0 *)g_unk009ca97c,
                          (ANIMPACKET_s *)g_unk009c9f78.f_0, FRAMETIME * 30.0f,
-                         g_unk009ca96c->p24_24____->fac, FRAMETIME, 0.0f);
+                         g_unk009ca96c->p24_24____->walk_speed, FRAMETIME, 0.0f);
       }
       if ((g_unk009ca96c->model_flags & 0x2000) || g_unk0093fa60 == g_unk009363fc) {
         sy = sz = sx = 0.175f;
@@ -1320,7 +1311,7 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
       if (g_unk0093fa60 == g_unk00936438 && g_unk009ca97c != NULL &&
           g_unk009ca97c->field_0x3 != 0) {
         FUN_0042aaf0((Unk42a990Obj *)&obj, g_unk0093643c,
-                     g_unk009ca96c->p24_24____->b221, (numtx_s *)locators, 0, 0, 0,
+                     g_unk009ca96c->p24_24____->extra_character_locator, (numtx_s *)locators, 0, 0, 0,
                      (i32)g_unk009c9f78.f_0);
       }
       if (fading != 0) {
@@ -1426,12 +1417,6 @@ static void FUN_004a9250(i32 area, APICHARACTERMODELLIST_s **list,
 }
 
 struct bgprocinfo_s;
-struct Unk4a9310CharEntry {
-  i16 id;
-  i16 pad2;
-  void *ptr; // 0x04
-  u8 pad8[0x6c - 8];
-};
 struct PLAYERITEMTYPESYS_s;
 
 // GLOBAL: LEGOBATMAN 0x0093fa98
@@ -1615,7 +1600,7 @@ void LoadAreaData(bgprocinfo_s *) {
         ((APICHARSYS_s *)apicharsys)
             ->playermodelids[((APICHARSYS_s *)apicharsys)
                         ->entries[((APICHARSYS_s *)apicharsys)->count - 1]
-                        .id] = -1;
+                        .model_id] = -1;
         ((APICHARSYS_s *)apicharsys)->count--;
       }
     }
@@ -1903,13 +1888,6 @@ struct Unk4aa1b0Vec4 {
 struct Unk4aa1b0Bounds {
   Unk4aa1b0Vec4 center;
   Unk4aa1b0Vec4 extent;
-};
-struct Unk4aa1b0DisplayList {
-  u8 pad0[0x74];
-  u32 : 5;
-  u32 material_layer_mask : 8;
-  u32 : 1;
-  u32 center_extent_bounds : 1; // 0x74 bit 14
 };
 #define GSCN(world) ((nugscn_s *)(world)->scn140)
 

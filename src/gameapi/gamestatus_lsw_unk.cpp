@@ -2334,7 +2334,7 @@ extern i32 GAMEPAD_JUMP;
 // GLOBAL: LEGOBATMAN 0x00ad1a10
 extern i32 g_unk00ad1a10;
 struct EDATA_s;
-struct Mission004aee90;
+struct STATUS_STAGE_s;
 // GLOBAL: LEGOBATMAN 0x00ad1270
 extern i32 g_unk00ad1270;
 // GLOBAL: LEGOBATMAN 0x00ad127c

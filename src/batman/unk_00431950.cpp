@@ -83,6 +83,7 @@
 #include "../gameapi/characterdata_s.h"
 #include "gamecharacterdata_s.h"
 #include "../gameapi/pushcharacter.h"
+#include "icondrawname.h"
 
 // GLOBAL: LEGOBATMAN 0x009cabdc
 char g_unk009cabdc[16];
@@ -844,14 +845,6 @@ void FUN_00432860(Unk00432860Obj *obj) {
   }
 }
 
-struct Unk434120Item {
-  char pad0[0x18];
-  u8 b18;
-  char pad19[0x48 - 0x19];
-  i16 w48;
-  i16 w4a;
-  char pad4c[0x50 - 0x4c];
-};
 
 char *Unk_FindItemByIds(i32 id);
 char *Unk_FindItemByIdReverse(i32 id, i32 useMask);
@@ -885,7 +878,7 @@ i32 FUN_004329d0(GameObject_s *obj, i32 reverse, i32 playSfx) {
       if (i < 0 || i == 10) {
         return 0;
       }
-      Unk434120Item *item = &((ItemTable *)g_itemTable)->items_0[i];
+      IconDrawName *item = &((ItemTable *)g_itemTable)->items_0[i];
       if (item->w48 != obj->type15b0 && item->w4a != obj->type15b0) {
         return 0;
       }
@@ -1069,7 +1062,7 @@ struct Unk432ff0Stage {
   f32 step_time;
 };
 
-struct Mission004aee90;
+struct STATUS_STAGE_s;
 // GLOBAL: LEGOBATMAN 0x009c90ac
 extern i32 g_unk009c90ac;
 // GLOBAL: LEGOBATMAN 0x009c9184
@@ -1842,7 +1835,7 @@ void FUN_00434120() {
   ((char *)Unk_0060ff90(0, 0))[0x38] = 1;
   ((char *)Unk_0060ff90(1, 0))[0x38] = 1;
   for (i = 0; i < ((ItemTable *)g_itemTable)->count; i++) {
-    u8 v = ((ItemTable *)g_itemTable)->items_0[i].b18;
+    u8 v = ((ItemTable *)g_itemTable)->items_0[i].type;
     if (v != prev) {
       prev = v;
       *(u32 *)((char *)((EpisodeCheckGame *)Game_) + 0x7bb4) |= 1 << i;

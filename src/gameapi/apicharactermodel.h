@@ -4,7 +4,7 @@
 #include "../nu2api/nucore/common.h"
 
 struct Unk611640List;
-struct Unk4a84c0Mp4;
+struct Unk611640List;
 struct APICHARACTERMODEL {
   union {
     u16 model_id; // 0x0
@@ -20,7 +20,7 @@ struct APICHARACTERMODEL {
   union {
     void *hierarchy; // 0x4
     Unk611640List *list; // 0x4
-    Unk4a84c0Mp4 *p4; // 0x4
+    Unk611640List *p4; // 0x4
   };
   void **model_data_a; // 0x8
   union {

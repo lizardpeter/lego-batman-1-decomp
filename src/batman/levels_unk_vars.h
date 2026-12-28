@@ -73,7 +73,7 @@ typedef struct Unk_009ca23c_s { // size 0x24
 // GLOBAL: LEGOBATMAN 0x009ca23c
 extern Unk_009ca23c_s g_unk009ca23c;
 
-struct Unk510930Obj;
+struct GIZMOBLOWUP_s;
 struct AILOCATOR_s;
 struct GameObject_s;
 struct GIZAIMESSAGE_s;
@@ -81,7 +81,7 @@ typedef struct Unk_009ced8c_s { // size 0x28
   AILOCATOR_s *p0; // 0x0
   u32 f_4; // 0x4
   union {
-    Unk510930Obj *f_8; // 0x8
+    GIZMOBLOWUP_s *f_8; // 0x8
     GIZMOBLOWUP_s *p8; // 0x8
   };
   GIZMOBLOWUP_s *pc; // 0xc
@@ -97,7 +97,7 @@ extern Unk_009ced8c_s g_unk009ced8c;
 
 typedef struct Unk_009cede8_s { // size 0x28
   u8 pad_0[0x8];
-  Unk510930Obj *f_8; // 0x8
+  GIZMOBLOWUP_s *f_8; // 0x8
   u8 pad_c[0x1c];
 } Unk_009cede8_s;
 // GLOBAL: LEGOBATMAN 0x009cede8
@@ -105,7 +105,7 @@ extern Unk_009cede8_s g_unk009cede8;
 
 typedef struct Unk_009cefbc_s { // size 0x28
   u8 pad_0[0x8];
-  Unk510930Obj *f_8; // 0x8
+  GIZMOBLOWUP_s *f_8; // 0x8
   u8 pad_c[0x1c];
 } Unk_009cefbc_s;
 // GLOBAL: LEGOBATMAN 0x009cefbc

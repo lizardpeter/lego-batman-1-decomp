@@ -1556,10 +1556,6 @@ void FUN_005103a0(void) {
   g_unk009cefb8->f34 = g_unk0094572c;
 }
 
-struct Unk510930Obj {
-  char pad0[0xa0];
-  u32 flags : 1;
-};
 // GLOBAL: LEGOBATMAN 0x009ced8c
 Unk_009ced8c_s g_unk009ced8c;
 // GLOBAL: LEGOBATMAN 0x009cefbc
@@ -1813,14 +1809,14 @@ void FUN_00510930(void) {
   flags[1] = 0;
   flags[2] = 0;
   if (g_unk009ca264.f_4 != NULL && g_unk009ca264.f_4->value > 0.0f) {
-    if (g_unk009ced8c.f_8 != NULL && g_unk009ced8c.f_8->flags) {
-      flags[0] = g_unk009ced8c.f_8->flags;
+    if (g_unk009ced8c.f_8 != NULL && g_unk009ced8c.f_8->blown_up) {
+      flags[0] = g_unk009ced8c.f_8->blown_up;
     }
-    if (g_unk009cefbc.f_8 != NULL && g_unk009cefbc.f_8->flags) {
-      flags[1] = g_unk009cefbc.f_8->flags;
+    if (g_unk009cefbc.f_8 != NULL && g_unk009cefbc.f_8->blown_up) {
+      flags[1] = g_unk009cefbc.f_8->blown_up;
     }
-    if (g_unk009cede8.f_8 != NULL && g_unk009cede8.f_8->flags) {
-      flags[2] = g_unk009cede8.f_8->flags;
+    if (g_unk009cede8.f_8 != NULL && g_unk009cede8.f_8->blown_up) {
+      flags[2] = g_unk009cede8.f_8->blown_up;
     }
     FUN_004e07b0((i16 *)vols, (nuvec_s *)flags, NULL, 3, (void *)LevHSpecial,
                  0);

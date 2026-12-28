@@ -2051,10 +2051,6 @@ void TrueHero_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
   }
 }
 
-struct Unk479990Flags {
-  u32 pad0[0x1f];
-  u32 flags; // 0x7c
-};
 
 // GLOBAL: LEGOBATMAN 0x009cd6ec
 extern i16 g_unk009cd6ec;
@@ -2352,7 +2348,7 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
       FUN_00650790(0.0f, 0.0f, kPanelZ, t, t, raw[0xc2] + *(i32 *)(raw + 0xa4),
                    (STATUSPACKET_s *)raw, extra, g_unk00ad12b4);
       FUN_0064c5d0(
-          ((void **)TTab)[((*(Unk479990Flags **)(raw + 0x20))->flags & 0x4000)
+          ((void **)TTab)[((*(AREADATA_s **)(raw + 0x20))->flags & 0x4000)
                               ? (i32)g_unk009cd908
                               : (i32)g_unk009cd90c],
           (u16)(percent_alpha * 196608.0), 0.0f, -g_unk00966b50, percent_alpha,

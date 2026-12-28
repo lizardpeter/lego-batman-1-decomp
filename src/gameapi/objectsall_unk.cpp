@@ -11,19 +11,10 @@
 #include "characters_unk_api.h"
 #include "../batman/levels_unk_types.h"
 #include "../batman/worldinfo_unk.h"
+#include "area_unk.h"
 
 
-struct LevelObject0060ea60 {
-  nuhspecial_s special;
-  char pad0c[2];
-  u8 active;
-  char pad0f;
-};
 
-struct AreaData0060ea60 {
-  char pad0[0x7c];
-  u32 flags;
-};
 
 
 struct LEVELOBJECT;
@@ -50,8 +41,8 @@ extern nugscn_s *things_scene;
 // FUNCTION: LEGOBATMAN 0x0060ea60
 void LevelObjects_InitForLevel(WORLDINFO_s *world) {
   world->buf104.addr = (world->buf104.addr + 3) & ~3;
-  world->lev_objs_2b04 = (LevelObject0060ea60 *)world->buf104.addr;
-  u32 size = LEVELOBJECTCOUNT * sizeof(LevelObject0060ea60);
+  world->lev_objs_2b04 = (LEVEL_OBJECT_RUNTIME_s *)world->buf104.addr;
+  u32 size = LEVELOBJECTCOUNT * sizeof(LEVEL_OBJECT_RUNTIME_s);
   world->buf104.addr += size;
   memset(world->lev_objs_2b04, 0, size);
 

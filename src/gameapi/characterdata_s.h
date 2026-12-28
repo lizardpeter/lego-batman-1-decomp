@@ -44,10 +44,11 @@ struct PushCharacter;
 struct PushCharacter;
 struct PushCharacter;
 struct Unk_GameObject54_24;
-struct CCAnim00628a70;
+struct CHARACTERANIM_s;
 struct CCEffect00628a70;
 struct CHARCONFIG_RUNTIME_s;
-struct Unk4a84c0Cd2;
+struct CHARCONFIG_RUNTIME_s;
+struct Obj005dfba0C;
 typedef struct CHARACTERDATA_s {
   union {
     i32 name_id; // 0x0
@@ -67,7 +68,7 @@ typedef struct CHARACTERDATA_s {
   };
   union {
     CHARACTERANIM_s *animations; // 0x10
-    CCAnim00628a70 *animations_10; // 0x10
+    CHARACTERANIM_s *animations_10; // 0x10
     i32 f10; // 0x10
   };
   union {
@@ -102,7 +103,8 @@ typedef struct CHARACTERDATA_s {
   } *f24_24__; // 0x24
     Unk_GameObject54_24 *character_24; // 0x24
     CHARCONFIG_RUNTIME_s *runtime; // 0x24
-    Unk4a84c0Cd2 *p24_24____; // 0x24
+    CHARCONFIG_RUNTIME_s *p24_24____; // 0x24
+    Obj005dfba0C *f24_24_; // 0x24
   };
   union {
     void *effects; // 0x28

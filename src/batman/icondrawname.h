@@ -12,7 +12,11 @@ struct IconDrawName {
     u32 mask; // 0x14
   };
   u8 type; // 0x18
-  u8 pad_19[0x4c - 0x19];
+  u8 pad_19[0x1a - 0x19];
+  i16 model_id; // 0x1a
+  u8 pad_1c[0x48 - 0x1c];
+  i16 w48; // 0x48
+  i16 w4a; // 0x4a
   u8 b4c; // 0x4c
   u8 pad_4d[0x50 - 0x4d];
 };

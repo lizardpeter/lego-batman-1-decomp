@@ -133,6 +133,7 @@ struct GameThings004afd60 {
 #include "../nu2api/nu3d/nucamera.h"
 #include "gamecamera_s.h"
 #include "../gameapi/cutstopinfo_unk.h"
+#include "../gameapi/gamestatus_lsw_unk_types.h"
 struct ProcessData004aee90 {
   f32 frame_time;
   i32 paused;
@@ -163,10 +164,6 @@ struct Menu004aee90 {
   u32 pad4[(0xe0 - 4) / 4];
 };
 #include "../nu2api/numath/numtx.h"
-struct Mission004aee90 {
-  u8 pad0[0xc];
-  i32 state; // 0xc
-};
 class FadeSystem {
 public:
   i32 SetFade(FADETYPE const &type, u32 frames);
@@ -397,7 +394,7 @@ void UpdateRepeatSfx(void);
 void GizmoSysLateUpdate(GIZMOSYS_s *gizmo_sys, void *world, f32 delta_time);
 void RailSys_Update(List00632480 *list, f32 blend);
 void FUN_0065ed40(char *obj);
-void FUN_00430ff0(List00430f60 *l, f32 dt);
+void FUN_00430ff0(Sys004316f0 *l, f32 dt);
 void UpdateRadios();
 void FUN_005d5360(f32 elapsed);
 void Cheats_Update(void);
@@ -498,7 +495,7 @@ void FUN_0040f070(void);
 void FUN_00659770(TRAFFICANIMSYS_s *sys);
 void Unk00658dc0(u8 *obj);
 void GizmoSysDraw(GIZMOSYS_s *gizmo_sys, void *world, f32 delta_time);
-void FUN_00431190(List00430f60 *l);
+void FUN_00431190(Sys004316f0 *l);
 void SpecialMiniKits_Draw(MiniKitWorld *world);
 void FUN_00665610(void);
 void CutScene_DrawGizmos(char *world);
@@ -589,7 +586,7 @@ static __declspec(noinline) void NuMainUpdateFrame(WORLDINFO_s *world,
           memcard_autosaveenabled = 0;
         }
       } else if (world != 0 && world->current_level_12c_->bits.status) {
-        if (g_unk00ad18a8.f_138->state == 0xb) {
+        if (g_unk00ad18a8.f_138->type == 0xb) {
           NewMenuBatte(0x3f3, 0, -1);
         }
       } else if (Paused == 0) {
