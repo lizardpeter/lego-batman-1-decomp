@@ -337,7 +337,7 @@ void FUN_00665380(GameObject_s *o_) {
   f32 c[3];
   i8 st = ((GameObject_s *)o)->context_id;
   if ((st == -1 || st == *(i32 *)(u8 *)&g_unk009605a4) &&
-      (*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) & 0x800000)) {
+      (((GameObject_s *)o)->p54->p24->flags13c & 0x800000)) {
     if (st == -1) {
       void *p = FUN_00664ab0(((WORLDINFO_s *)WorldInfo_CurrentlyActive()), o);
       if (p != 0) {

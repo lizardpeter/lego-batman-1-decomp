@@ -1195,7 +1195,7 @@ void FUN_0062ffc0(char *obj) {
           AnimSpeedZ(((GameObject_s *)obj)->model,
                      SpecialMoves[((GameObject_s *)obj)->b9de].attacker_move_action);
       if (speed <= 0.0f)
-        speed = *(f32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0xac);
+        speed = ((GameObject_s *)obj)->p54->p24->walk_speed;
       ((GameObject_s *)obj)->target_velocity_x = NuSinApprox(((GameObject_s *)obj)->u246) * speed;
       ((GameObject_s *)obj)->target_velocity_z =
           NuSinApprox(((GameObject_s *)obj)->u246 + 0x4000) * speed;
@@ -1208,7 +1208,7 @@ void FUN_0062ffc0(char *obj) {
         AnimSpeedZ(((GameObject_s *)obj)->model,
                    SpecialMoves[((GameObject_s *)obj)->b9de].attacker_move_action);
     if (speed <= 0.0f)
-      speed = *(f32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0xac);
+      speed = ((GameObject_s *)obj)->p54->p24->walk_speed;
     ((GameObject_s *)obj)->target_velocity_x = NuSinApprox(((GameObject_s *)obj)->u246) * speed;
     ((GameObject_s *)obj)->target_velocity_z =
         NuSinApprox(((GameObject_s *)obj)->u246 + 0x4000) * speed;

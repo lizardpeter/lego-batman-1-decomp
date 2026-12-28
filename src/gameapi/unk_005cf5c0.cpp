@@ -653,7 +653,7 @@ void FUN_005d0160(char *obj) {
         return;
       }
       *(u8 *)&((GameObject_s *)obj)->character_context = 0xff;
-      if (*(u32 *)(*(char **)&((GameObject_s *)obj)->character_data->config + 0x13c) &
+      if (((GameObject_s *)obj)->character_data->config->flags_13c &
           0x800000) {
         GameCam_Judder(GameCam, 0.25f, 0, &((GameObject_s *)obj)->collision_position);
         NewRumble(**(nupad_s ***)&((GameObject_s *)obj)->pad, 0.3f, 0);
@@ -707,7 +707,7 @@ i32 FUN_005d0350(char *obj) {
     ((GameObject_s *)obj)->context_animation = id;
     ((GameObject_s *)obj)->context_phase = 0;
     *(i32 *)&((GameObject_s *)obj)->big_jump_destination = 0;
-    if (*(u8 *)(*(char **)&((GameObject_s *)obj)->character_data->config + 0x14f) & 1) {
+    if (((GameObject_s *)obj)->character_data->config->f_14f & 1) {
       GameAudio_PlaySfx(0xb6, &((GameObject_s *)obj)->collision_position,
                         1 << *(u8 *)(obj + 0x24c), 0);
     } else {
@@ -810,7 +810,7 @@ void FUN_005d0400(char *obj) {
   }
   {
     i32 grab =
-        (*(u32 *)(*(char **)&((GameObject_s *)obj)->character_data->config + 0x144) >> 0x12) &
+        (((GameObject_s *)obj)->character_data->config->flags_144 >> 0x12) &
         1;
     i32 act = (((GameObject_s *)obj)->pad->buttons_held & GAMEPAD_JUMP) &&
               g_unk0096049c != -1 && id == g_unk0096049c &&
@@ -866,14 +866,14 @@ i32 FUN_005d0910(char *obj) {
   if (*(i32 *)(*(char **)&((GameObject_s *)obj)->character_model->tab + anim * 4) != 0) {
     speed = AnimSpeedZ((CHARACTERMODEL_s *)(*(void **)&((GameObject_s *)obj)->character_model), anim);
   } else if (((GameObject_s *)obj)->character_data->model_flags & 0x2000) {
-    speed = *(f32 *)(*(char **)&((GameObject_s *)obj)->character_data->config + 0xac);
+    speed = ((GameObject_s *)obj)->character_data->config->f_ac;
   } else {
-    speed = *(f32 *)(*(char **)&((GameObject_s *)obj)->character_data->config + 0xb0);
+    speed = ((GameObject_s *)obj)->character_data->config->f_b0;
   }
   u32 bit = (((GameObject_s *)obj)->flags_1fc >> 7) & 1;
   if (bit == 0) {
     f32 r = ((GameObject_s *)obj)->pad->input_magnitude /
-            *(f32 *)(*(char **)&((GameObject_s *)obj)->character_data->config + 0xb0);
+            ((GameObject_s *)obj)->character_data->config->f_b0;
     speed = r * speed;
   }
   i32 held = *(i32 *)&((GameObject_s *)obj)->big_jump_destination;

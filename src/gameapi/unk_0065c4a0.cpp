@@ -23,6 +23,7 @@
 #include "unk_00639330_api.h"
 #include "utilities_unk_vars.h"
 #include "gameobject_unk.h"
+#include "../batman/icondrawname.h"
 
 // FUNCTION: LEGOBATMAN 0x0065c4a0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -36,10 +37,10 @@ extern i32 g_unk00960574;
 // FUNCTION: LEGOBATMAN 0x0065c4c0
 i32 Unk_0065c4c0(char *obj) {
   char *p = ((GameObject_s *)obj)->item;
-  if (p != 0 && (*(u8 *)(p + 0x14) & 0x10) != 0) {
+  if (p != 0 && (((IconDrawName *)p)->f14 & 0x10) != 0) {
     return 1;
   }
-  char *a = *(char **)(((GameObject_s *)obj)->character_data_54_ + 0x24);
+  char *a = *(char **)&((GameObject_s *)obj)->p54->p24;
   if ((*(u32 *)(a + 0x148) & 0x40000000) != 0) {
     return 1;
   }
@@ -333,10 +334,10 @@ i32 FUN_0065cad0(char *obj) {
           f32 d = NuFsqrt(v.x * v.x + v.z * v.z);
           ((GameObject_s *)obj)->target_velocity_x +=
               NuSinApprox(a) * d *
-              *(f32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0xb0);
+              ((GameObject_s *)obj)->p54->p24->run_speed;
           ((GameObject_s *)obj)->target_velocity_z +=
               NuSinApprox(a + 0x4000) * d *
-              *(f32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0xb0);
+              ((GameObject_s *)obj)->p54->p24->run_speed;
           return 1;
         }
       }

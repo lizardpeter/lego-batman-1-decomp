@@ -720,7 +720,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
     Hint_SetComplete(g_unk00960e10);
   }
   ((GameObject_s *)obj)->flags9e4 |= 0x20000000;
-  idx[0] = *(i8 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x208);
+  idx[0] = ((GameObject_s *)obj)->p54->p24->f_208;
   if (mode == 2) {
     numtx_s R;
     nuvec_s v;
@@ -751,7 +751,7 @@ void FUN_00643ec0(char *obj, i32 mode) {
       } else {
         A = *(numtx_s *)(obj + idx[0] * 0x40 + 0xb98);
       }
-      idx[1] = *(i8 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x209);
+      idx[1] = ((GameObject_s *)obj)->p54->p24->f_209;
       if (idx[1] != -1 &&
           *(i32 *)(((GameObject_s *)obj)->f50 + idx[1] * 4 + 0x14) != 0) {
         pos = *(nuvec_s *)&fa[12];

@@ -651,7 +651,7 @@ i32 FUN_004f41e0(void) {
     if (obj != NULL && (((GameObject_s *)obj)->b1fc & 0x80) &&
         ((GameObject_s *)obj)->f1158 == 0 &&
         (g_unk009604c0 == -1 || ((GameObject_s *)obj)->context_id != g_unk009604c0)) {
-      if (*(u32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x148) &
+      if (((GameObject_s *)obj)->p54->p24->flags148 &
           0x800000) {
         return 1;
       }

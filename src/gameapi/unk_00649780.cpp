@@ -259,7 +259,7 @@ TIGHTROPE *FUN_00649c50(char *o, WORLDINFO_s *world, nuvec_s *position) {
       if (distance < ((GameObject_s *)o)->height) {
         if (position != NULL) {
           f32 margin =
-              (*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) &
+              (((GameObject_s *)o)->p54->p24->flags13c &
                0x10000000) != 0
                   ? ((GameObject_s *)o)->height
                   : ((GameObject_s *)o)->radius;
@@ -740,7 +740,7 @@ static i32 FUN_0064ad30(nuvec_s *origin, f32 a, char *obj, nuvec_s *pos,
   NuVecSub(pos, pos, &rope->position);
   d = NuVecDot(pos, &rope->dir);
   if (obj != NULL) {
-    if ((*(u32 *)(*(char **)&((GameObject_s *)obj)->p54->p24 + 0x13c) &
+    if ((((GameObject_s *)obj)->p54->p24->flags13c &
          0x10080000) == 0x10000000)
       lim = ((GameObject_s *)obj)->height;
     else
@@ -916,7 +916,7 @@ static i32 FUN_0064b1f0(char *o, void *world, i32 check) {
     ((GameObject_s *)o)->character_context = (u8)g_unk009604ec;
     *(TIGHTROPE **)&((GameObject_s *)o)->det = rope;
     ((Flags9e4_64b1f0 *)&((GameObject_s *)o)->v9e4)->b11 =
-        ((*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) &
+        ((((GameObject_s *)o)->p54->p24->flags13c &
           0x80000) != 0 ||
          rope->steep)
             ? 1
@@ -925,7 +925,7 @@ static i32 FUN_0064b1f0(char *o, void *world, i32 check) {
       ((GameObject_s *)o)->s9d0 = g_unk00961ad4;
     } else if (g_unk00961a7c != -1 &&
                (((GameObject_s *)o)->model->model_data_b)[g_unk00961a7c] != 0 &&
-               ((*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) &
+               ((((GameObject_s *)o)->p54->p24->flags13c &
                  0x80000) == 0 ||
                 (((GameObject_s *)o)->upper_position.min[1] - ((GameObject_s *)o)->lower_position.min[1]) * 0.25 +
                         ((GameObject_s *)o)->lower_position.min[1] <
@@ -959,7 +959,7 @@ static i32 FUN_0064b1f0(char *o, void *world, i32 check) {
     current = *(TIGHTROPE **)&((GameObject_s *)o)->det;
     NuVecRotateY(&pos, &pos, current->angle);
     FindAnglesZX(&pos, &((GameObject_s *)o)->a9c8, &((GameObject_s *)o)->h9cc);
-    if ((*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) &
+    if ((((GameObject_s *)o)->p54->p24->flags13c &
          0x10000000) != 0 &&
         !(*(TIGHTROPE **)&((GameObject_s *)o)->det)->steep) {
       pos.x = pos.z = 0.0f;
@@ -1191,7 +1191,7 @@ void FUN_0064b630(char *o, i32 jump) {
 // FUNCTION: LEGOBATMAN 0x0064bfd0
 i32 FUN_0064bfd0(char *o) {
   nuvec_s a;
-  if ((*(u32 *)(*(char **)&((GameObject_s *)o)->p54->p24 + 0x13c) & 0x80000) ==
+  if ((((GameObject_s *)o)->p54->p24->flags13c & 0x80000) ==
           0 &&
       (*(u8 *)(*(char **)&((GameObject_s *)o)->det + 0x5e) & 4) == 0) {
     a = ((GameObject_s *)o)->upper_position;
