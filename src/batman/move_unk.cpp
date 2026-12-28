@@ -443,8 +443,14 @@ struct Unk4b8690Inner {
   f32 f11c;
 };
 struct Unk4b8690Mid {
-  char pad0[0x24];
-  Unk4b8690Inner *f24;
+  union {
+    char pad0[0x24]; // 0x0
+    struct {
+      u8 pad_0[0x4 - 0x0];
+      u32 f_4; // 0x4
+    };
+  };
+  Unk4b8690Inner *f24; // 0x24
 };
 struct Unk4b8690Obj {
   char pad0[0x54]; // 0x0

@@ -1140,25 +1140,31 @@ i32 Batarang_UpdateHint(void *hint) {
 #include "../nu2api/numath/nuvec.h"
 
 struct Unk40f840Obj {
-  char pad0[0x50];
-  char *f50;
-  char *f54;
-  char pad58[0x98c - 0x58];
-  f32 f98c;
-  char pad990[0x9d0 - 0x990];
-  i16 f9d0;
-  char pad9d2[0x9d7 - 0x9d2];
-  u8 f9d7;
-  char pad9d8;
-  u8 f9d9;
-  char pad9da;
-  char f9db;
-  char pad9dc[0x9e4 - 0x9dc];
-  u32 f9e4;
-  char pad9e8[0x1148 - 0x9e8];
-  char *f1148;
-  char pad114c[0x15b0 - 0x114c];
-  i16 f15b0;
+  char pad0[0x50]; // 0x0
+  char *f50; // 0x50
+  char *f54; // 0x54
+  u8 pad_58[0x98c - 0x58];
+  f32 f98c; // 0x98c
+  u8 pad_990[0x9d0 - 0x990];
+  i16 f9d0; // 0x9d0
+  u8 pad_9d2[0x9d7 - 0x9d2];
+  u8 f9d7; // 0x9d7
+  u8 pad_9d8[0x9d9 - 0x9d8];
+  u8 f9d9; // 0x9d9
+  u8 pad_9da[0x9db - 0x9da];
+  char f9db; // 0x9db
+  u8 pad_9dc[0x9e4 - 0x9dc];
+  u32 f9e4; // 0x9e4
+  u8 pad_9e8[0x10f0 - 0x9e8];
+  f32 f_10f0; // 0x10f0
+  f32 f_10f4; // 0x10f4
+  u8 pad_10f8[0x1148 - 0x10f8];
+  char *f1148; // 0x1148
+  u8 pad_114c[0x1310 - 0x114c];
+  u8 f_1310; // 0x1310
+  u8 pad_1311[0x15b0 - 0x1311];
+  i16 f15b0; // 0x15b0
+  u8 pad_15b2[0x15b4 - 0x15b2];
 };
 
 // GLOBAL: LEGOBATMAN 0x00960894

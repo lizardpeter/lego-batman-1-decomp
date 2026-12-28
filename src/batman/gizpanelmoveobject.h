@@ -30,9 +30,9 @@ typedef struct GIZPANEL_s {
   u8 alt_model : 1; // 0x63:0
   u8 no_shadow_reset : 1; // 0x63:1, bit 1
   u8 legacy : 1; // 0x63:2, bit 2
-  u8 pad_64[0x68 - 0x64];
+  f32 f_64; // 0x64
   f32 f68; // 0x68
-  u8 pad_6c[0x70 - 0x6c];
+  f32 f_6c; // 0x6c
   nuvec_s target_offset; // 0x70
   u16 arm_pitch; // 0x7c
   u16 arm_roll; // 0x7e

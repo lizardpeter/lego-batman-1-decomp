@@ -33,12 +33,15 @@ struct PLAYERITEMTYPE_s {
       u16 swing_anim; // 0xcc
       u8 pad_ce[0xd0 - 0xce];
       u16 fd0; // 0xd0
-      u8 pad_d2[0xe6 - 0xd2];
+      i16 f_d2; // 0xd2
+      u8 pad_d4[0xe6 - 0xd4];
       i16 sfx; // 0xe6
       u8 pad_e8[0xea - 0xe8];
       i16 sfx_shoot; // 0xea
       i16 blowup_sfx; // 0xec
-      u8 pad_ee[0xf4 - 0xee];
+      u8 pad_ee[0xf0 - 0xee];
+      i16 f_f0; // 0xf0
+      i16 f_f2; // 0xf2
       u16 hit_sfx; // 0xf4
       u8 pad_f6[0xf8 - 0xf6];
       i16 wf8; // 0xf8

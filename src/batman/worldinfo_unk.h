@@ -574,7 +574,8 @@ struct WORLDINFO_s {
   u8 pad_5308[0x5380 - 0x5308];
   f32 amb[3]; // 0x5380
   f32 scale; // 0x538c
-  u8 pad_5390[0x5398 - 0x5390];
+  char *f_5390; // 0x5390
+  char *f_5394; // 0x5394
   union {
     void *entries_5398; // 0x5398
     CutsceneEntry_s *entries_5398_; // 0x5398
@@ -591,7 +592,7 @@ struct WORLDINFO_s {
   Obj00656ce0 *hidden; // 0x53b4
   i32 count_53b8; // 0x53b8
   char *specials_53bc; // 0x53bc
-  u8 pad_53c0[0x53c4 - 0x53c0];
+  struct nuhspecial_s *f_53c0; // 0x53c0
   void *f_53c4; // 0x53c4
 };
 

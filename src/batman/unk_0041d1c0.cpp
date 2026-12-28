@@ -1147,260 +1147,261 @@ struct Unk41f150Coins {
   f32 scale; // 0x04
 };
 struct Unk41f150Obj {
-  u8 pad00[8];
-  u8 anim_packet[0x42 - 8]; // 0x08
-  i16 requested_animation;  // 0x42
-  u8 pad44[0x50 - 0x44];
-  CHARACTERMODEL_s *character_model;   // 0x50
+  u8 pad_0[0x8 - 0x0];
+  u8 anim_packet[0x42 - 8]; // 0x8
+  i16 requested_animation; // 0x42
+  u8 pad_44[0x50 - 0x44];
+  CHARACTERMODEL_s *character_model; // 0x50
   Unk41f150CharData *character_data; // 0x54
-  u16 facing_angle;                  // 0x58
-  u16 movement_facing_angle;         // 0x5a
-  nuvec_s position;                  // 0x5c
-  nuvec_s velocity;                  // 0x68
-  nuvec_s previous_velocity;         // 0x74
-  nuvec_s collision_position;        // 0x80
-  nuvec_s start_position;            // 0x8c
-  nuvec_s initial_position;          // 0x98
-  u8 pada4[0xa8 - 0xa4];
-  f32 origin_scale;     // 0xa8
+  u16 facing_angle; // 0x58
+  u16 movement_facing_angle; // 0x5a
+  nuvec_s position; // 0x5c
+  nuvec_s velocity; // 0x68
+  nuvec_s previous_velocity; // 0x74
+  nuvec_s collision_position; // 0x80
+  nuvec_s start_position; // 0x8c
+  nuvec_s initial_position; // 0x98
+  u8 pad_a4[0xa8 - 0xa4];
+  f32 origin_scale; // 0xa8
   f32 collision_radius; // 0xac
-  u8 padb0[0x17c - 0xb0];
+  u8 pad_b0[0x17c - 0xb0];
   f32 collision_min_y; // 0x17c
-  u8 pad180[0x188 - 0x180];
+  u8 pad_180[0x188 - 0x180];
   f32 collision_max_y; // 0x188
-  u8 pad18c[0x190 - 0x18c];
+  u8 pad_18c[0x190 - 0x18c];
   nuvec_s upper_position; // 0x190
   union {
     nuvec_s lower_position; // 0x19c
     struct {
-      f32 lower_position_x;
+      f32 lower_position_x; // 0x19c
       f32 lower_position_y; // 0x1a0
     };
   };
-  u8 pad1a8[0x1d8 - 0x1a8];
+  u8 pad_1a8[0x1d8 - 0x1a8];
   f32 respawn_timer; // 0x1d8
-  f32 radius;        // 0x1dc
-  f32 height;        // 0x1e0
-  u8 pad1e4[0x1f8 - 0x1e4];
+  f32 radius; // 0x1dc
+  f32 height; // 0x1e0
+  u8 pad_1e4[0x1f8 - 0x1e4];
   union {
     u32 flags1f8; // 0x1f8
     struct {
-      u32 flags1f8_0 : 10;
-      u32 creature : 1;
-      u32 flags1f8_11 : 21;
+      u32 flags1f8_0 : 10; // 0x1f8:0
+      u32 creature : 1; // 0x1f8:10
+      u32 flags1f8_11 : 21; // 0x1f8:11
     };
   };
   union {
     u32 flags1fc; // 0x1fc
     struct {
-      u32 flags1fc_0 : 7;
-      u32 player_active : 1;
-      u32 flag1fc_100 : 1;
-      u32 flags1fc_9 : 7;
-      u32 flag1fc_10000 : 1;
-      u32 flags1fc_17 : 15;
+      u32 flags1fc_0 : 7; // 0x1fc:0
+      u32 player_active : 1; // 0x1fc:7
+      u32 flag1fc_100 : 1; // 0x1fc:8
+      u32 flags1fc_9 : 7; // 0x1fc:9
+      u32 flag1fc_10000 : 1; // 0x1fc:16
+      u32 flags1fc_17 : 15; // 0x1fc:17
     };
     struct {
       u32 : 3;
-      u32 flag1fc_3 : 1;
-      u32 flag1fc_4 : 1;
+      u32 flag1fc_3 : 1; // 0x1fc:3
+      u32 flag1fc_4 : 1; // 0x1fc:4
       u32 : 1;
-      u32 flag1fc_6 : 1;
+      u32 flag1fc_6 : 1; // 0x1fc:6
     };
   };
   f32 movement_direction_x; // 0x200
-  u8 pad204[0x208 - 0x204];
+  u8 pad_204[0x208 - 0x204];
   f32 movement_direction_z; // 0x208
-  u8 pad20c[0x218 - 0x20c];
+  u8 pad_20c[0x218 - 0x20c];
   f32 previous_floor_height; // 0x218
-  f32 floor_height;          // 0x21c
-  f32 water_height;          // 0x220
-  u8 pad224[0x244 - 0x224];
-  u16 pitch_angle;    // 0x244
+  f32 floor_height; // 0x21c
+  f32 water_height; // 0x220
+  f32 f_224; // 0x224
+  u8 pad_228[0x244 - 0x228];
+  u16 pitch_angle; // 0x244
   u16 movement_angle; // 0x246
-  u8 pad248[0x24a - 0x248];
+  u8 pad_248[0x24a - 0x248];
   i16 supporting_platform_id; // 0x24a
-  i8 player_index;            // 0x24c
-  u8 ground_flags;            // 0x24d
-  u8 previous_ground_flags;   // 0x24e
-  i8 ground_layer;            // 0x24f
-  u8 pad250;
-  i8 floor_surface;     // 0x251
-  u8 is_underwater;     // 0x252
-  u8 water_intersects;  // 0x253
+  i8 player_index; // 0x24c
+  u8 ground_flags; // 0x24d
+  u8 previous_ground_flags; // 0x24e
+  i8 ground_layer; // 0x24f
+  u8 pad_250[0x251 - 0x250];
+  i8 floor_surface; // 0x251
+  u8 is_underwater; // 0x252
+  u8 water_intersects; // 0x253
   u8 model_draw_result; // 0x254
-  u8 pad255[2];
+  u8 pad_255[0x257 - 0x255];
   u8 dead; // 0x257
-  u8 pad258[0x3a4 - 0x258];
+  u8 pad_258[0x3a4 - 0x258];
   nuvec_s ai_movement_position; // 0x3a4
-  u8 pad3b0[0x3cf - 0x3b0];
-  u8 ai_goal_speed_mode;  // 0x3cf
+  u8 pad_3b0[0x3cf - 0x3b0];
+  u8 ai_goal_speed_mode; // 0x3cf
   u8 ai_movement_stopped; // 0x3d0
-  u8 pad3d1[0x3e8 - 0x3d1];
-  Unk4208f0Path *path;               // 0x3e8
+  u8 pad_3d1[0x3e8 - 0x3d1];
+  Unk4208f0Path *path; // 0x3e8
   Unk4208f0PathCnx *path_connection; // 0x3ec
-  u8 path_direction;                 // 0x3f0
-  u8 pad3f1[0x3f6 - 0x3f1];
+  u8 path_direction; // 0x3f0
+  u8 pad_3f1[0x3f6 - 0x3f1];
   u16 path_flags; // 0x3f6
-  u8 pad3f8[0x418 - 0x3f8];
+  u8 pad_3f8[0x418 - 0x3f8];
   void *ai_path_target; // 0x418
-  u8 pad41c[0x47c - 0x41c];
+  u8 pad_41c[0x47c - 0x41c];
   void *ai_movement_look_target; // 0x47c
   union {
     u32 ai_flags; // 0x480
     struct {
-      u32 ai_flags_0 : 3;
-      u32 ai_following_formation : 1;
-      u32 ai_flags_4 : 14;
-      u32 ai_zero_acceleration : 1;
-      u32 ai_intermediate_target : 1;
-      u32 ai_flags_20 : 12;
+      u32 ai_flags_0 : 3; // 0x480:0
+      u32 ai_following_formation : 1; // 0x480:3
+      u32 ai_flags_4 : 14; // 0x480:4
+      u32 ai_zero_acceleration : 1; // 0x480:18
+      u32 ai_intermediate_target : 1; // 0x480:19
+      u32 ai_flags_20 : 12; // 0x480:20
     };
   };
-  u8 pad484[0x8a8 - 0x484];
+  u8 pad_484[0x8a8 - 0x484];
   nuvec_s contact_position; // 0x8a8
-  nuvec_s contact_normal;   // 0x8b4
-  i8 contact_material[4];   // 0x8c0
-  i32 i8c4;                 // 0x8c4, TerrainPlatId
-  u8 pad8c8[0x958 - 0x8c8];
+  nuvec_s contact_normal; // 0x8b4
+  i8 contact_material[4]; // 0x8c0
+  i32 i8c4; // 0x8c4, TerrainPlatId
+  u8 pad_8c8[0x958 - 0x8c8];
   nuvec_s context_position; // 0x958
-  u8 pad964[0x988 - 0x964];
-  f32 f988;         // 0x988
+  u8 pad_964[0x988 - 0x964];
+  f32 f988; // 0x988
   f32 turn_braking; // 0x98c
-  u8 pad990[0x9bc - 0x990];
+  u8 pad_990[0x9bc - 0x990];
   Unk4208f0Blowup *techno; // 0x9bc
-  u8 pad9c0[0x9d0 - 0x9c0];
+  u8 pad_9c0[0x9d0 - 0x9c0];
   i16 context_animation; // 0x9d0
-  u8 pad9d2[0x9d9 - 0x9d2];
+  u8 pad_9d2[0x9d9 - 0x9d2];
   u8 context_phase; // 0x9d9
-  u8 pad9da;
+  u8 pad_9da[0x9db - 0x9da];
   i8 character_context; // 0x9db
-  u8 pad9dc;
+  u8 pad_9dc[0x9dd - 0x9dc];
   u8 context_state; // 0x9dd
-  u8 pad9de;
+  u8 pad_9de[0x9df - 0x9de];
   u8 action_movement_state; // 0x9df
-  u8 pad9e0[0x9ed - 0x9e0];
-  u8 tag_flags_0 : 1; // 0x9ed
-  u8 tag_disabled : 1;
-  u8 tag_flags_2 : 6;
-  u8 pad9ee[0xb54 - 0x9ee];
+  u8 pad_9e0[0x9ed - 0x9e0];
+  u8 tag_flags_0 : 1; // 0x9ed:0
+  u8 tag_disabled : 1; // 0x9ed:1
+  u8 tag_flags_2 : 6; // 0x9ed:2
+  u8 pad_9ee[0xb54 - 0x9ee];
   i16 sb54; // 0xb54, a platform id
-  u8 padb56[0xb88 - 0xb56];
+  u8 pad_b56[0xb88 - 0xb56];
   Unk41f150Coins *coin_packet; // 0xb88
-  u8 padb8c[0x112c - 0xb8c];
+  u8 pad_b8c[0x112c - 0xb8c];
   GAMEPAD_s *pad; // 0x112c
-  u8 pad1130[0x1144 - 0x1130];
+  u8 pad_1130[0x1144 - 0x1130];
   u8 *p1144; // 0x1144
-  u8 pad1148[0x1158 - 0x1148];
+  u8 pad_1148[0x1158 - 0x1148];
   void *takeover_source; // 0x1158
-  u8 pad115c[0x11b8 - 0x115c];
+  u8 pad_115c[0x11b8 - 0x115c];
   Unk41f150Obj *p11b8; // 0x11b8
-  i32 i11bc;           // 0x11bc
-  u8 pad11c0[0x11cc - 0x11c0];
+  i32 i11bc; // 0x11bc
+  u8 pad_11c0[0x11cc - 0x11c0];
   f32 shield_scale; // 0x11cc
-  u8 pad11d0[0x11e4 - 0x11d0];
+  u8 pad_11d0[0x11e4 - 0x11d0];
   f32 delayed_turn_timer; // 0x11e4
-  u8 pad11e8[0x1280 - 0x11e8];
+  u8 pad_11e8[0x1280 - 0x11e8];
   f32 f1280; // 0x1280
-  u8 pad1284[0x1304 - 0x1284];
+  u8 pad_1284[0x1304 - 0x1284];
   u16 movement_lean_angle; // 0x1304
-  u8 pad1306[0x130c - 0x1306];
+  u8 pad_1306[0x130c - 0x1306];
   u32 flags130c; // 0x130c
-  u8 pad1310[0x131c - 0x1310];
+  u8 pad_1310[0x131c - 0x1310];
   u8 jump_variant_state; // 0x131c
-  u8 pad131d[0x1322 - 0x131d];
+  u8 pad_131d[0x1322 - 0x131d];
   u8 vehicle_secondary_hp; // 0x1322
-  u8 pad1323[0x137c - 0x1323];
+  u8 pad_1323[0x137c - 0x1323];
   SPLINEPOS_s movement_spline_position; // 0x137c
-  nuvec_s movement_spline_offset;              // 0x139c
-  f32 movement_spline_lateral_speed;           // 0x13a8
-  u8 pad13ac[0x13c4 - 0x13ac];
+  nuvec_s movement_spline_offset; // 0x139c
+  f32 movement_spline_lateral_speed; // 0x13a8
+  u8 pad_13ac[0x13c4 - 0x13ac];
   void *context_target_position; // 0x13c4
-  u8 pad13c8[0x13ec - 0x13c8];
-  f32 run_speed_override;  // 0x13ec
+  u8 pad_13c8[0x13ec - 0x13c8];
+  f32 run_speed_override; // 0x13ec
   f32 walk_speed_override; // 0x13f0
-  u8 pad13f4[0x140c - 0x13f4];
+  u8 pad_13f4[0x140c - 0x13f4];
   union {
     u32 flags140c; // 0x140c
     struct {
-      u32 portal_flags_0 : 29;
-      u32 catch_up_forbidden : 1;
-      u32 portal_flags_30 : 2;
+      u32 portal_flags_0 : 29; // 0x140c:0
+      u32 catch_up_forbidden : 1; // 0x140c:29
+      u32 portal_flags_30 : 2; // 0x140c:30
     };
   };
   union {
     u32 flags_ef0; // 0x1410
     struct {
-      u32 flags1410_0 : 8;
-      u32 dont_move : 1;
-      u32 flags1410_9 : 5;
-      u32 catch_up : 1;
-      u32 flags1410_15 : 17;
+      u32 flags1410_0 : 8; // 0x1410:0
+      u32 dont_move : 1; // 0x1410:8
+      u32 flags1410_9 : 5; // 0x1410:9
+      u32 catch_up : 1; // 0x1410:14
+      u32 flags1410_15 : 17; // 0x1410:15
     };
   };
   union {
     u32 flags_ef4; // 0x1414
     struct {
-      u32 flags1414_0 : 24;
-      u32 flag1414_24 : 1;
-      u32 flags1414_25 : 3;
-      u32 flag1414_10000000 : 1;
-      u32 flags1414_29 : 3;
+      u32 flags1414_0 : 24; // 0x1414:0
+      u32 flag1414_24 : 1; // 0x1414:24
+      u32 flags1414_25 : 3; // 0x1414:25
+      u32 flag1414_10000000 : 1; // 0x1414:28
+      u32 flags1414_29 : 3; // 0x1414:29
     };
   };
   union {
     u32 flags1418; // 0x1418
     struct {
-      u8 flags1418_0 : 2;
-      u8 can_move_when_deactivated : 1;
-      u8 flags1418_3 : 5;
+      u8 flags1418_0 : 2; // 0x1418:0
+      u8 can_move_when_deactivated : 1; // 0x1418:2
+      u8 flags1418_3 : 5; // 0x1418:3
     };
     struct {
       u32 : 14;
-      u32 flag1418_14 : 1;
+      u32 flag1418_14 : 1; // 0x1418:14
       u32 : 13;
-      u32 flag1418_28 : 1; // FUN_005f9060
+      u32 flag1418_28 : 1; // 0x1418:28, FUN_005f9060
     };
   };
-  u8 pad141c[0x1438 - 0x141c];
-  f32 offscreen_time;          // 0x1438
+  u8 pad_141c[0x1438 - 0x141c];
+  f32 offscreen_time; // 0x1438
   char *doomed_escape_locator; // 0x143c
-  u8 pad1440[0x144c - 0x1440];
+  u8 pad_1440[0x144c - 0x1440];
   nuvec_s surface_normal; // 0x144c
-  u8 pad1458[0x1464 - 0x1458];
+  u8 pad_1458[0x1464 - 0x1458];
   f32 facing_direction[3]; // 0x1464
-  u8 pad1470[0x1524 - 0x1470];
+  u8 pad_1470[0x1524 - 0x1470];
   f32 character_bottom; // 0x1524
-  f32 character_top;    // 0x1528
-  u8 pad152c[0x1534 - 0x152c];
-  f32 f1534;             // 0x1534
+  f32 character_top; // 0x1528
+  u8 pad_152c[0x1534 - 0x152c];
+  f32 f1534; // 0x1534
   f32 collision_y_scale; // 0x1538
-  u8 pad153c[0x1548 - 0x153c];
+  u8 pad_153c[0x1548 - 0x153c];
   f32 reflection_height; // 0x1548
-  f32 flicker_time;      // 0x154c
-  u8 pad1550[0x1564 - 0x1550];
+  f32 flicker_time; // 0x154c
+  u8 pad_1550[0x1564 - 0x1550];
   f32 terrain_impact_speed; // 0x1564
-  u8 pad1568[0x1578 - 0x1568];
+  u8 pad_1568[0x1578 - 0x1568];
   void *p1578; // 0x1578
-  u8 pad157c[0x159c - 0x157c];
+  u8 pad_157c[0x159c - 0x157c];
   union {
-    u16 lift_clear_state;  // 0x159c
+    u16 lift_clear_state; // 0x159c
     u8 terrain_contact[2]; // 0x159c, NewTerrainScaleYMask hit flags
   };
-  u8 pad159e[0x15aa - 0x159e];
+  u8 pad_159e[0x15aa - 0x159e];
   u16 previous_movement_angle; // 0x15aa
-  u8 pad15ac[0x15b8 - 0x15ac];
-  i16 terrain_platform_id;  // 0x15b8
+  u8 pad_15ac[0x15b8 - 0x15ac];
+  i16 terrain_platform_id; // 0x15b8
   i16 excluded_platform_id; // 0x15ba
-  i16 platform_id;          // 0x15bc
-  u8 pad15be[0x15c0 - 0x15be];
+  i16 platform_id; // 0x15bc
+  u8 pad_15be[0x15c0 - 0x15be];
   u8 contact_count; // 0x15c0
-  u8 b15c1;         // 0x15c1
+  u8 b15c1; // 0x15c1
   u8 movement_mode; // 0x15c2
-  u8 b15c3;         // 0x15c3
-  u8 pad15c4[0x15c7 - 0x15c4];
+  u8 b15c3; // 0x15c3
+  u8 pad_15c4[0x15c7 - 0x15c4];
   i8 current_hp; // 0x15c7
-  u8 pad15c8[0x15f4 - 0x15c8];
+  u8 pad_15c8[0x15f4 - 0x15c8];
   void *p15f4; // 0x15f4
 };
 
@@ -6299,21 +6300,25 @@ struct Unk42a440P54 {
   Unk42a440P24 *f24;
 };
 struct Unk42a440Obj {
-  char pad0[0x50];
-  char *f50;
-  Unk42a440P54 *f54;
-  char pad58[0x24c - 0x58];
-  u8 f24c;
-  char pad24d[0x9db - 0x24d];
-  u8 f9db;
-  char pad9dc[0x10e4 - 0x9dc];
-  f32 f10e4[3];
-  char pad10f0[0x1548 - 0x10f0];
-  f32 f1548;
-  char pad154c[0x15b0 - 0x154c];
-  u16 f15b0;
-  char pad15b2[0x15c3 - 0x15b2];
-  u8 f15c3;
+  char pad0[0x50]; // 0x0
+  char *f50; // 0x50
+  Unk42a440P54 *f54; // 0x54
+  u8 pad_58[0x24c - 0x58];
+  u8 f24c; // 0x24c
+  u8 pad_24d[0x257 - 0x24d];
+  u8 f_257; // 0x257
+  u8 pad_258[0x9db - 0x258];
+  u8 f9db; // 0x9db
+  u8 pad_9dc[0x10e4 - 0x9dc];
+  f32 f10e4[3]; // 0x10e4
+  u8 pad_10f0[0x130c - 0x10f0];
+  u32 f_130c; // 0x130c
+  u8 pad_1310[0x1548 - 0x1310];
+  f32 f1548; // 0x1548
+  u8 pad_154c[0x15b0 - 0x154c];
+  u16 f15b0; // 0x15b0
+  u8 pad_15b2[0x15c3 - 0x15b2];
+  u8 f15c3; // 0x15c3
 };
 
 // GLOBAL: LEGOBATMAN 0x009363cc

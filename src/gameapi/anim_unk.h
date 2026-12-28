@@ -89,7 +89,11 @@ struct CHARACTERMODEL_s {
       void **model_data_c; // 0x10
       void *poi; // 0x14
       i32 i18; // 0x18
-      u8 pad_1c[0x64 - 0x1c];
+      i32 f_1c; // 0x1c
+      i32 f_20; // 0x20
+      i32 f_24; // 0x24
+      i32 f_28; // 0x28
+      u8 pad_2c[0x64 - 0x2c];
       u32 model_size; // 0x64
       u32 anim_size; // 0x68
     };

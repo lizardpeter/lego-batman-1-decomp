@@ -4113,9 +4113,15 @@ void FUN_00448390(char *owner, char *node) {
 }
 
 struct Unk4483e0Special {
-  u8 pad0[0x54];
-  void **anims;
-  void *p58;
+  union {
+    u8 pad0[0x54]; // 0x0
+    struct {
+      u8 pad_0[0x1e - 0x0];
+      u16 f_1e; // 0x1e
+    };
+  };
+  void **anims; // 0x54
+  void *p58; // 0x58
 };
 f32 fakeanimendframe[1];
 // GLOBAL: LEGOBATMAN 0x009c5fe0

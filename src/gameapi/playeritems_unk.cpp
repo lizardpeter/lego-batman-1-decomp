@@ -391,12 +391,14 @@ void FUN_005edec0(PIItemId *src) {
 struct WORLDINFO_s;
 
 struct Unk5edf00Type {
-  char pad0[0x20];
-  char name[0x10];
-  u64 flags;
-  char pad38[0xfb - 0x38];
-  u8 id;
-  char padFC[0x118 - 0xfc];
+  char pad0[0x20]; // 0x0
+  char name[0x10]; // 0x20
+  u64 flags; // 0x30
+  u8 pad_38[0xc8 - 0x38];
+  i16 f_c8; // 0xc8
+  u8 pad_ca[0xfb - 0xca];
+  u8 id; // 0xfb
+  u8 pad_fc[0x118 - 0xfc];
 };
 
 // FUNCTION: LEGOBATMAN 0x005edf00

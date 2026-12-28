@@ -98,7 +98,9 @@ struct Unk47d2a0Packet {
     i32 *score; // 0x28
   };
   struct STATUSMISSION_s *mission; // 0x2c
-  u8 pad_30[0x64 - 0x30];
+  u8 pad_30[0x5c - 0x30];
+  f32 f_5c; // 0x5c
+  f32 f_60; // 0x60
   f32 f_64; // 0x64
   u8 pad_68[0x6c - 0x68];
   f32 f6c; // 0x6c

@@ -127,6 +127,8 @@ struct ShopSub {
       struct Unk004efda0Obj *f_630; // 0x630
       u8 pad_634[0x644 - 0x634];
       struct Unk004efda0Obj *f_644; // 0x644
+      u8 pad_648[0x110c - 0x648];
+      f32 f_110c; // 0x110c
     };
   };
   i32 mode; // 0x1334
