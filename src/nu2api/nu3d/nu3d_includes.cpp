@@ -2222,6 +2222,7 @@ i32 PS2_REZ_W;
 extern i32 PS2_REZ_W;
 // GLOBAL: LEGOBATMAN 0x029f3f78
 i32 PS2_REZ_H;
+extern f32 g_unk029e3c6c;
 extern i32 PS2_REZ_H;
 
 // FUNCTION: LEGOBATMAN 0x006fec20
@@ -16556,7 +16557,6 @@ extern f32 zx;
 // GLOBAL: LEGOBATMAN 0x029f3414
 extern f32 zy;
 // GLOBAL: LEGOBATMAN 0x029e3c6c
-extern f32 g_unk029e3c6c;
 // GLOBAL: LEGOBATMAN 0x029edc9c
 extern f32 g_unk029edc9c;
 #define NUCAMERA_CLIP_CODE_EX(code, v, near_enabled, far_clip, horizontal,     \

@@ -1505,8 +1505,8 @@ addr	size	status	named	counted	name	file
 004929b0	199	matches	yes	yes	NuMtxRotateZInline	src/batman/hub_unk.cpp
 00492ab0	3	matches	no	yes	Unk_InlineUser_VuVec_hub	src/batman/hub_unk.cpp
 00492ac0	46	matches	yes	yes	Vec4FromVec3::Set	src/batman/hub_unk.cpp
-00492b00	59	matches	yes	yes	Vec4Rot_492b00::Rot	src/batman/hub_unk.cpp
-00492b50	22	matches	yes	yes	NUVEC4::NormaliseXYZ	src/batman/hub_unk.cpp
+00492b00	59	matches	yes	yes	VUVEC4::Rot	src/batman/hub_unk.cpp
+00492b50	22	matches	yes	yes	VUVEC4::NormaliseXYZ	src/batman/hub_unk.cpp
 00492b70	31	matches	no	yes	Unk_InlineUser_VuVec_hub	src/batman/hub_unk.cpp
 00492ba0	33	matches	no	yes	Unk_InlineUser_VuVec_hub	src/batman/hub_unk.cpp
 00492bd0	3	matches	yes	yes	Unk_00492bd0_s::Get	src/batman/hub_unk.cpp
@@ -1516,12 +1516,12 @@ addr	size	status	named	counted	name	file
 00492c80	9	matches	yes	yes	Unk_00492c80_s::Set	src/batman/hub_unk.cpp
 00492c90	10	matches	yes	yes	Unk_00492c90_s::Set	src/batman/hub_unk.cpp
 00492ca0	10	matches	yes	yes	Byte5Setter::Set	src/batman/hub_unk.cpp
-00492cb0	62	matches	yes	yes	Unk00492cb0::SetPos	src/batman/hub_unk.cpp
+00492cb0	62	matches	yes	yes	HubLight::SetPos	src/batman/hub_unk.cpp
 00492d00	62	matches	yes	yes	Unk00492d00::SetPos	src/batman/hub_unk.cpp
 00492d50	17	matches	yes	yes	Unk_00492d50_s::Set	src/batman/hub_unk.cpp
 00492d70	10	matches	yes	yes	Unk_00492d70_s::Set	src/batman/hub_unk.cpp
 00492d80	10	matches	yes	yes	Unk_00492d80_s::Set	src/batman/hub_unk.cpp
-00492d90	55	matches	yes	yes	Unk00492d90::SetFromSin	src/batman/hub_unk.cpp
+00492d90	55	matches	yes	yes	NuDynamicLight::SetFromSin	src/batman/hub_unk.cpp
 00492de0	24	matches	yes	yes	Unk_00492de0_s::Set	src/batman/hub_unk.cpp
 00492e00	10	matches	yes	yes	Unk_00492e00_s::Set	src/batman/hub_unk.cpp
 00492e10	3	matches	yes	yes	Unk_00492e10_s::Get	src/batman/hub_unk.cpp
@@ -1635,9 +1635,9 @@ addr	size	status	named	counted	name	file
 004a34d0	28	matches	yes	yes	NuVec4Set	src/batman/gameobjects_unk.cpp
 004a3500	29	matches	yes	yes	NuVecSubInline	src/batman/gameobjects_unk.cpp
 004a3530	46	matches	yes	yes	NuVecMagInline	src/batman/gameobjects_unk.cpp
-004a3570	46	matches	yes	yes	NUVEC4::NUVEC4	src/batman/gameobjects_unk.cpp
-004a35b0	46	matches	yes	yes	NUVEC4::Length	src/batman/gameobjects_unk.cpp
-004a35f0	42	matches	yes	yes	NUVEC4::operator-	src/batman/gameobjects_unk.cpp
+004a3570	46	matches	yes	yes	VUVEC4::VUVEC4	src/batman/gameobjects_unk.cpp
+004a35b0	46	matches	yes	yes	VUVEC4::Length	src/batman/gameobjects_unk.cpp
+004a35f0	42	matches	yes	yes	VUVEC4::operator-	src/batman/gameobjects_unk.cpp
 004a3630	115	matches	yes	yes	TakeOver_SetAction	src/batman/gameobjects_unk.cpp
 004a36c0	1583	matches	yes	yes	TagCode	src/batman/gameobjects_unk.cpp
 004a3e80	253	matches	yes	yes	TagCharacter	src/batman/gameobjects_unk.cpp
@@ -1876,8 +1876,8 @@ addr	size	status	named	counted	name	file
 004b8000	203	matches	yes	yes	NuMtxRotateXInline	src/batman/move_unk.cpp
 004b8100	205	matches	yes	yes	NuMtxRotateYInline	src/batman/move_unk.cpp
 004b8200	199	matches	yes	yes	NuMtxRotateZInline	src/batman/move_unk.cpp
-004b8300	42	matches	yes	yes	NUVEC4::operator*	src/batman/move_unk.cpp
-004b8340	35	matches	yes	yes	NUVEC4::Dot	src/batman/move_unk.cpp
+004b8300	42	matches	yes	yes	VUVEC4::operator*	src/batman/move_unk.cpp
+004b8340	35	matches	yes	yes	VUVEC4::Dot	src/batman/move_unk.cpp
 004b8370	3	matches	yes	yes	ThisRet::Self	src/batman/move_unk.cpp
 004b8380	43	matches	yes	yes	operator*	src/batman/move_unk.cpp
 004b83c0	75	matches	yes	yes	InverseLerpFactor	src/batman/move_unk.cpp
@@ -1941,7 +1941,7 @@ addr	size	status	named	counted	name	file
 004c17a0	41	matches	yes	yes	BlockFindBolt	src/batman/move_unk.cpp
 004c17e0	114	matches	yes	yes	BlockFindAttack	src/batman/move_unk.cpp
 004c1870	107	matches	yes	yes	BlockFindSpecialAttack	src/batman/move_unk.cpp
-004c1900	110	matches	yes	yes	Unk4c1900::run	src/batman/move_unk.cpp
+004c1900	110	matches	yes	yes	GameObject_s::run	src/batman/move_unk.cpp
 004c1990	203	matches	no	yes	FUN_004c1990	src/batman/move_unk.cpp
 004c1a90	248	matches	no	yes	FUN_004c1a90	src/batman/move_unk.cpp
 004c1bd0	111	matches	yes	yes	ObjBlocking	src/batman/move_unk.cpp
@@ -2001,7 +2001,7 @@ addr	size	status	named	counted	name	file
 004cbb70	1317	matches	yes	yes	FireCode	src/batman/move_unk.cpp
 004cc1e0	570	matches	no	yes	FUN_004cc1e0	src/batman/move_unk.cpp
 004cc4b0	780	matches	yes	yes	CommunicateCode	src/batman/move_unk.cpp
-004cc880	289	matches	yes	yes	MoveUnk4cc880Obj::Update	src/batman/move_unk.cpp
+004cc880	289	matches	yes	yes	GameObject_s::JumpAnimCode	src/batman/move_unk.cpp
 004cc9f0	173	matches	yes	yes	MoveUnk4cc9f0Obj::Update	src/batman/move_unk.cpp
 004ccad0	65	matches	yes	yes	UpdateFallAnimationTimer	src/batman/move_unk.cpp
 004ccb30	193	matches	yes	yes	BeastStartFallCode	src/batman/move_unk.cpp
@@ -3974,7 +3974,7 @@ addr	size	status	named	counted	name	file
 005399c0	77	matches	yes	yes	UnkNuSoundObj::GetStatus	src/batman/unk_0053a4b0.cpp
 00539a10	77	matches	yes	yes	UnkNuSoundObj::Unlock	src/batman/unk_0053a4b0.cpp
 00539a60	90	matches	yes	yes	UnkNuSoundObj::Release	src/batman/unk_0053a4b0.cpp
-00539ac0	43	matches	yes	yes	Unk539ac0::Create	src/batman/unk_0053a4b0.cpp
+00539ac0	43	matches	yes	yes	SoundQueue::Create	src/batman/unk_0053a4b0.cpp
 00539af0	26	matches	yes	yes	Ptr64Holder::Release	src/batman/unk_0053a4b0.cpp
 00539b10	232	matches	yes	yes	UnkNuSoundObj::Shutdown	src/batman/unk_0053a4b0.cpp
 00539c00	1364	matches	no	yes	SoundQueue::FUN_00539c00	src/batman/unk_0053a4b0.cpp
@@ -5246,7 +5246,7 @@ addr	size	status	named	counted	name	file
 00592740	69	matches	yes	yes	GMemPool::WalkChain	src/gameapi/unk_005912b0.cpp
 00592790	157	matches	yes	yes	ParseNode::ParseNode	src/gameapi/unk_005912b0.cpp
 00592830	14	matches	yes	yes	ParseNode::~ParseNode	src/gameapi/unk_005912b0.cpp
-00592840	39	matches	no	yes		src/gameapi/unk_005912b0.cpp
+00592840	39	matches	yes	yes	ParseNode::AddNode	src/gameapi/unk_005912b0.cpp
 00592870	183	matches	yes	yes	ParseNode::ParseNode	src/gameapi/unk_005912b0.cpp
 00592930	139	matches	yes	yes	ParseNode::AddNode	src/gameapi/unk_005912b0.cpp
 005929c0	79	matches	yes	yes	ParseNode::Add	src/gameapi/unk_005912b0.cpp
@@ -5775,7 +5775,7 @@ addr	size	status	named	counted	name	file
 005ab830	288	matches	yes	yes	Grapples_RegisterGizmo	src/gameapi/techno_unk.cpp
 005ab950	122	matches	yes	yes	DynamicGrapple_Attach	src/gameapi/techno_unk.cpp
 005ab9d0	72	matches	yes	yes	DynamicGrapple_Detach	src/gameapi/techno_unk.cpp
-005aba20	181	matches	yes	yes	Unk5aba20::Calc	src/gameapi/techno_unk.cpp
+005aba20	181	matches	yes	yes	GameObject_s::Calc	src/gameapi/techno_unk.cpp
 005abae0	46	matches	yes	yes	Grapple_QuantizeAngle	src/gameapi/techno_unk.cpp
 005abb10	183	matches	no	yes	Unk_005abb10	src/gameapi/techno_unk.cpp
 005abbd0	532	matches	no	yes	Unk5abbd0	src/gameapi/techno_unk.cpp
@@ -6186,7 +6186,7 @@ addr	size	status	named	counted	name	file
 005c3b60	444	matches	no	yes	MtxMulAffineUnk005c3b60	src/batman/players_unk.cpp
 005c3d20	31	matches	yes	yes	Unk005c3d20Vec4::operator=	src/batman/players_unk.cpp
 005c3d40	31	matches	yes	yes	Unk005c3d40Vec4::operator=	src/batman/players_unk.cpp
-005c3d60	45	matches	yes	yes	NUVEC4::operator/=	src/batman/players_unk.cpp
+005c3d60	45	matches	yes	yes	VUVEC4::operator/=	src/batman/players_unk.cpp
 005c3d90	36	matches	yes	yes	VuVec::operator^	src/batman/unk_005c3640.cpp
 005c3dc0	16	matches	yes	yes	MtxUnk005c3dc0::SetRotX	src/batman/unk_005c3640.cpp
 005c3dd0	22	matches	yes	yes	Blk64Holder::operator=	src/batman/unk_005c3640.cpp
@@ -8202,7 +8202,7 @@ addr	size	status	named	counted	name	file
 00637020	94	matches	no	yes	FUN_00637020	src/gameapi/unk_00636e70.cpp
 00637080	103	matches	no	yes	Unk_00637080	src/gameapi/unk_00636e70.cpp
 006370f0	188	matches	no	yes	Unk_006370f0	src/gameapi/unk_00636e70.cpp
-006371b0	71	matches	yes	yes	Unk006371b0::Update	src/gameapi/unk_00636e70.cpp
+006371b0	71	matches	yes	yes	GameObject_s::Update	src/gameapi/unk_00636e70.cpp
 00637200	545	matches	no	yes	FUN_00637200	src/gameapi/unk_00636e70.cpp
 00637430	125	matches	no	yes	FUN_00637430	src/gameapi/unk_00636e70.cpp
 006374b0	60	matches	no	yes	FUN_006374b0	src/gameapi/unk_00636e70.cpp
@@ -8711,16 +8711,16 @@ addr	size	status	named	counted	name	file
 006567a0	43	matches	yes	yes	MtlPair006567a0::Destroy	src/gameapi/unk_00656750.cpp
 006567d0	309	matches	no	yes	LightningManager::FUN_006567d0	src/gameapi/unk_00656750.cpp
 00656910	126	matches	yes	yes	List00656910::Reset	src/gameapi/unk_00656750.cpp
-00656990	74	matches	yes	yes	SpecialList00656990::AddHidden	src/gameapi/unk_00656750.cpp
+00656990	74	matches	yes	yes	Obj00656ce0::AddHidden	src/gameapi/unk_00656750.cpp
 006569e0	40	matches	yes	yes	LightningManager::AddId	src/gameapi/unk_00656750.cpp
 00656a10	90	matches	yes	yes	LightningManager::Add	src/gameapi/unk_00656750.cpp
-00656a70	49	matches	yes	yes	Pick00656a70::Pick	src/gameapi/unk_00656750.cpp
+00656a70	49	matches	yes	yes	Obj00656ce0::Pick	src/gameapi/unk_00656750.cpp
 00656ab0	88	matches	yes	yes	Obj00656ab0::Start	src/gameapi/unk_00656750.cpp
-00656b10	140	matches	yes	yes	ParticleView::Init	src/gameapi/unk_00656750.cpp
+00656b10	140	matches	yes	yes	Obj00656ce0::Init	src/gameapi/unk_00656750.cpp
 00656ba0	83	matches	yes	yes	Obj00656ba0::Set	src/gameapi/unk_00656750.cpp
 00656c00	44	matches	no	yes	Obj00656ce0::Unk_00656c00	src/gameapi/unk_00656750.cpp
-00656c30	21	matches	yes	yes	ParticleView::SetFlag10	src/gameapi/unk_00656750.cpp
-00656c50	136	matches	yes	yes	ParticleView::Update	src/gameapi/unk_00656750.cpp
+00656c30	21	matches	yes	yes	Obj00656ce0::SetFlag10	src/gameapi/unk_00656750.cpp
+00656c50	136	matches	yes	yes	Obj00656ce0::Update	src/gameapi/unk_00656750.cpp
 00656ce0	199	matches	yes	yes	Obj00656ce0::Trigger	src/gameapi/unk_00656750.cpp
 00656db0	424	matches	no	yes	Obj00656ce0::Unk_00656db0	src/gameapi/unk_00656750.cpp
 00656f60	427	matches	no	yes	Obj00656ce0::Unk_00656f60	src/gameapi/unk_00656750.cpp
@@ -9323,7 +9323,7 @@ addr	size	status	named	counted	name	file
 00676580	199	matches	no	yes	FUN_00676580	src/gameapi/unk_006763d0.cpp
 00676650	225	matches	no	yes	FUN_00676650	src/gameapi/unk_006763d0.cpp
 00676740	6	matches	no	yes	Unk_00676740	src/gameapi/unk_006763d0.cpp
-00676750	48	matches	yes	yes	Unk676750Obj::Check	src/gameapi/unk_006763d0.cpp
+00676750	48	matches	yes	yes	PUZZLE_s::Check	src/gameapi/unk_006763d0.cpp
 00676780	337	matches	no	yes	Unk_PuzzleStep	src/gameapi/unk_006763d0.cpp
 006768e0	83	matches	no	yes	Unk_CopySlot	src/gameapi/unk_006763d0.cpp
 00676940	83	matches	no	yes	Unk_StoreSlot	src/gameapi/unk_006763d0.cpp
@@ -10198,7 +10198,7 @@ addr	size	status	named	counted	name	file
 00695c10	28	matches	yes	yes	NuVec4Set695c10	src/nu2api/nu3d/unk_006951b0.cpp
 00695c30	9	matches	yes	yes	Unk_00695c30_s::Get	src/nu2api/nu3d/unk_006951b0.cpp
 00695c40	44	matches	no	yes	FUN_00695c40	src/nu2api/nu3d/unk_006951b0.cpp
-00695c70	4	matches	yes	yes	PC_SHADER_PARAMETER_LOCAL::GetRegisterIndex	src/nu2api/nu3d/unk_006951b0.cpp
+00695c70	4	matches	yes	yes	NuShaderObject::GetRegisterIndex	src/nu2api/nu3d/unk_006951b0.cpp
 00695c80	4	matches	yes	yes	Unk_00695c80_s::Get	src/nu2api/nu3d/unk_006951b0.cpp
 00695c90	10	matches	yes	yes	Unk_00695c90_s::Set	src/nu2api/nu3d/unk_006951b0.cpp
 00695ca0	3	matches	yes	yes	Unk_00695ca0_s::Get	src/nu2api/nu3d/unk_006951b0.cpp
@@ -10785,7 +10785,7 @@ addr	size	status	named	counted	name	file
 006ac1a0	148	matches	yes	yes	AIMoveFindNearestSpecialRouteNode	src/gameapi/ai/aisys/AIBugPit.cpp
 006ac240	110	matches	yes	yes	AIBugSearchLinks	src/gameapi/ai/aisys/AIBugPit.cpp
 006ac2b0	492	matches	yes	yes	AIBugNearestNode	src/gameapi/ai/aisys/AIBugPit.cpp
-006ac4a0	224	matches	yes	yes	Unk6ac4a0::Init	src/gameapi/ai/aisys/AIBugPit.cpp
+006ac4a0	224	matches	yes	yes	AIPACKET_s::Init	src/gameapi/ai/aisys/AIBugPit.cpp
 006ac580	370	matches	yes	yes	AIMoveChooseExitNodePath	src/gameapi/ai/aisys/AIBugPit.cpp
 006ac700	89	matches	no	yes	FUN_006ac700	src/gameapi/ai/aisys/AIBugPit.cpp
 006ac760	451	matches	no	yes	FUN_006ac760	src/gameapi/ai/aisys/AIBugPit.cpp
@@ -13971,7 +13971,7 @@ addr	size	status	named	counted	name	file
 007298d0	503	matches	yes	yes	NuSpeedBlurFilterGen::render	src/nu2api/nu3d/nu3d_includes.cpp
 00729ad0	31	matches	no	yes	FUN_0071b5e0	src/nu2api/nu3d/nu3d_includes.cpp
 00729af0	572	matches	no	yes	Unk_00729af0	src/nu2api/nu3d/nu3d_includes.cpp
-00729d30	31	matches	no	yes		src/nu2api/nu3d/nu3d_includes.cpp
+00729d30	31	matches	no	yes	FUN_0071f3f0	src/nu2api/nu3d/nu3d_includes.cpp
 00729d50	1038	matches	no	yes	FUN_00729d50	src/nu2api/nu3d/nu3d_includes.cpp
 0072a160	84	matches	yes	yes	OcclusionManager::OcclusionManager	src/nu2api/nu3d/nu3d_includes.cpp
 0072a1c0	22	matches	yes	yes	OcclusionManager::~OcclusionManager	src/nu2api/nu3d/nu3d_includes.cpp
