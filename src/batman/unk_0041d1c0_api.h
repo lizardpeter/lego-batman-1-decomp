@@ -10,7 +10,7 @@ struct CHARACTERMODEL_s;
 struct CHARFIXUP_s;
 struct COLLECTION_s;
 struct GameObject_s;
-struct Unk4269a0Obj;
+struct GameObject_s;
 struct Unk426f80Obj;
 struct Unk42a990Obj;
 struct nuhspecial_s;
@@ -33,7 +33,7 @@ void FUN_00423780(char *obj, i32 flag);
 void FUN_00425ed0(i32 slot, CHARACTERMODEL_s *model, ANIMPACKET_s *packet,
                   i32 anim, u16 angle, nuvec_s *pos, u32 layers,
                   GameObject_s *obj, nuhspecial_s *special, f32 extra_scale);
-u32 FUN_004269a0(u32 bits, Unk4269a0Obj *obj);
+u32 FUN_004269a0(u32 bits, GameObject_s *obj);
 i32 FUN_00426f80(Unk426f80Obj *obj);
 void ResetPlayerMoves(GameObject_s *object);
 void ResetPlayer(char *object, i32 reset_moves, nuvec_s *position,

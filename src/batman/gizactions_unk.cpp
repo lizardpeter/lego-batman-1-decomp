@@ -1249,7 +1249,7 @@ struct Giz004875b0 {
 
 struct PART_s;
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 

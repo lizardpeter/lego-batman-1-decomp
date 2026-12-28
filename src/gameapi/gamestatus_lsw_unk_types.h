@@ -4,14 +4,14 @@
 
 #include "../nu2api/nucore/common.h"
 
-struct STATUSPACKET_s;
+struct Unk47d2a0Packet;
 struct nuhspecial_s;
 
 // One page of the results after a level.
 struct STATUS_STAGE_s {
-  void (*draw)(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-  void (*update)(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt); // 0x04
-  void (*init)(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);           // 0x08
+  void (*draw)(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 current);
+  void (*update)(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 dt); // 0x04
+  void (*init)(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet);           // 0x08
   i32 type;                  // 0x0c, -1 ends the table
   i32 f_10;                  // 0x10
   char *name;                // 0x14

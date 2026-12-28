@@ -237,6 +237,7 @@ struct NuDynamicLight {
   ~NuDynamicLight();
   static void destroy(NuDynamicLight *light);
   void SetPos(const f32 *v);
+  void SetFromSin(f32 s);
 };
 
 struct NuInstSurfGeom {

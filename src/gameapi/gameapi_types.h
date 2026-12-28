@@ -241,6 +241,8 @@ struct GAMEMENU_s {
 struct GRVPickup;
 struct GRVWorld;
 struct GameObject_s;
+struct Unk636930Item;
+struct WORLDINFO_s;
 struct GIZMOPICKUPTYPE_s {
   char *name; // 0x0
   char *sfx; // 0x4
@@ -255,7 +257,10 @@ struct GIZMOPICKUPTYPE_s {
   f32 f18; // 0x18
   f32 f1c; // 0x1c
   f32 f20; // 0x20
-  void (*update)(void *pickup, char *context); // 0x24
+  union {
+    void (*update)(void *pickup, char *context); // 0x24
+    void (*update_fn)(WORLDINFO_s *, Unk636930Item *); // 0x24
+  };
   union {
     void (*collect)(void *pickup, char *context, i32 type, char *player, i32 player_index); // 0x28
     void (*collect_28)(GRVWorld *world, GRVPickup *pickup, i32 a, GameObject_s *object, i32 b); // 0x28
@@ -323,9 +328,36 @@ typedef struct HINTSYS { // size 0x1c
 
 struct Unk5f4e00Seek;
 struct PLAYERITEMTYPE_s;
+struct PLAYERITEMTYPE_s;
+struct PIItemId {
+  u32 flags;
+  u32 plug_flags;
+};
+struct Unk5f3720Anim;
+struct Unk5f3720Type;
+struct Unk5f3720Id {
+  u32 a;
+  u32 b;
+};
+struct Unk005f2190Info;
+struct Unk5f4270Anim;
+struct PLAYERITEMTYPE_s;
+struct Unk5f4550Anim;
 struct PLAYERITEM_s {
-  NULISTLNK link; // 0x0
-  PLAYERITEMTYPE_s *type; // 0x8
+  union {
+    NULISTLNK link; // 0x0
+    u32 w0; // 0x0
+    struct {
+      u8 pad_0[0x4 - 0x0];
+      u32 w1; // 0x4
+    };
+  };
+  union {
+    PLAYERITEMTYPE_s *type; // 0x8
+    PLAYERITEMTYPE_s *type_8; // 0x8
+    Unk5f3720Type *type_8_; // 0x8
+    PLAYERITEMTYPE_s *type_8__; // 0x8
+  };
   union {
     nuvec_s pos; // 0xc
     u32 fc; // 0xc
@@ -334,8 +366,29 @@ struct PLAYERITEM_s {
       u32 f10; // 0x10
       Unk5f4e00Seek *p14; // 0x14
     };
+    PIItemId id; // 0xc
+    Unk5f3720Id id_c; // 0xc
+    struct {
+      u8 pad_c_[0x14 - 0xc];
+      Unk5f3720Anim *anim; // 0x14
+    };
+    struct {
+      u8 pad_c__[0x14 - 0xc];
+      Unk005f2190Info *info; // 0x14
+    };
+    struct {
+      u8 pad_c___[0x14 - 0xc];
+      Unk5f4270Anim *anim_14; // 0x14
+    };
+    struct {
+      u8 pad_c____[0x14 - 0xc];
+      Unk5f4550Anim *f14; // 0x14
+    };
   };
-  f32 f18; // 0x18
+  union {
+    f32 f18; // 0x18
+    u32 w6; // 0x18
+  };
   f32 f1c; // 0x1c
   f32 f20; // 0x20
   u8 b24; // 0x24

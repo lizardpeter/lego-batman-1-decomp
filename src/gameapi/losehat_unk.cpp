@@ -54,7 +54,7 @@ void FUN_0065bac0(char *p) {
   *(f32 *)(p + 0x84) = NuFabs(*(f32 *)(p + 0x84));
 }
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 struct PART_s;
 struct AddPartParams;
 void FUN_0065bb40(void *);
@@ -236,7 +236,7 @@ void Unk0065c0b0(void *mtx, nuvec_s *vel, GameObject_s *object, i32 b) {
     NuVecRotateX(&dir, &dir, qrand());
     vel = &dir;
   }
-  AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   params.start_radius = 0.1f;
   params.end_radius = 0.1f;
   params.gravity = -5.0f;

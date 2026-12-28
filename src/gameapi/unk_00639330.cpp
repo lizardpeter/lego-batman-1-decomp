@@ -41,7 +41,7 @@ void SelectOpponent(GameObject_s *obj, f32 range, f32 extra_radius, i32 mode,
                     i32 gizmo_first, CONTEXTOPPONENT *ctx, u32 flags) {
   memset(ctx, 0, sizeof(*ctx));
   if (gizmo_first == 0)
-    ctx->object = (GameObject_s *)ObjOpponent((JObj *)obj, range, extra_radius,
+    ctx->object = (GameObject_s *)ObjOpponent((GameObject_s *)obj, range, extra_radius,
                                               1, mode, 1);
   if (ctx->object != NULL)
     return;
@@ -50,7 +50,7 @@ void SelectOpponent(GameObject_s *obj, f32 range, f32 extra_radius, i32 mode,
                                       mode == 2 ? 3 : 4, 0, 0, 0, 0, 1, 0);
   if ((flags & 1) && ctx->blowup == NULL && gizmo_first == 0 &&
       !(mode == 2 && (obj->p54->p24->flags148 & 0x200)))
-    ctx->object = (GameObject_s *)ObjOpponent((JObj *)obj, range, extra_radius,
+    ctx->object = (GameObject_s *)ObjOpponent((GameObject_s *)obj, range, extra_radius,
                                               1, mode, 2);
 }
 

@@ -467,7 +467,7 @@ struct Unk642e40Mtx {
 };
 struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
-struct JObj;
+struct GameObject_s;
 
 // GLOBAL: LEGOBATMAN 0x0095f728
 extern i32 GAMEPAD_JUMP; // jump button
@@ -870,11 +870,11 @@ void FUN_00645f20(WORLDINFO_s *world, GameObject_s *object) {
               HAS_ANIM(object, LEGOACT_SUPERCARRY_BASH)) {
             g_unk009cb0d4 = 1;
             object->force_target = (GameObject_s *)ObjOpponent(
-                (JObj *)object, 1.0f, PUNCHGAP, 1, 0, 1);
+                (GameObject_s *)object, 1.0f, PUNCHGAP, 1, 0, 1);
             if (object->force_target == 0) {
               g_unk009cb0d4 = 1;
               object->force_target = (GameObject_s *)ObjOpponent(
-                  (JObj *)object, 1.0f, PUNCHGAP, 1, 0, 2);
+                  (GameObject_s *)object, 1.0f, PUNCHGAP, 1, 0, 2);
             }
             if (object->force_target != 0) {
               object->b9d9 = 5;

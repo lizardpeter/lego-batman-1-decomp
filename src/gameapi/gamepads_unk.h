@@ -50,7 +50,10 @@ struct GAMEPAD_s {               // size 0x60
   f32 previous_input_magnitude; // 0x38
   f32 waggle_magnitude; // 0x3c
   RUMBLE_PACKET_RESOURCE rumble; // 0x40
-  struct nuvec_s *operator_data; // 0x54
+  union {
+    struct nuvec_s *operator_data; // 0x54
+    void *operator_data_54; // 0x54
+  };
   u16 previous_input_angle; // 0x58
   union {
     u16 runtime_flags; // 0x5a
@@ -68,8 +71,16 @@ struct GAMEPAD_s {               // size 0x60
       u8 low_flags : 4;
       u8 forced_flag : 1;
     } bits; // 0x5a
+    struct {
+      u16 flags5a_0 : 3; // 0x5a:0
+      u16 : 1;
+      u16 flags5a_4 : 2; // 0x5a:4
+      u16 magnitude_changed : 1; // 0x5a:6
+      u16 flags5a_7 : 9; // 0x5a:7
+    };
   };
-  u8 pad_5c[0x60 - 0x5c];
+  u16 animation_input_angle; // 0x5c
+  u8 pad_5e[0x60 - 0x5e];
 };
 
 // Mac _GamePad.

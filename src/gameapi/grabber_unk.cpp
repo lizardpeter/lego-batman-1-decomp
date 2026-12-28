@@ -721,14 +721,10 @@ struct Unk601ac0CharData {
   char pad0[0x24];
   Unk601ac0GameChar *game_character;
 };
-struct Unk601ac0Obj {
-  char pad0[0x54];
-  Unk601ac0CharData *character_data;
-};
 
 // FUNCTION: LEGOBATMAN 0x00601ac0
 i32 IsGrabbable(GameObject_s *object) {
-  return !((Unk601ac0Obj *)object)->character_data->game_character->ghost;
+  return !((GameObject_s *)object)->character_data_54__->game_character->ghost;
 }
 
 #ifndef NULL
@@ -1116,7 +1112,7 @@ struct GRDCarried {
   char pad0[0x14];
   u32 f14;
 };
-struct ADDPART_s;
+struct Unk_0095e070_s;
 extern f32 FRAMETIME;
 struct AddPartParams;
 void PartStop_Grabber(Unk6014c0Part *part);
@@ -1150,7 +1146,7 @@ void Grabber_Drop(GRV *grabber, nuvec_s *previous) {
     grabber->victim_634->b9db = 0xff;
     grabber->victim_634 = NULL;
   } else if (grabber->blowup_64c != NULL) {
-    params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+    params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
     matrix = *(numtx_s *)((char *)grabber + 0x540);
     pos = (grabber->carried != NULL && (grabber->flags & 1) &&
            grabber->carried->f14 != 0)

@@ -1801,7 +1801,7 @@ void FUN_00410fe0(char *pl) {
                        SB_AT(tgt, 0x24c, u8) == 0xff) {
               SB_AT(tgt, 0x140c, u32) |= 2;
             } else if (SB_AT(tgt, 0x140c, u32) & 0x80000000) {
-              FUN_004c1a90((JObj *)tgt);
+              FUN_004c1a90((GameObject_s *)tgt);
             } else if (Cheat_IsOn(&Cheat[64]) ||
                        (Cheat_IsOn(&Cheat[68]) && e->owner != 0 &&
                         Unk410fe0Weapon(e->owner) != 0 &&

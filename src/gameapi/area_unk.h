@@ -14,26 +14,31 @@
 struct APICHARACTERMODELLIST_s;
 struct SCElem51c;
 typedef struct AREADATA_s {
-  char dir[0x40]; // 0x0
   union {
     struct {
-      char file[0x20]; // 0x40
-      i16 levels[0xe]; // 0x60, level ids into LDataList
+      char dir[0x40]; // 0x0
+      union {
+        struct {
+          char file[0x20]; // 0x40
+          i16 levels[0xe]; // 0x60, level ids into LDataList
+        };
+        char file_40[0x78 - 0x40]; // 0x40
+        struct {
+          u8 pad_40[0x60 - 0x40];
+          i16 s60[1]; // 0x60
+          u8 pad_62[0x78 - 0x62];
+          i16 s78; // 0x78, text id
+          i16 s7a; // 0x7a
+        };
+        struct {
+          u8 pad_40_[0x60 - 0x40];
+          i16 level; // 0x60
+          u8 pad_62_[0x7a - 0x62];
+          u8 req7a; // 0x7a
+        };
+      };
     };
-    char file_40[0x78 - 0x40]; // 0x40
-    struct {
-      u8 pad_40[0x60 - 0x40];
-      i16 s60[1]; // 0x60
-      u8 pad_62[0x78 - 0x62];
-      i16 s78; // 0x78, text id
-      i16 s7a; // 0x7a
-    };
-    struct {
-      u8 pad_40_[0x60 - 0x40];
-      i16 level; // 0x60
-      u8 pad_62_[0x7a - 0x62];
-      u8 req7a; // 0x7a
-    };
+    u8 f_0[0x7c]; // 0x0
   };
   union {
     u32 flags; // 0x7c, bit 0x40: keep area models in cutscenes

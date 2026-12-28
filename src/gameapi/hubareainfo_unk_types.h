@@ -10,6 +10,7 @@ struct AREADATA_s;
 struct nugspline_s;
 struct HubResetAreaData;
 struct HubResetGizRef;
+struct HubPosHolder;
 // 0x40 bytes, terminated by a NULL area name.
 typedef struct HUBAREAINFO_s {
   union {
@@ -43,15 +44,22 @@ typedef struct HUBAREAINFO_s {
     void **p34; // 0x34
   };
   GIZMO_s *camera_gizmo; // 0x38
-  nugspline_s *camera_spline; // 0x3c
+  union {
+    nugspline_s *camera_spline; // 0x3c
+    HubPosHolder *holder; // 0x3c
+  };
 } HUBAREAINFO;
 
 struct EDATA_s;
 struct EDATA_s;
+struct EpLevelEntry;
 // 0x3c bytes, terminated by episode -1.
 typedef struct HUBEPISODEINFO_s {
   i16 episode; // 0x0
-  i16 f_2; // 0x2
+  union {
+    i16 f_2; // 0x2
+    u16 output; // 0x2
+  };
   char *gizmo; // 0x4
   char *special; // 0x8
   char *special2; // 0xc
@@ -59,7 +67,10 @@ typedef struct HUBEPISODEINFO_s {
   u8 b14; // 0x14
   u8 cursor; // 0x15
   u8 pad_16[0x18 - 0x16];
-  EDATA_s *level; // 0x18
+  union {
+    EDATA_s *level; // 0x18
+    struct EpLevelEntry *areas; // 0x18
+  };
   union {
     GIZMO_s *gizmo_ptr; // 0x1c
     HubResetGizRef *gizmo_1c; // 0x1c

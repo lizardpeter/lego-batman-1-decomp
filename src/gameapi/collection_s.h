@@ -7,6 +7,7 @@
 struct COLLECTID;
 
 struct Unk49b2e0Inner;
+struct COLLECTID;
 // TCS layout, from saga-pc legoapi/items/base/collection.h
 struct COLLECTION_s {     // size 0x18
   union {
@@ -14,6 +15,7 @@ struct COLLECTION_s {     // size 0x18
     u8 *list_0; // 0x0
     Unk49b2e0Inner *f0; // 0x0
     void *list_0_; // 0x0
+    COLLECTID *list_0__; // 0x0
   };
   u16 count_x; // 0x4
   u16 count_y; // 0x6

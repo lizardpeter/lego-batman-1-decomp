@@ -1748,7 +1748,7 @@ void FUN_005867a0(void) {
   }
 }
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x0095e070
 Unk_0095e070_s g_unk0095e070 = {
     {0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
@@ -1914,7 +1914,7 @@ void UpdatePartEmits(f32 time) {
       if (emitter->state != 0 &&
           (type->maximum_distance == 0.0f ||
            emitter->camera_distance < type->maximum_distance)) {
-        params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+        params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
         params.model_scale = type->particle_scale;
         position.x =
             NuRandFloatSeeded(&partseed) * 2.0f * type->position_random.x -
@@ -2089,7 +2089,7 @@ void AddVariableShotPARTEffect(i32 effect_index, NUVEC *position, f32 rate,
         break;
       }
       AddPartParams params =
-          (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+          (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
       NUVEC part_position;
       NUVEC velocity;
       nuhspecial_s special;

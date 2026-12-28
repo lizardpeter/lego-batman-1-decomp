@@ -40,7 +40,10 @@ typedef struct debris_info_s { // size 0x428
     u8 generator_type_2c; // 0x2c
   };
   i8 momentum_adjustment_type; // 0x2d
-  i8 particle_type; // 0x2e
+  union {
+    i8 particle_type; // 0x2e
+    u8 particle_type_2e; // 0x2e
+  };
   u8 status; // 0x2f
   f32 fade_delay; // 0x30
   f32 cut_on; // 0x34

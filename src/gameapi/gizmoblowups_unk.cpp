@@ -368,12 +368,6 @@ void Blowup_StoreProgress(void *world_ptr, void *unused, void *progress_ptr) {
 
 
 
-typedef struct UNK005EE1A0_s {
-  u8 pad0[0x30];
-  u64 flags; // 0x30
-  u8 pad38[0xec - 0x38];
-  i16 blowup_sfx; // 0xec
-} UNK005EE1A0;
 
 // FUNCTION: LEGOBATMAN 0x005d8ed0
 void Blowup_Reset(GIZMOBLOWUP_s *blowup) {
@@ -400,8 +394,8 @@ void Blowup_Reset(GIZMOBLOWUP_s *blowup) {
   blowup->b16 = 1;
   if (blowup->type != NULL && blowup->type->b106 != -1) {
     blowup->sa8 = 0;
-    UNK005EE1A0 *info =
-        (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
+    PLAYERITEMTYPE_s *info =
+        (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(blowup->type->b106);
     if (info != NULL) {
       if (info->flags & 0x80000)
         blowup->sa8 = 1;
@@ -670,8 +664,8 @@ void GizmoBlowUp_PlaySfx(GIZMOBLOWUP_s *blowup, nuvec_s *position) {
   if (blowup == NULL || blowup->type == NULL || position == NULL)
     return;
   if (blowup->type->b106 != -1) {
-    UNK005EE1A0 *info =
-        (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
+    PLAYERITEMTYPE_s *info =
+        (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(blowup->type->b106);
     if (info != NULL && info->blowup_sfx != -1) {
       GameAudio_PlaySfxById(info->blowup_sfx, position, 0, 0);
       return;
@@ -707,7 +701,7 @@ extern nuvec_s v010;
 extern GAMECAMERA_s *GameCam;
 // GLOBAL: LEGOBATMAN 0x00961108
 i32 g_unk00961108 = 60;
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00961220
 void (*g_unk00961220)(GIZMOBLOWUP_s *blowup, nuvec_s *position) =
     (void (*)(GIZMOBLOWUP_s *, nuvec_s *))GizmoBlowUp_PlaySfx;
@@ -794,7 +788,7 @@ void GizmoBlowUp_AddEffects(nuvec_s *position, GIZMOBLOWUP_s *blowup, i32 count,
           velocity.y += 0.75 * speed->y;
           velocity.z += 0.75 * speed->z;
         }
-        part = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+        part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
         part.time_step = FRAMETIME;
         part.matrix = &matrix;
         part.velocity = &velocity;
@@ -1248,14 +1242,14 @@ void GizmoBlowupEarlyUpdate(void *world_ptr, void *unused, f32 dt) {
                                             &blowup->mid_position, 60,
                                             FRAMETIME, 0, 0, NULL);
       }
-      if ((*(void (**)(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32,
+      if ((*(void (**)(i32, i32, GIZMOBLOWUP_s *, PLAYERITEMTYPE_s *, f32, i32,
                        i32)) &
            g_unk00aca000) != NULL &&
           blowup->type->b106 != -1) {
-        UNK005EE1A0 *info =
-            (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
+        PLAYERITEMTYPE_s *info =
+            (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(blowup->type->b106);
         if (info != NULL)
-          (*(void (**)(i32, i32, GIZMOBLOWUP_s *, UNK005EE1A0 *, f32, i32,
+          (*(void (**)(i32, i32, GIZMOBLOWUP_s *, PLAYERITEMTYPE_s *, f32, i32,
                        i32)) &
            g_unk00aca000)(0, 0, blowup, info, 1000000000.0f, 0, i);
         if ((info->flags & 0x20000000000ULL) && blowup->platform_id == -1) {
@@ -1591,8 +1585,8 @@ BlowupTarget_s *GizmoBlowUpOpponent(GameObject_s *game_object, f32 range,
     if (g_unk00ac7390 == 0 && mode != 5 && blowup->sa8 != 0)
       continue;
     if (mode == 5) {
-      UNK005EE1A0 *item =
-          (UNK005EE1A0 *)PlayerItemType_FindFromIx(blowup->type->b106);
+      PLAYERITEMTYPE_s *item =
+          (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(blowup->type->b106);
       if (item != NULL) {
         if (obj->b24c_24c != 0xff && (item->flags & 0x2000000000ULL))
           continue;
@@ -3214,7 +3208,7 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
   SetLevelLights(world->rtl_set, 1.0f);
   for (i32 i = 0; i < world->gizmo_blowup_count;) {
     GIZMOBLOWUPTYPE_s *type = blowup->type;
-    UNK005EE1A0 *info = (UNK005EE1A0_s *)PlayerItemType_FindFromIx(type->b106);
+    PLAYERITEMTYPE_s *info = (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(type->b106);
     GIZMOBLOWUP_s *decal = blowup;
     GIZMOBLOWUP_s *shadow = blowup;
     GIZMOBLOWUP_s *burst = blowup;
@@ -3316,13 +3310,13 @@ void GizmoBlowupBurstDraw(void *world_ptr, void *unused, f32 dt) {
           NuCameraTransformScreenClip(&blowup->screen_pos, &blowup->position, 1,
                                       NULL);
       }
-      if ((*(void (**)(i32, numtx_s *, UNK005EE1A0 *, f32)) & g_unk00ac9ffc) !=
+      if ((*(void (**)(i32, numtx_s *, PLAYERITEMTYPE_s *, f32)) & g_unk00ac9ffc) !=
               NULL &&
           blowup->b15 && blowup->type->b106 != -1) {
-        UNK005EE1A0 *item =
-            (UNK005EE1A0_s *)PlayerItemType_FindFromIx(blowup->type->b106);
+        PLAYERITEMTYPE_s *item =
+            (PLAYERITEMTYPE_s *)PlayerItemType_FindFromIx(blowup->type->b106);
         if (item != NULL)
-          (*(void (**)(i32, numtx_s *, UNK005EE1A0 *, f32)) &
+          (*(void (**)(i32, numtx_s *, PLAYERITEMTYPE_s *, f32)) &
            g_unk00ac9ffc)(0, &m, item, 1000000000.0f);
       }
       ResetShadowMapRendering();

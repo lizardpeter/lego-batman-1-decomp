@@ -1844,7 +1844,7 @@ i32 Player_HasDeflectBolts(GameObject_s *object);
 i32 Player_HasDoubleBoltDamage_FromBolt(BOLT_s *bolt);
 unsigned __int64 Cheats_CheckFlags(unsigned __int64 flags);
 void GameCam_HitJudder(void);
-struct JObj;
+struct GameObject_s;
 struct GameObject_s;
 struct GameObject_s;
 i32 NewBlockAction(GameObject_s *obj);
@@ -1919,7 +1919,7 @@ void Bolt_HitGameObjectRC(NETMESSAGE &message) {
   } else if (bolt->owner != NULL && object->f1160 == bolt->owner) {
     keep = 1;
   } else if (((bolt->flags & 0x100) == 0 || deflect) &&
-             (ObjBlocking((JObj *)object) || deflect ||
+             (ObjBlocking((GameObject_s *)object) || deflect ||
               (((CHARCONTEXTINFO_s *)CInfo)[object->character_context_9db].flags &
                0x800000) != 0 ||
               ((((CHARCONTEXTINFO_s *)CInfo)[object->character_context_9db].flags &

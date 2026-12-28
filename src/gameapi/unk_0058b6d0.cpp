@@ -163,11 +163,11 @@ int g_unk_0095e230 = 1;
 // GLOBAL: LEGOBATMAN 0x0095e228
 f32 g_unk0095e228 = 2.0f;
 
-struct nulsthdr_s;
+struct nulst_s;
 struct nulstnode_s;
 
 // GLOBAL: LEGOBATMAN 0x00a37468
-static struct nulsthdr_s *rtl_dynamic_pool;
+static struct nulst_s *rtl_dynamic_pool;
 // GLOBAL: LEGOBATMAN 0x00a3746c
 static int rtl_dynamic_max;
 // GLOBAL: LEGOBATMAN 0x00a37470
@@ -177,6 +177,7 @@ static int rtl_dynamic_cnt = 0;
 #include "../nu2api/numath/nuvec4.h"
 #include "rtl_light.h"
 #include "../nu2api/gamelib/listman.h"
+#include "../nu2api/gamelib/nulst_s.h"
 
 // TCS layout, from saga-pc nu2api/numath/nuvec.h
 typedef struct BURN_OUT { // size 0x24
@@ -1408,19 +1409,7 @@ struct nulst_s *NuLstCreateBuff(int count, int size, VARIPTR *buffer,
                                 VARIPTR end, int alignment);
 
 
-struct nulsthdr_s {       // size 0x20
-  nulstnode_s *free;         // 0x00
-  nulstnode_s *free_tail;    // 0x04
-  nulstnode_s *head;         // 0x08
-  nulstnode_s *tail;         // 0x0c
-  u16 element_count;      // 0x10
-  u16 element_size;       // 0x12
-  u16 element_size_total; // 0x14
-  i16 used_count;         // 0x16
-  u32 safe_thread;        // 0x18
-  u16 padding[2];         // 0x1c
-};
-typedef struct nulsthdr_s NULSTHDR;
+typedef struct nulst_s NULSTHDR;
 
 // name is a pairing hint (saga-pc-guess): verify
 // from saga-pc gameapi/rtl.cpp
@@ -1443,7 +1432,7 @@ i32 rtlResetDynamic(void) {
 // FUNCTION: LEGOBATMAN 0x0058b730
 // from saga-pc gameapi/rtl.cpp
 i32 rtlInitDynamic(VARIPTR *buffer, VARIPTR end, i32 max_lights) {
-  rtl_dynamic_pool = (struct nulsthdr_s *)NuLstCreateBuff(
+  rtl_dynamic_pool = (struct nulst_s *)NuLstCreateBuff(
       max_lights, sizeof(RTL_LIGHT), buffer, end, 0x10);
   rtl_dynamic_max = max_lights;
   rtl_dynamic_cnt = 0;

@@ -358,6 +358,7 @@ AIACTIONENTRY ai_builtin_actions[61] = {
 #include "AIBugPit_types.h"
 #include "chainnodeb.h"
 #include "../../../batman/isaliveaiunk_s.h"
+#include "../../blk8.h"
 
 // GLOBAL: LEGOBATMAN 0x00ad4500
 AICONDITIONENTRY *ai_script_conditions;
@@ -979,11 +980,21 @@ f32 AiParseExpression(char *expr) {
   return result;
 }
 
-struct Unk6a1c90Cond {
-  char pad0[0xe];
-  u16 flags;
-  char pad10[0x10];
-  char *arg;
+struct AIParseCondition {
+  NULISTLNK list_node; // 0x0
+  f32 value; // 0x8
+  u8 comparison; // 0xc
+  i8 param_index; // 0xd
+  u16 flags; // 0xe
+  char *expression; // 0x10
+  char *argument; // 0x14
+  i32 initialized_argument; // 0x18
+  AICONDITIONENTRY *definition; // 0x1c
+  union {
+    u8 pad20[8]; // 0x20
+    char *arg; // 0x20
+  };
+  void *parameter_condition; // 0x28
 };
 // GLOBAL: LEGOBATMAN 0x00ad44fc
 AISTATE *g_unk00ad44fc;
@@ -991,7 +1002,7 @@ AISTATE *g_unk00ad44fc;
 i32 g_scriptErrorLevel;
 
 // FUNCTION: LEGOBATMAN 0x006a1c90
-static void FUN_006a1c90(Unk6a1c90Cond *cond, nufpar_s *parser) {
+static void FUN_006a1c90(AIParseCondition *cond, nufpar_s *parser) {
   NuFParGetWord((NUFPAR *)parser);
   if (NuStrICmp(parser->word_buf, "goto") == 0) {
     cond->flags &= ~2;
@@ -1016,19 +1027,6 @@ static void FUN_006a1c90(Unk6a1c90Cond *cond, nufpar_s *parser) {
   }
 }
 
-struct AIParseCondition {
-  NULISTLNK list_node;
-  f32 value;                    // 0x08
-  u8 comparison;                // 0x0c
-  i8 param_index;               // 0x0d
-  u16 flags;                    // 0x0e
-  char *expression;             // 0x10
-  char *argument;               // 0x14
-  i32 initialized_argument;     // 0x18
-  AICONDITIONENTRY *definition; // 0x1c
-  u8 pad20[8];
-  void *parameter_condition; // 0x28
-};
 
 // FUNCTION: LEGOBATMAN 0x006a1d90
 static void FUN_006a1d90(NUFPAR *parser_, i32 *complex_idx) {
@@ -1139,7 +1137,7 @@ static void FUN_006a1d90(NUFPAR *parser_, i32 *complex_idx) {
       }
     }
 
-    FUN_006a1c90((Unk6a1c90Cond *)cond, parser);
+    FUN_006a1c90((AIParseCondition *)cond, parser);
   } else if (g_scriptErrorLevel == 1) {
     AIDebugUnk006a10c0(parser->word_buf, load_aiscript->name,
                        g_unk00ad44fc ? g_unk00ad44fc->name : (char *)"?");
@@ -6890,14 +6888,14 @@ static i32 AIMoveFindNearestSpecialRouteNode(AIRoutePath_c1a0 *path,
 }
 
 f32 NuVecDist(nuvec_s *v0, nuvec_s *v1, nuvec_s *d);
-struct Unk6ac930 {
+struct BE0Req {
   u32 m[2]; // 0x0
-  u8 pad_8[0x10 - 0x8];
+  u32 pad8[2]; // 0x8
   u8 b[2]; // 0x10
   u8 pad_12[0x14 - 0x12];
   u16 w14; // 0x14
   u8 pad_16[0x24 - 0x16];
-  f32 offset; // 0x24
+  f32 f24; // 0x24
 };
 
 // FUNCTION: LEGOBATMAN 0x006ac240
@@ -6940,24 +6938,6 @@ struct Unk6ac4a0Ctx {
   char pad0[0x7c];
   Unk6ac4a0Entry *entries;
 };
-struct Unk6ac4a0 {
-  char pad0[0x143];
-  u8 b143;
-  char pad144[0x158 - 0x144];
-  Unk6ac4a0Ctx *ctx;
-  char pad15c[0x1b8 - 0x15c];
-  i32 i1b8, i1bc, i1c0;
-  f32 f1c4, f1c8;
-  char pad1cc[4];
-  i32 i1d0;
-  Unk6ac4a0Ptr *p1d4;
-  u8 b1d8;
-  char pad1d9[3];
-  i32 i1dc;
-  f32 f1e0;
-  i32 i1e4, i1e8;
-  i32 Init();
-};
 
 struct nuvec_s;
 f32 NuVecDistSqr(nuvec_s *a, nuvec_s *b, nuvec_s *d);
@@ -6971,20 +6951,13 @@ struct Unk6ac2b0Node {
   char pad80[0x8c - 0x80];
   u8 (*p8c)[4];
 };
-struct Unk6ac2b0Obj {
-  char pad0[0x142];
-  u8 b142;
-  u8 b143;
-  char pad144[0x1f4 - 0x144];
-  u32 f1f4;
-};
 
 // FUNCTION: LEGOBATMAN 0x006ac2b0
-static void AIBugNearestNode(Unk6ac2b0Obj *o, Unk6ac2b0Node *n, nuvec_s *pos) {
+static void AIBugNearestNode(AIPACKET_s *o, Unk6ac2b0Node *n, nuvec_s *pos) {
   f32 best = 3.402823466e+38f;
   f32 d;
   i32 count = 4;
-  if (n->b7a > 0 && (o->f1f4 & 4)) {
+  if (n->b7a > 0 && (o->navigation_flags & 4)) {
     u8(*links)[4] = n->p8c;
     if (o->b143 >= n->b10)
       o->b143 = 0xff;
@@ -7030,19 +7003,19 @@ static void AIBugNearestNode(Unk6ac2b0Obj *o, Unk6ac2b0Node *n, nuvec_s *pos) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ac4a0
-i32 Unk6ac4a0::Init() {
-  Unk6ac4a0Entry *e = &ctx->entries[b143];
+i32 AIPACKET_s::Init() {
+  Unk6ac4a0Entry *e = &ctx_158->entries[b143];
   if (e->count != 0) {
     i1b8 = e->i4;
-    i1bc = e->i8;
-    i1c0 = e->ic;
-    f1c4 = 0.0f;
-    f1c8 = e->f10 - 1.0f > 1.0f ? e->f10 - 1.0f : 1.0f;
-    memset(&i1d0, 0, 0x1c);
-    i1d0 = (i32)ctx;
+    fallback_destination.y_4_ = e->i8;
+    fallback_destination.z_8_ = e->ic;
+    fallback_stopping_distance = 0.0f;
+    movement_parameter = e->f10 - 1.0f > 1.0f ? e->f10 - 1.0f : 1.0f;
+    memset(&i1d0_1d0_, 0, 0x1c);
+    i1d0_1d0_ = (i32)ctx_158;
     p1d4 = e->ptrs[0];
-    b1d8 = e->ptrs[0]->b10 == b143;
-    f1e0 = e->ptrs[0]->b10 == b143 ? 0.0f : 1.0f;
+    fallback_path_info.direction = e->ptrs[0]->b10 == b143;
+    fallback_path_info.distance = e->ptrs[0]->b10 == b143 ? 0.0f : 1.0f;
     return 1;
   }
   return 0;
@@ -7136,9 +7109,9 @@ static i32 FUN_006ac700(AIPACKET_s *o) {
   if (o->ctx == o->i1d0 && o->i1d4 != 0) {
     return 0;
   }
-  AIBugNearestNode((Unk6ac2b0Obj *)o, (Unk6ac2b0Node *)o->ctx,
+  AIBugNearestNode((AIPACKET_s *)o, (Unk6ac2b0Node *)o->ctx,
                    (nuvec_s *)&o->i1b8);
-  if (o->b143 < o->ctx->b10 && ((Unk6ac4a0 *)o)->Init()) {
+  if (o->b143 < o->ctx->b10 && ((AIPACKET_s *)o)->Init()) {
     return 1;
   }
   return -1;
@@ -7205,11 +7178,11 @@ int FUN_006ac760(void *list, AIPACKET_s *ent) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006ac930
-f32 FUN_006ac930(Unk6ac930 *obj, nuvec_s *a, nuvec_s *b) {
+f32 FUN_006ac930(BE0Req *obj, nuvec_s *a, nuvec_s *b) {
   struct {
     f32 x, y, z;
   } d;
-  return NuVecDist(a, b, (nuvec_s *)&d) + obj->offset;
+  return NuVecDist(a, b, (nuvec_s *)&d) + obj->f24;
 }
 
 struct Unk6ad660Inner {
@@ -7254,15 +7227,29 @@ struct BPCtx {
   char pad0[0x7c];
   BPEnt *ents;
 };
-struct BPSrc {
-  char pad0[0x18];
-  BPNode *node;
-  int idx : 9;
+struct BE0Node {
+  u32 link0; // 0x0
+  u32 link1; // 0x4
+  int par : 5; // 0x8:0
+  f32 g; // 0xc
+  f32 h; // 0x10
+  union {
+    u32 f14; // 0x14
+    struct {
+      u32 open : 1; // 0x14:0
+      u32 closed : 1; // 0x14:1
+    };
+  };
+  union {
+    BE0Node *prev; // 0x18
+    BPNode *node; // 0x18
+  };
+  int idx : 9; // 0x1c:0
 };
 f32 NuVecMag(nuvec_s *v);
 
 // FUNCTION: LEGOBATMAN 0x006ac960
-f32 FUN_006ac960(BPSrc *p, BPCtx *ctx) {
+f32 FUN_006ac960(BE0Node *p, BPCtx *ctx) {
   if (p->node && p->node->link) {
     BPNode *a = p->node;
     BPLink *l = p->node->link;
@@ -7315,36 +7302,13 @@ struct Unk6ad900Buf {
   u32 data[0x1fe0 / 4];
 };
 
-struct BE0Node {
-  u32 link0;
-  u32 link1;
-  int par : 5;
-  f32 g;
-  f32 h;
-  union {
-    u32 f14;
-    struct {
-      u32 open : 1;
-      u32 closed : 1;
-    };
-  };
-  BE0Node *prev;
-  int idx : 9;
-};
-struct BE0Req {
-  u32 m[2];
-  u32 pad8[2];
-  u8 b[2];
-  u8 pad12[0x24 - 0x12];
-  f32 f24;
-};
 struct BE0Ent {
   u32 pad0;
   nuvec_s pos;
   u8 pad10[0x28 - 0x10];
   u8 count;
   u8 pad29[0x34 - 0x29];
-  Unk6ac930 **ptrs;
+  BE0Req **ptrs;
   u8 pad38[0x5c - 0x38];
 };
 struct BE0Graph {
@@ -7391,7 +7355,7 @@ __int64 FUN_006acbe0(Unk6ad660Dst *dst, Unk6ad900Buf *buf) {
   for (i = 0; i < 2; i++) {
     nodes[q->b[i]].g =
         NuVecDist((nuvec_s *)&dst->v8, &g->ents[q->b[i]].pos, &t1);
-    nodes[q->b[i]].h = FUN_006ac930((Unk6ac930 *)q, (nuvec_s *)&dst->v14,
+    nodes[q->b[i]].h = FUN_006ac930((BE0Req *)q, (nuvec_s *)&dst->v14,
                                     &g->ents[q->b[i]].pos);
     nodes[q->b[i]].prev = 0;
     nodes[q->b[i]].f14 = (nodes[q->b[i]].f14 & 0xfffffffd) | 1;
@@ -7436,11 +7400,11 @@ __int64 FUN_006acbe0(Unk6ad660Dst *dst, Unk6ad900Buf *buf) {
           continue;
         }
         if ((BEND.f14 & 3) == 0) {
-          BEND.h = FUN_006ac930((Unk6ac930 *)g->ents[cur->idx].ptrs[k],
+          BEND.h = FUN_006ac930((BE0Req *)g->ents[cur->idx].ptrs[k],
                                 (nuvec_s *)&dst->v14, &BEEO.pos);
           BEND.prev = cur;
           BEND.g = NuVecDist(&BEEO.pos, &g->ents[cur->idx].pos, &t1) + cur->g;
-          f32 corner = FUN_006ac960((BPSrc *)&BEND, (BPCtx *)g);
+          f32 corner = FUN_006ac960((BE0Node *)&BEND, (BPCtx *)g);
           if (corner < BEND.g) {
             BEND.g += corner;
           } else {
@@ -7477,17 +7441,17 @@ __int64 FUN_006acbe0(Unk6ad660Dst *dst, Unk6ad900Buf *buf) {
             return *(__int64 *)&l1;
           }
           d = NuVecDist(&BEEO.pos, &g->ents[cur->idx].pos, &t1) + cur->g;
-          f32 corner = FUN_006ac960((BPSrc *)&BEND, (BPCtx *)g);
+          f32 corner = FUN_006ac960((BE0Node *)&BEND, (BPCtx *)g);
           if (corner < d) {
             BEND.g += corner;
           } else {
             AIDebugUnk006a10b0();
           }
-          d += FUN_006ac930((Unk6ac930 *)g->ents[cur->idx].ptrs[k], &BEEO.pos,
+          d += FUN_006ac930((BE0Req *)g->ents[cur->idx].ptrs[k], &BEEO.pos,
                             (nuvec_s *)&dst->v14);
           if (d < BEND.h + BEND.g) {
             BEND.g = NuVecDist(&BEEO.pos, &g->ents[cur->idx].pos, &t1) + cur->g;
-            f32 new_corner = FUN_006ac960((BPSrc *)&BEND, (BPCtx *)g);
+            f32 new_corner = FUN_006ac960((BE0Node *)&BEND, (BPCtx *)g);
             if (new_corner < BEND.g) {
               BEND.g += new_corner;
             } else {
@@ -7630,26 +7594,6 @@ struct Unk6addf0Set {
 i32 g_ad437c;
 extern i32 g_unk00ad4394;
 
-struct Unk6adc10Obj {
-  u8 pad_0[0xd0 - 0x0];
-  Unk6ad660Inner *inner; // 0xd0
-  u8 pad_d4[0x104 - 0xd4];
-  union {
-    Unk6ad660Vec v104; // 0x104
-    nuvec_s v104_104; // 0x104
-  };
-  f32 f110; // 0x110
-  u8 pad_114[0x158 - 0x114];
-  Unk6addf0Set *set; // 0x158
-  Unk6addf0Sel *cur; // 0x15c
-  u8 pad_160[0x1b8 - 0x160];
-  nuvec_s v1b8; // 0x1b8
-  f32 f1c4; // 0x1c4
-  u8 pad_1c8[0x1d4 - 0x1c8];
-  Unk6addf0Sel *sel; // 0x1d4
-  u8 pad_1d8[0x21c - 0x1d8];
-  i32 f21c; // 0x21c
-};
 // GLOBAL: LEGOBATMAN 0x00ad4364
 i32 g_ad4364;
 
@@ -7723,32 +7667,32 @@ void FUN_006adc10(i32 index) {
   Unk6ad900Buf buf;
   i32 steps;
   NuThreadCriticalSectionBegin(g_ad4364);
-  FUN_006ad660((AIPACKET_s *)((Unk6adc10Obj **)&g_unk00ad4394)[index], &dst);
+  FUN_006ad660((AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index], &dst);
   NuThreadCriticalSectionEnd(g_ad4364);
   hdr = FUN_006acbe0(&dst, &buf);
   NuThreadCriticalSectionBegin(g_ad4364);
   if ((Unk6ac760Node *)NuListGetHead((nulisthdr_s *)&hdr) == 0) {
-    Unk6adc10Obj *o = (Unk6adc10Obj *)((Unk6adc10Obj **)&g_unk00ad4394)[index];
-    o->v104 = o->inner->pos;
-    ((Unk6adc10Obj *)((Unk6adc10Obj **)&g_unk00ad4394)[index])->f110 = 0.0f;
-    ((Unk6adc10Obj *)((Unk6adc10Obj **)&g_unk00ad4394)[index])->f21c = 0;
+    AIPACKET_s *o = (AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index];
+    o->v104 = o->inner_d0->pos;
+    ((AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index])->movement_stopping_distance = 0.0f;
+    ((AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index])->route_count = 0;
     return;
   }
-  ((Unk6adc10Obj *)((Unk6adc10Obj **)&g_unk00ad4394)[index])->f21c =
+  ((AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index])->route_count =
       FUN_006acb00((nulisthdr_s *)&hdr, (int *)dst.i4,
                    *(AIPATH_s **)dst.p0);
   steps = FUN_006ac760(
-      &hdr, (AIPACKET_s *)((Unk6adc10Obj **)&g_unk00ad4394)[index]);
-  if (((Unk6adc10Obj *)((Unk6adc10Obj **)&g_unk00ad4394)[index])->f21c > 15) {
-    ((Unk6adc10Obj *)((Unk6adc10Obj **)&g_unk00ad4394)[index])->f21c = 15;
+      &hdr, (AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index]);
+  if (((AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index])->route_count > 15) {
+    ((AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index])->route_count = 15;
   }
   if (steps == -1) {
-    ((Unk6adc10Obj *)((Unk6adc10Obj **)&g_unk00ad4394)[index])->v104 = dst.v14;
+    ((AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index])->v104 = dst.v14;
   } else {
-    ((Unk6adc10Obj *)((Unk6adc10Obj **)&g_unk00ad4394)[index])->v104 =
+    ((AIPACKET_s *)((AIPACKET_s **)&g_unk00ad4394)[index])->v104 =
         *(Unk6ad660Vec *)&((AIPATHINFO *)dst.p0)->path->nodes[steps].position;
   }
-  ((Unk6adc10Obj **)&g_unk00ad4394)[index] = 0;
+  ((AIPACKET_s **)&g_unk00ad4394)[index] = 0;
   NuThreadCriticalSectionEnd(g_ad4364);
 }
 
@@ -7760,7 +7704,7 @@ unsigned long __stdcall FUN_006adda0(void *param) {
     i32 count = g_ad4380;
     if (count > 0) {
       for (i32 i = 0; i < count; i++) {
-        if (((Unk6adc10Obj **)&g_unk00ad4394)[i] != 0) {
+        if (((AIPACKET_s **)&g_unk00ad4394)[i] != 0) {
           FUN_006adc10(i);
         }
       }
@@ -7772,7 +7716,7 @@ unsigned long __stdcall FUN_006adda0(void *param) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006addf0
-void FUN_006addf0(Unk6adc10Obj *unused, Unk6adc10Obj *self, nuvec_s *p,
+void FUN_006addf0(AIPACKET_s *unused, AIPACKET_s *self, nuvec_s *p,
                   i32 checks) {
   nuvec_s *pos = (nuvec_s *)((char *)p + 0x5c);
   Unk6addf0Sel *sel = self->sel;
@@ -7790,19 +7734,19 @@ void FUN_006addf0(Unk6adc10Obj *unused, Unk6adc10Obj *self, nuvec_s *p,
       i32 i;
       i32 free = -1;
       for (i = 0; i < 8; i++) {
-        Unk6adc10Obj *o = ((Unk6adc10Obj **)&g_unk00ad4394)[i];
+        AIPACKET_s *o = ((AIPACKET_s **)&g_unk00ad4394)[i];
         if (o == 0 && free == -1)
           free = i;
         if (o == self)
           goto done;
       }
       if (free != -1) {
-        ((Unk6adc10Obj **)&g_unk00ad4394)[free] = self;
+        ((AIPACKET_s **)&g_unk00ad4394)[free] = self;
         g_ad4380++;
       } else {
         for (i = 0; i < 8; i++) {
-          if (((Unk6adc10Obj **)&g_unk00ad4394)[i] == 0) {
-            ((Unk6adc10Obj **)&g_unk00ad4394)[i] = self;
+          if (((AIPACKET_s **)&g_unk00ad4394)[i] == 0) {
+            ((AIPACKET_s **)&g_unk00ad4394)[i] = self;
             g_ad4380++;
             break;
           }
@@ -7816,8 +7760,8 @@ void FUN_006addf0(Unk6adc10Obj *unused, Unk6adc10Obj *self, nuvec_s *p,
   }
   if (self->sel)
     self->cur = self->sel;
-  self->v104_104 = self->v1b8;
-  self->f110 = self->f1c4;
+  self->movement_destination = self->fallback_destination;
+  self->movement_stopping_distance = self->fallback_stopping_distance;
 }
 
 // FUNCTION: LEGOBATMAN 0x006adfc0
@@ -8408,10 +8352,6 @@ struct Unk6af250Ret {
   int pad0;
   Unk6af250Inner *inner;
 };
-struct Unk6af250Obj {
-  char pad0[0x234];
-  int time;
-};
 Unk6af250Ret *(*g_unk00ad6944)(int);
 
 // FUNCTION: LEGOBATMAN 0x006af1a0
@@ -8446,7 +8386,7 @@ unsigned int FUN_006af1a0(const char *s) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006af250
-void AILocatorSet_CheckLocatorsStillAssigned(Unk6af250Obj *obj,
+void AILocatorSet_CheckLocatorsStillAssigned(AISYS_s *obj,
                                              AILOCATORSET_s *arg) {
   int i;
   AILOCATORSET_s *arg_local = arg;
@@ -8499,7 +8439,7 @@ extern "C" void AILocatorSet_AssignNearestLocator(AISYS_s *obj_,
       best = r * r;
     }
     if (flag) {
-      AILocatorSet_CheckLocatorsStillAssigned((Unk6af250Obj *)obj, arg);
+      AILocatorSet_CheckLocatorsStillAssigned((AISYS_s *)obj, arg);
     }
     for (i = 0; i < arg->locator_count; i++) {
       if (flag && arg->assigned[i] != 0xff) {
@@ -8545,7 +8485,7 @@ extern "C" void AILocatorSet_AssignFurthestLocator(AISYS_s *obj_,
   int i;
   if (arg && ent && ent->p4) {
     if (flag) {
-      AILocatorSet_CheckLocatorsStillAssigned((Unk6af250Obj *)obj, arg);
+      AILocatorSet_CheckLocatorsStillAssigned((AISYS_s *)obj, arg);
     }
     for (i = 0; i < arg->locator_count; i++) {
       if (flag && arg->assigned[i] != 0xff) {
@@ -8607,7 +8547,7 @@ extern "C" void AILocatorSet_AssignRandomLocator(AISYS_s *obj_,
       best = r * r;
     }
     if (flag) {
-      AILocatorSet_CheckLocatorsStillAssigned((Unk6af250Obj *)obj, arg);
+      AILocatorSet_CheckLocatorsStillAssigned((AISYS_s *)obj, arg);
     }
     n = 0;
     for (i = 0; i < arg->locator_count; i++) {
@@ -8720,13 +8660,9 @@ i32 AITerrShadowOnPlatform(void) {
   return platform;
 }
 
-struct __declspec(align(16)) BugPitVec4 {
-  nuvec_s v;
-  f32 w;
-};
 
 struct BugPitUnused {
-  BugPitVec4 tmp;
+  AIVec tmp;
 };
 
 // FUNCTION: LEGOBATMAN 0x006af920
@@ -8897,21 +8833,36 @@ i32 FUN_006b00e0(BugPitPoly4 *v, i32 n, BugPitPoly4 *p) {
   return c & 1;
 }
 
-struct BugPitProcBox {
-  BugPitPoly4 lo;
-  BugPitPoly4 hi;
-  char pad20[0x14];
-  i32 count;
-  char pad38[0x48];
-  BugPitPoly4 *points;
+struct Unk6b15b0 {
+  union {
+    f32 f[12]; // 0x0
+    BugPitPoly4 lo; // 0x0
+    struct {
+      u8 pad_0[0x10 - 0x0];
+      BugPitPoly4 hi; // 0x10
+    };
+  };
+  int a; // 0x30
+  int b; // 0x34
+  unsigned int bit0 : 1; // 0x38:0
+  unsigned int bits1 : 15; // 0x38:1
+  unsigned int bits2 : 16; // 0x38:16
+  int c; // 0x3c
+  char blob[0x40]; // 0x40
+  union {
+    int d[6]; // 0x80
+    BugPitPoly4 *points; // 0x80
+  };
+
+  Unk6b15b0 &operator=(const Unk6b15b0 &o);
 };
 
 // FUNCTION: LEGOBATMAN 0x006b0200
-i32 FUN_006b0200(BugPitProcBox *box, BugPitPoly4 *p) {
+i32 FUN_006b0200(Unk6b15b0 *box, BugPitPoly4 *p) {
   if (!NuVecInBoxInline(&p->x, &box->lo.x, &box->hi.x)) {
     return 0;
   }
-  return FUN_006b00e0(box->points, box->count, p);
+  return FUN_006b00e0(box->points, box->b, p);
 }
 
 // FUNCTION: LEGOBATMAN 0x006b0230
@@ -9101,9 +9052,9 @@ int FUN_006b0840(BioSpline *p, AIVec *pos, int out, int c) {
   return BugPitSeqEval(p, FUN_006afa10((BioSpline *)p, pos, c), out, c);
 }
 
-static __forceinline void BugPitSetPoint(BugPitVec4 *out, const nuvec_s &v,
+static __forceinline void BugPitSetPoint(AIVec *out, const nuvec_s &v,
                                          f32 w) {
-  BugPitVec4 t;
+  AIVec t;
   t.v = v;
   t.w = w;
   out->v = t.v;
@@ -9112,7 +9063,7 @@ static __forceinline void BugPitSetPoint(BugPitVec4 *out, const nuvec_s &v,
 
 // FUNCTION: LEGOBATMAN 0x006b0870
 void GenSplineGetPoint(nugspline_s *list, i32 unused, i32 index,
-                       BugPitVec4 *out, i32 count) {
+                       AIVec *out, i32 count) {
   if (index >= 0 && index < count) {
     BugPitSetPoint(out, list->pts[index], 0.0f);
   } else {
@@ -9126,8 +9077,8 @@ void GenSplineGetPoint(nugspline_s *list, i32 unused, i32 index,
 f32 NuVecDot(nuvec_s *a, nuvec_s *b);
 
 struct Unk6b10f0 {
-  BugPitVec4 planes[5];
-  i32 Clip(BugPitVec4 *point, nuvec_s *dir, f32 *tmin, f32 *tmax);
+  AIVec planes[5];
+  i32 Clip(AIVec *point, nuvec_s *dir, f32 *tmin, f32 *tmax);
 };
 
 struct Unk6b08c0Set {
@@ -9214,7 +9165,7 @@ BioSpline *GenerateBioSpline(nugspline_s *spline, int a2, int loop,
   }
   for (i32 i = 0; i < n; i++) {
     GenSplineGetPoint((nugspline_s *)spline, a2, i,
-                      (BugPitVec4 *)&bio->points[i], n);
+                      (AIVec *)&bio->points[i], n);
   }
   BioVec4Copy(bio->min, bio->points[0]);
   BioVec4Copy(bio->max, bio->points[0]);
@@ -9340,7 +9291,7 @@ void Unk_006b0d20(f32 timeScale, f32 dt, f32 maxDt, f32 minDt) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006b10f0
-i32 Unk6b10f0::Clip(BugPitVec4 *point, nuvec_s *dir, f32 *tmin, f32 *tmax) {
+i32 Unk6b10f0::Clip(AIVec *point, nuvec_s *dir, f32 *tmin, f32 *tmax) {
   for (i32 i = 0; i < 5; i++) {
     f32 dist = NuPlnDist((nuvec4_s *)&planes[i], (nuvec4_s *)point);
     f32 denom = NuVecDot(dir, (nuvec_s *)&planes[i]);
@@ -9400,18 +9351,6 @@ Unk6b11e0::Unk6b11e0(i32 unused, const nuvec_s *v) {
   nearest = FLT_MAX;
 }
 
-struct Unk6b15b0 {
-  f32 f[12];
-  int a;
-  int b;
-  unsigned int bit0 : 1;
-  unsigned int bits1 : 15;
-  unsigned int bits2 : 16;
-  int c;
-  char blob[0x40];
-  int d[6];
-  Unk6b15b0 &operator=(const Unk6b15b0 &o);
-};
 
 // FUNCTION: LEGOBATMAN 0x006b15b0
 Unk6b15b0 &Unk6b15b0::operator=(const Unk6b15b0 &o) {
@@ -10303,7 +10242,7 @@ void xConditions(struct nufpar_s *parser) {
           if (NuStrICmp(macro->name, parser->word_buf) == 0) {
             AIScriptCopyConditions(&macro->nodes, load_conditionshdr, load_buff,
                                    load_endbuff);
-            FUN_006a1c90((Unk6a1c90Cond *)NuListGetTail(load_conditionshdr),
+            FUN_006a1c90((AIParseCondition *)NuListGetTail(load_conditionshdr),
                          (nufpar_s *)parser);
             break;
           }
@@ -12473,12 +12412,12 @@ void BugPitDensityGrid::CalcVisible(BugPitFrustum *frustum) {
   f32 span = width * cellSize;
   AIBugPitCell32 *cur = cells;
   i32 row = 0;
-  BugPitVec4 pt;
+  AIVec pt;
   f32 tmin;
   f32 tmax;
   pt.v.y = owner->level;
   for (; row < height + 1; row++, prev = cur, cur += width) {
-    BugPitVec4 dir;
+    AIVec dir;
     pt.v.x = originX;
     pt.v.z = originZ + row * cellSize;
     tmin = 0.0f;
@@ -12727,12 +12666,6 @@ struct FaiCnx {
   u8 node_indices[2];
 };
 struct FaiAI;
-struct FaiPathInfo {
-  FaiRoute *path;
-  FaiCnx *connection;
-  u8 pad8[6];
-  u8 flags;
-};
 struct FaiAI {
   u8 pad0[0x120];
   f32 mover_height;
@@ -13130,21 +13063,21 @@ void FollowAPIObject(APIOBJECT_s *api, void *target_, u8 flags,
   i32 movement_mode;
   nuvec_s *destination;
   f32 stopping_distance;
-#define AIP(o) ((FaiPathInfo *)((o)->ai + 0x158))
+#define AIP(o) ((AIPATHINFO_s *)((o)->ai + 0x158))
   if ((flags & 1) != 0) {
-    if (AIP(object)->path != 0 && AIP(object)->path == AIP(target)->path) {
+    if (AIP(object)->path_0_ != 0 && AIP(object)->path_0_ == AIP(target)->path_0_) {
       if ((AIP(target)->flags & 1) == 0 &&
-          AIP(object)->connection == AIP(target)->connection) {
+          AIP(object)->connection_4_ == AIP(target)->connection_4_) {
         movement_mode = 7;
         destination = (nuvec_s *)(target->ai + 0x14c);
-      } else if (AIP(object)->connection != 0 && AIP(target)->connection != 0 &&
+      } else if (AIP(object)->connection_4_ != 0 && AIP(target)->connection_4_ != 0 &&
                  (*(u32 *)(object->ai + 0x1f0) & 0x100000) == 0 &&
                  (Unk_99e278 > 1 ||
-                  (AIP(object)->path->route_matrix
-                           [AIP(object)->connection->node_indices[0]]
-                           [AIP(target)->connection->node_indices[0]] != 0xff ||
-                   AIP(object)->connection->node_indices[0] ==
-                       AIP(target)->connection->node_indices[0]))) {
+                  (AIP(object)->path_0_->route_matrix
+                           [AIP(object)->connection_4_->node_indices[0]]
+                           [AIP(target)->connection_4_->node_indices[0]] != 0xff ||
+                   AIP(object)->connection_4_->node_indices[0] ==
+                       AIP(target)->connection_4_->node_indices[0]))) {
         movement_mode = 1;
         destination = (nuvec_s *)(target->ai + 0x174);
       } else {
@@ -13549,35 +13482,10 @@ struct GTNPATHCNX_s {
   u8 node_indices[2]; // 0x10
 };
 
-struct GTNPATHNODE_s {
-  char *name;       // 0x00
-  nuvec_s position; // 0x04
-  u8 pad10[4];
-  f32 radius_squared; // 0x14
-  u8 pad18[0x28 - 0x18];
-  u8 connection_count; // 0x28
-  u8 pad29[0x34 - 0x29];
-  GTNPATHCNX_s **connections; // 0x34
-  u8 pad38[0x5c - 0x38];
-};
 
-struct GTNPATH_s {
-  u8 pad0[0x7c];
-  GTNPATHNODE_s *nodes; // 0x7c
-};
 
-// processor +0x84
-struct GTNPATHINFO_s {
-  GTNPATH_s *path;          // 0x00
-  GTNPATHCNX_s *connection; // 0x04
-  u8 direction;             // 0x08
-  u8 pad9[0xe - 9];
-  u16 flags; // 0x0e
-  f32 dist;  // 0x10
-  f32 width; // 0x14
-};
 
-#define GTN_PATHINFO(p) ((GTNPATHINFO_s *)((u8 *)(p) + 0x84))
+#define GTN_PATHINFO(p) ((AIPATHINFO_s *)((u8 *)(p) + 0x84))
 
 // FUNCTION: LEGOBATMAN 0x006baf30
 i32 Action_GoToNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
@@ -13585,9 +13493,9 @@ i32 Action_GoToNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
                     i32 first_time, f32 elapsed) {
   nuvec_s difference;
   i32 index;
-  GTNPATHNODE_s *node;
+  AIPATHNODE_s *node;
   i32 node_index;
-  GTNPATHNODE_s *node_2;
+  AIPATHNODE_s *node_2;
   f32 distance_squared;
 
   if (packet == NULL || packet->owner == NULL ||
@@ -13607,20 +13515,20 @@ i32 Action_GoToNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       }
       processor->action_data_3 = AIPathFindNode(
           sys, (struct AIPATH_s *)packet->path_info.path, params[0]);
-      node = (GTNPATHNODE_s *)processor->action_data_3;
+      node = (AIPATHNODE_s *)processor->action_data_3;
       if (node != NULL && node->connection_count != 0) {
-        GTNPATH_s *path = (GTNPATH_s *)packet->path_info.path;
-        node_index = node - path->nodes;
-        GTN_PATHINFO(processor)->path = path;
-        GTN_PATHINFO(processor)->connection = node->connections[0];
-        if (GTN_PATHINFO(processor)->connection->node_indices[0] ==
+        AIPATH_s *path = (AIPATH_s *)packet->path_info.path;
+        node_index = node - path->nodes_7c__;
+        GTN_PATHINFO(processor)->path_0 = path;
+        GTN_PATHINFO(processor)->connection_4 = node->connections_34[0];
+        if (GTN_PATHINFO(processor)->connection_4->node_indices[0] ==
             node_index) {
-          GTN_PATHINFO(processor)->dist = 0.0f;
+          GTN_PATHINFO(processor)->distance = 0.0f;
         } else {
-          GTN_PATHINFO(processor)->dist = 1.0f;
+          GTN_PATHINFO(processor)->distance = 1.0f;
         }
         GTN_PATHINFO(processor)->direction = 0;
-        GTN_PATHINFO(processor)->flags |= 1;
+        GTN_PATHINFO(processor)->flags_word |= 1;
         GTN_PATHINFO(processor)->width = 0.0f;
         AIMoveInstruction(packet, &node->position, 0.0f,
                           (AIPATHINFO *)GTN_PATHINFO(processor), 1,
@@ -13632,7 +13540,7 @@ i32 Action_GoToNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     return 0;
   }
 
-  node_2 = (GTNPATHNODE_s *)processor->action_data_3;
+  node_2 = (AIPATHNODE_s *)processor->action_data_3;
   if (node_2 == NULL) {
     return 1;
   }
@@ -13680,9 +13588,9 @@ i32 Action_GoToNodeRandom(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
                           i32 first_time, f32 elapsed) {
   nuvec_s difference;
   i32 selected;
-  GTNPATHNODE_s *node;
+  AIPATHNODE_s *node;
   i32 node_index;
-  GTNPATHNODE_s *node_2;
+  AIPATHNODE_s *node_2;
   f32 distance_squared;
 
   if (packet == NULL || packet->owner == NULL ||
@@ -13697,20 +13605,20 @@ i32 Action_GoToNodeRandom(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
       }
       processor->action_data_3 = AIPathFindNode(
           sys, (struct AIPATH_s *)packet->path_info.path, params[selected]);
-      node = (GTNPATHNODE_s *)processor->action_data_3;
+      node = (AIPATHNODE_s *)processor->action_data_3;
       if (node != NULL && node->connection_count != 0) {
-        GTNPATH_s *path = (GTNPATH_s *)packet->path_info.path;
-        node_index = node - path->nodes;
-        GTN_PATHINFO(processor)->path = path;
-        GTN_PATHINFO(processor)->connection = node->connections[0];
-        if (GTN_PATHINFO(processor)->connection->node_indices[0] ==
+        AIPATH_s *path = (AIPATH_s *)packet->path_info.path;
+        node_index = node - path->nodes_7c__;
+        GTN_PATHINFO(processor)->path_0 = path;
+        GTN_PATHINFO(processor)->connection_4 = node->connections_34[0];
+        if (GTN_PATHINFO(processor)->connection_4->node_indices[0] ==
             node_index) {
-          GTN_PATHINFO(processor)->dist = 0.0f;
+          GTN_PATHINFO(processor)->distance = 0.0f;
         } else {
-          GTN_PATHINFO(processor)->dist = 1.0f;
+          GTN_PATHINFO(processor)->distance = 1.0f;
         }
         GTN_PATHINFO(processor)->direction = 0;
-        GTN_PATHINFO(processor)->flags |= 1;
+        GTN_PATHINFO(processor)->flags_word |= 1;
         GTN_PATHINFO(processor)->width = 0.0f;
         AIMoveInstruction(packet, &node->position, 0.0f,
                           (AIPATHINFO *)GTN_PATHINFO(processor), 1,
@@ -13721,7 +13629,7 @@ i32 Action_GoToNodeRandom(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
     }
     return 0;
   }
-  node_2 = (GTNPATHNODE_s *)processor->action_data_3;
+  node_2 = (AIPATHNODE_s *)processor->action_data_3;
   if (node_2 == NULL) {
     return 1;
   }
@@ -14096,7 +14004,7 @@ void FUN_006b7360(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object,
           if (g_ad4544 == 0) {
             FUN_006ad960(system, packet, object, checks);
           } else {
-            FUN_006addf0((Unk6adc10Obj *)system, (Unk6adc10Obj *)packet,
+            FUN_006addf0((AIPACKET_s *)system, (AIPACKET_s *)packet,
                          (nuvec_s *)object, checks);
           }
           return;
@@ -14150,7 +14058,7 @@ void FUN_006b7360(AISYS_s *system, AIPACKET_s *packet, APIOBJECT_s *object,
   if (g_ad4544 == 0) {
     FUN_006ad960(system, packet, object, checks);
   } else {
-    FUN_006addf0((Unk6adc10Obj *)system, (Unk6adc10Obj *)packet,
+    FUN_006addf0((AIPACKET_s *)system, (AIPACKET_s *)packet,
                  (nuvec_s *)object, checks);
   }
 #undef AI_MOVE_CALLBACK
@@ -14922,19 +14830,19 @@ i32 Action_MoveAwayFromNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
         packet->movement_instruction_parameter =
             AIParamToFloatEx(packet, processor, params[index]);
     }
-    GTNPATHNODE_s *node = (GTNPATHNODE_s *)AIPathFindNode(
+    AIPATHNODE_s *node = (AIPATHNODE_s *)AIPathFindNode(
         sys, (struct AIPATH_s *)packet->path_info.path, params[0]);
     processor->action_data_3 = node;
     if (node == NULL || node->connection_count == 0)
       return 1;
-    i32 node_index = node - ((GTNPATH_s *)packet->path_info.path)->nodes;
+    i32 node_index = node - ((AIPATH_s *)packet->path_info.path)->nodes_7c__;
     AISysCharacterSetPath(packet, packet->path_info.path);
-    GTN_PATHINFO(processor)->connection = node->connections[0];
-    if (GTN_PATHINFO(processor)->connection->node_indices[0] == node_index)
-      GTN_PATHINFO(processor)->dist = 0.0f;
+    GTN_PATHINFO(processor)->connection_4 = node->connections_34[0];
+    if (GTN_PATHINFO(processor)->connection_4->node_indices[0] == node_index)
+      GTN_PATHINFO(processor)->distance = 0.0f;
     else
-      GTN_PATHINFO(processor)->dist = 1.0f;
-    GTN_PATHINFO(processor)->flags |= 1;
+      GTN_PATHINFO(processor)->distance = 1.0f;
+    GTN_PATHINFO(processor)->flags_word |= 1;
     GTN_PATHINFO(processor)->width = 0.0f;
     GTN_PATHINFO(processor)->direction = 0;
     AIMoveInstructionInline(packet, &node->position, 0.0f,
@@ -14942,7 +14850,7 @@ i32 Action_MoveAwayFromNode(AISYS_s *sys, AISCRIPTPROCESS_s *processor,
                             packet->movement_instruction_parameter);
     return 0;
   }
-  GTNPATHNODE_s *node = (GTNPATHNODE_s *)processor->action_data_3;
+  AIPATHNODE_s *node = (AIPATHNODE_s *)processor->action_data_3;
   if (node != NULL) {
     f32 distance = NuVecXZDistSqr((nuvec_s *)((u8 *)packet + 0x14c),
                                   &node->position, &difference);
@@ -15190,16 +15098,6 @@ struct CreepyCrawly {
                   float scale);
 };
 
-struct Unk6bd510Blk {
-  i32 f0;
-  i32 f1;
-  i32 idx;
-  i32 next;
-  i32 a;
-  i32 b;
-  i32 c;
-  i32 d;
-};
 
 static __forceinline AIBugPitCell32 *BugPitCellAt(AIBugPitGrid32 *g, int i) {
   if (i >= 0 && i < g->cellCount) {
@@ -15228,7 +15126,7 @@ void CreepyCrawly::RenderBugs(BugPitData *owner, float speed, nuhspecial_s &sp,
     return;
   }
   if (scale > 0.0f) {
-    Unk6bd510Blk blk;
+    Blk8 blk;
     memset(&blk, 0, sizeof(blk));
     blk.idx = (i32)p5;
     i32 next = blk.idx + 1;
@@ -15328,15 +15226,14 @@ static __forceinline f32 BugPitRandRange(f32 lo, f32 hi) {
   return v;
 }
 
-struct Unk4f6a50 {
-  Unk4f6a50 *FUN_004f6a50();
+// The Unk006bca10Member object at +0x1c, built by FUN_004f6a50.
+struct Unk006bca10Member {
+  u8 data[0x4ac - 0x1c]; // 0x0
+
+  Unk006bca10Member() { ((Unk006bca10Member *)this)->FUN_004f6a50(); }
+  Unk006bca10Member *FUN_004f6a50();
 };
 
-// The Unk4f6a50 object at +0x1c, built by FUN_004f6a50.
-struct Unk006bca10Member {
-  u8 data[0x4ac - 0x1c];
-  Unk006bca10Member() { ((Unk4f6a50 *)this)->FUN_004f6a50(); }
-};
 
 struct Unk006bca10Pair {
   i32 a;
@@ -15455,10 +15352,10 @@ void CreepyCrawly::ChooseNewTargetPoint(BugPitData *owner) {
       tmp.z = z + rz;
       BugPitCopyVec(p, tmp);
     }
-    BugPitProcBox *box = (BugPitProcBox *)&owner->spline;
+    Unk6b15b0 *box = (Unk6b15b0 *)&owner->spline;
     bad = box != 0 &&
           (!NuVecInBoxInline(&p.x, &box->lo.x, &box->hi.x) ||
-           FUN_006b00e0(box->points, box->count, (BugPitPoly4 *)&p) == 0);
+           FUN_006b00e0(box->points, box->b, (BugPitPoly4 *)&p) == 0);
     if (bad) {
       if (tries <= 1) {
         AIVec out;
@@ -15534,7 +15431,7 @@ AIBugPitCell48 *CreepyCrawly::CheckSplatter(BugPitData *owner) {
   }
   int tries = 3;
   f32 r = g->cellSize + g->cellSize;
-  BugPitProcBox *box = (BugPitProcBox *)&pit.spline;
+  Unk6b15b0 *box = (Unk6b15b0 *)&pit.spline;
   int bad;
   AIVec p;
   do {
@@ -15550,7 +15447,7 @@ AIBugPitCell48 *CreepyCrawly::CheckSplatter(BugPitData *owner) {
     p.y = y;
     bad = box != 0 &&
           (!NuVecInBoxInline(&p.x, &box->lo.x, &box->hi.x) ||
-           FUN_006b00e0(box->points, box->count, (BugPitPoly4 *)&p) == 0);
+           FUN_006b00e0(box->points, box->b, (BugPitPoly4 *)&p) == 0);
     if (bad) {
       if (tries <= 1) {
         AIVec out;

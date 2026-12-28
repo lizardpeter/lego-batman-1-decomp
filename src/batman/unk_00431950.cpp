@@ -84,6 +84,7 @@
 #include "gamecharacterdata_s.h"
 #include "../gameapi/pushcharacter.h"
 #include "icondrawname.h"
+#include "../gameapi/gamestatus_lsw_unk_types.h"
 
 // GLOBAL: LEGOBATMAN 0x009cabdc
 char g_unk009cabdc[16];
@@ -1055,12 +1056,6 @@ extern i32 CreditsFlag;
 // GLOBAL: LEGOBATMAN 0x00ad1a70
 extern f32 CreditsAlpha;
 
-struct Unk432ff0Stage {
-  char pad0[0xc];
-  i32 type;
-  char pad10[0x24 - 0x10];
-  f32 step_time;
-};
 
 struct STATUS_STAGE_s;
 // GLOBAL: LEGOBATMAN 0x009c90ac
@@ -1090,11 +1085,11 @@ void FUN_00432ff0(f32 *alpha) {
     if ((*(u32 *)(((WORLDINFO_s *)((char *)WORLD))->p12c_12c + 0x64) & 0x400) !=
             0 &&
         g_unk00ad18a8.f_c0 != 0 &&
-        ((Unk432ff0Stage *)g_unk00ad18a8.stage)->type == 0xc &&
+        ((STATUS_STAGE_s *)g_unk00ad18a8.stage)->type == 0xc &&
         (g_unk00ad18a8.f_bc & 0x1000) == 0) {
-      if (((Unk432ff0Stage *)g_unk00ad18a8.stage)->step_time < 0.5f) {
+      if (((STATUS_STAGE_s *)g_unk00ad18a8.stage)->timer < 0.5f) {
         *alpha =
-            1.0f - ((Unk432ff0Stage *)g_unk00ad18a8.stage)->step_time * 2.0f;
+            1.0f - ((STATUS_STAGE_s *)g_unk00ad18a8.stage)->timer * 2.0f;
       } else {
         *alpha = 0.0f;
       }
@@ -2839,7 +2834,7 @@ void DeflectPart(PART_s *part, GameObject_s *object, f32 speed,
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-struct JObj;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -2863,7 +2858,7 @@ extern f32 ForceThrowSpeed;
 extern f32 ForceThrowGravity;
 extern CHARCONTEXTINFO *CInfo;
 
-struct JObj;
+struct GameObject_s;
 struct PART_s;
 struct GameObject_s;
 struct GameObject_s;
@@ -2973,7 +2968,7 @@ void PartCollide(PART_s *part, i32 threeDimensional) {
       if ((part->flags10c & 8) != 0 &&
           !((part->flags10c & 0x1000000) != 0 && (part->state & 2) != 0) &&
           ((api->flags1fc & 0x80) != 0 || (part->flags10c & 0x800000) == 0)) {
-        if (ObjBlocking((JObj *)object)) {
+        if (ObjBlocking((GameObject_s *)object)) {
           effect =
               object->blade != -1 ? BladeTypes[object->blade].hit_effect : -1;
           DeflectPart(part, (GameObject_s *)object, ForceThrowSpeed,
@@ -3085,12 +3080,12 @@ void Game_KillPart(char *obj, i32 mode) {
         }
       }
       if (obj[0x216] & 2) {
-        if (((char *)((JObj *)Player[1])) != 0) {
+        if (((char *)((GameObject_s *)Player[1])) != 0) {
           NewBuzz(
-              (nupad_s *)**(void ***)(((char *)((JObj *)Player[1])) + 0x112c),
+              (nupad_s *)**(void ***)(((char *)((GameObject_s *)Player[1])) + 0x112c),
               0.2f, 0);
           NewRumble(
-              (nupad_s *)**(void ***)(((char *)((JObj *)Player[1])) + 0x112c),
+              (nupad_s *)**(void ***)(((char *)((GameObject_s *)Player[1])) + 0x112c),
               0.8f, 0);
         }
       }

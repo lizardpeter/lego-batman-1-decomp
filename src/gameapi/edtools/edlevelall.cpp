@@ -466,21 +466,26 @@ struct EdRefList {
 
 struct EdRegistry;
 
+struct EdClassIfaceView;
 struct EdClass { // size 0x28
-  char *name;    // 0x0
+  char *name; // 0x0
   union {
     i32 flags; // 0x4
-    EdFlagBits flag_bits;
+    EdFlagBits flag_bits; // 0x4
   };
   union {
     EdRefList members; // 0x8
     struct {
-      u32 unknown_08;
+      u32 unknown_08; // 0x8
       CSList<EdRef> members_c; // 0xc
     };
   };
-  u32 unknown_18[3];
-  EdClassInterface *object_interface; // 0x24
+  u8 pad_18[0x24 - 0x18];
+  union {
+    EdClassInterface *object_interface; // 0x24
+    EdClassIfaceView *object_interface_24; // 0x24
+  };
+
   i32 HasFlags(i32 mask);
   EdRef *FindTypeRef(i32 attributes, i32 recursive);
   i32 SerialiseObjectHeader(EdStream &stream, void *object);
@@ -1316,11 +1321,6 @@ struct EdClassIfaceView {
   virtual void V25() = 0;
 };
 
-// theRegistry class table entry (0x28 bytes in LB1).
-struct EdClassView {
-  u32 unk00[9];
-  EdClassIfaceView *object_interface; // 0x24
-};
 
 struct EdClass;
 
@@ -1337,8 +1337,8 @@ EdRegistry theRegistry;
 void ClassEditor::LoadLevel(i32 level) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V19(level);
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V19(level);
     }
   }
 }
@@ -1347,8 +1347,8 @@ void ClassEditor::LoadLevel(i32 level) {
 void ClassEditor::ClearLevel(i32 level) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V20(level);
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V20(level);
     }
   }
 }
@@ -1357,8 +1357,8 @@ void ClassEditor::ClearLevel(i32 level) {
 void ClassEditor::Flush() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V1();
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V1();
     }
   }
 }
@@ -1367,8 +1367,8 @@ void ClassEditor::Flush() {
 void ClassEditor::Enter() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V15();
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V15();
     }
   }
 }
@@ -1377,8 +1377,8 @@ void ClassEditor::Enter() {
 void ClassEditor::Exit() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    if (((EdClassView *)theRegistry.classes)[i].object_interface != NULL) {
-      ((EdClassView *)theRegistry.classes)[i].object_interface->V16();
+    if (((EdClass *)theRegistry.classes)[i].object_interface_24 != NULL) {
+      ((EdClass *)theRegistry.classes)[i].object_interface_24->V16();
     }
   }
 }
@@ -1387,9 +1387,9 @@ void ClassEditor::Exit() {
 void ClassEditor::UpdateLists(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V21(a, b);
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V21(a, b);
     }
   }
 }
@@ -1398,9 +1398,9 @@ void ClassEditor::UpdateLists(MemoryBuffer *a, MemoryBuffer *b) {
 void ClassEditor::PreLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V22(a, b);
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V22(a, b);
     }
   }
 }
@@ -1409,9 +1409,9 @@ void ClassEditor::PreLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
 void ClassEditor::PostLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V23(a, b);
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V23(a, b);
     }
   }
 }
@@ -1420,9 +1420,9 @@ void ClassEditor::PostLoadInitialisation(MemoryBuffer *a, MemoryBuffer *b) {
 void ClassEditor::PreSaveInitialisation() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V24();
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V24();
     }
   }
 }
@@ -1431,9 +1431,9 @@ void ClassEditor::PreSaveInitialisation() {
 void ClassEditor::PostSaveInitialisation() {
   i32 i;
   for (i = 0; i < theRegistry.class_count; i++) {
-    EdClassView *c = &((EdClassView *)theRegistry.classes)[i];
-    if (c->object_interface != NULL) {
-      c->object_interface->V25();
+    EdClass *c = &((EdClass *)theRegistry.classes)[i];
+    if (c->object_interface_24 != NULL) {
+      c->object_interface_24->V25();
     }
   }
 }
@@ -3567,7 +3567,7 @@ struct SplineKnotList : public CSList<SplineKnot> {
   ~SplineKnotList();
 };
 
-struct SplinePointArray;
+struct SceneSplineEntry;
 
 class SplinePointBlock : public CSListLink<SplinePointBlock> { // size 0x18
 public:
@@ -3598,7 +3598,7 @@ struct SplinePointList : public CSList<SplinePointBlock> {
   void Clear();
   i32 GetPoint(i32 index, VuVec &point);
 
-  SplinePointArray *array; // 0x0c
+  SceneSplineEntry *array; // 0x0c
 };
 
 class SplineObject : public Placeable, // size 0x60
@@ -6726,12 +6726,18 @@ inline void SplineKnot::operator delete(void *memory) {
   ((ScenePool *)g_unk02a125cc)->Delete(memory, 0x60);
 }
 
-// An alternative, flat point array: i16 count at +0, 12-byte points at +8.
-struct SplinePointArray {
-  i16 count; // 0x00
-  i16 unknown_02;
-  u32 unknown_04;
-  NUVEC *points; // 0x08
+struct nuvec_s;
+struct SceneSplineEntry { // size 0xc, read as a SceneSplineEntry
+  i16 point_count; // 0x0
+  i16 unknown_02; // 0x2
+  union {
+    i32 name; // 0x4
+    u32 f_4; // 0x4
+  };
+  union {
+    i32 unknown_08; // 0x8
+    NUVEC *points; // 0x8
+  };
 };
 
 i32 BezierLinePos(VuVec &result, VuVec &start, VuVec &first_control, VuVec &end,
@@ -6802,7 +6808,7 @@ SplinePointBlock::SplinePointBlock(i32 requested_capacity) {
 inline i32 SplinePointList::Count() {
   i32 total = 0;
   if (array != NULL) {
-    total = array->count;
+    total = array->point_count;
   } else {
     for (SplinePointBlock *block = first; block != NULL; block = block->next) {
       total += block->point_count;
@@ -6814,7 +6820,7 @@ inline i32 SplinePointList::Count() {
 // FUNCTION: LEGOBATMAN 0x0079ed00
 i32 SplinePointList::GetPoint(i32 index, VuVec &point) {
   if (array != NULL) {
-    if (index >= 0 && index < array->count) {
+    if (index >= 0 && index < array->point_count) {
       NUVEC *source = &array->points[index];
       *(NUVEC *)&point = *source;
       return 1;
@@ -7029,7 +7035,7 @@ i32 SplineObject::ContainsPoint(VuVec *point) {
   if (closed == 0) {
     list->GetPoint(last, a);
     if (list->array != NULL) {
-      if (list->array->count > 0) {
+      if (list->array->point_count > 0) {
         NUVEC *first_point = list->array->points;
         *(NUVEC *)&b = *first_point;
       }
@@ -7208,12 +7214,6 @@ void EdRefKnot::SetMemberData(void *object, i32 requested_type, void *data,
   }
 }
 
-struct SceneSplineEntry { // size 0xc, read as a SplinePointArray
-  i16 point_count;        // 0x00
-  i16 unknown_02;
-  i32 name; // 0x04
-  i32 unknown_08;
-};
 
 struct SceneSplineSource {
   u32 unknown_00[12];
@@ -7251,7 +7251,7 @@ void SplineHelper::LoadLevel(u32 slot) {
       SetObjectGuid(spline, hook_result);
       spline->led_file = (char)slot;
       spline->SetName((const char *)entry->name);
-      spline->points.array = (SplinePointArray *)entry;
+      spline->points.array = (SceneSplineEntry *)entry;
       spline->attributes = 0x32000000;
       __declspec(align(16)) VuVec first;
       VuVec last;

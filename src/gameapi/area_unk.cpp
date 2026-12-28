@@ -960,7 +960,7 @@ extern i32 g_unk00960574;
 struct PoiLayersAt59a2c0;
 // GLOBAL: LEGOBATMAN 0x0095ea64
 extern i32 (*MakeLayerList)(PoiLayersAt59a2c0 *, i16 *, u32);
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00ad05d8
 extern char ZeroRTL[];
 extern "C" {}
@@ -981,7 +981,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
   KpGameChar *gc = obj->cd->gc;
   if (!(gc->flags144 & 0x40010000)) {
     u32 mask = gc->layer_mask_dead;
-    layers = FUN_004269a0(mask, (Unk4269a0Obj *)obj);
+    layers = FUN_004269a0(mask, (GameObject_s *)obj);
   } else {
     layers = obj->layers1584;
   }
@@ -1024,7 +1024,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 6.0;
-          params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+          params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -1041,7 +1041,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 2.0;
-          params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+          params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -1057,7 +1057,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 4.0f);
           momentum.y += 2.0;
-          params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+          params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -1086,7 +1086,7 @@ void FUN_005f83e0(KpObj *obj, i32 animation, i32 excluded, i32 mode,
           }
           NuMtxMul((numtx_s *)&matrix, (numtx_s *)&joints[joint],
                    (numtx_s *)&obj->world);
-          params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+          params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
           params.matrix = &matrix;
           params.velocity = &momentum;
           params.start_radius = 0.1f;

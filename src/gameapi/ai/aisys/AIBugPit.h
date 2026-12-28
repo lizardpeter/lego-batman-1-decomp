@@ -8,10 +8,15 @@
 #include "../../gameapi_types.h"
 
 struct __declspec(align(16)) AIVec {
-  float x;
-  float y;
-  float z;
-  float w;
+  union {
+    struct {
+      float x; // 0x0
+      float y; // 0x4
+      float z; // 0x8
+    };
+    nuvec_s v; // 0x0
+  };
+  float w; // 0xc
 
   AIVec() {}
   AIVec(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}

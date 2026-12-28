@@ -227,7 +227,7 @@ void FUN_0043d6a0(Unk43d6a0Obj *object) {
       }
       object->layers =
           (object->extra_layers | object->layers) & ~object->hidden_layers;
-      object->layers = FUN_004269a0(object->layers, (Unk4269a0Obj *)object);
+      object->layers = FUN_004269a0(object->layers, (GameObject_s *)object);
     }
   }
 }
@@ -414,7 +414,7 @@ struct KnMiniKit {
   u8 count;            // 0x08
 };
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00ad05d8
 extern char ZeroRTL[];
 struct MINIKIT;
@@ -465,7 +465,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
   } else {
     obj->b1590 = 4;
     layers = obj->cd->gc->layer_mask_dead;
-    layers = FUN_004269a0(layers, (Unk4269a0Obj *)obj);
+    layers = FUN_004269a0(layers, (GameObject_s *)obj);
   }
   if (animation != -1) {
     layers = 1u << animation;
@@ -486,7 +486,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
           SetKillPartMom(&momentum);
           NuVecScale(&momentum, &momentum, 3.0f);
           momentum.y += 5.0;
-          params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+          params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
           momentum.x += obj->vx * 0.75;
           momentum.y += obj->vy * 0.75;
           momentum.z += obj->vz * 0.75;
@@ -531,7 +531,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
       SetKillPartMom(&momentum);
       NuVecScale(&momentum, &momentum, 4.0f);
       momentum.y += 6.0;
-      params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+      params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
       momentum.x += obj->vx * 0.75;
       momentum.y += obj->vy * 0.75;
       momentum.z += obj->vz * 0.75;
@@ -563,7 +563,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
       layers = obj->layers1584;
     } else {
       layers = obj->cd->gc->layer_mask_dead;
-      layers = FUN_004269a0(layers, (Unk4269a0Obj *)obj);
+      layers = FUN_004269a0(layers, (GameObject_s *)obj);
     }
     if (animation != -1) {
       layers = 1u << animation;
@@ -619,7 +619,7 @@ void KillParts(GameObject_s *go, i32 animation, i32 excluded, i32 mode,
           momentum.z += NuSinApprox(*angle + 0x4000) * 2.0f;
         }
         NuMtxMul(&matrix, &joints[joint], &obj->world);
-        params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+        params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
         params.end_radius = params.start_radius = 0.1f;
         params.gravity = -5.0f;
         params.matrix = &matrix;
@@ -1988,9 +1988,9 @@ f32 g_unk00ab370c;
 f32 g_unk00acb6b4[2];
 // GLOBAL: LEGOBATMAN 0x0093af74
 f32 g_unk0093af74 = 1.0f;
-struct JObj;
+struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x009cf40c
-extern JObj *g_unk009cf40c;
+extern GameObject_s *g_unk009cf40c;
 typedef i8 DifficultyRow[4];
 // GLOBAL: LEGOBATMAN 0x00936e54
 DifficultyRow g_unk00936e54[5] = {
@@ -4087,12 +4087,6 @@ struct Unk005c2250Model {
   u8 flags02; // 0x02
   u8 pad3[0x6c - 3];
 };
-struct Unk005c2250CharSys {
-  u8 pad0[0x10];
-  i32 count; // 0x10
-  u8 pad14[4];
-  Unk005c2250Model *models; // 0x18
-};
 struct Unk005c2250CharData {
   u8 pad0[4];
   u32 model_flags; // 0x04
@@ -4289,27 +4283,27 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
     return;
   }
   for (index = 0;
-       index < ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count;
+       index < ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count;
        ++index) {
     if (object->type15b0 ==
-        ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->models[index].id) {
+        ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->models_18_[index].id) {
       break;
     }
   }
-  if (index == ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count) {
+  if (index == ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count) {
     return;
   }
   attempts = 0;
   do {
     if (left != 0) {
       if (--index == -1) {
-        index = ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count - 1;
+        index = ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count - 1;
       }
     } else if (++index ==
-               ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count) {
+               ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count) {
       index = 0;
     }
-    id = ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->models[index].id;
+    id = ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->models_18_[index].id;
     ++attempts;
     if (NuStrICmp("Clown_Goon", ((Unk005c2250CharData *)CDataList)[id].file) ==
         0) {
@@ -4323,8 +4317,8 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
       }
     }
     collected = InCollectList_Index(id, NULL, 0);
-    if (!(((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))
-              ->models[index]
+    if (!(((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))
+              ->models_18_[index]
               .flags02 &
           1)) {
       continue;
@@ -4400,9 +4394,9 @@ void Player_ToggleCharacter(GameObject_s *object, i32 direction, i32 sound) {
     }
     allowed = 1;
   } while (attempts <=
-               ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count &&
+               ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count &&
            allowed == 0 && id != object->type15b0);
-  if (attempts >= ((Unk005c2250CharSys *)((APICHARSYS_s *)apicharsys))->count ||
+  if (attempts >= ((APICHARSYS_s *)((APICHARSYS_s *)apicharsys))->count ||
       allowed == 0) {
     return;
   }

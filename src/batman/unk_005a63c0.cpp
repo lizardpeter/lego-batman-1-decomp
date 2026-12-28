@@ -468,7 +468,7 @@ struct Unk5a73d0Type {
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-struct JObj;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -605,7 +605,7 @@ void Technos_Draw(WORLDINFO_s *world, void *, f32) {
     }
     if (ent->fc0 > 0.0f) {
       if (Unk5a73d0_Wants(((GameObject_s *)Player[0]), ent) ||
-          Unk5a73d0_Wants(((GameObject_s *)((JObj *)Player[1])), ent)) {
+          Unk5a73d0_Wants(((GameObject_s *)((GameObject_s *)Player[1])), ent)) {
         FloorTarget_Draw((WORLDINFO_s *)world, &ent->v5c, ent->s7e_7e, ent->s80_80,
                          ent->fc0, 1.0f, -1, -1);
       }

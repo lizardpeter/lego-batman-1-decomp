@@ -1608,7 +1608,7 @@ struct Obj00612960 {
   char pad530[0x15b0 - 0x530];
   u16 f15b0;
 };
-struct ADDPART_s;
+struct Unk_0095e070_s;
 extern f32 FRAMETIME;
 char ZeroRTL[752];
 u64 Cheats_CheckFlags(u64 flags);
@@ -1794,7 +1794,7 @@ void FUN_00612960(Obj00612960 *o, i32 a, i32 b, f32 off) {
             mom[1] = mom[1] + off;
             if (a != -1)
               mom[1] += 1.0;
-            p = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+            p = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
             p.matrix_0_ = (char *)o + cat * 0x40 + 0xb98;
             p.vel = mom;
             p.start_radius = 0.1f;

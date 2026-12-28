@@ -85,11 +85,6 @@ struct NuWGrp {
 };
 NuWGrp *g_nuWindCur;
 
-struct NuWSrc {
-  void *scene;
-  u32 pad4;
-  void *display_special;
-};
 struct NuWNewGrp {
   u16 in_use;
   u16 flags;
@@ -124,7 +119,7 @@ void NuWindFreeGrp(NUWINDGROUP_s *group) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0067c1d0
-NuWNewGrp *NuWindCreateMtx(NuWSrc *source, numtx_s *matrices, i16 count,
+NuWNewGrp *NuWindCreateMtx(nuhspecial_s *source, numtx_s *matrices, i16 count,
                            f32 value20, f32 value24, i32 flags,
                            f32 near_distance, f32 far_distance) {
   NuWNewGrp *group = (NuWNewGrp *)NuWindAllocateGrp();
@@ -142,8 +137,8 @@ NuWNewGrp *NuWindCreateMtx(NuWSrc *source, numtx_s *matrices, i16 count,
     return 0;
   }
   group->matrices = matrices;
-  group->scene = source->scene;
-  group->special = source->display_special;
+  group->scene = source->scene_0;
+  group->special = source->special_8;
   group->matrix_count = count;
   group->value20 = value20;
   group->value24 = value24;

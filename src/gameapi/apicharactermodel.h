@@ -5,6 +5,7 @@
 
 struct Unk611640List;
 struct Unk611640List;
+struct Item41e6f0;
 struct APICHARACTERMODEL {
   union {
     u16 model_id; // 0x0
@@ -21,7 +22,10 @@ struct APICHARACTERMODEL {
     void *hierarchy; // 0x4
     Unk611640List *list; // 0x4
   };
-  void **model_data_a; // 0x8
+  union {
+    void **model_data_a; // 0x8
+    Item41e6f0 **items; // 0x8
+  };
   union {
     void **model_data_b; // 0xc
     i32 *anims; // 0xc

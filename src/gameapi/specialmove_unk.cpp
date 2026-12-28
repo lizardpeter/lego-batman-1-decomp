@@ -1111,7 +1111,7 @@ void FUN_0062fd70(char *obj) {
                     0);
       if (*(f32 *)(obj + 0x98c) <= 0.0f) {
         if (*(char *)(obj + 0x9e1) == 0) {
-          FUN_005f4550((Unk5f4550Obj *)*(char **)(obj + 0x9a8), (u8 *)obj, -1);
+          FUN_005f4550((GameObject_s *)*(char **)(obj + 0x9a8), (u8 *)obj, -1);
           *(char *)(obj + 0x9e1) = 1;
         }
         if (*(f32 *)(obj + 0x98c) <= 0.0f) {

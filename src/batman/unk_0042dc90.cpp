@@ -483,7 +483,7 @@ extern f32 FRAMETIME;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-struct JObj;
+struct GameObject_s;
 
 
 struct Unk_0042dda0_s {
@@ -525,7 +525,7 @@ void DropInOutCode(Unk42de40 *o) {
       if (o->type == 0x24) {
         Unk42de40 *p = ((Unk42de40 **)Player)[0];
         if (o == p)
-          p = ((Unk42de40 *)((JObj *)Player[1]));
+          p = ((Unk42de40 *)((GameObject_s *)Player[1]));
         o->pos = p->pos;
       }
       o->type = 0xff;

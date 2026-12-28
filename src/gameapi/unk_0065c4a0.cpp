@@ -527,8 +527,8 @@ void FUN_0065cc60(char *o) {
           }
           if (done) {
             *(u32 *)(o + 0x9e4) = flags | 0x40;
-            FUN_0063a750((Unk63a750Obj *)o,
-                         (Unk63a750Obj *)*(void **)(o + 0x9a8), 0.5f, 0.5f);
+            FUN_0063a750((GameObject_s *)o,
+                         (GameObject_s *)*(void **)(o + 0x9a8), 0.5f, 0.5f);
           }
         }
       } else {

@@ -1085,7 +1085,7 @@ struct Unk4a84c0Api {
 };
 struct ANIMPACKET_s;
 struct CHARACTERMODEL_s;
-struct Set41e6f0;
+struct APICHARACTERMODEL;
 struct Unk42a990Obj;
 struct Unk42a990Mtx;
 i32 FUN_0059b990(void *model, void *character_data, void *animation,
@@ -1093,7 +1093,7 @@ i32 FUN_0059b990(void *model, void *character_data, void *animation,
                  void *auxiliary, void *object, u32 flags, void *joints,
                  i32 joint_count, i32 paused, f32 frametime, void *output,
                  void *callback, void *debris);
-void FUN_0041e6f0(i32 *out, i32 *count, i32 a, i32 b, Set41e6f0 *set);
+void FUN_0041e6f0(i32 *out, i32 *count, i32 a, i32 b, APICHARACTERMODEL *set);
 void DrawObjectOnCharacter(WORLDINFO_s *, GameObject_s *, i32, nuhspecial_s *,
                            i32, i32, numtx_s *, i32, u32, numtx_s *, nuvec_s *,
                            f32, f32, i32, numtx_s *);
@@ -1364,7 +1364,7 @@ void LoadAreaData_DrawAreaVillain(AREADATA_s *area, i32 fading,
                    (ClimbDefault != -1 &&
                     g_unk009ca968->anims[ClimbDefault] == 0)) {
           FUN_0041e6f0(list, &count, g_unk0093fa64, 0,
-                       (Set41e6f0 *)g_unk009ca968);
+                       (APICHARACTERMODEL *)g_unk009ca968);
           if (count > 0) {
             do {
               g_unk0093fa64 =

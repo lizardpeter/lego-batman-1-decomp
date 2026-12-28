@@ -1589,7 +1589,7 @@ void FUN_00641da0(SnakeObject_s *object) {
 struct PART_s;
 
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00966534
 f32 g_unk00966534 = 1.0f;
 
@@ -1622,7 +1622,7 @@ void BlowUpSnakeBody(SnakeObject_s *object) {
     if (NuSpecialExistsFn(special)) {
       SetKillPartMom(&momentum);
       momentum.y += g_unk00966534;
-      params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+      params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
       params.matrix = &matrix;
       params.velocity = &momentum;
       params.start_radius = 0.1f;
@@ -1675,7 +1675,7 @@ void SnakeBeenHit(SnakeObject_s *object) {
     if (NuSpecialExistsFn(special)) {
       SetKillPartMom(&momentum);
       momentum.y += g_unk00966534;
-      params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+      params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
       params.matrix = &matrix;
       params.velocity = &momentum;
       params.start_radius = 0.1f;

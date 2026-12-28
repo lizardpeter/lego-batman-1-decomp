@@ -63,8 +63,8 @@ static void Unk005cf690(char *obj) {
       !(*(u32 *)(obj + 0x1418) & 0x400000)) {
     i32 sfx;
     g_unk00ac7454 = 1;
-    if (((i32)FUN_0063a750((Unk63a750Obj *)obj,
-                           (Unk63a750Obj *)*(i32 *)(obj + 0x9a8), 1.0f,
+    if (((i32)FUN_0063a750((GameObject_s *)obj,
+                           (GameObject_s *)*(i32 *)(obj + 0x9a8), 1.0f,
                            1.0f))) {
       NewBuzzFrames(**(nupad_s ***)(obj + 0x112c), 2, 0);
       sfx = 0x70;
@@ -76,7 +76,7 @@ static void Unk005cf690(char *obj) {
                       GameAudio_GetPlrSfxBits(obj), 0);
     g_unk00ac7454 = 0;
   } else {
-    FUN_0063a750((Unk63a750Obj *)obj, (Unk63a750Obj *)*(i32 *)(obj + 0x9a8),
+    FUN_0063a750((GameObject_s *)obj, (GameObject_s *)*(i32 *)(obj + 0x9a8),
                  g_unk00965608, g_unk00965608);
   }
 }
@@ -1415,8 +1415,8 @@ void JumpCode(GameObject_s *object, i32 jump_pressed, i32 jump_held,
           no_judder = 1;
         } else {
           if ((object->character_data->model_flags & 8) == 0) {
-            FUN_0063a750((Unk63a750Obj *)object,
-                         (Unk63a750Obj *)object->targets_9a8[0], g_unk00965608,
+            FUN_0063a750((GameObject_s *)object,
+                         (GameObject_s *)object->targets_9a8[0], g_unk00965608,
                          g_unk00965608);
           }
           object->character_context = -1;

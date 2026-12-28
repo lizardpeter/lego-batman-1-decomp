@@ -12,6 +12,7 @@ struct NUDISPLAYSPECIAL;
 
 struct nuspecial_s;
 struct nugscn_s;
+struct MiniKitScene;
 struct nuhspecial_s {
   union {
     struct {
@@ -28,7 +29,7 @@ struct nuhspecial_s {
     };
     i32 b_0[3]; // 0x0
     struct {
-      u8 pad_0[0x4 - 0x0];
+      MiniKitScene *scene_0_; // 0x0
       i32 b_4; // 0x4
       i32 c; // 0x8
     };

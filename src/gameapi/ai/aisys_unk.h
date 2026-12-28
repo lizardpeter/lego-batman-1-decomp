@@ -76,6 +76,7 @@ struct AIPATHCNX_s {               // size 0x28
 };
 
 struct AIPATHCNX_s;
+struct GTNPATHCNX_s;
 struct AIPATHNODE_s {          // size 0x5c
   union {
     char *name; // 0x0
@@ -109,6 +110,7 @@ struct AIPATHNODE_s {          // size 0x5c
     AIPATHCNX_s **connections; // 0x34
     u32 **flags_list; // 0x34, entries whose words 0 and 1 may carry bit 0x4000
     int **ptrs; // 0x34
+    GTNPATHCNX_s **connections_34; // 0x34
   };
   f32 distance_cache[2]; // 0x38
   union {
@@ -124,6 +126,8 @@ struct AIPATHNODE_s {          // size 0x5c
 
 struct AIPATHNODE_s;
 struct AIPATHCNX_s;
+struct AIPATHNODE_s;
+struct GoOrigNode_s;
 struct AIPATHNODE_s;
 struct AIPATH_s {                   // size 0xa8
   char name[0x10]; // 0x0
@@ -155,6 +159,8 @@ struct AIPATH_s {                   // size 0xa8
   union {
     AIPATHNODE_s *nodes; // 0x7c
     u8 *nodes_7c; // 0x7c, stride 0x5c
+    GoOrigNode_s *nodes_7c_; // 0x7c
+    AIPATHNODE_s *nodes_7c__; // 0x7c
   };
   union {
     AIPATHCNX_s *connections; // 0x80
@@ -199,31 +205,40 @@ struct AIPATHSYS_s {                    // size 0x10
   AIPATHSPECIALROUTE_s *special_routes; // 0xc
 };
 
+struct GTNPATHCNX_s;
+struct AIPATH_s;
+struct FaiCnx;
+struct FaiRoute;
 // Per-character route cursor. This type is shared by the AI runtime packet,
 // creature spawn records, and formation rows.
 typedef struct AIPATHINFO_s {
-  AIPATH_s *path;
-  AIPATHCNX_s *connection;
-  u8 direction;
-  u8 path_index;
-
-  u16 game_flags;
-  u16 next_check;
-
   union {
-    u16 flags_word; // 0x0e
-    struct {
-      u16 on_path : 1;
-      u16 was_on_path : 1;
-      u16 route_checked : 1;
-      u16 narrow_path : 1;
-    };
-    u8 flags;
+    AIPATH_s *path; // 0x0
+    AIPATH_s *path_0; // 0x0
+    FaiRoute *path_0_; // 0x0
   };
-
-  f32 distance;
-  f32 width;
-  u32 unk_0x18; // Batman only: copied as 7 dwords (rep movsd), role unknown
+  union {
+    AIPATHCNX_s *connection; // 0x4
+    GTNPATHCNX_s *connection_4; // 0x4
+    FaiCnx *connection_4_; // 0x4
+  };
+  u8 direction; // 0x8
+  u8 path_index; // 0x9
+  u16 game_flags; // 0xa
+  u16 next_check; // 0xc
+  union {
+    u16 flags_word; // 0xe
+    struct {
+      u16 on_path : 1; // 0xe:0
+      u16 was_on_path : 1; // 0xe:1
+      u16 route_checked : 1; // 0xe:2
+      u16 narrow_path : 1; // 0xe:3
+    };
+    u8 flags; // 0xe
+  };
+  f32 distance; // 0x10
+  f32 width; // 0x14
+  u32 unk_0x18; // 0x18, Batman only: copied as 7 dwords (rep movsd), role unknown
 } AIPATHINFO;
 
 struct AISYS_s;
@@ -500,6 +515,10 @@ struct AIPATHSYS_s;
 struct AIPATHSYS_s;
 struct Unk4467c0Area;
 struct AIPATHSYS_s;
+struct GetNamedAICreature_s;
+struct AISysPathSys_s;
+struct SetPathAIPathSys_s;
+struct GoOrigSysPathSys_s;
 struct AISYS_s {                // size 0x16a4
   void *storage; // 0x0
   VARIPTR storage_end; // 0x4
@@ -527,6 +546,22 @@ struct AISYS_s {                // size 0x16a4
       u8 pad_10_[0x1c - 0x10];
       char *script_names[0x83]; // 0x1c
     };
+    struct {
+      u8 pad_10__[0x21c - 0x10];
+      AISysPathSys_s *path_sys_21c; // 0x21c
+      u8 pad_220[0x224 - 0x220];
+      GetNamedAICreature_s *creatures_224_; // 0x224
+    };
+    struct {
+      u8 pad_10___[0x21c - 0x10];
+      SetPathAIPathSys_s *path_sys_21c_; // 0x21c
+      u8 pad_220_[0x224 - 0x220];
+      u8 *creatures_224__; // 0x224
+    };
+    struct {
+      u8 pad_10____[0x21c - 0x10];
+      GoOrigSysPathSys_s *path_sys_21c__; // 0x21c
+    };
   };
   union {
     NULISTHDR scripts; // 0x228
@@ -536,6 +571,7 @@ struct AISYS_s {                // size 0x16a4
   union {
     AILOCATOR_s *locators; // 0x234
     char *arr; // 0x234
+    int time; // 0x234
   };
   i32 locator_set_count; // 0x238
   AILOCATORSET_s *locator_sets; // 0x23c
@@ -551,7 +587,10 @@ struct AISYS_s {                // size 0x16a4
   AIANTINODE *antinodes; // 0x168c
   u8 next_area_check; // 0x1690
   u8 goody_idx; // 0x1691
-  i16 reset_flags; // 0x1692
+  union {
+    i16 reset_flags; // 0x1692
+    u16 reset_flags_1692; // 0x1692
+  };
   u8 pad_1694[0x1698 - 0x1694];
   union {
     APIOBJECT_s *player_1; // 0x1698
@@ -694,6 +733,10 @@ struct Unk6ad660Inner;
 struct Unk6ad660Vec {
   i32 x, y, z;
 };
+struct Unk6addf0Sel;
+struct Unk6addf0Set;
+struct Unk6ac4a0Ctx;
+struct Unk6ac4a0Ptr;
 // saga-pc's AIPACKET with every AIPATHINFO 4 bytes larger, so the fields after
 // 0x158 sit +4 and after 0x1cc +8.
 struct AIPACKET_s {                // size 0x29c
@@ -713,7 +756,10 @@ struct AIPACKET_s {                // size 0x29c
   u8 pad_e8[0xf4 - 0xe8];
   APIOBJECT_s *dont_avoid_character; // 0xf4
   u8 pad_f8[0x104 - 0xf8];
-  nuvec_s movement_destination; // 0x104
+  union {
+    nuvec_s movement_destination; // 0x104
+    Unk6ad660Vec v104; // 0x104
+  };
   f32 movement_stopping_distance; // 0x110
   nuvec_s movement_position; // 0x114
   f32 mover_height; // 0x120
@@ -730,7 +776,8 @@ struct AIPACKET_s {                // size 0x29c
   u8 next_route; // 0x13d
   u8 pad_13e[0x13f - 0x13e];
   u8 goal_speed_mode; // 0x13f
-  u8 pad_140[0x143 - 0x140];
+  u8 pad_140[0x142 - 0x140];
+  u8 b142; // 0x142
   u8 b143; // 0x143
   AIGROUP_s *group; // 0x144
   u8 group_member_index; // 0x148
@@ -769,6 +816,11 @@ struct AIPACKET_s {                // size 0x29c
       nuvec_s left_diversion; // 0x1a8
     };
     char b158[0x1b8 - 0x158]; // 0x158
+    Unk6addf0Set *set; // 0x158
+    struct {
+      Unk6ac4a0Ctx *ctx_158; // 0x158
+      Unk6addf0Sel *cur; // 0x15c
+    };
   };
   union {
     struct {
@@ -788,6 +840,19 @@ struct AIPACKET_s {                // size 0x29c
     struct {
       i32 *i1d0_1d0; // 0x1d0
       i32 i1d4; // 0x1d4
+      u8 pad_1d8[0x1dc - 0x1d8];
+      i32 i1dc; // 0x1dc
+      u8 pad_1e0[0x1e4 - 0x1e0];
+      i32 i1e4; // 0x1e4
+      i32 i1e8; // 0x1e8
+    };
+    struct {
+      i32 i1d0_1d0_; // 0x1d0
+      Unk6addf0Sel *sel; // 0x1d4
+    };
+    struct {
+      u8 pad_1d0[0x1d4 - 0x1d0];
+      Unk6ac4a0Ptr *p1d4; // 0x1d4
     };
   };
   nuvec_s *movement_look_target; // 0x1ec
@@ -824,6 +889,8 @@ struct AIPACKET_s {                // size 0x29c
   };
   i32 route_links[15]; // 0x25c
   i32 reset_route; // 0x298
+
+  i32 Init();
 };
 
 typedef APIOBJECT_s *AIGETNAMEDAPIOBJECT(AISYS_s *sys, char *name);

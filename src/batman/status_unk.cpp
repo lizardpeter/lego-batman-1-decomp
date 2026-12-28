@@ -70,18 +70,32 @@ static f32 NuCosApprox(i32 angle);
 struct Unk47c410Kind;
 struct Unk47e030Area;
 struct Unk47e300Char;
-struct STATUSPACKET_s {
-  u8 pad0[0x20]; // 0x0
+struct AREADATA_s;
+struct STATUSMISSION_s;
+struct STATUS_STAGE_s;
+struct Unk47d2a0Packet {
   union {
-    AREADATA *area; // 0x20
-    u8 *area_20; // 0x20
-    Unk47e300Char *chr; // 0x20
-    Unk47e030Area *area_20_20; // 0x20
+    u8 pad0[0x28]; // 0x0
+    struct {
+      u8 pad_0[0x20 - 0x0];
+      AREADATA *area; // 0x20
+    };
+    struct {
+      u8 pad_0_[0x20 - 0x0];
+      u8 *area_20; // 0x20
+    };
+    struct {
+      u8 pad_0__[0x20 - 0x0];
+      Unk47e300Char *chr; // 0x20
+    };
+    struct {
+      u8 pad_0___[0x20 - 0x0];
+      Unk47e030Area *area_20_20; // 0x20
+    };
   };
-  u8 pad_24[0x28 - 0x24];
   union {
+    u32 *total; // 0x28
     i32 *score; // 0x28
-    u32 *score_28; // 0x28
   };
   struct STATUSMISSION_s *mission; // 0x2c
   u8 pad_30[0x6c - 0x30];
@@ -112,19 +126,33 @@ struct STATUSPACKET_s {
       u8 prompt1; // 0xb1
     };
   };
-  u8 mission_state; // 0xb2
-  u8 challenge_state; // 0xb3
+  union {
+    u8 mission_state; // 0xb2
+    char b2; // 0xb2
+  };
+  union {
+    u8 challenge_state; // 0xb3
+    char b3; // 0xb3
+  };
   u8 pad_b4[0xbc - 0xb4];
-  u32 fbc; // 0xbc
+  union {
+    u8 flags; // 0xbc
+    u32 fbc; // 0xbc
+  };
   u8 pad_c0[0xc1 - 0xc0];
   u8 count_c1; // 0xc1
   u8 pad_c2[0xc5 - 0xc2];
   u8 bc5; // 0xc5
   char bc6; // 0xc6
   u8 pad_c7[0xc8 - 0xc7];
-  u8 bc8; // 0xc8
+  union {
+    u8 bc8; // 0xc8
+    char c8; // 0xc8
+  };
   u8 bc9; // 0xc9
-  u8 pad_ca[0x128 - 0xca];
+  u8 pad_ca[0xcc - 0xca];
+  u8 displayed; // 0xcc
+  u8 pad_cd[0x128 - 0xcd];
   i16 area_id; // 0x128
   i16 next_area; // 0x12a
   u8 pad_12c[0x138 - 0x12c];
@@ -132,6 +160,9 @@ struct STATUSPACKET_s {
     STATUS_STAGE_s *stage; // 0x138
     Unk47c410Kind *kind; // 0x138
   };
+  u8 pad_13c[0x140 - 0x13c];
+  i16 messages[1]; // 0x140
+  u8 pad_142[0x144 - 0x142];
 };
 
 struct STATUSMISSION_s {
@@ -144,7 +175,7 @@ void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 delay, i32 mode);
 void FUN_00650410(i32 choice);
 
 // FUNCTION: LEGOBATMAN 0x0047e790
-void FUN_0047e790(i32 unused, i32 a) { NextStatusStage((STATUSPACKET_s *)a); }
+void FUN_0047e790(i32 unused, i32 a) { NextStatusStage((Unk47d2a0Packet *)a); }
 
 struct IconDrawName;
 struct nuhspecial_s;
@@ -188,7 +219,7 @@ extern char **TTab;
 extern i32 g_itemMask;
 
 // FUNCTION: LEGOBATMAN 0x0047e7a0
-void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void FUN_0047e7a0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed) {
   f32 previous = stage->timer;
   if (stage->state >= 0) {
     stage->timer = elapsed + stage->timer;
@@ -253,7 +284,7 @@ void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     break;
   case 3:
     if (stage->timer > stage->duration) {
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
     }
     break;
   }
@@ -263,7 +294,7 @@ void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
 extern i16 g_unk00ad1260[];
 
 // FUNCTION: LEGOBATMAN 0x0047f700
-void FUN_0047f700(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
+void FUN_0047f700(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet) {
   if (stage->state <= 0) {
     stage->state = 1;
   }
@@ -271,11 +302,11 @@ void FUN_0047f700(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
     AddToCollection(g_unk00ad1260[stage->state - 1]);
     stage->state++;
   }
-  NextStatusStage((STATUSPACKET_s *)packet);
+  NextStatusStage((Unk47d2a0Packet *)packet);
 }
 
 // FUNCTION: LEGOBATMAN 0x0047f770
-void FUN_0047f770(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
+void FUN_0047f770(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 dt) {
   switch (stage->state) {
   case -1:
     break;
@@ -287,7 +318,7 @@ void FUN_0047f770(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
       if (g_unk00ad1260[0] == -1) {
         GameAudio_PlaySfx(0x45, 0, 0, 0);
         NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
-        NextStatusStage((STATUSPACKET_s *)packet);
+        NextStatusStage((Unk47d2a0Packet *)packet);
       } else {
         stage->timer = 0.0f;
         stage->duration = 3.0f;
@@ -302,7 +333,7 @@ void FUN_0047f770(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
   case 101:
     stage->timer += dt;
     if (stage->timer >= stage->duration) {
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
     }
     break;
   default:
@@ -531,7 +562,7 @@ extern struct WORLDINFO_s *WORLD;
 struct CHARACTERDATA_s;
 
 // FUNCTION: LEGOBATMAN 0x0047f9b0
-void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw) {
+void FUN_0047f9b0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 draw) {
   COLLECTION_s *collection = (packet->fbc & 0x80)
                                  ? VehicleArea_GetCollection(packet->area)
                                  : &g_unk009c58b8;
@@ -628,18 +659,18 @@ static u16 g_unk009c61fc;
 extern f32 CoinTotalScale;
 
 // FUNCTION: LEGOBATMAN 0x0047ff80
-void FUN_0047ff80(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
+void FUN_0047ff80(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet) {
   if (stage->type == 0x1a && packet->challenge_state == 2) {
     *packet->score = packet->reward_score;
   }
   if (stage->type == 0x17 && packet->mission_state == 2) {
     *packet->score = packet->reward_score;
   }
-  NextStatusStage((STATUSPACKET_s *)packet);
+  NextStatusStage((Unk47d2a0Packet *)packet);
 }
 
 // FUNCTION: LEGOBATMAN 0x0047ffe0
-void FUN_0047ffe0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void FUN_0047ffe0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed) {
   switch (stage->state) {
   case 0:
     stage->state = 1;
@@ -669,7 +700,7 @@ void FUN_0047ffe0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
       if (packet->stage->type == 0x17 && packet->mission_state == 2) {
         *packet->score = packet->reward_score;
       }
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
       return;
     }
     if (previous < 0.5f && stage->timer >= 0.5f) {
@@ -749,7 +780,7 @@ extern "C" void Text3D(char *text, f32 x, f32 y, f32 z, f32 x_scale,
   (((((((b) & 0xff) | ((a) << 8)) << 8) | ((g) & 0xff)) << 8) | ((r) & 0xff))
 
 // FUNCTION: LEGOBATMAN 0x00480420
-void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void FUN_00480420(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 current) {
   char text[256];
   if (current == 0) {
     return;
@@ -913,15 +944,15 @@ void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00480db0
-void Unk_00480db0(void *stage, STATUSPACKET_s *packet) {
-  NextStatusStage((STATUSPACKET_s *)packet);
+void Unk_00480db0(void *stage, Unk47d2a0Packet *packet) {
+  NextStatusStage((Unk47d2a0Packet *)packet);
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad1270
 extern i32 g_unk00ad1270;
 
 // FUNCTION: LEGOBATMAN 0x00480dc0
-void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void FUN_00480dc0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed) {
   switch (stage->state) {
   case 0:
     stage->timer = 0.0f;
@@ -934,7 +965,7 @@ void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
     f32 now = stage->timer + elapsed;
     stage->timer = now;
     if (stage->duration <= now) {
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
     } else if (packet->bc9 != 0 && previous < 0.5f && now >= 0.5f) {
       GameAudio_PlaySfx(0x3e, 0, 0, 0);
       NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
@@ -945,7 +976,7 @@ void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00480f10
-void FUN_00480f10(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void FUN_00480f10(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 current) {
   if (current == 0) {
     return;
   }
@@ -971,7 +1002,7 @@ void FUN_00480f10(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
 void Unk_00481060(void) {}
 
 // FUNCTION: LEGOBATMAN 0x00481070
-void BonusTime_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
+void BonusTime_Update(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 dt) {
   f32 prev;
   f32 now;
   switch (stage->state) {
@@ -986,7 +1017,7 @@ void BonusTime_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
     now = stage->timer + dt;
     stage->timer = now;
     if (stage->duration <= now) {
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
       return;
     }
     if (prev < 0.5f && now >= 0.5f) {
@@ -1016,21 +1047,12 @@ void FUN_006506c0(STATUS_STAGE_s *entry, u32 *src);
 extern STATUS_STAGE_s dat_0093d7b0[];
 char dat_009c621c[16];
 
-struct Unk4818e0Player {
-  char pad0[0xb2];
-  char b2;
-  char b3;
-  char pad4[0x8];
-  u32 flags;
-  char pad_c0[8];
-  char c8;
-};
 i32 MenuAutosaveBusyCheck(void);
 
-struct STATUSPACKET_s;
-void FUN_0064fa60(STATUSPACKET_s *packet, f32 position, i32 alpha);
+struct Unk47d2a0Packet;
+void FUN_0064fa60(Unk47d2a0Packet *packet, f32 position, i32 alpha);
 
-static __forceinline f32 getFinishedStatusAlpha(STATUSPACKET_s *packet) {
+static __forceinline f32 getFinishedStatusAlpha(Unk47d2a0Packet *packet) {
   if (packet->stage->type == 12 || packet->stage->type == 11 ||
       packet->stage->type == 10)
     return 0.0f;
@@ -1040,7 +1062,7 @@ static __forceinline f32 getFinishedStatusAlpha(STATUSPACKET_s *packet) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004811a0
-void FUN_004811a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void FUN_004811a0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 current) {
   f32 alpha;
   if (current != 0) {
     if (stage->state > 0) {
@@ -1059,13 +1081,13 @@ void FUN_004811a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
         i32 opacity = (i32)((f64)alpha * 128.0);
         i32 angle = (i32)((f64)time * -32768.0);
         f32 position = 1.0 - ((f64)NuSinApprox(0x4000 - angle) + 1.0) * 0.5;
-        FUN_0064fa60((STATUSPACKET_s *)packet, position, opacity);
+        FUN_0064fa60((Unk47d2a0Packet *)packet, position, opacity);
       }
     }
   } else if (stage->shown != 0) {
     alpha = getFinishedStatusAlpha(packet);
     i32 opacity = (i32)((f64)alpha * 128.0);
-    FUN_0064fa60((STATUSPACKET_s *)packet, 1.0f, opacity);
+    FUN_0064fa60((Unk47d2a0Packet *)packet, 1.0f, opacity);
   }
 }
 
@@ -1087,7 +1109,7 @@ extern f32 g_unk00ad12a4;
 extern i16 g_unk009cd788;
 
 // FUNCTION: LEGOBATMAN 0x00481300
-void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet,
+void BonusWin_Update(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet,
                      f32 elapsed) {
   switch (stage->state) {
   case 0:
@@ -1100,7 +1122,7 @@ void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet,
     f32 accumulated = stage->timer + elapsed;
     stage->timer = accumulated;
     if (stage->duration <= accumulated) {
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
     } else if (previous < 2.0f && accumulated >= 2.0f) {
       ADDGAMEMSG message = AddGameMsg_Default;
       char text[256];
@@ -1135,7 +1157,7 @@ void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet,
   }
 }
 
-static inline f32 StatusFinishedAlpha(STATUSPACKET_s *packet) {
+static inline f32 StatusFinishedAlpha(Unk47d2a0Packet *packet) {
   if (packet->stage->type == 12 || packet->stage->type == 11 ||
       packet->stage->type == 10 || packet->stage == 0) {
     return 0.0f;
@@ -1144,7 +1166,7 @@ static inline f32 StatusFinishedAlpha(STATUSPACKET_s *packet) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00481630
-void BonusWin_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
+void BonusWin_Draw(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 current) {
   if (current != 0) {
     if (stage->state == 0) {
       g_unk00ad12a4 = 0.0f;
@@ -1175,12 +1197,12 @@ void BonusWin_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00481860
-void FUN_00481860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void FUN_00481860(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed) {
   if (stage->state >= 0) {
     stage->timer = (f64)elapsed + (f64)stage->timer;
   }
   if (stage->timer >= stage->duration) {
-    NextStatusStage((STATUSPACKET_s *)packet);
+    NextStatusStage((Unk47d2a0Packet *)packet);
     if (packet->bc6 < packet->bc5 - 1) {
       stage->duration = 0.1f;
     } else {
@@ -1190,7 +1212,7 @@ void FUN_00481860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
 }
 
 // FUNCTION: LEGOBATMAN 0x004818e0
-void FUN_004818e0(STATUS_STAGE_s *s, Unk4818e0Player *p, f32 dt) {
+void FUN_004818e0(STATUS_STAGE_s *s, Unk47d2a0Packet *p, f32 dt) {
   f32 x;
   switch (s->state) {
   case 0:
@@ -1224,19 +1246,19 @@ void FUN_004818e0(STATUS_STAGE_s *s, Unk4818e0Player *p, f32 dt) {
     x = dt + s->timer;
     s->timer = x;
     if (s->duration <= x) {
-      u32 f = p->flags;
+      u32 f = p->fbc;
       if (!(f & 0x400) && p->c8 == 0 && !(f & 0x40) && p->b3 == 0 &&
           p->b2 == 0) {
-        p->flags = f | 0x1000;
+        p->fbc = f | 0x1000;
       }
-      NextStatusStage((STATUSPACKET_s *)p);
+      NextStatusStage((Unk47d2a0Packet *)p);
     }
     return;
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x00481a70
-void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed) {
+void FUN_00481a70(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed) {
   switch (stage->state) {
   case 0:
     stage->state = 1;
@@ -1363,6 +1385,7 @@ void Unk_InlineUser_status_unk(f32 *v, f32 a, i32 i) {
 #include "hub_unk_vars.h"
 #include "unk_004dbbc0_api.h"
 #include "worldinfo_unk.h"
+#include "edata_s.h"
 
 // FUNCTION: LEGOBATMAN 0x004782f0
 static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
@@ -1379,14 +1402,6 @@ struct Unk_00478320 {
 // FUNCTION: LEGOBATMAN 0x00478320
 void Unk_00478320::SetB(f32 v) { b = v; }
 
-struct Unk478810Ent {
-  u16 w[12];
-  u8 b18;
-  u8 b19;
-  u8 b1a;
-  u8 flags1b;
-  u8 pad1c[4];
-};
 struct Unk478810Obj {
   u8 pad0[0x84];
   u8 b84;
@@ -1442,113 +1457,113 @@ void Status_SceneName(WORLDINFO_s *world, char *out) {
   NuStrCat(out, name);
 }
 
-struct STATUSPACKET_s;
+struct Unk47d2a0Packet;
 struct STATUS_STAGE_s;
-void FUN_00480420(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void FUN_0047ffe0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
-void FUN_0047ff80(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);
+void FUN_00480420(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 current);
+void FUN_0047ffe0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed);
+void FUN_0047ff80(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet);
 struct Unk47be50Packet;
 void FUN_0047be50(STATUS_STAGE_s *stage, Unk47be50Packet *packet, i32 current);
 void FUN_0047bae0(STATUS_STAGE_s *stage, void *packet, f32 elapsed);
-void FUN_0047bad0(i32 unused, STATUSPACKET_s *packet);
+void FUN_0047bad0(i32 unused, Unk47d2a0Packet *packet);
 void FUN_0047ea60(STATUS_STAGE_s *stage, i32 unused, i32 draw);
-void FUN_0047e7a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
+void FUN_0047e7a0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed);
 void FUN_0047e790(i32 unused, i32 a);
-void FUN_0047f9b0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 draw);
-void FUN_0047f770(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt);
-void FUN_0047f700(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);
+void FUN_0047f9b0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 draw);
+void FUN_0047f770(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 dt);
+void FUN_0047f700(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet);
 struct Unk47c860Player;
 void FUN_0047c860(STATUS_STAGE_s *stage, Unk47c860Player *packet, i32 current);
-void FUN_0047c410(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt);
-struct STATUSPACKET_s;
-void FUN_0047c3c0(i32 unused, STATUSPACKET_s *obj);
+void FUN_0047c410(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 dt);
+struct Unk47d2a0Packet;
+void FUN_0047c3c0(i32 unused, Unk47d2a0Packet *obj);
 void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current);
 void TrueHero_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt);
-void FUN_00478f30(i32 unused, STATUSPACKET_s *packet);
-struct STATUSPACKET_s;
-void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x);
+void FUN_00478f30(i32 unused, Unk47d2a0Packet *packet);
+struct Unk47d2a0Packet;
+void FUN_0047ae20(STATUS_STAGE_s *ctx, Unk47d2a0Packet *player, f32 x);
 void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt);
-void FUN_0047a600(STATUS_STAGE_s *stage, STATUSPACKET_s *packet);
+void FUN_0047a600(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet);
 void FUN_0047b790(STATUS_STAGE_s *stage, void *packet, i32 current);
 void FUN_0047b660(STATUS_STAGE_s *stage, void *packet, f32 elapsed);
-void FUN_0047b640(i32 unused, STATUSPACKET_s *packet);
+void FUN_0047b640(i32 unused, Unk47d2a0Packet *packet);
 struct Unk47d990Packet;
 void FUN_0047d990(STATUS_STAGE_s *stage, Unk47d990Packet *packet, i32 current);
 struct Unk47d2a0Packet;
 void FUN_0047d2a0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed);
-void FUN_0047d280(i32 unused, STATUSPACKET_s *packet);
-void FUN_00480f10(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void FUN_00480dc0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
-void Unk_00480db0(void *stage, STATUSPACKET_s *packet);
-void BonusWin_Draw(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void BonusWin_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet,
+void FUN_0047d280(i32 unused, Unk47d2a0Packet *packet);
+void FUN_00480f10(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 current);
+void FUN_00480dc0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed);
+void Unk_00480db0(void *stage, Unk47d2a0Packet *packet);
+void BonusWin_Draw(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 current);
+void BonusWin_Update(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet,
                      f32 elapsed);
 void Unk_004812f0(void);
-void FUN_004811a0(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, i32 current);
-void BonusTime_Update(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt);
+void FUN_004811a0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, i32 current);
+void BonusTime_Update(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 dt);
 void Unk_00481060(void);
-void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active);
-struct STATUSPACKET_s;
-void FUN_0047e030(STATUS_STAGE_s *ctx, STATUSPACKET_s *packet, f32 elapsed);
-void FUN_00481860(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
-struct Unk4818e0Player;
-void FUN_004818e0(STATUS_STAGE_s *s, Unk4818e0Player *p, f32 dt);
-void FUN_00481a70(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 elapsed);
+void FUN_0047e300(STATUS_STAGE_s *ctx, Unk47d2a0Packet *player, i32 active);
+struct Unk47d2a0Packet;
+void FUN_0047e030(STATUS_STAGE_s *ctx, Unk47d2a0Packet *packet, f32 elapsed);
+void FUN_00481860(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed);
+struct Unk47d2a0Packet;
+void FUN_004818e0(STATUS_STAGE_s *s, Unk47d2a0Packet *p, f32 dt);
+void FUN_00481a70(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed);
 // GLOBAL: LEGOBATMAN 0x0093d7b0
 STATUS_STAGE_s dat_0093d7b0[23] = {
     {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 13, 3, "status_01"},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047be50,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047bae0,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047bad0, 18, 4,
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))FUN_0047be50,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))FUN_0047bae0,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))FUN_0047bad0, 18, 4,
      "status_02"},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047ea60,
-     FUN_0047e7a0, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047e790,
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))FUN_0047ea60,
+     FUN_0047e7a0, (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))FUN_0047e790,
      5, 5, "status_03"},
     {FUN_0047f9b0, FUN_0047f770, FUN_0047f700, 35, 6, "status_04"},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047c860,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047c410,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047c3c0, 3, 7,
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))FUN_0047c860,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))FUN_0047c410,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))FUN_0047c3c0, 3, 7,
      "status_05"},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))TrueHero_Draw,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))TrueHero_Update,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_00478f30, 1, 8,
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))TrueHero_Draw,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))TrueHero_Update,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))FUN_00478f30, 1, 8,
      "status_06"},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))TrueHero_Draw,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))TrueHero_Update,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_00478f30, 2, 3,
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))TrueHero_Draw,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))TrueHero_Update,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))FUN_00478f30, 2, 3,
      "status_07"},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047ae20,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))MiniKit_Update,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047a600, 4, 4,
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))FUN_0047ae20,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))MiniKit_Update,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))FUN_0047a600, 4, 4,
      "status_08"},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047b790,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047b660,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047b640, 17, 5,
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))FUN_0047b790,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))FUN_0047b660,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))FUN_0047b640, 17, 5,
      "status_09"},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047d990,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047d2a0,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))FUN_0047d280, 19, 6,
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))FUN_0047d990,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))FUN_0047d2a0,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))FUN_0047d280, 19, 6,
      "status_01"},
     {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 8, 7, "status_02"},
     {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 14, 8, "status_03"},
     {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 23, 3, "status_04"},
     {FUN_00480420, FUN_0047ffe0, FUN_0047ff80, 26, 4, "status_05"},
     {FUN_00480f10, FUN_00480dc0,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))Unk_00480db0, 22, 5,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))Unk_00480db0, 22, 5,
      "status_06"},
     {BonusWin_Draw, BonusWin_Update,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))Unk_004812f0, 20, 6,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))Unk_004812f0, 20, 6,
      "status_04"},
     {FUN_004811a0, BonusTime_Update,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *))Unk_00481060, 21, 65535},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047e300,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047e030, 0, 9, 6,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *))Unk_00481060, 21, 65535},
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))FUN_0047e300,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))FUN_0047e030, 0, 9, 6,
      "status_07"},
-    {(void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, i32))FUN_0047e300,
-     (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_0047e030, 0, 9, 6,
+    {(void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, i32))FUN_0047e300,
+     (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))FUN_0047e030, 0, 9, 6,
      "status_07"},
     {0, FUN_00481860, 0, 10, 65535},
-    {0, (void (*)(STATUS_STAGE_s *, STATUSPACKET_s *, f32))FUN_004818e0, 0, 11,
+    {0, (void (*)(STATUS_STAGE_s *, Unk47d2a0Packet *, f32))FUN_004818e0, 0, 11,
      65535},
     {0, FUN_00481a70, 0, 12, 65535},
     {0, 0, 0, -1, 65535}};
@@ -1653,16 +1668,16 @@ void FUN_00478810(Unk478810Obj *obj) {
   i = 0;
   k = -1;
   for (; i < n; i++) {
-    if (((Unk478810Ent *)EDataList)[i].flags1b & 1) {
+    if (((EDATA_s *)EDataList)[i].flags1b & 1) {
       k++;
-      if ((i16)((Unk478810Ent *)EDataList)[i]
-              .w[((Unk478810Ent *)EDataList)[i].b19 + 1] == obj->b84) {
+      if ((i16)((EDATA_s *)EDataList)[i]
+              .w[((EDATA_s *)EDataList)[i].b19 + 1] == obj->b84) {
         i32 j = -1;
         for (i = 0; i < n; i++) {
-          if (((Unk478810Ent *)EDataList)[i].flags1b & 2) {
+          if (((EDATA_s *)EDataList)[i].flags1b & 2) {
             j++;
             if (j == k) {
-              ((u8 *)Game_)[((i16 *)((Unk478810Ent *)EDataList))[i * 16 + 2] *
+              ((u8 *)Game_)[((i16 *)((EDATA_s *)EDataList))[i * 16 + 2] *
                                 12 +
                             0x77da] = 1;
               return;
@@ -1841,7 +1856,7 @@ i16 g_unk009cd904;
 extern char **TTab;
 
 void FUN_00650790(f32 a, f32 b, f32 c, f32 d, f32 e, i32 index,
-                  STATUSPACKET_s *player, f32 f, i32 g);
+                  Unk47d2a0Packet *player, f32 f, i32 g);
 void FUN_0064c5d0(void *text, u16 angle, f32 x, f32 y, f32 scale, u32 colour,
                   i32 mode);
 
@@ -1856,7 +1871,7 @@ static f32 g_unk0093d790 = 5.0f;
 // GLOBAL: LEGOBATMAN 0x00ad15ac
 extern i32 g_unk00ad15ac;
 
-struct STATUSPACKET_s;
+struct Unk47d2a0Packet;
 void NewStatusRumbleBuzz(i32 pad, f32 duration, f32 delay, i32 mode);
 void PlaySfx(char *name, nuvec_s *pos);
 extern f32 STATSPOSY;
@@ -1864,7 +1879,7 @@ void AddFancyMessage(char *text, float x, float y, float scale, float duration,
                      i32 message_id, i32 colour_type);
 
 // FUNCTION: LEGOBATMAN 0x00478f30
-void FUN_00478f30(i32 unused, STATUSPACKET_s *packet) {
+void FUN_00478f30(i32 unused, Unk47d2a0Packet *packet) {
   NextStatusStage(packet);
 }
 
@@ -1992,7 +2007,7 @@ void TrueHero_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
     g_unk009c61fc += (u16)(dt * 65536.0 * 4.0);
     if (stage->timer >= stage->duration) {
       if (KIND(raw) == 2) {
-        NextStatusStage((STATUSPACKET_s *)pkt);
+        NextStatusStage((Unk47d2a0Packet *)pkt);
         return;
       }
       stage->timer = 0.0f;
@@ -2029,7 +2044,7 @@ void TrueHero_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
     } else if (stage->duration == 3.0f) {
       g_unk009c61fc = 0;
     } else if (stage->duration == 4.0f) {
-      NextStatusStage((STATUSPACKET_s *)pkt);
+      NextStatusStage((Unk47d2a0Packet *)pkt);
     }
     if (stage->timer >= stage->duration) {
       if (stage->duration == 1.0f) {
@@ -2346,7 +2361,7 @@ void TrueHero_Draw(STATUS_STAGE_s *stage, void *pkt, i32 current) {
     if (stage->duration < 5.0f) {
       f32 t = (f32)(percent_alpha * 0.333f);
       FUN_00650790(0.0f, 0.0f, kPanelZ, t, t, raw[0xc2] + *(i32 *)(raw + 0xa4),
-                   (STATUSPACKET_s *)raw, extra, g_unk00ad12b4);
+                   (Unk47d2a0Packet *)raw, extra, g_unk00ad12b4);
       FUN_0064c5d0(
           ((void **)TTab)[((*(AREADATA_s **)(raw + 0x20))->flags & 0x4000)
                               ? (i32)g_unk009cd908
@@ -2375,7 +2390,7 @@ int FUN_0064e810(int unused, f32 *p);
 void FUN_0064ef10(i32 count, i32 id);
 
 // FUNCTION: LEGOBATMAN 0x0047a600
-void FUN_0047a600(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
+void FUN_0047a600(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet) {
   g_unk00ad1274 = packet->count_c1;
   if (packet->fbc & 0x10) {
     if ((stage->state != 5 || !(stage->timer >= stage->duration)) &&
@@ -2388,7 +2403,7 @@ void FUN_0047a600(STATUS_STAGE_s *stage, STATUSPACKET_s *packet) {
       } else {
         amount = 50000;
       }
-      IncreaseScore(packet->score_28, amount, 0);
+      IncreaseScore(packet->total, amount, 0);
       stage->timer = stage->duration;
       stage->state = 5;
       NextStatusStage(packet);
@@ -2502,7 +2517,7 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
     g_unk009c61fc = 0;
     stage->timer += dt;
     if (stage->duration <= stage->timer) {
-      NextStatusStage((STATUSPACKET_s *)pkt);
+      NextStatusStage((Unk47d2a0Packet *)pkt);
     }
     break;
   case 5: {
@@ -2521,7 +2536,7 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
         GameAudio_PlaySfx(0x83, 0, 0, 0);
       } else if (!FindGameMsgs(1, 0, 0, -1, 0, 0)) {
         PlaySfx("Shop_BuyCheat", 0);
-        NextStatusStage((STATUSPACKET_s *)pkt);
+        NextStatusStage((Unk47d2a0Packet *)pkt);
       }
     } else {
       u32 frame = ((u32)GameTimer.update_count);
@@ -2535,7 +2550,7 @@ void MiniKit_Update(STATUS_STAGE_s *stage, void *pkt, f32 dt) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0047ae20
-void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x) {
+void FUN_0047ae20(STATUS_STAGE_s *ctx, Unk47d2a0Packet *player, f32 x) {
   f32 b = 1.0f;
   f32 a = 1.0f;
   f32 c = 0.0f;
@@ -2660,11 +2675,11 @@ void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x) {
       if (ctx->timer < ctx->duration) {
         f32 y = g_unk0094380c +
                 (STATSPOSY - g_unk0094380c) * NuSinApprox((i32)(r * 16384.0));
-        CoinTotal_Draw(*player->score_28, y, CoinTotalScale, 1, 1.0f,
+        CoinTotal_Draw(*player->total, y, CoinTotalScale, 1, 1.0f,
                        g_unk00966b58, g_unk00966b5c, g_unk00ad1a08);
       } else {
         f32 y = (STATSPOSY - g_unk0094380c) + g_unk0094380c;
-        CoinTotal_Draw(*player->score_28, y, CoinTotalScale, 1, 1.0f,
+        CoinTotal_Draw(*player->total, y, CoinTotalScale, 1, 1.0f,
                        g_unk00966b58, g_unk00966b5c, g_unk00ad1a08);
       }
     }
@@ -2691,12 +2706,12 @@ void FUN_0047ae20(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, f32 x) {
   }
   if (ctx->state < 5 || ctx->timer < ctx->duration) {
     FUN_0064e8a0(0.0f, 0.0f, 1.1f, 0.333f, (f32)(g_unk0093d7a8 * (f64)0.333f),
-                 idx, (STATUSPACKET_s *)player, d);
+                 idx, (Unk47d2a0Packet *)player, d);
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0047b640
-void FUN_0047b640(i32 unused, STATUSPACKET_s *packet) {
+void FUN_0047b640(i32 unused, Unk47d2a0Packet *packet) {
   AddToCollection(-1);
   NextStatusStage(packet);
 }
@@ -2713,7 +2728,7 @@ void FUN_0047b660(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
     f32 previous = stage->timer;
     stage->timer = stage->timer + elapsed;
     if (stage->timer >= stage->duration) {
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
     } else if (previous < 0.5f && stage->timer >= 0.5f) {
       GameAudio_PlaySfx(0x3e, 0, 0, 0);
       NewStatusRumbleBuzz(-1, 0.6f, 0.0f, 0);
@@ -2787,7 +2802,7 @@ void FUN_0047b790(STATUS_STAGE_s *stage, void *packet, i32 current) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0047bad0
-void FUN_0047bad0(i32 unused, STATUSPACKET_s *packet) {
+void FUN_0047bad0(i32 unused, Unk47d2a0Packet *packet) {
   NextStatusStage(packet);
 }
 
@@ -2858,7 +2873,7 @@ void FUN_0047bae0(STATUS_STAGE_s *stage, void *packet, f32 elapsed) {
   case 7:
     g_unk009c61fc += (i16)((f64)elapsed * 65536.0 * 4.0);
     if (stage->timer >= stage->duration) {
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
     }
     break;
   }
@@ -3002,11 +3017,11 @@ void FUN_0047be50(STATUS_STAGE_s *stage, Unk47be50Packet *packet, i32 current) {
 
 
 // FUNCTION: LEGOBATMAN 0x0047c3c0
-void FUN_0047c3c0(i32 unused, STATUSPACKET_s *obj) {
-  IncreaseScore(obj->score_28, obj->f90 + obj->f94, 0);
+void FUN_0047c3c0(i32 unused, Unk47d2a0Packet *obj) {
+  IncreaseScore(obj->total, obj->f90 + obj->f94, 0);
   obj->f90 = 0;
   obj->f94 = 0;
-  NextStatusStage((STATUSPACKET_s *)obj);
+  NextStatusStage((Unk47d2a0Packet *)obj);
 }
 
 // GLOBAL: LEGOBATMAN 0x00ad1270
@@ -3015,7 +3030,7 @@ extern i32 g_unk00ad1270;
 i32 g_unk009c6230;
 
 // FUNCTION: LEGOBATMAN 0x0047c410
-void FUN_0047c410(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
+void FUN_0047c410(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 dt) {
   switch (stage->state) {
   case 0:
     stage->timer = 0.0f;
@@ -3069,7 +3084,7 @@ void FUN_0047c410(STATUS_STAGE_s *stage, STATUSPACKET_s *packet, f32 dt) {
           amount = 1;
         }
         packet->remaining[i] = remaining - amount;
-        IncreaseScore(packet->score_28, amount, 0);
+        IncreaseScore(packet->total, amount, 0);
         if (packet->remaining[i] == 0) {
           g_unk009c6230++;
         }
@@ -3319,22 +3334,12 @@ void FUN_0047c860(STATUS_STAGE_s *stage, Unk47c860Player *packet, i32 current) {
 }
 
 // FUNCTION: LEGOBATMAN 0x0047d280
-void FUN_0047d280(i32 unused, STATUSPACKET_s *packet) {
+void FUN_0047d280(i32 unused, Unk47d2a0Packet *packet) {
   if (((u8 *)Game_)[0x7bd6] <= 0x3c) {
     NextStatusStage(packet);
   }
 }
 
-struct Unk47d2a0Packet {
-  u8 pad0[0x28];
-  u32 *total; // 0x28
-  u8 pad2c[0xbc - 0x2c];
-  u8 flags; // 0xbc
-  u8 padbd[0xcc - 0xbd];
-  u8 displayed; // 0xcc
-  u8 padcd[0x140 - 0xcd];
-  i16 messages[1]; // 0x140
-};
 void Text_MakeScore(u32 score, char *text);
 
 // FUNCTION: LEGOBATMAN 0x0047d2a0
@@ -3446,7 +3451,7 @@ void FUN_0047d2a0(STATUS_STAGE_s *stage, Unk47d2a0Packet *packet, f32 elapsed) {
   case 8:
     g_unk009c61fc += (i16)((f64)elapsed * 65536.0 * 4.0);
     if (stage->timer >= stage->duration) {
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
     }
     break;
   }
@@ -3618,7 +3623,7 @@ extern i32 g_unk0095f778;
 extern i32 g_unk00ad1884;
 
 // FUNCTION: LEGOBATMAN 0x0047e030
-void FUN_0047e030(STATUS_STAGE_s *ctx, STATUSPACKET_s *packet, f32 elapsed) {
+void FUN_0047e030(STATUS_STAGE_s *ctx, Unk47d2a0Packet *packet, f32 elapsed) {
   i32 selected = 0;
   i32 moved_up = 0;
   i32 moved_down = 0;
@@ -3674,13 +3679,13 @@ void FUN_0047e030(STATUS_STAGE_s *ctx, STATUSPACKET_s *packet, f32 elapsed) {
     f32 t = elapsed + ctx->timer;
     ctx->timer = t;
     if (ctx->timer > ctx->duration) {
-      NextStatusStage((STATUSPACKET_s *)packet);
+      NextStatusStage((Unk47d2a0Packet *)packet);
     }
   }
 }
 
 // FUNCTION: LEGOBATMAN 0x0047e300
-void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
+void FUN_0047e300(STATUS_STAGE_s *ctx, Unk47d2a0Packet *player, i32 active) {
   f32 x;
   f32 y;
   if (active == 0) {
@@ -3692,11 +3697,11 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
   case 0:
     if (ctx->timer < 0.5f) {
       x = NuSinApprox((i32)(ctx->timer * 2.0f * 16384.0));
-      FUN_0064f500((STATUSPACKET_s *)player, 0, x);
+      FUN_0064f500((Unk47d2a0Packet *)player, 0, x);
     } else {
       static const f32 full_scale = 1.0f;
       x = full_scale;
-      FUN_0064f500((STATUSPACKET_s *)player, 1, x);
+      FUN_0064f500((Unk47d2a0Packet *)player, 1, x);
       DrawPlayerIconPrompts(player->prompt0, g_unk009cd8bc, 1.0f, -1, -1, -1,
                             -1, player->prompt1, g_unk009cd8bc, 1.0f, -1, -1,
                             -1, -1);
@@ -3708,11 +3713,11 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
       g_unk00ad1274 = ((u8 *)Game_)[player->chr->index * 12 + 0x77dd];
       FUN_0064e8a0(-0.62f, -0.65f, 1.1f, y, y,
                    ((u8 *)Game_)[player->chr->index * 12 + 0x77dd],
-                   (STATUSPACKET_s *)player, 0.0f);
+                   (Unk47d2a0Packet *)player, 0.0f);
       FUN_00650790(0.65f, -0.65f, 1.1f, y, y,
                    ((u8 *)Game_)[g_unk00ad12b4 + 0x7bdc], player, 0.0f,
                    g_unk00ad12b4);
-      CoinTotal_Draw(*player->score_28,
+      CoinTotal_Draw(*player->total,
                      (STATSPOSY - g_unk0094380c) + g_unk0094380c, 1.0f, 1, x,
                      g_unk00966b58, g_unk00966b5c, g_unk00ad1a08);
     }
@@ -3720,18 +3725,18 @@ void FUN_0047e300(STATUS_STAGE_s *ctx, STATUSPACKET_s *player, i32 active) {
   case 1:
   case 2:
     x = 1.0f - NuSinApprox((i32)(ctx->timer / ctx->duration * 16384.0));
-    FUN_0064f500((STATUSPACKET_s *)player, 0, x);
+    FUN_0064f500((Unk47d2a0Packet *)player, 0, x);
     y = NuSinApprox((i32)(x * 16384.0));
     if (x > 0.0f ? 1 : 0) {
       y = (f32)(y * (f64)0.2f);
       g_unk00ad1274 = ((u8 *)Game_)[player->chr->index * 12 + 0x77dd];
       FUN_0064e8a0(-0.62f, -0.65f, 1.1f, y, y,
                    ((u8 *)Game_)[player->chr->index * 12 + 0x77dd],
-                   (STATUSPACKET_s *)player, 0.0f);
+                   (Unk47d2a0Packet *)player, 0.0f);
       FUN_00650790(0.65f, -0.65f, 1.1f, y, y,
                    ((u8 *)Game_)[g_unk00ad12b4 + 0x7bdc], player, 0.0f,
                    g_unk00ad12b4);
-      CoinTotal_Draw(*player->score_28,
+      CoinTotal_Draw(*player->total,
                      (STATSPOSY - g_unk0094380c) + g_unk0094380c, 1.0f, 1, x,
                      g_unk00966b58, g_unk00966b5c, g_unk00ad1a08);
     }

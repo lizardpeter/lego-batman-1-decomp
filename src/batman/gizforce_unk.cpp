@@ -1030,7 +1030,7 @@ i32 GizForce_GameObjUsingForce(Unk487630View *o, GIZFORCE_s *p) {
 
 struct PART_s;
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00a95fe0
 extern f32 FRAMETIME;
 
@@ -1051,7 +1051,7 @@ PART_s *GizForce_Throw(GameObject_s *object, GIZFORCE_s *force, f32 speed,
                   (f32 *)(*(u8 **)((u8 *)object + 0x11b4) + 0x80),
                   (f32 *)&g_unk00ab056c.v000_2, speed, gravity);
   AddPartParams params =
-      (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+      (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   params.start_radius = params.end_radius = 0.15f;
   params.gravity = gravity;
   params.time_step = FRAMETIME;

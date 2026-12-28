@@ -21,6 +21,7 @@
 #include "gamepads_unk_api.h"
 #include "unk_005b6c50_api.h"
 #include "utilities_unk_api.h"
+#include "../batman/rideobject_s.h"
 
 // FUNCTION: LEGOBATMAN 0x00663840
 static f32 NuSinApprox(i32 angle);
@@ -41,47 +42,7 @@ struct Unk663d70Obj;
 struct Unk663e30Ref;
 struct GIZOBSTACLE_s;
 struct GameObject_s;
-struct Unk663db0Entry {
-  union {
-    void *key; // 0x0
-    Unk663e30Ref *ref; // 0x0
-  };
-  union {
-    char pad[0x34]; // 0x4
-    struct {
-      GIZOBSTACLE_s *obst; // 0x4
-      void *owner; // 0x8
-      f32 fc; // 0xc
-      f32 radius; // 0x10
-      void *special; // 0x14
-      i32 anim18; // 0x18
-      i32 anim1c; // 0x1c
-      i32 anim20; // 0x20
-      u8 b24; // 0x24
-      char f25; // 0x25
-      i16 rot26; // 0x26
-      u8 b28; // 0x28
-      u8 pad_29[0x2c - 0x29];
-      nuvec_s off; // 0x2c
-    };
-    struct {
-      u8 pad_4[0x8 - 0x4];
-      Unk663d70Obj *owner_8; // 0x8
-      u8 pad_c[0x24 - 0xc];
-      char f24; // 0x24
-      u8 b25; // 0x25
-    };
-    struct {
-      u8 pad_4_[0x8 - 0x4];
-      int f8; // 0x8
-    };
-    struct {
-      u8 pad_4__[0x8 - 0x4];
-      struct GameObject_s *owner_8_; // 0x8
-    };
-  };
-};
-Unk663db0Entry lbl_00ad2198[4];
+RIDEOBJECT_s lbl_00ad2198[4];
 
 #include <string.h>
 
@@ -250,7 +211,7 @@ struct Unk663d70Obj {
 
 // FUNCTION: LEGOBATMAN 0x00663d70
 void FUN_00663d70(void *key) {
-  Unk663db0Entry *entries = (Unk663db0Entry *)lbl_00ad2198;
+  RIDEOBJECT_s *entries = (RIDEOBJECT_s *)lbl_00ad2198;
   for (i32 i = 0; i < 4; i++) {
     if (entries[i].key == key) {
       if (entries[i].owner_8 != 0) {
@@ -265,7 +226,7 @@ void FUN_00663d70(void *key) {
 }
 
 // FUNCTION: LEGOBATMAN 0x00663db0
-Unk663db0Entry *FUN_00663db0(void *key) {
+RIDEOBJECT_s *FUN_00663db0(void *key) {
   i32 i;
   if (key != 0) {
     for (i = 0; i < 4; i++) {
@@ -280,11 +241,11 @@ Unk663db0Entry *FUN_00663db0(void *key) {
 
 struct GameObject_s;
 // FUNCTION: LEGOBATMAN 0x00663df0
-Unk663db0Entry *RideObject_FindByObj(GameObject_s *key) {
+RIDEOBJECT_s *RideObject_FindByObj(GameObject_s *key) {
   i32 i;
   if (key != 0) {
     for (i = 0; i < 4; i++) {
-      if (((Unk663db0Entry *)lbl_00ad2198)[i].owner == key) {
+      if (((RIDEOBJECT_s *)lbl_00ad2198)[i].owner == key) {
         return &lbl_00ad2198[i];
       }
     }
@@ -311,10 +272,10 @@ struct Unk663e30Ref {
 };
 
 // FUNCTION: LEGOBATMAN 0x00663e30
-Unk663db0Entry *RideObject_FindAvailable(GameObject_s *obj, int flag) {
+RIDEOBJECT_s *RideObject_FindAvailable(GameObject_s *obj, int flag) {
   int i;
   for (i = 0; i < 4; i++) {
-#define E ((Unk663db0Entry *)lbl_00ad2198)[i]
+#define E ((RIDEOBJECT_s *)lbl_00ad2198)[i]
     if (E.ref && E.f24 == 1 && E.f8 == 0) {
       Unk663e30Node *n = E.ref->mid->list;
       if (n) {
@@ -335,40 +296,24 @@ Unk663db0Entry *RideObject_FindAvailable(GameObject_s *obj, int flag) {
 // GLOBAL: LEGOBATMAN 0x009c5828
 extern i32 MiniCutCam;
 
-struct Obj00663ec0 {
-  char pad0[0x5c];
-  nuvec_s p5c;
-  char pad68[0x80 - 0x68];
-  nuvec_s p80;
-  char pad8c[0x98c - 0x8c];
-  f32 f98c;
-  char pad990[0x9bc - 0x990];
-  void *f9bc;
-  char pad9c0[0x9d9 - 0x9c0];
-  u8 b9d9;
-  char pad9da;
-  char b9db;
-  char pad9dc[0x1608 - 0x9dc];
-  nuvec_s p1608;
-};
 extern i32 g_unk00960594;
 
 // FUNCTION: LEGOBATMAN 0x00663ec0
-Unk663db0Entry *FUN_00663ec0(Obj00663ec0 *obj, void *key) {
+RIDEOBJECT_s *FUN_00663ec0(GameObject_s *obj, void *key) {
   i32 i = 0;
-  Unk663db0Entry *e = (Unk663db0Entry *)lbl_00ad2198;
-#define A ((Unk663db0Entry *)lbl_00ad2198)
+  RIDEOBJECT_s *e = (RIDEOBJECT_s *)lbl_00ad2198;
+#define A ((RIDEOBJECT_s *)lbl_00ad2198)
   for (; (i32)e < (i32)(A + 4); e++, i++) {
     if (e->key != 0 && e->owner == 0 && key == e->key) {
       numtx_s *m;
       obj->b9db = (*(char *)&g_unk00960594);
-      obj->f9bc = A[i].key;
+      obj->grapple = A[i].key;
       obj->f98c = 0.0f;
       obj->b9d9 = 2;
-      m = (numtx_s *)NuSpecialGetDrawMtx((nuhspecial_s *)A[i].special);
-      obj->p1608.x = obj->p5c.x = obj->p80.x = A[i].off.x + m->m30;
-      obj->p1608.y = obj->p5c.y = obj->p80.y = A[i].off.y + m->m31;
-      obj->p1608.z = obj->p5c.z = obj->p80.z = A[i].off.z + m->m32;
+      m = (numtx_s *)NuSpecialGetDrawMtx((nuhspecial_s *)A[i].special_14);
+      obj->saved_position.x = obj->position.x = obj->v80.x = A[i].offset.x + m->m30;
+      obj->saved_position.y = obj->position.y = obj->v80.y = A[i].offset.y + m->m31;
+      obj->saved_position.z = obj->position.z = obj->v80.z = A[i].offset.z + m->m32;
       A[i].owner = obj;
       return &A[i];
 #undef A
@@ -432,22 +377,22 @@ void FUN_00663ad0_4(GameObject_s *obj, f32 scale, f32 intensity,
 
 // FUNCTION: LEGOBATMAN 0x00663fb0
 void FUN_00663fb0(void *unused, GameObject_s *obj) {
-  Unk663db0Entry *e;
+  RIDEOBJECT_s *e;
   nuvec_s tgt;
   numtx_s *dm;
   if (*(i32 *)(char *)&g_unk00960594 == -1) {
     return;
   }
   if (obj->context_id == *(i32 *)(char *)&g_unk00960594) {
-    e = (Unk663db0Entry *)FUN_00663db0(obj->grapple);
+    e = (RIDEOBJECT_s *)FUN_00663db0(obj->grapple);
     if (e == 0) {
       return;
     }
-    dm = (numtx_s *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special);
-    NuVecAdd(&tgt, (nuvec_s *)&dm->m30, &e->off);
+    dm = (numtx_s *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special_14);
+    NuVecAdd(&tgt, (nuvec_s *)&dm->m30, &e->offset);
     obj->b15c2 = 5;
-    EvalAnim((nuhspecial_s *)e->special,
-             ((nuinstanim_s *)NuSpecialGetInstAnim((nuhspecial_s *)e->special))
+    EvalAnim((nuhspecial_s *)e->special_14,
+             ((nuinstanim_s *)NuSpecialGetInstAnim((nuhspecial_s *)e->special_14))
                  ->ltime,
              (numtx_s *)obj->mtx1098, 1);
     NuMtxPreRotateY((numtx_s *)obj->mtx1098, e->rot26);
@@ -512,7 +457,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
       if (pa != 0 && ((GameObject_s *)player2) != 0) {
         g_unk00ad2280 = 1;
         other = ((GameObject_s *)player2);
-        if (e->owner_8_ != (GameObject_s *)pa) {
+        if (e->rider != (GameObject_s *)pa) {
           other = pa;
         }
         n = e->ref->mid->list;
@@ -608,7 +553,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
       if (t <= 0.0f) {
         obj->f98c = 0.0f;
         obj->context_id = -1;
-        e->owner_8_ = 0;
+        e->rider = 0;
         if ((obj->flags1fc & 0x80) != 0) {
           if (GizmoGetOutput(
                   ((WORLDINFO_s *)WORLD)->gizmoSys2b0c,
@@ -631,17 +576,17 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
   } else if (obj->context_id == -1) {
     nuvec_s dd;
     f32 d;
-    Unk663db0Entry *e =
-        (Unk663db0Entry *)RideObject_FindAvailable((GameObject_s *)obj, 1);
+    RIDEOBJECT_s *e =
+        (RIDEOBJECT_s *)RideObject_FindAvailable((GameObject_s *)obj, 1);
     if ((obj->flags1fc & 0x80) == 0 || e == 0) {
       return;
     }
-    dm = (numtx_s *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special);
-    tgt.x = e->off.x + dm->m30;
-    tgt.y = e->off.y + dm->m31;
-    tgt.z = e->off.z + dm->m32;
+    dm = (numtx_s *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special_14);
+    tgt.x = e->offset.x + dm->m30;
+    tgt.y = e->offset.y + dm->m31;
+    tgt.z = e->offset.z + dm->m32;
     d = NuVecDistSqr(&tgt, &obj->v80, &dd);
-    if (!(d < e->radius)) {
+    if (!(d < e->radius_sqr)) {
       return;
     }
     if ((obj->aux->buttons_pressed & ((u32)GAMEPAD_TAG)) != 0) {
@@ -649,7 +594,7 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
       obj->grapple = e->ref;
       obj->f98c = 0.0f;
       obj->b9d9 = 0;
-      e->owner_8_ = obj;
+      e->rider = obj;
       return;
     }
     if (MiniCutCam == 0) {
@@ -663,17 +608,17 @@ void FUN_00663fb0(void *unused, GameObject_s *obj) {
 int FUN_00664920(void *unused, GameObject_s *o) {
   GameObject_s *obj = (GameObject_s *)o;
   f32 d;
-  Unk663db0Entry *e = (Unk663db0Entry *)RideObject_FindAvailable(o, 1);
+  RIDEOBJECT_s *e = (RIDEOBJECT_s *)RideObject_FindAvailable(o, 1);
   if ((obj->flags1fc & 0x80) && e && MiniCutCam == 0) {
     numtx_s *m =
-        (numtx_s *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special);
+        (numtx_s *)NuSpecialGetDrawMtx((nuhspecial_s *)e->special_14);
     nuvec_s v;
     nuvec_s dd;
-    v.x = m->m30 + e->off.x;
-    v.y = m->m31 + e->off.y;
-    v.z = m->m32 + e->off.z;
+    v.x = m->m30 + e->offset.x;
+    v.y = m->m31 + e->offset.y;
+    v.z = m->m32 + e->offset.z;
     d = NuVecDistSqr(&v, &obj->v80, &dd);
-    if (d < e->radius) {
+    if (d < e->radius_sqr) {
       return 1;
     }
   }

@@ -19,11 +19,16 @@
 #include "../nu2api/nucore/numem_unk_api.h"
 #include "gameliball_vars.h"
 
-// Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
-typedef struct nusoundinfo_s {
-  char *sfx_name; // 0x0
+typedef struct SOUNDINFO_00558580 {
   union {
-    u32 pad4[3]; // 0x4
+    char pad0[4]; // 0x0
+    char *sfx_name; // 0x0
+  };
+  union {
+    struct {
+      i32 sfx_id : 15; // 0x4:0
+    };
+    u32 f_4[3]; // 0x4
     u32 flags; // 0x4
     struct {
       u8 pad_4[0x8 - 0x4];
@@ -45,10 +50,10 @@ typedef struct nusoundinfo_s {
   f32 f34; // 0x34
   f32 f38; // 0x38
   const char *f3c; // 0x3c
-} NUSOUNDINFO;
+} SOUNDINFO_00558580;
 // GLOBAL: LEGOBATMAN 0x00a0f7e4
 extern "C" {
-NUSOUNDINFO *g_soundInfo;
+SOUNDINFO_00558580 *g_soundInfo;
 }
 typedef struct SOUNDINFO_00558c20 {
   char pad0[0x14];
@@ -273,11 +278,6 @@ i32 SfxBitEx(i32 sfx_id) {
   return -1;
 }
 
-typedef struct SOUNDINFO_00558580 {
-  char pad0[4];
-  i32 sfx_id : 15;
-  char pad1[0x38];
-} SOUNDINFO_00558580;
 
 // FUNCTION: LEGOBATMAN 0x00558580
 void SetSfxBitOnByIndex(i32 index) {
@@ -655,7 +655,7 @@ void GroupBuffer_RemoveGroup(i32 group_id) {
 i32 GetSfxId(const char *name) {
   if (name == 0)
     return -1;
-  NUSOUNDINFO *info = g_soundInfo;
+  SOUNDINFO_00558580 *info = g_soundInfo;
   if (info == 0)
     return -1;
   i16 *map = g_soundMap;
@@ -755,7 +755,7 @@ f32 Unk_00558ed0(void) { return g_audioFadeLevel; }
 i32 IsSfxLooping(i32 id) {
   if (id == -1 || g_soundInfo == 0)
     return -1;
-  return (g_soundInfo[id].pad4[0] >> 15) & 1;
+  return (g_soundInfo[id].f_4[0] >> 15) & 1;
 }
 
 struct SfxPlayInfo {
@@ -1044,7 +1044,7 @@ void PlaySfxAndSetVolumeAndPitch(char *name, NUVEC *position, f32 volume,
 
 
 // GLOBAL: LEGOBATMAN 0x009f7a34
-nusoundinfo_s *g_soundInfoDefaults;
+SOUNDINFO_00558580 *g_soundInfoDefaults;
 // GLOBAL: LEGOBATMAN 0x009f7a38
 NUVEC edanim_cam_pos;
 i32 edanim_next_param;
@@ -1057,7 +1057,7 @@ void SfxResetEntry(i32 id) {
   if (g_soundInfo == 0) {
     return;
   }
-#define SFXE ((nusoundinfo_s *)g_soundInfo)[id]
+#define SFXE ((SOUNDINFO_00558580 *)g_soundInfo)[id]
   SFXE.flags |= 0x7fff;
   SFXE.sfx_name = g_soundNames + g_soundNameIndex * 32;
   SFXE.f08 = 0x5622;
@@ -1136,7 +1136,7 @@ void fnAudioSample(NUFPAR *fpar) {
   if (g_soundInfo == 0) {
     return;
   }
-#define SFXE ((nusoundinfo_s *)g_soundInfo)[g_soundNameIndex]
+#define SFXE ((SOUNDINFO_00558580 *)g_soundInfo)[g_soundNameIndex]
   SfxResetEntry(g_soundNameIndex);
   while (NuFParGetWord(fpar) != 0) {
     if (NuStrICmp(fpar->word_buf, "disable") == 0) {
@@ -1487,12 +1487,12 @@ void InitSfx(VARIPTR *cursor, VARIPTR end, const char *file) {
   g_sfxFileInfo = (SFX_FILE_INFO *)((cursor->addr + 3) & ~3u);
   cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(SFX_FILE_INFO);
   memset(g_sfxFileInfo, 0, 1600 * sizeof(SFX_FILE_INFO));
-  g_soundInfo = (NUSOUNDINFO *)((cursor->addr + 3) & ~3u);
-  cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(NUSOUNDINFO);
-  memset(g_soundInfo, 0, 1600 * sizeof(NUSOUNDINFO));
-  g_soundInfoDefaults = (nusoundinfo_s *)((cursor->addr + 3) & ~3u);
-  cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(NUSOUNDINFO);
-  memset(g_soundInfoDefaults, 0, 1600 * sizeof(NUSOUNDINFO));
+  g_soundInfo = (SOUNDINFO_00558580 *)((cursor->addr + 3) & ~3u);
+  cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(SOUNDINFO_00558580);
+  memset(g_soundInfo, 0, 1600 * sizeof(SOUNDINFO_00558580));
+  g_soundInfoDefaults = (SOUNDINFO_00558580 *)((cursor->addr + 3) & ~3u);
+  cursor->addr = ((cursor->addr + 3) & ~3u) + 1600 * sizeof(SOUNDINFO_00558580);
+  memset(g_soundInfoDefaults, 0, 1600 * sizeof(SOUNDINFO_00558580));
   CRC_Init(cursor, end);
   for (i = 0; i < 256; ++i) {
     g_soundMap[i] = -1;
@@ -1516,8 +1516,8 @@ void InitSfx(VARIPTR *cursor, VARIPTR end, const char *file) {
   memset(g_globalSfxBits, 0, 200);
   if (g_soundInfo != 0) {
     for (i = 0; i < g_soundNameIndex; ++i) {
-      if (g_soundInfo[i].pad4[0] & 0x20000) {
-        sample = ((i32)(g_soundInfo[i].pad4[0] << 17)) >> 17;
+      if (g_soundInfo[i].f_4[0] & 0x20000) {
+        sample = ((i32)(g_soundInfo[i].f_4[0] << 17)) >> 17;
         g_globalSfxBits[sample >> 4] |= (u16)(1 << (sample & 15));
       }
     }
@@ -4367,7 +4367,7 @@ struct SpChunk {
   SpPart p[32];
 };
 struct SpKey;
-struct SpEff;
+struct debris_info_s;
 struct SpKey {
   char pad0[0x80];
   NUMTX emitter;
@@ -4381,24 +4381,9 @@ struct SpKey {
   SpVec3 epos;
   SpVec3 mom;
   char pad1b4[0x1c4 - 0x1b4];
-  void (*adjuster)(SpKey *, SpEff *, SpPart *);
+  void (*adjuster)(SpKey *, debris_info_s *, SpPart *);
   char pad1c8[0x324 - 0x1c8];
   f32 epoch;
-};
-struct SpEff {
-  char pad0[0x2e];
-  u8 particle_type;
-  char pad2f[0x48 - 0x2f];
-  f32 mbase, mrx, rsx, rsy;
-  f32 ex, ey, ez;
-  char pad64[0xa4 - 0x64];
-  f32 lifetime;
-  char pada8[0x2a8 - 0xa8];
-  i32 native_data;
-  char pad2ac[0x410 - 0x2ac];
-  i8 trail_count;
-  char pad411[3];
-  f32 trail_time;
 };
 void FUN_006928c0(NUVEC *out, NUVEC *v, NUMTX *m);
 extern i32 debrisseed;
@@ -4411,7 +4396,7 @@ extern i32 debrisseed;
 
 // FUNCTION: LEGOBATMAN 0x005798d0
 // from saga-pc gameapi/gameliball.cpp
-SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
+SpPart *GenDebIndexSpheroid(SpKey *key, debris_info_s *effect, float time) {
   i32 trail;
   SpPart *particle;
   NUVEC vector;
@@ -4424,7 +4409,7 @@ SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
   if (key->cursor >= key->count) {
     key->cursor = 0;
   }
-  if (effect->particle_type == 7) {
+  if (effect->particle_type_2e == 7) {
     particle = &key->chunks[key->cursor / 12]->p[key->cursor % 12];
   } else {
     particle = &key->chunks[key->cursor / 32]->p[key->cursor % 32];
@@ -4432,7 +4417,7 @@ SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
   ++key->cursor;
   particle->start = time;
   key->epoch = time;
-  particle->inv = 64.0f / effect->lifetime;
+  particle->inv = 64.0f / effect->particle_lifetime;
 
   vector.x = NuFsqrt(NuRandFloatSeeded((unsigned int *)&debrisseed));
   vector.y = vector.z = 0.0f;
@@ -4444,20 +4429,20 @@ SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
   NuVecRotateY(&vector, &vector, angle_y);
 
   NuMtxCopyInline((f32 *)&scale, (f32 *)&vumtx_identity);
-  scale.m00 = effect->ex;
-  scale.m11 = effect->ey;
-  scale.m22 = effect->ez;
+  scale.m00 = effect->emitter_random_extent.x;
+  scale.m11 = effect->emitter_random_extent.y;
+  scale.m22 = effect->emitter_random_extent.z;
   FUN_006928c0(&vector, &vector, &scale);
   FUN_006928c0(&vector, &vector, &key->emitter);
   particle->position.x = vector.x;
   particle->position.y = vector.y;
   particle->position.z = vector.z;
   random = NuRandFloatSeeded((unsigned int *)&debrisseed);
-  vector.x = (random + random) * effect->mrx - effect->mrx;
+  vector.x = (random + random) * effect->momentum_random_x - effect->momentum_random_x;
   random = NuRandFloatSeeded((unsigned int *)&debrisseed);
-  vector.y = (random + random) * effect->rsx - effect->rsx + effect->mbase;
+  vector.y = (random + random) * effect->rotor_speed_x - effect->rotor_speed_x + effect->momentum_base;
   random = NuRandFloatSeeded((unsigned int *)&debrisseed);
-  vector.z = (random + random) * effect->rsy - effect->rsy;
+  vector.z = (random + random) * effect->rotor_speed_y - effect->rotor_speed_y;
   FUN_006928c0(&vector, &vector, &key->emitter);
   particle->momentum.x = vector.x;
   particle->momentum.y = vector.y;
@@ -4476,7 +4461,7 @@ SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
     if (key->cursor >= key->count) {
       key->cursor = 0;
     }
-    if (effect->particle_type == 7) {
+    if (effect->particle_type_2e == 7) {
       trail_particle = &key->chunks[key->cursor / 12]->p[key->cursor % 12];
     } else {
       trail_particle = &key->chunks[key->cursor / 32]->p[key->cursor % 32];
@@ -4486,7 +4471,7 @@ SpPart *GenDebIndexSpheroid(SpKey *key, SpEff *effect, float time) {
     trail_particle->start += (f32)(trail + 1) * effect->trail_time;
   }
 
-  if (effect->native_data == 0) {
+  if (effect->slot == 0) {
     FUN_006eea60((debris_info_s *)effect);
   }
   return particle;
@@ -8482,10 +8467,10 @@ EdgraClumpView *GrassClumps;
 struct FadeSource;
 struct FadeMtx;
 struct PC_NUFADEGROUP_s;
-struct NuWSrc;
+struct nuhspecial_s;
 struct numtx_s;
 struct NuWNewGrp;
-NuWNewGrp *NuWindCreateMtx(NuWSrc *source, numtx_s *matrices, i16 count,
+NuWNewGrp *NuWindCreateMtx(nuhspecial_s *source, numtx_s *matrices, i16 count,
                            f32 value20, f32 value24, i32 flags,
                            f32 near_distance, f32 far_distance);
 void *edgra_page_terrain[8];
@@ -8535,7 +8520,7 @@ void edgraStartPage(i8 page) {
                              GrassClumps[i].near_distance,
                              GrassClumps[i].far_distance, GrassClumps[i].flags);
         } else {
-          NuWindCreateMtx((NuWSrc *)&special, (numtx_s *)GrassClumps[i].matrices,
+          NuWindCreateMtx((nuhspecial_s *)&special, (numtx_s *)GrassClumps[i].matrices,
                           (i16)count, GrassClumps[i].wind,
                           GrassClumps[i].bend_height, GrassClumps[i].flags,
                           GrassClumps[i].near_distance,

@@ -1170,7 +1170,7 @@ u32 g_unk00943dd0[3];
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-struct JObj;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -1261,7 +1261,7 @@ static i32 SelectSubItem(char *shop, ShopListItem *items, i32 idx) {
     ((u32 *)&g_unk00acb6f0[0])[0] = ((u32 *)p)[0];
     ((u32 *)&g_unk00acb6f0[0])[1] = ((u32 *)p)[1];
     ((u32 *)&g_unk00acb6f0[0])[2] = ((u32 *)p)[2];
-    p = ((char *)((JObj *)Player[1])) ? ((char *)((JObj *)Player[1])) + 0x5c
+    p = ((char *)((GameObject_s *)Player[1])) ? ((char *)((GameObject_s *)Player[1])) + 0x5c
                                       : (char *)g_unk00943dd0;
     ((u32 *)&g_unk00acb6f0[1])[0] = ((u32 *)p)[0];
     ((u32 *)&g_unk00acb6f0[1])[1] = ((u32 *)p)[1];

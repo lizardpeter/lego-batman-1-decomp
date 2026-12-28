@@ -938,7 +938,7 @@ struct numtx_s;
 struct PART_s;
 
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 extern f32 FRAMETIME;
 
 void PartCollide_3D(PART_s *part);
@@ -948,7 +948,7 @@ static void FUN_0050de30(void *obj) {
   if (obj != 0 && WORLD->lev_objs[0xd3].active != 0) {
     nuvec_s vel = g_unk00ab056c.v000_2;
     nuvec_s centre;
-    AddPartParams part = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+    AddPartParams part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
     part.matrix_4 = obj;
     part.velocity = &vel;
     NuSpecialGetRadius(&LevHSpecial[2], &centre, &part.start_radius);

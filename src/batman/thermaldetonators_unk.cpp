@@ -243,7 +243,7 @@ void PartKill_ThermalDetonator(PART_s *obj_, i32 arg) {
   }
 }
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x009623b4
 extern u32 g_unk009623b4;
 extern f32 FRAMETIME;
@@ -261,7 +261,7 @@ void FUN_004fa390(GameObject_s *object) {
   nuvec_s origin;
   nuvec_s centre;
   nuvec_s velocity;
-  AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   numtx_s matrix;
   void *target = NULL;
   i32 locator;
@@ -376,7 +376,7 @@ void FUN_004fa900(GameObject_s *object, i32 mode, f32 spread, i32 idx) {
   f32 speed;
   f32 cur;
   f32 hi;
-  AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   i32 blocked;
@@ -496,7 +496,7 @@ void ThermalDetonator_ThrowMom(GameObject_s *object, nuvec_s *velocity) {
   nuvec_s movement;
   nuvec_s origin;
   nuvec_s centre;
-  AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   numtx_s matrix;
   i32 locator;
   PART_s *part;

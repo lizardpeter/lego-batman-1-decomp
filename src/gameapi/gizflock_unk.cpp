@@ -1791,18 +1791,9 @@ void GizFlock_UpdateAllBoids(void *unused, sGizFlockSys *sys, f32) {
 
 #include "../batman/unk_0041d1c0_api.h"
 #include "../nu2api/numath/numtx.h"
+#include "blk8.h"
 
 struct PoiLayersAt59a2c0;
-struct Blk8 {
-  f32 weight; // 0x00
-  i32 f1;
-  i32 idx;  // 0x08
-  i32 next; // 0x0c
-  i32 a;    // 0x10
-  i32 b;    // 0x14
-  i32 c;    // 0x18
-  i32 d;    // 0x1c
-};
 
 // GLOBAL: LEGOBATMAN 0x00961adc
 extern i16 g_unk00961adc;
@@ -1822,7 +1813,7 @@ struct FlockCharSys {
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
-struct JObj;
+struct GameObject_s;
 struct GameObject_s;
 // GLOBAL: LEGOBATMAN 0x00ab3960
 extern GameObject_s *Player[8];
@@ -2990,11 +2981,11 @@ static void FUN_0066ad60(FlockDrawView *f) {
         (((GameObject_s *)Player[0])->flags1fc & 0x1000) &&
         (((GameObject_s *)Player[0])->flags1fc & 0x80))
       p1 = ((GameObject_s *)Player[0]);
-    if (((GameObject_s *)((JObj *)Player[1])) != 0 &&
-        (((GameObject_s *)((JObj *)Player[1]))->flags1fc & 1) &&
-        (((GameObject_s *)((JObj *)Player[1]))->flags1fc & 0x1000) &&
-        (((GameObject_s *)((JObj *)Player[1]))->flags1fc & 0x80))
-      p2 = ((GameObject_s *)((JObj *)Player[1]));
+    if (((GameObject_s *)((GameObject_s *)Player[1])) != 0 &&
+        (((GameObject_s *)((GameObject_s *)Player[1]))->flags1fc & 1) &&
+        (((GameObject_s *)((GameObject_s *)Player[1]))->flags1fc & 0x1000) &&
+        (((GameObject_s *)((GameObject_s *)Player[1]))->flags1fc & 0x80))
+      p2 = ((GameObject_s *)((GameObject_s *)Player[1]));
     per = (i32)f->count / 5;
     b = 0;
     SetRndrBlock(&blks[0], 1);

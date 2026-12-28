@@ -246,7 +246,7 @@ void FUN_00664f90(char *o, f32 *m) {
   m[14] = pos[2] + (off[2] - pos[2]) * t;
 }
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00967cf4
 f32 g_unk00967cf4 = 5.5f;
 // GLOBAL: LEGOBATMAN 0x00967cf8
@@ -276,7 +276,7 @@ void FUN_00665120(char *o) {
   }
   GameCam_HitJudder();
   FUN_00664f90(o, m);
-  part = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   part.w[0] = (u32)m;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11e) = (i8)g_unk00967d08;
   *(i8 *)(*(char **)(o + 0x9bc) + 0x11f) = (i8)(NuRandFloat() * g_unk00967d00);

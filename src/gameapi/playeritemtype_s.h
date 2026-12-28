@@ -25,18 +25,33 @@ struct PLAYERITEMTYPE_s {
       f32 f40; // 0x40
       u8 pad_44[0x5e - 0x44];
       u16 mask; // 0x5e
-      u8 pad_60[0xc8 - 0x60];
+      u8 pad_60[0x9c - 0x60];
+      f32 holstered_scale; // 0x9c
+      u8 pad_a0[0xc8 - 0xa0]; // 0xa0
       i16 fc8; // 0xc8
-      u8 pad_ca[0xd0 - 0xca];
+      u16 throw_anim; // 0xca
+      u16 swing_anim; // 0xcc
+      u8 pad_ce[0xd0 - 0xce];
       u16 fd0; // 0xd0
-      u8 pad_d2[0xea - 0xd2];
+      u8 pad_d2[0xe6 - 0xd2];
+      i16 sfx; // 0xe6
+      u8 pad_e8[0xea - 0xe8];
       i16 sfx_shoot; // 0xea
-      u8 pad_ec[0xf8 - 0xec];
+      i16 blowup_sfx; // 0xec
+      u8 pad_ee[0xf4 - 0xee];
+      u16 hit_sfx; // 0xf4
+      u8 pad_f6[0xf8 - 0xf6];
       i16 wf8; // 0xf8
+      u8 ffa; // 0xfa
+      u8 pad_fb[0xfd - 0xfb];
+      u8 bfd; // 0xfd
+      u8 index; // 0xfe
     };
     struct {
       u8 pad_0_[0x5c - 0x0];
       Unk5f4e00Seek f5c; // 0x5c
+      u8 pad_7c[0xca - 0x7c];
+      i16 animation; // 0xca
     };
   };
   Unk5d87d0Vec v100; // 0x100

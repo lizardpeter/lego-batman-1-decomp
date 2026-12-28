@@ -209,6 +209,13 @@ struct AREADATA_s;
 struct LEVEL_OBJECT_RUNTIME_s;
 struct APIDEBRISSYS_s;
 struct AREADATA_s;
+struct Counter00652b90;
+struct Unk424a20Pw;
+struct Unk42a990WorldPlayer;
+struct Unk4467c0Sub;
+struct APIOBJECTSYS_s;
+struct GIZTURRETSYS_s;
+struct GameAILevel;
 struct WORLDINFO_s {
   union {
     u8 pad0[0x80]; // 0x0
@@ -257,12 +264,20 @@ struct WORLDINFO_s {
     u32 flags;
   } *p12c_12c_; // 0x12c
     HubMkLevel *current_level_12c___; // 0x12c
+    Unk424a20Pw *f12c; // 0x12c
+    struct {
+    char pad[0xd0];
+    f32 fd0;
+  } *f12c_12c__; // 0x12c
+    Unk42a990WorldPlayer *f12c_12c___; // 0x12c
+    GameAILevel *current_level_12c; // 0x12c
   };
   union {
     struct AREADATA_s *area; // 0x130
     char *area_130; // 0x130
     i32 level2; // 0x130
     void *area_130___; // 0x130
+    Counter00652b90 *counter; // 0x130
   };
   CutLevelProgress *level_progress; // 0x134
   union {
@@ -283,7 +298,7 @@ struct WORLDINFO_s {
   };
   u8 pad_144[0x148 - 0x144];
   nugscn_s *scn148; // 0x148
-  u8 pad4[0x2964 - 0x14c]; // 0x14c
+  u8 pad_14c[0x2964 - 0x14c];
   void *terrain; // 0x2964
   struct GAMEANIMSYS_s *game_anim_sys; // 0x2968
   u8 pad_296c[0x2974 - 0x296c];
@@ -322,6 +337,7 @@ struct WORLDINFO_s {
     u32 f4;
     u64 line_of_sight[64]; // 0x8
   } *object_sys; // 0x29d0
+    struct APIOBJECTSYS_s *object_sys_29d0; // 0x29d0
   };
   u8 pad_29d4[0x2ad8 - 0x29d4];
   u8 *p2ad8; // 0x2ad8, one byte per portal room (GizObstacles_Draw)
@@ -376,6 +392,7 @@ struct WORLDINFO_s {
   union {
     AISYS_s *aiSys2bf8; // 0x2bf8
     void *ai_2bf8; // 0x2bf8
+    Unk4467c0Sub *sub; // 0x2bf8
   };
   i32 processor_count; // 0x2bfc
   u8 processors[0x4780 - 0x2c00]; // 0x2c00, 0xdc-byte LEVELSCRIPTPROCESS
@@ -384,7 +401,10 @@ struct WORLDINFO_s {
     void *ai_path_cnx_helper_sys; // 0x4784
     struct Unk5e2220Table *tbl4784; // 0x4784
   };
-  struct AITRIGGERSETSYS_s *ai_trigger_set_sys; // 0x4788
+  union {
+    struct AITRIGGERSETSYS_s *ai_trigger_set_sys; // 0x4788
+    char *ai_trigger_set; // 0x4788
+  };
   u8 pad_478c[0x4790 - 0x478c];
   struct TELEPORT_s *teleports; // 0x4790
   i32 teleport_count; // 0x4794
@@ -406,7 +426,10 @@ struct WORLDINFO_s {
   struct GIZDIGSYS_s *giz_dig_sys; // 0x47c0
   struct EQUIVALENTOBJECTGROUP_s *equivalent_groups; // 0x47c4
   i32 equivalent_group_count; // 0x47c8
-  Unk004fcca0AnimList *anims; // 0x47cc
+  union {
+    Unk004fcca0AnimList *anims; // 0x47cc
+    struct GIZTURRETSYS_s *giz_turret_sys; // 0x47cc
+  };
   struct PUSHBLOCK_s *pushblocks; // 0x47d0
   i32 pushblock_count; // 0x47d4
   nuvec_s *positions; // 0x47d8

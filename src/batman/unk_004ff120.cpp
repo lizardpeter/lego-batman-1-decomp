@@ -62,11 +62,12 @@ i32 Unk_InlineUser_NuASin_004ff180(f32 a) { return NuASin(a); }
 #include "../gameapi/pushcharacter.h"
 #include "unk4b5f50mid.h"
 #include "drawbeamp8.h"
+#include "../gameapi/gameanim_unk.h"
 #include <stddef.h>
 
 
 
-struct Tf590Set;
+struct GAMEANIMSET_s;
 struct FzItem {
   u8 pad_0[0x28 - 0x0];
   nuvec_s pos; // 0x28
@@ -75,7 +76,7 @@ struct FzItem {
     char pad0[0x18];
     i32 f18;
   } *f34; // 0x34
-    Tf590Set *set; // 0x34
+    GAMEANIMSET_s *set; // 0x34
   };
   u8 pad_38[0x6c - 0x38];
   f32 f6c; // 0x6c
@@ -479,10 +480,6 @@ struct CHARACTERMODEL_s;
 typedef struct {
   i32 pad;
 } GIZOBSTACLE;
-struct Tf590Set {
-  char pad0[0x18];
-  i32 f18;
-};
 struct Unk0062bf50;
 struct Unk0062bff0Target;
 struct Unk0062bf60Obj;
@@ -552,7 +549,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
       obj->glow.glow_object = 0;
       if (obj->b9d9 == 5) {
         if (GameAnimSet_GetCompletionRatio(
-                (GAMEANIMSET_s *)((Tf590Set *)((FzItem *)obj->grapple)
+                (GAMEANIMSET_s *)((GAMEANIMSET_s *)((FzItem *)obj->grapple)
                                       ->set)) < 0.5f) {
           GizObstacle_PlayBackwards((GIZOBSTACLE_s *)obj->grapple);
         } else {
@@ -579,7 +576,7 @@ void FUN_00500590(WORLDINFO_s *world, GameObject_s *obj, i32 flag, f32 radius) {
       if (obj->character_context != 0xff) {
         GizObstacle_PlayForwards((GIZOBSTACLE_s *)obj->grapple);
       }
-      if (((FzItem *)obj->grapple)->set->f18 == 2) {
+      if (((FzItem *)obj->grapple)->set->state == 2) {
         u32 flags = obj->flags9e4;
         if ((flags & 0x40) == 0) {
           obj->f98c = 0.0f;

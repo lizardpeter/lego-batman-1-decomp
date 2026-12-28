@@ -110,7 +110,7 @@ void Unk_InlineUser_creaturecrate_unk(f32 *v, f32 a, i32 i) {
   NuVec4Set(v, a, a, a, a);
 }
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 extern i32 g_unk00936e34;
 extern f32 g_unk008514cc;
 extern f32 FRAMETIME;
@@ -132,7 +132,7 @@ void CreateCrateDebrisPart(GameObject_s *obj, f32 y_offset, f32 arg3) {
   }
   NuMtxSetTranslation(&matrix, &obj->v80);
   matrix.m31 += y_offset;
-  parameters = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  parameters = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   parameters.matrix = &matrix;
   parameters.velocity = &velocity;
   parameters.start_radius = 0.1f;

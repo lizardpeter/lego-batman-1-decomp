@@ -608,6 +608,7 @@ void IntroText_Draw(f32 alpha) {
 #include "../gameapi/missiondata_s.h"
 #include "worldinfo_unk.h"
 #include "../gameapi/gamepads_unk.h"
+#include "edata_s.h"
 
 // TCS layout, from saga-pc legoapi/menus/core/text.h
 typedef struct textcrawl_s { // size 0x10
@@ -652,11 +653,6 @@ void TextCrawl_Init(TEXTCRAWL *crawl, i32 id, i32 reset) {
   }
 }
 
-struct TextCrawlEpisode { // size 0x20
-  i16 name_id;            // 0x0
-  i16 text_id;            // 0x2
-  char pad4[0x20 - 4];
-};
 struct MISSIONSYS_s;
 
 void NuQFntSetMtx(VUFNT *font, NUMTX *mtx);
@@ -753,13 +749,13 @@ void TextCrawl_Draw(f32 dt, i32 paragraphs, f32 alpha, char *text) {
       paragraph_count = Arcade_TextCrawlParagraphs;
     } else {
       if (episode_index != -1) {
-        if (((TextCrawlEpisode *)EDataList)[episode_index].name_id != -1) {
+        if (((EDATA_s *)EDataList)[episode_index].name_id != -1) {
           lines[0] =
-              TTab[((TextCrawlEpisode *)EDataList)[episode_index].name_id];
+              TTab[((EDATA_s *)EDataList)[episode_index].name_id];
         }
-        if (((TextCrawlEpisode *)EDataList)[episode_index].text_id != -1) {
+        if (((EDATA_s *)EDataList)[episode_index].text_id != -1) {
           lines[1] =
-              TTab[((TextCrawlEpisode *)EDataList)[episode_index].text_id];
+              TTab[((EDATA_s *)EDataList)[episode_index].text_id];
         }
       } else {
         if (area != NULL && area->s78 != -1) {

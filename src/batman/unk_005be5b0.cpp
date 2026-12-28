@@ -760,7 +760,7 @@ void GameObjectRotation(GameObject_s *object, i32 mode) {
       (((object->character_data->model_flags & 0x100) != 0 && !vehicle) ||
        ((flags & 0x200000) != 0 && !vehicle) || surface_slide || sliding)) {
     f32 hover = (object->character_data->model_flags & 0x2000) != 0
-                    ? FUN_004b8940((JObj *)object, NULL)
+                    ? FUN_004b8940((GameObject_s *)object, NULL)
                     : game->hover_height;
     if (hover > 0.0f) {
       if (object->f21c != 2000000.0f) {

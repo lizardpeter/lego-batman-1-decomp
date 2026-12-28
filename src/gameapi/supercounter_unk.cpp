@@ -26,22 +26,22 @@
 #include "sc_mini.h"
 #include "supercounter.h"
 
-struct LEVELDATA;
+struct LEVELDATA_s;
 struct AREADATA_s;
 
-struct LEVELDATA;
+struct LEVELDATA_s;
 struct AREADATA_s;
 
-struct LEVELDATA;
+struct LEVELDATA_s;
 struct AREADATA_s;
 
-struct LEVELDATA;
+struct LEVELDATA_s;
 struct AREADATA_s;
 
-struct LEVELDATA;
+struct LEVELDATA_s;
 struct AREADATA_s;
 
-struct LEVELDATA;
+struct LEVELDATA_s;
 struct AREADATA_s;
 
 // Header statics: this TU's copies (bodies in nuinline_unk.h/nutrig_unk.h).
@@ -75,7 +75,7 @@ i32 SuperCounterConfig_ParseLine(SUPERCOUNTER *counter, NUFPAR *parser) {
       while (NuFParGetWord(parser) != 0) {
         if (NuStrICmp(parser->word_buf, "in_level") == 0) {
           if (NuFParGetWord(parser) != 0 &&
-              (LEVELDATA *)Level_FindByName(parser->word_buf, &index) != 0) {
+              (LEVELDATA_s *)Level_FindByName(parser->word_buf, &index) != 0) {
             counter->pickups[counter->count].level = index;
           }
         } else if (NuStrICmp(parser->word_buf, "in_area") == 0) {
@@ -430,13 +430,9 @@ struct Counter00652b90 {
   Item00652b90 *items;
 };
 
-struct Owner00652b90 {
-  char pad0[0x130];
-  Counter00652b90 *counter;
-};
 
 // FUNCTION: LEGOBATMAN 0x00652b90
-void SuperCounters_ResetProcessed(Owner00652b90 *o) {
+void SuperCounters_ResetProcessed(WORLDINFO_s *o) {
   int i;
   if (o->counter && o->counter->items) {
     for (i = 0; i < o->counter->count; i++) {

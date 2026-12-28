@@ -877,7 +877,7 @@ i32 FUN_0048d210(Unk0048d210Obj *o) {
   return 0;
 }
 
-struct ADDPART_s;
+struct Unk_0095e070_s;
 extern f32 AreaPickupGravity;
 
 void PartCollide_2D(PART_s *part);
@@ -888,7 +888,7 @@ int Unk_004fdf00(numtx_s *mtx);
 void FUN_0048d2c0(void *a, void *b, f32 c, f32 d, i32) {
   AddPartParams p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
-  p = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  p = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   p.start_radius = g_unk0093e348[8].f14 * 4.0;
   p.end_radius = 4.0 * g_unk0093e348[8].f34;
   p.matrix_4 = a;
@@ -942,7 +942,7 @@ void FUN_0048d480(void *a, void *b, void *c, f32 d, f32 e, i32) {
   if (a == 0) {
     return;
   }
-  p = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  p = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   p.start_radius = g_unk0093e348[5].f14 * d;
   p.end_radius = d * g_unk0093e348[5].f34;
   p.gravity = AreaPickupGravity;
@@ -1067,7 +1067,7 @@ u32 GizBuildIts_TotalScore(void *world);
 void FUN_0048d870(void *a, void *b, f32 c, f32 d, i32) {
   AddPartParams p;
   WORLDINFO_s *w = WorldInfo_CurrentlyActive();
-  p = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  p = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   p.start_radius = g_unk0093e348[9].f14 * c;
   p.end_radius = g_unk0093e348[9].f34 * c;
   p.gravity = AreaPickupGravity;
@@ -1513,7 +1513,7 @@ void FUN_0048e780(i32 type_id, void *position, nuvec_s *velocity, f32 lifetime,
   if (world->lev_objs[model].active == 0) {
     return;
   }
-  params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+  params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   params.matrix_4 = position;
   params.velocity_8 = velocity;
   params.part_id = model;

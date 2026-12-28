@@ -457,6 +457,8 @@ typedef struct cut_load_trigger_system_s {
 struct TfSys;
 struct CutLocSys;
 struct CutTrigSystem_s;
+struct RfLocSys;
+struct RfSys;
 struct cut_scene_load_s {                                      // size 0x5c
   i32 version; // 0x0
   i32 string_delta; // 0x4
@@ -469,6 +471,7 @@ struct cut_scene_load_s {                                      // size 0x5c
   union {
     CUT_LOAD_RIGID_SYSTEM *rigid_system; // 0x14
     void *rigid_system_14; // 0x14
+    RfSys *rigid_system_14_; // 0x14
   };
   union {
     CUT_LOAD_CHARACTER_SYSTEM *character_system; // 0x18
@@ -478,6 +481,7 @@ struct cut_scene_load_s {                                      // size 0x5c
     CUT_LOAD_LOCATOR_SYSTEM *locator_system; // 0x1c
     void *locator_system_1c; // 0x1c
     CutLocSys *locator_system_1c_; // 0x1c
+    RfLocSys *locator_system_1c__; // 0x1c
   };
   union {
     CUT_LOAD_BOUNDS *bounds; // 0x20
@@ -804,11 +808,18 @@ struct CutRigidObjects_s;
 struct CutRigidScene_s;
 struct LkScene;
 struct CutRenderScene_s;
+struct CutLocScene_s;
+struct CutLocStates_s;
+struct Unk006c9570Entry;
+struct Unk006c9570Scene;
 typedef struct instnugcutscene_s {    // size 0xf8
   struct instnugcutscene_s *next; // 0x0
   struct instnugcutscene_s *previous; // 0x4
   char name[16]; // 0x8
-  NUMTX matrix; // 0x18
+  union {
+    NUMTX matrix; // 0x18
+    char matrix_18[0x40]; // 0x18
+  };
   union {
     CsTimeScene *scene; // 0x58
     cut_scene_load_s *scene_58; // 0x58
@@ -819,6 +830,8 @@ typedef struct instnugcutscene_s {    // size 0xf8
     CutRigidScene_s *scene_58____; // 0x58
     LkScene *scene_58_____; // 0x58
     CutRenderScene_s *scene_58______; // 0x58
+    CutLocScene_s *scene_58_______; // 0x58
+    Unk006c9570Scene *scene_58________; // 0x58
   };
   union {
     CsTimeScene *saved_scene; // 0x5c
@@ -905,6 +918,7 @@ typedef struct instnugcutscene_s {    // size 0xf8
     void *rigid_instance_a0; // 0xa0
     i32 fa0; // 0xa0
     CutRigidObjects_s *rigid_instance_a0_; // 0xa0
+    Unk006c9570Entry **entries; // 0xa0
   };
   union {
     CUT_LOAD_CHARACTER_INSTANCE_SYSTEM *character_instance; // 0xa4
@@ -916,6 +930,7 @@ typedef struct instnugcutscene_s {    // size 0xf8
     void *locator_instance_a8; // 0xa8
     i32 fa8; // 0xa8
     CutLocStateList_s *locator_instance_a8_; // 0xa8
+    CutLocStates_s *locator_instance_a8__; // 0xa8
   };
   union {
     CUT_LOAD_TRIGGER_INSTANCE *trigger_instance; // 0xac
@@ -1899,17 +1914,11 @@ struct RfSys {
 struct RfLocSys {
   char *locators;
 };
-struct RfScene {
-  char pad0[0x14];
-  RfSys *rigid_system;
-  char pad18[4];
-  RfLocSys *locator_system;
-};
 
 // FUNCTION: LEGOBATMAN 0x006cb090
-static void CutSceneRigidFixUp(RfScene *scene, void *gscene) {
-  RfSys *system = scene->rigid_system;
-  RfLocSys *locators = scene->locator_system;
+static void CutSceneRigidFixUp(cut_scene_load_s *scene, void *gscene) {
+  RfSys *system = scene->rigid_system_14_;
+  RfLocSys *locators = scene->locator_system_1c__;
   nuhspecial_s handle;
   i32 i;
   if (gscene != 0) {
@@ -4314,7 +4323,7 @@ void NuGCutSceneFixUp(void *asset, void *gscene, void *extra_scene, i32 page) {
       scene->extra_scene = extra_scene;
     }
     if (scene->rigid_system_14 != 0) {
-      CutSceneRigidFixUp((RfScene *)scene, gscene);
+      CutSceneRigidFixUp((cut_scene_load_s *)scene, gscene);
     }
     if (scene->character_system_18 != 0) {
       if (g_cutsceneCallback_ad759c != 0) {
@@ -5557,15 +5566,6 @@ struct CutLocScene_s {
 struct CutLocStates_s {
   char *locators;
 };
-struct INSTNUGCUTSCENE_V {
-  char pad0[0x18];
-  char matrix[0x40];
-  CutLocScene_s *scene; // 0x58
-  char pad5c[0x88 - 0x5c];
-  u32 flags_88;
-  char pad8c[0xa8 - 0x8c];
-  CutLocStates_s *locator_instance;
-};
 
 struct CutLocLocator_s {
   char matrix[0x40];
@@ -6284,10 +6284,10 @@ void FUN_006d14e0(instnugcutscene_s *instance, i32 paused, i32 skip,
 }
 
 // FUNCTION: LEGOBATMAN 0x006d1dc0
-void CutSceneLocatorSysUpdate(INSTNUGCUTSCENE_V *instance, f32 frame,
+void CutSceneLocatorSysUpdate(instnugcutscene_s *instance, f32 frame,
                               i32 paused) {
-  CutLocSys_s *system = instance->scene->locator_system;
-  CutLocStates_s *states = instance->locator_instance;
+  CutLocSys_s *system = instance->scene_58_______->locator_system;
+  CutLocStates_s *states = instance->locator_instance_a8__;
   u32 i;
   for (i = 0; i < system->count; ++i) {
     char *locator = system->locators + i * 0x64;
@@ -6297,7 +6297,7 @@ void CutSceneLocatorSysUpdate(INSTNUGCUTSCENE_V *instance, f32 frame,
                      (cut_load_locator_system_s *)system,
                      (cut_load_locator_instance_s *)(states->locators + i * 8),
                      (cut_load_locator_s *)locator, frame,
-                     (numtx_s *)instance->matrix, paused);
+                     (numtx_s *)instance->matrix_18, paused);
       } else {
         FUN_006d0ba0((instnugcutscene_s *)instance,
                      (cut_load_locator_system_s *)system,
@@ -6450,7 +6450,7 @@ static void FUN_006d20a0(instnugcutscene_s *inst, i32 paused) {
         return;
       if ((inst->flags_88 & 0x40000000) == 0 && g_unk0099f184 != 0 &&
           inst->fa8 != 0) {
-        CutSceneLocatorSysUpdate((INSTNUGCUTSCENE_V *)inst,
+        CutSceneLocatorSysUpdate((instnugcutscene_s *)inst,
                                  inst->scene_58______->f8 - inst->render_frame, paused);
       }
     } else {
@@ -6464,7 +6464,7 @@ static void FUN_006d20a0(instnugcutscene_s *inst, i32 paused) {
         return;
       if ((inst->flags_88 & 0x40000000) == 0 && g_unk0099f184 != 0 &&
           inst->fa8 != 0) {
-        CutSceneLocatorSysUpdate((INSTNUGCUTSCENE_V *)inst, inst->render_frame, paused);
+        CutSceneLocatorSysUpdate((instnugcutscene_s *)inst, inst->render_frame, paused);
       }
     }
   }
@@ -6628,13 +6628,6 @@ struct Unk006c9570Entry {
   i32 f8; // 0x8
   u8 pad_c[0x10 - 0xc];
 };
-struct Unk006c9570Node {
-  Unk006c9570Node *next;
-  u8 pad4[0x58 - 0x4];
-  Unk006c9570Scene *scene; // 0x58
-  u8 pad5c[0xa0 - 0x5c];
-  Unk006c9570Entry **entries; // 0xa0
-};
 
 void Unk_006c8d40(...);
 // FUNCTION: LEGOBATMAN 0x006c90d0
@@ -6669,12 +6662,12 @@ i32 Unk_006c9540(Unk006c9570Entry *a, Unk006c9570Entry *b) {
 }
 
 // FUNCTION: LEGOBATMAN 0x006c9570
-Unk006c9570Node *FUN_006c9570(Unk006c9570Entry *key) {
-  for (Unk006c9570Node *node =
-           ((Unk006c9570Node *)((instnugcutscene_s *)active_cutscene_instances));
+instnugcutscene_s *FUN_006c9570(Unk006c9570Entry *key) {
+  for (instnugcutscene_s *node =
+           ((instnugcutscene_s *)((instnugcutscene_s *)active_cutscene_instances));
        node != NULL; node = node->next) {
-    if (node->scene != NULL && node->scene->table != NULL) {
-      for (i32 i = 0; i < node->scene->table->count; i++) {
+    if (node->scene_58________ != NULL && node->scene_58________->table != NULL) {
+      for (i32 i = 0; i < node->scene_58________->table->count; i++) {
         Unk006c9570Entry *entry = (Unk006c9570Entry *)&(*node->entries)[i];
         if (Unk_006c9540(entry, key)) {
           return node;

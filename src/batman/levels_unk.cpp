@@ -959,7 +959,7 @@ struct Unk50b530Part {
   u8 padd5;
   u16 padd6;
 };
-struct ADDPART_s;
+struct Unk_0095e070_s;
 extern f32 FRAMETIME;
 struct PART_s;
 struct AddPartParams;
@@ -997,7 +997,7 @@ void FUN_005096b0(i32 a, GameObject_s *obj, nuvec_s *pos) {
       sp = &g_unk009cec88.f_24;
     }
     if (NuSpecialExistsFn(sp) != 0) {
-      Unk50b530Part part = (*(Unk50b530Part *)&(*(ADDPART_s *)&g_unk0095e070));
+      Unk50b530Part part = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
       numtx_s mtx;
       nuvec_s vec;
       nuvec_s centre;
@@ -1180,7 +1180,7 @@ void RoofBottoms_A_Update(WORLDINFO_s *world) {
 // FUNCTION: LEGOBATMAN 0x0050a3e0
 void FUN_0050a3e0(GameObject_s *obj, nuvec_s *pos) {
   if (obj != 0 && pos != 0 && NuSpecialExistsFn(&trenchrun.bomb) != 0) {
-    Unk50b530Part part = (*(Unk50b530Part *)&(*(ADDPART_s *)&g_unk0095e070));
+    Unk50b530Part part = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
     numtx_s mtx;
     nuvec_s vec;
     nuvec_s centre;
@@ -1432,7 +1432,7 @@ void FUN_0050b410(PART_s *obj_) {
 // FUNCTION: LEGOBATMAN 0x0050b530
 void FUN_0050b530(void) {
   nuvec_s vel;
-  Unk50b530Part params = (*(Unk50b530Part *)&(*(ADDPART_s *)&g_unk0095e070));
+  Unk50b530Part params = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   nuvec_s centre;
   numtx_s matrix;
   NuMtxSetIdentity(&matrix);
@@ -2088,7 +2088,7 @@ static void FUN_00508a10(PART_s *part) {
 // FUNCTION: LEGOBATMAN 0x00508b40
 void FUN_00508b40(i32 mode, GameObject_s *obj, nuvec_s *pos) {
   if (obj != 0 && pos != 0 && NuSpecialExistsFn(&g_unk009cea80.f_18) != 0) {
-    Unk50b530Part part = (*(Unk50b530Part *)&(*(ADDPART_s *)&g_unk0095e070));
+    Unk50b530Part part = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
     numtx_s mtx;
     nuvec_s vec;
     nuvec_s centre;
@@ -2224,7 +2224,7 @@ float NuRandFloat(void);
 
 // FUNCTION: LEGOBATMAN 0x00504cf0
 void BotanicGardens_D_FireSeed(GameObject_s *obj, i32 type) {
-  Unk50b530Part part = (*(Unk50b530Part *)&(*(ADDPART_s *)&g_unk0095e070));
+  Unk50b530Part part = (*(Unk50b530Part *)&(*(Unk_0095e070_s *)&g_unk0095e070));
   nuhspecial_s special;
   numtx_s mtx;
   nuvec_s vec;

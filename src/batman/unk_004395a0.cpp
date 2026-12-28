@@ -1872,10 +1872,10 @@ extern i32 (*g_unk00ace090)(char *);
 extern i32 g_unk00ace094;
 // GLOBAL: LEGOBATMAN 0x00ace098
 extern i32 g_unk00ace098;
-struct Unk63a750Obj;
+struct GameObject_s;
 struct nuvec_s;
 // GLOBAL: LEGOBATMAN 0x00ace0a4
-extern void (*g_unk00ace0a4)(Unk63a750Obj *, nuvec_s *);
+extern void (*g_unk00ace0a4)(GameObject_s *, nuvec_s *);
 // GLOBAL: LEGOBATMAN 0x00ace0ac
 extern i32 g_unk00ace0ac;
 // GLOBAL: LEGOBATMAN 0x00ace0b0

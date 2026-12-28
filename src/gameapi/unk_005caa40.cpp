@@ -1048,7 +1048,7 @@ struct KPAnimSet {
   char pad0[0x24];
   KPObj *objects;
 };
-struct ADDPART_s;
+struct Unk_0095e070_s;
 extern f32 FRAMETIME;
 
 // FUNCTION: LEGOBATMAN 0x005cc940
@@ -1066,7 +1066,7 @@ void GizBuildIt_KillParts(GIZBUILDIT_s *buildit) {
   while (object != NULL) {
     PART_s *part;
     numtx_s matrix;
-    AddPartParams params = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+    AddPartParams params = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
     KPAnimData *data = object->data;
     matrix = data->end_mtx;
     params.matrix = &matrix;

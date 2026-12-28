@@ -1354,7 +1354,7 @@ struct nuvec_s;
 extern nuvec_s PanelLightingAmbient;
 // GLOBAL: LEGOBATMAN 0x00943808
 extern f32 STATSPOSY;
-struct ADDPART_s;
+struct Unk_0095e070_s;
 // GLOBAL: LEGOBATMAN 0x00960c98
 extern ADDGAMEMSG AddGameMsg_Default;
 // GLOBAL: LEGOBATMAN 0x0093e348
@@ -1403,7 +1403,7 @@ void FUN_0064ef10(i32 count, i32 id) {
       velocity.x = velocity.z = 0.0f;
       velocity.y = (f32)qrand() * (1.0f / 65535.0f) * 0.25f + 0.25f;
       NuVecRotateZ(&velocity, &velocity, qrand());
-      AddPartParams part = (*(AddPartParams *)&(*(ADDPART_s *)&g_unk0095e070));
+      AddPartParams part = (*(AddPartParams *)&(*(Unk_0095e070_s *)&g_unk0095e070));
       part.matrix_0_ = &g_unk00ad15b0[i];
       part.velocity = &velocity;
       part.lighting = &g_unk00ad12c0;
@@ -1935,9 +1935,9 @@ void DrawStatusScreen(void) {
       STATUS_STAGE_s *stage = &g_unk00ad1880[i];
       if (stage->draw != NULL) {
         if (stage == packet.stage) {
-          packet.stage->draw(packet.stage, (STATUSPACKET_s *)&packet, 1);
+          packet.stage->draw(packet.stage, (Unk47d2a0Packet *)&packet, 1);
         } else {
-          stage->draw(stage, (STATUSPACKET_s *)&packet, 0);
+          stage->draw(stage, (Unk47d2a0Packet *)&packet, 0);
         }
       }
     }

@@ -623,7 +623,7 @@ static void FUN_006063f0(GameObject_s *a, GameObject_s *b) {
   if (a == 0 || b == 0) {
     return;
   }
-  FUN_005f4550((Unk5f4550Obj *)a, (u8 *)b, -1);
+  FUN_005f4550((GameObject_s *)a, (u8 *)b, -1);
   ObjHitObj((GameObject_s *)a, (GameObject_s *)b, 1,
             ObjHitObj_Flags((GameObject_s *)a) | 0x8000, 0, 1);
   b->flags140c |= 4;
