@@ -50,6 +50,7 @@
 #include "../nucore/numem.h"
 #include "../nucore/nustring.h"
 #include "../numath/nuplane.h"
+#include "setmtxm.h"
 #include "nurndr_dbg.h"
 #include "../nucore/nupad_gen_api.h"
 #include "../nucore/nutime_unk_api.h"
@@ -5427,6 +5428,7 @@ void OccluderSet::AddOccluder(const NUVEC *a, const NUVEC *b, const NUVEC *c,
 }
 
 OcclusionManager g_OcclusionManager;
+extern i32 nutexanm_critical_section;
 // GLOBAL: LEGOBATMAN 0x009a7330
 extern OcclusionManager g_OcclusionManager;
 
@@ -12171,7 +12173,6 @@ void RndrStateSetReflection(i32 reflection);
 // GLOBAL: LEGOBATMAN 0x029f3f20
 static i32 g_nuRndrUnk029f3f20;
 // GLOBAL: LEGOBATMAN 0x029f3f20
-extern i32 g_nuRndrUnk029f3f20;
 
 // FUNCTION: LEGOBATMAN 0x0070f4f0
 extern "C" void NuSpecialReflection(i32 reflection) {
@@ -13565,7 +13566,6 @@ i32 Unk_007111a0(void) { return 0; }
 
 i32 nutexanm_critical_section = -1;
 // GLOBAL: LEGOBATMAN 0x009a6ddc
-extern i32 nutexanm_critical_section;
 
 // FUNCTION: LEGOBATMAN 0x007111b0
 void Unk_007111b0(void) {
@@ -25287,7 +25287,6 @@ static NUMTL *FUN_00727b60(i32 is_3d, i32 count, u32 plane);
 // Keeps the calls to the empty hook alive.
 
 #include "numtl_inline.h"
-#include "setmtxm.h"
 #include "../gamelib/listman.h"
 
 // FUNCTION: LEGOBATMAN 0x00727b40
@@ -35150,6 +35149,7 @@ iptr NuSpecialDrawWith(nuhspecial_s *special, NUMTX *matrix) {
 
 
 struct Unk6eac90Obj;
+extern i32 g_nuRndrUnk029f3f20;
 struct Unk006f2db0Obj;
 extern "C" i32 _NuSpecialClipTestShadowLights(struct nuvec_s *minimum,
                                               struct nuvec_s *maximum,
