@@ -866,8 +866,14 @@ extern void NuGCutSceneSysRender(i32 a);
 extern void FUN_0061ce10(void *p);
 
 struct F90View {
-  char pad[0x90];
-  f32 f90;
+  union {
+    char pad[0x90]; // 0x0
+    struct {
+      u8 pad_0[0x88 - 0x0];
+      u32 f_88; // 0x88
+    };
+  };
+  f32 f90; // 0x90
 };
 struct F8View {
   char pad[8];

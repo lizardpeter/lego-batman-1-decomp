@@ -5709,35 +5709,48 @@ struct DLMtx {
 };
 
 struct RndrGlobal {
-  u8 pad0[0xa];
-  u16 id0a;
-  i32 global_id; // 0x0c
-  u16 id10;
-  u8 pad12[6];
-  u16 id18;
-  u16 id1a;
-  u16 id1c;
-  u16 id1e;
-  u16 id20;
-  u8 pad22[2];
-  void *cache24;
-  u8 pad28[0x1f0 - 0x28];
-  void *cache1f0;
+  u8 pad0[0xa]; // 0x0
+  u16 id0a; // 0xa
+  i32 global_id; // 0xc
+  u16 id10; // 0x10
+  u8 pad_12[0x18 - 0x12];
+  u16 id18; // 0x18
+  u16 id1a; // 0x1a
+  u16 id1c; // 0x1c
+  u16 id1e; // 0x1e
+  u16 id20; // 0x20
+  u8 pad_22[0x24 - 0x22];
+  void *cache24; // 0x24
+  union {
+    u8 pad28[0x1f0 - 0x28]; // 0x28
+    struct {
+      u8 pad_28[0x1d9 - 0x28];
+      u8 f_1d9; // 0x1d9
+      u8 f_1da; // 0x1da
+      u8 pad_1db[0x1dc - 0x1db];
+      f32 f_1dc; // 0x1dc
+      u8 pad_1e0[0x1e4 - 0x1e0];
+      f32 f_1e4; // 0x1e4
+      f32 f_1e8; // 0x1e8
+      f32 f_1ec; // 0x1ec
+    };
+  };
+  void *cache1f0; // 0x1f0
   DLMtx camera_matrix; // 0x1f4
-  f32 proj_m00;        // 0x234
-  f32 proj_m11;
-  f32 proj_m22;
-  f32 proj_m23;
-  f32 proj_m32;
-  f32 proj_m33;
-  void *cache24c;
-  u8 pad250[0x26c - 0x250];
-  void *cache26c;
+  f32 proj_m00; // 0x234
+  f32 proj_m11; // 0x238
+  f32 proj_m22; // 0x23c
+  f32 proj_m23; // 0x240
+  f32 proj_m32; // 0x244
+  f32 proj_m33; // 0x248
+  void *cache24c; // 0x24c
+  u8 pad_250[0x26c - 0x250];
+  void *cache26c; // 0x26c
   f32 viewport[4]; // 0x270
-  u8 pad280[4];
-  void *cache284;
-  u8 pad288[0x298 - 0x288];
-  void *cache298;
+  u32 f_280; // 0x280
+  void *cache284; // 0x284
+  u8 pad_288[0x298 - 0x288];
+  void *cache298; // 0x298
 };
 
 // FUNCTION: LEGOBATMAN 0x006eb4c0

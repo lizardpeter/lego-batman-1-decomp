@@ -382,7 +382,9 @@ struct WORLDINFO_s {
     void *p2b10; // 0x2b10
     struct GIZFLOW *giz_flow; // 0x2b10
   };
-  u8 pad_2b14[0x2bec - 0x2b14];
+  u8 pad_2b14[0x2b20 - 0x2b14];
+  u16 f_2b20; // 0x2b20
+  u8 pad_2b22[0x2bec - 0x2b22];
   union {
     struct CHARPLATFORMSYS_s *char_platform_sys; // 0x2bec
     void *f2bec; // 0x2bec
@@ -523,7 +525,7 @@ struct WORLDINFO_s {
   GIZMOBLOWUP_s **list_5238; // 0x5238
   u8 pad_523c[0x5250 - 0x523c];
   struct numtx_s *gizmo_blowup_mtx_buffer; // 0x5250
-  u8 pad_5254[0x5258 - 0x5254];
+  struct GIZMOBLOWUPTYPE_s *f_5254; // 0x5254
   i32 gizmo_blowup_extra_types; // 0x5258
   f32 f525c; // 0x525c
   struct MINICUT_s *minicuts; // 0x5260
@@ -589,7 +591,8 @@ struct WORLDINFO_s {
   Obj00656ce0 *hidden; // 0x53b4
   i32 count_53b8; // 0x53b8
   char *specials_53bc; // 0x53bc
-  u8 pad_53c0[0x53c8 - 0x53c0];
+  u8 pad_53c0[0x53c4 - 0x53c0];
+  void *f_53c4; // 0x53c4
 };
 
 // The current level and the one that is loading.

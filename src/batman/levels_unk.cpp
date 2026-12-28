@@ -433,8 +433,16 @@ struct Unk503ad0Mtx {
   f32 w;
 };
 struct Unk503ad0Obj {
-  char pad0[0xb98];
-  Unk503ad0Mtx mtx[1];
+  union {
+    char pad0[0xb98]; // 0x0
+    struct {
+      u8 pad_0[0x22c - 0x0];
+      f32 f_22c; // 0x22c
+      u8 pad_230[0x246 - 0x230];
+      u16 f_246; // 0x246
+    };
+  };
+  Unk503ad0Mtx mtx[1]; // 0xb98
 };
 static inline nuvec_s *Unk503ad0Set(nuvec_s *d, Unk503ad0Obj *o, i32 i) {
   d->x = o->mtx[i].t.x;

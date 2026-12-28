@@ -23,11 +23,13 @@ struct Unk_GameObject50_08 {
 };
 
 struct Unk_GameObject50_0c {
-  u8 pad0[0x104];
+  u8 pad0[0x104]; // 0x0
   void *p104; // 0x104
-  u8 pad1[0x204 - 0x108];
+  u8 pad_108[0x174 - 0x108];
+  void *f_174; // 0x174
+  u8 pad_178[0x204 - 0x178];
   void *p204; // 0x204
-  u8 pad2[0x2c8 - 0x208];
+  u8 pad_208[0x2c8 - 0x208];
   i32 i2c8; // 0x2c8
 };
 
@@ -49,9 +51,13 @@ struct Unk_GameObject54_24 {
   f32 run_speed; // 0xb0
   u8 pad_b4[0xbc - 0xb4];
   f32 fbc; // 0xbc, GameShadow: 0 = ignore hover layer
-  u8 pad_c0[0xe0 - 0xc0];
+  u8 pad_c0[0xdc - 0xc0];
+  f32 f_dc; // 0xdc
   f32 collision_radius; // 0xe0, GameObjectDimensions (times f152c)
-  u8 pad_e4[0x13c - 0xe4];
+  u8 pad_e4[0x108 - 0xe4];
+  f32 f_108; // 0x108
+  f32 f_10c; // 0x10c
+  u8 pad_110[0x13c - 0x110];
   u32 flags13c; // 0x13c, ability bits (Condition_HasAbility)
   u8 pad_140[0x144 - 0x140];
   u32 flags144; // 0x144
@@ -64,12 +70,16 @@ struct Unk_GameObject54_24 {
     };
   };
   u8 b150; // 0x150, bit 1: Player_HasFastBuild
-  u8 pad_151[0x1d6 - 0x151];
+  u8 pad_151[0x178 - 0x151];
+  u32 f_178; // 0x178
+  u8 pad_17c[0x1d6 - 0x17c];
   i16 s1d6; // 0x1d6
   u16 coins; // 0x1d8
   u8 pad_1da[0x1dc - 0x1da];
   u8 b1dc[1]; // 0x1dc
-  u8 pad_1dd[0x213 - 0x1dd];
+  u8 pad_1dd[0x1f0 - 0x1dd];
+  char f_1f0; // 0x1f0
+  u8 pad_1f1[0x213 - 0x1f1];
   i8 collision_locator; // 0x213, GameObjectDimensions: -1 = none
   u8 pad_214[0x215 - 0x214];
   i8 model_origin_locator; // 0x215, GameObjectOrigin: -1 = none (saga model_origin_joint)
@@ -86,7 +96,10 @@ struct GameObject_s;
 struct Unk_GameObject54 {
   i32 name_id; // 0x0, GameObj_GetName (saga character_data->name_id)
   u32 model_flags; // 0x4
-  u8 pad8[0xc - 8]; // 0x8
+  union {
+    u8 pad8[0xc - 8]; // 0x8
+    char *f_8; // 0x8
+  };
   char *file; // 0xc
   union {
     u8 pad10[0x24 - 0x10]; // 0x10
@@ -1132,9 +1145,9 @@ struct GameObject_s {
   f32 f988; // 0x988
   f32 f98c; // 0x98c
   f32 f990; // 0x990
-  u8 pad_994[0x998 - 0x994];
+  f32 f_994; // 0x994
   f32 f998; // 0x998
-  u8 pad_99c[0x9a0 - 0x99c];
+  f32 f_99c; // 0x99c
   f32 airborne_action_timer; // 0x9a0
   f32 jump_start_height; // 0x9a4
   union {
@@ -1221,7 +1234,7 @@ struct GameObject_s {
   };
   u16 start_angle; // 0x9ca
   u16 h9cc; // 0x9cc
-  u8 pad_9ce[0x9d0 - 0x9ce];
+  u16 f_9ce; // 0x9ce
   union {
     i16 s9d0; // 0x9d0
     u16 h9d0; // 0x9d0
@@ -1232,7 +1245,7 @@ struct GameObject_s {
     struct {
       u8 pad_9d4[0x9d5 - 0x9d4];
       u8 turn_direction; // 0x9d5
-      u8 pad_9d6[0x9d7 - 0x9d6];
+      u8 f_9d6; // 0x9d6
       u8 landing_followup; // 0x9d7
     };
   };
@@ -1247,7 +1260,7 @@ struct GameObject_s {
     u8 character_context; // 0x9db
     i8 context_id; // 0x9db
   };
-  u8 pad_9dc[0x9dd - 0x9dc];
+  u8 f_9dc; // 0x9dc
   union {
     u8 b9dd; // 0x9dd, GameObjectOrigin: 5 with context 0x960494 = use v958
     i8 context_variant; // 0x9dd
@@ -1316,7 +1329,11 @@ struct GameObject_s {
   i8 b9ef; // 0x9ef
   GameObject_s *p9f0; // 0x9f0
   u8 sock_angles[4]; // 0x9f4, ComplexSockAngles out
-  u8 pad_9f8[0xb10 - 0x9f8];
+  u8 pad_9f8[0xa16 - 0x9f8];
+  u16 f_a16; // 0xa16
+  u16 f_a18; // 0xa18
+  i16 f_a1a; // 0xa1a
+  u8 pad_a1c[0xb10 - 0xa1c];
   NULISTHDR freeItems; // 0xb10
   NULISTHDR list; // 0xb18
   union {
@@ -1919,7 +1936,8 @@ struct GameObject_s {
   u32 u1428; // 0x1428
   u32 invulnerable_except; // 0x142c, Action_SetInvulnerable hit-type mask
   u32 flags1430; // 0x1430
-  u8 pad_1434[0x143c - 0x1434];
+  u8 pad_1434[0x1438 - 0x1434];
+  f32 f_1438; // 0x1438
   union {
     struct AILOCATOR_s *doomed_escape_locator; // 0x143c
     u32 c143c; // 0x143c
@@ -1983,7 +2001,8 @@ struct GameObject_s {
   union {
     u8 pad18[0x15b0 - 0x1588]; // 0x1588
     struct {
-      u8 pad_1588[0x1590 - 0x1588];
+      u32 f_1588; // 0x1588
+      u8 pad_158c[0x1590 - 0x158c];
       u8 b1590; // 0x1590
       i8 prio; // 0x1591
       u8 route_start_index; // 0x1592
@@ -1999,9 +2018,10 @@ struct GameObject_s {
       i16 tilt_target_roll; // 0x15a8
       u16 a15aa; // 0x15aa
       u16 f15ac; // 0x15ac
+      char f_15ae; // 0x15ae
     };
     struct {
-      u8 pad_1588_[0x159e - 0x1588];
+      u8 pad_1588[0x159e - 0x1588];
       u16 shadow_pitch_159e; // 0x159e
       u16 shadow_roll_15a0; // 0x15a0
       u16 floor_x_rotation; // 0x15a2
@@ -2099,13 +2119,16 @@ struct GameObject_s {
   union {
     u8 pad20[0x1648 - 0x162e]; // 0x162e
     struct {
-      u8 pad_162e[0x1634 - 0x162e];
+      u8 pad_162e[0x1630 - 0x162e];
+      u16 f_1630; // 0x1630
+      i16 f_1632; // 0x1632
       i16 weapon_anim; // 0x1634
       u8 pad_1636[0x1638 - 0x1636];
       i16 shoot_anim; // 0x1638
       u8 pad_163a[0x1640 - 0x163a];
       i16 anim_1640; // 0x1640
       i16 land_animation; // 0x1642
+      u16 f_1644; // 0x1644
     };
     struct {
       u8 pad_162e_[0x1640 - 0x162e];
@@ -2159,7 +2182,9 @@ struct PART_s {
   u8 pad_dc[0xe0 - 0xdc];
   f32 radius; // 0xe0
   f32 radius_e4; // 0xe4
-  u8 pad_e8[0xfc - 0xe8];
+  u8 pad_e8[0xec - 0xe8];
+  f32 f_ec; // 0xec
+  u8 pad_f0[0xfc - 0xf0];
   f32 scale_time; // 0xfc
   f32 f100; // 0x100, ThermalDetonator: beep while in (0, 1)
   union {
@@ -2202,7 +2227,7 @@ struct PART_s {
   };
   void (*deflect_callback)(struct PART_s *part); // 0x1b8
   void *f1bc; // 0x1bc
-  u8 pad_1c0[0x1c4 - 0x1c0];
+  i32 f_1c0; // 0x1c0
   void (*kill_callback)(struct PART_s *part, i32 reason); // 0x1c4
   u8 pad_1c8[0x1d0 - 0x1c8];
   void (*stop_callback)(struct PART_s *part); // 0x1d0
@@ -2235,7 +2260,7 @@ struct PART_s {
     void *blowup; // 0x220
     i32 f220; // 0x220
   };
-  u8 pad_224[0x228 - 0x224];
+  f32 f_224; // 0x224
   union {
     i32 force_flags; // 0x228
     u32 f228; // 0x228

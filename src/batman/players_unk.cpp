@@ -304,12 +304,19 @@ struct Unk43d9d0Fx {
   i32 f960;
 };
 struct Unk43d9d0Obj {
-  f32 mtx[12];
-  f32 px, py, pz;
-  char pad3c[0x80 - 0x3c];
-  f32 dx, dy, dz;
-  char pad8c[0x140 - 0x8c];
-  u16 f140;
+  f32 mtx[12]; // 0x0
+  f32 px; // 0x30
+  f32 py; // 0x34
+  f32 pz; // 0x38
+  u8 pad_3c[0x80 - 0x3c];
+  f32 dx; // 0x80
+  f32 dy; // 0x84
+  f32 dz; // 0x88
+  u8 pad_8c[0x134 - 0x8c];
+  i32 f_134; // 0x134
+  u8 pad_138[0x140 - 0x138];
+  u16 f140; // 0x140
+  u8 pad_142[0x144 - 0x142];
 };
 extern f32 FRAMETIME;
 extern WORLDINFO_s *WORLD;

@@ -234,11 +234,17 @@ struct JNearest {
   GameObject_s *owner; // 0x0
 };
 struct JBolt {
-  u32 pad0[1];
+  u32 pad0[1]; // 0x0
   void *owner; // 0x4
-  u32 pad8[32];
+  union {
+    u32 pad8[32]; // 0x8
+    struct {
+      u8 pad_8[0x30 - 0x8];
+      u64 f_30; // 0x30
+    };
+  };
   nuvec_s position; // 0x88
-  u32 pad94[6];
+  u8 pad_94[0xac - 0x94];
   nuvec_s direction; // 0xac
 };
 struct JForce {
@@ -441,14 +447,19 @@ struct Unk4b8690Mid {
   Unk4b8690Inner *f24;
 };
 struct Unk4b8690Obj {
-  char pad0[0x54];
-  Unk4b8690Mid *f54;
-  char pad58[0x98c - 0x58];
-  f32 f98c;
-  char pad990[0x998 - 0x990];
-  f32 f998;
-  char pad99c[0x9db - 0x99c];
-  u8 b9db;
+  char pad0[0x54]; // 0x0
+  Unk4b8690Mid *f54; // 0x54
+  u8 pad_58[0x21c - 0x58];
+  f32 f_21c; // 0x21c
+  f32 f_220; // 0x220
+  u8 pad_224[0x24f - 0x224];
+  u8 f_24f; // 0x24f
+  u8 pad_250[0x98c - 0x250];
+  f32 f98c; // 0x98c
+  u8 pad_990[0x998 - 0x990];
+  f32 f998; // 0x998
+  u8 pad_99c[0x9db - 0x99c];
+  u8 b9db; // 0x9db
 };
 
 struct Unk4b8420Inner {
@@ -7638,13 +7649,15 @@ struct Unk4c6e90Mid {
   Unk4c6e90Info *p24;
 };
 struct Unk4c6e90Obj {
-  char pad0[0x50];
-  i32 *p50;
-  Unk4c6e90Mid *p54;
-  char pad58[0x28];
-  Unk4c6e90Pos v80;
-  char pad8c[0xbc8 - 0x8c];
-  Unk4c6e90Pos tab[1];
+  char pad0[0x50]; // 0x0
+  i32 *p50; // 0x50
+  Unk4c6e90Mid *p54; // 0x54
+  u8 pad_58[0x80 - 0x58];
+  Unk4c6e90Pos v80; // 0x80
+  u8 pad_90[0x258 - 0x90];
+  char f_258; // 0x258
+  u8 pad_259[0xbcc - 0x259];
+  Unk4c6e90Pos tab[1]; // 0xbcc
 };
 
 struct Unk4c6e90V3 {

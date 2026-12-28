@@ -115,8 +115,21 @@ struct ShopArg {
   char *p;
 };
 struct ShopSub {
-  char pad0[0x1334];
-  i32 mode;
+  union {
+    char pad0[0x1334]; // 0x0
+    struct {
+      u8 pad_0[0x100 - 0x0];
+      struct Unk004efda0Obj *f_100; // 0x100
+      u8 pad_104[0x610 - 0x104];
+      struct Unk004efda0Obj *f_610; // 0x610
+      struct Unk004efda0List *f_614; // 0x614
+      u8 pad_618[0x630 - 0x618];
+      struct Unk004efda0Obj *f_630; // 0x630
+      u8 pad_634[0x644 - 0x634];
+      struct Unk004efda0Obj *f_644; // 0x644
+    };
+  };
+  i32 mode; // 0x1334
 };
 
 #include "shop_unk_types.h"
@@ -1494,20 +1507,32 @@ f32 g_unk009ccbe4;
 extern char g_str00859e14[];
 
 struct Unk004e8d90Shop {
-  char pad0[0xc74];
-  ShopListItem *i74;
-  i32 pad78;
-  ShopListItem *i7c;
-  ShopListItem *i80;
-  i32 pad84;
-  ShopListItem *i88;
-  ShopListItem *i8c;
-  char pad90[0x131c - 0xc90];
-  i32 f131c;
-  char pad1320[0x1344 - 0x1320];
-  i32 f1344;
-  char pad1348[0x13d0 - 0x1348];
-  i32 f13d0;
+  union {
+    char pad0[0xc74]; // 0x0
+    struct {
+      u8 pad_0[0x614 - 0x0];
+      i16 *f_614; // 0x614
+      u8 pad_618[0x628 - 0x618];
+      i32 f_628; // 0x628
+    };
+  };
+  ShopListItem *i74; // 0xc74
+  u16 *f_c78; // 0xc78
+  ShopListItem *i7c; // 0xc7c
+  ShopListItem *i80; // 0xc80
+  u8 pad_c84[0xc88 - 0xc84];
+  ShopListItem *i88; // 0xc88
+  ShopListItem *i8c; // 0xc8c
+  u8 pad_c90[0x131c - 0xc90];
+  i32 f131c; // 0x131c
+  u8 pad_1320[0x1344 - 0x1320];
+  i32 f1344; // 0x1344
+  u8 pad_1348[0x137c - 0x1348];
+  i32 f_137c; // 0x137c
+  u8 pad_1380[0x13b4 - 0x1380];
+  i32 f_13b4; // 0x13b4
+  u8 pad_13b8[0x13d0 - 0x13b8];
+  i32 f13d0; // 0x13d0
 };
 
 // FUNCTION: LEGOBATMAN 0x004e8d90

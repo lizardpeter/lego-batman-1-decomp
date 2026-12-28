@@ -6354,8 +6354,20 @@ struct Unk706c90Light {
 };
 
 struct Unk706c90 {
-  char pad0[0x15c];
-  Unk706c90Light lights[8];
+  union {
+    char pad0[0x15c]; // 0x0
+    struct {
+      u8 pad_0[0x124 - 0x0];
+      i32 f_124; // 0x124
+      u8 pad_128[0x12c - 0x128];
+      f32 f_12c; // 0x12c
+      u8 pad_130[0x13c - 0x130];
+      f32 f_13c; // 0x13c
+      u8 pad_140[0x14c - 0x140];
+      f32 f_14c; // 0x14c
+    };
+  };
+  Unk706c90Light lights[8]; // 0x15c
 };
 
 // FUNCTION: LEGOBATMAN 0x00706bc0
@@ -12541,11 +12553,13 @@ int NuSpecialSetClipping(int enabled, int state) {
 }
 
 struct nulight_s {
-  unsigned char pad0[4];
-  unsigned char enabled; // 0x04
-  unsigned char pad5;
-  unsigned char casts_shadow; // 0x06
-  unsigned char pad7[0x12e0 - 7];
+  unsigned char pad0[4]; // 0x0
+  unsigned char enabled; // 0x4
+  u8 pad_5[0x6 - 0x5];
+  unsigned char casts_shadow; // 0x6
+  u8 pad_7[0x1260 - 0x7];
+  i32 f_1260; // 0x1260
+  u8 pad_1264[0x12e0 - 0x1264];
   int shadow_active; // 0x12e0
 };
 
@@ -18810,13 +18824,20 @@ struct RiaDlist {
 };
 
 struct RiaScene {
-  char pad0[0x48];
-  u16 num_instance_animations;
-  char pad4a[2];
-  RiaAnim *animations;
-  void *matrices;
-  char pad54[0x110 - 0x54];
-  RiaDlist *display_list;
+  union {
+    char pad0[0x48]; // 0x0
+    struct {
+      u8 pad_0[0x24 - 0x0];
+      i32 f_24; // 0x24
+      i32 f_28; // 0x28
+    };
+  };
+  u16 num_instance_animations; // 0x48
+  u8 pad_4a[0x4c - 0x4a];
+  RiaAnim *animations; // 0x4c
+  void *matrices; // 0x50
+  char pad54[0x110 - 0x54]; // 0x54
+  RiaDlist *display_list; // 0x110
 };
 
 // from saga-pc nu2api/nu3d_includes.cpp
@@ -27731,13 +27752,19 @@ void NuAnimInit(i32 max_joints, VARIPTR *buffer, VARIPTR end) {
 }
 
 struct AnimFixHdr0072c390 {
-  u32 magic;
-  i16 curve_count;
-  i16 node_count;
-  char pad8[4];
-  u32 curves;      // 0x0c
+  u32 magic; // 0x0
+  i16 curve_count; // 0x4
+  i16 node_count; // 0x6
+  union {
+    char pad8[4]; // 0x8
+    struct {
+      u8 pad_8[0xa - 0x8];
+      i16 f_a; // 0xa
+    };
+  };
+  u32 curves; // 0xc
   u32 curve_types; // 0x10
-  u32 node_flags;  // 0x14
+  u32 node_flags; // 0x14
 };
 
 struct AnimFixKeys0072c390 {
@@ -33051,11 +33078,12 @@ void FUN_007349e0(u32 *buffer, i32 material_count) {
 }
 
 struct DynLight738df0 {
-  void *f0;
-  char f4;
-  char pad[0x12e4 - 5];
-  int f12e4;
-  char pad2[0x12f0 - 0x12e8];
+  void *f0; // 0x0
+  char f4; // 0x4
+  char pad[0x12e4 - 5]; // 0x5
+  int f12e4; // 0x12e4
+  i32 f_12e8; // 0x12e8
+  u8 pad_12ec[0x12f0 - 0x12ec];
 };
 
 // The occlusion job: its registration and its id.
@@ -33531,11 +33559,15 @@ static ClipV4 *ClipVec4Max(ClipV4 *out, const ClipV4 *a, const ClipV4 *b) {
 }
 
 struct ClipLight738e60 {
-  i32 type;
-  char pad04[0x2e0 - 4];
-  ClipBox00738e60 boxes[1]; // stride 0x2d0
-  char pad300[0x1260 - 0x300];
-  i32 count;
+  i32 type; // 0x0
+  u8 pad_4[0x20 - 0x4];
+  f32 f_20; // 0x20
+  u8 pad_24[0x2e0 - 0x24];
+  ClipBox00738e60 boxes[1]; // 0x2e0, stride 0x2d0
+  u8 pad_300[0x1260 - 0x300];
+  i32 count; // 0x1260
+  u8 pad_1264[0x1270 - 0x1264];
+
   int FUN_00738e60(ClipV4 *a, ClipV4 *b);
   int FUN_00735180(ClipV4 *a, ClipV4 *b);
   int FUN_00736250(ClipV4 *a, ClipV4 *b);

@@ -345,8 +345,14 @@ char *Rail_GetPoiMtx(List00632740 *list, i32 index, i32 side) {
 // GLOBAL: LEGOBATMAN 0x00966644
 i32 g_unk00966644 = -1;
 struct Rail00632800Ent {
-  char pad[0xa7c];
-  f32 f7c;
+  union {
+    char pad[0xa7c]; // 0x0
+    struct {
+      u8 pad_0[0xa70 - 0x0];
+      f32 f_a70; // 0xa70
+    };
+  };
+  f32 f7c; // 0xa7c
 };
 void PlaySfxById(i32 sfx_id, nuvec_s *position);
 

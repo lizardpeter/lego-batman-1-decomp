@@ -178,10 +178,16 @@ void PushBlock_ActivateUnk00608c40(WORLDINFO_s *world, PUSHBLOCK *block,
 void PushBlocks_Update(void *world, void *unused, f32 dt);
 
 struct PushBlockDirView {
-  char pad0[0xa4];
-  nuvec_s dir;
-  char padb0[0xe4 - 0xb0];
-  u32 flags;
+  union {
+    char pad0[0xa4]; // 0x0
+    struct {
+      u8 pad_0[0x58 - 0x0];
+      struct nuvec_s *f_58; // 0x58
+    };
+  };
+  nuvec_s dir; // 0xa4
+  u8 pad_b0[0xe4 - 0xb0];
+  u32 flags; // 0xe4
 };
 
 // FUNCTION: LEGOBATMAN 0x00608bf0

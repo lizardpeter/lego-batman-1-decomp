@@ -597,12 +597,14 @@ void PartKill_Grabber(PART_s *part_in, i32 unused) {
 }
 
 struct Unk601750Hit {
-  char pad0[0x10];
-  f32 x10;
-  f32 y14;
-  f32 z18;
-  char pad1c[0x40 - 0x1c];
-  f32 f40;
+  char pad0[0x10]; // 0x0
+  f32 x10; // 0x10
+  f32 y14; // 0x14
+  f32 z18; // 0x18
+  u8 pad_1c[0x28 - 0x1c];
+  i32 f_28; // 0x28
+  u8 pad_2c[0x40 - 0x2c];
+  f32 f40; // 0x40
 };
 struct Unk601750Obj {
   char pad0[0x30];

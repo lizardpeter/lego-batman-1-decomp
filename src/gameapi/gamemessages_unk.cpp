@@ -963,10 +963,16 @@ DETONATOR_s *Detonator_FindCharacterDetonator(GameObject_s *character) {
 }
 
 struct DETWORLD_s {
-  u8 pad0[0x138];
-  void *debris;      // 0x138
+  union {
+    u8 pad0[0x138]; // 0x0
+    struct {
+      u8 pad_0[0x12c - 0x0];
+      i32 f_12c; // 0x12c
+    };
+  };
+  void *debris; // 0x138
   void *part_debris; // 0x13c
-  u8 pad140[0x5280 - 0x140];
+  u8 pad_140[0x5280 - 0x140];
   void *antinode_sys; // 0x5280
 };
 

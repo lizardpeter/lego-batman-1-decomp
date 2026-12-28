@@ -229,8 +229,14 @@ struct PuzzleItemView0094 {
   char pad56[0x94 - 0x56];
 };
 struct PuzzleObjView {
-  char pad0[0x19c];
-  nuvec_s pos19c;
+  union {
+    char pad0[0x19c]; // 0x0
+    struct {
+      u8 pad_0[0xac - 0x0];
+      f32 f_ac; // 0xac
+    };
+  };
+  nuvec_s pos19c; // 0x19c
 };
 struct WORLDINFO_s;
 extern WORLDINFO_s *WORLD;

@@ -27,18 +27,21 @@ static void NuVec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w);
 #include "../nu2api/nu3d/nuspecial.h"
 
 struct TRAFFICANIM_s {
-  nuhspecial_s special; // 0x00
-  void *animation;      // 0x0c
-  f32 lifetime;         // 0x10
-  f32 tfactor;          // 0x14
-  f32 frame_interval;   // 0x18
-  f32 rand_interval;    // 0x1c
-  u8 pad20[0x24 - 0x20];
-  f32 y_offset;             // 0x24
+  nuhspecial_s special; // 0x0
+  void *animation; // 0xc
+  f32 lifetime; // 0x10
+  f32 tfactor; // 0x14
+  f32 frame_interval; // 0x18
+  f32 rand_interval; // 0x1c
+  union {
+    u8 pad20[0x24 - 0x20]; // 0x20
+    f32 f_20; // 0x20
+  };
+  f32 y_offset; // 0x24
   i8 vehicle_indices[0x10]; // 0x28
-  u8 pad38[0x138 - 0x38];
+  u8 pad_38[0x138 - 0x38];
   i8 vehicle_count; // 0x138
-  u8 pad139[0x13c - 0x139];
+  u8 pad_139[0x13c - 0x139];
   f32 spawn_timer; // 0x13c
 };
 

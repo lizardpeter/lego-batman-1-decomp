@@ -66,15 +66,21 @@ struct ViewA_005a7d20 {
 
 
 struct TechnoSteerView {
-  char pad0[0x5c];
-  f32 x5c;
-  char pad60[4];
-  f32 x64;
-  f32 x68, x6c, x70;
-  char pad74[0x9bc - 0x74];
+  char pad0[0x5c]; // 0x0
+  f32 x5c; // 0x5c
+  u8 pad_60[0x64 - 0x60];
+  f32 x64; // 0x64
+  f32 x68; // 0x68
+  f32 x6c; // 0x6c
+  f32 x70; // 0x70
+  u8 pad_74[0x78 - 0x74];
+  char *f_78; // 0x78
+  u8 pad_7c[0x9bc - 0x7c];
   TechnoSteerView *target; // 0x9bc
-  char pad9c0[0x1440 - 0x9c0];
-  f32 out0, out1, out2; // 0x1440
+  u8 pad_9c0[0x1440 - 0x9c0];
+  f32 out0; // 0x1440
+  f32 out1; // 0x1444
+  f32 out2; // 0x1448
 };
 
 // FUNCTION: LEGOBATMAN 0x005a7cc0

@@ -21,7 +21,7 @@ typedef struct HUBAREAINFO_s {
   char *special; // 0x8
   char *gizmo2; // 0xc
   char *camera; // 0x10
-  u8 pad_14[0x18 - 0x14];
+  f32 f_14; // 0x14
   f32 f_18; // 0x18
   u8 f_1c; // 0x1c
   u8 b1d; // 0x1d

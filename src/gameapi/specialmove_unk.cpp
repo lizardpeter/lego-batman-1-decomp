@@ -480,16 +480,35 @@ struct SMMoveView_s {
 };
 
 struct SMObjView2_s {
-  u8 pad0[0x39];
-  u8 b39;
-  u8 pad3a[6];
-  u16 w40;
-  u8 pad42[0x50 - 0x42];
-  struct SMList2_s *list50;
-  u8 pad54[0x9db - 0x54];
-  i8 b9db;
-  u8 pad9dc[2];
-  i8 move9de;
+  u8 pad0[0x39]; // 0x0
+  u8 b39; // 0x39
+  u8 pad_3a[0x40 - 0x3a];
+  u16 w40; // 0x40
+  u8 pad_42[0x50 - 0x42];
+  struct SMList2_s *list50; // 0x50
+  union {
+    struct {
+      u8 pad54[0x9db - 0x54]; // 0x54
+      i8 b9db; // 0x9db
+    };
+    struct {
+      u8 pad_54[0x5a - 0x54];
+      u16 f_5a; // 0x5a
+      u8 pad_5c[0x60 - 0x5c];
+      f32 f_60; // 0x60
+      u8 pad_64[0x97c - 0x64];
+      f32 f_97c; // 0x97c
+      u8 pad_980[0x984 - 0x980];
+      f32 f_984; // 0x984
+      u8 pad_988[0x9a8 - 0x988];
+      char *f_9a8; // 0x9a8
+      u8 pad_9ac[0x9ce - 0x9ac];
+      u16 f_9ce; // 0x9ce
+    };
+  };
+  u8 pad_9dc[0x9de - 0x9dc];
+  i8 move9de; // 0x9de
+  u8 pad_9df[0x9e0 - 0x9df];
 };
 struct SMList2_s {
   u8 pad0[8];

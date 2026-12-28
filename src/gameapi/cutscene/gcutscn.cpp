@@ -2866,10 +2866,13 @@ void Unk_KeepCutTriggerFixPtrs(CsTimeScene *scene, i32 string_delta) {
 }
 
 struct TfEvent {
-  i16 index;
-  i16 pad2;
-  char *name;
-  i32 pad8;
+  i16 index; // 0x0
+  u8 pad_2[0x4 - 0x2];
+  char *name; // 0x4
+  union {
+    i32 pad8; // 0x8
+    struct TfAnim *f_8; // 0x8
+  };
 };
 struct TfSys {
   i32 count;

@@ -72,11 +72,12 @@ struct VtxSet0065e720 {
 };
 
 struct SpecialObj0065e720 {
-  VtxSet0065e720 *src;
-  VtxSet0065e720 *dst;
-  char special[12];
-  i16 index;
-  i16 pad16;
+  VtxSet0065e720 *src; // 0x0
+  VtxSet0065e720 *dst; // 0x4
+  char special[12]; // 0x8
+  i16 index; // 0x14
+  u8 f_16; // 0x16
+  u8 pad_17[0x18 - 0x17];
 };
 
 // FUNCTION: LEGOBATMAN 0x0065e720

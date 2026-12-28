@@ -384,7 +384,9 @@ struct APIOBJECT_s {     // size 0x270
   f32 max_view_height; // 0x238
   f32 min_view_height; // 0x23c
   f32 ai_visibility_extension; // 0x240
-  u8 pad_244[0x24a - 0x244];
+  u8 pad_244[0x246 - 0x244];
+  u16 f_246; // 0x246
+  u8 pad_248[0x24a - 0x248];
   i16 supporting_platform_id; // 0x24a
   i8 locator_name_index; // 0x24c, Action_SetLocator "indexed" suffix (-1: none)
   u8 grounded; // 0x24d
@@ -749,9 +751,11 @@ struct AIPACKET_s {                // size 0x29c
     Unk6ad660Inner *inner_d0; // 0xd0
   };
   APIOBJECT_s *nearest_opponent; // 0xd4
-  u8 pad_d8[0xe4 - 0xd8];
+  f32 f_d8; // 0xd8
+  u8 pad_dc[0xe4 - 0xdc];
   APIOBJECT_s *opponent; // 0xe4
-  u8 pad_e8[0xf4 - 0xe8];
+  f32 f_e8; // 0xe8
+  u8 pad_ec[0xf4 - 0xec];
   APIOBJECT_s *dont_avoid_character; // 0xf4
   u8 pad_f8[0x104 - 0xf8];
   union {
@@ -873,7 +877,8 @@ struct AIPACKET_s {                // size 0x29c
     i32 i1fc; // 0x1fc
   };
   i32 frame_state; // 0x200
-  u8 pad_204[0x210 - 0x204];
+  u32 f_204; // 0x204
+  u8 pad_208[0x210 - 0x208];
   f32 time_off_path; // 0x210
   f32 turn_x; // 0x214
   f32 turn_z; // 0x218

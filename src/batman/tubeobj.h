@@ -77,7 +77,9 @@ struct TubeObj {
   TubeObj *linked; // 0x1158
   u8 pad_115c[0x130c - 0x115c];
   u8 flags130c; // 0x130c
-  u8 pad_130d[0x13c4 - 0x130d];
+  u8 pad_130d[0x1310 - 0x130d];
+  u8 f_1310; // 0x1310
+  u8 pad_1311[0x13c4 - 0x1311];
   nuvec_s *context_target; // 0x13c4
   u8 pad_13c8[0x1414 - 0x13c8];
   u32 flags1414; // 0x1414

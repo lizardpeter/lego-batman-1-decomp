@@ -48,9 +48,11 @@ typedef struct CHARCONFIG_RUNTIME_s {
   f32 air_gravity; // 0xb8
   f32 hover_height; // 0xbc
   f32 jump_speed; // 0xc0
-  u8 pad_c4[0xcc - 0xc4];
+  f32 f_c4; // 0xc4
+  f32 f_c8; // 0xc8
   f32 jump_2_speed; // 0xcc
-  u8 pad_d0[0xd8 - 0xd0];
+  f32 f_d0; // 0xd0
+  f32 f_d4; // 0xd4
   f32 acceleration; // 0xd8
   f32 hover_time; // 0xdc
   u8 pad_e0[0xe4 - 0xe0];

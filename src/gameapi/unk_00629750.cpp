@@ -56,7 +56,7 @@ typedef struct SECURITYDOOR_s {
     nuvec_s position; // 0x150
     f32 pos[3]; // 0x150
   };
-  u8 pad_15c[0x160 - 0x15c];
+  i32 f_15c; // 0x15c
   i16 plats[5]; // 0x160, -1 = none
   i16 s16a; // 0x16a
   u16 active : 1; // 0x16c:0
@@ -69,9 +69,20 @@ typedef struct SECURITYDOOR_s {
   u16 b7 : 1; // 0x16c:7, bit 7, cleared every frame
   u16 b8 : 1; // 0x16c:8, bit 8, cleared every frame
   u16 state; // 0x16e, 8 = fully open
-  u8 pad_170[0x1ba - 0x170];
+  u8 pad_170[0x174 - 0x170];
+  f32 f_174; // 0x174
+  f32 f_178; // 0x178
+  f32 f_17c; // 0x17c
+  u8 pad_180[0x18c - 0x180];
+  u16 f_18c; // 0x18c
+  u16 f_18e; // 0x18e
+  f32 f_190; // 0x190
+  u8 pad_194[0x1b8 - 0x194];
+  i16 f_1b8; // 0x1b8
   char type; // 0x1ba
-  u8 pad_1bb[0x1c4 - 0x1bb];
+  u8 pad_1bb[0x1bc - 0x1bb];
+  f32 f_1bc; // 0x1bc
+  f32 f_1c0; // 0x1c0
   u32 special1c4[3]; // 0x1c4, nuhspecial_s
 } SECURITYDOOR;
 
